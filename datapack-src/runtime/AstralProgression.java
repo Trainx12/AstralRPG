@@ -343,6 +343,11 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         if(tier==0) return 0;
         String mm=mythic(mob);
         boolean boss=getConfig().getBoolean("mythic."+mm+".boss",false);
+        // 28/11: ancestral T2 = 10.000 XP; escalar como los mobs normales de cada tier.
+        // Default para servidores existentes cuyo config aun no tiene la clave nueva.
+        if(boss && mm.endsWith("_ancestral"))
+            return getConfig().getDouble("ancestral-xp-t2",10000) *
+                getConfig().getDouble("xp."+tier) / getConfig().getDouble("xp.2",110);
         boolean elite=getConfig().getBoolean("mythic."+mm+".elite",false) ||
             mob.getScoreboardTags().stream().anyMatch(t->t.startsWith("astral.elite"));
         double sizeFactor=mob instanceof Slime slime ? (slime.getSize()==1?0.20:slime.getSize()==2?0.45:1) : 1;
@@ -353,7 +358,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     // BEGIN GENERATED SKILL TIERS
     // Generado por skill_tiers.py desde items.py/items_t6_10.py.
     private static final Map<String,int[]> SKILL_TIER_LEVELS = Map.of(
-        "fighting", new int[]{4, 16, 20, 25, 30, 35, 40, 45, 50, 55},
+        "fighting", new int[]{4, 16, 22, 28, 34, 40, 47, 54, 61, 70},
         "sorcery", new int[]{0, 14, 20, 26, 32, 37, 42, 47, 52, 57},
         "archery", new int[]{8, 14, 20, 25, 30, 35, 40, 45, 50, 55}
     );

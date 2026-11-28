@@ -23,7 +23,7 @@ NS = "astral"
 DATA_FORMAT = 101  # Minecraft 26.1.x
 # Subir este numero cuando cambian los items: los jugadores reciben la version nueva sola
 STACK_VERSION_BASE = 31  # NO CAMBIAR: version inicial de los apilables (25/11); despues cada uno sube solo si cambia (item_versions.json)
-ITEM_VERSION = 31  # 24/11: armadura = nivel del arma de su clase; Carnivora/Agua/oficios con requisito. 30: 23/11: armaduras piden la skill de su clase. 29: requisitos del tier 1 bajados. Antes 28: 23/11: sin sangrado, nivel minimo en armas especiales, mago/berserker T5<->T6.
+ITEM_VERSION = 32  # 28/11: Combat T3..T10 = 22,28,34,40,47,54,61,70; T1/T2 sin cambios.
 
 files = {}
 
@@ -97,6 +97,16 @@ def aura_pdc(kind, skill=None, level=None, traits=None):
 
 def add_item(item_id, base, name, color, lore, astral_data, extra=None, pdc=None, model=None,
              glint=None, kind="item"):
+    # Tambien especiales y sets sin clase: ficha, AuraSkills y mesa usan el mismo Combat.
+    from items import COMBAT_LEVELS
+    tier = astral_data.get('tier')
+    if tier in COMBAT_LEVELS and pdc:
+        pdc = dict(pdc)
+        for key, value in list(pdc.items()):
+            if key.endswith('_requirements') and 'auraskills:fighting' in value:
+                old = req_line('fighting', value['auraskills:fighting'])
+                pdc[key] = dict(value, **{'auraskills:fighting': COMBAT_LEVELS[tier]})
+                lore = [req_line('fighting', COMBAT_LEVELS[tier]) if line == old else line for line in lore]
     REQUIREMENTS[item_id] = {s: n for key, value in (pdc or {}).items()
                              if key.endswith('_requirements') for s, n in value.items()}
     custom = {NS: dict({"id": item_id, "v": ITEM_VERSION}, **astral_data)}
@@ -3087,6 +3097,11 @@ generate_encmagia(files)
 
 from guia_atlas import generate as generate_guia_atlas
 generate_guia_atlas(files, {i: it for i, it in ITEMS.items() if i != "autoventa"}, RID, item_stack, ing_pred, ing_name)
+
+# Combat v32: cambiar requisitos conservando los componentes personales del equipo.
+if ITEM_VERSION == 32:
+    from combat_migration import apply as apply_combat_migration
+    apply_combat_migration(files, ITEMS, _vers)
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)

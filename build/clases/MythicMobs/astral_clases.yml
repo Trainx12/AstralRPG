@@ -1,10 +1,11 @@
 astral_invocacion:
-  Type: ZOMBIE
+  Type: IRON_GOLEM
   Display: '&5Invocacion'
   Health: 20
   Damage: 1
   Options:
     Silent: true
+    PlayerCreated: true
     PreventSunburn: true
     PreventOtherDrops: true
     PreventItemPickup: true
@@ -16,7 +17,6 @@ astral_invocacion:
   AIGoalSelectors:
   - clear
   - float
-  - meleeattack
   - randomlookaround
   AITargetSelectors:
   - clear

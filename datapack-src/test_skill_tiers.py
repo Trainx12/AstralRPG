@@ -6,7 +6,7 @@ from skill_tiers import requirements, java_block
 class SkillTiersTest(unittest.TestCase):
     def test_requested_boundaries(self):
         data = requirements()
-        self.assertEqual(data['fighting'][:3], [4, 16, 20])
+        self.assertEqual(data['fighting'], [4, 16, 22, 28, 34, 40, 47, 54, 61, 70])
         self.assertEqual(data['sorcery'][:3], [0, 14, 20])
         self.assertEqual(data['archery'][:3], [8, 14, 20])
 

@@ -2,6 +2,9 @@ package astral;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.destroystokyo.paper.entity.ai.Goal;
+import com.destroystokyo.paper.entity.ai.GoalKey;
+import com.destroystokyo.paper.entity.ai.GoalType;
 import dev.aurelium.auraskills.api.AuraSkillsApi;
 import dev.aurelium.auraskills.api.skill.Skills;
 import dev.aurelium.auraskills.api.user.SkillsUser;
@@ -94,6 +97,9 @@ public final class AstralClases extends JavaPlugin implements Listener {
     // Invocador
     private final Map<UUID, List<UUID>> invocaciones = new HashMap<>();
     private final Map<UUID, Long> invocacionFin = new HashMap<>();
+    private final Map<UUID, UUID> objetivosInvocacion = new HashMap<>();
+    private final Map<UUID, Provocacion> provocados = new HashMap<>();
+    private final GoalKey<Mob> kProvocar = GoalKey.of(Mob.class, new NamespacedKey(this, "invocacion_provoca"));
     private final Map<UUID, Long> invCdHasta = new HashMap<>();
     private final Map<UUID, Double> invCdTotal = new HashMap<>();
     // Barras
@@ -126,6 +132,8 @@ public final class AstralClases extends JavaPlugin implements Listener {
     @Override
     public void onDisable() {
         for (UUID dueno : new ArrayList<>(invocaciones.keySet())) quitarInvocaciones(dueno);
+        for (Provocacion g : provocados.values()) Bukkit.getMobGoals().removeGoal(g.mob, g);
+        provocados.clear();
         barrasRecarga.values().forEach(BossBar::removeAll);
     }
 
@@ -271,6 +279,10 @@ public final class AstralClases extends JavaPlugin implements Listener {
     }
 
     private void cadaMedioSegundo() {
+        for (var it = provocados.values().iterator(); it.hasNext();) {
+            Provocacion g = it.next();
+            if (!g.shouldActivate()) { Bukkit.getMobGoals().removeGoal(g.mob, g); it.remove(); }
+        }
         long ahora = System.currentTimeMillis();
         for (Player p : Bukkit.getOnlinePlayers()) actualizarRecarga(p, ahora);
         mobsMazmorra();
@@ -279,8 +291,8 @@ public final class AstralClases extends JavaPlugin implements Listener {
             if (p == null) continue;
             for (UUID id : invocaciones.get(dueno)) {
                 if (!(Bukkit.getEntity(id) instanceof Mob m) || m.isDead()) continue;
-                guiar(p, m);
-                golpear(p, m);
+                LivingEntity objetivo = guiar(p, m);
+                golpear(p, m, objetivo);
                 cartel(m, p.getName());
             }
         }
@@ -468,6 +480,19 @@ public final class AstralClases extends JavaPlugin implements Listener {
             e.setInvulnerable(false);   // 26/11: AstralProgression la tomaba por mascota y la hacia invulnerable
             e.setRemoveWhenFarAway(false);
             e.setCanPickupItems(false);
+            e.setAI(true);
+            // El modelo sigue siendo el esqueleto. Un cuerpo de zombi pierde objetivos contra
+            // otros zombis y su IA no devuelve los golpes a un aliado de la misma especie.
+            if (e instanceof org.bukkit.entity.IronGolem golem) golem.setPlayerCreated(true);
+            if (Bukkit.getPluginManager().isPluginEnabled("MythicMobs")) {
+                var activo = io.lumine.mythic.bukkit.MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId());
+                if (activo.isPresent()) {
+                    var registro = activo.get().getStatRegistry();
+                    registro.putBaseValue(io.lumine.mythic.core.skills.stats.Stats.HEALTH, vida);
+                    registro.putBaseValue(io.lumine.mythic.core.skills.stats.Stats.ATTACK_DAMAGE, dano);
+                    registro.updateDirtyStats();
+                }
+            }
             var mh = e.getAttribute(Attribute.MAX_HEALTH);
             if (mh != null) { mh.setBaseValue(vida); e.setHealth(vida); }
             var ad = e.getAttribute(Attribute.ATTACK_DAMAGE);
@@ -584,10 +609,11 @@ public final class AstralClases extends JavaPlugin implements Listener {
      *  siempre ataca). El golpe pasa por alPegar: credito del dueno y la mitad a jefes. */
     private final Map<UUID, Long> ultimoGolpe = new HashMap<>();
     private boolean golpePropio = false;
-    private void golpear(Player p, Mob m) {
-        LivingEntity t = m.getTarget();
+    private void golpear(Player p, Mob m, LivingEntity t) {
         if (t == null || !enemigo(t) || !t.getWorld().equals(m.getWorld())) return;
-        if (t.getLocation().distanceSquared(m.getLocation()) > 3.2 * 3.2) { m.getPathfinder().moveTo(t, 1.25); return; }
+        if (t.getLocation().distanceSquared(m.getLocation()) > 3.2 * 3.2 || !m.hasLineOfSight(t)) {
+            m.getPathfinder().moveTo(t, 1.25); return;
+        }
         long ahora = System.currentTimeMillis();
         if (ahora - ultimoGolpe.getOrDefault(m.getUniqueId(), 0L) < 900) return;
         ultimoGolpe.put(m.getUniqueId(), ahora);
@@ -596,7 +622,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
         golpePropio = true;
         try { t.damage(ad == null ? 1 : ad.getValue(), m); } finally { golpePropio = false; }
         // El mob golpeado se da vuelta contra la invocacion (los jefes no): asi tambien la lastiman.
-        if (t instanceof Mob tm && !esJefe(tm)) tm.setTarget(m);
+        if (t instanceof Mob tm && !esJefe(tm)) provocarMob(tm, m);
     }
 
     private void actualizarCartel(Entity e) {
@@ -621,10 +647,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
             } catch (Throwable ignored) {
             }
         }
-        return l.getWorld().spawn(l, org.bukkit.entity.Zombie.class, z -> {
-            z.setShouldBurnInDay(false);
-            z.setAdult();
-        });
+        return l.getWorld().spawn(l, org.bukkit.entity.IronGolem.class, g -> g.setPlayerCreated(true));
     }
 
     private void quitarInvocaciones(UUID dueno) {
@@ -636,6 +659,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
             Entity cart = c == null ? null : Bukkit.getEntity(c);
             if (cart != null) cart.remove();
             ultimoGolpe.remove(id);
+            objetivosInvocacion.remove(id);
             Entity e = Bukkit.getEntity(id);
             if (e == null) continue;
             e.getWorld().spawnParticle(Particle.SOUL, e.getLocation().add(0, 1, 0), 10, .3, .5, .3, .02);
@@ -651,13 +675,18 @@ public final class AstralClases extends JavaPlugin implements Listener {
     /** Atacar siempre al enemigo MAS CERCANO a la invocacion (26/11, dueno: antes se iba corriendo atras de uno
      *  aunque tuviera otro al lado). Solo cambia si el otro esta claramente mas cerca, para no temblar entre dos.
      *  Sin enemigos: sigue al dueno. Muy lejos: vuelve a su lado. */
-    private void guiar(Player p, Mob m) {
+    private LivingEntity guiar(Player p, Mob m) {
         if (!m.getWorld().equals(p.getWorld()) || m.getLocation().distance(p.getLocation()) > d(inv, "distancia_max")) {
             m.teleport(p.getLocation());
             m.setTarget(null);
-            return;
+            objetivosInvocacion.remove(m.getUniqueId());
+            return null;
         }
         LivingEntity t = m.getTarget();
+        if (t == null && objetivosInvocacion.containsKey(m.getUniqueId())) {
+            Entity previo = Bukkit.getEntity(objetivosInvocacion.get(m.getUniqueId()));
+            if (previo instanceof LivingEntity le) t = le;
+        }
         if (t != null && (!enemigo(t) || !t.getWorld().equals(m.getWorld()) || t.getLocation().distance(p.getLocation()) > 16)) {
             m.setTarget(null); t = null;
         }
@@ -670,19 +699,100 @@ public final class AstralClases extends JavaPlugin implements Listener {
         if (mejor != null && mejor != t) {
             double margen = inv.has("cambia_objetivo") ? d(inv, "cambia_objetivo") : 1.5;
             double actual = t == null ? Double.MAX_VALUE : t.getLocation().distance(m.getLocation());
-            if (actual - Math.sqrt(dist) >= margen) { m.setTarget(mejor); t = mejor; }
+            if (actual - Math.sqrt(dist) >= margen) t = mejor;
         }
+        // La IA vanilla descarta ciertos tipos (golem -> creeper, zombi -> zombi).
+        // El objetivo de la clase es propio, pero sigue respetando las cancelaciones de plugins.
+        if (t != null) {
+            var evento = new org.bukkit.event.entity.EntityTargetLivingEntityEvent(m, t, EntityTargetEvent.TargetReason.CUSTOM);
+            Bukkit.getPluginManager().callEvent(evento);
+            t = evento.isCancelled() ? null : evento.getTarget();
+            if (t != null && enemigo(t)) {
+                objetivosInvocacion.put(m.getUniqueId(), t.getUniqueId());
+                m.setTarget(t);
+            } else t = null;
+        }
+        if (t == null) objetivosInvocacion.remove(m.getUniqueId());
         if (t == null && m.getLocation().distance(p.getLocation()) > 4) m.getPathfinder().moveTo(p.getLocation(), 1.2);
+        return t;
     }
 
     /** Mini tanques: los mobs comunes que persiguen al dueno cerca de una invocacion pasan a atacarla. */
+    private final class Provocacion implements Goal<Mob> {
+        final Mob mob;
+        final LivingEntity invocada;
+        final boolean cuerpoACuerpo;
+        long ultimoAtaque;
+        Provocacion(Mob mob, LivingEntity invocada) {
+            this.mob = mob; this.invocada = invocada;
+            org.bukkit.Material mano = mob.getEquipment() == null ? org.bukkit.Material.AIR
+                    : mob.getEquipment().getItemInMainHand().getType();
+            if (mob instanceof org.bukkit.entity.AbstractSkeleton && mano != org.bukkit.Material.BOW
+                    && mano != org.bukkit.Material.CROSSBOW && mob.getAttribute(Attribute.ATTACK_DAMAGE) == null) {
+                // Paper no registra ataque cuerpo a cuerpo en todos los esqueletos.
+                // Con espada/modelo necesitan el atributo antes de poder ejecutar attack().
+                double dano = 2;
+                if (Bukkit.getPluginManager().isPluginEnabled("MythicMobs")) {
+                    var activo = io.lumine.mythic.bukkit.MythicBukkit.inst().getMobManager().getActiveMob(mob.getUniqueId());
+                    if (activo.isPresent()) dano = activo.get().getType().getDamage(activo.get());
+                }
+                mob.registerAttribute(Attribute.ATTACK_DAMAGE);
+                mob.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(Math.max(0, dano));
+            }
+            cuerpoACuerpo = mob.getAttribute(Attribute.ATTACK_DAMAGE) != null
+                    && mano != org.bukkit.Material.BOW && mano != org.bukkit.Material.CROSSBOW
+                    && !(mob instanceof org.bukkit.entity.Creeper) && !(mob instanceof org.bukkit.entity.Guardian)
+                    && !(mob instanceof org.bukkit.entity.Blaze) && !(mob instanceof org.bukkit.entity.Ghast)
+                    && !(mob instanceof org.bukkit.entity.Shulker) && !(mob instanceof org.bukkit.entity.Wither)
+                    && !(mob instanceof org.bukkit.entity.Witch) && !(mob instanceof org.bukkit.entity.Evoker)
+                    && !(mob instanceof org.bukkit.entity.Breeze);
+        }
+        public boolean shouldActivate() {
+            return mob.isValid() && !mob.isDead() && invocada.isValid() && !invocada.isDead()
+                    && mob.getWorld().equals(invocada.getWorld())
+                    && mob.getLocation().distanceSquared(invocada.getLocation()) <= 24 * 24;
+        }
+        public boolean shouldStayActive() { return shouldActivate(); }
+        public void start() { tick(); }
+        public void tick() {
+            if (mob.getTarget() != invocada) mob.setTarget(invocada);
+            if (!cuerpoACuerpo || mob.getTarget() != invocada) return;
+            // Algunos esqueletos modelados conservan el objetivo pero no ejecutan meleeattack.
+            // Usar el ataque Bukkit real: mantiene dano, eventos y protecciones, sin doble golpe.
+            if (mob.getLocation().distanceSquared(invocada.getLocation()) <= 2.4 * 2.4 && mob.hasLineOfSight(invocada)) {
+                mob.getPathfinder().stopPathfinding();
+                long ahora = System.currentTimeMillis();
+                if (ahora - ultimoAtaque >= 1000) {
+                    ultimoAtaque = ahora;
+                    mob.swingMainHand(); mob.attack(invocada);
+                }
+            } else mob.getPathfinder().moveTo(invocada, 1.0);
+        }
+        public void stop() { if (mob.getTarget() == invocada) mob.setTarget(null); }
+        public GoalKey<Mob> getKey() { return kProvocar; }
+        public EnumSet<GoalType> getTypes() {
+            return cuerpoACuerpo ? EnumSet.of(GoalType.TARGET, GoalType.MOVE, GoalType.LOOK) : EnumSet.of(GoalType.TARGET);
+        }
+    }
+
+    private void provocarMob(Mob mob, LivingEntity invocada) {
+        Provocacion anterior = provocados.get(mob.getUniqueId());
+        if (anterior != null && anterior.invocada == invocada) return;
+        if (anterior != null) Bukkit.getMobGoals().removeGoal(mob, anterior);
+        Provocacion g = new Provocacion(mob, invocada);
+        provocados.put(mob.getUniqueId(), g);
+        // Prioridad anterior a los selectores de Mythic que solo aceptan jugadores.
+        Bukkit.getMobGoals().addGoal(mob, -1, g);
+        mob.setTarget(invocada);
+    }
+
     private void provocar(Player p, List<UUID> lista) {
         double r = d(inv, "provoca_radio"), prob = d(inv, "provoca_prob");
         for (UUID id : lista) {
             if (!(Bukkit.getEntity(id) instanceof LivingEntity yo)) continue;
             for (Entity e : yo.getNearbyEntities(r, r / 2, r)) {
                 if (!(e instanceof Mob m) || !enemigo(m) || esJefe(m)) continue;
-                if (m.getTarget() instanceof Player && rng.nextDouble() < prob) m.setTarget(yo);
+                if (m.getTarget() instanceof Player && rng.nextDouble() < prob) provocarMob(m, yo);
             }
         }
     }
@@ -728,6 +838,10 @@ public final class AstralClases extends JavaPlugin implements Listener {
                 long ahora = System.currentTimeMillis();
                 if (ahora - ultimoGolpe.getOrDefault(atacante.getUniqueId(), 0L) < 900) { e.setCancelled(true); return; }
                 ultimoGolpe.put(atacante.getUniqueId(), ahora);
+                if (atacante instanceof LivingEntity invocada) {
+                    var ataque = invocada.getAttribute(Attribute.ATTACK_DAMAGE);
+                    if (ataque != null) e.setDamage(ataque.getValue());
+                }
             }
             if (esJefe(v)) e.setDamage(e.getDamage() * d(inv, "jefe_dano"));
             Player dueno = duenoDe(atacante);
@@ -813,6 +927,8 @@ public final class AstralClases extends JavaPlugin implements Listener {
     public void alMorir(EntityDeathEvent e) {
         LivingEntity v = e.getEntity();
         if (esInvocacion(v)) {
+            objetivosInvocacion.remove(v.getUniqueId());
+            ultimoGolpe.remove(v.getUniqueId());
             e.getDrops().clear(); e.setDroppedExp(0);
             UUID c = carteles.remove(v.getUniqueId());
             if (c != null && Bukkit.getEntity(c) != null) Bukkit.getEntity(c).remove();

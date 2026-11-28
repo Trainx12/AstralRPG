@@ -1,0 +1,11 @@
+{
+  "changed_entries": 12807,
+  "omitted_uninstalled": [
+    "data/astral/item_modifier/upgrade/autoventa.json",
+    "data/astral/loot_table/item/autoventa.json"
+  ],
+  "installed_pack_sha256": "91900f26a9594aa7596ae45383a24a8fa4522721ef01a772c90a75f4ddd36a19",
+  "final_pack_sha256": "5f1d21f3787654beeaef604dbc683bd2a680ffa4d751ec48511494b1cd4e5e3d",
+  "preserved_entries": 5831,
+  "guide_menus": 247
+}

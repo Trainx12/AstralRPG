@@ -11,7 +11,7 @@ import re
 import subprocess
 import zipfile
 import yaml
-from escala import XP_MOB, XP_ELITE, XP_JEFE, XP_TIER_ARRIBA, XP_TIER_ARRIBA_TOPE, XP_TIER_ABAJO, xp_skill_level, TIER_MAZMORRA
+from escala import XP_MOB, XP_ELITE, XP_JEFE, XP_ANCESTRAL_T2, XP_TIER_ARRIBA, XP_TIER_ARRIBA_TOPE, XP_TIER_ABAJO, xp_skill_level, TIER_MAZMORRA
 from items_t6_10 import MATERIALES as MATERIALES_ALTOS
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -114,7 +114,7 @@ PARTY_SPLIT_WORLDS = _party_split_worlds()
 
 def generate():
     config = {'survival-world': 'world', 'xp': {str(t): v for t, v in XP_MOB.items()},
-              'elite-bonus': XP_ELITE, 'boss-bonus': XP_JEFE, 'tier-bonus-multipliers': {str(t): v for t, v in XP_TIER_ARRIBA.items()}, 'tier-bonus-max': XP_TIER_ARRIBA_TOPE,
+              'elite-bonus': XP_ELITE, 'boss-bonus': XP_JEFE, 'ancestral-xp-t2': XP_ANCESTRAL_T2, 'tier-bonus-multipliers': {str(t): v for t, v in XP_TIER_ARRIBA.items()}, 'tier-bonus-max': XP_TIER_ARRIBA_TOPE,
               'tier-bonus-permission': 'astral.xp.tierbonus',
               'tier-penalty-enabled': True, 'tier-penalty': {str(t): v for t, v in XP_TIER_ABAJO.items()},
               # 24/11: XP de mobs repartida en partes iguales con la party del mismo mundo (solo estos mundos).
@@ -301,7 +301,7 @@ def build(java, server):
         for p in sorted((target/'astral').glob('AstralProgression*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(), (2026,11,11,0,0,0)), p.read_bytes())
         z.writestr(zipfile.ZipInfo('plugin.yml', (2026,11,11,0,0,0)),
-                   "name: AstralProgression\nversion: 1.6.4\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\npermissions:\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
+                   "name: AstralProgression\nversion: 1.6.6\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\npermissions:\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
         z.writestr(zipfile.ZipInfo('config.yml', (2026,11,11,0,0,0)), yaml.safe_dump(config, sort_keys=False))
         from minijuegos import parkour_worlds
         z.writestr('split-excluded-worlds.txt', '\n'.join(parkour_worlds())+'\n')

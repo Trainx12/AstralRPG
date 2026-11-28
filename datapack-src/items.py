@@ -414,6 +414,13 @@ MEJORA_VIDA = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]                       # %
 # Tiers 6 a 10 (14/11/2026): armas, materiales y drops nuevos. Ver items_t6_10.py.
 from items_t6_10 import extend_weapons as _extend_weapons
 _extend_weapons(globals())
+# 28/11: Combat aprobado por el dueno. T1/T2 conservan sus excepciones;
+# Tabla final indicada por el dueno; T1/T2 conservan sus excepciones.
+COMBAT_LEVELS = dict(zip(range(3, 11), (22, 28, 34, 40, 47, 54, 61, 70)))
+for _family in (SWORDS, AXES, SCYTHES, SPEARS):
+    for _tier, _weapon in enumerate(_family, 1):
+        if _tier in COMBAT_LEVELS:
+            _weapon['lvl'] = COMBAT_LEVELS[_tier]
 # Familia de Combate: misma progresion de materiales y requisitos que la espada.
 CUCHILLOS = [dict(name=name, lvl=s['lvl'], cost=list(s['cost'])) for name,s in zip(
     ('Cuchillo de Aprendiz','Cuchillo de Acero','Cuchillo de Zafiro','Cuchillo del Nether',

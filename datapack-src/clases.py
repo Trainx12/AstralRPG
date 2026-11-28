@@ -334,7 +334,7 @@ def _staff_lvl(t):
 
 
 PLUGIN_YML = """name: AstralClases
-version: 1.2.0
+version: 1.3.0
 main: astral.AstralClases
 api-version: '26.1.2'
 depend: [AuraSkills]
@@ -347,12 +347,13 @@ def mythic_yml():
     """Mob de la invocacion: modelo propio (creatures_tanda3b.invocacion). Vida y dano los pone el plugin."""
     return '\n'.join([
         'astral_invocacion:',
-        '  Type: ZOMBIE',
+        '  Type: IRON_GOLEM',
         "  Display: '&5Invocacion'",
         '  Health: 20',
         '  Damage: 1',
         '  Options:',
         '    Silent: true',
+        '    PlayerCreated: true',
         '    PreventSunburn: true',
         '    PreventOtherDrops: true',
         '    PreventItemPickup: true',
@@ -364,7 +365,7 @@ def mythic_yml():
         '  AIGoalSelectors:',
         '  - clear',
         '  - float',
-        '  - meleeattack',
+        # El plugin ejecuta el golpe fijo y la recarga; evita el golpe aleatorio del golem.
         '  - randomlookaround',
         '  AITargetSelectors:',
         '  - clear',

@@ -14,6 +14,7 @@ import sys
 import time
 import uuid
 import zipfile
+import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -28,36 +29,53 @@ def offline_uuid(name):
     return str(uuid.UUID(bytes=bytes(h)))
 
 
-def run(java, base):
+def run(java, base, pack=None, progression=None, reuse=False):
     work = ROOT / '.local/invocacion-probe'
-    if work.exists():
+    if work.exists() and not reuse:
         shutil.rmtree(work)
     srv = work / 'srv'
-    srv.mkdir(parents=True)
+    srv.mkdir(parents=True, exist_ok=True)
     for name in ('libraries', 'versions', 'cache'):
-        shutil.copytree(base / name, srv / name, copy_function=os.link)
+        if not (srv / name).exists():
+            shutil.copytree(base / name, srv / name, copy_function=shutil.copy2)
     shutil.copy2(base / 'paper.jar', srv / 'paper.jar')
     (srv / 'eula.txt').write_text('eula=true\n')
     (srv / 'server.properties').write_text(f'server-ip=127.0.0.1\nserver-port={PORT}\nonline-mode=false\nlevel-name=world\n'
                                            'level-type=minecraft:flat\ngenerate-structures=false\nmanagement-server-enabled=false\n'
                                            'view-distance=4\nsimulation-distance=4\nspawn-protection=0\n')
     (srv / 'spigot.yml').write_text('settings:\n  attribute:\n    maxHealth:\n      max: 1000000000\n    attackDamage:\n      max: 10000000\n')
-    (srv / 'world/datapacks').mkdir(parents=True)
-    shutil.copy2(ROOT / 'build/AstralRPG-Items.zip', srv / 'world/datapacks/AstralRPG-Items.zip')
+    (srv / 'world/datapacks').mkdir(parents=True, exist_ok=True)
+    shutil.copy2(pack or ROOT / 'build/AstralRPG-Items.zip', srv / 'world/datapacks/AstralRPG-Items.zip')
     plugins = srv / 'plugins'
-    plugins.mkdir()
-    for jar in ('mythicmobs.jar', 'bettermodel.jar', 'packetevents.jar', 'auraskills.jar'):
+    plugins.mkdir(exist_ok=True)
+    for jar in ('mythicmobs.jar', 'bettermodel.jar', 'packetevents.jar', 'auraskills.jar', 'nightcore.jar', 'excellentenchants.jar'):
         shutil.copy2(base / 'plugins' / jar, plugins / jar)
+    for name in ('ExcellentEnchants', 'nightcore'):
+        if (base / 'plugins' / name).exists() and not (plugins / name).exists():
+            shutil.copytree(base / 'plugins' / name, plugins / name)
     shutil.copy2(ROOT / 'build/clases/AstralClases.jar', plugins / 'AstralClases.jar')
-    shutil.copy2(ROOT / 'build/runtime/AstralProgression.jar', plugins / 'AstralProgression.jar')
+    shutil.copy2(progression or ROOT / 'build/runtime/AstralProgression.jar', plugins / 'AstralProgression.jar')
+    shutil.copy2(ROOT / 'build/combat-28-11/AstralNudillos.jar', plugins / 'AstralNudillos.jar')
     shutil.copy2(ROOT / '.local/tanda5a/GriefPrevention.jar', plugins / 'GriefPrevention.jar')
     bm = plugins / 'BetterModel'
-    (bm / 'models').mkdir(parents=True)
-    for m in ('astral_invocacion', 'astral_fx_clases'):
+    (bm / 'models').mkdir(parents=True, exist_ok=True)
+    for m in ('astral_invocacion', 'astral_fx_clases', 'astral_esq_guardian', 'astral_esq_arquero', 'astral_mapache'):
         shutil.copy2(ROOT / f'build/models/{m}.bbmodel', bm / f'models/{m}.bbmodel')
-    (plugins / 'MythicMobs/Mobs').mkdir(parents=True)
+    (plugins / 'MythicMobs/Mobs').mkdir(parents=True, exist_ok=True)
     shutil.copy2(ROOT / 'build/clases/MythicMobs/astral_clases.yml', plugins / 'MythicMobs/Mobs/astral_clases.yml')
-    deps = [*srv.joinpath('libraries').rglob('*.jar'), plugins / 'auraskills.jar']
+    # Definiciones y modelos reales del proyecto, sin instalar contenido de prueba en remoto.
+    mobs = yaml.safe_load((ROOT / 'build/mythicmobs/mobs/tanda3b.yml').read_text(encoding='utf8'))
+    normal = yaml.safe_load((ROOT / 'build/mythicmobs/mobs/astral.yml').read_text(encoding='utf8'))
+    fixture = {k: mobs[k] for k in ('astral_esq_guardian', 'astral_esq_arquero')}
+    fixture['astral_mapache'] = normal['astral_mapache']
+    (plugins / 'MythicMobs/Mobs/enemigos.yml').write_text(yaml.safe_dump(fixture), encoding='utf8')
+    skills = yaml.safe_load((ROOT / 'build/mythicmobs/skills/tanda3b.yml').read_text(encoding='utf8'))
+    normal = yaml.safe_load((ROOT / 'build/mythicmobs/skills/astral.yml').read_text(encoding='utf8'))
+    fixture = {k: skills[k] for k in ('AST_ESQ_MODELO_guardian', 'AST_ESQ_MODELO_arquero')}
+    fixture['AST_MODEL_astral_mapache'] = normal['AST_MODEL_astral_mapache']
+    (plugins / 'MythicMobs/Skills').mkdir(exist_ok=True)
+    (plugins / 'MythicMobs/Skills/enemigos.yml').write_text(yaml.safe_dump(fixture), encoding='utf8')
+    deps = [*srv.joinpath('libraries').rglob('*.jar'), plugins / 'auraskills.jar', plugins / 'mythicmobs.jar']
     subprocess.run([str(java / 'java'), '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-encoding', 'UTF-8', '-nowarn', '-classpath',
                     os.pathsep.join(map(str, deps)), '-d', str(work), str(ROOT / 'datapack-src/test_runtime/InvocacionProbe.java')],
                    check=True)
@@ -71,7 +89,7 @@ def run(java, base):
     log = work / 'paper.log'
     bot = None
     with log.open('w', encoding='utf8') as out:
-        proc = subprocess.Popen([str(java / 'java'), '-Xmx4G', '-jar', 'paper.jar', '--nogui'], cwd=srv, stdin=subprocess.DEVNULL,
+        proc = subprocess.Popen([str(java / 'java'), '-Dterminal.jline=false', '-Dterminal.ansi=false', '-Xmx4G', '-jar', 'paper.jar', '--nogui'], cwd=srv, stdin=subprocess.PIPE,
                                 stdout=out, stderr=subprocess.STDOUT)
         t0 = time.time()
         while proc.poll() is None and time.time() - t0 < 900:
@@ -108,5 +126,8 @@ if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__)
     a.add_argument('--java', type=Path, required=True, help='carpeta bin del JDK 25')
     a.add_argument('--base', type=Path, default=ROOT / '.local/testsrv')
+    a.add_argument('--pack', type=Path)
+    a.add_argument('--progression', type=Path)
+    a.add_argument('--reuse', action='store_true', help='Reusar exclusivamente el servidor de ensayo local')
     args = a.parse_args()
-    run(args.java.resolve(), args.base.resolve())
+    run(args.java.resolve(), args.base.resolve(), args.pack, args.progression, args.reuse)

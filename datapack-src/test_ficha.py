@@ -59,8 +59,13 @@ class FichaTests(unittest.TestCase):
                         for child in component.get('extra',[]):check_italic(child)
                     for line in lore:check_italic(line)
                     migrated=read(f'item_modifier/upgrade/{iid}/{level}.json')
-                    self.assertEqual(migrated[0]['components']['minecraft:lore'],lore)
-                    self.assertNotIn('minecraft:enchantments',migrated[0]['components'])
+                    if migrated[0]['function'] == 'minecraft:set_custom_data':
+                        # v32 actualiza requisitos sin reconstruir las fichas personales.
+                        self.assertEqual(json.loads(migrated[0]['tag'])['astral']['v'],32)
+                        self.assertEqual(len(migrated),1)
+                    else:
+                        self.assertEqual(migrated[0]['components']['minecraft:lore'],lore)
+                        self.assertNotIn('minecraft:enchantments',migrated[0]['components'])
 
     def test_staff_uses_cast_damage_without_armor(self):
         for tier,s in enumerate(STAFFS,1):

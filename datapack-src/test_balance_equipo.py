@@ -71,7 +71,7 @@ class BalanceTests(unittest.TestCase):
                     self.assertTrue(any(l.startswith('Vida:') for l in lines))
                     self.assertIn('Defensa: +'+re.search(r'def:(\d+)',raw)[1],lines)
                     self.assertGreaterEqual(c['minecraft:max_damage'],ARMOR_MIN)
-                modifier=read(f'item_modifier/upgrade/{path.stem}.json')[0]['components']
+                modifier=read(f'item_modifier/upgrade/{path.stem}.json')[0].get('components', {})
                 self.assertNotIn('minecraft:damage',modifier)
                 self.assertNotIn('minecraft:enchantments',modifier)
         self.assertGreater(count,180)
