@@ -136,6 +136,17 @@ rg flag -w astral_minas __global__ mob-spawning allow
 //paste -a
 /fill 9812 92 67 9824 92 74 polished_deepslate
 /fill 9812 93 67 9824 96 74 air
+# Ampliacion del pozo 19 (despues de pegar su mapa, antes de habilitar minas).
+execute in minecraft:astral_minas run forceload add 9297 77 9392 109
+# Esperar 1 segundo antes de los fill.
+execute in minecraft:astral_minas run fill 9297 36 77 9329 36 109 minecraft:bedrock
+execute in minecraft:astral_minas run fill 9297 37 77 9297 72 109 minecraft:bedrock
+execute in minecraft:astral_minas run fill 9329 37 77 9329 72 109 minecraft:bedrock
+execute in minecraft:astral_minas run fill 9298 37 77 9328 72 77 minecraft:bedrock
+execute in minecraft:astral_minas run fill 9298 37 109 9328 72 109 minecraft:bedrock
+execute in minecraft:astral_minas run fill 9298 37 78 9328 70 108 minecraft:air
+execute in minecraft:astral_minas run fill 9298 71 78 9328 72 108 minecraft:air
+execute in minecraft:astral_minas run forceload remove 9297 77 9392 109
 
 # 3) Subir build/mythicmobs/mobs/astral.yml (trae los aldeanos nuevos) y recargar:
 mm reload

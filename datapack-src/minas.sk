@@ -7,6 +7,7 @@
 
 on load:
     # CATALOGO
+    delete {-am.reset19}
     if {am.subir} is not set:
         set {am.subir} to "privado"
     loop "am_rank", "am_here", "am_blocks", "am_goal", "am_cost", "am_minutes", "am_regen_m", "am_regen_s", "am_segments", "am_subir" and "am_left":
@@ -67,8 +68,8 @@ function am_renacer_confirm(p: player):
     # Ventana con el diseno del dueno (ventana_renacer.py): botones dibujados en la fila 6, items invisibles encima.
     set {_n} to am_renac({_p})
     set {_inv} to chest inventory with 6 rows named am_renacer_titulo({_n})
-    set {_a} to {_n} * 10
-    set {_d} to {_a} + 10
+    set {_a} to round({_n} * 100 * @RENACER_BONUS@)
+    set {_d} to round(({_n} + 1) * 100 * @RENACER_BONUS@)
     loop 45, 46, 47 and 48:
         set slot loop-value of {_inv} to am_renacer_pieza("&a&lRenacer", ("&7Volves a Carbon I. Bloques y minutos a 0.", "&7Plata de minerales: &f+%{_a}%%% &7-> &6+%{_d}%%%", "&7Conservas inventario, oro y habilidades." and "&eClic para renacer."))
     loop 50, 51, 52 and 53:
@@ -182,14 +183,14 @@ command /minassubir [<text>]:
         set {_m} to {am.subir} ? "privado"
         send "&eSalida del pozo: &f%{_m}% &7(/minassubir publico|privado)" to sender
 
-# Dentro del pozo (coordenadas locales iguales en todos los mapas).
+# Dentro del pozo (limites locales por mina, incluidos taladros y minutos activos).
 function am_in_pit(loc: location, i: number) :: boolean:
     set {_x} to x-coordinate of {_loc} - ({_i} - 1) * @SPACING@
-    if {_x} is not between @PIT_X1@ and @PIT_X2E@:
+    if {_x} is not between {-am.pit::%{_i}%::x1} and {-am.pit::%{_i}%::x2} + 0.999:
         return false
-    if y-coordinate of {_loc} is not between @PIT_Y1@ and @PIT_Y2E@:
+    if y-coordinate of {_loc} is not between {-am.pit::%{_i}%::y1} and {-am.pit::%{_i}%::y2} + 0.999:
         return false
-    if z-coordinate of {_loc} is not between @PIT_Z1@ and @PIT_Z2E@:
+    if z-coordinate of {_loc} is not between {-am.pit::%{_i}%::z1} and {-am.pit::%{_i}%::z2} + 0.999:
         return false
     return true
 
@@ -304,7 +305,7 @@ function am_menu(p: player):
         set {_bonus} to round(100 * @RENACER_BONUS@ * {_n})
         if am_renacer_ready({_p}) is true:
             set {_after} to {_bonus} + 100 * @RENACER_BONUS@
-            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+10 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/@RENACER_MAX@" and "&eClic para confirmar."
+            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+15 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/@RENACER_MAX@" and "&eClic para confirmar."
         else if {_n} > 0:
             set slot 47 of {_inv} to nether star named "&6Minero Renacido" with lore "&7Bonus actual: +%{_bonus}% por ciento." and "&7Renacimientos: %{_n}%/@RENACER_MAX@"
     set slot 49 of {_inv} to barrier named "&bVolver al lobby" with lore "&7Te lleva al spawn del lobby."
@@ -983,9 +984,9 @@ every 1 second:
         if {-am.here::%{_id}%} is not {_i}:
             set {-am.here::%{_id}%} to {_i}
             am_score(loop-player, "am_here", {_i})
-        if y-coordinate of loop-player < @FALL_Y@:
+        if y-coordinate of loop-player < {-am.fall::%{_i}%}:
             teleport loop-player to am_spawn({_i})
-        if y-coordinate of loop-player < @PIT_Y1@ + 3:
+        if y-coordinate of loop-player < {-am.pit::%{_i}%::y1} + 3:
             if am_in_pit(location of loop-player, {_i}) is true:
                 if am_subir_enabled(loop-player) is true:
                     set {_avisar} to true
@@ -1053,11 +1054,17 @@ every 3 seconds:
 # ---------------------------------------------------------------- regeneracion
 #
 # Cada mina tiene dos moldes ya rellenos debajo del pozo (tapados por la isla). Regenerar es un
-# solo /clone del molde al pozo: no recorre bloques con Skript. Se turnan los dos moldes para que
+# /clone del molde al pozo (dos tandas en la 19): no recorre bloques con Skript. Se turnan los moldes para que
 # no salga siempre igual. Solo se regenera una mina con jugadores adentro (si esta vacia, sus
 # chunks ni estan cargados); al llegar alguien, si ya paso el tiempo se regenera en el momento.
 
 function am_reset(i: number):
+    if {_i} is 19:
+        if {-am.reset19} is true:
+            stop
+        set {-am.reset19} to true
+        execute console command "minecraft:execute in @DIM@ run forceload add 9298 78 9392 108"
+        wait 10 ticks
     set {_x} to ({_i} - 1) * @SPACING@
     loop all players in am_world():
         if am_id(location of loop-player) is {_i}:
@@ -1065,8 +1072,9 @@ function am_reset(i: number):
                 teleport loop-player to am_spawn({_i})
             send action bar "&a⛏ La mina se regeneró" to loop-player
     set {-am.mold::%{_i}%} to mod(({-am.mold::%{_i}%} ? 0) + 1, 2)
-    set {_y} to @MOLD_Y@ - {-am.mold::%{_i}%} * @MOLD_STEP@
-    execute console command "minecraft:execute in @DIM@ run clone %{_x} + @PIT_X1@% %{_y}% @PIT_Z1@ %{_x} + @PIT_X2@% %{_y} + @PIT_H@ - 1% @PIT_Z2@ %{_x} + @PIT_X1@% @PIT_Y1@ @PIT_Z1@ replace"
+@LARGE_RESET@
+        set {_y} to @MOLD_Y@ - {-am.mold::%{_i}%} * @MOLD_STEP@
+        execute console command "minecraft:execute in @DIM@ run clone %{_x} + @PIT_X1@% %{_y}% @PIT_Z1@ %{_x} + @PIT_X2@% %{_y} + @PIT_H@ - 1% @PIT_Z2@ %{_x} + @PIT_X1@% @PIT_Y1@ @PIT_Z1@ replace"
     set {_t} to now
     add @RESET_MIN@ minutes to {_t}
     set {-am.next::%{_i}%} to {_t}
@@ -1096,6 +1104,7 @@ every 5 seconds:
 
 # Rellena los dos moldes de una mina (solo al instalar o si cambian las mezclas).
 function am_build_mold(i: number, m: number):
+@LARGE_MOLD@
     set {_w} to am_world()
     set {_x0} to ({_i} - 1) * @SPACING@ + @PIT_X1@
     set {_y0} to @MOLD_Y@ - {_m} * @MOLD_STEP@

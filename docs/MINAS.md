@@ -1,5 +1,26 @@
 # Minas Astrales
 
+## Diamante III mas grande (27/11/2026)
+
+Ampliacion preparada, **sin desplegar**: solo mina 19, misma abertura de 31x31,
+ahora 56 bloques de profundidad. Pozo absoluto X 9298–9328, Y 37–92, Z 78–108:
+53.816 bloques (2,8 veces). Piso de bedrock Y 36; se prolongan las paredes de bedrock
+hasta el piso. No cambia la superficie, la plataforma, vendedores ni carteles.
+Las otras 19 minas conservan sus limites, mezclas, tiempos y progresion.
+
+`PIT_OVERRIDES` en `minas.py` y limites por mina en el Skript cubren protecciones,
+taladros, conteo, minutos activos, evacuacion y `/subir` (aviso ahora Y < 40 en la 19).
+Caida al vacio Y < 30 solo en la 19. Moldes de esa mina: X 9298–9328 y 9362–9392,
+ambos Y −20–35 / Z 78–108, sin superposicion; el viejo molde inferior queda sin uso.
+Cada reset ejecuta dos clones de 32.674 y 21.142 bloques, alternando molde.
+No cambia TAB, precios, metas ni horas requeridas. No requiere reiniciar.
+
+Entrega generada con `python minas.py`: [pasos de consola y respaldo WorldEdit](../build/deploy/mina-diamante3-27-11.md).
+Aplicar tambien esa ampliacion tras un pegado nuevo o una migracion del mapa comun,
+antes de reabrir la mina 19: el schematic historico conserva el piso antiguo.
+Requiere mantenimiento, inspeccion del recorte en vivo y prueba del dueno antes de abrir.
+La plantilla privada confirma bedrock en los bordes; no sustituye revisar el mapa actual.
+
 Todo sale de `datapack-src/minas.py` (números, precios, instalación, panel de TAB) y `datapack-src/minas.sk`
 (lógica). Correr `python minas.py` y `python lobby.py` desde `datapack-src/`.
 
@@ -15,7 +36,7 @@ catálogo (y no se pueden subir `.jar` a mano), así que se reescribió entera e
 | 7-12 | II · Carbón … Diamante | mena + 30 % bloque compacto | 1.700 → 4.500 | 2.500 → 60.000 |
 | 13 | II · Restos ancestrales | netherrack + 8 % restos | 5.500 | 120.000 |
 | 14-19 | III · Carbón … Diamante | solo bloques compactos | 7.000 → 20.000 | 250.000 → 700.000 |
-| 20 | III · Netherita | solo bloques de netherita | 500.000 | 25.000.000 + 25 h de minería activa en Diamante III |
+| 20 | III · Netherita | solo bloques de netherita | 500.000 | 25.000.000 + 4 h de minería activa en Diamante III |
 
 - Los bloques solo cuentan en **la mina más alta que abriste** (la que lleva a la siguiente). Se cuentan en memoria
   y se guardan cada 30 s y al salir (no se escribe el disco en cada bloque).

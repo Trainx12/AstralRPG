@@ -161,5 +161,6 @@
 /fill 9812 93 67 9824 96 74 air
 /execute if block 9810 72 78 bedrock
 /execute if block 9840 72 108 bedrock
+# Mina 19: aplicar build/deploy/mina-diamante3-27-11.md antes de reabrir (el mapa pegado tiene piso Y 72).
 # Habilitar el script actualizado y comprobar que cargue sin errores.
 # Ejecutar minasmoldes y esperar Moldes listos antes de reabrir el acceso.

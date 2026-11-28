@@ -19,9 +19,9 @@ class SalirDelPozo(unittest.TestCase):
 
     def test_aviso_solo_cerca_del_fondo(self):
         template = Path(minas.__file__).with_suffix('.sk').read_text(encoding='utf8')
-        self.assertIn('if y-coordinate of loop-player < @PIT_Y1@ + 3:', template)
+        self.assertIn('if y-coordinate of loop-player < {-am.pit::%{_i}%::y1} + 3:', template)
         text = minas.script()
-        threshold = f"if y-coordinate of loop-player < {minas.PIT['y1']} + 3:"
+        threshold = 'if y-coordinate of loop-player < {-am.pit::%{_i}%::y1} + 3:'
         notice = text.split(threshold, 1)[1].split('# Minutos de mineria activa', 1)[0]
         self.assertIn('if am_in_pit(location of loop-player, {_i}) is true:', notice)
         self.assertIn('if am_subir_enabled(loop-player) is true:', notice)

@@ -22,6 +22,32 @@ SPACING = 512                     # cada mina esta 512 bloques en X despues de l
 MAP = "astral-mina-hierro.schem"
 PASTE_X, PASTE_Z = 7, 2
 PIT = dict(x1=82, x2=112, y1=73, y2=92, z1=78, z2=108)  # Hierro I: X 1106..1136
+PIT_OVERRIDES = {19: dict(PIT, y1=37)}  # misma abertura; 31 x 56 x 31 = 53.816
+COMMAND_LIMIT = 32768
+
+
+def pit(i):
+    return dict(PIT_OVERRIDES.get(i, PIT))
+
+
+def mold_regions(i):
+    p = pit(i)
+    height = p['y2'] - p['y1'] + 1
+    # La segunda copia profunda va al este: no cabe debajo de la primera sobre Y -64.
+    return [dict(p, x1=p['x1'] + (i - 1) * SPACING + (64 * m if i == 19 else 0),
+                 x2=p['x2'] + (i - 1) * SPACING + (64 * m if i == 19 else 0),
+                 y1=MOLD_Y if i == 19 else MOLD_Y - m * MOLD_STEP,
+                 y2=(MOLD_Y if i == 19 else MOLD_Y - m * MOLD_STEP) + height - 1)
+            for m in range(2)]
+
+
+def slices(box):
+    """Tandas horizontales disjuntas, cada una dentro del limite vanilla."""
+    layer = (box['x2'] - box['x1'] + 1) * (box['z2'] - box['z1'] + 1)
+    step = COMMAND_LIMIT // layer
+    assert step > 0
+    return [dict(box, y1=y, y2=min(y + step - 1, box['y2']))
+            for y in range(box['y1'], box['y2'] + 1, step)]
 SPAWN = (89.5, 93, 70.5)          # plataforma junto al pozo
 VENDOR = (94.5, 93, 70.5, 0)      # aldeano de venta rapida, mirando al pozo
 TRAVEL = (84.5, 93, 70.5, 0)      # aldeano de viajes (lobby u otra mina), del otro lado de la plataforma
@@ -52,7 +78,7 @@ GOALS = [0, 400, 600, 800, 1000, 1300, 1700, 2200, 2700, 3200, 3700, 4500, 5500,
          7000, 8000, 9500, 12000, 15000, 20000, 500000]
 COSTS = [0, 80, 150, 300, 550, 1300, 2500, 4000, 7000, 13000, 25000, 60000, 120000,
          250000, 40000, 70000, 135000, 260000, 700000, 25000000]
-FINAL_MINUTES = 25 * 60
+FINAL_MINUTES = 4 * 60   # 26/11 (dueno): 4 h (antes 25 h)
 from economia import plata as _x, NETHERITA_APERTURA, NETHERITA_BLOQUE  # noqa: E402
 from economia import MINAS_SUBA, MINAS_FORTUNA, MINAS_COSTO_FACTOR  # noqa: E402
 COSTS = [_x(c) for c in COSTS[:-1]] + [NETHERITA_APERTURA]   # economia x100; Netherita III aparte
@@ -158,6 +184,9 @@ def config():
         lines.append(f'    set {{_t}} to "minecraft:{material}" parsed as item type')
         lines.append("    set {-am.copper::%{_t}%} to true")
     for i, (name, base, ore, chance, _map, desc, goal, cost) in enumerate(MINES, 1):
+        for key, v in pit(i).items():
+            lines.append(f"    set {{-am.pit::{i}::{key}}} to {v}")
+        lines.append(f"    set {{-am.fall::{i}}} to {30 if i == 19 else FALL_Y}")
         s = slot(i)
         lines += [f"    set {{-am.slot::{i}}} to {s}", f"    set {{-am.dest::{s}}} to {i}",
                   f'    set {{-am.name::{i}}} to "{name}"', f'    set {{-am.desc::{i}}} to "{desc}"',
@@ -206,8 +235,37 @@ def _lista(nums, union):
     return ", ".join(nums[:-1]) + f" {union} " + nums[-1]
 
 
-RENACER_BONUS = 0.10
+RENACER_BONUS = 0.15   # 26/11 (dueno): +15% por renacimiento (antes 10%)
 RENACER_MAX = 10
+
+
+def large_reset():
+    p = pit(19)
+    lines = ['    if {_i} is 19:']
+    for m, box in enumerate(mold_regions(19)):
+        lines.append(f'        if {{-am.mold::%{{_i}}%}} is {m}:')
+        for b in slices(box):
+            y = p['y1'] + b['y1'] - box['y1']
+            lines.append(f'            execute console command "minecraft:execute in @DIM@ run clone '
+                         f'{b["x1"]} {b["y1"]} {b["z1"]} {b["x2"]} {b["y2"]} {b["z2"]} '
+                         f'{18 * SPACING + p["x1"]} {y} {p["z1"]} replace"')
+    lines += ['        execute console command "minecraft:execute in @DIM@ run forceload remove 9298 78 9392 108"',
+              '        delete {-am.reset19}', '    else:']
+    return '\n'.join(lines)
+
+
+def large_mold():
+    lines = ['    if {_i} is 19:']
+    for m, box in enumerate(mold_regions(19)):
+        lines += [f'        if {{_m}} is {m}:',
+                  f'            execute console command "minecraft:execute in @DIM@ run forceload add {box["x1"]} 78 {box["x2"]} 108"',
+                  '            wait 10 ticks']
+        for b in slices(box):
+            lines.append(f'            execute console command "minecraft:execute in @DIM@ run fill '
+                         f'{b["x1"]} {b["y1"]} {b["z1"]} {b["x2"]} {b["y2"]} {b["z2"]} minecraft:diamond_block"')
+        lines += [f'            execute console command "minecraft:execute in @DIM@ run forceload remove {box["x1"]} 78 {box["x2"]} 108"']
+    return '\n'.join(lines + ['        stop'])
+
 
 def script(world=WORLD, dim=DIM):
     text = Path(__file__).with_suffix(".sk").read_text(encoding="utf-8")
@@ -223,6 +281,7 @@ def script(world=WORLD, dim=DIM):
         values[f"PIT_{key.upper()}"] = v
         if key.endswith("2"):
             values[f"PIT_{key.upper()}E"] = v + 0.999
+    values.update(LARGE_RESET=large_reset(), LARGE_MOLD=large_mold())
     for key in sorted(values, key=len, reverse=True):
         text = text.replace(f"@{key}@", str(values[key]))
     leftover = [w for w in text.split("@")[1::2] if w.isupper()]
@@ -369,6 +428,10 @@ def install_commands():
               "//paste -a",
               f"/fill {x+84} 92 67 {x+96} 92 74 polished_deepslate",
               f"/fill {x+84} 93 67 {x+96} 96 74 air"]
+    c += ["# Ampliacion del pozo 19 (despues de pegar su mapa, antes de habilitar minas).",
+          f"execute in {DIM} run forceload add 9297 77 9392 109",
+          "# Esperar 1 segundo antes de los fill."] + diamond3_excavation() + [
+          f"execute in {DIM} run forceload remove 9297 77 9392 109"]
     c += ["",
           "# 3) Subir build/mythicmobs/mobs/astral.yml (trae los aldeanos nuevos) y recargar:",
           "mm reload",
@@ -420,7 +483,8 @@ def migration_commands():
             f"/execute if block {x + PIT['x1']} 72 {PIT['z1']} bedrock",
             f"/execute if block {x + PIT['x2']} 72 {PIT['z2']} bedrock",
         ]
-    commands += ["# Habilitar el script actualizado y comprobar que cargue sin errores.",
+    commands += ["# Mina 19: aplicar build/deploy/mina-diamante3-27-11.md antes de reabrir (el mapa pegado tiene piso Y 72).",
+                 "# Habilitar el script actualizado y comprobar que cargue sin errores.",
                  "# Ejecutar minasmoldes y esperar Moldes listos antes de reabrir el acceso."]
     return "\n".join(commands) + "\n"
 
@@ -455,12 +519,122 @@ def sign_commands():
     return "\n".join(commands) + "\n"
 
 
+def diamond3_excavation():
+    commands = [
+        f'execute in {DIM} run fill 9297 36 77 9329 36 109 minecraft:bedrock',
+        f'execute in {DIM} run fill 9297 37 77 9297 72 109 minecraft:bedrock',
+        f'execute in {DIM} run fill 9329 37 77 9329 72 109 minecraft:bedrock',
+        f'execute in {DIM} run fill 9298 37 77 9328 72 77 minecraft:bedrock',
+        f'execute in {DIM} run fill 9298 37 109 9328 72 109 minecraft:bedrock',
+    ]
+    for b in slices(dict(pit(19), x1=9298, x2=9328, y2=72)):
+        commands.append(f'execute in {DIM} run fill {b["x1"]} {b["y1"]} {b["z1"]} '
+                        f'{b["x2"]} {b["y2"]} {b["z2"]} minecraft:air')
+    return commands
+
+
+def diamond3_deploy():
+    """Entrega incremental; nunca pega mapas ni instala otras tareas."""
+    commands = [
+        'execute in minecraft:astral_minas run minecraft:tp ByTrainx 9305.5 93 70.5',
+        'sudo ByTrainx /pos1 9297,-45,77',
+        'sudo ByTrainx /pos2 9392,92,109',
+        'sudo ByTrainx /copy',
+        'sudo ByTrainx /schem save mina-diamante3-antes-27-11',
+        'save-all flush',
+        'execute in minecraft:astral_minas run minecraft:tp ByTrainx 89.5 93 70.5',
+    ]
+    work = [
+        'skript unload astral_minas',
+        f'execute in {DIM} run forceload add 9297 77 9392 109',
+    ] + diamond3_excavation()
+    work += ['skript reload astral_minas', 'minasmoldes 19']
+    finish = ['minasreset 19', 'save-all flush',
+              f'execute in {DIM} run forceload remove 9297 77 9392 109']
+    return '''# Diamante III mas grande — 27/11/2026
+
+Generado por `datapack-src/minas.py`. Estado: **pendiente de despliegue**.
+Servidor vigente: Empower (Aternos es copia historica). No subir mundos ni schematics del repo.
+
+## Archivo a instalar
+
+`build/minas/Skript/scripts/astral_minas.sk` -> `plugins/Skript/scripts/astral_minas.sk`.
+No requiere TAB, datapack, resource pack, JAR nuevo, apagado ni reinicio: solo recarga del Skript.
+El archivo local conserva cambios previos (4 h y renacer +15%) que no forman parte del commit
+de esta tarea. La version del commit aislado conserva los valores de su base Git (25 h y +10%).
+Claude debe comparar con el script EN VIVO y usar el archivo local acumulado solo si esos cambios
+previos corresponden al servidor; no instalar el archivo del commit aislado sobre un servidor de 4 h/+15%.
+
+## Forma y limites
+
+Solo mina 19: X 9298..9328, Y 37..92, Z 78..108, 53.816 bloques (2,8x).
+Misma abertura 31x31 y mismo borde superior; piso de bedrock Y 36, paredes nuevas de bedrock
+Y 37..72, continuando las originales. No toca superficie, vendedores ni carteles.
+Moldes: X 9298..9328 y X 9362..9392, ambos Y -20..35 / Z 78..108.
+No se superponen; segundo molde al este para respetar el minimo Y -64 del mundo.
+El molde antiguo Y -45..-26 se deja enterrado sin uso. Caida al vacio: Y < 30 solo en la 19.
+Clone/fill por tandas de 32.674 y 21.142 bloques, sin subir gamerules.
+
+## 1. Mantenimiento y respaldo
+
+Cerrar temporalmente el acceso al servidor para otros jugadores y evacuar las minas.
+Solo ByTrainx conectado, OP y creativo, para la copia WorldEdit. Los comandos siguientes son
+DE CONSOLA (sin slash inicial; sudo envia /pos1 etc. a WorldEdit como //pos1).
+Guardar antes una copia del script en vivo y de `plugins/Skript/variables.csv` fuera del repo.
+No continuar si falla el respaldo o si quedan jugadores: al descargar el script se retira su proteccion.
+El respaldo WorldEdit incluye todo el volumen que se modifica (pozo, paredes y ambos moldes).
+El schematic es privado: descargarlo del panel y conservarlo fuera de Git.
+
+```text
+''' + '\n'.join(commands) + '''
+```
+
+Confirmar en consola que WorldEdit guardo `plugins/WorldEdit/schematics/mina-diamante3-antes-27-11.schem`.
+Antes de cavar, inspeccionar ese recorte EN VIVO: la plantilla privada local confirma bedrock en piso
+y paredes, pero no demuestra que no hubo construcciones nuevas desde esa copia.
+
+## 2. Instalar y ampliar
+
+Subir el script indicado, manteniendo mantenimiento. Ejecutar uno por uno, esperar cada respuesta.
+Tras forceload esperar al menos 1 segundo antes del primer fill.
+
+```text
+''' + '\n'.join(work) + '''
+```
+
+Detenerse si hay errores de carga, fill o clone. Esperar **Moldes listos** antes de seguir.
+La mina 19 tiene dos clones por reset; el resto conserva uno.
+
+```text
+''' + '\n'.join(finish) + '''
+```
+
+Esperar la regeneracion (incluye 10 ticks para cargar chunks). Verificar en consola dos clones
+exitosos (32.674 y 21.142 bloques) y ausencia de errores. Repetir `minasreset 19` para probar ambos moldes.
+Con ByTrainx: bajar hasta Y 37, picar a mano y con taladro 4x4 cerca de piso/paredes,
+confirmar conteo y minutos activos, /subir si esta habilitado y evacuacion al regenerar.
+Comprobar vendedor/plataforma/carteles y una mina distinta (limite viejo Y 73).
+Mantener cerrado a otros hasta la prueba y OK del dueno; despues restablecer el acceso anterior.
+Anuncio pendiente al quedar publico: "Diamante III ahora tiene 2,8 veces mas bloques para minar."
+
+## Recuperacion
+
+Si falla, mantener mantenimiento, descargar el Skript, restaurar el script anterior y usar la copia
+privada con WorldEdit (`sudo ByTrainx /schem load mina-diamante3-antes-27-11.schem`,
+`sudo ByTrainx /paste -o`, desde consola con ByTrainx OP). Pegar con aire, sin -a ni entidades.
+Restaurar solo el recorte, nunca un mundo entero. Recargar el script anterior; volver a verificar
+antes de reabrir. Si hiciera falta recuperar region de un respaldo del panel, detener el servidor
+y coordinar esa recuperacion puntual; no sobreescribir regiones mientras el mundo esta cargado.
+'''
+
+
 def generate():
     from lobby import TAB_SECTIONS
     outputs = {OUT / "Skript/scripts/astral_minas.sk": script(),
                OUT / "instalacion.txt": install_commands(),
                OUT / "reemplazar-mapas.txt": migration_commands(),
                OUT / "carteles.txt": sign_commands(),
+               ROOT / "build/deploy/mina-diamante3-27-11.md": diamond3_deploy(),
                ROOT / "build/lobby/TAB/secciones-config.yml": TAB_SECTIONS}
     for path, content in outputs.items():
         path.parent.mkdir(parents=True, exist_ok=True)

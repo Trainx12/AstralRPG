@@ -7,7 +7,7 @@
 
 on load:
     set {-am.count} to 20
-    set {-am.finalMinutes} to 1500
+    set {-am.finalMinutes} to 240
     delete {-am.copper::*}
     set {_t} to "minecraft:copper_block" parsed as item type
     set {-am.copper::%{_t}%} to true
@@ -25,6 +25,13 @@ on load:
     set {-am.copper::%{_t}%} to true
     set {_t} to "minecraft:waxed_oxidized_copper" parsed as item type
     set {-am.copper::%{_t}%} to true
+    set {-am.pit::1::x1} to 82
+    set {-am.pit::1::x2} to 112
+    set {-am.pit::1::y1} to 73
+    set {-am.pit::1::y2} to 92
+    set {-am.pit::1::z1} to 78
+    set {-am.pit::1::z2} to 108
+    set {-am.fall::1} to 66
     set {-am.slot::1} to 10
     set {-am.dest::10} to 1
     set {-am.name::1} to "I · Carbón"
@@ -40,6 +47,13 @@ on load:
     set {-am.value::1} to 21.0
     set {-am.mult::1} to 1
     set {-am.valuev::1} to 21.0
+    set {-am.pit::2::x1} to 82
+    set {-am.pit::2::x2} to 112
+    set {-am.pit::2::y1} to 73
+    set {-am.pit::2::y2} to 92
+    set {-am.pit::2::z1} to 78
+    set {-am.pit::2::z2} to 108
+    set {-am.fall::2} to 66
     set {-am.slot::2} to 11
     set {-am.dest::11} to 2
     set {-am.name::2} to "I · Cobre"
@@ -55,6 +69,13 @@ on load:
     set {-am.value::2} to 27.05
     set {-am.mult::2} to 1
     set {-am.valuev::2} to 27.05
+    set {-am.pit::3::x1} to 82
+    set {-am.pit::3::x2} to 112
+    set {-am.pit::3::y1} to 73
+    set {-am.pit::3::y2} to 92
+    set {-am.pit::3::z1} to 78
+    set {-am.pit::3::z2} to 108
+    set {-am.fall::3} to 66
     set {-am.slot::3} to 12
     set {-am.dest::12} to 3
     set {-am.name::3} to "I · Hierro"
@@ -70,6 +91,13 @@ on load:
     set {-am.value::3} to 40.8
     set {-am.mult::3} to 1
     set {-am.valuev::3} to 40.8
+    set {-am.pit::4::x1} to 82
+    set {-am.pit::4::x2} to 112
+    set {-am.pit::4::y1} to 73
+    set {-am.pit::4::y2} to 92
+    set {-am.pit::4::z1} to 78
+    set {-am.pit::4::z2} to 108
+    set {-am.fall::4} to 66
     set {-am.slot::4} to 13
     set {-am.dest::13} to 4
     set {-am.name::4} to "I · Oro"
@@ -85,6 +113,13 @@ on load:
     set {-am.value::4} to 62.8
     set {-am.mult::4} to 1
     set {-am.valuev::4} to 62.8
+    set {-am.pit::5::x1} to 82
+    set {-am.pit::5::x2} to 112
+    set {-am.pit::5::y1} to 73
+    set {-am.pit::5::y2} to 92
+    set {-am.pit::5::z1} to 78
+    set {-am.pit::5::z2} to 108
+    set {-am.fall::5} to 66
     set {-am.slot::5} to 14
     set {-am.dest::14} to 5
     set {-am.name::5} to "I · Esmeralda"
@@ -100,6 +135,13 @@ on load:
     set {-am.value::5} to 117.8
     set {-am.mult::5} to 1
     set {-am.valuev::5} to 117.8
+    set {-am.pit::6::x1} to 82
+    set {-am.pit::6::x2} to 112
+    set {-am.pit::6::y1} to 73
+    set {-am.pit::6::y2} to 92
+    set {-am.pit::6::z1} to 78
+    set {-am.pit::6::z2} to 108
+    set {-am.fall::6} to 66
     set {-am.slot::6} to 15
     set {-am.dest::15} to 6
     set {-am.name::6} to "I · Diamante"
@@ -115,6 +157,13 @@ on load:
     set {-am.value::6} to 183.8
     set {-am.mult::6} to 1
     set {-am.valuev::6} to 183.8
+    set {-am.pit::7::x1} to 82
+    set {-am.pit::7::x2} to 112
+    set {-am.pit::7::y1} to 73
+    set {-am.pit::7::y2} to 92
+    set {-am.pit::7::z1} to 78
+    set {-am.pit::7::z2} to 108
+    set {-am.fall::7} to 66
     set {-am.slot::7} to 19
     set {-am.dest::19} to 7
     set {-am.name::7} to "II · Carbón"
@@ -130,6 +179,13 @@ on load:
     set {-am.value::7} to 942.0
     set {-am.mult::7} to 0.4182
     set {-am.valuev::7} to 222.0
+    set {-am.pit::8::x1} to 82
+    set {-am.pit::8::x2} to 112
+    set {-am.pit::8::y1} to 73
+    set {-am.pit::8::y2} to 92
+    set {-am.pit::8::z1} to 78
+    set {-am.pit::8::z2} to 108
+    set {-am.fall::8} to 66
     set {-am.slot::8} to 20
     set {-am.dest::20} to 8
     set {-am.name::8} to "II · Cobre"
@@ -145,6 +201,13 @@ on load:
     set {-am.value::8} to 1006.25
     set {-am.mult::8} to 0.4038
     set {-am.valuev::8} to 331.25
+    set {-am.pit::9::x1} to 82
+    set {-am.pit::9::x2} to 112
+    set {-am.pit::9::y1} to 73
+    set {-am.pit::9::y2} to 92
+    set {-am.pit::9::z1} to 78
+    set {-am.pit::9::z2} to 108
+    set {-am.fall::9} to 66
     set {-am.slot::9} to 21
     set {-am.dest::21} to 9
     set {-am.name::9} to "II · Hierro"
@@ -160,6 +223,13 @@ on load:
     set {-am.value::9} to 1095.0
     set {-am.mult::9} to 0.3751
     set {-am.valuev::9} to 525.0
+    set {-am.pit::10::x1} to 82
+    set {-am.pit::10::x2} to 112
+    set {-am.pit::10::y1} to 73
+    set {-am.pit::10::y2} to 92
+    set {-am.pit::10::z1} to 78
+    set {-am.pit::10::z2} to 108
+    set {-am.fall::10} to 66
     set {-am.slot::10} to 22
     set {-am.dest::22} to 10
     set {-am.name::10} to "II · Oro"
@@ -175,6 +245,13 @@ on load:
     set {-am.value::10} to 1210.0
     set {-am.mult::10} to 0.3394
     set {-am.valuev::10} to 835.0
+    set {-am.pit::11::x1} to 82
+    set {-am.pit::11::x2} to 112
+    set {-am.pit::11::y1} to 73
+    set {-am.pit::11::y2} to 92
+    set {-am.pit::11::z1} to 78
+    set {-am.pit::11::z2} to 108
+    set {-am.fall::11} to 66
     set {-am.slot::11} to 23
     set {-am.dest::23} to 11
     set {-am.name::11} to "II · Esmeralda"
@@ -190,6 +267,13 @@ on load:
     set {-am.value::11} to 1430.0
     set {-am.mult::11} to 0.2735
     set {-am.valuev::11} to 1700.0
+    set {-am.pit::12::x1} to 82
+    set {-am.pit::12::x2} to 112
+    set {-am.pit::12::y1} to 73
+    set {-am.pit::12::y2} to 92
+    set {-am.pit::12::z1} to 78
+    set {-am.pit::12::z2} to 108
+    set {-am.fall::12} to 66
     set {-am.slot::12} to 24
     set {-am.dest::24} to 12
     set {-am.name::12} to "II · Diamante"
@@ -205,6 +289,13 @@ on load:
     set {-am.value::12} to 1700.0
     set {-am.mult::12} to 0.2243
     set {-am.valuev::12} to 2720.0
+    set {-am.pit::13::x1} to 82
+    set {-am.pit::13::x2} to 112
+    set {-am.pit::13::y1} to 73
+    set {-am.pit::13::y2} to 92
+    set {-am.pit::13::z1} to 78
+    set {-am.pit::13::z2} to 108
+    set {-am.fall::13} to 66
     set {-am.slot::13} to 25
     set {-am.dest::25} to 13
     set {-am.name::13} to "II · Restos ancestrales"
@@ -220,6 +311,13 @@ on load:
     set {-am.value::13} to 2498.4
     set {-am.mult::13} to 0.2237
     set {-am.valuev::13} to 4818.4
+    set {-am.pit::14::x1} to 82
+    set {-am.pit::14::x2} to 112
+    set {-am.pit::14::y1} to 73
+    set {-am.pit::14::y2} to 92
+    set {-am.pit::14::z1} to 78
+    set {-am.pit::14::z2} to 108
+    set {-am.fall::14} to 66
     set {-am.slot::14} to 28
     set {-am.dest::28} to 14
     set {-am.name::14} to "III · Carbón"
@@ -235,6 +333,13 @@ on load:
     set {-am.value::14} to 3000.0
     set {-am.mult::14} to 0.1957
     set {-am.valuev::14} to 600.0
+    set {-am.pit::15::x1} to 82
+    set {-am.pit::15::x2} to 112
+    set {-am.pit::15::y1} to 73
+    set {-am.pit::15::y2} to 92
+    set {-am.pit::15::z1} to 78
+    set {-am.pit::15::z2} to 108
+    set {-am.fall::15} to 66
     set {-am.slot::15} to 29
     set {-am.dest::29} to 15
     set {-am.name::15} to "III · Cobre"
@@ -250,6 +355,13 @@ on load:
     set {-am.value::15} to 3150.0
     set {-am.mult::15} to 0.1959
     set {-am.valuev::15} to 900.0
+    set {-am.pit::16::x1} to 82
+    set {-am.pit::16::x2} to 112
+    set {-am.pit::16::y1} to 73
+    set {-am.pit::16::y2} to 92
+    set {-am.pit::16::z1} to 78
+    set {-am.pit::16::z2} to 108
+    set {-am.fall::16} to 66
     set {-am.slot::16} to 30
     set {-am.dest::30} to 16
     set {-am.name::16} to "III · Hierro"
@@ -265,6 +377,13 @@ on load:
     set {-am.value::16} to 3300.0
     set {-am.mult::16} to 0.1964
     set {-am.valuev::16} to 1400.0
+    set {-am.pit::17::x1} to 82
+    set {-am.pit::17::x2} to 112
+    set {-am.pit::17::y1} to 73
+    set {-am.pit::17::y2} to 92
+    set {-am.pit::17::z1} to 78
+    set {-am.pit::17::z2} to 108
+    set {-am.fall::17} to 66
     set {-am.slot::17} to 31
     set {-am.dest::31} to 17
     set {-am.name::17} to "III · Oro"
@@ -280,6 +399,13 @@ on load:
     set {-am.value::17} to 3450.0
     set {-am.mult::17} to 0.1974
     set {-am.valuev::17} to 2200.0
+    set {-am.pit::18::x1} to 82
+    set {-am.pit::18::x2} to 112
+    set {-am.pit::18::y1} to 73
+    set {-am.pit::18::y2} to 92
+    set {-am.pit::18::z1} to 78
+    set {-am.pit::18::z2} to 108
+    set {-am.fall::18} to 66
     set {-am.slot::18} to 32
     set {-am.dest::32} to 18
     set {-am.name::18} to "III · Esmeralda"
@@ -295,6 +421,13 @@ on load:
     set {-am.value::18} to 3600.0
     set {-am.mult::18} to 0.1989
     set {-am.valuev::18} to 4500.0
+    set {-am.pit::19::x1} to 82
+    set {-am.pit::19::x2} to 112
+    set {-am.pit::19::y1} to 37
+    set {-am.pit::19::y2} to 92
+    set {-am.pit::19::z1} to 78
+    set {-am.pit::19::z2} to 108
+    set {-am.fall::19} to 30
     set {-am.slot::19} to 33
     set {-am.dest::33} to 19
     set {-am.name::19} to "III · Diamante"
@@ -310,6 +443,13 @@ on load:
     set {-am.value::19} to 3800.0
     set {-am.mult::19} to 0.1979
     set {-am.valuev::19} to 7200.0
+    set {-am.pit::20::x1} to 82
+    set {-am.pit::20::x2} to 112
+    set {-am.pit::20::y1} to 73
+    set {-am.pit::20::y2} to 92
+    set {-am.pit::20::z1} to 78
+    set {-am.pit::20::z2} to 108
+    set {-am.fall::20} to 66
     set {-am.slot::20} to 34
     set {-am.dest::34} to 20
     set {-am.name::20} to "III · Netherita"
@@ -929,6 +1069,7 @@ on load:
     set {-am.off::5::wr3::13} to vector(0, -2, -2)
     set {-am.off::5::wr3::14} to vector(0, -1, -2)
     set {-am.off::5::wr3::15} to vector(0, 0, -2)
+    delete {-am.reset19}
     if {am.subir} is not set:
         set {am.subir} to "privado"
     loop "am_rank", "am_here", "am_blocks", "am_goal", "am_cost", "am_minutes", "am_regen_m", "am_regen_s", "am_segments", "am_subir" and "am_left":
@@ -989,8 +1130,8 @@ function am_renacer_confirm(p: player):
     # Ventana con el diseno del dueno (ventana_renacer.py): botones dibujados en la fila 6, items invisibles encima.
     set {_n} to am_renac({_p})
     set {_inv} to chest inventory with 6 rows named am_renacer_titulo({_n})
-    set {_a} to {_n} * 10
-    set {_d} to {_a} + 10
+    set {_a} to round({_n} * 100 * 0.15)
+    set {_d} to round(({_n} + 1) * 100 * 0.15)
     loop 45, 46, 47 and 48:
         set slot loop-value of {_inv} to am_renacer_pieza("&a&lRenacer", ("&7Volves a Carbon I. Bloques y minutos a 0.", "&7Plata de minerales: &f+%{_a}%%% &7-> &6+%{_d}%%%", "&7Conservas inventario, oro y habilidades." and "&eClic para renacer."))
     loop 50, 51, 52 and 53:
@@ -1018,13 +1159,13 @@ function am_renacer_titulo(n: number) :: text:
     if {_n} is 5:
         return "&f"
     if {_n} is 6:
-        return "&f"
+        return "&f"
     if {_n} is 7:
-        return "&f"
+        return "&f"
     if {_n} is 8:
-        return "&f"
+        return "&f"
     if {_n} is 9:
-        return "&f"
+        return "&f"
     return "&6Renacer en las Minas"
 
 function am_renacer_do(p: player):
@@ -1123,14 +1264,14 @@ command /minassubir [<text>]:
         set {_m} to {am.subir} ? "privado"
         send "&eSalida del pozo: &f%{_m}% &7(/minassubir publico|privado)" to sender
 
-# Dentro del pozo (coordenadas locales iguales en todos los mapas).
+# Dentro del pozo (limites locales por mina, incluidos taladros y minutos activos).
 function am_in_pit(loc: location, i: number) :: boolean:
     set {_x} to x-coordinate of {_loc} - ({_i} - 1) * 512
-    if {_x} is not between 82 and 112.999:
+    if {_x} is not between {-am.pit::%{_i}%::x1} and {-am.pit::%{_i}%::x2} + 0.999:
         return false
-    if y-coordinate of {_loc} is not between 73 and 92.999:
+    if y-coordinate of {_loc} is not between {-am.pit::%{_i}%::y1} and {-am.pit::%{_i}%::y2} + 0.999:
         return false
-    if z-coordinate of {_loc} is not between 78 and 108.999:
+    if z-coordinate of {_loc} is not between {-am.pit::%{_i}%::z1} and {-am.pit::%{_i}%::z2} + 0.999:
         return false
     return true
 
@@ -1242,10 +1383,10 @@ function am_menu(p: player):
         set item model of slot {_slot} of {_inv} to "astral:viajes/mine_%{_i}%_%{_state}%"
     if am_renacer_enabled({_p}) is true:
         set {_n} to am_renac({_p})
-        set {_bonus} to round(100 * 0.1 * {_n})
+        set {_bonus} to round(100 * 0.15 * {_n})
         if am_renacer_ready({_p}) is true:
-            set {_after} to {_bonus} + 100 * 0.1
-            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+10 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/10" and "&eClic para confirmar."
+            set {_after} to {_bonus} + 100 * 0.15
+            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+15 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/10" and "&eClic para confirmar."
         else if {_n} > 0:
             set slot 47 of {_inv} to nether star named "&6Minero Renacido" with lore "&7Bonus actual: +%{_bonus}% por ciento." and "&7Renacimientos: %{_n}%/10"
     set slot 49 of {_inv} to barrier named "&bVolver al lobby" with lore "&7Te lleva al spawn del lobby."
@@ -1328,7 +1469,7 @@ function am_sell_value(p: player, sell: boolean) :: number:
     if name of world of {_p} is "astral_minas":
         set {_total} to {_total} * am_mult({_p})
         if am_renacer_enabled({_p}) is true:
-            set {_total} to {_total} * (1 + 0.1 * am_renac({_p}))
+            set {_total} to {_total} * (1 + 0.15 * am_renac({_p}))
     return round({_total} * 100) / 100
 
 function am_sale_menu(p: player):
@@ -1924,9 +2065,9 @@ every 1 second:
         if {-am.here::%{_id}%} is not {_i}:
             set {-am.here::%{_id}%} to {_i}
             am_score(loop-player, "am_here", {_i})
-        if y-coordinate of loop-player < 66:
+        if y-coordinate of loop-player < {-am.fall::%{_i}%}:
             teleport loop-player to am_spawn({_i})
-        if y-coordinate of loop-player < 73 + 3:
+        if y-coordinate of loop-player < {-am.pit::%{_i}%::y1} + 3:
             if am_in_pit(location of loop-player, {_i}) is true:
                 if am_subir_enabled(loop-player) is true:
                     set {_avisar} to true
@@ -1994,11 +2135,17 @@ every 3 seconds:
 # ---------------------------------------------------------------- regeneracion
 #
 # Cada mina tiene dos moldes ya rellenos debajo del pozo (tapados por la isla). Regenerar es un
-# solo /clone del molde al pozo: no recorre bloques con Skript. Se turnan los dos moldes para que
+# /clone del molde al pozo (dos tandas en la 19): no recorre bloques con Skript. Se turnan los moldes para que
 # no salga siempre igual. Solo se regenera una mina con jugadores adentro (si esta vacia, sus
 # chunks ni estan cargados); al llegar alguien, si ya paso el tiempo se regenera en el momento.
 
 function am_reset(i: number):
+    if {_i} is 19:
+        if {-am.reset19} is true:
+            stop
+        set {-am.reset19} to true
+        execute console command "minecraft:execute in minecraft:astral_minas run forceload add 9298 78 9392 108"
+        wait 10 ticks
     set {_x} to ({_i} - 1) * 512
     loop all players in am_world():
         if am_id(location of loop-player) is {_i}:
@@ -2006,8 +2153,18 @@ function am_reset(i: number):
                 teleport loop-player to am_spawn({_i})
             send action bar "&a⛏ La mina se regeneró" to loop-player
     set {-am.mold::%{_i}%} to mod(({-am.mold::%{_i}%} ? 0) + 1, 2)
-    set {_y} to -20 - {-am.mold::%{_i}%} * 25
-    execute console command "minecraft:execute in minecraft:astral_minas run clone %{_x} + 82% %{_y}% 78 %{_x} + 112% %{_y} + 20 - 1% 108 %{_x} + 82% 73 78 replace"
+    if {_i} is 19:
+        if {-am.mold::%{_i}%} is 0:
+            execute console command "minecraft:execute in minecraft:astral_minas run clone 9298 -20 78 9328 13 108 9298 37 78 replace"
+            execute console command "minecraft:execute in minecraft:astral_minas run clone 9298 14 78 9328 35 108 9298 71 78 replace"
+        if {-am.mold::%{_i}%} is 1:
+            execute console command "minecraft:execute in minecraft:astral_minas run clone 9362 -20 78 9392 13 108 9298 37 78 replace"
+            execute console command "minecraft:execute in minecraft:astral_minas run clone 9362 14 78 9392 35 108 9298 71 78 replace"
+        execute console command "minecraft:execute in minecraft:astral_minas run forceload remove 9298 78 9392 108"
+        delete {-am.reset19}
+    else:
+        set {_y} to -20 - {-am.mold::%{_i}%} * 25
+        execute console command "minecraft:execute in minecraft:astral_minas run clone %{_x} + 82% %{_y}% 78 %{_x} + 112% %{_y} + 20 - 1% 108 %{_x} + 82% 73 78 replace"
     set {_t} to now
     add 9 minutes to {_t}
     set {-am.next::%{_i}%} to {_t}
@@ -2037,6 +2194,20 @@ every 5 seconds:
 
 # Rellena los dos moldes de una mina (solo al instalar o si cambian las mezclas).
 function am_build_mold(i: number, m: number):
+    if {_i} is 19:
+        if {_m} is 0:
+            execute console command "minecraft:execute in minecraft:astral_minas run forceload add 9298 78 9328 108"
+            wait 10 ticks
+            execute console command "minecraft:execute in minecraft:astral_minas run fill 9298 -20 78 9328 13 108 minecraft:diamond_block"
+            execute console command "minecraft:execute in minecraft:astral_minas run fill 9298 14 78 9328 35 108 minecraft:diamond_block"
+            execute console command "minecraft:execute in minecraft:astral_minas run forceload remove 9298 78 9328 108"
+        if {_m} is 1:
+            execute console command "minecraft:execute in minecraft:astral_minas run forceload add 9362 78 9392 108"
+            wait 10 ticks
+            execute console command "minecraft:execute in minecraft:astral_minas run fill 9362 -20 78 9392 13 108 minecraft:diamond_block"
+            execute console command "minecraft:execute in minecraft:astral_minas run fill 9362 14 78 9392 35 108 minecraft:diamond_block"
+            execute console command "minecraft:execute in minecraft:astral_minas run forceload remove 9362 78 9392 108"
+        stop
     set {_w} to am_world()
     set {_x0} to ({_i} - 1) * 512 + 82
     set {_y0} to -20 - {_m} * 25
