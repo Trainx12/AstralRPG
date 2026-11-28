@@ -55,6 +55,15 @@ def prepare(installed, output):
     files['plugins/update/AstralProgression.jar'] = plugin
 
     output.mkdir(parents=True, exist_ok=True)
+    # La reconciliacion de Combat habia conservado la funcion anterior del taladro.
+    # Aplicar el filtro de roca sobre el datapack realmente instalado, una sola funcion.
+    from deploy_gacha_cavernas_28_11 import patch_datapack, MINE
+    datapack = 'world/datapacks/AstralRPG-Items.zip'
+    patch_datapack(installed / datapack, output / datapack)
+    with zipfile.ZipFile(installed / datapack) as oldzip, zipfile.ZipFile(output / datapack) as newzip:
+        assert oldzip.namelist() == newzip.namelist()
+        assert [n for n in oldzip.namelist() if oldzip.read(n) != newzip.read(n)] == [MINE]
+    files[datapack] = (output / datapack).read_bytes()
     manifest = {}
     for name, data in files.items():
         dest = output / name

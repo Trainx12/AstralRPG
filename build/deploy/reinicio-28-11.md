@@ -19,6 +19,8 @@ No instalar los builds acumulados antiguos de Items/Decor ni sobrescribir recurs
 - MythicMobs: solo cinco modificadores ancestrales pasan de 4 a 0.6666666666666667
   (`add_multiplied_total`); conserva byte por byte el resto del YAML instalado.
 - Guia: tres menus y registro aditivo de g_guia_drops en la configuracion vigente.
+- Cavernas: se recupera el filtro de roca del taladro que faltaba tras la reconciliacion
+  de Combat. Se cambia una funcion del datapack instalado, conservando las otras 18.637 entradas.
 - Mochilas: parche 1.0.0-astral.1 ya preparado en plugins/update, verificado por SHA-256.
 
 Generadores:
