@@ -47,7 +47,12 @@ Consola: DeluxeMenus successfully reloaded (835 menus), CrazyCrates confirma Con
 Cartel actualizado en lobby 211.5 102.55 191.5; consola confirma Modified entity data of Text Display.
 Hay avisos previos de No entity was found y opcion data de teststone; no son causados por este parche.
 
-Gacha activo. Cavernas subido, pendiente de cargar con el reinicio diario de las 05:00; no se reinicio manualmente.
+Gacha activo. La reconciliacion posterior de Combat habia conservado la funcion antigua del taladro.
+El 28/11 se repuso el filtro sobre el datapack vigente y se verifico su descarga por SHA-256:
+eef61ce6b96fcc703daaff54fc268fa43ebb42c250a6dbecb66bfa5eafb216ea.
+Solo cambia tool/mine.mcfunction; las otras 18.637 entradas quedan identicas.
+Cargado en el reinicio autorizado, completado a las 19:00:22 Argentina.
+Registro de arranque sin entradas ERROR. Detalle: build/deploy/reinicio-28-11.md.
 No se verifico aun la huella mediante una descarga posterior (el navegador no completo esa segunda descarga).
 Prueba con jugador y anuncio de Cavernas al cargar: pendientes.
 

@@ -1,0 +1,9 @@
+{
+  "plugins/MythicMobs/mobs/astral.yml": "6d1912044c00c0f41201b6f2ec9cd404b0022160e50f7834dfc986f8bce2720a",
+  "plugins/DeluxeMenus/config.yml": "c73f9877b99e2b41d8b1671b4beffdf7db27ecfb45499a13f32ca7214292bcd2",
+  "plugins/DeluxeMenus/gui_menus/g_atlas_seccion_materiales.yml": "11c08393aa7fb540087668ae93def29fd2eb51814f776f78b58828c565c0c939",
+  "plugins/DeluxeMenus/gui_menus/g_guia_materiales.yml": "04f22e7e64b0bf12ef14fb8dc31e39663a48c36c0488213e0741e22a08c81ee8",
+  "plugins/DeluxeMenus/gui_menus/g_guia_drops.yml": "af7abf60cbcf1f614d1c7f4fc3e4d5bcd285a85c80ba4231c909929a8bcb5ab1",
+  "plugins/update/AstralProgression.jar": "3e03ade6e0a73ba4ec8ae71c794686aab27ea735d4da02e4fe55db88757bc4cd",
+  "world/datapacks/AstralRPG-Items.zip": "eef61ce6b96fcc703daaff54fc268fa43ebb42c250a6dbecb66bfa5eafb216ea"
+}

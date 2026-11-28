@@ -38,9 +38,30 @@ Copias instaladas, configuracion reconciliada, ZIP de instalacion y manifest de 
 33 pruebas unitarias aprobadas (Guia, geometria Diamante III, Combat y tiers).
 La compilacion de Progression conserva los recursos instalados; cambia solo version,
 config ancestral y clases del plugin. Ensayo Paper repetido: 122 comprobaciones y cero fallos.
-Estado remoto se registra al finalizar.
+Pruebas adicionales de Cavernas (3) y suite completa de Minas (10) aprobadas.
 
-Diamante III: ampliacion preparada pero no instalada. Su plan exige respaldo del sector en vivo,
+## Despliegue verificado
+
+Codigo y fuentes publicados en GitHub Trainx12/AstralRPG. Archivos subidos por el cliente
+del proyecto; cada destino fue descargado nuevamente y su SHA-256 coincidio con la entrega.
+Reinicio solicitado desde el navegador de Empower con 0 jugadores conectados.
+Arranque completado el 28/11 a las 19:00:22 Argentina: `Done (264.796s)`.
+
+- AstralProgression 1.6.7 activo: hash 3e03ade6e0a73ba4ec8ae71c794686aab27ea735d4da02e4fe55db88757bc4cd.
+- ExpendableBackpacks 1.0.0-astral.1 activo: hash 82331125472c2e61fc12919c223ab2f10b338838406226c4c08cf38ad8bdc7e7.
+- Ambos JAR activos descargados tras reiniciar y comparados. plugins/update quedo vacio.
+- DeluxeMenus: 836 menus cargados. Skript: todos los scripts cargados sin errores.
+- 21 datapacks activos, incluidos Items, Autoventa, TierSoporte y BalanceMobs.
+- Items SHA-256 eef61ce6b96fcc703daaff54fc268fa43ebb42c250a6dbecb66bfa5eafb216ea:
+  solo cambia la funcion del taladro, conservando Combat y los demas archivos instalados.
+- Registro revisado: cero entradas ERROR y ningun fallo de carga. Permanecen avisos previos
+  de opciones antiguas de plugins, condicion constante de Skript y GeoIP de AuthMe.
+- No se cambio el pack de R2, no se sustituyeron mundos ni se abrieron funciones privadas.
+
+Evidencia y respaldos privados: `.local/deploy-all-28/verified-final.log`, `active/`, `before/`.
+Manifest publico: `build/deploy/reinicio-28-11-manifest.json` (solo rutas y hashes).
+
+Diamante III: ampliacion preparada y publicada en GitHub, pero no instalada. Su plan exige respaldo del sector en vivo,
 ByTrainx conectado para WorldEdit y prueba del dueno antes de abrir la ampliacion.
 No se sustituye ningun mundo ni se instala el Skript ampliado sin preparar el pozo y sus moldes.
 Los cambios previos ajenos al despliegue permanecen en el workspace.

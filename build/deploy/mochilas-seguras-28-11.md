@@ -70,9 +70,20 @@ Se usa un mundo local descartable y un jugador de prueba; el probe nunca se inst
 Tras arrancar, comprobar `ExpendableBackpacks v1.0.0-astral.1`, ausencia de errores de carga y el hash
 del JAR activo; revisar la consola y la proxima conexion del jugador. Nunca sustituir el mundo.
 
-## Discord pendiente de activacion general
+## Activacion comprobada en reinicio autorizado
 
-No se anuncio el parche general como activo: todavia requiere reinicio. Texto preparado para cuando cargue:
+El dueno autorizo adelantar el reinicio. Empower reiniciado sin jugadores el 28/11;
+arranque completado a las 19:00:22 Argentina. Consola confirma
+`Enabling ExpendableBackpacks v1.0.0-astral.1`. El JAR activo fue descargado nuevamente:
+SHA-256 82331125472c2e61fc12919c223ab2f10b338838406226c4c08cf38ad8bdc7e7.
+La cola plugins/update quedo vacia y no hay entradas ERROR en el arranque revisado.
+La restitucion de objetos anteriores y la reparacion al conectar siguen siendo cuestiones
+separadas: no se afirma que el jugador haya conectado durante esta verificacion.
+Detalle: `build/deploy/reinicio-28-11.md`.
+
+## Discord pendiente de autorizacion
+
+El parche general ya esta activo; no se envio mensaje sin autorizacion explicita. Texto preparado:
 
 ```text
 Mochilas mas seguras
