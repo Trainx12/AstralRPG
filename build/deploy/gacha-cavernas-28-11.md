@@ -38,4 +38,20 @@ Herramienta reproducible: tools/probar_cavernas_roca_paper.py --java JAVA25 --da
 La suite amplia de Cavernas/economia no pudo completarse en el Python elegido por faltar numpy;
 tambien hay una prueba antigua de slots de portales incompatible con su menu actual.
 
-Estado remoto: pendiente de instalacion y recargas al preparar este documento.
+## Estado remoto comprobado
+
+Instalado por navegador en Empower el 28/11/2026 (servidor activo; Aternos es copia).
+La entrega privada instalar.zip contiene solo el ZIP parcheado, menu y cuatro cajas.
+Extraida en la raiz, conservando el resto del mundo y plugins. Menu remoto leido con precio 400.000.
+Consola: DeluxeMenus successfully reloaded (835 menus), CrazyCrates confirma Config and Data Files recargados.
+Cartel actualizado en lobby 211.5 102.55 191.5; consola confirma Modified entity data of Text Display.
+Hay avisos previos de No entity was found y opcion data de teststone; no son causados por este parche.
+
+Gacha activo. Cavernas subido, pendiente de cargar con el reinicio diario de las 05:00; no se reinicio manualmente.
+No se verifico aun la huella mediante una descarga posterior (el navegador no completo esa segunda descarga).
+Prueba con jugador y anuncio de Cavernas al cargar: pendientes.
+
+Discord: la revision automatica rechazo el anuncio externo del nuevo precio por faltar autorizacion
+explicita del mensaje y su audiencia. No se envio. Texto preparado: "Gacha de Armas: cada tirada ahora
+cuesta $400.000. Lotes: 10 por $4.000.000, 25 por $10.000.000 y 50 por $20.000.000.
+Las probabilidades y la garantia siguen iguales." Solicitar aprobacion del dueno para el canal de novedades.
