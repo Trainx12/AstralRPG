@@ -1,4 +1,4 @@
-"""Entrega aislada de Combat 80. Conserva los archivos instalados ajenos a la tarea.
+"""Entrega aislada de requisitos Combat. Conserva los archivos instalados ajenos a la tarea.
 
 before/after: dos generaciones de las mismas fuentes, sin/con el cambio aprobado.
 Los originales descargados y el paquete final quedan exclusivamente en .local.

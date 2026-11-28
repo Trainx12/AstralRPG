@@ -88,3 +88,22 @@ Resultado local final: 120 comprobaciones Paper sin fallos, incluidas ambas
 direcciones de dano por eventos no cancelados y victima exacta. 16 pruebas
 unitarias aprobadas. La matriz fija los tiers de prueba y protege al jugador
 simulado para aislar el combate entre criaturas.
+
+## Despliegue verificado: 28/11/2026
+
+Instalado en Empower mediante `invocaciones-combat-final.zip` (253 archivos),
+SHA256 `005260f38f8a746e500f8f0496f986244e964da186c30641baec14792ba8ee01`.
+Se extrajeron unicamente plugins, menus, YAML de clases y el datapack de items;
+ningun mundo completo se reemplazo. El paquete anterior Combat 80 quedo renombrado
+como `.zip.no-usar`.
+
+Reinicio realizado sin jugadores conectados. El arranque termino a las 17:52:52
+de Argentina: `Done (258.175s)`. Consola y log confirmaron AstralClases 1.3.0,
+AstralProgression 1.6.6, AstralNudillos 1.1.0 y AstralDecor 1.24.10 habilitados.
+El registro no contiene errores de habilitacion ni de carga de funciones del
+datapack. El servidor quedo online. Los originales y la evidencia permanecen
+locales, fuera del repositorio publico.
+
+Pendientes: prueba visual del dueno dentro del servidor y anuncio en Discord
+cuando el dueno autorice su envio. Las 120 comprobaciones de combate corresponden
+al servidor Paper local de ensayo, no a una sesion de juego en produccion.
