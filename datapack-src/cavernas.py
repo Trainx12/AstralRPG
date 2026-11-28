@@ -210,7 +210,10 @@ def tool_mine_lines():
     taladro tier 4+ y suman al conteo de comisiones (puntaje cav.n<nota>, lo lee AstralCavernas)."""
     ok = ' '.join(f'unless items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{tool:"drill",tier:{t}}}}}]'
                   for t in range(DRILL_TIER, 11))
-    out = []
+    # loot spawn del taladro no dispara BlockDropItemEvent: descartar la roca ANTES de crear items.
+    out = [f'execute if dimension minecraft:{WORLD} if block ~ ~ ~ minecraft:{bloque} '
+           'run return run setblock ~ ~ ~ minecraft:air'
+           for bloque in ('stone', 'cobblestone', 'deepslate', 'cobbled_deepslate')]
     for n in NOTAS:
         st = f'minecraft:note_block[instrument={INSTRUMENTO},note={n}]'
         out += [f'execute unless dimension minecraft:{WORLD} if block ~ ~ ~ {st} run return run setblock ~ ~ ~ minecraft:air',

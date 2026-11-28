@@ -62,7 +62,8 @@ class Cobertura(unittest.TestCase):
 
     def test_pay_limite(self):
         sk = E.skript()
-        self.assertIn(f'pagolim: {E.GACHA_TIRADA["gacha_rpg"]}', sk)
+        self.assertIn(f'pagolim: {E.PAGO_LIMITE}', sk)
+        self.assertEqual(E.PAGO_LIMITE, 100_000)
         self.assertIn('command is "pay" or "epay" or "essentials:pay" or "essentials:epay"', sk)
         self.assertIn('{eco.pago.modo} ? "privado"', sk)
 

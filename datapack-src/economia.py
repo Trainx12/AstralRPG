@@ -192,7 +192,7 @@ DIARIA_PLATA = [100_000, 250_000, 600_000]   # facil, media, dificil
 # ------------------------------------------------------------------ servicios
 # Mejora del Herrero +1..+10 (mas empinado que x100: late game caro).
 MEJORAS_PLATA = [30_000, 75_000, 150_000, 300_000, 600_000, 1_200_000, 2_500_000, 5_000_000, 10_000_000, 25_000_000]
-GACHA_TIRADA = {'gacha_rpg': 100_000, 'gacha_monturas': 250_000, 'gacha_cosmeticos': 50_000}
+GACHA_TIRADA = {'gacha_rpg': 400_000, 'gacha_monturas': 250_000, 'gacha_cosmeticos': 50_000}
 
 # Reforja de gemas (plan E4 / 7d, 19/11/2026): engarzar = base por tier del equipo x multiplicador de la calidad.
 # Reemplazar cuesta lo mismo que engarzar (la gema vieja se destruye). Extraer sin romperla cuesta x GEMA_EXTRAER_MULT.
@@ -234,9 +234,9 @@ MINAS_SUBA = 2.0
 MINAS_FORTUNA = 2.2
 MINAS_COSTO_FACTOR = 0.85      # abrir la mina N = 85 % de lo que se gana picando los bloques que pide en la N-1
 
-# /pay de un jugador con mina mas alta a uno con mina mas baja (25/11, dueno): como mucho lo de una tirada del
-# Gacha de Armas por hora, sumando lo que le pasen todos (asi no sirve usar varias cuentas).
-PAGO_LIMITE = GACHA_TIRADA['gacha_rpg']
+# /pay de un jugador con mina mas alta a uno con mina mas baja (25/11, dueno): 100.000 por hora,
+# sumando lo que le pasen todos (asi no sirve usar varias cuentas).
+PAGO_LIMITE = 100_000  # Tope independiente del precio de la gacha.
 PAGO_HORAS = 1
 PAGO_PERMISO_LIBRE = 'astral.eco.paylibre'
 
@@ -878,7 +878,7 @@ command /astraleconomia <text>:
         send "[Economia] Rebase x{@escala} listo: %{_n}% jugadores. Log: plugins/Skript/logs/astral-rebase.log" to console
 # ------------------------------------------------------------------ /pay con limite (25/11/2026, dueno)
 # Si el que paga tiene una mina astral mas alta abierta ({am.rank}) que el que recibe, al que recibe le pueden
-# pasar como mucho {@pagolim}$ (una tirada del Gacha de Armas) cada hora, sumando todos los que le pasen.
+# pasar como mucho {@pagolim}$ cada hora, sumando todos los que le pasen.
 # Misma mina o hacia arriba: libre. {eco.pago.modo}: "publico" = todos; "privado" (al empezar) = solo cuando paga
 # ByTrainx (lo prueba el dueno); "apagado". Los que tienen {@pagolibre} no tienen limite en modo publico.
 function astral_pago_aplica(p: player) :: boolean:
