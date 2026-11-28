@@ -33,6 +33,7 @@ VIDA_REF = {t: round(DANO[t] * GOLPES[t]) for t in DANO}
 XP_MOB = {0: 0, 1: 84.5, 2: 110, 3: 148, 4: 170, 5: 193, 6: 217, 7: 241, 8: 265, 9: 289, 10: 313}
 XP_ELITE = 1.5
 XP_JEFE = 8
+XP_ANCESTRAL_T2 = 10000  # 28/11: premio del ancestral T2; otros tiers siguen XP_MOB
 # 27/11 (dueno): XP del tier de la skill x4 con +1 tier y x10 con +2 o mas.
 # Se conserva el tope +2 y el permiso astral.xp.tierbonus.
 XP_TIER_ARRIBA = {1: 4, 2: 10}

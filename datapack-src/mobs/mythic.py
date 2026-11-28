@@ -140,7 +140,7 @@ ELITES = {
 
 
 # Eventos mundiales: version "ancestral" de cada jefe. Muy rara, se anuncia a todo el servidor con coordenadas,
-# tiene 5 veces la vida del jefe, fases y un afijo, y si nadie la mata en 10 minutos se va.
+# tiene vida adicional sobre el jefe normal, fases y un afijo; se va a los 10 minutos.
 ANCESTRALES = {
     "astral_momia": ("FFD24A", "&6&lFarao Ancestral"),
     "astral_yeti": ("9FE8FF", "&b&lYeti Ancestral"),
@@ -152,7 +152,7 @@ ANCESTRAL_MINUTOS = 10
 # 26/11 (dueno): los jefes del Survival se trababan. Miden como mucho ALTO_JEFE_MUNDO bloques (los de
 # mazmorra y Santuario tienen sus propias skills de modelo y no cambian) y persiguen saltando si quedan lejos.
 ALTO_JEFE_MUNDO = 6.0
-ANCESTRAL_VIDA = 5      # veces la vida de un jefe normal del mismo tier
+ANCESTRAL_VIDA = 5 / 3  # 28/11: T2 = 100.000 HP (base 60.000); todos los tiers a un tercio
 
 
 def escala_mundo(mid, s=2.0):
@@ -633,8 +633,12 @@ def metaskills():
     return "\n".join(out) + "\n" + jefe_metaskills()
 
 
-# 25/11: el dueno no veia criaturas astrales; +50% a las normales y elites (los ancestrales quedan igual).
-MULT_APARICION = 1.5
+# 25/11: el dueno no veia criaturas astrales; se subio a 1.5 sin efecto: el generador de MythicMobs
+# estaba apagado (config-spawning.yml Generator: NONE). 26/11 se prendio CLUSTER con topes y se volvio a 1.0.
+MULT_APARICION = 1.0
+# Topes en config-spawning.yml del server (no esta en el repo): SpawningLimit 60, LocalSpawningLimit 6,
+# IgnoreVanillaMobs/IgnoreUnnaturalMobs true = solo cuentan criaturas del generador (no NPCs, mascotas ni mazmorras).
+# mobsinradius{m=astral_...} en randomspawns NO sirve: MythicMobs carga randomspawns antes que los mobs.
 
 
 def spawns():

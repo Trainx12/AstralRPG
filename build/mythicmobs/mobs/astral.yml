@@ -1088,7 +1088,7 @@ astral_momia_ancestral:
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 8 run tag @s add astral.pt8"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 9 run tag @s add astral.pt9"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 10 run tag @s add astral.pt10"} @self ~onSpawn
-  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 4 add_multiplied_total"} @self ~onSpawn
+  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 0.6666666666666667 add_multiplied_total"} @self ~onSpawn
   - command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -1199,7 +1199,7 @@ astral_yeti_ancestral:
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 8 run tag @s add astral.pt8"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 9 run tag @s add astral.pt9"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 10 run tag @s add astral.pt10"} @self ~onSpawn
-  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 4 add_multiplied_total"} @self ~onSpawn
+  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 0.6666666666666667 add_multiplied_total"} @self ~onSpawn
   - command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -1312,7 +1312,7 @@ astral_golem_forja_ancestral:
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 8 run tag @s add astral.pt8"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 9 run tag @s add astral.pt9"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 10 run tag @s add astral.pt10"} @self ~onSpawn
-  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 4 add_multiplied_total"} @self ~onSpawn
+  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 0.6666666666666667 add_multiplied_total"} @self ~onSpawn
   - command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
@@ -1424,7 +1424,7 @@ astral_cangrejo_ancestral:
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 8 run tag @s add astral.pt8"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 9 run tag @s add astral.pt9"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 10 run tag @s add astral.pt10"} @self ~onSpawn
-  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 4 add_multiplied_total"} @self ~onSpawn
+  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 0.6666666666666667 add_multiplied_total"} @self ~onSpawn
   - command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -1533,7 +1533,7 @@ astral_chaman_ancestral:
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 8 run tag @s add astral.pt8"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 9 run tag @s add astral.pt9"} @self ~onSpawn
   - command{c="execute as <caster.uuid> if score @s astral.mt matches 10 run tag @s add astral.pt10"} @self ~onSpawn
-  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 4 add_multiplied_total"} @self ~onSpawn
+  - command{c="minecraft:attribute <caster.uuid> minecraft:max_health modifier add astral:ancestral 0.6666666666666667 add_multiplied_total"} @self ~onSpawn
   - command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
