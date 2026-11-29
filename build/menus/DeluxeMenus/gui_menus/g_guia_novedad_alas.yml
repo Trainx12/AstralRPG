@@ -1,19 +1,12 @@
-menu_title: '&f&#ffe9a8Alas del Vacio'
+menu_title: '&f&#ffe9a8Alas del Vacio'
 size: 54
-open_requirement:
-  requirements:
-    dueno:
-      type: string equals
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] guia_astral'
 items:
   'resultado':
     material: ELYTRA
     slot: 20
     amount: 1
     display_name: '&dAlas del Vacio'
+    item_model: 'astral:alas_vacio'
     lore:
     - '&7Planeas como con elitras y no se gastan.'
     - '&7Shift en el aire mientras planeas:'
@@ -42,6 +35,7 @@ items:
     slot: 15
     amount: 8
     display_name: '&f8x Nucleo del Vacio'
+    item_model: 'astral:nucleo_vacio'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -76,39 +70,60 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'metodo0':
+  'forjar0':
     material: PAPER
     slot: 39
     amount: 1
-    display_name: ' '
+    display_name: '&6&lForjar'
     item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'metodo1':
-    material: KNOWLEDGE_BOOK
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] trigger astral.forja set 368'
+  'forjar1':
+    material: PAPER
     slot: 40
     amount: 1
-    display_name: '&6&lComo se fabrica'
-    item_model: 'astral:menu/icon_guia'
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
     lore:
-    - '&7Forja Astral, al lado de una Mesa de'
-    - '&7Herreria.'
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'metodo2':
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] trigger astral.forja set 368'
+  'forjar2':
     material: PAPER
     slot: 41
     amount: 1
-    display_name: ' '
+    display_name: '&6&lForjar'
     item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] trigger astral.forja set 368'
   'volver':
     material: PAPER
     slot: 45

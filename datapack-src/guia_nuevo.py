@@ -365,12 +365,12 @@ def novedades(data):
         'Funciona llevandolo en el inventario.', '&eShift + clic derecho: prender / apagar.',
         'El equipo y los objetos con nombre no se venden.', '&cRequiere Mineria 100.'], material='HEART_OF_THE_SEA',
         glow=True)
-    alas = item('&dAlas del Vacio', None, [
+    alas = item('&dAlas del Vacio', 'astral:alas_vacio', [
         'Planeas como con elitras y no se gastan.', 'Shift en el aire mientras planeas: impulso hacia adelante '
         '(4 s de recarga).', 'Solo en el Survival, Nether y End.',
         '&eSe pueden combinar con una pechera en la Forja (Shift + clic derecho en la mesa de herreria).'],
         material='ELYTRA', glow=True)
-    nvac = item('&dNucleo del Vacio', None, ['Material de la Nave del Vacio.',
+    nvac = item('&dNucleo del Vacio', 'astral:nucleo_vacio', ['Material de la Nave del Vacio.',
                                              'Sale al ganar la Nave del Vacio (con nota S, dos).',
                                              'Se usa para las Alas del Vacio y el Nucleo de Venta.'], material='ECHO_SHARD')
     out[NOVEDADES] = pagina(NOVEDADES, 'Novedades', [
