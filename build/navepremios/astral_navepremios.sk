@@ -1,0 +1,78 @@
+# Generado por datapack-src/navepremios.py. No editar.
+# Solo el interruptor es persistente. Las recargas viven en memoria.
+command /navepremios <text>:
+    permission: op
+    trigger:
+        if arg-1 is "publico":
+            set {navepremios.publico} to true
+            send "&aPremios de la Nave: abiertos. Recetas todavia desactivadas." to sender
+        else if arg-1 is "privado":
+            delete {navepremios.publico}
+            send "&ePremios de la Nave: solo ByTrainx." to sender
+        else:
+            send "&7/navepremios publico | privado" to sender
+
+function np_mundo(p: player) :: boolean:
+    if name of world of {_p} is not "world" or "world_nether" or "world_the_end":
+        return false
+    if name of world of {_p} is "world_nether":
+        if x-coordinate of {_p} is between -319 and -234:
+            if y-coordinate of {_p} is between 106 and 174:
+                if z-coordinate of {_p} is between -15 and 59:
+                    return false
+    return true
+
+function np_identify(p: player) :: boolean:
+    execute console command "execute as %name of {_p}% run function astral:navepremios/identify"
+    if scoreboard tags of {_p} contains "astral.alas_vacio":
+        return true
+    return false
+
+function np_permitido(p: player) :: boolean:
+    if name of {_p} is not "ByTrainx":
+        if {navepremios.publico} is not true:
+            return false
+    return np_mundo({_p})
+
+on toggle gliding:
+    if event-entity is a player:
+        if event-entity is not gliding:
+            if np_identify(event-entity) is true:
+                if np_permitido(event-entity) is false:
+                    cancel event
+
+on sneak toggle:
+    player is not sneaking
+    player is gliding
+    np_permitido(player) is true
+    np_identify(player) is true
+    set {_u} to uuid of player
+    if {-np.uso::%{_u}%} is set:
+        if difference between now and {-np.uso::%{_u}%} < 4 seconds:
+            send action bar "&dAlas del Vacio: recargando" to player
+            stop
+    set {-np.uso::%{_u}%} to now
+    set {_v} to vector from yaw (yaw of player) and pitch (pitch of player)
+    set vector length of {_v} to 1.6
+    set velocity of player to {_v}
+    execute console command "execute at %player% run particle minecraft:reverse_portal ~ ~1 ~ 0.3 0.3 0.3 0.02 12 force %player%"
+    play sound "entity.firework_rocket.launch" with volume 0.5 and pitch 1.4 to player
+    send action bar "&dAlas del Vacio: recargando" to player
+
+# Revoca tambien un vuelo ya iniciado al cerrar el acceso/cambiar de mundo/item.
+every 5 ticks:
+    loop all players:
+        if loop-player is gliding:
+            if np_identify(loop-player) is true:
+                if np_permitido(loop-player) is false:
+                    set gliding state of loop-player to false
+        set {_u} to uuid of loop-player
+        if {-np.uso::%{_u}%} is set:
+            if difference between now and {-np.uso::%{_u}%} >= 4 seconds:
+                delete {-np.uso::%{_u}%}
+                if np_permitido(loop-player) is true:
+                    if np_identify(loop-player) is true:
+                        send action bar "&dAlas del Vacio: listas" to loop-player
+
+on quit:
+    delete {-np.uso::%uuid of player%}

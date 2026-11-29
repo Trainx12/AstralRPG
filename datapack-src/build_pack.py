@@ -32,6 +32,12 @@ def model_ref(m):
     return {"type": "minecraft:model", "model": m}
 
 
+# Arte propio provisional de los premios privados de la Nave.
+from navepremios import ASSET_PATHS as NAVE_PREMIOS_ASSETS
+for _nave_path in NAVE_PREMIOS_ASSETS:
+    copy(_nave_path)
+
+
 # Materiales
 for iid, tex in MATERIAL_TEX.items():
     copy(f"assets/astral/textures/item/{tex}.png")

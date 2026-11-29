@@ -37,7 +37,10 @@ class Autoventa(unittest.TestCase):
         for kind, iid, n in recipe[2]:
             self.assertGreater(n, 0)
             if kind == 'c':
-                self.assertIn(iid, MATERIALS)
+                from navepremios import PRIVATE_ITEMS
+                self.assertIn(iid, set(MATERIALS) | PRIVATE_ITEMS)
+        self.assertIn(('c', 'nucleo_vacio', 4), recipe[2])
+        self.assertNotIn(('v', 'minecraft:nether_star', 2), recipe[2])
         self.assertFalse(json.loads((ROOT / 'build/autoventa/receta-desactivada.json').read_text())['enabled'])
 
     def test_script(self):

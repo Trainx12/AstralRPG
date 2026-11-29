@@ -2070,6 +2070,16 @@ command /astralcofre <player> <text>:
         delete {pz.pend.nota::%{_u}%}
         execute console command "scoreboard players set %name of {_p}% astral.nota 0"
         log "%now% %name of {_p}% %{_u}% %arg-2% nota=%{_n}%" to "astral-cofres"
+        # navepremios: inicio (privado por defecto)
+        if arg-2 is "nave":
+            set {_np} to {navepremios.publico}
+            if name of {_p} is "ByTrainx":
+                set {_np} to true
+            if {_np} is true:
+                execute console command "minecraft:loot give %name of {_p}% loot astral:item/nucleo_vacio"
+                if {_n} is 6:
+                    execute console command "minecraft:loot give %name of {_p}% loot astral:item/nucleo_vacio"
+        # navepremios: fin
         pz_cofre({_p}, arg-2, {_n})
 
 function pz_especial(p: player, t: number, maz: text):

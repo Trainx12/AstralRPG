@@ -312,6 +312,8 @@ def script():
           '        delete {pz.pend.nota::%{_u}%}',
           '        execute console command "scoreboard players set %name of {_p}% astral.nota 0"',
           '        log "%now% %name of {_p}% %{_u}% %arg-2% nota=%{_n}%" to "astral-cofres"']
+    from navepremios import reward_hook
+    L += reward_hook().rstrip().splitlines()
     L += ['        pz_cofre({_p}, arg-2, {_n})']
     return '\n'.join(L) + '\n' + COBRO
 

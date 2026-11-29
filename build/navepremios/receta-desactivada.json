@@ -1,0 +1,33 @@
+{
+  "out": "alas_vacio",
+  "count": 1,
+  "ingredients": [
+    [
+      "v",
+      "minecraft:elytra",
+      1
+    ],
+    [
+      "c",
+      "nucleo_vacio",
+      8
+    ],
+    [
+      "c",
+      "chispa_astral",
+      16
+    ],
+    [
+      "v",
+      "minecraft:phantom_membrane",
+      32
+    ],
+    [
+      "v",
+      "minecraft:shulker_shell",
+      8
+    ]
+  ],
+  "group": "Especiales",
+  "enabled": false
+}

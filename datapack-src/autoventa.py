@@ -9,7 +9,7 @@ RECIPE = ("autoventa", 1, [
     ("v", "minecraft:netherite_block", 64),
     ("v", "minecraft:diamond_block", 64),
     ("c", "esencia_nether", 16),
-    ("v", "minecraft:nether_star", 2),
+    ("c", "nucleo_vacio", 4),
     ("v", "minecraft:emerald_block", 32),
     ("v", "minecraft:ender_eye", 16),
     ("c", "netherita_reforzada", 16),
