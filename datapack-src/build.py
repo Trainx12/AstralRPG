@@ -2662,15 +2662,22 @@ KITS = [
      [i for i in ITEMS if i.startswith("asesino_") and _tier_de(i) <= 5]),
     ("asesino_alto", "Armaduras del Asesino VI-X", "dark_green", "minecraft:lime_shulker_box",
      [i for i in ITEMS if i.startswith("asesino_") and _tier_de(i) >= 6]),
+    # 29/11 (dueno): lo nuevo para probar. Cantidades: (id, n).
+    ("novedades", "Novedades", "light_purple", "minecraft:magenta_shulker_box",
+     ["autoventa", ("alas_vacio", 2), ("nucleo_vacio", 16), ("chispa_astral", 16)]),
 ]
 _kitted = set()
 for kid, kname, kcolor, box, ids in KITS:
     assert len(ids) <= 27, (kid, len(ids))
+    _cant = {(i[0] if isinstance(i, tuple) else i): (i[1] if isinstance(i, tuple) else 1) for i in ids}
+    ids = list(_cant)
     _kitted.update(ids)
     put(f"data/{NS}/loot_table/kit/{kid}.json", {"type": "minecraft:command", "pools": [{"rolls": 1, "entries": [
         {"type": "minecraft:item", "name": box, "functions": [
             {"function": "minecraft:set_contents", "component": "minecraft:container",
-             "entries": [{"type": "minecraft:loot_table", "value": f"{NS}:item/{i}"} for i in ids]},
+             "entries": [dict({"type": "minecraft:loot_table", "value": f"{NS}:item/{i}"},
+                              **({"functions": [{"function": "minecraft:set_count", "count": _cant[i]}]} if _cant[i] > 1 else {}))
+                         for i in ids]},
             {"function": "minecraft:set_components", "components": {
                 "minecraft:item_name": txt(f"Kit: {kname}", kcolor)}}]}]}]})
     fn(f"admin/kit_{kid}", [f"loot give @s loot {NS}:kit/{kid}"])

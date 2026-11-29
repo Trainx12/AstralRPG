@@ -26,9 +26,12 @@ def patch_services(text):
     text = text.replace('set slot 9 of {_inv} to elytra named "&dAlas del Vacio"',
                         'set slot 9 of {_inv} to asg_icon("astral:alas_vacio", "&dAlas del Vacio")')
     anchor = '    asg_refresh({_p})\n    open {_inv} to {_p}'
-    addition = '''    # Acceso oculto a Alas del Vacio.
+    addition = '''    # Acceso a Alas del Vacio: publico con navepremios publico (29/11), si no solo el dueno.
     if {_mode} is "forge":
+        set {_alasok} to {navepremios.publico}
         if name of {_p} is "ByTrainx":
+            set {_alasok} to true
+        if {_alasok} is true:
             set slot 9 of {_inv} to asg_icon("astral:alas_vacio", "&dAlas del Vacio")
             set lore of slot 9 of {_inv} to "&7Combinar o separar alas de una pechera." and "&7Sostene la pechera en la mano principal."
 '''
