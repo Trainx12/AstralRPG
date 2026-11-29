@@ -19,6 +19,21 @@ class SantuarioInvocacionesTests(unittest.TestCase):
         cls.mobs, cls.skills = definitions()
         cls.bosses = yaml.safe_load(cls.dungeon['mob_blocks'])
 
+    def test_chaman_summons_necromancers_without_scarecrows(self):
+        self.assertEqual(THEMES['chaman'], ('nigromante', 'nigromante'))
+        self.assertEqual(self.skills['SAN_ADD_CHAMAN']['Skills'], [
+            'skill{s=SAN_ADD_UNO_NIGROMANTE;sync=true} @self'] * 2)
+        self.assertEqual(len(IDS), 5)
+        generated = '\n'.join((str(self.mobs), str(self.skills),
+                               mob_yml(self.dungeon), skill_yml(self.dungeon)))
+        self.assertNotIn('espantapajaros', generated.lower())
+        for sub in ('mobs', 'skills'):
+            for name in ('santuario', 'santuario_invocaciones'):
+                text = (ROOT / f'build/mythicmobs/{sub}/{name}.yml').read_text(encoding='utf-8')
+                self.assertNotIn('espantapajaros', text.lower())
+                # gema_luminica ya existia; buscar identificadores MINI, no esa subcadena.
+                self.assertNotRegex(text.lower(), r'(?:\bmini|_mini)')
+
     def test_six_bosses_timers_and_cleanup(self):
         for wave, source in zip(self.dungeon['rooms'][0]['oleadas'], THEMES, strict=True):
             boss = self.bosses[wave[0][0]]

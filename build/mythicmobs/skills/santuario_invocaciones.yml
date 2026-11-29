@@ -2,7 +2,7 @@ SAN_ADD_UNO_GUARDIAN:
   Conditions:
   - hastag{tag=santuario.adds.permitido} true
   - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
     true
   Skills:
   - skill{s=SAN_ADD_TECHO_GUARDIAN;sync=true} @Location{x=260.5;y=66;z=260.5}
@@ -22,35 +22,11 @@ SAN_ADD_PISO_GUARDIAN:
   - onblock{m=*GLASS} true
   Skills:
   - summon{type=astral_santuario_add_guardian;amount=1;radius=0;onSurface=false}
-SAN_ADD_UNO_ESPANTAPAJAROS:
-  Conditions:
-  - hastag{tag=santuario.adds.permitido} true
-  - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
-    true
-  Skills:
-  - skill{s=SAN_ADD_TECHO_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=66;z=252.5}
-SAN_ADD_TECHO_ESPANTAPAJAROS:
-  TargetConditions:
-  - inblock{m=AIR} true
-  Skills:
-  - skill{s=SAN_ADD_CABEZA_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=65;z=252.5}
-SAN_ADD_CABEZA_ESPANTAPAJAROS:
-  TargetConditions:
-  - inblock{m=AIR} true
-  Skills:
-  - skill{s=SAN_ADD_PISO_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=64;z=252.5}
-SAN_ADD_PISO_ESPANTAPAJAROS:
-  TargetConditions:
-  - inblock{m=AIR} true
-  - onblock{m=*GLASS} true
-  Skills:
-  - summon{type=astral_santuario_add_espantapajaros;amount=1;radius=0;onSurface=false}
 SAN_ADD_UNO_MOMIA:
   Conditions:
   - hastag{tag=santuario.adds.permitido} true
   - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
     true
   Skills:
   - skill{s=SAN_ADD_TECHO_MOMIA;sync=true} @Location{x=260.5;y=66;z=252.5}
@@ -74,7 +50,7 @@ SAN_ADD_UNO_ARQUERO:
   Conditions:
   - hastag{tag=santuario.adds.permitido} true
   - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
     true
   Skills:
   - skill{s=SAN_ADD_TECHO_ARQUERO;sync=true} @Location{x=252.5;y=66;z=260.5}
@@ -98,7 +74,7 @@ SAN_ADD_UNO_RESCOLDO:
   Conditions:
   - hastag{tag=santuario.adds.permitido} true
   - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
     true
   Skills:
   - skill{s=SAN_ADD_TECHO_RESCOLDO;sync=true} @Location{x=260.5;y=66;z=252.5}
@@ -122,7 +98,7 @@ SAN_ADD_UNO_NIGROMANTE:
   Conditions:
   - hastag{tag=santuario.adds.permitido} true
   - playerwithin{d=40} true
-  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
     true
   Skills:
   - skill{s=SAN_ADD_TECHO_NIGROMANTE;sync=true} @Location{x=252.5;y=66;z=252.5}
@@ -148,8 +124,8 @@ SAN_ADD_COLOSO_MUSGOSO:
   - skill{s=SAN_ADD_UNO_GUARDIAN;sync=true} @self
 SAN_ADD_CHAMAN:
   Skills:
-  - skill{s=SAN_ADD_UNO_ESPANTAPAJAROS;sync=true} @self
-  - skill{s=SAN_ADD_UNO_ESPANTAPAJAROS;sync=true} @self
+  - skill{s=SAN_ADD_UNO_NIGROMANTE;sync=true} @self
+  - skill{s=SAN_ADD_UNO_NIGROMANTE;sync=true} @self
 SAN_ADD_MOMIA:
   Skills:
   - skill{s=SAN_ADD_UNO_MOMIA;sync=true} @self
@@ -171,7 +147,7 @@ SAN_ADD_APOYO:
   - randomskill{skills=SAN_ADD_UNO_ARQUERO,SAN_ADD_UNO_NIGROMANTE;sync=true} @self
 SAN_ADD_LIMPIA:
   Skills:
-  - remove @MobsInRadius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;r=320}
+  - remove @MobsInRadius{types=astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;r=320}
 SAN_ADD_COLOSO_F2:
   Skills:
   - addtag{tag=mina.f2} @self

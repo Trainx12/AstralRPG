@@ -27,35 +27,6 @@ astral_santuario_add_guardian:
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_ESQ_MODELO_guardian} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_guardian} @self ~onLoad
-astral_santuario_add_espantapajaros:
-  Type: VEX
-  Display: '&5Eco del Santuario: &7Espantapajaros'
-  Health: 157500
-  Damage: 3
-  Drops: []
-  Options:
-    Glowing: true
-    Despawn: false
-    Silent: true
-    PreventOtherDrops: true
-    PreventRandomEquipment: true
-    PreventSunburn: true
-    PreventItemPickup: true
-    MovementSpeed: 0.24
-    FollowRange: 40
-  AIGoalSelectors:
-  - clear
-  - meleeattack
-  AITargetSelectors:
-  - clear
-  - players
-  Skills:
-  - addtag{tag=santuario.adds} @self ~onSpawn
-  - addtag{tag=astral.mt5} @self ~onSpawn
-  - addtag{tag=astral.seen} @self ~onSpawn
-  - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_MODEL_astral_espantapajaros} @self ~onSpawn
-  - skill{s=AST_MODEL_astral_espantapajaros} @self ~onLoad
 astral_santuario_add_momia:
   Type: HUSK
   Display: '&5Eco del Santuario: &7Momia'
