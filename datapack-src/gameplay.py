@@ -623,6 +623,10 @@ every tick:
             if astral_builder(loop-player) is false:
                 # Se puede nadar (pedido del dueno, 08/11/2026: el agua trababa Minas Olvidadas).
                 if chestplate of loop-player is elytra:
+                    execute console command "naveidentify %name of loop-player%"
+                    if scoreboard tags of loop-player contains "astral.alas_vacio":
+                        set gliding state of loop-player to false
+                        continue
                     execute console command "spawn %name of loop-player%"
                     send "&cNo puedes equipar elitras dentro de una mazmorra. Conservas el objeto." to loop-player
                     continue

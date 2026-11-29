@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import zipfile
+from pathlib import Path
 
 from textures import MATERIAL_TEX, BLOCK_ITEMS, WEAPON_TEX, BOW_TEX, GEN_WEAPON, GEN_ITEM, ARMOR_SETS_TEX, ARMOR_ITEMS
 
@@ -32,10 +33,13 @@ def model_ref(m):
     return {"type": "minecraft:model", "model": m}
 
 
-# Arte propio provisional de los premios privados de la Nave.
+# Arte final propio de los premios privados de la Nave.
 from navepremios import ASSET_PATHS as NAVE_PREMIOS_ASSETS
 for _nave_path in NAVE_PREMIOS_ASSETS:
     copy(_nave_path)
+# Variantes publicas; los equipment privados se generan solo en deploy_navepremios.
+for _nave_variant in sorted(Path(SRC).glob('assets/astral/equipment/*_vacio.json')):
+    copy(_nave_variant.relative_to(Path(SRC)).as_posix())
 
 
 # Materiales

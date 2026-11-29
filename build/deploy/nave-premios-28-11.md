@@ -1,79 +1,97 @@
-# Nave: Nucleo y Alas del Vacio (28/11/2026)
+# Nave: Alas del Vacio combinables (28/11/2026)
 
-Preparado localmente. NO instalado, NO subido a R2, NO anunciado en Discord.
-Privado por defecto: solo ByTrainx recibe el material y puede planear/impulsarse
-con estas alas. `/navepremios publico` (OP) abre botin y uso; `/navepremios privado`
-lo cierra. Estado persistente `{navepremios.publico}`; ausencia = privado.
-Receta reservada, desactivada y fuera de la Guia incluso en modo publico.
+Preparado localmente, OCULTO. No instalado; sin R2 ni Discord.
+Solo ByTrainx hasta `/navepremios publico`. Receta de alas y Guia desactivadas.
 
-## Archivos exactos
+## Archivos y destinos
 
-| Local | Destino | SHA-256 |
+| Archivo local | Destino | SHA-256 |
 | --- | --- | --- |
-| `build/navepremios/AstralRPG-NavePremios.zip` | `world/datapacks/AstralRPG-NavePremios.zip` | `495d296625a198da6948c0f875965517c57f08e21aca2be44cfdb2185c86be07` |
-| `build/navepremios/astral_navepremios.sk` | `plugins/Skript/scripts/astral_navepremios.sk` | `f440686807cd12fb52bfdfae2e97c6ed34edd6f6cdf5c1a246ef4be19cd42f8d` |
-| `build/navepremios/astral_puntaje.sk` (generar desde copia remota) | `plugins/Skript/scripts/astral_puntaje.sk` | Calcular despues del parche |
-| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado para R2, conservar URL fija | SHA-1 abajo |
+| `build/navepremios/AstralRPG-NavePremios.zip` | `world/datapacks/AstralRPG-NavePremios.zip` | `90f72fe47adfa7d21104e05fea150aab047a37bb28fd223f99a7560af6930d2e` |
+| `build/navepremios/astral_navepremios.sk` | `plugins/Skript/scripts/astral_navepremios.sk` | `f33c1005df6968efb5ccee0d11930ef4cd738e90f898641d4ed7b136d7f41a4b` |
+| `build/navepremios/AstralAlas.jar` | `plugins/AstralAlas.jar` | `0eb91b684343cce28b1b2f41167f09bbd1eef99a9a612134c276c72614dcb9aa` |
+| `build/navepremios/astral_gameplay.sk` | `plugins/Skript/scripts/astral_gameplay.sk` | `07ea24f511270f9d5fb819e623605ba26145b71f073c6d05d401fa759d42f8d6` |
+| `build/navepremios/astral_servicios.sk` | `plugins/Skript/scripts/astral_servicios.sk` | `ab1527373dd95144b1f1a3c30b74ef46394d81be7631ef0c283f7cb1dc31a183` |
+| `build/navepremios/astral_puntaje.sk` (parchar copia remota) | `plugins/Skript/scripts/astral_puntaje.sk` | calcular tras el parche |
+| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado, R2 durante el despliegue autorizado | SHA-1: `be8bfaa0c986310c70a0c07dca51a9d871f90ba7` |
 
-FINAL nuevo SHA-1: `07c430331d9b1a8923b6218d9cb5dece7e461757`. Base autorizada `gacha-nucleo-28-11`,
-SHA-1 `1c8ff48f58255b20cf5954351248c320250d00c8`. Conserva cada entrada previa y agrega SOLO ocho archivos
-de `nucleo_vacio` y `alas_vacio` (items, modelos, PNG y equipment/wings).
-Arte PIL original provisional; revision visual con cliente y arte final pendientes.
-No publicar FINAL ni `.local` en GitHub. Si hay otro FINAL posterior, revisar
-la base con Claude antes de instalar para no perder cambios posteriores.
+Base FINAL exacta `07c430331d9b1a8923b6218d9cb5dece7e461757` (la entrega anterior de Nave, NO 1c8ff48f).
+Se conserva como `base-07c43033.zip` junto al FINAL. Conserva todas sus entradas
+salvo los tres PNG reemplazados por los finales Gemini y las definiciones propias
+de los dos items/equipment. Agrega variantes de pechera: mismas capas humanoid,
+humanoid_leggings y dyeable, mas wings. Los derivados privados quedan SOLO en FINAL.
+No publicar FINAL, base, cliente, `.local`, mapas ni logs en GitHub.
 
-## Parche seguro del cofre
+## Aplicar sobre las copias vigentes
 
-Descargar `plugins/Skript/scripts/astral_puntaje.sk` vigente y ejecutar:
-`python datapack-src/deploy_navepremios.py --server-script COPIA_REMOTA.sk`.
-Revisar diff: solo el bloque `# navepremios: inicio/fin`, antes de `pz_cofre`,
-despues de validar y consumir la victoria pendiente. Repetir es idempotente;
-copias ambiguas o sin validacion se rechazan. Conservar variables de Skript.
-No subir `build/mazmorras` acumulado ni el ZIP general de Items/Textures.
-El menu del cofre permanece intacto: no revela nuevos premios al publico.
-Nota S = indice 6 de economia.NOTAS: dos nucleos;
-todas las demas notas: uno. No cambia ruleta, tiradas, chispas ni otras mazmorras.
-No hay comando publico que otorgue nucleos ni una funcion repetible de recompensa.
+Los dos scripts completos de gameplay/servicios son candidatos generados desde
+la base publicada `7122b960` + esta tarea; no contienen cambios previos locales.
+Antes de instalar descargar los scripts VIGENTES del servidor y regenerar:
 
-## Instalacion y carga
+```text
+python datapack-src/deploy_navepremios.py --server-script COPIA_PUNTAJE.sk --server-gameplay COPIA_GAMEPLAY.sk --server-services COPIA_SERVICIOS.sk
+```
 
-Servidor principal documentado: Empower; Aternos es copia. Confirmar destino con
-Claude. No se uso navegador ni API. Nunca sustituir mundos ni Worlds > Upload.
-Datapack y FINAL requieren apagado/reinicio completo: preparar en el reinicio
-diario de las 05:00 indicado por el plan, comprobar primero horario real del panel
-(hay notas historicas de 06:00). NO apagar ni reiniciar por cuenta propia.
-Subir los tres archivos de servidor de la tabla juntos y el FINAL por Claude a R2;
-tras verificar descarga publica, poner el SHA-1 nuevo en `resource-pack-sha1`
-de `server.properties`, conservando URL y demas propiedades. Iniciar.
-No usar reload global. Con el datapack ya cargado, futuras correcciones SOLO de
-Skript: `skript reload astral_navepremios` y `skript reload astral_puntaje`.
+El generador conserva el texto ajeno al parche, es idempotente y rechaza anclas
+ambiguas. Revisar los tres diffs antes de subirlos. El ZIP es un complemento:
+conservar AstralRPG-Items.zip principal, poner NavePremios despues (`last`).
+No subir los ZIP Items/Textures generales del workspace ni build acumulado.
+El overlay incluye modificadores de pecheras de `7122b960`; si se instala otra
+version posterior de equipo, regenerar e integrar esos modificadores sobre esa
+version antes de instalar (no retroceder balances).
 
-Revisar consola sin errores y `datapack list enabled`. Si hace falta:
-`datapack enable "file/AstralRPG-NavePremios.zip" last` (no reemplaza el reinicio).
-Confirmar `navepremios privado` antes de pruebas. Dar solo al dueno:
-`minecraft:loot give ByTrainx loot astral:item/nucleo_vacio`
-`minecraft:loot give ByTrainx loot astral:item/alas_vacio`
-La funcion `execute as ByTrainx run function astral:navepremios/identify`
-actualiza la etiqueta `astral.alas_vacio` solo si esta equipado en pecho y tiene
-custom_data correcto; un objeto renombrado no sirve.
+## Uso privado y comprobacion con cliente
 
-Mundos permitidos: `world`, `world_nether`, `world_the_end`, excluyendo Nether Hub
-con las mismas coordenadas de llegada_survival.py. Resto excluido (incluida Nave).
-Recarga 4 s, velocidad dirigida 1.6; soltar Shift no impulsa. Si cierra el acceso
-durante vuelo, se corta en un maximo de cinco ticks. Elytra no consume durabilidad.
-No se agrego requisito de Combate: no existe una elytra Astral previa ni regla
-de movilidad T5; las reglas de armas/armaduras no aplican a esta utilidad.
+En la Forja, sostener una pechera en la mano principal y Shift + clic derecho en
+mesa de herreria. Tambien `/alasforja`, y boton Alas del Vacio del Herrero (solo
+dueno). El objeto sigue en tu inventario; la ventana muestra una copia no extraible.
+Combinar consume exactamente unas Alas del Vacio. Rechaza pieza ya combinada o
+con glider previo. Conserva atributos/defensa, encantamientos, gemas, nombre,
+lore, desgaste y custom_data. Agrega glider, asset variante, marcador y una linea.
+Al mejorar/re-forjar conserva las alas y actualiza el asset original al tier nuevo.
+Separar muestra 150.000.000 de plata y exige segundo clic; sin dinero o sin espacio
+no modifica ni cobra. Devuelve unas alas y conserva la pechera sin glider, con su
+asset original y sin la linea de alas. Cerrar/cancelar no consume nada.
 
-## Verificacion local y pendiente remoto
+Vuelo/Shift: `world`, `world_nether`, `world_the_end`, sin Nether Hub. Recarga 4 s,
+impulso 1.6. Resto bloqueado en silencio para alas solas y pechera combinada.
+Alas solas no mandan al spawn en mazmorra; elytra vanilla mantiene su castigo.
+Los botones/precios son de prueba privada; no abrir al publico sin prueba del dueno.
 
-`python -m unittest test_navepremios test_autoventa test_guia_cofre test_mazmorras_puntaje`
-desde datapack-src. `python tools/verificar_terceros.py` antes del commit.
-Verificado: 31 pruebas Python; generacion completa aislada (472 items, 366 recetas),
-ambos items ausentes de recetas, Guia, Atlas y kits. Paper 26.1.2 / Skript 2.17.1:
-27 comprobaciones de botin, identificacion, vuelo e impulso + persistencia tras
-reinicio real (28 comprobaciones, cero fallos). El reclamo usa el comando real
-con un doble de la ruleta, sin Vault/LP; no sustituye el cofre remoto completo.
-Repetir: `python tools/probar_navepremios_paper.py --java JAVA25 --base PAPER_LOCAL --work DIRECTORIO_NUEVO`.
-Pendiente Claude: cargar archivos, comprobar consola, cliente (UV de alas/impulso),
-cobrar victoria real de Nave con nota S y otra nota y comprobar jugador no autorizado.
-Mantener privado hasta prueba y aprobacion del dueno. Sin Discord mientras privado.
+## Instalacion pendiente de Claude
+
+Servidor principal documentado: Empower; Aternos es copia. No se uso navegador ni
+API. Nunca sustituir mundos ni usar Worlds > Upload en world.
+Requiere apagado/reinicio completo para AstralAlas.jar + datapack + FINAL; coordinar el reinicio
+previsto con el dueno y el horario real del panel. No apagar por cuenta propia.
+Claude sube el FINAL solo cuando corresponda, verifica descarga publica y actualiza
+`resource-pack-sha1=be8bfaa0c986310c70a0c07dca51a9d871f90ba7` conservando URL y demas propiedades.
+Subir scripts parchados y complemento juntos. Al iniciar, revisar consola,
+`datapack list enabled` y `/navepremios privado`. Si hace falta:
+`datapack enable "file/AstralRPG-NavePremios.zip" last` (no sustituye reinicio).
+Futuras correcciones solo de scripts: `skript reload astral_navepremios`,
+`skript reload astral_gameplay`, `skript reload astral_servicios`,
+`skript reload astral_puntaje`. No usar reload global.
+
+## Verificaciones
+
+Unitarios: `python -m unittest test_navepremios test_autoventa test_guia_cofre test_mazmorras_puntaje`
+desde datapack-src. Auditor: `python tools/verificar_terceros.py` con rutas explicitas staged.
+Ensayo: `python tools/probar_navepremios_paper.py --java JAVA25 --base PAPER_LOCAL --work DIRECTORIO_NUEVO`.
+AstralAlas copia el ItemStack completo y modifica unicamente glider, equipment,
+marcas y la linea de lore propia. La version instalada de Skript no expone estos
+componentes tipados para copiar/restaurar cualquier pechera; el datapack no puede
+realizar por si solo una transaccion de inventario con cobro Vault y confirmacion.
+El plugin resuelve esa operacion en un evento del hilo principal, sin comandos
+vanilla anidados ni objetos en escrow. Skript conserva el control de vuelo/impulso.
+El ensayo usa registros/piezas reales y Skript 2.17.1, Paper 26.1.2, Vault y Essentials.
+
+La Guia nueva pertenece a trabajo local previo aun sin publicar. Su pagina de alas
+queda conservada localmente, fuera de este commit y de la instalacion aislada;
+no habilitar ni registrar esa Guia como parte de esta entrega.
+Resultado local 29/11: 35 unitarios OK; Paper limpio, 68 comprobaciones OK y
+persistencia tras reinicio OK. Auditoria de terceros OK.
+No reemplaza cliente real: faltan revisar dibujo de alas, planeo/Shift con controles
+reales, defensa en combate y consola remota con todos los plugins.
+Botin anterior intacto: S entrega 2 nucleos, otras notas 1, victoria se consume una
+sola vez. Mantener privado; sin Discord hasta apertura autorizada.

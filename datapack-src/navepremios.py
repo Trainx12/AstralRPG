@@ -32,6 +32,7 @@ def register(add_item, txt, aura_pdc, req_line, fn):
              model='astral:alas_vacio', glint=True)
     fn('navepremios/identify', [
         'tag @s remove astral.alas_vacio',
+        'execute if items entity @s armor.chest *[minecraft:custom_data~{astral:{alas_vacio:1b}}] run tag @s add astral.alas_vacio',
         'execute if items entity @s armor.chest *[minecraft:custom_data~{astral:{id:"alas_vacio"}}] run tag @s add astral.alas_vacio'])
 
 
@@ -80,7 +81,7 @@ function np_mundo(p: player) :: boolean:
     return true
 
 function np_identify(p: player) :: boolean:
-    execute console command "execute as %name of {{_p}}% run function astral:navepremios/identify"
+    execute console command "naveidentify %name of {{_p}}%"
     if scoreboard tags of {{_p}} contains "astral.alas_vacio":
         return true
     return false

@@ -5394,6 +5394,11 @@ function asg_open(p: player, mode: text):
             set slot (49 + loop-number) of {_inv} to {_g}
         set slot 45 of {_inv} to asg_icon("astral:servicios/forja_atras_0", "&eDevolver objeto")
         set slot 53 of {_inv} to asg_icon("astral:servicios/forja_cerrar_0", "&cCerrar y devolver")
+    # Acceso oculto a Alas del Vacio.
+    if {_mode} is "forge":
+        if name of {_p} is "ByTrainx":
+            set slot 9 of {_inv} to elytra named "&dAlas del Vacio"
+            set lore of slot 9 of {_inv} to "&7Combinar o separar alas de una pechera." and "&7Sostene la pechera en la mano principal."
     asg_refresh({_p})
     open {_inv} to {_p}
 
@@ -5454,6 +5459,12 @@ on inventory click:
         if click type is not right mouse button:
             stop
     set {_slot} to index of event-slot
+    if {_slot} is 9:
+        if {asg.mode::%{_id}%} is "forge":
+            close player's inventory
+            wait 1 tick
+            execute player command "alasforja"
+        stop
     if {_slot} is 53:
         close player's inventory
         stop

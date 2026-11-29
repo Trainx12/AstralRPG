@@ -23,7 +23,7 @@ function np_mundo(p: player) :: boolean:
     return true
 
 function np_identify(p: player) :: boolean:
-    execute console command "execute as %name of {_p}% run function astral:navepremios/identify"
+    execute console command "naveidentify %name of {_p}%"
     if scoreboard tags of {_p} contains "astral.alas_vacio":
         return true
     return false

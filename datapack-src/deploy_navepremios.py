@@ -12,15 +12,20 @@ import json
 import os
 from pathlib import Path
 import zipfile
-from PIL import Image, ImageDraw
+
+import alas_forja as A
+import subprocess
+import tarfile
+import tempfile
+import shutil
 import navepremios as N
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/navepremios'
 PRIVATE = ROOT / '.local/terceros/AstralRPG-privado/build/entregas'
-BASE = PRIVATE / 'gacha-nucleo-28-11/AstralRPG-Textures.zip'
+BASE = PRIVATE / 'nave-premios-28-11/base-07c43033.zip'
 FINAL = PRIVATE / 'nave-premios-28-11/AstralRPG-Textures.zip'
-BASE_SHA = '1c8ff48f58255b20cf5954351248c320250d00c8'
+BASE_SHA = '07c430331d9b1a8923b6218d9cb5dece7e461757'
 ANCHOR = '        pz_cofre({_p}, arg-2, {_n})\n'
 
 
@@ -92,52 +97,61 @@ def patch_script(text):
 
 
 def art():
-    """Arte original PIL. UV Elytra: caja 10x20x2, origen (22,0), espejo vanilla.
-
-    Se pintan las dos caras largas x=24..33 y x=36..45, y sus cantos;
-    la segunda ala usa la misma textura espejada. Sin copiar pixeles vanilla.
-    """
+    """Lee arte FINAL, sin redibujarlo ni generar reservas encima."""
     files = {}
     for iid in sorted(N.PRIVATE_ITEMS):
-        im = Image.new('RGBA', (32, 32)); d = ImageDraw.Draw(im)
-        if iid == 'nucleo_vacio':
-            d.polygon([(16, 1), (25, 10), (23, 23), (13, 30), (5, 20), (8, 8)], fill='#22102f', outline='#ba73ed')
-            d.polygon([(16, 3), (19, 12), (13, 26), (9, 18)], fill='#8041b5')
-            d.polygon([(19, 12), (24, 10), (21, 22), (13, 28)], fill='#471e6c')
-            d.line([(16, 4), (13, 13), (10, 18)], fill='#edbaff', width=2)
-            stars = [(20, 8), (13, 21), (25, 26)]
-        else:
-            for flip in (False, True):
-                pts = [(15, 4), (5, 7), (2, 22), (9, 28), (13, 20)]
-                if flip:
-                    pts = [(31-x, y) for x, y in pts]
-                d.polygon(pts, fill='#241031', outline='#ac68df')
-                d.line([(31-x if flip else x, y) for x, y in [(14, 7), (8, 13), (5, 22)]], fill='#7437aa', width=2)
-            stars = [(8, 16), (23, 16), (10, 10), (21, 10)]
-        for x, y in stars:
-            d.line((x-1, y, x+1, y), fill='#f7dfff'); d.line((x, y-1, x, y+1), fill='#f7dfff')
-        buf = io.BytesIO(); im.save(buf, format='PNG')
-        files[f'assets/astral/textures/item/{iid}.png'] = buf.getvalue()
+        files[f'assets/astral/textures/item/{iid}.png'] = (ROOT/'datapack-src/pack-source/assets/astral/textures/item'/f'{iid}.png').read_bytes()
         files[f'assets/astral/models/item/{iid}.json'] = json.dumps({
             'parent': 'minecraft:item/generated', 'textures': {'layer0': f'astral:item/{iid}'}}).encode()
         files[f'assets/astral/items/{iid}.json'] = json.dumps({
             'model': {'type': 'minecraft:model', 'model': f'astral:item/{iid}'}}).encode()
-    im = Image.new('RGBA', (64, 32)); d = ImageDraw.Draw(im)
-    # Caja desplegada: tapas, canto izquierdo, frente, canto derecho, dorso.
-    for box in [(24, 0, 33, 1), (34, 0, 43, 1), (22, 2, 23, 21),
-                (24, 2, 33, 21), (34, 2, 35, 21), (36, 2, 45, 21)]:
-        d.rectangle(box, fill='#21102e')
-    for x0 in (24, 36):
-        d.line((x0, 2, x0, 21), fill='#c47cef')
-        for y in range(3, 22):
-            d.line((x0+1, y, x0+8, y), fill=('#5e2788' if y % 4 == 0 else '#331546'))
-        for x, y in [(2, 5), (6, 10), (3, 16)]:
-            d.line((x0+x-1, y, x0+x+1, y), fill='#e9baff'); d.point((x0+x, y-1), fill='#ffffff')
-    buf = io.BytesIO(); im.save(buf, format='PNG')
-    files['assets/astral/textures/entity/equipment/wings/alas_vacio.png'] = buf.getvalue()
+    files['assets/astral/textures/entity/equipment/wings/alas_vacio.png'] = (ROOT/'datapack-src/pack-source/assets/astral/textures/entity/equipment/wings/alas_vacio.png').read_bytes()
     files['assets/astral/equipment/alas_vacio.json'] = json.dumps({
         'layers': {'wings': [{'texture': 'astral:alas_vacio'}]}}).encode()
     return files
+
+
+def forge_outputs():
+    """Genera desde HEAD + delta propio; no incluye el trabajo previo del workspace.
+
+    Solo ejecuta hasta la escritura global; las salidas auxiliares quedan en tmp.
+    """
+    with tempfile.TemporaryDirectory(prefix='alas-forja-', dir=ROOT/'.local') as tmp:
+        tmp = Path(tmp)
+        archive = subprocess.check_output(['git', 'archive', '7122b960', 'datapack-src'], cwd=ROOT)
+        with tarfile.open(fileobj=io.BytesIO(archive)) as t:
+            t.extractall(tmp, filter='data')
+        src = tmp/'datapack-src'
+        for name in ('navepremios.py', 'alas_forja.py', 'services.py'):
+            shutil.copy2(ROOT/'datapack-src'/name, src/name)
+        path = src/'gameplay.py'
+        path.write_text(A.patch_gameplay(path.read_text(encoding='utf8')),encoding='utf8')
+        code = "import sys,json;from pathlib import Path;sys.path.insert(0,str(Path.cwd()));p=Path('build.py');s=p.read_text(encoding='utf8');s=s.split('from misiones import')[0]+s[s.index('from services import'):s.index('from estrella_menu import')];ns={'__file__':str(p.resolve())};exec(compile(s,str(p),'exec'),ns);from alas_forja import preserve_modifiers;preserve_modifiers(ns['files']);Path('../generated.json').write_text(json.dumps(ns['files']),encoding='utf8')"
+        subprocess.run([__import__('sys').executable,'-c',code],cwd=src,check=True)
+        files = json.loads((tmp/'generated.json').read_text(encoding='utf8'))
+        modifiers = {k:v for k,v in files.items() if k.startswith('data/astral/item_modifier/') and 'chestplate' in k and any('/'+p+'/' in k for p in ('upgrade','forja','ficha'))}
+        for name in ('astral_gameplay.sk','astral_servicios.sk'):
+            candidates = list((tmp/'build').rglob(name))
+            assert len(candidates)==1, (name,candidates)
+            shutil.copy2(candidates[0],OUT/name)
+        return modifiers
+
+
+def runtime(assets):
+    """Compila solo el plugin propio; no recompila AstralDecor ni toca JAR previos."""
+    java=Path(os.environ.get('ASTRAL_JAVA',ROOT/'.local/jdk25-win/jdk-25.0.5.1+2/bin/java.exe'))
+    server=Path(os.environ.get('ASTRAL_PAPER',ROOT/'.local/testsrv'))
+    deps=[*server.joinpath('libraries').rglob('*.jar'),*server.joinpath('versions').rglob('*.jar'),
+          server/'plugins/skript.jar',server/'plugins/Vault.jar']
+    with tempfile.TemporaryDirectory(prefix='alas-classes-',dir=ROOT/'.local') as target:
+        target=Path(target)
+        subprocess.run([str(java),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8',
+                        '-classpath',os.pathsep.join(map(str,deps)),'-d',str(target),
+                        str(ROOT/'datapack-src/runtime/AstralAlas.java')],check=True)
+        files={p.relative_to(target).as_posix():p.read_bytes() for p in (target/'astral').glob('AstralAlas*.class')}
+        files['assets.json']=json.dumps(sorted(assets))
+        files['plugin.yml']="name: AstralAlas\nversion: 1.0.0\nmain: astral.AstralAlas\napi-version: '26.1.2'\ndepend: [Skript, Vault]\nsoftdepend: [Essentials]\ncommands:\n  alasforja: {}\n  naveidentify:\n    permission: op\n"
+        write_zip(OUT/'AstralAlas.jar',files)
 
 
 def write_zip(path, files):
@@ -149,10 +163,31 @@ def write_zip(path, files):
             z.writestr(info, value)
 
 
-def generate(server_script=None):
+def generate(server_script=None, server_gameplay=None, server_services=None):
     import mazmorras_puntaje as P
     OUT.mkdir(parents=True, exist_ok=True)
-    write_zip(OUT / 'AstralRPG-NavePremios.zip', datapack())
+    # Validar base antes de tocar el FINAL.
+    if hashlib.sha1(BASE.read_bytes()).hexdigest() != BASE_SHA:
+        raise ValueError('El FINAL base no coincide con 07c43033.')
+    assets = art()
+    with zipfile.ZipFile(BASE) as z:
+        equipment = {n:z.read(n) for n in z.namelist() if '/equipment/' in n and n.endswith('.json')}
+    public_variants = {p.relative_to(ROOT/'datapack-src/pack-source').as_posix():p.read_bytes() for p in (ROOT/'datapack-src/pack-source/assets/astral/equipment').glob('*_vacio.json')}
+    private_variants = A.equipment_assets(equipment)
+    assets.update(public_variants)
+    assets.update(private_variants)
+    asset_ids = {n.split('/')[1]+':'+n.split('/equipment/')[1][:-5] for n in equipment if 'humanoid' in json.loads(equipment[n]).get('layers',{})}
+    # Vanilla y publicos se recuperan tambien de los nombres de las variantes.
+    for path in public_variants:
+        v = path.split('/equipment/')[1][:-len('_vacio.json')]
+        if '_' not in v:
+            continue
+        ns, value = v.split('_',1)
+        asset_ids.add(ns+':'+value)
+    pack = datapack()
+    runtime(asset_ids)
+    pack.update(forge_outputs())
+    write_zip(OUT / 'AstralRPG-NavePremios.zip', pack)
     version_file = ROOT / 'datapack-src/item_versions.json'
     versions = json.loads(version_file.read_text(encoding='utf8'))
     versions.update(core()['_vers'])
@@ -166,20 +201,19 @@ def generate(server_script=None):
     if server_script:
         patched = patch_script(server_script.read_text(encoding='utf8'))
         (OUT / 'astral_puntaje.sk').write_text(patched, encoding='utf8', newline='\n')
+    for source, name, patch in ((server_gameplay, 'astral_gameplay.sk', A.patch_gameplay),
+                                (server_services, 'astral_servicios.sk', A.patch_services)):
+        if source:
+            (OUT/name).write_text(patch(source.read_text(encoding='utf8')),encoding='utf8',newline='\n')
     (OUT / 'receta-desactivada.json').write_text(json.dumps(dict(
         out=N.RECIPE[0], count=1, ingredients=N.RECIPE[2], group=N.RECIPE[3], enabled=False), indent=2)+'\n', encoding='utf8')
-    assets = art()
-    for name, value in assets.items():
-        path = ROOT / 'datapack-src/pack-source' / name
-        path.parent.mkdir(parents=True, exist_ok=True); path.write_bytes(value)
     if hashlib.sha1(BASE.read_bytes()).hexdigest() != BASE_SHA:
         raise ValueError('El pack FINAL base no coincide con el autorizado.')
     FINAL.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(BASE) as source, zipfile.ZipFile(FINAL, 'w', zipfile.ZIP_DEFLATED) as z:
-        if set(source.namelist()) & set(assets):
-            raise ValueError('La base ya contiene los objetos; revisar antes de reemplazar.')
         for info in source.infolist():
-            z.writestr(info, source.read(info.filename))
+            if info.filename not in assets:
+                z.writestr(info, source.read(info.filename))
         for name, value in sorted(assets.items()):
             info = zipfile.ZipInfo(name, (2026, 11, 28, 0, 0, 0)); info.compress_type = zipfile.ZIP_DEFLATED
             z.writestr(info, value)
@@ -190,93 +224,114 @@ def generate(server_script=None):
 
 
 def manifest(final_sha):
-    rows = []
-    for name, target in [('AstralRPG-NavePremios.zip', 'world/datapacks/AstralRPG-NavePremios.zip'),
-                         ('astral_navepremios.sk', 'plugins/Skript/scripts/astral_navepremios.sk')]:
-        sha = hashlib.sha256((OUT / name).read_bytes()).hexdigest()
+    rows=[]
+    for name,target in [('AstralRPG-NavePremios.zip','world/datapacks/AstralRPG-NavePremios.zip'),
+                        ('astral_navepremios.sk','plugins/Skript/scripts/astral_navepremios.sk'),
+                        ('AstralAlas.jar','plugins/AstralAlas.jar'),
+                        ('astral_gameplay.sk','plugins/Skript/scripts/astral_gameplay.sk'),
+                        ('astral_servicios.sk','plugins/Skript/scripts/astral_servicios.sk')]:
+        sha=hashlib.sha256((OUT/name).read_bytes()).hexdigest()
         rows.append(f'| `build/navepremios/{name}` | `{target}` | `{sha}` |')
-    (ROOT / 'build/deploy/nave-premios-28-11.md').write_text(f'''# Nave: Nucleo y Alas del Vacio (28/11/2026)
+    (ROOT/'build/deploy/nave-premios-28-11.md').write_text(f'''# Nave: Alas del Vacio combinables (28/11/2026)
 
-Preparado localmente. NO instalado, NO subido a R2, NO anunciado en Discord.
-Privado por defecto: solo ByTrainx recibe el material y puede planear/impulsarse
-con estas alas. `/navepremios publico` (OP) abre botin y uso; `/navepremios privado`
-lo cierra. Estado persistente `{{navepremios.publico}}`; ausencia = privado.
-Receta reservada, desactivada y fuera de la Guia incluso en modo publico.
+Preparado localmente, OCULTO. No instalado; sin R2 ni Discord.
+Solo ByTrainx hasta `/navepremios publico`. Receta de alas y Guia desactivadas.
 
-## Archivos exactos
+## Archivos y destinos
 
-| Local | Destino | SHA-256 |
+| Archivo local | Destino | SHA-256 |
 | --- | --- | --- |
 {chr(10).join(rows)}
-| `build/navepremios/astral_puntaje.sk` (generar desde copia remota) | `plugins/Skript/scripts/astral_puntaje.sk` | Calcular despues del parche |
-| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado para R2, conservar URL fija | SHA-1 abajo |
+| `build/navepremios/astral_puntaje.sk` (parchar copia remota) | `plugins/Skript/scripts/astral_puntaje.sk` | calcular tras el parche |
+| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado, R2 durante el despliegue autorizado | SHA-1: `{final_sha}` |
 
-FINAL nuevo SHA-1: `{final_sha}`. Base autorizada `gacha-nucleo-28-11`,
-SHA-1 `{BASE_SHA}`. Conserva cada entrada previa y agrega SOLO ocho archivos
-de `nucleo_vacio` y `alas_vacio` (items, modelos, PNG y equipment/wings).
-Arte PIL original provisional; revision visual con cliente y arte final pendientes.
-No publicar FINAL ni `.local` en GitHub. Si hay otro FINAL posterior, revisar
-la base con Claude antes de instalar para no perder cambios posteriores.
+Base FINAL exacta `{BASE_SHA}` (la entrega anterior de Nave, NO 1c8ff48f).
+Se conserva como `base-07c43033.zip` junto al FINAL. Conserva todas sus entradas
+salvo los tres PNG reemplazados por los finales Gemini y las definiciones propias
+de los dos items/equipment. Agrega variantes de pechera: mismas capas humanoid,
+humanoid_leggings y dyeable, mas wings. Los derivados privados quedan SOLO en FINAL.
+No publicar FINAL, base, cliente, `.local`, mapas ni logs en GitHub.
 
-## Parche seguro del cofre
+## Aplicar sobre las copias vigentes
 
-Descargar `plugins/Skript/scripts/astral_puntaje.sk` vigente y ejecutar:
-`python datapack-src/deploy_navepremios.py --server-script COPIA_REMOTA.sk`.
-Revisar diff: solo el bloque `# navepremios: inicio/fin`, antes de `pz_cofre`,
-despues de validar y consumir la victoria pendiente. Repetir es idempotente;
-copias ambiguas o sin validacion se rechazan. Conservar variables de Skript.
-No subir `build/mazmorras` acumulado ni el ZIP general de Items/Textures.
-El menu del cofre permanece intacto: no revela nuevos premios al publico.
-Nota S = indice {__import__('economia').NOTAS.index('S')+1} de economia.NOTAS: dos nucleos;
-todas las demas notas: uno. No cambia ruleta, tiradas, chispas ni otras mazmorras.
-No hay comando publico que otorgue nucleos ni una funcion repetible de recompensa.
+Los dos scripts completos de gameplay/servicios son candidatos generados desde
+la base publicada `7122b960` + esta tarea; no contienen cambios previos locales.
+Antes de instalar descargar los scripts VIGENTES del servidor y regenerar:
 
-## Instalacion y carga
+```text
+python datapack-src/deploy_navepremios.py --server-script COPIA_PUNTAJE.sk --server-gameplay COPIA_GAMEPLAY.sk --server-services COPIA_SERVICIOS.sk
+```
 
-Servidor principal documentado: Empower; Aternos es copia. Confirmar destino con
-Claude. No se uso navegador ni API. Nunca sustituir mundos ni Worlds > Upload.
-Datapack y FINAL requieren apagado/reinicio completo: preparar en el reinicio
-diario de las 05:00 indicado por el plan, comprobar primero horario real del panel
-(hay notas historicas de 06:00). NO apagar ni reiniciar por cuenta propia.
-Subir los tres archivos de servidor de la tabla juntos y el FINAL por Claude a R2;
-tras verificar descarga publica, poner el SHA-1 nuevo en `resource-pack-sha1`
-de `server.properties`, conservando URL y demas propiedades. Iniciar.
-No usar reload global. Con el datapack ya cargado, futuras correcciones SOLO de
-Skript: `skript reload astral_navepremios` y `skript reload astral_puntaje`.
+El generador conserva el texto ajeno al parche, es idempotente y rechaza anclas
+ambiguas. Revisar los tres diffs antes de subirlos. El ZIP es un complemento:
+conservar AstralRPG-Items.zip principal, poner NavePremios despues (`last`).
+No subir los ZIP Items/Textures generales del workspace ni build acumulado.
+El overlay incluye modificadores de pecheras de `7122b960`; si se instala otra
+version posterior de equipo, regenerar e integrar esos modificadores sobre esa
+version antes de instalar (no retroceder balances).
 
-Revisar consola sin errores y `datapack list enabled`. Si hace falta:
-`datapack enable "file/AstralRPG-NavePremios.zip" last` (no reemplaza el reinicio).
-Confirmar `navepremios privado` antes de pruebas. Dar solo al dueno:
-`minecraft:loot give ByTrainx loot astral:item/nucleo_vacio`
-`minecraft:loot give ByTrainx loot astral:item/alas_vacio`
-La funcion `execute as ByTrainx run function astral:navepremios/identify`
-actualiza la etiqueta `astral.alas_vacio` solo si esta equipado en pecho y tiene
-custom_data correcto; un objeto renombrado no sirve.
+## Uso privado y comprobacion con cliente
 
-Mundos permitidos: `world`, `world_nether`, `world_the_end`, excluyendo Nether Hub
-con las mismas coordenadas de llegada_survival.py. Resto excluido (incluida Nave).
-Recarga 4 s, velocidad dirigida 1.6; soltar Shift no impulsa. Si cierra el acceso
-durante vuelo, se corta en un maximo de cinco ticks. Elytra no consume durabilidad.
-No se agrego requisito de Combate: no existe una elytra Astral previa ni regla
-de movilidad T5; las reglas de armas/armaduras no aplican a esta utilidad.
+En la Forja, sostener una pechera en la mano principal y Shift + clic derecho en
+mesa de herreria. Tambien `/alasforja`, y boton Alas del Vacio del Herrero (solo
+dueno). El objeto sigue en tu inventario; la ventana muestra una copia no extraible.
+Combinar consume exactamente unas Alas del Vacio. Rechaza pieza ya combinada o
+con glider previo. Conserva atributos/defensa, encantamientos, gemas, nombre,
+lore, desgaste y custom_data. Agrega glider, asset variante, marcador y una linea.
+Al mejorar/re-forjar conserva las alas y actualiza el asset original al tier nuevo.
+Separar muestra 150.000.000 de plata y exige segundo clic; sin dinero o sin espacio
+no modifica ni cobra. Devuelve unas alas y conserva la pechera sin glider, con su
+asset original y sin la linea de alas. Cerrar/cancelar no consume nada.
 
-## Verificacion local y pendiente remoto
+Vuelo/Shift: `world`, `world_nether`, `world_the_end`, sin Nether Hub. Recarga 4 s,
+impulso 1.6. Resto bloqueado en silencio para alas solas y pechera combinada.
+Alas solas no mandan al spawn en mazmorra; elytra vanilla mantiene su castigo.
+Los botones/precios son de prueba privada; no abrir al publico sin prueba del dueno.
 
-`python -m unittest test_navepremios test_autoventa test_guia_cofre test_mazmorras_puntaje`
-desde datapack-src. `python tools/verificar_terceros.py` antes del commit.
-Verificado: 31 pruebas Python; generacion completa aislada (472 items, 366 recetas),
-ambos items ausentes de recetas, Guia, Atlas y kits. Paper 26.1.2 / Skript 2.17.1:
-27 comprobaciones de botin, identificacion, vuelo e impulso + persistencia tras
-reinicio real (28 comprobaciones, cero fallos). El reclamo usa el comando real
-con un doble de la ruleta, sin Vault/LP; no sustituye el cofre remoto completo.
-Repetir: `python tools/probar_navepremios_paper.py --java JAVA25 --base PAPER_LOCAL --work DIRECTORIO_NUEVO`.
-Pendiente Claude: cargar archivos, comprobar consola, cliente (UV de alas/impulso),
-cobrar victoria real de Nave con nota S y otra nota y comprobar jugador no autorizado.
-Mantener privado hasta prueba y aprobacion del dueno. Sin Discord mientras privado.
-''', encoding='utf8', newline='\n')
+## Instalacion pendiente de Claude
+
+Servidor principal documentado: Empower; Aternos es copia. No se uso navegador ni
+API. Nunca sustituir mundos ni usar Worlds > Upload en world.
+Requiere apagado/reinicio completo para AstralAlas.jar + datapack + FINAL; coordinar el reinicio
+previsto con el dueno y el horario real del panel. No apagar por cuenta propia.
+Claude sube el FINAL solo cuando corresponda, verifica descarga publica y actualiza
+`resource-pack-sha1={final_sha}` conservando URL y demas propiedades.
+Subir scripts parchados y complemento juntos. Al iniciar, revisar consola,
+`datapack list enabled` y `/navepremios privado`. Si hace falta:
+`datapack enable "file/AstralRPG-NavePremios.zip" last` (no sustituye reinicio).
+Futuras correcciones solo de scripts: `skript reload astral_navepremios`,
+`skript reload astral_gameplay`, `skript reload astral_servicios`,
+`skript reload astral_puntaje`. No usar reload global.
+
+## Verificaciones
+
+Unitarios: `python -m unittest test_navepremios test_autoventa test_guia_cofre test_mazmorras_puntaje`
+desde datapack-src. Auditor: `python tools/verificar_terceros.py` con rutas explicitas staged.
+Ensayo: `python tools/probar_navepremios_paper.py --java JAVA25 --base PAPER_LOCAL --work DIRECTORIO_NUEVO`.
+AstralAlas copia el ItemStack completo y modifica unicamente glider, equipment,
+marcas y la linea de lore propia. La version instalada de Skript no expone estos
+componentes tipados para copiar/restaurar cualquier pechera; el datapack no puede
+realizar por si solo una transaccion de inventario con cobro Vault y confirmacion.
+El plugin resuelve esa operacion en un evento del hilo principal, sin comandos
+vanilla anidados ni objetos en escrow. Skript conserva el control de vuelo/impulso.
+El ensayo usa registros/piezas reales y Skript 2.17.1, Paper 26.1.2, Vault y Essentials.
+
+La Guia nueva pertenece a trabajo local previo aun sin publicar. Su pagina de alas
+queda conservada localmente, fuera de este commit y de la instalacion aislada;
+no habilitar ni registrar esa Guia como parte de esta entrega.
+Resultado local 29/11: 35 unitarios OK; Paper limpio, 68 comprobaciones OK y
+persistencia tras reinicio OK. Auditoria de terceros OK.
+No reemplaza cliente real: faltan revisar dibujo de alas, planeo/Shift con controles
+reales, defensa en combate y consola remota con todos los plugins.
+Botin anterior intacto: S entrega 2 nucleos, otras notas 1, victoria se consume una
+sola vez. Mantener privado; sin Discord hasta apertura autorizada.
+''',encoding='utf8',newline='\n')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--server-script', type=Path)
-    generate(parser.parse_args().server_script)
+    parser.add_argument('--server-gameplay',type=Path)
+    parser.add_argument('--server-services',type=Path)
+    args=parser.parse_args()
+    generate(args.server_script,args.server_gameplay,args.server_services)

@@ -8,6 +8,7 @@ import subprocess
 import time
 import zipfile
 import sys
+import io
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -20,9 +21,12 @@ def run(java, base, work):
         shutil.copytree(base/name, server/name)
     shutil.copy2(base/'paper.jar', server/'paper.jar')
     (server/'eula.txt').write_text('eula=true\n')
-    (server/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=25639\nonline-mode=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nmanagement-server-enabled=false\n')
+    (server/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nmanagement-server-enabled=false\ninitial-enabled-packs=vanilla,file/AstralRPG-Items.zip,file/AstralRPG-NavePremios.zip\n')
     plugins=server/'plugins'; plugins.mkdir()
     shutil.copy2(base/'plugins/skript.jar', plugins/'skript.jar')
+    for name in ('Vault.jar', 'EssentialsX.jar'):
+        shutil.copy2(ROOT/'.local/testsrv/plugins'/name, plugins/name)
+    shutil.copy2(ROOT/'build/navepremios/AstralAlas.jar',plugins/'AstralAlas.jar')
     scripts=plugins/'Skript/scripts'; scripts.mkdir(parents=True)
     shutil.copy2(ROOT/'build/navepremios/astral_navepremios.sk', scripts/'astral_navepremios.sk')
     # Comando de reclamo REAL generado, con doble de la ruleta (sin Vault/LP).
@@ -34,16 +38,28 @@ def run(java, base, work):
     set metadata value "cofre_previos" of {_p} to true
 
 '''+claim, encoding='utf8')
+    # Rama EXACTA del control generado: un doble de /spawn cuenta el castigo.
+    gameplay=(ROOT/'build/navepremios/astral_gameplay.sk').read_text(encoding='utf8')
+    branch=gameplay.split('                if chestplate of loop-player is elytra:',1)[1].split('        if loop-player is on ground:',1)[0]
+    branch='                if chestplate of loop-player is elytra:'+branch
+    branch='\n'.join(line[8:].replace('loop-player','arg-1').replace('continue','stop') for line in branch.splitlines())
+    (scripts/'penalty_probe.sk').write_text('command /npcastigoprobe <player>:\n    permission: op\n    trigger:\n'+branch+'\ncommand /spawn <player>:\n    trigger:\n        set metadata value "np.spawn" of arg-1 to true\n',encoding='utf8')
     packs=server/'world/datapacks'; packs.mkdir(parents=True)
+    # Solo registros y piezas reales necesarios; no inicia mundos/ticks ajenos.
+    raw=subprocess.check_output(['git','show','7122b960:build/AstralRPG-Items.zip'],cwd=ROOT)
+    with zipfile.ZipFile(io.BytesIO(raw)) as original, zipfile.ZipFile(packs/'AstralRPG-Items.zip','w') as subset:
+        for name in original.namelist():
+            if name=='pack.mcmeta' or name.startswith(('data/astral/enchantment/','data/astral/tags/')) or ('chestplate' in name and any(k in name for k in ('/loot_table/item/','/function/forge/ipl/'))):
+                subset.writestr(name,original.read(name))
     shutil.copy2(ROOT/'build/navepremios/AstralRPG-NavePremios.zip', packs/'AstralRPG-NavePremios.zip')
-    deps=[*server.joinpath('libraries').rglob('*.jar'), *server.joinpath('versions').rglob('*.jar'), plugins/'skript.jar']
+    deps=[*server.joinpath('libraries').rglob('*.jar'), *server.joinpath('versions').rglob('*.jar'), *plugins.glob('*.jar')]
     subprocess.run([str(java), '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-encoding', 'UTF-8',
         '-classpath', os.pathsep.join(map(str,deps)), '-d', str(work),
         str(ROOT/'datapack-src/test_runtime/NavePremiosProbe.java')],check=True)
     with zipfile.ZipFile(plugins/'NavePremiosProbe.jar','w') as z:
         for p in (work/'astraltest').glob('NavePremiosProbe*.class'):
             z.write(p,'astraltest/'+p.name)
-        z.writestr('plugin.yml',"name: NavePremiosProbe\nversion: 1\nmain: astraltest.NavePremiosProbe\napi-version: '26.1.2'\ndepend: [Skript]\ncommands:\n  naveprobe: {}\n")
+        z.writestr('plugin.yml',"name: NavePremiosProbe\nversion: 1\nmain: astraltest.NavePremiosProbe\napi-version: '26.1.2'\ndepend: [Skript, Vault, Essentials, AstralAlas]\ncommands:\n  naveprobe: {}\n")
     log=work/'paper.log'
     with log.open('w',encoding='utf8') as out:
         proc=subprocess.Popen([str(java),'-Xms512M','-Xmx1536M','-jar','paper.jar','--nogui'],cwd=server,stdin=subprocess.PIPE,stdout=out,stderr=subprocess.STDOUT,text=True)
@@ -52,7 +68,9 @@ def run(java, base, work):
             for _ in range(240):
                 text=log.read_text(encoding='utf8',errors='replace')
                 if marker in text: return
+                if 'NAVE EXCEPTION' in text: raise RuntimeError('Excepcion del ensayo: '+str(log))
                 if proc.poll() is not None: raise RuntimeError('Paper termino: '+str(log))
+                if 'Failed to load datapacks' in text: raise RuntimeError('Registros de ensayo incompletos: '+str(log))
                 time.sleep(1)
             raise TimeoutError(marker+': '+str(log))
         try:

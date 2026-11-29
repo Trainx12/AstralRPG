@@ -553,4 +553,5 @@ every 10 ticks:
     core=re.sub(r'"([^"\n]+)" is not in scoreboard tags of (\{_p\}|player)',r'\2 does not have the scoreboard tag "\1"',core)
     core=re.sub(r'"([^"\n]+)" is in scoreboard tags of (\{_p\}|player)',r'\2 has the scoreboard tag "\1"',core)
     core=core.replace('shift left mouse button or shift right mouse button','left mouse button with shift or right mouse button with shift')
-    return '# Generado por datapack-src/services.py. Requiere Skript 2.17+, Vault y EconomyShopGUI.\n'+ '\n'.join(options+cost+setup)+core
+    from alas_forja import patch_services
+    return patch_services('# Generado por datapack-src/services.py. Requiere Skript 2.17+, Vault y EconomyShopGUI.\n'+ '\n'.join(options+cost+setup)+core)

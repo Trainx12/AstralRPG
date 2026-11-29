@@ -3146,6 +3146,9 @@ if ITEM_VERSION == 32:
     from combat_migration import apply as apply_combat_migration
     apply_combat_migration(files, ITEMS, _vers)
 
+from alas_forja import preserve_modifiers
+preserve_modifiers(files)
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 for path, content in files.items():

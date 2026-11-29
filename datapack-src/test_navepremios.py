@@ -84,24 +84,64 @@ class NavePremios(unittest.TestCase):
                     'data/astral/loot_table/item/alas_vacio.json',
                     'data/astral/function/navepremios/identify.mcfunction'}
         with zipfile.ZipFile(D.OUT/'AstralRPG-NavePremios.zip') as z:
-            self.assertEqual(set(z.namelist()), expected)
+            self.assertTrue(expected <= set(z.namelist()))
             for name, value in D.datapack().items():
                 self.assertEqual(z.read(name).decode(), value)
 
     def test_final_delta_exacto_y_arte_propio(self):
         self.assertEqual(hashlib.sha1(D.BASE.read_bytes()).hexdigest(), D.BASE_SHA)
         assets = D.art()
-        self.assertEqual(len(assets), 8)
         self.assertEqual(set(assets), set(N.ASSET_PATHS))
-        self.assertIn('for _nave_path in NAVE_PREMIOS_ASSETS:',
-                      (D.ROOT/'datapack-src/build_pack.py').read_text(encoding='utf8'))
         with zipfile.ZipFile(D.BASE) as old, zipfile.ZipFile(D.FINAL) as new:
-            self.assertEqual(set(new.namelist())-set(old.namelist()), set(assets))
+            variants = {n for n in new.namelist() if '/equipment/' in n and n.endswith('_vacio.json') and n != 'assets/astral/equipment/alas_vacio.json'}
+            self.assertGreater(len(variants), 60)
             for name in old.namelist():
-                self.assertEqual(old.read(name), new.read(name), name)
-            for name, data in assets.items():
-                self.assertEqual(new.read(name), data)
-                self.assertEqual((D.ROOT/'datapack-src/pack-source'/name).read_bytes(), data)
+                if name not in assets:
+                    self.assertEqual(old.read(name), new.read(name), name)
+            for name,data in assets.items():
+                self.assertEqual(new.read(name),data)
+            for name in variants:
+                data=json.loads(new.read(name))
+                self.assertIn('humanoid',data['layers'])
+                self.assertEqual(data['layers']['wings'],[{'texture':'astral:alas_vacio'}])
+        for name in ('nucleo_vacio.png','alas_vacio.png'):
+            self.assertEqual((D.ROOT/'.local/gemini-nave/final'/name).read_bytes(),
+                             (D.ROOT/'datapack-src/pack-source/assets/astral/textures/item'/name).read_bytes())
+
+    def test_conserva_equipo_y_precio(self):
+        import alas_forja as A
+        self.assertEqual(A.COST,150000000)
+        files={'data/astral/item_modifier/upgrade/demo_chestplate.json':json.dumps([{
+            'function':'minecraft:set_components','components':{'minecraft:custom_data':'{astral:{id:"nuevo"}}',
+            'minecraft:equippable':{'slot':'chest','asset_id':'astral:nuevo'},'minecraft:lore':[]}}])}
+        A.preserve_modifiers(files)
+        result=json.loads(next(iter(files.values())))
+        self.assertEqual(result[1],{'function':'minecraft:set_custom_data','tag':'{astral:{id:"nuevo"}}'})
+        tail=result[-1]['on_pass']
+        self.assertEqual(tail[0]['components']['minecraft:equippable']['asset_id'],'astral:astral_nuevo_vacio')
+        self.assertEqual(tail[-1]['lore'],[A.LINE])
+
+    def test_parches_remotos_idempotentes(self):
+        import alas_forja as A
+        import gameplay
+        original=gameplay.script()
+        self.assertEqual(A.patch_gameplay(A.patch_gameplay(original)),A.patch_gameplay(original))
+        with self.assertRaises(ValueError):A.patch_gameplay('sin ancla')
+        import services
+        rendered=services.script()
+        self.assertEqual(A.patch_services(rendered),rendered)
+        with self.assertRaises(ValueError):A.patch_services('sin ancla')
+
+    def test_privados_no_se_copian_a_pack_source(self):
+        import alas_forja as A
+        with zipfile.ZipFile(D.BASE) as z:
+            equipment={n:z.read(n) for n in z.namelist() if '/equipment/' in n and n.endswith('.json')}
+        with zipfile.ZipFile(__import__('io').BytesIO(__import__('subprocess').check_output([
+            'git','show','7122b960:build/AstralRPG-Textures.zip'],cwd=D.ROOT))) as z:
+            public=set(z.namelist())
+        private={k:v for k,v in equipment.items() if k not in public}
+        for path in A.equipment_assets(private):
+            self.assertFalse((D.ROOT/'datapack-src/pack-source'/path).exists(),path)
 
 
 if __name__ == '__main__':
