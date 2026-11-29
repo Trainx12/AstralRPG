@@ -198,7 +198,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] guia_astral_n_3'
+    - '[openguimenu] guia_astral_3'
   'indice':
     material: PAPER
     slot: 49

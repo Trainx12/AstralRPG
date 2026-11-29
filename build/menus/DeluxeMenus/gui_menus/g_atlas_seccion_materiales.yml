@@ -130,9 +130,3 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_materiales_t6'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'

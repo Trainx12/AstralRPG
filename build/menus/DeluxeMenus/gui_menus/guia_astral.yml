@@ -1,15 +1,7 @@
-menu_title: '&f'
+menu_title: '&f'
 size: 54
 open_command: guiaastral
 register_command: true
-open_requirement:
-  requirements:
-    no_dueno:
-      type: '!string equals'
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] guia_astral_n'
 items:
   'b0_0':
     material: PAPER
@@ -194,11 +186,11 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_consumibles'
   'b3_0':
-    material: PAPER
+    material: PLAYER_HEAD
     slot: 14
     amount: 1
-    display_name: '&bTerrenos y mochilas'
-    item_model: 'astral:cuero_tratado'
+    display_name: '&bMochilas'
+    item_model: 'astral:mochila_ender'
     lore:
     - '&7Clic para abrir'
     item_flags:
@@ -207,12 +199,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_proteccion'
+    - '[openguimenu] g_mochilas'
   'b3_1':
     material: PAPER
     slot: 15
     amount: 1
-    display_name: '&bTerrenos y mochilas'
+    display_name: '&bMochilas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -222,12 +214,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_proteccion'
+    - '[openguimenu] g_mochilas'
   'b3_2':
     material: PAPER
     slot: 16
     amount: 1
-    display_name: '&bTerrenos y mochilas'
+    display_name: '&bMochilas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -237,12 +229,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_proteccion'
+    - '[openguimenu] g_mochilas'
   'b3_3':
     material: PAPER
     slot: 17
     amount: 1
-    display_name: '&bTerrenos y mochilas'
+    display_name: '&bMochilas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -252,7 +244,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_proteccion'
+    - '[openguimenu] g_mochilas'
   'b4_0':
     material: APPLE
     slot: 18

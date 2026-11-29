@@ -1,4 +1,4 @@
-menu_title: '&f'
+menu_title: '&f'
 size: 54
 items:
   'b0_0':
@@ -361,6 +361,186 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_stellarity'
+  'b6_0':
+    material: PAPER
+    slot: 27
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:cuero_tratado'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_1':
+    material: PAPER
+    slot: 28
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_2':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_3':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b7_0':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:gemas/rubi_5'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_1':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_2':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_3':
+    material: PAPER
+    slot: 35
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b8_0':
+    material: PAPER
+    slot: 36
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:autoventa'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_1':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_2':
+    material: PAPER
+    slot: 38
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_3':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
   'anterior':
     material: PAPER
     slot: 45

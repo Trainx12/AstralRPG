@@ -1,13 +1,5 @@
 menu_title: '&f&#ffe9a8Cavernas de Cristal'
 size: 54
-open_requirement:
-  requirements:
-    dueno:
-      type: string equals
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] guia_astral'
 items:
   'c0':
     material: KNOWLEDGE_BOOK
