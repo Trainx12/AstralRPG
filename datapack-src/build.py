@@ -3160,6 +3160,8 @@ from spell_perfora import generate as generate_spell_perfora
 generate_spell_perfora(files)
 from encmagia import generate as generate_encmagia
 generate_encmagia(files)
+from encnuevos import generate as generate_encnuevos
+generate_encnuevos(files)
 
 from guia_atlas import generate as generate_guia_atlas
 generate_guia_atlas(files, {i: it for i, it in ITEMS.items() if i not in PRIVATE_ITEMS and i != "autoventa"}, RID, item_stack, ing_pred, ing_name)

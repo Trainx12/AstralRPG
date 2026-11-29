@@ -37,7 +37,11 @@ function astral_en_pelea(p: player) :: boolean:
     set {{_t}} to {{-astral.pelea::%uuid of {{_p}}%}}
     if {{_t}} is not set:
         return false
-    if difference between {{_t}} and now is less than {SEGUNDOS} seconds:
+    set {{_espera}} to {SEGUNDOS} seconds
+    loop 3 times:
+        if scoreboard tags of {{_p}} contains "astral.recup%loop-number%":
+            set {{_espera}} to ({SEGUNDOS} - 3 * loop-number) * 1 second
+    if difference between {{_t}} and now is less than {{_espera}}:
         return true
     return false
 

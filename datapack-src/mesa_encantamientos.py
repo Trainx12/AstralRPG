@@ -14,6 +14,7 @@ from pathlib import Path
 import subprocess
 import zipfile
 from encmagia import MAGIA, DEFINITIVOS
+from encnuevos import NUEVOS
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -292,6 +293,7 @@ def descripciones():
     d.update({f'excellentenchants:{k}': v for k, v in ESPECIALES.items()})
     d.update(DATAPACKS)
     d.update({"astral:" + k: v[3] for k, v in MAGIA.items()})
+    d.update({"astral:" + k: v[3] for k, v in NUEVOS.items()})
     return d
 
 
@@ -333,7 +335,7 @@ def config():
         # Lista de encantamientos en el objeto, estilo Hypixel (la arma AstralMesa por paquetes).
         # Con pocos: cada uno con su descripcion. Con muchos: varios por linea, en azul.
         'tooltip': {'activo': True, 'con-descripcion-hasta': 4, 'por-linea': 3},
-        'nombres': {**NOMBRES, **{'astral:' + k: v[0] for k, v in MAGIA.items()}},
+        'nombres': {**NOMBRES, **{'astral:' + k: v[0] for k, v in {**MAGIA, **NUEVOS}.items()}},
         'botella': {'costo-xp': 5},
         'conducto': CONDUCTO,
         # Bastones de mago (carrot_on_a_stick): el juego solo les deja Irrompibilidad y Reparacion.
@@ -359,12 +361,12 @@ def dano_real():
 
 
 PLUGIN_YML = """name: AstralMesa
-version: 1.5.3
+version: 1.6.4
 main: astral.AstralMesa
 api-version: '26.1.2'
 description: Mesa de encantamientos con todos los encantamientos (vanilla y de plugins) salvo las mejoras del Herrero
 depend: [AuraSkills]
-softdepend: [ExcellentEnchants, packetevents, AstralParty]
+softdepend: [ExcellentEnchants, packetevents, AstralParty, AstralProgression, AstralJefesInmunes]
 commands:
   encmagia:
     description: Abre o cierra los encantamientos mágicos
@@ -385,12 +387,12 @@ permissions:
 def build_plugin(jdk, server, packetevents):
     import yaml
     jdk, server = Path(jdk), Path(server)
-    classes = ROOT / '.local' / 'mesa-classes'
+    classes = ROOT / '.local' / 'encnuevos-mesa-classes'
     classes.mkdir(parents=True, exist_ok=True)
     deps = [*server.joinpath('libraries').rglob('*.jar'), *server.joinpath('versions').rglob('*.jar'), Path(packetevents), server / 'plugins/auraskills.jar']
     javac = [str(jdk / ('java.exe' if os.name == 'nt' else 'java')), '-m', 'jdk.compiler/com.sun.tools.javac.Main']
     subprocess.run([*javac, '-encoding', 'UTF-8', '-source', '25', '-target', '25', '-nowarn', '-classpath',
-                    os.pathsep.join(map(str, deps)), '-d', str(classes), str(HERE / 'runtime' / 'AstralMesa.java'), str(HERE / 'runtime' / 'AstralMesaMagia.java')], check=True)
+                    os.pathsep.join(map(str, deps)), '-d', str(classes), str(HERE / 'runtime' / 'AstralMesa.java'), str(HERE / 'runtime' / 'AstralMesaMagia.java'), str(HERE / 'runtime' / 'AstralMesaNuevos.java')], check=True)
     OUT.mkdir(parents=True, exist_ok=True)
     dest = OUT / 'AstralMesa.jar'
     with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:

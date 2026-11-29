@@ -50,7 +50,7 @@ public final class EncMagiaProbe extends JavaPlugin implements Listener {
     }
     org.bukkit.enchantments.Enchantment ench(String id) {return Registry.ENCHANTMENT.get(NamespacedKey.fromString("astral:"+id));}
     Set<String> options(Player p,ItemStack item) {
-        var set=new HashSet<String>();for(var o:mesa.opciones(p,item)) if(o.ench().getKey().getNamespace().equals("astral"))set.add(o.ench().getKey().getKey());return set;
+        var set=new HashSet<String>();for(var o:mesa.opciones(p,item)) if(o.ench().getKey().getNamespace().equals("astral") && AstralMesaMagia.IDS.contains(o.ench().getKey().getKey()))set.add(o.ench().getKey().getKey());return set;
     }
     void cmd(String c) {Bukkit.dispatchCommand(Bukkit.getConsoleSender(),c);}
     int score(String key) {return Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.tmp").getScore(key).getScore();}

@@ -49,6 +49,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
     }
 
     public AstralMesaMagia magia;
+    public AstralMesaNuevos nuevos;
     int nivelesMax = 30, botellaCosto = 5;
     boolean particulas = true;
     Set<String> excluirNs = Set.of("astral");
@@ -93,6 +94,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         saveDefaultConfig();
         cargar();
         magia = new AstralMesaMagia(this);
+        nuevos = new AstralMesaNuevos(this);
         getServer().getPluginManager().registerEvents(this, this);
         programarPrecios();
         if ((tooltipActivo || precioActivo) && getServer().getPluginManager().getPlugin("packetevents") != null) {
@@ -102,6 +104,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
     }
 
     @Override public void onDisable() {
+        if (nuevos != null) nuevos.close();
         for (Player p : Bukkit.getOnlinePlayers()) p.removeScoreboardTag("astral.encmagia");
         if (paquetes != null) try { AstralMesaPaquetes.quitar(paquetes); } catch (Throwable ignored) {}
         for (Player p : Bukkit.getOnlinePlayers())
@@ -363,10 +366,13 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         boolean baston = esBaston(it), guadana = esGuadana(it);
         for (Enchantment e : Registry.ENCHANTMENT) {
             boolean magico = e.getKey().getNamespace().equals("astral") && AstralMesaMagia.IDS.contains(e.getKey().getKey());
-            if (magico) {
+            boolean nuevo = e.getKey().getNamespace().equals("astral") && AstralMesaNuevos.IDS.contains(e.getKey().getKey());
+            if (nuevo) {
+                if (nuevos == null || !nuevos.enabled() || !AstralMesaNuevos.accepts(e.getKey().getKey(), it)) continue;
+            } else if (magico) {
                 if (magia == null || !magia.enabled(p) || !AstralMesaMagia.accepts(e.getKey().getKey(), it)) continue;
             } else if (excluida(e)) continue;
-            if (magico) { /* custom_data validado arriba; no filtrar solo por material */ }
+            if (magico || nuevo) { /* custom_data validado arriba; no filtrar solo por material */ }
             else if (guadana) { if (!sirveGuadana(e, it)) continue; }
             else if (!e.canEnchantItem(it) && !(baston && bastones.contains(clave(e)))) continue;
             int actual = tiene.getOrDefault(e, 0), max = e.getMaxLevel();
@@ -419,7 +425,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         Component c;
         if (n != null && !n.isBlank()) c = Component.text(e.getMaxLevel() > 1 || lvl > 1 ? n + " " + romano(lvl) : n);
         else c = e.displayName(lvl);
-        if (e.getKey().getNamespace().equals("astral") && AstralMesaMagia.IDS.contains(e.getKey().getKey()))
+        if (e.getKey().getNamespace().equals("astral") && (AstralMesaMagia.IDS.contains(e.getKey().getKey()) || AstralMesaNuevos.IDS.contains(e.getKey().getKey())))
             c = c.color(Set.of("sabio_arcano", "eco_arcano", "escudo_mana").contains(e.getKey().getKey()) ? NamedTextColor.GOLD : NamedTextColor.AQUA);
         if (!e.getKey().getNamespace().equals("astral"))
             c = Component.text().append(c).color(e.isCursed() ? NamedTextColor.RED : NamedTextColor.BLUE).build();
@@ -556,7 +562,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         if (tooltipActivo && !ench.isEmpty()) {
             var visibles = new LinkedHashMap<Enchantment, Integer>();
             // Si el objeto ya ocultaba sus encantamientos (efectos Astral, gancho), solo se muestran los agregados.
-            ench.forEach((e, l) -> { if (!(oculto && e.getKey().getNamespace().equals("astral") && !AstralMesaMagia.IDS.contains(e.getKey().getKey()))) visibles.put(e, l); });
+            ench.forEach((e, l) -> { if (!(oculto && e.getKey().getNamespace().equals("astral") && !AstralMesaMagia.IDS.contains(e.getKey().getKey()) && !AstralMesaNuevos.IDS.contains(e.getKey().getKey()))) visibles.put(e, l); });
             lineas = bloque(visibles);
         }
         List<Component> abajo = conPrecio && !libro && (stellar || stellarInfo(meta) == null) ? lineasPrecio(meta) : List.of();
@@ -754,7 +760,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
 
     /** Aplica una opcion: cobra la XP y encanta. Devuelve un mensaje de error o null si salio bien. */
     public String encantar(Player p, ItemStack objeto, Opcion o) {
-        if (o.ench().getKey().getNamespace().equals("astral") && AstralMesaMagia.IDS.contains(o.ench().getKey().getKey()) && !opciones(p, objeto).contains(o))
+        if (o.ench().getKey().getNamespace().equals("astral") && (AstralMesaMagia.IDS.contains(o.ench().getKey().getKey()) || AstralMesaNuevos.IDS.contains(o.ench().getKey().getKey())) && !opciones(p, objeto).contains(o))
             return "Ese encantamiento no está disponible para vos o para ese objeto.";
         int tengo = xpTotal(p);
         if (tengo < o.puntos()) return "No te alcanza la XP: necesitás " + o.puntos() + " puntos y tenés " + tengo + ".";

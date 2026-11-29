@@ -84,6 +84,7 @@ public final class AstralMesaMagia implements Listener {
         if (!(sender instanceof ConsoleCommandSender) || args.length < 2) return true;
         Player p = Bukkit.getPlayerExact(args[1]);
         if (p == null) return true;
+        if (plugin.nuevos != null) plugin.nuevos.sync(p);
         if (args[0].equals("sync")) sync(p);
         if (args[0].equals("inicio")) begin(p);
         if (args[0].equals("fin")) casting.remove(p.getUniqueId());
@@ -216,6 +217,7 @@ public final class AstralMesaMagia implements Listener {
             if (!target.isDead() && target.getGameMode()!=GameMode.SPECTATOR &&
                 (d<=radius || (level>0 && party.contains(target) && d<=radius+2))) {
                 healing.put(target.getUniqueId(),new Heal(p.getUniqueId(),level,tick+seconds*20,pct,extra));
+                if (plugin.nuevos != null) plugin.nuevos.cured(p,target);
                 target.sendActionBar(net.kyori.adventure.text.Component.text("Curación: "+seconds+" s",net.kyori.adventure.text.format.NamedTextColor.GREEN));
             }
         }

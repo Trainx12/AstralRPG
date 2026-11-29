@@ -4,17 +4,29 @@
 on damage of living entity:
     attacker is a player
     damage cause is entity attack
-    attacker's tool is enchanted with excellentenchants:temper
-    if name of attacker is not "ByTrainx":
-        {astral.temple.publico} is true
+    set {_bonus} to 0
+    set {_temple} to false
+    if name of attacker is "ByTrainx":
+        set {_temple} to true
+    if {astral.temple.publico} is true:
+        set {_temple} to true
     set {_max} to max health of attacker
     {_max} > 0
     set {_falta} to {_max} - health of attacker
-    {_falta} > 0
     set {_lvl} to level of excellentenchants:temper of attacker's tool
+    if {_lvl} is not set:
+        set {_lvl} to 0
+    if {_temple} is false:
+        set {_lvl} to 0
     if {_lvl} > 1:
         set {_lvl} to 1
     set {_bonus} to 10 * {_lvl} * {_falta} / {_max}
+    # El JAR valida custom_data y el interruptor antes de poner la etiqueta.
+    if scoreboard tags of attacker contains "astral.ejecutor":
+        if health of victim < max health of victim * 0.30:
+            set {_ejecutor} to level of astral:ejecutor of attacker's tool
+            if {_ejecutor} is set:
+                set {_bonus} to max({_bonus}, 4 * min(4, {_ejecutor}))
     set damage to damage * (1 + {_bonus} / 100)
 
 # Trueno: rayo con un % del golpe (crece con el tier del arma). El de ExcellentEnchants queda en chance 0.

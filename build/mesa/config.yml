@@ -235,6 +235,20 @@ nombres:
   astral:sabio_arcano: Sabio Arcano
   astral:eco_arcano: Eco Arcano
   astral:escudo_mana: Escudo de Maná
+  astral:crecimiento: Crecimiento
+  astral:recuperacion: Recuperación
+  astral:ultimo_aliento: Último Aliento
+  astral:matagigantes: Matagigantes
+  astral:ejecutor: Ejecutor
+  astral:combo: Combo
+  astral:alcance: Alcance
+  astral:quiebra: Quiebra
+  astral:renuevo: Renuevo
+  astral:purificar: Purificar
+  astral:escudo_sagrado: Escudo Sagrado
+  astral:amplitud: Amplitud
+  astral:concentracion: Concentración
+  astral:escarcha: Escarcha
 botella:
   costo-xp: 5
 conducto:
@@ -436,6 +450,31 @@ descripciones:
     del daño. Sin Sifón ni otro eco. Definitivo.
   astral:escudo_mana: 'Paga con maná el 10/20/30% del daño recibido: 1 maná por 1
     punto de vida. Definitivo.'
+  astral:crecimiento: '+1% de vida máxima por nivel y pieza; set V: +20%.'
+  astral:recuperacion: La curación fuera de pelea empieza 3 s antes por nivel. Cuenta
+    la mejor pieza.
+  astral:ultimo_aliento: 'Un golpe mortal te deja con 10% de vida. Recarga: 5 min.
+    No funciona en PvP.'
+  astral:matagigantes: +3% de daño por nivel contra mobs de tier mayor que tu tier
+    de Combate.
+  astral:ejecutor: +4% de daño por nivel contra enemigos con menos del 30% de vida.
+    Solo el mayor entre esto y Temple.
+  astral:combo: +1% por golpe seguido al mismo enemigo, máximo 5/10/15%. Se corta
+    al cambiar de blanco o pasar 2 s.
+  astral:alcance: +0,25 bloques de alcance de ataque por nivel.
+  astral:quiebra: El mob recibe +3/6/9% de daño de cualquier fuente durante 4 s. Renueva,
+    no acumula.
+  astral:renuevo: Cada curado recupera 1% de vida máxima por segundo y nivel durante
+    3 s. Renueva, no acumula.
+  astral:purificar: 'Quita un efecto por curado: wither, veneno, lentitud, debilidad
+    o ceguera, en ese orden.'
+  astral:escudo_sagrado: Si el curado ya tenía vida llena, absorbe 5% de su vida máxima
+    por nivel durante 10 s. No acumula.
+  astral:amplitud: +0,5 bloques de radio por nivel para la Varita de Estallido.
+  astral:concentracion: +2% de daño de hechizo por nivel si no recibiste daño en los
+    últimos 5 s.
+  astral:escarcha: 10% de aplicar lentitud II durante 2 s al acertar un hechizo. Nunca
+    a jefes.
 precio-subasta:
   activo: true
   publico: false

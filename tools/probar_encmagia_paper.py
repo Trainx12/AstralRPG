@@ -11,7 +11,8 @@ import yaml
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def run(java, base, work):
+def run(java, base, work, probe='EncMagia', extra_scripts=(), artifacts=None):
+    artifact_root=ROOT if artifacts is None else Path(artifacts)
     server=work/'paper'
     server.mkdir(parents=True, exist_ok=True)
     for name in ('libraries','versions','cache'):
@@ -29,6 +30,19 @@ def run(java, base, work):
         shutil.copy2(base/'plugins'/name,plugins/name)
     for name in ('mythicmobs.jar','bettermodel.jar'):
         shutil.copy2(ROOT/'.local/testsrv/plugins'/name,plugins/name)
+    # Usar el Temple ya balanceado de producción, no el +5% por cada medio corazón vanilla.
+    if probe=='EncNuevos':
+        shutil.copy2(ROOT/'build/runtime/AstralProgression.jar',plugins/'AstralProgression.jar')
+        shutil.copy2(ROOT/'build/jefes/AstralJefesInmunes.jar',plugins/'AstralJefesInmunes.jar')
+        shutil.copy2(ROOT/'.local/tanda5a/GriefPrevention.jar',plugins/'GriefPrevention.jar')
+        ee=plugins/'ExcellentEnchants/enchants'
+        ee.mkdir(parents=True,exist_ok=True)
+        import sys
+        sys.path.insert(0,str(ROOT/'datapack-src'))
+        from ee_descripciones import ajustar, AJUSTES
+        for key in ('temper','thunder'):
+            source=base/f'plugins/ExcellentEnchants/enchants/{key}.yml'
+            (ee/(key+'.yml')).write_text(ajustar(source.read_text('utf8'),AJUSTES[key]),encoding='utf8')
     aura=plugins/'AuraSkills'
     aura.mkdir(exist_ok=True)
     for p in (base/'plugins/AuraSkills').glob('*.yml'):
@@ -37,17 +51,32 @@ def run(java, base, work):
     config=yaml.safe_load(config_path.read_text('utf8'))
     config['action_bar']['enabled']=False
     config_path.write_text(yaml.safe_dump(config,sort_keys=False),encoding='utf8')
-    shutil.copy2(ROOT/'build/mesa/AstralMesa.jar',plugins/'AstralMesa.jar')
+    shutil.copy2(artifact_root/'build/mesa/AstralMesa.jar',plugins/'AstralMesa.jar')
     shutil.copy2(ROOT/'build/runtime/AstralDecor.jar',plugins/'AstralDecor.jar')
     shutil.copy2(ROOT/'build/runtime/AstralParty.jar',plugins/'AstralParty.jar')
     # Mesa sin PacketEvents en este ensayo: el jugador NMS no tiene canal de cliente real.
     mesa=plugins/'AstralMesa'
     mesa.mkdir(exist_ok=True)
-    cfg=yaml.safe_load((ROOT/'build/mesa/config.yml').read_text('utf8'))
+    cfg=yaml.safe_load((artifact_root/'build/mesa/config.yml').read_text('utf8'))
     cfg['tooltip']['activo']=False; cfg['precio-subasta']['activo']=False
     (mesa/'config.yml').write_text(yaml.safe_dump(cfg,sort_keys=False,allow_unicode=True),encoding='utf8')
     scripts=plugins/'Skript/scripts'; scripts.mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/'build/gameplay/astral_armas_especiales.sk',scripts/'special_weapons.sk')
+    for name in extra_scripts:
+        shutil.copy2(ROOT/'build/gameplay'/name,scripts/name)
+    if probe=='EncNuevos':
+        (scripts/'encnuevosprobe.sk').write_text('''command /encnuevosespera <player> <boolean>:
+    executable by: console
+    trigger:
+        set {_t} to now
+        subtract 12 seconds from {_t}
+        set {-astral.pelea::%uuid of arg-1%} to {_t}
+        set {_actual} to astral_en_pelea(arg-1)
+        if {_actual} is arg-2:
+            send "MAGIA PASS Recuperacion espera correcta" to console
+        else:
+            send "MAGIA FAIL Recuperacion espera incorrecta" to console
+''',encoding='utf8')
     (scripts/'encmagiaprobe.sk').write_text('''command /encmagiapago <player>:
     executable by: console
     trigger:
@@ -56,15 +85,15 @@ def run(java, base, work):
         send "MAGIA PAY %{_ok}%" to console
 ''',encoding='utf8')
     packs=server/'probe/datapacks'; packs.mkdir(parents=True,exist_ok=True)
-    shutil.copy2(ROOT/'build/AstralRPG-Items.zip',packs/'AstralRPG-Items.zip')
+    shutil.copy2(artifact_root/'build/AstralRPG-Items.zip',packs/'AstralRPG-Items.zip')
     deps=[*server.joinpath('libraries').rglob('*.jar'),*server.joinpath('versions').rglob('*.jar'),
           plugins/'auraskills.jar',plugins/'AstralMesa.jar']
     subprocess.run([str(java),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-classpath',
-                    os.pathsep.join(map(str,deps)),'-d',str(work),str(ROOT/'datapack-src/test_runtime/EncMagiaProbe.java')],check=True)
+                    os.pathsep.join(map(str,deps)),'-d',str(work),str(ROOT/f'datapack-src/test_runtime/{probe}Probe.java')],check=True)
     with zipfile.ZipFile(plugins/'EncMagiaProbe.jar','w') as z:
-        for p in (work/'astral').glob('EncMagiaProbe*.class'):
+        for p in (work/'astral').glob(probe+'Probe*.class'):
             z.write(p,'astral/'+p.name)
-        z.writestr('plugin.yml',"name: EncMagiaProbe\nversion: 1\nmain: astral.EncMagiaProbe\napi-version: '26.1.2'\ndepend: [AstralMesa, AuraSkills, Skript]\ncommands:\n  encmagiaprobe: {}\n")
+        z.writestr('plugin.yml',f"name: EncMagiaProbe\nversion: 1\nmain: astral.{probe}Probe\napi-version: '26.1.2'\ndepend: [AstralMesa, AuraSkills, Skript]\ncommands:\n  encmagiaprobe: {{}}\n")
     log=work/'paper.log'
     with log.open('w',encoding='utf8') as out:
         proc=subprocess.Popen([str(java),'-Xms512M','-Xmx2G','-jar','paper.jar','--nogui'],cwd=server,
