@@ -1,0 +1,180 @@
+# Generado por mobs/mazmorra.py + mobs/tanda2.py
+astral_cumbre_control_sala1:
+  Type: ARMOR_STAND
+  Display: Control Plaza de la fuente
+  Health: 100
+  Options:
+    Invisible: true
+    Marker: true
+    Invincible: true
+    Silent: true
+    NoGravity: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+  Skills:
+  - foreach{s=AST_GOLEM_CONVIERTE_cumbre_sala1;sync=true} @EntitiesInRadius{r=66} ~onTimer:5 ?hastag{tag=cumbre.on}
+  - foreach{s=AST_ESQ_CONVIERTE_cumbre_sala1;sync=true} @EntitiesInRadius{r=66} ~onTimer:5 ?hastag{tag=cumbre.on}
+  - skill{s=CUMBRE_SALA1_INICIO} @self ~onTimer:20 ?playerwithin{d=34} ?!hastag{tag=cumbre.on} ?hastag{tag=cumbre.ready}
+  - skill{s=CUMBRE_SALA1_OLA2} @self ~onTimer:20 ?hastag{tag=cumbre.ola1} ?!hastag{tag=cumbre.ola2} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
+  - skill{s=CUMBRE_SALA1_OLA3} @self ~onTimer:20 ?hastag{tag=cumbre.ola2} ?!hastag{tag=cumbre.ola3} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
+  - skill{s=CUMBRE_SALA1_OLA4} @self ~onTimer:20 ?hastag{tag=cumbre.ola3} ?!hastag{tag=cumbre.ola4} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
+  - skill{s=CUMBRE_SALA1_LIMPIA} @self ~onTimer:20 ?hastag{tag=cumbre.ola4} ?!hastag{tag=cumbre.fin} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
+  - skill{s=CUMBRE_SALA1_RESET} @self ~onTimer:200 ?hastag{tag=cumbre.on} ?!playerwithin{d=58}
+astral_cumbre_control_sala2:
+  Type: ARMOR_STAND
+  Display: Control Trono del Yeti
+  Health: 100
+  Options:
+    Invisible: true
+    Marker: true
+    Invincible: true
+    Silent: true
+    NoGravity: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+  Skills:
+  - foreach{s=AST_ESQ_CONVIERTE_cumbre_sala2;sync=true} @EntitiesInRadius{r=160} ~onTimer:5 ?hastag{tag=cumbre.on}
+  - skill{s=CUMBRE_SALA2_INICIO} @self ~onTimer:20 ?playerwithin{d=128} ?!hastag{tag=cumbre.on} ?hastag{tag=cumbre.ready} ?hastag{tag=cumbre.unlocked}
+  - skill{s=CUMBRE_SALA2_LIMPIA} @self ~onTimer:20 ?hastag{tag=cumbre.ola1} ?!hastag{tag=cumbre.fin} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala2.busy} ?hastag{tag=cumbre.jefe.derrotado}
+  - skill{s=CUMBRE_SALA2_RESET} @self ~onTimer:200 ?hastag{tag=cumbre.on} ?!playerwithin{d=190}
+astral_cumbre_cofre:
+  Type: SHEEP
+  Display: '&6&lCofre de Cumbre Helada &7(clic)'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: true
+  Skills:
+  - cancelevent @self ~onInteract
+  - model{m=astral_cofre_rpg} @self ~onSpawn
+  - model{m=astral_cofre_rpg} @self ~onLoad
+  - state{s=open} @self ~onInteract
+  - command{c="dm open cofre_cumbre <trigger.name>"} @self ~onInteract
+  - addtag{tag=ad.cumbre.end} @self ~onSpawn
+  - addtag{tag=ad.cumbre.end} @self ~onLoad
+astral_cumbre_guia:
+  Type: VILLAGER
+  Display: '&b&lExpediciones Astrales &7- elegir destino'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: true
+    Profession: CARTOGRAPHER
+    VillagerType: PLAINS
+  Skills:
+  - cancelevent @self ~onInteract
+  - skill{s=AST_NPC_mago} @self ~onSpawn
+  - skill{s=AST_NPC_mago} @self ~onLoad
+  - state{s=saludo} @self ~onInteract
+  - command{c="dm open expediciones <trigger.name>"} @self ~onInteract
+  - addtag{tag=ad.cumbre.end} @self ~onSpawn
+  - addtag{tag=ad.cumbre.end} @self ~onLoad
+astral_npc_cumbre:
+  Type: VILLAGER
+  Display: '&8&lMazmorra: &7Cumbre Helada'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    Profession: MASON
+    VillagerType: PLAINS
+  Skills:
+  - cancelevent @self ~onInteract
+  - skill{s=AST_NPC_bruja} @self ~onSpawn
+  - skill{s=AST_NPC_bruja} @self ~onLoad
+  - state{s=saludo} @self ~onInteract
+  - command{c="lp user <trigger.name> permission set astral.descubierto.cumbre true"} @self ~onInteract ?~!haspermission{p=astral.descubierto.cumbre}
+  - message{m="&aDestino descubierto. &7Ya puedes encontrarlo en &e/mazmorras&7."} @trigger ~onInteract
+  - skill{s=CUMBRE_ENTRAR} @trigger ~onInteract
+astral_cumbre_yeti:
+  Type: RAVAGER
+  Display: '&f&lYeti de las Cumbres'
+  Health: 2475000
+  Damage: 14
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&f&lYeti de las Cumbres'
+    Range: 48
+    Color: WHITE
+    Style: SEGMENTED_10
+  Drops:
+  - snow_block 4-10 1
+  - leather 4-8 1
+  - exp 150
+  Skills:
+  - skill{s=AST_MODEL_astral_yeti_cumbre} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_yeti_cumbre} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 0.45
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/cristal_refinado"} @self ~onDeath 0.8
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - potion{type=SLOW;duration=100;level=2} @PlayersInRadius{r=6} ~onTimer:200
+  - leap{velocity=150;noise=0} @target ~onTimer:160 0.5
+  - message{m="&fUn rugido helado retumba en la montana..."} @PlayersInRadius{r=40} ~onSpawn
+  - skill{s=AST_YETI_PISOTON} @self ~onTimer:200
+  - teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=40}
+  - teleport @SpawnLocation ~onTimer:20 ?inblock{m=WATER}
+  - skill{s=AST_MUERTE} @self ~onDeath
+  - skill{s=AST_JEFE_SLAM_astral_yeti} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_3_frio} @self ~onTimer:80 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
+  - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
+  - command{c="execute at <caster.uuid> run tag @e[type=armor_stand,distance=..160,name='Control Trono del Yeti'] add cumbre.jefe.derrotado"} @self ~onDeath
+  - addtag{tag=ad.cumbre.sala2} @self ~onSpawn
+  - addtag{tag=ad.cumbre.sala2} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run minecraft:tp @s ~ ~ ~ -138.9 0"} @self ~onSpawn

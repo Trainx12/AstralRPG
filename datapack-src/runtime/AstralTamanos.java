@@ -37,7 +37,9 @@ import java.util.*;
 public final class AstralTamanos extends JavaPlugin {
     final Map<String, Double> altos = new HashMap<>();
     double factor; List<String> excluir; List<String> mundosExcluidos;
-    int ajustados;
+    int ajustados, redibujados;
+    /** Ultima escala total (entidad x modelo) que vio cada tracker: si cambia, BetterModel no redibuja solo las piezas quietas. */
+    final Map<UUID, Double> ultimaEscala = new HashMap<>();
     org.bukkit.NamespacedKey kVisible;
 
     @Override public void onEnable() {
@@ -120,6 +122,7 @@ public final class AstralTamanos extends JavaPlugin {
 
     void ajustar() {
         if (altos.isEmpty()) return;
+        Set<UUID> vistos = new HashSet<>();
         for (World w : Bukkit.getWorlds()) {
             boolean fuera = false;
             for (String m : mundosExcluidos) if (w.getName().startsWith(m)) fuera = true;
@@ -128,9 +131,27 @@ public final class AstralTamanos extends JavaPlugin {
                 if (e instanceof Player || !(e instanceof Enemy || e instanceof IronGolem) || e.isDead() || e.getTicksLived() < 60) continue;
                 EntityTrackerRegistry reg = BetterModel.registryOrNull(e.getUniqueId());
                 if (reg == null) continue;
+                vistos.add(e.getUniqueId());
                 for (EntityTracker t : reg.trackers()) { if (ajustar(e, t)) ajustados++; break; }
+                for (EntityTracker t : reg.trackers()) redibujar(e, t);
             }
         }
+        ultimaEscala.keySet().retainAll(vistos);
+    }
+
+    /**
+     * 26/11/2026: jefes "desarmados" (cabeza flotando, piezas separadas). BetterModel lee la escala en vivo pero solo
+     * reenvia las piezas que la animacion mueve; si la escala cambia despues de aparecer (este plugin, skills de MythicMobs),
+     * las piezas quietas quedan con el tamano viejo. Cuando cambia, forzar que reenvie todas (ahora y 2 ticks despues).
+     */
+    void redibujar(LivingEntity e, EntityTracker t) {
+        AttributeInstance sc = e.getAttribute(Attribute.SCALE);
+        double total = (sc == null ? 1 : sc.getValue()) * t.scaler().scale(t);
+        Double antes = ultimaEscala.put(e.getUniqueId(), total);
+        if (antes != null && Math.abs(antes - total) < 1e-4) return;
+        t.forceUpdate(true);
+        Bukkit.getScheduler().runTaskLater(this, () -> { if (!t.isClosed()) t.forceUpdate(true); }, 2);
+        redibujados++;
     }
 
     boolean ajustar(LivingEntity e, EntityTracker t) {
@@ -159,7 +180,7 @@ public final class AstralTamanos extends JavaPlugin {
     @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (a.length > 0 && a[0].equals("recargar")) { reloadConfig(); factor = getConfig().getDouble("factor", 0.9);
             excluir = getConfig().getStringList("excluir-modelos"); mundosExcluidos = getConfig().getStringList("mundos-excluidos"); leerModelos(); }
-        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados);
+        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados + ", redibujados " + redibujados);
         return true;
     }
 }

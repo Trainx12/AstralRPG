@@ -1,0 +1,193 @@
+menu_title: '&f&#ffe9a8Nucleo de Venta'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'resultado':
+    material: HEART_OF_THE_SEA
+    slot: 20
+    amount: 1
+    display_name: '&6Nucleo de Venta Automatica'
+    item_model: 'astral:autoventa'
+    lore:
+    - '&7Cuando se te llena el inventario en las'
+    - '&7Minas Astrales, vende solo tus minerales'
+    - '&7al precio de la Venta rapida.'
+    - '&7Funciona llevandolo en el inventario.'
+    - '&eShift + clic derecho: prender / apagar.'
+    - '&7El equipo y los objetos con nombre no se'
+    - '&7venden.'
+    - '&cRequiere Mineria 100.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material0':
+    material: PAPER
+    slot: 14
+    amount: 16
+    display_name: '&f16x Cristal Arcano Refinado'
+    item_model: 'astral:cristal_refinado'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material1':
+    material: NETHERITE_BLOCK
+    slot: 15
+    amount: 64
+    display_name: '&f64x Bloque de netherite'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material2':
+    material: DIAMOND_BLOCK
+    slot: 16
+    amount: 64
+    display_name: '&f64x Bloque de diamante'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material3':
+    material: PAPER
+    slot: 23
+    amount: 16
+    display_name: '&f16x Esencia del Nether'
+    item_model: 'astral:esencia_nether'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material4':
+    material: ECHO_SHARD
+    slot: 24
+    amount: 4
+    display_name: '&f4x Nucleo del Vacio'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material5':
+    material: EMERALD_BLOCK
+    slot: 25
+    amount: 32
+    display_name: '&f32x Bloque de esmeralda'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material6':
+    material: ENDER_EYE
+    slot: 32
+    amount: 16
+    display_name: '&f16x Ojo de ender'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material7':
+    material: PAPER
+    slot: 33
+    amount: 16
+    display_name: '&f16x Netherita Reforzada'
+    item_model: 'astral:netherita_reforzada'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material8':
+    material: PAPER
+    slot: 34
+    amount: 16
+    display_name: '&f16x Nucleo de Furia'
+    item_model: 'astral:nucleo_furia'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo0':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: ' '
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo1':
+    material: KNOWLEDGE_BOOK
+    slot: 40
+    amount: 1
+    display_name: '&6&lComo se fabrica'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Forja Astral, al lado de una Mesa de'
+    - '&7Herreria.'
+    - '&7Requiere Mineria 100.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: ' '
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

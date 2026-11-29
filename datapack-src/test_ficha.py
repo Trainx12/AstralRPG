@@ -29,8 +29,9 @@ class FichaTests(unittest.TestCase):
             c=self.components(iid)
             hidden=c['minecraft:tooltip_display']['hidden_components']
             self.assertNotIn('minecraft:enchantments',hidden)
-            # El Herrero no mejora bastones: solo tienen la ficha +0.
-            for level in ([0] if iid.startswith('baston') else range(11)):
+            # El Herrero no mejora bastones ni guantes (mano secundaria, %): solo tienen la ficha +0.
+            sin_mejora=iid.startswith('baston') or iid=='guantes_meteoro'
+            for level in ([0] if sin_mejora else range(11)):
                 with self.subTest(iid=iid,level=level):
                     mods=read(f'item_modifier/ficha/{iid}/{level}.json')
                     self.assertEqual(mods[0]['target'],'item_name')
@@ -39,11 +40,11 @@ class FichaTests(unittest.TestCase):
                     self.assertEqual(lines[-1],RAREZA[tier][0]+' '+kind)
                     self.assertEqual(lore[-1]['color'],RAREZA[tier][1])
                     self.assertTrue(lore[-1]['bold'])
-                    stars=0 if iid.startswith('baston') else level
+                    stars=0 if sin_mejora else level
                     self.assertEqual(text(mods[0]['name']).count('✪'),stars)
                     colors=[s['color'] for s in mods[0]['name'].get('extra',[]) if s['text']=='✪']
                     self.assertEqual(colors.count('red'),max(0,stars-5))
-                    damage=next((m['amount']+1 for m in c.get('minecraft:attribute_modifiers',[]) if m['type']=='minecraft:attack_damage'),None)
+                    damage=next((m['amount']+1 for m in c.get('minecraft:attribute_modifiers',[]) if m['type']=='minecraft:attack_damage' and m['operation']=='add_value'),None)
                     if damage is not None:
                         factor=MEJORA_DANO[level-1] if level else 1
                         expected='Daño: +'+fmt(damage*factor)

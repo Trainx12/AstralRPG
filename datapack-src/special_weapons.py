@@ -77,7 +77,9 @@ def register(add_item, recipes, txt, weapon_mods):
         if req:   # mismo formato que build.aura_pdc / build.req_line
             pdc['auraskills:item_requirements'] = {f'auraskills:{req[0]}': int(req[1])}
         add_item(iid, 'minecraft:'+w['base'], w['name'], w['color'],
-                 [txt('Arma especial - cualquier clase', w['color'])] +
+                 # 26/11 (dueno): la Varita de Curacion avisa arriba que es tier 3.
+                 [txt(f"Arma especial Tier {w['tier']} - cualquier clase" if iid == 'varita_curacion'
+                      else 'Arma especial - cualquier clase', w['color'])] +
                  [txt('Habilidades: mobs; jugadores solo en arena PvP.', 'yellow')] +
                  ([txt(f'Requiere: {SKILLS[req[0]]} {req[1]}', 'red')] if req else []),
                  {'type':'weapon', 'special':iid, 'tier':w['tier']}, model=w.get('model','astral:'+iid),

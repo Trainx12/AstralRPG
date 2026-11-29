@@ -117,7 +117,8 @@ def prepare(iid, name, base, lore, data, components, pdc):
 
 def mejorable(source):
     """El Herrero mejora armas (bastones incluidos) y armaduras; taladros incluidos; no motosierras."""
-    return source['kind'] not in ('saw', 'talisman')
+    # Guantes: van en la mano secundaria y dan %, la Mejora del Herrero no les suma nada.
+    return source['kind'] not in ('saw', 'talisman', 'gloves')
 
 
 def enchant_lines(comps):
@@ -157,7 +158,12 @@ def weapon_stats(source, level):
         labels={'max_health':'Vida máxima','attack_damage':'Daño','movement_speed':'Velocidad','armor':'Defensa'}
         return [stat(labels[m['type'].split(':')[-1]], '+'+num(m['amount']*100)+'%', 'green') for m in comps['minecraft:attribute_modifiers']]
     mods = comps.get('minecraft:attribute_modifiers', [])
-    damage = next((m['amount'] + 1 for m in mods if m['type'] == 'minecraft:attack_damage'), None)
+    damage = next((m['amount'] + 1 for m in mods if m['type'] == 'minecraft:attack_damage'
+                   and m.get('operation', 'add_value') == 'add_value'), None)
+    # Nudillos de Rubi (26/11): mano secundaria, % sobre el dano del arma de la principal.
+    for m in mods:
+        if m['type'] == 'minecraft:attack_damage' and m.get('operation') == 'add_multiplied_total':
+            lines.append(stat('Daño del arma', f"+{num(m['amount'] * 100)}%", 'red'))
     factor = MEJORA_DANO[level - 1] if level else 1
     if damage is not None:
         lines.append(stat('Daño', '+' + fmt(damage * factor), 'red', damage * (factor - 1) if level else None))

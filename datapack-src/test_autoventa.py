@@ -22,6 +22,9 @@ class Autoventa(unittest.TestCase):
             self.assertIn('Shift + clic derecho: prender / apagar.', json.dumps(comp['minecraft:lore']))
             self.assertIn('"auraskills:item_requirements":{"auraskills:mining":100}', comp['minecraft:custom_data'])
             for path in z.namelist():
+                # 29/11 (dueno): receta de Forja abierta: solo la 367 (al final de RECIPES) puede nombrarla.
+                if path.endswith('/forge/r/367.mcfunction'):
+                    continue
                 if '/guia' in path or '/recipe/' in path or '/forge/' in path or '/atlas/' in path:
                     self.assertNotIn(b'autoventa', z.read(path), path)
             identify = z.read('data/astral/function/autoventa/identify.mcfunction').decode()

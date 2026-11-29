@@ -14,7 +14,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 3'
     - ''
-    - '&cRequiere: Combate 20'
+    - '&cRequiere: Combate 22'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&#5555FF&lRARA HACHA'
     item_flags:

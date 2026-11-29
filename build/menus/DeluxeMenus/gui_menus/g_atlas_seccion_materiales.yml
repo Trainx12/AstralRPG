@@ -111,3 +111,28 @@ items:
     - HIDE_DYE
     click_commands:
     - '[close]'
+  'altos':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&bMateriales Tier 6-10'
+    item_model: 'astral:fragmento_ocaso'
+    lore:
+    - '&7Los materiales de los tiers altos.'
+    - '&7'
+    - '&e» Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_materiales_t6'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'

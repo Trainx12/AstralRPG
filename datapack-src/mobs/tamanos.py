@@ -11,7 +11,9 @@ VANILLA={'SKELETON':(.6,1.99),'CREEPER':(.6,1.7),'FOX':(.6,.7),'CHICKEN':(.4,.7)
          # 23/11: aranas y cangrejo pasaron de SPIDER a ZOGLIN (la arana dibuja sus ojos rojos aunque este invisible).
          # Se deja el alto de la arana para que el modelo se vea igual; AstralTamanos ajusta la caja en el server.
          'ZOGLIN':(1.4,.9)}
-SPECIAL={'astral_yeti_cumbre':('astral_yeti',2.0),
+# 28/11 (dueno): el Yeti de la Cumbre se veia de ~22 bloques (3,5 x s x escala) y con AstralTamanos su caja era de
+# ~20 x 18: se le pegaba desde lejos. s=1.2 -> se ve de ~8 bloques y la caja queda de ~7 de alto y ~6 de ancho.
+SPECIAL={'astral_yeti_cumbre':('astral_yeti',1.2),
          'astral_golem_forja_mazmorra':('astral_golem_forja',2.0)}  # como un ancestral (dueno 13/11)
 
 def rotate(p, origin, angles):
@@ -55,6 +57,10 @@ def scale(model,s,entity):
     # Restaurar la formula anterior a d51e4de: BetterModel tambien recibe la
     # escala vanilla. Ensanchar esta caja agranda el modelo completo en juego.
     return round(min(16,dimensions(model,s)[1]/VANILLA[entity][1]),6)
+
+def visible_height(model,s,entity):
+    # BetterModel dibuja el modelo (ya por s) multiplicado tambien por la scale vanilla de la entidad.
+    return dimensions(model,s)[1]*scale(model,s,entity)
 
 def skills(model,s,entity,protect_sanctuary=True):
     sc=scale(model,s,entity)

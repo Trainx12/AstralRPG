@@ -518,7 +518,12 @@ def mobs_yaml():
     fx = __import__('efectos').mm_fx
     ojo_vida = round(vida() * OJO_VIDA)
     timonel = round(TIMONEL_EZ * VIDA_REF[5] * 1.5)
-    sk = [
+    try:
+        from mobs.jefes_combate import distancia
+    except ImportError:
+        from jefes_combate import distancia
+    # 28/11: tambien castiga de lejos al que tiene baston (mobs/jefes_combate.py).
+    sk = [*distancia('astral_capitan_vacio'),
         'skill{s=NAVE_CAP_MODELO} @self ~onSpawn', 'skill{s=NAVE_CAP_MODELO} @self ~onLoad',
         'skill{s=NAVE_CAP_APARECE} @self ~onSpawn',
         'state{s=attack} @self ~onAttack',

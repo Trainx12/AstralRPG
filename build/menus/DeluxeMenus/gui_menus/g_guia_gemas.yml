@@ -1,0 +1,292 @@
+menu_title: '&f&#ffe9a8Gemas'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lGemas'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Se engarzan en armas y armaduras desde'
+    - '&7el Herrero Astral: boton Gemas'
+    - '&7(Reforja).'
+    - '&7Ranuras: tier 1-3 una, tier 4-7 dos,'
+    - '&7tier 8-10 tres.'
+    - '&7Cuesta plata engarzar y sacar una gema'
+    - '&7(mas cara cuanto mas tier y calidad).'
+    - '&7La misma gema da otra cosa en un arma'
+    - '&7que en una armadura.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: KNOWLEDGE_BOOK
+    slot: 2
+    amount: 1
+    display_name: '&6&l5 calidades'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7De peor a mejor: Cruda, Pulida,'
+    - '&7Impecable, Perfecta, Estelar.'
+    - '&7Cuanto mejor la calidad, mas fuerte el'
+    - '&7efecto. Perfecta y Estelar suman un'
+    - '&7segundo efecto chico.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&cRubí Impecable'
+    item_model: 'astral:gemas/rubi_3'
+    lore:
+    - '&7En arma: +11% daño'
+    - '&7En armadura (cada pieza): +3,5% vida'
+    - '&7máxima'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&cForja de Rubi'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_rubi'
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&9Zafiro Impecable'
+    item_model: 'astral:gemas/zafiro_3'
+    lore:
+    - '&7En arma: +11% maná máximo, +12%'
+    - '&7regeneración de maná'
+    - '&7En armadura (cada pieza): +8%'
+    - '&7regeneración de maná'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&9Lago de Zafiro'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_zafiro'
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&aJade Impecable'
+    item_model: 'astral:gemas/jade_3'
+    lore:
+    - '&7En arma: +8% velocidad de ataque'
+    - '&7En armadura (cada pieza): +2% velocidad'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&aGrietas de Jade'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_jade'
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&6Topacio Impecable'
+    item_model: 'astral:gemas/topacio_3'
+    lore:
+    - '&7En arma: +12% plata por baja'
+    - '&7En armadura (cada pieza): +3% de'
+    - '&7duplicar drops Astral'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&cForja de Rubi'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_topacio'
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&5Amatista Impecable'
+    item_model: 'astral:gemas/amatista_3'
+    lore:
+    - '&7En arma: +5% prob. crítica'
+    - '&7En armadura (cada pieza): +7% daño'
+    - '&7crítico'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&5Jardin de Amatista'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_amatista'
+  'c7':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&bÓpalo Impecable'
+    item_model: 'astral:gemas/opalo_3'
+    lore:
+    - '&7En arma: +15% daño a élites y jefes'
+    - '&7En armadura (cada pieza): +8% Defensa de'
+    - '&7la pieza'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&8Corazon de Opalo y Onix'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_opalo'
+  'c8':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&8Ónix Impecable'
+    item_model: 'astral:gemas/onix_3'
+    lore:
+    - '&7En arma: 40% de curar 1,5% de tu vida al'
+    - '&7golpear'
+    - '&7En armadura (cada pieza): devuelve 0,5%'
+    - '&7de la vida del atacante'
+    - '&8Calidad &9Impecable'
+    - '&7'
+    - '&7&8Corazon de Opalo y Onix'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_onix'
+  'c9':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&d&lCavernas de Cristal'
+    item_model: 'astral:cavernas/cristal_caverna'
+    lore:
+    - '&7Primer mundo de gemas (tier 4 y 5).'
+    - '&7Casi siempre Crudas y Pulidas.'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas_cavernas'
+  'c10':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&5&lVacio Estelar'
+    item_model: 'astral:vacio/fragmento_estelar'
+    lore:
+    - '&7Segundo mundo de gemas (tier 6 a 8).'
+    - '&7Impecables, Perfectas y Estelares.'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas_vacio'
+  'c11':
+    material: KNOWLEDGE_BOOK
+    slot: 15
+    amount: 1
+    display_name: '&6&lCofres de mazmorra'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Al ganar una mazmorra, el cofre puede'
+    - '&7traer una gema segun tu nota: D 5%, C'
+    - '&710%, B 18%, A 30%, S 45%.'
+    - '&7Con nota A o S la calidad es como la de'
+    - '&7una mazmorra un tier mas alta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_n_3'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

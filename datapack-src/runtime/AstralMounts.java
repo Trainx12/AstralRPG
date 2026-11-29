@@ -47,6 +47,44 @@ final class AstralMounts implements Listener {
         // Lista positiva: nunca lobby, minas, mazmorras, arenas ni otros mundos.
         return Set.of("world","world_nether","world_the_end","sala_dueno").contains(w.getName());
     }
+    /* 29/11: BetterModel borra el equipo del mob base en los paquetes (hideOption.equipment). Sin la silla
+       en el cliente el caballo no se puede conducir (el movimiento lo calcula el cliente) y la silla vanilla
+       aparecia un momento sobre el caballo invisible. La silla real queda SIN dibujo (equippable sin modelo):
+       cuenta como ensillado para el cliente y solo se ve la silla del modelo 3D. */
+    static ItemStack hiddenSaddle() {
+        ItemStack saddle=new ItemStack(Material.SADDLE);var meta=saddle.getItemMeta();
+        var equip=meta.getEquippable();equip.setSlot(EquipmentSlot.SADDLE);equip.setModel(null);meta.setEquippable(equip);
+        saddle.setItemMeta(meta);return saddle;
+    }
+    static boolean isHiddenSaddle(ItemStack item) {
+        return item!=null && item.getType()==Material.SADDLE && item.hasItemMeta() && item.getItemMeta().hasEquippable() &&
+            item.getItemMeta().getEquippable().getModel()==null;
+    }
+    private void fixSaddle(AbstractHorse horse) {
+        ItemStack saddle=horse.getInventory().getSaddle();
+        if(saddle!=null && saddle.getType()==Material.SADDLE && !isHiddenSaddle(saddle))horse.getInventory().setSaddle(hiddenSaddle());
+    }
+    /** Deja pasar el equipo (solo la silla sin dibujo) para que el cliente sepa que esta ensillado. */
+    private void showEquipment(Entity e) {
+        if(!Bukkit.getPluginManager().isPluginEnabled("BetterModel"))return;
+        var registry=BetterModel.registryOrNull(e.getUniqueId());if(registry==null)return;
+        boolean changed=false;
+        for(var tracker:registry.trackers()) {
+            var o=tracker.hideOption();if(!o.equipment())continue;
+            tracker.hideOption(new kr.toxicity.model.api.tracker.EntityHideOption(false,o.fire(),o.visibility(),o.glowing()));changed=true;
+        }
+        if(changed) {
+            registry.refresh();
+            // Reenviar el equipo ahora que BetterModel ya no lo vacia.
+            if(e instanceof AbstractHorse h) {ItemStack s=h.getInventory().getSaddle();
+                if(s!=null && !s.getType().isAir()) {h.getInventory().setSaddle(null);Bukkit.getScheduler().runTask(plugin,()->{if(h.isValid())h.getInventory().setSaddle(hiddenSaddle());});}}
+        }
+    }
+    @EventHandler(ignoreCancelled=true)
+    public void noSaddleTaking(org.bukkit.event.inventory.InventoryOpenEvent e) {
+        // La silla sin dibujo no sale de la montura (vuelve como silla normal al morir).
+        if(e.getInventory().getHolder() instanceof Entity holder && isMount(holder))e.setCancelled(true);
+    }
     private void stop(Mob m) {m.getPathfinder().stopPathfinding();m.setAI(false);m.setVelocity(new Vector());}
     private Location safeNear(Player p) {
         Location at=p.getLocation();World w=p.getWorld();
@@ -175,6 +213,7 @@ final class AstralMounts implements Listener {
         label(e);
         if(e instanceof AbstractHorse horse) {
             horse.setTamed(true);horse.setAI(!horse.getPassengers().isEmpty());horses.add(horse.getUniqueId());
+            fixSaddle(horse);showEquipment(horse);
         }
     }
     AstralMounts(JavaPlugin plugin) {
@@ -260,17 +299,18 @@ final class AstralMounts implements Listener {
         ItemStack saddle=horse.getInventory().getSaddle();
         // Migracion de la silla virtual antigua, sin regalar otra ni perderla.
         if((saddle==null || saddle.getType().isAir()) && horse.getScoreboardTags().contains("astral.ensillado")) {
-            horse.getInventory().setSaddle(new ItemStack(Material.SADDLE));saddle=horse.getInventory().getSaddle();
+            horse.getInventory().setSaddle(hiddenSaddle());saddle=horse.getInventory().getSaddle();
         }
         if(saddle==null || saddle.getType().isAir()) {
             if(held.getType()!=Material.SADDLE) {p.sendMessage("§ePonele una silla con clic derecho.");return;}
-            horse.getInventory().setSaddle(new ItemStack(Material.SADDLE));
+            horse.getInventory().setSaddle(hiddenSaddle());showEquipment(horse);
             if(p.getGameMode()!=GameMode.CREATIVE)held.setAmount(held.getAmount()-1);
             horse.addScoreboardTag("astral.ensillado");
             MythicBukkit.inst().getAPIHelper().castSkill(horse,"AST_SILLA_VER");
             p.playSound(p.getLocation(),Sound.ENTITY_HORSE_SADDLE,1,1);
             return;
         }
+        fixSaddle(horse);showEquipment(horse);
         if(held.getType()!=Material.SADDLE && horse.getPassengers().isEmpty() && !p.isInsideVehicle())horse.addPassenger(p);
     }
     private void flyInteract(Entity entity,Player p) {
@@ -319,6 +359,8 @@ final class AstralMounts implements Listener {
         horses.removeIf(id->{
             Entity e=Bukkit.getEntity(id);if(!(e instanceof AbstractHorse h) || !h.isValid())return true;
             h.setTamed(true);
+            // El modelo puede volver a crearse (onLoad de MythicMobs) con el equipo oculto otra vez.
+            if(now%20==0) {fixSaddle(h);showEquipment(h);}
             if(!enabled(owner(h)) && !h.getPersistentDataContainer().has(modeKey))h.setAI(!h.getPassengers().isEmpty());
             else if(!h.getPassengers().isEmpty())h.setAI(true);
             return false;

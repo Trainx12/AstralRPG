@@ -1,0 +1,600 @@
+menu_title: '&f'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'b0_0':
+    material: DIAMOND_SWORD
+    slot: 0
+    amount: 1
+    display_name: '&bAsura IV'
+    item_model: 'astral:asura_espada'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_asura'
+  'b0_1':
+    material: PAPER
+    slot: 1
+    amount: 1
+    display_name: '&bAsura IV'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_asura'
+  'b0_2':
+    material: PAPER
+    slot: 2
+    amount: 1
+    display_name: '&bAsura IV'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_asura'
+  'b0_3':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&bAsura IV'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_asura'
+  'b1_0':
+    material: DIAMOND_SWORD
+    slot: 5
+    amount: 1
+    display_name: '&bAgua III'
+    item_model: 'astral:agua_espada'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_agua'
+  'b1_1':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&bAgua III'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_agua'
+  'b1_2':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&bAgua III'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_agua'
+  'b1_3':
+    material: PAPER
+    slot: 8
+    amount: 1
+    display_name: '&bAgua III'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_agua'
+  'b2_0':
+    material: PAPER
+    slot: 9
+    amount: 1
+    display_name: '&bMinero y Talador'
+    item_model: 'minecraft:lantern'
+    lore:
+    - '&7Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_oficios'
+  'b2_1':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&bMinero y Talador'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_oficios'
+  'b2_2':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&bMinero y Talador'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_oficios'
+  'b2_3':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&bMinero y Talador'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_oficios'
+  'b3_0':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&b18 mascotas'
+    item_model: 'astral:peluche_ocelot'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_mascotas_1'
+  'b3_1':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&b18 mascotas'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_mascotas_1'
+  'b3_2':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&b18 mascotas'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_mascotas_1'
+  'b3_3':
+    material: PAPER
+    slot: 17
+    amount: 1
+    display_name: '&b18 mascotas'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_mascotas_1'
+  'b4_0':
+    material: ZOMBIE_HEAD
+    slot: 18
+    amount: 1
+    display_name: '&bBestiario'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_bestiario_1'
+  'b4_1':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&bBestiario'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_bestiario_1'
+  'b4_2':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&bBestiario'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_bestiario_1'
+  'b4_3':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&bBestiario'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_bestiario_1'
+  'b5_0':
+    material: END_STONE
+    slot: 23
+    amount: 1
+    display_name: '&bStellarity (El End)'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_stellarity'
+  'b5_1':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&bStellarity (El End)'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_stellarity'
+  'b5_2':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&bStellarity (El End)'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_stellarity'
+  'b5_3':
+    material: PAPER
+    slot: 26
+    amount: 1
+    display_name: '&bStellarity (El End)'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_stellarity'
+  'b6_0':
+    material: PAPER
+    slot: 27
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:cuero_tratado'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_1':
+    material: PAPER
+    slot: 28
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_2':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b6_3':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&bTerrenos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_proteccion'
+  'b7_0':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:gemas/rubi_5'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_1':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_2':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b7_3':
+    material: PAPER
+    slot: 35
+    amount: 1
+    display_name: '&bGemas y sus mundos'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'b8_0':
+    material: PAPER
+    slot: 36
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:autoventa'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_1':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_2':
+    material: PAPER
+    slot: 38
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'b8_3':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&bNovedades'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedades'
+  'anterior':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&ePagina anterior'
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_n_2'
+  'cerrar_0':
+    material: PAPER
+    slot: 48
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'
+  'cerrar_1':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'
+  'cerrar_2':
+    material: PAPER
+    slot: 50
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:viajes/blank'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

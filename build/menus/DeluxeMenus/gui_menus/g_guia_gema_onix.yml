@@ -1,0 +1,160 @@
+menu_title: '&f&#ffe9a8Onix'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lDonde se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cavernas de Cristal: vetas en Corazon de'
+    - '&7Opalo y Onix.'
+    - '&7Su guardian (Corazón de Ónix) la suelta'
+    - '&7segura.'
+    - '&7Vacio Estelar: vetas en todas las islas'
+    - '&7(Impecable o mejor) y en los meteoritos.'
+    - '&7Tambien en cofres de mazmorra.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: PAPER
+    slot: 2
+    amount: 1
+    display_name: '&8Ónix Crudo'
+    item_model: 'astral:gemas/onix_1'
+    lore:
+    - '&7En arma: 40% de curar 1% de tu vida al'
+    - '&7golpear'
+    - '&7En armadura (cada pieza): devuelve 0,2%'
+    - '&7de la vida del atacante'
+    - '&8Calidad &7Cruda'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&8Ónix Pulido'
+    item_model: 'astral:gemas/onix_2'
+    lore:
+    - '&7En arma: 40% de curar 1,25% de tu vida'
+    - '&7al golpear'
+    - '&7En armadura (cada pieza): devuelve 0,35%'
+    - '&7de la vida del atacante'
+    - '&8Calidad &aPulida'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&8Ónix Impecable'
+    item_model: 'astral:gemas/onix_3'
+    lore:
+    - '&7En arma: 40% de curar 1,5% de tu vida al'
+    - '&7golpear'
+    - '&7En armadura (cada pieza): devuelve 0,5%'
+    - '&7de la vida del atacante'
+    - '&8Calidad &9Impecable'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&8Ónix Perfecto'
+    item_model: 'astral:gemas/onix_4'
+    lore:
+    - '&7En arma: 40% de curar 2% de tu vida al'
+    - '&7golpear, +1% vida máxima'
+    - '&7En armadura (cada pieza): devuelve 0,7%'
+    - '&7de la vida del atacante, +1% vida máxima'
+    - '&8Calidad &dPerfecta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&8Ónix Estelar'
+    item_model: 'astral:gemas/onix_5'
+    lore:
+    - '&7En arma: 40% de curar 2,5% de tu vida al'
+    - '&7golpear, +2% vida máxima'
+    - '&7En armadura (cada pieza): devuelve 1% de'
+    - '&7la vida del atacante, +2% vida máxima'
+    - '&8Calidad &bEstelar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_opalo'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

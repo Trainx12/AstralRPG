@@ -41,6 +41,9 @@ class VM:
             if self.line(line): break
     def line(self,line):
         if not line or line.startswith('#'): return False
+        # Cumbre (28/11): primer intento cerca de un jugador. La VM no tiene posiciones: sigue al punto de siempre.
+        if re.fullmatch(r'execute positioned [-\d.]+ [-\d.]+ [-\d.]+ if entity @a\[distance=.*run return run function astral:\S+',line):
+            return False
         m=re.fullmatch(r'execute positioned [-\d.]+ [-\d.]+ [-\d.]+ if block .* run return run function astral:(\S+)',line)
         if m:
             # Esta VM comprueba cantidades/cola. El terreno y el fallback se
@@ -113,7 +116,7 @@ class OleadasTests(unittest.TestCase):
 
     def test_quantities_caps_arrivals_queue_and_reset_from_commands(self):
         for d in self.ds:
-            cap=9 if d['key']=='forja' else 6
+            cap=9 if d['key']=='forja' else 11 if d['key']=='cumbre' else 6
             for r in d['rooms'][:-1]:
                 p=path(d,r); t=tag(d,r)
                 for n,wave in enumerate(r['oleadas'],1):
@@ -130,7 +133,7 @@ class OleadasTests(unittest.TestCase):
                             for _ in range(100):
                                 vm.alive=[e for e in vm.alive if t+'.wave' not in e['tags']]
                                 for _ in range(5): vm.function(p+'/tick')
-                                self.assertLessEqual(sum(t+'.wave' in e['tags'] for e in vm.alive),2)
+                                self.assertLessEqual(sum(t+'.wave' in e['tags'] for e in vm.alive),3 if d['key']=='cumbre' else 2)
                                 if not vm.queue: break
                             else: self.fail('No se vacio la cola')
                             self.assertEqual(Counter(e['type'] for e in vm.spawned if t+'.wave' in e['tags']),expected)

@@ -14,6 +14,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.*;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityExplodeEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
@@ -603,20 +604,43 @@ public final class AstralCavernas extends JavaPlugin implements Listener {
     }
 
     // ------------------------------------------------------------------------------- mobs y guardianes
-    Location lugar(Player p, int minD, int maxD) {
+    Location lugar(Player p, int minD, int maxD) { return lugar(p, minD, maxD, 3, 0, 8); }
+    /** Lugar con 'alto' bloques de aire arriba y 'ancho' de radio libre (28/11: el guardian es grande y se asfixiaba en el techo). */
+    boolean libre(World w, int x, int y, int z, int alto, int ancho) {
+        for (int dx = -ancho; dx <= ancho; dx++) for (int dz = -ancho; dz <= ancho; dz++) {
+            if (!w.getBlockAt(x + dx, y, z + dz).getType().isSolid()) return false;
+            for (int dy = 1; dy <= alto; dy++) if (!w.getBlockAt(x + dx, y + dy, z + dz).isPassable()) return false;
+        }
+        return true;
+    }
+    Location lugar(Player p, int minD, int maxD, int alto, int ancho, int intentos) {
         Random r = new Random(); World w = p.getWorld();
-        for (int intento = 0; intento < 8; intento++) {
+        for (int intento = 0; intento < intentos; intento++) {
             double a = r.nextDouble() * Math.PI * 2; int d = minD + r.nextInt(maxD - minD + 1);
             int x = p.getLocation().getBlockX() + (int) (Math.cos(a) * d), z = p.getLocation().getBlockZ() + (int) (Math.sin(a) * d);
             if (Math.abs(x) > radio - 4 || Math.abs(z) > radio - 4 || enCampamento(x, z) || !w.isChunkLoaded(x >> 4, z >> 4)) continue;
             int y0 = p.getLocation().getBlockY();
             for (int y = y0 + 6; y > y0 - 14; y--) {
                 Block b = w.getBlockAt(x, y, z);
-                if (b.getType().isSolid() && b.getRelative(0, 1, 0).isEmpty() && b.getRelative(0, 2, 0).isEmpty() && b.getRelative(0, 3, 0).isEmpty())
+                if (ancho == 0 && alto == 3 ? b.getType().isSolid() && b.getRelative(0, 1, 0).isEmpty() && b.getRelative(0, 2, 0).isEmpty() && b.getRelative(0, 3, 0).isEmpty()
+                        : libre(w, x, y, z, alto, ancho))
                     return new Location(w, x + 0.5, y + 1, z + 0.5);
             }
         }
         return null;
+    }
+    /** Guardian: 8 de alto y 3x3 libre; si no hay, 7 de alto y 1x1; nunca en un hueco chico. */
+    Location lugarJefe(Player p, int minD, int maxD) {
+        Location l = lugar(p, minD, maxD, 8, 1, 24);
+        return l != null ? l : lugar(p, minD, maxD, 7, 0, 24);
+    }
+    /** Si igual queda metido en bloques, no se asfixia: sube hasta el primer lugar libre. */
+    @EventHandler(ignoreCancelled = true) public void ahogaJefe(EntityDamageEvent e) {
+        if (e.getCause() != EntityDamageEvent.DamageCause.SUFFOCATION || !e.getEntity().getScoreboardTags().contains("cav.jefe")) return;
+        e.setCancelled(true);
+        Location l = e.getEntity().getLocation(); World w = l.getWorld();
+        for (int y = l.getBlockY() + 1; y < Math.min(w.getMaxHeight() - 8, l.getBlockY() + 40); y++)
+            if (libre(w, l.getBlockX(), y - 1, l.getBlockZ(), 7, 0)) { e.getEntity().teleport(new Location(w, l.getBlockX() + 0.5, y, l.getBlockZ() + 0.5, l.getYaw(), l.getPitch())); return; }
     }
     void aparecer(String id, Location l) {
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "mm mobs spawn " + id + " 1 " + l.getWorld().getName() + "," + l.getBlockX() + "," + l.getBlockY() + "," + l.getBlockZ());
@@ -651,7 +675,7 @@ public final class AstralCavernas extends JavaPlugin implements Listener {
             List<Player> ps = w.getPlayers().stream().filter(p -> p.getGameMode() == GameMode.SURVIVAL && zona(p.getLocation().getX(), p.getLocation().getZ()).equals(z)
                 && Math.hypot(p.getLocation().getX() - campX, p.getLocation().getZ() - campZ) > 40).toList();
             if (ps.isEmpty()) continue;
-            Location l = lugar(ps.get(r.nextInt(ps.size())), 14, 22); if (l == null) continue;
+            Location l = lugarJefe(ps.get(r.nextInt(ps.size())), 14, 22); if (l == null) continue;
             aparecer(e.getValue(), l);
             for (Player p : w.getPlayers()) p.sendMessage(color("&d✦ &f" + nombreJefe.get(e.getValue()) + " &7aparecio en " + nombreZona.getOrDefault(z, z) + "&7."));
         }
@@ -819,7 +843,7 @@ public final class AstralCavernas extends JavaPlugin implements Listener {
             case "jefe" -> {
                 if (!admin || !(s instanceof Player p) || !here(p.getWorld())) return false;
                 String z = a.length > 1 ? a[1] : zona(p.getLocation().getX(), p.getLocation().getZ());
-                Location l = lugar(p, 6, 10); if (l != null && jefePorZona.containsKey(z)) aparecer(jefePorZona.get(z), l);
+                Location l = lugarJefe(p, 6, 10); if (l != null && jefePorZona.containsKey(z)) aparecer(jefePorZona.get(z), l);
             }
             case "medir" -> { if (!admin) return false; medir(s, a.length > 1 ? Integer.parseInt(a[1]) : 6); }
             case "crear" -> {

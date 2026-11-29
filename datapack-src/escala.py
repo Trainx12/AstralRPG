@@ -154,6 +154,12 @@ VIDA_JEFE = {k: ez * VIDA_REF[TIER_MAZMORRA[k]] for k, ez in EZ_JEFE.items()}
 OLEADA_TOPE = 6
 OLEADA_TOPE_FORJA = 9
 OLEADA_TANDA = 2
+# 28/11 (dueno): la plaza de la Cumbre es enorme y se esquivaba todo: mas mobs a la vez, salen mas rapido
+# y con Velocidad (amplificador 0 = Velocidad I).
+OLEADA_TOPE_CUMBRE = 11
+OLEADA_TANDA_CUMBRE = 3
+CUMBRE_VELOCIDAD = 0
+CUMBRE_CERCA = (6, 16)   # los mobs de la plaza aparecen a 6-16 bloques de algun jugador si hay punto libre
 OLEADA_INTERVALO = 100  # ticks: cinco segundos
 LLEGADA_MOBS = 4
 EXTRA_JUGADOR_PCT = 40

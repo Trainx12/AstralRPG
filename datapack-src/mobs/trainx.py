@@ -324,7 +324,12 @@ def vida():
 
 def mob_block():
     """Bloque del jefe (oleada 6 del Santuario) + la estrella que cae. Devuelve (id, yaml, ayudantes)."""
-    sk = [
+    try:
+        from mobs.jefes_combate import distancia
+    except ImportError:
+        from jefes_combate import distancia
+    # 28/11: tambien castiga de lejos al que tiene baston (mobs/jefes_combate.py).
+    sk = [*distancia('astral_trainx'),
         'skill{s=TRAINX_MODELO} @self ~onSpawn', 'skill{s=TRAINX_MODELO} @self ~onLoad',
         'skill{s=TRAINX_APARECE} @self ~onSpawn',
         'command{c="trainxinicio <caster.l.w>"} @self ~onSpawn',

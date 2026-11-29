@@ -151,7 +151,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_proteccion'
+    - '[openguimenu] guia_astral'
   'indice':
     material: PAPER
     slot: 49

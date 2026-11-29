@@ -33,7 +33,7 @@ ROOT = HERE.parent
 OUT = ROOT / 'build' / 'cavernas'
 NS = 'astral'
 WORLD = 'cavernas_cristal'
-VERSION = '1.4.0'
+VERSION = '1.4.1'
 STAMP = (2026, 11, 19, 0, 0, 0)
 RADIO = 500                      # borde 1.000 x 1.000
 REGENERAR_HORAS = 72
@@ -120,6 +120,9 @@ JEFES = {
                                 [('onix', 2, 1.0), ('opalo', 2, 1.0), ('onix', 3, 0.4), ('opalo', 3, 0.4)]),
 }
 PERFECTA_JEFE, ESTELAR_JEFE = 0.05, 0.005   # 20/11: chance por guardian (se reparte entre sus gemas)
+# Tema del ataque de lejos de cada mini jefe (colores y bloque de mobs/jefes_combate.py).
+TEMA_ZONA = {'amatista': 'astral_trainx', 'jade': 'astral_coloso_musgoso', 'rubi': 'astral_golem_forja',
+             'zafiro': 'astral_yeti', 'corazon': 'astral_capitan_vacio'}
 VIDA_JEFE = 500                  # vida en MythicMobs; la real la pone cavernas/jefe/<t>: 25 x VIDA_REF (jefe del mundo)
 DANO_JEFE = 12
 MOBS_CERCA = 5                   # mobs propios alrededor de cada jugador (32 bloques)
@@ -284,6 +287,9 @@ def mythic_yaml():
                f'- command{{c="execute as <caster.uuid> run function astral:cavernas/jefe/{t}"}} @self ~onSpawn',
                '- skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer',
                '- skill{s=AST_JEFE_SALTO} @target ~onTimer:40']
+        # 28/11 (dueno): todos los jefes pegan de lejos (disparo 2x2, meteoro, extra al que tiene baston).
+        from mobs.jefes_combate import lejos
+        sk += ['- ' + x for x in lejos(TEMA_ZONA[zona])]
         propias = list(dict.fromkeys(g for g, _, _ in drops if g != 'azar'))
         drops = list(drops) + [(g, 4, round(PERFECTA_JEFE / len(propias), 4)) for g in propias] + \
             [(g, 5, round(ESTELAR_JEFE / len(propias), 4)) for g in propias]

@@ -65,8 +65,14 @@ class BalanceTests(unittest.TestCase):
             with self.subTest(item=path.stem):
                 self.assertTrue(any(l.startswith('Tier:') for l in lines),lines)
                 self.assertTrue(any(l.startswith('Requiere:') for l in lines),lines)
-                if 'minecraft:attack_damage' in str(c.get('minecraft:attribute_modifiers',[])) and 'type:"talisman"' not in raw and 'type:"armor"' not in raw:
-                    self.assertIn('Daño: +'+fmt(damage(c)),lines)
+                if 'type:"talisman"' not in raw and 'type:"armor"' not in raw:
+                    for mod in c.get('minecraft:attribute_modifiers', []):
+                        if mod['type'] != 'minecraft:attack_damage':
+                            continue
+                        if mod['operation'] == 'add_value':
+                            self.assertIn('Daño: +'+fmt(mod['amount']+1),lines)
+                        elif mod['operation'] == 'add_multiplied_total':
+                            self.assertIn('Daño del arma: +'+fmt(mod['amount']*100)+'%',lines)
                 if 'type:"armor"' in raw:
                     self.assertTrue(any(l.startswith('Vida:') for l in lines))
                     self.assertIn('Defensa: +'+re.search(r'def:(\d+)',raw)[1],lines)

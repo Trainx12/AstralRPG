@@ -19,15 +19,18 @@ def definitions():
         ranged=kind in ('arquero','nigromante')
         goals=['clear']
         # Sin fleeplayers: en mazmorras todos persiguen al jugador (pedido del dueno 13/11).
-        goals+=['bowattack' if kind=='arquero' else 'lookatplayers' if kind=='nigromante' else 'meleeattack','randomstroll']
+        # 28/11 (dueno): el Nigromante solo miraba (lookatplayers) y de cerca no hacia nada. Ahora se acerca
+        # como los de espada y tira hechizos de lejos y una onda de cerca (AST_ESQ_HECHIZO / AST_ESQ_ONDA).
+        goals+=['bowattack' if kind=='arquero' else 'meleeattack','randomstroll']
         sk=[f'skill{{s=AST_ESQ_MODELO_{kind}}} @self ~onSpawn',f'skill{{s=AST_ESQ_MODELO_{kind}}} @self ~onLoad',
             'skill{s=AST_MUERTE} @self ~onDeath']
-        if kind=='nigromante': sk+=['skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80']
+        if kind=='nigromante': sk+=['skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50','skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}']
         else: sk+=['state{s=attack} @self ~onShoot' if ranged else 'state{s=attack} @self ~onAttack']
         mobs[mid]={'Type':'SKELETON','Display':'&7'+{'arquero':'Arquero de escarcha','escudero':'Escudero','nigromante':'Nigromante','espadachin':'Espadachin','guardian':'Guardian musgoso'}[kind],
-            'Health':26 if kind=='guardian' else 20,'Damage':3,
+            # 28/11: el Escudero (lento y con 3 de dano) casi no pegaba: un poco mas rapido y fuerte.
+            'Health':26 if kind=='guardian' else 20,'Damage':5 if kind=='escudero' else 4 if kind=='nigromante' else 3,
             'Equipment':['BOW HAND'] if kind=='arquero' else ['IRON_SWORD HAND'] if not ranged else [],
-            'Options':dict(Glowing=True,MovementSpeed=.19 if kind=='escudero' else .32 if kind=='espadachin' else .25,
+            'Options':dict(Glowing=True,MovementSpeed=.25 if kind=='escudero' else .32 if kind=='espadachin' else .25,
                            PreventSunburn=True,PreventOtherDrops=True,PreventRandomEquipment=True,PreventItemPickup=True,
                            Silent=True,Despawn=False,FollowRange=64),
             'AIGoalSelectors':goals,'AITargetSelectors':['clear','players'],'Skills':sk}
@@ -36,10 +39,15 @@ def definitions():
         if kind=='nigromante':
             skills['AST_ESQ_MODELO_'+kind]['Skills'].append('brightness{pid=orb;b=15;s=15} @self')
     skills.update({
-        'AST_ESQ_HECHIZO':{'Conditions':['targetwithin{d=16} true','targetwithin{d=4} false'],
-            'Skills':['state{s=attack} @self','projectile{onTick=AST_ESQ_LUZ;onHit=AST_ESQ_IMPACTO;v=9;i=1;hR=0.5;vR=0.5;mr=16} @target']},
+        # 28/11: hechizo mas rapido, con mas alcance y area (antes v=9, radio 1: se esquivaba caminando).
+        'AST_ESQ_HECHIZO':{'Conditions':['targetwithin{d=24} true','targetwithin{d=4} false'],
+            'Skills':['state{s=attack} @self','projectile{onTick=AST_ESQ_LUZ;onHit=AST_ESQ_IMPACTO;v=16;i=1;hR=1;vR=1;mr=26} @target']},
         'AST_ESQ_LUZ':{'Skills':['particles{p=flame;amount=3;hS=0.1;vS=0.1} @origin']},
-        'AST_ESQ_IMPACTO':{'Skills':['damage{a=5;pkb=false} @PlayersNearOrigin{r=1}']},
+        'AST_ESQ_IMPACTO':{'Skills':['particles{p=soul_fire_flame;amount=12;hS=0.6;vS=0.4;speed=0.03} @origin',
+            'damage{a=7;pkb=false} @PlayersNearOrigin{r=2}','potion{type=SLOWNESS;duration=30;level=0} @PlayersNearOrigin{r=2}']},
+        # De cerca: onda de almas alrededor (antes, pegado a el no hacia nada).
+        'AST_ESQ_ONDA':{'Cooldown':2,'Skills':['state{s=attack} @self','particlering{p=soul_fire_flame;radius=3;points=24;amount=1;y=0.3} @self',
+            'delay 8','damage{a=6;pkb=false} @PlayersInRadius{r=3.5}','throw{velocity=4;velocityY=1.5} @PlayersInRadius{r=3.5}']},
     })
     # Copias explicitas por sala: no se infiere pertenencia buscando al controlador cercano.
     from mobs.mazmorra import MINA

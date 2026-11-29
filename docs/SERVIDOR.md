@@ -205,6 +205,12 @@ El servidor queda prendido las 24 horas. Tarda unos 3 minutos en arrancar (`Done
 - **Migración (07/11/2026):** el soporte pasó los 24 mundos, los datapacks y las configs de la raíz. La carpeta `plugins/` (configs y datos, sin los `.jar`) y `config/` (Paper) se bajaron de Aternos y se subieron a mano. Los 29 `.jar` se bajaron de Modrinth, Spigot (SleepMost) y GitHub (Vault) con las mismas versiones. El servidor de Aternos queda como copia hasta confirmar jugando que no falta nada.
 
 **Reglas al cambiar archivos:**
+- **Criaturas astrales que aparecen solas (27/11/2026):** `/plugins/MythicMobs/config/config-spawning.yml` vive solo en
+  el server. Necesita `Generator: CLUSTER` **y** `GenerateSpawnPoints: true` (sin esto ultimo las reglas ADD de
+  `randomspawns/astral.yml` nunca corren). `SpawningLimit: 250` porque los NPCs y controles de salas (~110) cuentan
+  para el tope; el freno real es `LocalSpawningLimit: 6` por jugador y `MaxGenerationTime: 2`.
+  `randomspawns/ExampleRandomSpawns.yml` quedo vacio (solo comentario): sus SkeletalKnight/SkeletonKing de ejemplo
+  reemplazaban mobs del Survival. Respaldo en `.local/respaldos/ExampleRandomSpawns-27-11.yml`.
 - **ClearLag y mascotas:** el limitador de apariciones (`optimizations.mob-spawn-limiter`) cancela todo mob nuevo cuando
   hay 20 pasivos cada 4 chunks, y eso incluye las mascotas que invoca MythicMobs (desaparecian al invocarlas en el spawn y
   en el lobby). En `plugins/ClearLag/config.yml`, `exempt-spawn-reasons` tiene que incluir `CUSTOM` ademas de `CURED`.

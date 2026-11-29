@@ -32,12 +32,12 @@ astral_esq_escudero:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -61,7 +61,7 @@ astral_esq_nigromante:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -75,7 +75,7 @@ astral_esq_nigromante:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -84,7 +84,8 @@ astral_esq_nigromante:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
 astral_esq_guardian:
   Type: SKELETON
   Display: '&7Guardian musgoso'
@@ -149,12 +150,12 @@ astral_esq_escudero_mina_sala1:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -180,7 +181,7 @@ astral_esq_nigromante_mina_sala1:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -194,7 +195,7 @@ astral_esq_nigromante_mina_sala1:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -204,7 +205,8 @@ astral_esq_nigromante_mina_sala1:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_mina_sala1:
   Type: SKELETON
@@ -272,12 +274,12 @@ astral_esq_escudero_mina_sala2:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -303,7 +305,7 @@ astral_esq_nigromante_mina_sala2:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -317,7 +319,7 @@ astral_esq_nigromante_mina_sala2:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -327,7 +329,8 @@ astral_esq_nigromante_mina_sala2:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_mina_sala2:
   Type: SKELETON
@@ -395,12 +398,12 @@ astral_esq_escudero_mina_sala3:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -426,7 +429,7 @@ astral_esq_nigromante_mina_sala3:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -440,7 +443,7 @@ astral_esq_nigromante_mina_sala3:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -450,7 +453,8 @@ astral_esq_nigromante_mina_sala3:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_mina_sala3:
   Type: SKELETON
@@ -518,12 +522,12 @@ astral_esq_escudero_mina_sala4:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -549,7 +553,7 @@ astral_esq_nigromante_mina_sala4:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -563,7 +567,7 @@ astral_esq_nigromante_mina_sala4:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -573,7 +577,8 @@ astral_esq_nigromante_mina_sala4:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_mina_sala4:
   Type: SKELETON
@@ -641,12 +646,12 @@ astral_esq_escudero_bosque_sala1:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -672,7 +677,7 @@ astral_esq_nigromante_bosque_sala1:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -686,7 +691,7 @@ astral_esq_nigromante_bosque_sala1:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -696,7 +701,8 @@ astral_esq_nigromante_bosque_sala1:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_bosque_sala1:
   Type: SKELETON
@@ -764,12 +770,12 @@ astral_esq_escudero_bosque_sala2:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -795,7 +801,7 @@ astral_esq_nigromante_bosque_sala2:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -809,7 +815,7 @@ astral_esq_nigromante_bosque_sala2:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -819,7 +825,8 @@ astral_esq_nigromante_bosque_sala2:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_bosque_sala2:
   Type: SKELETON
@@ -887,12 +894,12 @@ astral_esq_escudero_tumba_sala1:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -918,7 +925,7 @@ astral_esq_nigromante_tumba_sala1:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -932,7 +939,7 @@ astral_esq_nigromante_tumba_sala1:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -942,7 +949,8 @@ astral_esq_nigromante_tumba_sala1:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_tumba_sala1:
   Type: SKELETON
@@ -1010,12 +1018,12 @@ astral_esq_escudero_tumba_sala2:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -1041,7 +1049,7 @@ astral_esq_nigromante_tumba_sala2:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -1055,7 +1063,7 @@ astral_esq_nigromante_tumba_sala2:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -1065,7 +1073,8 @@ astral_esq_nigromante_tumba_sala2:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_tumba_sala2:
   Type: SKELETON
@@ -1133,12 +1142,12 @@ astral_esq_escudero_tumba_sala3:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -1164,7 +1173,7 @@ astral_esq_nigromante_tumba_sala3:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -1178,7 +1187,7 @@ astral_esq_nigromante_tumba_sala3:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -1188,7 +1197,8 @@ astral_esq_nigromante_tumba_sala3:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_tumba_sala3:
   Type: SKELETON
@@ -1256,12 +1266,12 @@ astral_esq_escudero_cumbre_sala1:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -1287,7 +1297,7 @@ astral_esq_nigromante_cumbre_sala1:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -1301,7 +1311,7 @@ astral_esq_nigromante_cumbre_sala1:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -1311,7 +1321,8 @@ astral_esq_nigromante_cumbre_sala1:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_cumbre_sala1:
   Type: SKELETON
@@ -1379,12 +1390,12 @@ astral_esq_escudero_cumbre_sala2:
   Type: SKELETON
   Display: '&7Escudero'
   Health: 20
-  Damage: 3
+  Damage: 5
   Equipment:
   - IRON_SWORD HAND
   Options:
     Glowing: true
-    MovementSpeed: 0.19
+    MovementSpeed: 0.25
     PreventSunburn: true
     PreventOtherDrops: true
     PreventRandomEquipment: true
@@ -1410,7 +1421,7 @@ astral_esq_nigromante_cumbre_sala2:
   Type: SKELETON
   Display: '&7Nigromante'
   Health: 20
-  Damage: 3
+  Damage: 4
   Equipment: []
   Options:
     Glowing: true
@@ -1424,7 +1435,7 @@ astral_esq_nigromante_cumbre_sala2:
     FollowRange: 64
   AIGoalSelectors:
   - clear
-  - lookatplayers
+  - meleeattack
   - randomstroll
   AITargetSelectors:
   - clear
@@ -1434,7 +1445,8 @@ astral_esq_nigromante_cumbre_sala2:
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
   - skill{s=AST_MUERTE} @self ~onDeath
-  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:80
+  - skill{s=AST_ESQ_HECHIZO} @target ~onTimer:50
+  - skill{s=AST_ESQ_ONDA} @self ~onTimer:40 ?playerwithin{d=4}
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
 astral_esq_guardian_cumbre_sala2:
   Type: SKELETON

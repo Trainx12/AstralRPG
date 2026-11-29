@@ -23,7 +23,7 @@ items:
     - '&7Durabilidad: &f6.500'
     - '&7Tier: 4'
     - ''
-    - '&cRequiere: Combate 25'
+    - '&cRequiere: Combate 28'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&5&lÉPICA PECHERA'
     item_flags:
@@ -52,7 +52,7 @@ items:
     - '&7Durabilidad: &f4.500'
     - '&7Tier: 3'
     - ''
-    - '&cRequiere: Combate 20'
+    - '&cRequiere: Combate 22'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&#5555FF&lRARA PECHERA'
     item_flags:

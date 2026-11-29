@@ -530,6 +530,8 @@ def assets(source=None):
     tiles(general_panel(), BG_CHARS['general'], 'general', files, providers)
     tiles(receta_panel(), BG_CHARS['receta'], 'receta', files, providers)
     tiles(receta_panel('METODO'), BG_CHARS['receta_stellarity'], 'receta_stellarity', files, providers)
+    import guia_nuevo
+    guia_nuevo.assets(files, providers)    # indice nuevo (28/11)
     providers.append({'type': 'space', 'advances': advances})
     for name in sorted(set(data['ilustraciones'].values())):
         path = GEMINI / (name + '.png')
@@ -950,7 +952,8 @@ def mochila_menus():
     for n, slot in enumerate((21, 22, 23, 30, 31, 32, 40)):
         it = mochila_item(n, [f'&7{MOCHILAS[n][2]} espacios', '', '&e» Clic: ver como se fabrica'])
         lines += yaml_item(f'm{n}', slot, it, ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {pagina(n)}'])
-    lines += nav_items({'back': ['[openguimenu] g_atlas_seccion_proteccion']}, MOCHILAS_MENU)
+    # 28/11: Mochilas tiene su propio boton en el indice; Volver va al indice.
+    lines += nav_items({'back': [f'[openguimenu] {MENU}']}, MOCHILAS_MENU)
     out[MOCHILAS_MENU] = '\n'.join(lines) + '\n'
     # Una ventana por mochila con la receta en su lugar real de la mesa 3x3
     for n, (mat, nombre, espacios, color) in enumerate(MOCHILAS):
@@ -1001,7 +1004,9 @@ def menus(data=None):
     data = load() if data is None else data
     from guia_ampliacion import extend_source, menus as extension_menus
     data = extend_source(data)
+    import guia_nuevo as N
     out = index_menus(data)
+    out.update(N.indice(data))          # antes de dialog_menus: arma PAGINA_DE (Volver a su pagina)
     out.update(dialog_menus(data))
     # Boton "Mochilas" dentro de Terrenos y mochilas (sin tocar el indice: su fondo trae los nombres dibujados).
     sec = menu_name('atlas/seccion/proteccion')
@@ -1010,6 +1015,10 @@ def menus(data=None):
     out[sec] += '\n'.join(yaml_item('mochilas', 31, boton, ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {MOCHILAS_MENU}'])) + '\n'
     out.update(mochila_menus())
     out.update(extension_menus(data))
+    out.update(N.gemas(data))
+    out.update(N.novedades(data))
+    out.update(N.materiales_altos())
+    N.agregar_botones(out)
     return out
 
 

@@ -109,8 +109,9 @@ def gomera(iid):
     else:
         # brazo levantado (pose de arco): +Y de la mano mira arriba y +Z hacia el hombro
         p.poses = {
-            'thirdperson_righthand': p.pose([-8, 0, 0], (0, -2.0, 2.4), 0.72),
-            'firstperson_righthand': p.pose([0, -12, 0], (-4.3, -1.6, 0.6), 0.5),
+            # 26/11: inclinada 45 grados hacia adelante (antes la horquilla apuntaba al cielo al cargar)
+            'thirdperson_righthand': p.pose([-45, 0, 0], (0, -1.0, 1.0), 0.72),
+            'firstperson_righthand': p.pose([-25, 5, 10], (-3.0, -3.0, 0.0), 0.5),
         }
     p.gui_rot = [12, -28, 0]
     return p

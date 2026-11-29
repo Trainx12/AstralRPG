@@ -307,7 +307,8 @@ def precio_subasta():
         # Ahora arma T5 ~10M (~1 h de minas altas), pieza de armadura T5 ~6M.
         # 26/11 tarde (dueno): arco T5 a 10M seguia barato -> x2: arma T5 20M, pieza de armadura T5 12M.
         'base-arma': {t: v * 800 for t, v in mob.items()},
-        'base-armadura': {t: v * 480 for t, v in mob.items()},
+        # 28/11 (dueno): una pechera de mago T5 valia menos que el arma T5 -> toda pieza de armadura = arma (T5 20M).
+        'base-armadura': {t: v * 800 for t, v in mob.items()},
         'por-nivel-encantamiento': 0.04,
         'por-nivel-herrero': 0.10,
         'gema-tier': dict(economia.GEMA_PONER_TIER),

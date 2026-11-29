@@ -16,6 +16,7 @@ Como funciona:
   5. Al arrancar (on skript start) la marca se borra: los cambios ya entraron. El reinicio diario tambien la borra.
 
 Otros comandos: `reiniciopendiente ver`, `reiniciopendiente quitar`.
+`reiniciopendiente unavez`: activa y marca para UN solo reinicio; al arrancar de nuevo queda desactivado (26/11).
 
 26/11 (dueno): APAGADO por defecto. La marca se anota pero no reinicia; los cambios entran en el reinicio
 diario de las 05:00. Prenderlo solo si el dueno lo pide: `reiniciopendiente activar` (apagar: `desactivar`).
@@ -37,20 +38,31 @@ command /reiniciopendiente [<text>]:
     permission: op
     trigger:
         if arg-1 is not set:
-            send "&eUso: reiniciopendiente <motivo> | ver | quitar | activar | desactivar"
+            send "&eUso: reiniciopendiente <motivo> | ver | quitar | activar | desactivar | unavez"
             stop
         if arg-1 is "activar":
             set {{astral::reinicio::activo}} to true
             send "&6[Reinicio] &aActivado: con marca, reinicia tras {MINUTOS} min con el server vacio."
             stop
+        if arg-1 is "unavez":
+            set {{astral::reinicio::activo}} to true
+            set {{astral::reinicio::unavez}} to true
+            set {{astral::reinicio::pendiente}} to true
+            add "%now% una vez (pedido del dueno)" to {{astral::reinicio::motivos::*}}
+            send "&6[Reinicio] &aUna vez: reinicia tras {MINUTOS} min con el server vacio y despues queda desactivado."
+            stop
         if arg-1 is "desactivar":
             delete {{astral::reinicio::activo}}
+            delete {{astral::reinicio::unavez}}
             delete {{-astral::reinicio::vacio}}
             send "&6[Reinicio] &eDesactivado: los cambios esperan al reinicio de las 05:00."
             stop
         if arg-1 is "ver":
             if {{astral::reinicio::activo}} is true:
-                send "&6[Reinicio] &aReinicio por server vacio: ACTIVADO"
+                if {{astral::reinicio::unavez}} is true:
+                    send "&6[Reinicio] &aReinicio por server vacio: ACTIVADO (una sola vez)"
+                else:
+                    send "&6[Reinicio] &aReinicio por server vacio: ACTIVADO"
             else:
                 send "&6[Reinicio] &eReinicio por server vacio: DESACTIVADO (espera a las 05:00)"
             if {{astral::reinicio::pendiente}} is true:
@@ -73,6 +85,9 @@ command /reiniciopendiente [<text>]:
             send "&6[Reinicio] &eAnotado. Reinicio por server vacio desactivado: entra a las 05:00."
 
 on skript start:
+    if {{astral::reinicio::unavez}} is true:
+        delete {{astral::reinicio::activo}}
+        delete {{astral::reinicio::unavez}}
     delete {{astral::reinicio::pendiente}}
     delete {{astral::reinicio::motivos::*}}
     delete {{-astral::reinicio::vacio}}
@@ -96,6 +111,9 @@ every 1 minute:
     wait 5 seconds
     if size of all players > 0:
         stop
+    if {{astral::reinicio::unavez}} is true:
+        delete {{astral::reinicio::activo}}
+        delete {{astral::reinicio::unavez}}
     execute console command "minecraft:stop"
 '''
 

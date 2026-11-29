@@ -82,7 +82,7 @@ def coloso_santuario():
         out.append(line)
     block = "\n".join(out) + "\n"
     # Golpe al piso y disparo con los colores del Coloso, no los del Cangrejo (jefes_combate.py).
-    for skill in ("AST_JEFE_SLAM_", "AST_JEFE_DISPARO_"):
+    for skill in ("AST_JEFE_SLAM_", "AST_JEFE_DISPARO_", "AST_JEFE_METEORO_", "AST_JEFE_MAGO_", "AST_JEFE_MAGO_METEORO_"):
         block = block.replace(skill + "astral_cangrejo", skill + "astral_coloso_musgoso")
     extra = ["  - skill{s=MINA_ONDA_GUARDIAN} @self ~onTimer:160",
              "  - skill{s=MINA_GUARDIAN_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}",

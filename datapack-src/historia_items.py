@@ -2,7 +2,7 @@
 
 No tienen receta, no caen de mobs ni salen en gachas: los jugadores que no hacen
 la historia los consiguen comerciando (/trade, Subastas). Todos se pueden vender.
-La Gomera (capitulo 1) la dispara AstralDecor (runtime/AstralGomera.java): se
+La Gomera (capitulo 1) la dispara el plugin AstralGomera (gomera.py, runtime/AstralGomera.java): se
 estira manteniendo clic derecho y al soltar tira una piedra; los numeros salen de GOMERA.
 """
 from escala import DANO, fmt

@@ -1,0 +1,173 @@
+menu_title: '&f&#ffe9a8Zafiro'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lDonde se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cavernas de Cristal: vetas en Lago de'
+    - '&7Zafiro.'
+    - '&7Su guardian (Guardian del Lago) la'
+    - '&7suelta segura.'
+    - '&7Vacio Estelar: vetas en todas las islas'
+    - '&7(Impecable o mejor) y en los meteoritos.'
+    - '&7Tambien en cofres de mazmorra.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: PAPER
+    slot: 2
+    amount: 1
+    display_name: '&9Zafiro Crudo'
+    item_model: 'astral:gemas/zafiro_1'
+    lore:
+    - '&7En arma: +4% maná máximo, +5%'
+    - '&7regeneración de maná'
+    - '&7En armadura (cada pieza): +3%'
+    - '&7regeneración de maná'
+    - '&8Calidad &7Cruda'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&9Zafiro Pulido'
+    item_model: 'astral:gemas/zafiro_2'
+    lore:
+    - '&7En arma: +7% maná máximo, +8%'
+    - '&7regeneración de maná'
+    - '&7En armadura (cada pieza): +5%'
+    - '&7regeneración de maná'
+    - '&8Calidad &aPulida'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&9Zafiro Impecable'
+    item_model: 'astral:gemas/zafiro_3'
+    lore:
+    - '&7En arma: +11% maná máximo, +12%'
+    - '&7regeneración de maná'
+    - '&7En armadura (cada pieza): +8%'
+    - '&7regeneración de maná'
+    - '&8Calidad &9Impecable'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&9Zafiro Perfecto'
+    item_model: 'astral:gemas/zafiro_4'
+    lore:
+    - '&7En arma: +16% maná máximo, +18%'
+    - '&7regeneración de maná, +2% daño'
+    - '&7En armadura (cada pieza): +11%'
+    - '&7regeneración de maná, +2% maná máximo'
+    - '&8Calidad &dPerfecta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&9Zafiro Estelar'
+    item_model: 'astral:gemas/zafiro_5'
+    lore:
+    - '&7En arma: +22% maná máximo, +25%'
+    - '&7regeneración de maná, +3% daño'
+    - '&7En armadura (cada pieza): +15%'
+    - '&7regeneración de maná, +4% maná máximo'
+    - '&8Calidad &bEstelar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_rubi'
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_jade'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

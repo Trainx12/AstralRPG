@@ -24,7 +24,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 4'
     - ''
-    - '&cRequiere: Combate 25'
+    - '&cRequiere: Combate 28'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&5&lÉPICA BOTAS'
     enchantments:
@@ -55,7 +55,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 3'
     - ''
-    - '&cRequiere: Combate 20'
+    - '&cRequiere: Combate 22'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&#5555FF&lRARA BOTAS'
     enchantments:

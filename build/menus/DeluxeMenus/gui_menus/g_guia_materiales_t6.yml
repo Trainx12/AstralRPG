@@ -1,0 +1,149 @@
+menu_title: '&f&#ffe9a8Materiales Tier 6-10'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lMateriales Tier 6 a 10'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cada arma y armadura de tier 6 en'
+    - '&7adelante se forja con la del tier'
+    - '&7anterior + 4 del material de su tier'
+    - '&7(desde tier 8 tambien 2 del material'
+    - '&7anterior) + un material de clase.'
+    - '&7Caen de mobs de ese tier o mas: comun'
+    - '&71,2%, elite 12%, jefe del mundo seguro.'
+    - '&7Nunca salen en cofres.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: PAPER
+    slot: 2
+    amount: 1
+    display_name: '&#ff5fd2Fragmento de Ocaso'
+    item_model: 'astral:fragmento_ocaso'
+    lore:
+    - '&fMaterial de Tier VI'
+    - '&7Cae de mobs tier 6 o mas (y poco de'
+    - '&7elites y jefes tier 5).'
+    - '&7Se usa para el equipo Tier VI.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&#5ff0ffEsquirla de Eclipse'
+    item_model: 'astral:esquirla_eclipse'
+    lore:
+    - '&fMaterial de Tier VII'
+    - '&7Cae de mobs tier 7 o mas.'
+    - '&7Se usa para el equipo Tier VII.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&#ff3b3bNucleo de Supernova'
+    item_model: 'astral:nucleo_supernova'
+    lore:
+    - '&fMaterial de Tier VIII'
+    - '&7Cae de mobs tier 8 o mas.'
+    - '&7Se usa para el equipo Tier VIII.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&#e8e8ffEsencia del Vacio'
+    item_model: 'astral:esencia_vacio'
+    lore:
+    - '&fMaterial de Tier IX'
+    - '&7Cae de mobs tier 9 o mas.'
+    - '&7Se usa para el equipo Tier IX.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&#b388ffCorazon del Fin'
+    item_model: 'astral:corazon_fin'
+    lore:
+    - '&fMaterial de Tier X'
+    - '&7Cae de mobs tier 10.'
+    - '&7Se usa para el equipo Tier X.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_seccion_materiales'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

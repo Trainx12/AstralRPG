@@ -19,7 +19,7 @@ Preparado localmente. Sin instalar en servidor, sin R2 y sin Discord.
 - Base local: `.local/terceros/AstralRPG-privado/build/entregas/abrir-todo-27-11/AstralRPG-Textures.zip`.
 - SHA-1 base: `7ed24a98670fa21cbb13f559c9d0cda41f806422`.
 - FINAL local: `.local/terceros/AstralRPG-privado/build/entregas/bazar-tarjeta-27-11/AstralRPG-Textures.zip`.
-- SHA-1 FINAL: `799e337a060e63317de40b9d03252e5e6e24ff5b`.
+- SHA-1 FINAL: `2ab3a31e64c1b36f0e156bff86e5108983343078`.
 - Solo agrega/reemplaza los 24 recursos propios `bazar_bazar_0` a `bazar_bazar_7`.
   Todas las otras entradas conservan sus bytes. No usar el ZIP publico como FINAL.
 - Claude debe incorporar el arte final y volver a generar antes de publicar en R2.

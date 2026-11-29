@@ -20,7 +20,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 5'
     - ''
-    - '&cRequiere: Combate 32'
+    - '&cRequiere: Combate 34'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&6&lLEGENDARIA GUADAÑA'
     item_flags:
@@ -51,7 +51,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 4'
     - ''
-    - '&cRequiere: Combate 26'
+    - '&cRequiere: Combate 28'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&5&lÉPICA GUADAÑA'
     item_flags:

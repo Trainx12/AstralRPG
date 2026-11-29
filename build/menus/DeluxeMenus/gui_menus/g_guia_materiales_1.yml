@@ -190,3 +190,18 @@ items:
     - HIDE_DYE
     click_commands:
     - '[close]'
+  'drops':
+    material: CHEST
+    slot: 40
+    amount: 1
+    display_name: '&bDonde se consiguen'
+    lore:
+    - '&7Consulta donde conseguir los materiales.'
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_drops'

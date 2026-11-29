@@ -168,19 +168,19 @@ function asw_requirement(p: player) :: boolean:
         if asw_level({_p}, "sorcery", "Hechiceria", {@req_baston_10}) is false:
             return false
     if scoreboard tags of {_p} contains "astral.water_sword":
-        if asw_level({_p}, "fighting", "Combate", 20) is false:
+        if asw_level({_p}, "fighting", "Combate", 22) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.espada_tormenta":
-        if asw_level({_p}, "fighting", "Combate", 20) is false:
+        if asw_level({_p}, "fighting", "Combate", 22) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.espada_sombras":
-        if asw_level({_p}, "fighting", "Combate", 25) is false:
+        if asw_level({_p}, "fighting", "Combate", 28) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.espada_destello":
         if asw_level({_p}, "fighting", "Combate", 16) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.hacha_terremoto":
-        if asw_level({_p}, "fighting", "Combate", 20) is false:
+        if asw_level({_p}, "fighting", "Combate", 22) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.varita_estallido":
         if asw_level({_p}, "sorcery", "Hechiceria", 26) is false:

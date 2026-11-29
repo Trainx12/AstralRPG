@@ -1,0 +1,625 @@
+# Mazmorra Santuario Celestial (generado por datapack-src/mobs/mazmorra.py)
+
+astral_santuario_control_sala1:
+  Type: ARMOR_STAND
+  Display: 'Control Prueba de los cinco ecos'
+  Health: 100
+  Options:
+    Invisible: true
+    Marker: true
+    Invincible: true
+    Silent: true
+    NoGravity: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+  Skills:
+  - 'skill{s=SANTUARIO_SALA1_INICIO} @self ~onTimer:20 ?playerwithin{d=150} ?!hastag{tag=santuario.on}'
+  - 'skill{s=SANTUARIO_SALA1_OLA2} @self ~onTimer:20 ?hastag{tag=santuario.ola1} ?!hastag{tag=santuario.ola2} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA3} @self ~onTimer:20 ?hastag{tag=santuario.ola2} ?!hastag{tag=santuario.ola3} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA4} @self ~onTimer:20 ?hastag{tag=santuario.ola3} ?!hastag{tag=santuario.ola4} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA5} @self ~onTimer:20 ?hastag{tag=santuario.ola4} ?!hastag{tag=santuario.ola5} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA6} @self ~onTimer:20 ?hastag{tag=santuario.ola5} ?!hastag{tag=santuario.ola6} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_LIMPIA} @self ~onTimer:20 ?hastag{tag=santuario.ola6} ?!hastag{tag=santuario.fin} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_RESET} @self ~onTimer:200 ?hastag{tag=santuario.on} ?!playerwithin{d=158}'
+
+astral_santuario_cofre:
+  Type: SHEEP
+  Display: '&6&lCofre de Santuario Celestial &7(clic)'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: true
+  Skills:
+  - cancelevent @self ~onInteract
+  - model{m=astral_cofre_rpg} @self ~onSpawn
+  - model{m=astral_cofre_rpg} @self ~onLoad
+  - state{s=open} @self ~onInteract
+  - 'command{c="dm open cofre_santuario <trigger.name>"} @self ~onInteract'
+
+astral_santuario_guia:
+  Type: VILLAGER
+  Display: '&b&lExpediciones Astrales &7- elegir destino'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: true
+    Profession: CARTOGRAPHER
+    VillagerType: PLAINS
+  Skills:
+  - cancelevent @self ~onInteract
+  - skill{s=AST_NPC_mago} @self ~onSpawn
+  - skill{s=AST_NPC_mago} @self ~onLoad
+  - state{s=saludo} @self ~onInteract
+  - 'command{c="dm open expediciones <trigger.name>"} @self ~onInteract'
+
+astral_npc_santuario:
+  Type: VILLAGER
+  Display: '&8&lMazmorra: &7Santuario Celestial'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: false
+    Profession: MASON
+    VillagerType: PLAINS
+  Skills:
+  - cancelevent @self ~onInteract
+  - skill{s=AST_NPC_bruja} @self ~onSpawn
+  - skill{s=AST_NPC_bruja} @self ~onLoad
+  - state{s=saludo} @self ~onInteract
+  - 'command{c="lp user <trigger.name> permission set astral.descubierto.santuario true"} @self ~onInteract ?~!haspermission{p=astral.descubierto.santuario}'
+  - 'message{m="&aDestino descubierto. &7Ya puedes encontrarlo en &e/mazmorras&7."} @trigger ~onInteract'
+  - 'skill{s=SANTUARIO_ENTRAR} @trigger ~onInteract'
+
+astral_santuario_coloso_musgoso_eco:
+  Type: IRON_GOLEM
+  Display: '&d&lColoso Musgoso Ancestral'
+  Health: 7875000
+  Damage: 17.3
+  Armor: 6
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&d&lColoso Musgoso Ancestral'
+    Range: 48
+    Color: PURPLE
+    Style: SEGMENTED_10
+  Drops:
+  - moss_block 2-4 0.6
+  - mossy_cobblestone 2-5 1
+  - exp 100
+  - exp 30
+  - diamond 1 0.15
+  Skills:
+  - skill{s=MINA_ONDA_GUARDIAN} @self ~onTimer:160
+  - skill{s=MINA_GUARDIAN_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}
+  - skill{s=MINA_GUARDIAN_F3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=mina.f3}
+  - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onSpawn
+  - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/corazon_shulker"} @self ~onDeath 0.75
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/corazon_shulker"} @self ~onDeath 0.75
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_pequeno"} @self ~onDeath 0.65
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_grande"} @self ~onDeath 0.35
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_gigante"} @self ~onDeath 0.2
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/barril_xp"} @self ~onDeath 0.025
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
+  - throw{velocity=8;velocityY=4} @target ~onAttack 0.35
+  - message{m="&6Algo enorme se arrastra por la arena..."} @PlayersInRadius{r=30} ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
+  - skill{s=AST_JEFE_SLAM_astral_coloso_musgoso} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - sound{s=entity.generic.explode} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
+  - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
+  - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
+
+astral_santuario_chaman_eco:
+  Type: EVOKER
+  Display: '&2&lGran Chaman Ancestral'
+  Health: 9187500
+  Damage: 16.6
+  Armor: 6
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&2&lGran Chaman Ancestral'
+    Range: 48
+    Color: GREEN
+    Style: SEGMENTED_10
+  Drops:
+  - totem_of_undying 1 0.3
+  - emerald 3-8 1
+  - slime_ball 2-6 1
+  - exp 160
+  - exp 30
+  - diamond 1 0.15
+  Skills:
+  - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_umbria"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_umbria"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_pequeno"} @self ~onDeath 0.65
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_grande"} @self ~onDeath 0.35
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_gigante"} @self ~onDeath 0.2
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/barril_xp"} @self ~onDeath 0.025
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
+  - potion{type=POISON;duration=80;level=1} @PlayersInRadius{r=8} ~onTimer:220
+  - summon{type=WITCH;amount=1;radius=3} @self ~onTimer:400
+  - message{m="&2Un canto extrano sale del pantano..."} @PlayersInRadius{r=40} ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
+  - skill{s=AST_JEFE_SLAM_astral_chaman} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_chaman} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - randomskill{skills=AST_AFIJO_astral_chaman_ancestral_vamp,AST_AFIJO_astral_chaman_ancestral_expl,AST_AFIJO_astral_chaman_ancestral_blind,AST_AFIJO_astral_chaman_ancestral_veloz,AST_AFIJO_astral_chaman_ancestral_mald} @self ~onSpawn
+  - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - sound{s=entity.generic.explode} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
+  - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
+  - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
+
+astral_santuario_momia_eco:
+  Type: HUSK
+  Display: '&6&lFarao Ancestral'
+  Health: 10500000
+  Damage: 22.4
+  Armor: 6
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&6&lFarao Ancestral'
+    Range: 48
+    Color: RED
+    Style: SEGMENTED_10
+  Drops:
+  - gold_ingot 3-8 1
+  - bone 4-8 1
+  - exp 120
+  - exp 30
+  - diamond 1 0.15
+  Skills:
+  - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 0.875
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 0.875
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_luminica"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_luminica"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_pequeno"} @self ~onDeath 0.65
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_grande"} @self ~onDeath 0.35
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_gigante"} @self ~onDeath 0.2
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/barril_xp"} @self ~onDeath 0.025
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
+  - summon{type=HUSK;amount=2;radius=3} @self ~onTimer:300
+  - potion{type=SLOW;duration=80;level=1} @target ~onAttack 0.4
+  - message{m="&eLa Momia Ancestral despierta..."} @PlayersInRadius{r=30} ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
+  - skill{s=AST_JEFE_SLAM_astral_momia} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_momia} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=AST_FASE_astral_momia_3_cura} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - randomskill{skills=AST_AFIJO_astral_momia_ancestral_vamp,AST_AFIJO_astral_momia_ancestral_expl,AST_AFIJO_astral_momia_ancestral_blind,AST_AFIJO_astral_momia_ancestral_veloz,AST_AFIJO_astral_momia_ancestral_mald} @self ~onSpawn
+  - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - sound{s=entity.generic.explode} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
+  - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
+  - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
+
+astral_santuario_yeti_eco:
+  Type: RAVAGER
+  Display: '&b&lYeti Ancestral'
+  Health: 11812500
+  Damage: 33.6
+  Armor: 6
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&b&lYeti Ancestral'
+    Range: 48
+    Color: WHITE
+    Style: SEGMENTED_10
+  Drops:
+  - snow_block 4-10 1
+  - leather 4-8 1
+  - exp 150
+  - exp 30
+  - diamond 1 0.15
+  Skills:
+  - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/cristal_refinado"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/cristal_refinado"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_pequeno"} @self ~onDeath 0.65
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_grande"} @self ~onDeath 0.35
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_gigante"} @self ~onDeath 0.2
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/barril_xp"} @self ~onDeath 0.025
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
+  - potion{type=SLOW;duration=100;level=2} @PlayersInRadius{r=6} ~onTimer:200
+  - leap{velocity=150;noise=0} @target ~onTimer:160 0.5
+  - message{m="&fUn rugido helado retumba en la montana..."} @PlayersInRadius{r=40} ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
+  - skill{s=AST_JEFE_SLAM_astral_yeti} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=AST_FASE_astral_yeti_3_frio} @self ~onTimer:80 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - randomskill{skills=AST_AFIJO_astral_yeti_ancestral_vamp,AST_AFIJO_astral_yeti_ancestral_expl,AST_AFIJO_astral_yeti_ancestral_blind,AST_AFIJO_astral_yeti_ancestral_veloz,AST_AFIJO_astral_yeti_ancestral_mald} @self ~onSpawn
+  - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - sound{s=entity.generic.explode} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
+  - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
+  - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
+
+astral_santuario_golem_forja_eco:
+  Type: IRON_GOLEM
+  Display: '&4&lColoso de la Forja Ancestral'
+  Health: 13125000
+  Damage: 41.0
+  Armor: 6
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: false
+    MovementSpeed: 0.33
+    KnockbackResistance: 0.8
+    FollowRange: 40
+    PreventRandomEquipment: true
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&4&lColoso de la Forja Ancestral'
+    Range: 48
+    Color: RED
+    Style: SEGMENTED_10
+  Drops:
+  - netherite_scrap 1-2 0.5
+  - iron_ingot 6-12 1
+  - blaze_rod 2-4 1
+  - exp 180
+  - exp 30
+  - diamond 1 0.15
+  Skills:
+  - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onLoad
+  - state{s=attack} @self ~onAttack
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/netherita_fundida"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/netherita_fundida"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_pequeno"} @self ~onDeath 0.65
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_grande"} @self ~onDeath 0.35
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/frasco_xp_gigante"} @self ~onDeath 0.2
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/barril_xp"} @self ~onDeath 0.025
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
+  - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
+  - ignite{ticks=80} @PlayersInRadius{r=4} ~onTimer:100
+  - particles{p=flame;amount=40;hS=1;vS=1.5;speed=0.05} @self ~onTimer:40
+  - message{m="&cEl suelo arde, el Golem de la Forja se levanta."} @PlayersInRadius{r=40} ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
+  - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
+  - skill{s=AST_JEFE_SLAM_astral_golem_forja} @self ~onTimer:30 ?playerwithin{d=6}
+  - skill{s=AST_JEFE_DISPARO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - settarget @NearestPlayer{r=40} ~onTimer:30
+  - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=AST_FASE_astral_golem_forja_3_empuje} @self ~onTimer:140 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - randomskill{skills=AST_AFIJO_astral_golem_forja_ancestral_vamp,AST_AFIJO_astral_golem_forja_ancestral_expl,AST_AFIJO_astral_golem_forja_ancestral_blind,AST_AFIJO_astral_golem_forja_ancestral_veloz,AST_AFIJO_astral_golem_forja_ancestral_mald} @self ~onSpawn
+  - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
+  - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - sound{s=entity.generic.explode} @self ~onDeath ?hastag{tag=astral.af_expl}
+  - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
+  - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
+  - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
+
+astral_santuario_trainx:
+  Type: ZOMBIE
+  Display: '&d&lTrainx'
+  Health: 68250000
+  Damage: 36
+  Armor: 12
+  Options:
+    Glowing: true
+    PreventOtherDrops: true
+    PreventItemPickup: true
+    PreventSunburn: true
+    Silent: true
+    Despawn: false
+    MovementSpeed: 0.31
+    KnockbackResistance: 1
+    FollowRange: 48
+    PreventRandomEquipment: true
+    Baby: false
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  BossBar:
+    Enabled: true
+    Title: '&5✦ Tier V+ ✦ &d&lTrainx'
+    Range: 64
+    Color: PURPLE
+    Style: SEGMENTED_20
+  Drops:
+  - exp 600
+  Skills:
+  - 'skill{s=AST_JEFE_METEORO_astral_trainx} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120'
+  - 'skill{s=AST_JEFE_MAGO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:40'
+  - 'skill{s=AST_JEFE_MAGO_METEORO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:100'
+  - 'skill{s=TRAINX_MODELO} @self ~onSpawn'
+  - 'skill{s=TRAINX_MODELO} @self ~onLoad'
+  - 'skill{s=TRAINX_APARECE} @self ~onSpawn'
+  - 'command{c="trainxinicio <caster.l.w>"} @self ~onSpawn'
+  - 'state{s=attack} @self ~onAttack'
+  - 'skill{s=TRAINX_COMBO} @self ~onTimer:60 ?playerwithin{d=6}'
+  - 'skill{s=TRAINX_BARRIDO} @self ~onTimer:220 ?playerwithin{d=7}'
+  - 'skill{s=TRAINX_RAYO} @PlayersInRing{min=6;max=40} ~onTimer:40'
+  - 'skill{s=TRAINX_LLUVIA} @self ~onTimer:300 ?playerwithin{d=40}'
+  - 'skill{s=TRAINX_DASH} @PlayersInRing{min=12;max=40;sort=FURTHEST;limit=1} ~onTimer:300'
+  - 'skill{s=TRAINX_FASE2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=trainx.f2}'
+  - 'skill{s=TRAINX_FASE3} @self ~onDamaged ?healthpercent{p=<0.3} ?!hastag{tag=trainx.f3}'
+  - 'skill{s=TRAINX_LLUVIA} @self ~onTimer:180 ?hastag{tag=trainx.f2} ?playerwithin{d=40}'
+  - 'skill{s=TRAINX_RAYO} @PlayersInRing{min=6;max=40} ~onTimer:25 ?hastag{tag=trainx.f3}'
+  - 'skill{s=TRAINX_RESET} @self ~onTimer:600 ?!playerwithin{d=48}'
+  - 'teleport @SpawnLocation ~onTimer:20 ?inblock{m=WATER}'
+  - 'teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=48}'
+  - 'skill{s=TRAINX_MUERE} @self ~onDeath'
+
+astral_trainx_estrella:
+  Type: ARMOR_STAND
+  Display: 'Estrella'
+  Health: 1
+  Options:
+    Invisible: true
+    Marker: true
+    Invincible: true
+    NoGravity: true
+    Silent: true
+    Despawn: true
+    PreventOtherDrops: true
+    AlwaysShowName: false
+  Skills:
+  - 'skill{s=TRAINX_ESTRELLA} @self ~onSpawn'
+

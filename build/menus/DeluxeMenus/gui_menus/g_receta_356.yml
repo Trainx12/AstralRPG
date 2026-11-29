@@ -23,7 +23,7 @@ items:
     - '&7Durabilidad: &f20.825'
     - '&7Tier: 9'
     - ''
-    - '&cRequiere: Combate 50'
+    - '&cRequiere: Combate 61'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA BOTAS'
     item_flags:
@@ -52,7 +52,7 @@ items:
     - '&7Durabilidad: &f16.575'
     - '&7Tier: 8'
     - ''
-    - '&cRequiere: Combate 45'
+    - '&cRequiere: Combate 54'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA BOTAS'
     item_flags:

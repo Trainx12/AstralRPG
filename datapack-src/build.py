@@ -512,13 +512,19 @@ add_item("guadana_umbria", "minecraft:netherite_hoe", "Guadana Umbria", "#7d3cff
          pdc=aura_pdc("item", "sorcery", 16), kind="weapon")
 RECIPES.append(("guadana_umbria", 1, [("c", "gema_umbria", 3), ("c", "shadowsteel", 2), ("c", "palo_reforzado", 1)], "Especiales"))
 
+# 26/11 (dueno): antes pegaban +2.000 fijo en la mano principal (inutil en tiers altos). Ahora van en la mano
+# secundaria y suben un % el dano del arma de la principal (add_multiplied_total: sirve igual en T1 que en T10).
+GUANTES_PCT = 0.25
 add_item("guantes_meteoro", "minecraft:paper", "Nudillos de Rubi", "#ff8c1a",
-         [txt("Clase Monje", "#ff8c1a"), txt("Tus golpes queman"), txt("Mucho mas dano que a mano limpia"),
-          req_line("fighting", 12)],
+         [txt("Clase Monje", "#ff8c1a"), txt("Llevalos en la mano secundaria", "dark_gray"),
+          txt("Tus golpes queman"),
+          req_line("fighting", 16)],
          {"type": "weapon", "w": "gloves", "tier": TIER_ESPECIAL}, model="minecraft:blaze_powder", glint=True,
-         extra={"minecraft:attribute_modifiers": weapon_mods("guantes_meteoro", 7 * FACTOR_ARMA[TIER_ESPECIAL], 2.2),
+         extra={"minecraft:attribute_modifiers": [
+                    {"type": "minecraft:attack_damage", "id": f"{NS}:guantes_meteoro", "amount": GUANTES_PCT,
+                     "operation": "add_multiplied_total", "slot": "offhand"}],
                 "minecraft:enchantments": {f"{NS}:igneo": 1}, "minecraft:max_stack_size": 1},
-         pdc=aura_pdc("item", "fighting", 12), kind="weapon")
+         pdc=aura_pdc("item", "fighting", 16), kind="weapon")
 RECIPES.append(("guantes_meteoro", 1, [("c", "netherita_reforzada", 2), ("v", "minecraft:blaze_powder", 2),
                                         ("c", "gema_luminica", 1)], "Especiales"))
 
@@ -1010,7 +1016,7 @@ enchant("filo_arcano", "Filo Arcano", "light_purple", TIER_MAX, ["mainhand"], {"
     "effect": {"type": "minecraft:add",
                "value": {"type": "minecraft:lookup", "values": [0.5, 1.0, 1.8, 3.0, 4.5, 6.0, 7.5, 9.0, 11.0, 13.0], "fallback": 13.0}},
     "requirements": DIRECT}]})
-enchant("igneo", "Puno Igneo", "gold", 1, ["mainhand"], {"minecraft:post_attack": [{
+enchant("igneo", "Puno Igneo", "gold", 1, ["hand"], {"minecraft:post_attack": [{
     "enchanted": "attacker", "affected": "victim",
     "effect": {"type": "minecraft:ignite", "duration": 4.0}, "requirements": all_of(NOHIT, DIRECT)}]})
 
@@ -2220,6 +2226,13 @@ def item_stack(iid, count=1):
     return {"id": ITEMS[iid]["base"], "count": count, "components": ITEMS[iid]["components"]}
 
 
+# 29/11/2026 (dueno): Nucleo de Venta y Alas del Vacio abiertos a todos: recetas de Forja al FINAL de la lista,
+# asi no se renumeran las demas. ASTRAL_SIN_RECETAS_NUEVAS=1 arma el datapack sin ellas (para comparar).
+if os.environ.get("ASTRAL_SIN_RECETAS_NUEVAS") != "1":
+    from autoventa import RECIPE as _RECETA_AUTOVENTA
+    from navepremios import RECIPE as _RECETA_ALAS
+    RECIPES += [_RECETA_AUTOVENTA, _RECETA_ALAS]
+
 RID = {}
 for idx, (out, n, ings, group) in enumerate(RECIPES, start=1):
     RID[idx] = (out, n, ings)
@@ -3068,6 +3081,9 @@ fn("loop/t20", [
     f"execute as @e[type=#{NS}:escalable,tag=!astral.seen] at @s run function {NS}:mob/roll",
     f"execute as @e[tag=astral.hpname] at @s if entity @a[distance=..32] run function {NS}:mob/vida",
     f"function {NS}:elite/fx",
+    # 28/11 (dueno): baston en la mano = los jefes le disparan mas (mobs/jefes_combate.py, etiqueta astral.mago).
+    "tag @a remove astral.mago",
+    f'execute as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{type:"staff"}}}}] run tag @s add astral.mago',
     f"schedule function {NS}:loop/t20 20t replace",
 ])
 put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load", f"{NS}:jvan/load"]})

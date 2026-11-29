@@ -23,7 +23,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 9'
     - ''
-    - '&cRequiere: Combate 50'
+    - '&cRequiere: Combate 61'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA HACHA'
     item_flags:
@@ -50,7 +50,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 8'
     - ''
-    - '&cRequiere: Combate 45'
+    - '&cRequiere: Combate 54'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA HACHA'
     item_flags:

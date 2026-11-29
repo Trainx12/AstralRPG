@@ -65,8 +65,25 @@ def apply(files,items,versions,old_preds):
         f'execute unless items entity @s container.* {drill_old} unless items entity @s weapon.offhand {drill_old} run return 0',
     ]+[f'execute if items entity @s {slot} {drill_old} run item modify entity @s {slot} astral:taladro_sin_golpe'
        for slot in slots])
+    # 26/11 (dueno): Nudillos de Rubi pasan a la mano secundaria con +% de dano (antes +2.000 fijo en la principal).
+    # 27/11: migrar tambien el +10%; los +25% correctos no vuelven a escribirse.
+    gloves_old='*[minecraft:custom_data~{astral:{id:"guantes_meteoro"}},!minecraft:attribute_modifiers~{modifiers:{contains:[{id:"astral:guantes_meteoro",type:"minecraft:attack_damage",amount:0.25d,operation:"add_multiplied_total",slot:"offhand"}]}}]'
+    gc=items['guantes_meteoro']['components']
+    files['data/astral/item_modifier/guantes_mano_secundaria.json']=json.dumps({
+        'function':'minecraft:set_components','components':{k:gc[k] for k in (
+            'minecraft:item_name','minecraft:lore','minecraft:attribute_modifiers','minecraft:tooltip_display') if k in gc}},
+        ensure_ascii=False)
+    files['data/astral/item_modifier/guantes_mano_secundaria.json']=json.dumps([
+        json.loads(files['data/astral/item_modifier/guantes_mano_secundaria.json']),
+        {'function':'minecraft:copy_custom_data','source':{'type':'minecraft:storage','source':'astral:guantes_upgrade'},
+         'ops':[{'source':'requirements','target':'PublicBukkitValues."auraskills:item_requirements"','op':'replace'}]}],ensure_ascii=False)
+    fn('upgrade/guantes_mano_secundaria',[
+        f'execute unless items entity @s container.* {gloves_old} unless items entity @s weapon.offhand {gloves_old} run return 0',
+        'data modify storage astral:guantes_upgrade requirements set value {"auraskills:fighting":16}',
+    ]+[f'execute if items entity @s {slot} {gloves_old} run item modify entity @s {slot} astral:guantes_mano_secundaria'
+       for slot in slots])
     fn('upgrade/check',['function astral:upgrade/carnivora_head', 'function astral:upgrade/varita_curacion_modelo',
-                        'function astral:upgrade/taladro_sin_golpe']+[
+                        'function astral:upgrade/taladro_sin_golpe', 'function astral:upgrade/guantes_mano_secundaria']+[
         f'execute if items entity @s {slot} {old} run function astral:upgrade/slot/{slot.replace(".","_")}'
         for slot in slots for old in old_preds])
     # El impulso lo aplica Skript con velocidad real; el datapack solo valida el objeto y solicita el uso.

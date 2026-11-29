@@ -271,6 +271,10 @@ astral_cav_jefe_amatista:
   - command{c="execute as <caster.uuid> run function astral:cavernas/jefe/4"} @self ~onSpawn
   - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
   - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_DISPARO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - skill{s=AST_JEFE_METEORO_astral_trainx} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:100
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_amatista_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_amatista_3"} @self ~onDeath 0.35
   - command{c="astralgema dar <trigger.name> azar 2 1"} @self ~onDeath ?~isplayer 0.5
@@ -322,6 +326,10 @@ astral_cav_jefe_jade:
   - command{c="execute as <caster.uuid> run function astral:cavernas/jefe/4"} @self ~onSpawn
   - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
   - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_DISPARO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - skill{s=AST_JEFE_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:100
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_jade_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_jade_3"} @self ~onDeath 0.35
   - command{c="astralgema dar <trigger.name> azar 2 1"} @self ~onDeath ?~isplayer 0.5
@@ -375,6 +383,10 @@ astral_cav_jefe_rubi:
   - command{c="execute as <caster.uuid> run function astral:cavernas/jefe/4"} @self ~onSpawn
   - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
   - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_DISPARO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - skill{s=AST_JEFE_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:100
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_rubi_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_topacio_2"} @self ~onDeath 0.6
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_rubi_3"} @self ~onDeath 0.3
@@ -429,6 +441,10 @@ astral_cav_jefe_zafiro:
   - command{c="execute as <caster.uuid> run function astral:cavernas/jefe/4"} @self ~onSpawn
   - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
   - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_DISPARO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_zafiro_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_zafiro_3"} @self ~onDeath 0.35
   - command{c="astralgema dar <trigger.name> azar 2 1"} @self ~onDeath ?~isplayer 0.5
@@ -482,6 +498,10 @@ astral_cav_jefe_corazon:
   - command{c="execute as <caster.uuid> run function astral:cavernas/jefe/5"} @self ~onSpawn
   - skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer
   - skill{s=AST_JEFE_SALTO} @target ~onTimer:40
+  - skill{s=AST_JEFE_DISPARO_astral_capitan_vacio} @PlayersInRing{min=7;max=48} ~onTimer:50
+  - skill{s=AST_JEFE_METEORO_astral_capitan_vacio} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
+  - skill{s=AST_JEFE_MAGO_astral_capitan_vacio} @PlayersInRing{min=7;max=48} ~onTimer:40
+  - skill{s=AST_JEFE_MAGO_METEORO_astral_capitan_vacio} @PlayersInRing{min=7;max=48} ~onTimer:100
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_onix_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_opalo_2"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_onix_3"} @self ~onDeath 0.4

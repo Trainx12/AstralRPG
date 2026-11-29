@@ -1,0 +1,104 @@
+{
+  "bases": {
+    "AstralDecor-server.jar": {
+      "sha1": "26ef423b847e69e0af632fc64be4b2ded173dc08",
+      "sha256": "422ca46fe52403c2d66fabc8d7756cefc8e268dd9d62c6b407dcae3342f294a8"
+    },
+    "Items-server.zip": {
+      "sha1": "b36ea13c58a5c1fd39d3259ab09ed83fd21f9753",
+      "sha256": "d7d417f48cc53982f7f30f86b0f8610531f842d8c0c490d500ce6393744cef93"
+    },
+    "menus": {
+      "g_atlas_seccion_especiales.yml": {
+        "sha1": "0e695f0b63d992c83baae11f8e02c39ea59b37dd",
+        "sha256": "64f4e8d0104aac36bddf63e13476c83151b27dfe73d5f6a4ab4027c9e7a8f503"
+      },
+      "g_guia_especiales.yml": {
+        "sha1": "d28ddcb3e347ee259ad1d29d64b14913465eb4ef",
+        "sha256": "a2e0fef29f78916bfe806979fe35fe18fbdb1ce37ff178ba25fe6fa0c8a497fe"
+      },
+      "g_receta_207.yml": {
+        "sha1": "2d5da88d117e99f04c4252e4814ba48d5b27b735",
+        "sha256": "c2795a4110e50c259f6fadc62b3f29df4099c9351ddb3df17ff05c1dec724565"
+      }
+    }
+  },
+  "decor_version": "1.24.10",
+  "guard_version": "1.0.0",
+  "decor_changed": [
+    "mesa.json",
+    "plugin.yml"
+  ],
+  "datapack_changed": [
+    "data/astral/function/upgrade/g/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm1/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm10/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm2/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm3/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm4/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm5/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm6/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm7/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm8/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/gm9/guantes_meteoro.mcfunction",
+    "data/astral/function/upgrade/guantes_mano_secundaria.mcfunction",
+    "data/astral/item_modifier/ficha/guantes_meteoro/0.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/1.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/10.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/2.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/3.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/4.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/5.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/6.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/7.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/8.json",
+    "data/astral/item_modifier/ficha/guantes_meteoro/9.json",
+    "data/astral/item_modifier/guantes_mano_secundaria.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/0.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/1.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/10.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/2.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/3.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/4.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/5.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/6.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/7.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/8.json",
+    "data/astral/item_modifier/upgrade/guantes_meteoro/9.json",
+    "data/astral/loot_table/item/guantes_meteoro.json"
+  ],
+  "datapack_unchanged_entries": 18601,
+  "files": {
+    "AstralDecor.jar": {
+      "sha1": "25d70c064f524ee055efe367cb03d900d625cb1d",
+      "sha256": "6e08ea69c6f5fe3b9b93992e5b57409650414b7fae3df9af4bbc8028ce8ff51a",
+      "destination": "/plugins/update/AstralDecor.jar"
+    },
+    "AstralNudillos.jar": {
+      "sha1": "7d015f8fa98fff82d884b019eb0aa81d2b68759e",
+      "sha256": "8928383903d6e666efd1ae2412457cd93066cfc5f5bcff7b5713834a2ba9d7d4",
+      "destination": "/plugins/AstralNudillos.jar"
+    },
+    "AstralRPG-Items.zip": {
+      "sha1": "953cacced7397a7c1ee48d6a5d5aa3c9a4e79477",
+      "sha256": "91900f26a9594aa7596ae45383a24a8fa4522721ef01a772c90a75f4ddd36a19",
+      "destination": "/world/datapacks/AstralRPG-Items.zip"
+    },
+    "gui_menus/g_atlas_seccion_especiales.yml": {
+      "sha1": "c16e38d91d0032ae3f715d8d921aa6a36bff230e",
+      "sha256": "1619ec0083823e3ff5d8365da6ba6c722193d1754041916cd409a086b97ef5cc",
+      "destination": "/plugins/DeluxeMenus/gui_menus/g_atlas_seccion_especiales.yml"
+    },
+    "gui_menus/g_guia_especiales.yml": {
+      "sha1": "b399d5b14065e05eaa02c32ddaaa2dd44368c2d7",
+      "sha256": "3dcf9a6b677eb89b06b72fce7c2ea63ee5b5d8e3adc2a9ac3a5ebe97b0c9c505",
+      "destination": "/plugins/DeluxeMenus/gui_menus/g_guia_especiales.yml"
+    },
+    "gui_menus/g_receta_207.yml": {
+      "sha1": "59de34dcc6d51953250eb23d2e8ca4ec16b1b29e",
+      "sha256": "0b882d51b10133075a903e517535fff5d833dad2d4caa71f53722df3ca625cea",
+      "destination": "/plugins/DeluxeMenus/gui_menus/g_receta_207.yml"
+    }
+  }
+}

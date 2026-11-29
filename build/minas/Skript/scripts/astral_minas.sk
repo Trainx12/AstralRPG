@@ -1693,6 +1693,8 @@ on right click:
         stop
     cancel event
     set {_u} to uuid of player
+    # Deja leido el nivel de Mineria para que la primera venta no tenga que esperarlo.
+    execute console command "dm execute %name of player% [console] am_autoventa_nivel %name of player% %%auraskills_mining%%"
     # Bukkit puede enviar el mismo gesto por las dos manos.
     if {-am.autoventa.toggle::%{_u}%} is set:
         if difference between now and {-am.autoventa.toggle::%{_u}%} < 0.3 seconds:
@@ -1725,14 +1727,14 @@ function am_autoventa(p: player) :: number:
     if scoreboard tags of {_p} does not contain "astral.autoventa":
         delete {-am.autoventa.aviso::%{_u}%}
         return 0
-    # Mismo puente sin addons que special_weapons.sk; dato fresco y fallo cerrado.
-    delete {-am.autoventa.nivel::%{_u}%}
-    execute console command "dm execute %name of {_p}% [console] am_autoventa_nivel %name of {_p}% %%auraskills_mining%%"
+    # Mismo puente sin addons que special_weapons.sk. 28/11: DeluxeMenus responde un tick DESPUES,
+    # asi que se usa el ultimo nivel leido y se pide uno nuevo para la proxima vez (antes se borraba
+    # y se leia en el acto: siempre quedaba vacio y el Nucleo nunca vendia).
     set {_nivel} to {-am.autoventa.nivel::%{_u}%}
+    execute console command "dm execute %name of {_p}% [console] am_autoventa_nivel %name of {_p}% %%auraskills_mining%%"
     if {_nivel} is not set:
-        if {-am.autoventa.aviso::%{_u}%} is not set:
-            set {-am.autoventa.aviso::%{_u}%} to true
-            send action bar "&cNo se pudo leer Mineria. Avisale a un administrador." to {_p}
+        # Primera vez: el dato llega en un tick; el proximo picado ya vende (sin esperar los 2 s).
+        delete {-am.autoventa.uso::%{_u}%}
         return 0
     if {_nivel} < 100:
         if {-am.autoventa.aviso::%{_u}%} is not set:

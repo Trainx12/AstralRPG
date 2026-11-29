@@ -52,10 +52,14 @@ class GuiaCofreTest(unittest.TestCase):
             name = 'g_atlas_seccion_' + key
             self.assertIn(name, self.menus)
             self.assertLessEqual(text_width(SHORT[key][0]), 53)
+        import guia_nuevo as N
+        privados = set(N.PRIVADOS) | {N.menu_id(p) for p in range(3)}
         for name, menu in self.menus.items():
-            self.assertNotIn('open_requirement', menu, name)
-            for item in menu['items'].values():
-                self.assertNotIn('view_requirement', item, name)
+            if N.PUBLICO or name not in privados | {'guia_astral', 'g_atlas_seccion_materiales'}:
+                self.assertNotIn('open_requirement', menu, name)
+                for item in menu['items'].values():
+                    self.assertNotIn('view_requirement', item, name)
+
         for recipe in catalog()['recipes']:
             menu = self.menus['g_guia_stellarity_r_' + recipe['id']]
             self.assertIn(BG_CHARS['receta_stellarity'][0], menu['menu_title'])
@@ -116,6 +120,24 @@ class GuiaCofreTest(unittest.TestCase):
         self.assertFalse([n for n in names if n.startswith(('data/astral/dialog/guia', 'data/astral/dialog/receta/',
                                                             'data/astral/dialog/atlas/'))])
 
+
+    def test_guia_nueva_oculta_para_el_publico(self):
+        import guia_nuevo as N
+        if N.PUBLICO:
+            return
+        req = self.menus['guia_astral']['open_requirement']
+        self.assertEqual(req['requirements']['no_dueno']['type'], '!string equals')
+        self.assertEqual(req['deny_commands'], ['[openguimenu] guia_astral_n'])
+        for name in N.PRIVADOS | {N.menu_id(p) for p in range(3)}:
+            dueno = self.menus[name]['open_requirement']['requirements']['dueno']
+            self.assertEqual(dueno['output'], 'ByTrainx', name)
+        altos = self.menus['g_atlas_seccion_materiales']['items']['altos']
+        self.assertEqual(altos['view_requirement']['requirements']['dueno']['output'], 'ByTrainx')
+        # Lo de siempre sigue publico: el boton de donde se consiguen y la gema del Baston III.
+        self.assertIn('drops', self.menus['g_guia_materiales_1']['items'])
+        self.assertNotIn('view_requirement', self.menus['g_guia_materiales_1']['items']['drops'])
+        names = [i['display_name'] for i in self.menus['g_receta_169']['items'].values()]
+        self.assertIn('&f1x Gema Luminica', names)
 
 if __name__ == '__main__':
     unittest.main()

@@ -26,17 +26,27 @@ AST_ESQ_MODELO_guardian:
   - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:step_height base set 0.670227"} @self
 AST_ESQ_HECHIZO:
   Conditions:
-  - targetwithin{d=16} true
+  - targetwithin{d=24} true
   - targetwithin{d=4} false
   Skills:
   - state{s=attack} @self
-  - projectile{onTick=AST_ESQ_LUZ;onHit=AST_ESQ_IMPACTO;v=9;i=1;hR=0.5;vR=0.5;mr=16} @target
+  - projectile{onTick=AST_ESQ_LUZ;onHit=AST_ESQ_IMPACTO;v=16;i=1;hR=1;vR=1;mr=26} @target
 AST_ESQ_LUZ:
   Skills:
   - particles{p=flame;amount=3;hS=0.1;vS=0.1} @origin
 AST_ESQ_IMPACTO:
   Skills:
-  - damage{a=5;pkb=false} @PlayersNearOrigin{r=1}
+  - particles{p=soul_fire_flame;amount=12;hS=0.6;vS=0.4;speed=0.03} @origin
+  - damage{a=7;pkb=false} @PlayersNearOrigin{r=2}
+  - potion{type=SLOWNESS;duration=30;level=0} @PlayersNearOrigin{r=2}
+AST_ESQ_ONDA:
+  Cooldown: 2
+  Skills:
+  - state{s=attack} @self
+  - particlering{p=soul_fire_flame;radius=3;points=24;amount=1;y=0.3} @self
+  - delay 8
+  - damage{a=6;pkb=false} @PlayersInRadius{r=3.5}
+  - throw{velocity=4;velocityY=1.5} @PlayersInRadius{r=3.5}
 AST_ESQ_mina_sala1_arquero:
   Skills:
   - summon{type=astral_esq_arquero_mina_sala1;amount=1;radius=0;onSurface=false;sync=true}

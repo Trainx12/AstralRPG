@@ -29,7 +29,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 8'
     - ''
-    - '&cRequiere: Combate 45'
+    - '&cRequiere: Combate 54'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&b&lDIVINA PECHERA'
     item_flags:
@@ -64,7 +64,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 7'
     - ''
-    - '&cRequiere: Combate 40'
+    - '&cRequiere: Combate 47'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&#ff5fd2&lMÍTICA PECHERA'
     item_flags:

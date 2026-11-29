@@ -303,10 +303,10 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_bestiario_1'
   'b5_0':
-    material: CHEST
+    material: END_STONE
     slot: 23
     amount: 1
-    display_name: '&bDonde se consiguen'
+    display_name: '&bStellarity (El End)'
     lore:
     - '&7Clic para abrir'
     item_flags:
@@ -315,12 +315,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_drops'
+    - '[openguimenu] g_atlas_seccion_stellarity'
   'b5_1':
     material: PAPER
     slot: 24
     amount: 1
-    display_name: '&bDonde se consiguen'
+    display_name: '&bStellarity (El End)'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -330,12 +330,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_drops'
+    - '[openguimenu] g_atlas_seccion_stellarity'
   'b5_2':
     material: PAPER
     slot: 25
     amount: 1
-    display_name: '&bDonde se consiguen'
+    display_name: '&bStellarity (El End)'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -345,12 +345,12 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_drops'
+    - '[openguimenu] g_atlas_seccion_stellarity'
   'b5_3':
     material: PAPER
     slot: 26
     amount: 1
-    display_name: '&bDonde se consiguen'
+    display_name: '&bStellarity (El End)'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -360,7 +360,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_drops'
+    - '[openguimenu] g_atlas_seccion_stellarity'
   'anterior':
     material: PAPER
     slot: 45

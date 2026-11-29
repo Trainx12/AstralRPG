@@ -2,6 +2,14 @@ menu_title: '&f�
 size: 54
 open_command: guiaastral
 register_command: true
+open_requirement:
+  requirements:
+    no_dueno:
+      type: '!string equals'
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral_n'
 items:
   'b0_0':
     material: PAPER
@@ -249,7 +257,7 @@ items:
     material: APPLE
     slot: 18
     amount: 1
-    display_name: '&bCocina (Crop & Kettle)'
+    display_name: '&bComida'
     item_model: 'astral:manzana_esmeralda'
     lore:
     - '&7Clic para abrir'
@@ -264,7 +272,7 @@ items:
     material: PAPER
     slot: 19
     amount: 1
-    display_name: '&bCocina (Crop & Kettle)'
+    display_name: '&bComida'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -279,7 +287,7 @@ items:
     material: PAPER
     slot: 20
     amount: 1
-    display_name: '&bCocina (Crop & Kettle)'
+    display_name: '&bComida'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -294,7 +302,7 @@ items:
     material: PAPER
     slot: 21
     amount: 1
-    display_name: '&bCocina (Crop & Kettle)'
+    display_name: '&bComida'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'

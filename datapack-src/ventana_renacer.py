@@ -74,8 +74,8 @@ def _texto(caption, color):
 
 def bonus(n):
     """'+N% -> +M%' a 1x (con contorno); el glifo lo agranda ESCALA veces."""
-    pct = round(n * 10)
-    a, b = _texto(f'+{pct}%', CREMA), _texto(f'+{pct + 10}%', ORO)
+    pct = round(n * 15)   # 26/11: +15% por renacimiento
+    a, b = _texto(f'+{pct}%', CREMA), _texto(f"+{pct + 15}%", ORO)
     f = _flecha()
     sep = 5
     im = Image.new('RGBA', (a.width + sep + f.width + sep + b.width, 10))

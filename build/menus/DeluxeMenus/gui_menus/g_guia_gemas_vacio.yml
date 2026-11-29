@@ -1,0 +1,175 @@
+menu_title: '&f&#ffe9a8Vacio Estelar'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lVacio Estelar'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Islas flotantes en el espacio, siempre'
+    - '&7de noche y con gravedad baja (saltas'
+    - '&7mas, caes lento).'
+    - '&7Entrada: /menu > Portales. Requisito:'
+    - '&7Santuario ganado o equipo tier 6.'
+    - '&7Las vetas se pican con taladro tier 6 o'
+    - '&7mejor.'
+    - '&7Se regenera cada 3 dias.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: KNOWLEDGE_BOOK
+    slot: 2
+    amount: 1
+    display_name: '&6&lCalidad de las vetas'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Normal: Impecable 88,0%, Perfecta 11,0%,'
+    - '&7Estelar 1,0%.'
+    - '&7Meteorito: Impecable 45,0%, Perfecta'
+    - '&745,0%, Estelar 10,0%.'
+    - '&7Las 7 gemas aparecen en todo el mundo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&#b9a4ffFragmento Estelar'
+    item_model: 'astral:vacio/fragmento_estelar'
+    lore:
+    - '&7Se vende en el barril del Vacio Estelar.'
+    - '&6Se vende a 18.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&#ff8a5cNucleo de Meteorito'
+    item_model: 'astral:vacio/nucleo_meteorito'
+    lore:
+    - '&7Sale de los meteoritos. En el altar'
+    - '&7despierta al Coloso Estelar.'
+    - '&6Se vende a 500.000$'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: KNOWLEDGE_BOOK
+    slot: 5
+    amount: 1
+    display_name: '&6&lMeteoritos'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cada 20-30 min cae uno cerca de un'
+    - '&7jugador (avisa a todos).'
+    - '&7Deja un crater con vetas de gemas'
+    - '&7Perfectas/Estelares y Nucleos de'
+    - '&7Meteorito.'
+    - '&7Trae 3 guardianes y desaparece a los 6'
+    - '&7min.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: KNOWLEDGE_BOOK
+    slot: 6
+    amount: 1
+    display_name: '&6&lColoso Estelar'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Jefe tier 8. Se despierta en el altar de'
+    - '&7la isla central con un Nucleo de'
+    - '&7Meteorito.'
+    - '&7Suelta una gema Perfecta segura (Estelar'
+    - '&7a veces) y equipo tier 7.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: KNOWLEDGE_BOOK
+    slot: 7
+    amount: 1
+    display_name: '&6&lMobs'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Golem de Meteorito, Acechador Estelar y'
+    - '&7Ojo del Vacio (vuela y tira rayos).'
+    - '&7Tier 6 en el centro, 7 a mas de 200'
+    - '&7bloques y 8 a mas de 400.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas_cavernas'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

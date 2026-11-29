@@ -1,0 +1,128 @@
+menu_title: '&f&#ffe9a8Novedades'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 2
+    amount: 1
+    display_name: '&6&lNovedades'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Lo ultimo que se agrego a AstralRPG.'
+    - '&7Clic en cada objeto para ver como se'
+    - '&7fabrica.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: HEART_OF_THE_SEA
+    slot: 3
+    amount: 1
+    display_name: '&6Nucleo de Venta Automatica'
+    item_model: 'astral:autoventa'
+    lore:
+    - '&7Cuando se te llena el inventario en las'
+    - '&7Minas Astrales, vende solo tus minerales'
+    - '&7al precio de la Venta rapida.'
+    - '&7Funciona llevandolo en el inventario.'
+    - '&eShift + clic derecho: prender / apagar.'
+    - '&7El equipo y los objetos con nombre no se'
+    - '&7venden.'
+    - '&cRequiere Mineria 100.'
+    - ''
+    - '&e» Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedad_autoventa'
+  'c2':
+    material: ELYTRA
+    slot: 4
+    amount: 1
+    display_name: '&dAlas del Vacio'
+    lore:
+    - '&7Planeas como con elitras y no se gastan.'
+    - '&7Shift en el aire mientras planeas:'
+    - '&7impulso hacia adelante (4 s de recarga).'
+    - '&7Solo en el Survival, Nether y End.'
+    - '&eSe pueden combinar con una pechera en la'
+    - '&eForja (Shift + clic derecho en la mesa'
+    - '&ede herreria).'
+    - ''
+    - '&e» Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_novedad_alas'
+  'c3':
+    material: ECHO_SHARD
+    slot: 5
+    amount: 1
+    display_name: '&dNucleo del Vacio'
+    lore:
+    - '&7Material de la Nave del Vacio.'
+    - '&7Sale al ganar la Nave del Vacio (con'
+    - '&7nota S, dos).'
+    - '&7Se usa para las Alas del Vacio y el'
+    - '&7Nucleo de Venta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_n_3'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

@@ -56,7 +56,7 @@ class Tanda3bTests(unittest.TestCase):
                         vm=VM(self.files,players); vm.tags.add(d['key']+'.on'); p=path(d,r)
                         vm.function(p+f'/wave{n}')
                         for _ in range(150):
-                            self.assertLessEqual(sum('ad.'+d['key']+'.'+r['id']+'.wave' in e['tags'] for e in vm.alive),6)
+                            self.assertLessEqual(sum('ad.'+d['key']+'.'+r['id']+'.wave' in e['tags'] for e in vm.alive),{'cumbre':11,'forja':9}.get(d['key'],6))
                             # Todos los tipos de esqueleto reservan una plaza; el relevo no agrega plazas.
                             for e in vm.alive:
                                 if e['type'] in ('SKELETON','STRAY'):

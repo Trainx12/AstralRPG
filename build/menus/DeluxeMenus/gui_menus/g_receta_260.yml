@@ -23,7 +23,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 4'
     - ''
-    - '&cRequiere: Combate 25'
+    - '&cRequiere: Combate 28'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&5&lÉPICA ESPADA'
     item_flags:

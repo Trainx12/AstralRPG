@@ -21,7 +21,34 @@ RADIO_SLAM = 5
 # astral_gameplay.sk lo multiplica por el tier igual que el golpe.
 SLAM_X = 2.0
 DISPARO_X = 1.25
-DISPARO_MIN, DISPARO_MAX = 4, 48
+DISPARO_MIN, DISPARO_MAX = 7, 48   # 28/11: solo a los que estan lejos (antes desde 4)
+# 28/11 (dueno): de lejos los jefes casi no hacian nada (un disparo cada ~5 s, facil de esquivar) y los magos
+# ganaban las mazmorras sin riesgo. Ahora, a los que estan lejos:
+# - el disparo sale cada DISPARO_CADA ticks, mas rapido y con mas radio de impacto;
+# - METEORO: cae del cielo sobre un jugador lejano (aviso: estela que baja ~1 s); pega en area METEORO_R;
+# - MAGO: quien tiene un baston en la mano (etiqueta astral.mago, datapack loop/t20) recibe ademas un
+#   proyectil propio cada MAGO_CADA ticks y un meteoro extra. Molesto, no instantaneo.
+# Todo usa basedamage (Damage del jefe) y astral_gameplay.sk lo multiplica por el tier, igual que el golpe:
+# cada jefe queda adaptado a su tier (mazmorras por mundo, jefes del Survival y ancestrales por astral.jmN).
+DISPARO_CADA = 50
+DISPARO_V, DISPARO_R = 22, 1.0
+LEJOS = 7                      # desde esta distancia cuenta como "de lejos"
+METEORO_X = 1.4
+METEORO_R = 3
+METEORO_CADA = 120             # uno a un jugador lejano al azar
+MAGO_X = 0.45
+MAGO_CADA = 40
+MAGO_METEORO_CADA = 100
+TAG_MAGO = 'astral.mago'
+# 28/11 (dueno): el disparo era una bola de nieve chiquita. Ahora es un bloque del tema de cada jefe de
+# BALA_ESCALA (ancho, alto, largo en bloques) con un rastro grueso de particulas, y la caja de impacto acompana.
+BALA_ESCALA = '2,2,2'
+METEORO_ESCALA = '2,2,2'
+DISPARO_VR = 1.0
+
+
+def bala(t, escala=BALA_ESCALA):
+    return f'bulletType=DISPLAY;bulletMaterial={t["bloque"]};bulletScale={escala}'
 IMPACTO_TICKS = round(SLAM_IMPACTO * 20)
 
 # modelo: particula, particula del proyectil, item del proyectil, sonido de aviso, dano slam, dano disparo, efecto extra del disparo
@@ -43,6 +70,11 @@ TEMAS = {
                                 slam=8, disparo=6, extra='potion{type=SLOWNESS;duration=40;level=0}', modelo=False),
     'astral_mina_golem': dict(p='crit', bloque='COBBLESTONE', item='COBBLESTONE', trail='crit', snd='entity.iron_golem.attack',
                               slam=10, disparo=7, extra='potion{type=SLOWNESS;duration=40;level=0}', modelo=False),
+    # 28/11: jefes con skills propias; solo usan el castigo de lejos (distancia()), no el golpe al piso ni el disparo.
+    'astral_capitan_vacio': dict(p='reverse_portal', bloque='OBSIDIAN', item='ENDER_PEARL', trail='portal', snd='entity.enderman.scream',
+                                 slam=0, disparo=0, extra='potion{type=SLOWNESS;duration=40;level=0}', modelo=False),
+    'astral_trainx': dict(p='end_rod', bloque='AMETHYST_BLOCK', item='AMETHYST_SHARD', trail='end_rod', snd='entity.evoker.cast_spell',
+                          slam=0, disparo=0, extra='potion{type=SLOWNESS;duration=40;level=0}', modelo=False),
 }
 
 
@@ -52,9 +84,29 @@ def triggers(model):
         return []
     return [f'skill{{s=AST_JEFE_SLAM_{model}}} @self ~onTimer:30 ?playerwithin{{d=6}}',
             # 23/11: a TODOS los jugadores de la sala (no solo al que persigue) y cambia al mas cercano.
-            f'skill{{s=AST_JEFE_DISPARO_{model}}} @PlayersInRing{{min={DISPARO_MIN};max={DISPARO_MAX}}} ~onTimer:40',
+            f'skill{{s=AST_JEFE_DISPARO_{model}}} @PlayersInRing{{min={DISPARO_MIN};max={DISPARO_MAX}}} ~onTimer:{DISPARO_CADA}',
             'settarget @NearestPlayer{r=40} ~onTimer:30',
-            'skill{s=AST_JEFE_SALTO} @target ~onTimer:40']
+            'skill{s=AST_JEFE_SALTO} @target ~onTimer:40',
+            *distancia(model)]
+
+
+def lejos(model):
+    """28/11: jefes con skills propias (Cavernas, Coloso Estelar): disparo grande + meteoro + extra al mago."""
+    if model not in TEMAS:
+        return []
+    return [f'skill{{s=AST_JEFE_DISPARO_{model}}} @PlayersInRing{{min={DISPARO_MIN};max={DISPARO_MAX}}} ~onTimer:{DISPARO_CADA}',
+            *distancia(model)]
+
+
+def distancia(model):
+    """28/11: castigo de lejos (meteoro a cualquiera lejos; proyectil y meteoro extra al que tiene baston).
+    Sirve tambien para jefes con skills propias (Capitan, Trainx): solo necesita el tema en TEMAS."""
+    if model not in TEMAS:
+        return []
+    ring = f'@PlayersInRing{{min={LEJOS};max={DISPARO_MAX}'
+    return [f'skill{{s=AST_JEFE_METEORO_{model}}} {ring};sort=RANDOM;limit=1}} ~onTimer:{METEORO_CADA}',
+            f'skill{{s=AST_JEFE_MAGO_{model}}} {ring}}} ~onTimer:{MAGO_CADA}',
+            f'skill{{s=AST_JEFE_MAGO_METEORO_{model}}} {ring}}} ~onTimer:{MAGO_METEORO_CADA}']
     # 26/11: el Chaman ya no congela el agua (pedido del dueno).
 
 
@@ -87,17 +139,21 @@ def metaskills():
                 f'  - basedamage{{multiplier={SLAM_X}}} @PlayersInRadius{{r={RADIO_SLAM}}}',
                 f'  - throw{{velocity=2;velocityY=4}} @PlayersInRadius{{r={RADIO_SLAM}}}',
                 '']
-        out += [f'AST_JEFE_DISPARO_{model}:', '  Cooldown: 5', '  Skills:',
+        out += [f'AST_JEFE_DISPARO_{model}:', '  Cooldown: 2', '  Skills:',
                 *anim('throw'),
                 f'  - sound{{s={t["snd"]};v=1.2;p=1.2}} @self',
                 '  - delay 8',
                 # Fogonazo al lanzar y rastro dibujado del proyectil (AstralEfectos, Medio/Alto).
                 f'  - command{{c="astralfx estallido <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> {COLOR_JEFE.get(model, "#ffffff").lstrip("#")} 0.7 {ELEM_JEFE.get(model, "")}"}}',
-                f'  - projectile{{onTick=AST_JEFE_DISPARO_TICK_{model};onHit=AST_JEFE_DISPARO_HIT_{model};v=16;i=1;hR=1;vR=1;mr=52;'
-                f'bulletType=ITEM;material={t["item"]};hnp=true}}',
+                f'  - particles{{p={p};amount=25;hS=1;vS=1;y=1.5;speed=0.08}} @self',
+                f'  - projectile{{onTick=AST_JEFE_DISPARO_TICK_{model};onHit=AST_JEFE_DISPARO_HIT_{model};v={DISPARO_V};i=1;hR={DISPARO_R};vR={DISPARO_VR};mr=52;'
+                f'{bala(t)};hnp=true}}',
                 '',
                 f'AST_JEFE_DISPARO_TICK_{model}:', '  Skills:',
-                f'  - particles{{p={t["trail"]};amount=3;hS=0.1;vS=0.1;speed=0}} @origin',
+                # Rastro grueso: nube del tamano de la bala + estela que queda atras.
+                f'  - particles{{p={t["trail"]};amount=10;hS=0.9;vS=0.7;speed=0}} @origin',
+                f'  - particles{{p={p};amount=4;hS=0.5;vS=0.4;speed=0.02}} @origin',
+                '  - particles{p=cloud;amount=2;hS=0.4;vS=0.3;speed=0}} @origin'.replace('}}', '}'),
                 f'  - command{{c="astralfx estela <target.l.w> <target.l.x> <target.l.y> <target.l.z> {COLOR_JEFE.get(model, "#ffffff").lstrip("#")} 1 {ELEM_JEFE.get(model, "")}"}} @origin',
                 '',
                 f'AST_JEFE_DISPARO_HIT_{model}:', '  Skills:',
@@ -106,4 +162,33 @@ def metaskills():
                 f'  - particles{{p={p};amount=20;hS=0.6;vS=0.6;speed=0.05}} @origin',
                 f'  - command{{c="astralfx estallido <target.l.w> <target.l.x> <target.l.y> <target.l.z> {COLOR_JEFE.get(model, "#ffffff").lstrip("#")} 1.7 {ELEM_JEFE.get(model, "")}"}}',
                 '']
+        color = COLOR_JEFE.get(model, "#ffffff").lstrip("#")
+        # Meteoro: cae del cielo sobre donde estaba el jugador; al tocar el piso pega en area (moverse lo esquiva).
+        meteoro = (f'  - projectile{{type=METEOR;hfs=14;onTick=AST_JEFE_METEORO_TICK_{model};onEnd=AST_JEFE_METEORO_FIN_{model};'
+                   f'v=13;i=1;hR=1;vR=1;hp=false;mr=40;{bala(t, METEORO_ESCALA)}}}')
+        out += [f'AST_JEFE_METEORO_{model}:', '  Cooldown: 4', '  Skills:',
+                *anim('throw'),
+                f'  - sound{{s={t["snd"]};v=1.4;p=0.8}} @self',
+                '  - delay 6', meteoro, '',
+                f'AST_JEFE_MAGO_METEORO_{model}:', '  Cooldown: 4', '  TargetConditions:', f'  - hastag{{tag={TAG_MAGO}}} true',
+                '  Skills:', '  - delay 20', meteoro, '',
+                f'AST_JEFE_METEORO_TICK_{model}:', '  Skills:',
+                f'  - particles{{p={t["trail"]};amount=10;hS=0.8;vS=0.8;speed=0}} @origin',
+                '  - particles{p=flame;amount=2;hS=0.15;vS=0.15;speed=0} @origin', '',
+                f'AST_JEFE_METEORO_FIN_{model}:', '  Skills:',
+                '  - sound{s=entity.generic.explode;v=1.1;p=1.3} @origin',
+                f'  - particlering{{p={p};radius={METEORO_R};points=32;amount=1;y=0.2}} @origin',
+                f'  - particles{{p={p};amount=30;hS=1.2;vS=0.4;speed=0.05}} @origin',
+                f'  - basedamage{{multiplier={METEORO_X}}} @PlayersNearOrigin{{r={METEORO_R}}}',
+                f'  - {t["extra"]} @PlayersNearOrigin{{r={METEORO_R}}}', '']
+        # Proyectil extra solo para el que tiene baston en la mano.
+        out += [f'AST_JEFE_MAGO_{model}:', '  Cooldown: 1', '  TargetConditions:', f'  - hastag{{tag={TAG_MAGO}}} true',
+                '  Skills:',
+                f'  - sound{{s={t["snd"]};v=1.0;p=1.5}} @self',
+                f'  - projectile{{onTick=AST_JEFE_DISPARO_TICK_{model};onHit=AST_JEFE_MAGO_HIT_{model};v={DISPARO_V + 4};i=1;'
+                f'hR={DISPARO_R};vR={DISPARO_VR};mr=52;{bala(t)}}}', '',
+                f'AST_JEFE_MAGO_HIT_{model}:', '  Skills:',
+                f'  - basedamage{{multiplier={MAGO_X}}}',
+                '  - potion{type=SLOWNESS;duration=30;level=0}',
+                f'  - particles{{p={p};amount=14;hS=0.5;vS=0.5;speed=0.05}} @origin', '']
     return '\n'.join(out) + '\n'

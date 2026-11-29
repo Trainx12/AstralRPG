@@ -18,7 +18,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 3'
     - ''
-    - '&cRequiere: Combate 20'
+    - '&cRequiere: Combate 22'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&#5555FF&lRARA PECHERA'
     item_flags:

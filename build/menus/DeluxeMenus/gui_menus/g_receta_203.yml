@@ -20,7 +20,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 3'
     - ''
-    - '&cRequiere: Combate 20'
+    - '&cRequiere: Combate 22'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&#5555FF&lRARA HACHA'
     item_flags:

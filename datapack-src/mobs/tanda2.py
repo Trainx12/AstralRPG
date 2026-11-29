@@ -7,7 +7,7 @@ import json
 import math
 import re
 from copy import deepcopy
-from escala import (VIDA_JEFE, OLEADA_TOPE, OLEADA_TOPE_FORJA, OLEADA_TANDA,
+from escala import (VIDA_JEFE, OLEADA_TOPE, OLEADA_TOPE_FORJA, OLEADA_TANDA, OLEADA_TOPE_CUMBRE, OLEADA_TANDA_CUMBRE, CUMBRE_VELOCIDAD, CUMBRE_CERCA,
                     OLEADA_INTERVALO, LLEGADA_MOBS, EXTRA_JUGADOR_PCT)
 
 # Punto unico para reemplazar esqueletos por las variantes de la tanda 3.
@@ -23,8 +23,10 @@ WAVES = {
  'tumba': [[ [('HUSK',5),('SKELETON',3),('CAVE_SPIDER',3)], [('HUSK',5),('SKELETON',4),('CAVE_SPIDER',4)] ],
            [ [('HUSK',6),('SKELETON',4),('SPIDER',4)], [('HUSK',6),('SKELETON',5),('CAVE_SPIDER',3),('CREEPER',2)],
              [('RAVAGER',2),('HUSK',4)] ]],
- 'cumbre': [[ [('ZOMBIE',6),('STRAY',4),('SPIDER',3)], [('ZOMBIE',6),('STRAY',5),('SPIDER',3),('WITCH',1)],
-              [('ZOMBIE',5),('STRAY',4),('VINDICATOR',4)], [('ZOMBIE',2),('STRAY',4),('VINDICATOR',4),('WITCH',2)] ]],
+ # 28/11 (dueno): la plaza es grande y se escapaba de todo. Aranas en todas las oleadas (rapidas, saltan y
+ # trepan), mas mobs vivos a la vez (OLEADA_TOPE_CUMBRE) y todos con Velocidad I (CUMBRE_VELOCIDAD).
+ 'cumbre': [[ [('ZOMBIE',6),('STRAY',4),('SPIDER',6)], [('ZOMBIE',6),('STRAY',5),('SPIDER',6),('WITCH',1)],
+              [('ZOMBIE',5),('STRAY',4),('VINDICATOR',4),('SPIDER',5)], [('ZOMBIE',2),('STRAY',4),('VINDICATOR',4),('WITCH',2),('SPIDER',6)] ]],
  'forja': [[ [('WITHER_SKELETON',8),('BLAZE',4),('MAGMA_CUBE',2)], [('WITHER_SKELETON',6),('PIGLIN_BRUTE',4),('BLAZE',4)] ],
            [ [('WITHER_SKELETON',6),('PIGLIN_BRUTE',4),('HOGLIN',2)], [('PIGLIN_BRUTE',4),('HOGLIN',3),('BLAZE',4),('MAGMA_CUBE',2)] ]],
 }
@@ -296,7 +298,7 @@ def generate(files):
             from instancias import copias
             maintenance.append(f'execute as {control} at @s run function astral:{p}/tick_copias')
             fn(p+'/tick_copias',[f'function astral:{p}/tick']*len(copias(d['world'])))
-            cap=OLEADA_TOPE_FORJA if key=='forja' else OLEADA_TOPE
+            cap=OLEADA_TOPE_FORJA if key=='forja' else OLEADA_TOPE_CUMBRE if key=='cumbre' else OLEADA_TOPE
             # distance=0.. limita al mundo del controlador: las 6 copias no se pisan.
             sel=f'@e[tag={t},distance=0..,nbt=!{{Health:0.0f}}]'
             wave_sel=f'@e[tag={t}.wave,distance=0..,nbt=!{{Health:0.0f}}]'
@@ -329,6 +331,8 @@ def generate(files):
                        f'execute as @e[tag={t},tag=!astral.seen,distance=0..] at @s run function astral:mob/roll']
                 if m=='ASTRAL_GOLEM': lines=lines[:1]  # Reserva: el mob final recibe la escala al convertirse.
                 if key=='forja': lines += [f'effect give @e[tag={t},distance=0..] minecraft:fire_resistance infinite 0 true']
+                if key=='cumbre' and not r.get('boss_room'):
+                    lines += [f'effect give @e[tag={t},distance=0..] minecraft:speed infinite {CUMBRE_VELOCIDAD} true']
                 # Validar otra vez en el mundo real: nunca invocar dentro de una
                 # barrier o sin piso, aunque el servidor difiera de la copia local.
                 from mobs.terreno import get
@@ -337,6 +341,16 @@ def generate(files):
                 lines[0]=lines[0].replace(f' {x} {y} {z} ', ' ~ ~ ~ ', 1)
                 fn(payload,lines)
                 guards=[]
+                if key=='cumbre' and not r.get('boss_room'):
+                    # 28/11 (dueno): en la plaza grande los mobs aparecian lejos y se esquivaban. Primero se
+                    # prueba un punto a CUMBRE_CERCA bloques de algun jugador (sin aparecer encima); si no hay, el de siempre.
+                    lo,hi=CUMBRE_CERCA
+                    for px,py,pz in choices:
+                        floor=get(d['world'],px,py-1,pz)
+                        guards.append(f'execute positioned {px} {py} {pz} if entity @a[distance={lo}..{hi},gamemode=!spectator] '
+                                      f'unless entity @a[distance=..{lo-1},gamemode=!spectator] if block ~ ~-1 ~ {floor} '
+                                      f'if block ~ ~ ~ #astral:spawn_air if block ~ ~1 ~ #astral:spawn_air '
+                                      f'if block ~ ~2 ~ #astral:spawn_air run return run function astral:{payload}')
                 for px,py,pz in choices:
                     floor=get(d['world'],px,py-1,pz)
                     guards.append(f'execute positioned {px} {py} {pz} if block ~ ~-1 ~ {floor} '
@@ -413,7 +427,7 @@ def generate(files):
                        f'execute if score @s ad.ped matches {umbral}.. run scoreboard players set @s ad.ped 0']
             fn(p+'/tick',[f'execute unless entity @s[tag={key}.on] run return 0', rescue, *stale,
                           'scoreboard players add @s ad.clock 20',
-                          *[f'execute if score @s ad.clock matches {OLEADA_INTERVALO}.. run function astral:{p}/pop']*OLEADA_TANDA,
+                          *[f'execute if score @s ad.clock matches {OLEADA_INTERVALO}.. run function astral:{p}/pop']*(OLEADA_TANDA_CUMBRE if key=='cumbre' else OLEADA_TANDA),
                           f'execute if score @s ad.clock matches {OLEADA_INTERVALO}.. run scoreboard players set @s ad.clock 0',
                           f'execute if score @s ad.q < @s ad.qm run tag @s add {key}.espera',
                           f'execute unless score @s ad.q < @s ad.qm unless entity @s[tag={pedida}] run tag @s remove {key}.espera',

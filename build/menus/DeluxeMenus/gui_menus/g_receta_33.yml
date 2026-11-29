@@ -29,7 +29,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 5'
     - ''
-    - '&cRequiere: Combate 30'
+    - '&cRequiere: Combate 34'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&6&lLEGENDARIA PECHERA'
     item_flags:
@@ -62,7 +62,7 @@ items:
     - '&7Velocidad: sin modificación'
     - '&7Tier: 4'
     - ''
-    - '&cRequiere: Combate 25'
+    - '&cRequiere: Combate 28'
     - '&7Se fabrica en la mesa de crafteo o en la Forja'
     - '&5&lÉPICA PECHERA'
     item_flags:

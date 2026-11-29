@@ -12,7 +12,7 @@ La receta sigue desactivada y no aparece en la Guia.
 | `build/autoventa/AstralRPG-Autoventa.zip` | `world/datapacks/AstralRPG-Autoventa.zip` |
 | `.local/terceros/AstralRPG-privado/build/entregas/corazon-astral-27-11/AstralRPG-Textures.zip` | Resource pack FINAL en R2 (Claude); conservar URL fija |
 
-ZIP aditivo SHA-256: `5683ea6a4903d9d52928d8ca359b12fb9752c58157bc541177ae2b7c3cfff8e8`.
+ZIP aditivo SHA-256: `f76e7c2f1b5dbd98ec7d13dc46dcff9b508c6beaccec04e5bc481c166c76f474`.
 FINAL esperado SHA-1: `575c6dc776f4ca270dc7e006a9d54dac799d600b`.
 Su base fue `bazar-tarjeta-27-11` (SHA-1 `799e337a060e63317de40b9d03252e5e6e24ff5b`):
 solo agrega/reemplaza las tres entradas `assets/astral/{items/autoventa.json,models/item/autoventa.json,textures/item/autoventa.png}`.

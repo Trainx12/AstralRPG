@@ -7,13 +7,13 @@ Solo ByTrainx hasta `/navepremios publico`. Receta de alas y Guia desactivadas.
 
 | Archivo local | Destino | SHA-256 |
 | --- | --- | --- |
-| `build/navepremios/AstralRPG-NavePremios.zip` | `world/datapacks/AstralRPG-NavePremios.zip` | `90f72fe47adfa7d21104e05fea150aab047a37bb28fd223f99a7560af6930d2e` |
+| `build/navepremios/AstralRPG-NavePremios.zip` | `world/datapacks/AstralRPG-NavePremios.zip` | `75f76befefbe8558cb9659afc6eacb1c9e2ad537364519a86b7c7e544b11276d` |
 | `build/navepremios/astral_navepremios.sk` | `plugins/Skript/scripts/astral_navepremios.sk` | `f33c1005df6968efb5ccee0d11930ef4cd738e90f898641d4ed7b136d7f41a4b` |
-| `build/navepremios/AstralAlas.jar` | `plugins/AstralAlas.jar` | `0eb91b684343cce28b1b2f41167f09bbd1eef99a9a612134c276c72614dcb9aa` |
-| `build/navepremios/astral_gameplay.sk` | `plugins/Skript/scripts/astral_gameplay.sk` | `07ea24f511270f9d5fb819e623605ba26145b71f073c6d05d401fa759d42f8d6` |
-| `build/navepremios/astral_servicios.sk` | `plugins/Skript/scripts/astral_servicios.sk` | `ab1527373dd95144b1f1a3c30b74ef46394d81be7631ef0c283f7cb1dc31a183` |
+| `build/navepremios/AstralAlas.jar` | `plugins/AstralAlas.jar` | `e80bb3b322cddcd4ba49ff478f1b96ebf367286447db780739184c8d9231be50` |
+| `build/navepremios/astral_gameplay.sk` | `plugins/Skript/scripts/astral_gameplay.sk` | `8fdd88b831a2a8b656529e8761fc89eb0a68e3edd9253ca71ed4aff128547221` |
+| `build/navepremios/astral_servicios.sk` | `plugins/Skript/scripts/astral_servicios.sk` | `7c893079c45123d0ba2713fe843e93fad8926d47a37d94c9b61b2749c75f039c` |
 | `build/navepremios/astral_puntaje.sk` (parchar copia remota) | `plugins/Skript/scripts/astral_puntaje.sk` | calcular tras el parche |
-| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado, R2 durante el despliegue autorizado | SHA-1: `be8bfaa0c986310c70a0c07dca51a9d871f90ba7` |
+| `.local/terceros/AstralRPG-privado/build/entregas/nave-premios-28-11/AstralRPG-Textures.zip` | FINAL privado, R2 durante el despliegue autorizado | SHA-1: `034fb33b96029371a01380549dfc95337db07e68` |
 
 Base FINAL exacta `07c430331d9b1a8923b6218d9cb5dece7e461757` (la entrega anterior de Nave, NO 1c8ff48f).
 Se conserva como `base-07c43033.zip` junto al FINAL. Conserva todas sus entradas
@@ -65,7 +65,7 @@ API. Nunca sustituir mundos ni usar Worlds > Upload en world.
 Requiere apagado/reinicio completo para AstralAlas.jar + datapack + FINAL; coordinar el reinicio
 previsto con el dueno y el horario real del panel. No apagar por cuenta propia.
 Claude sube el FINAL solo cuando corresponda, verifica descarga publica y actualiza
-`resource-pack-sha1=be8bfaa0c986310c70a0c07dca51a9d871f90ba7` conservando URL y demas propiedades.
+`resource-pack-sha1=034fb33b96029371a01380549dfc95337db07e68` conservando URL y demas propiedades.
 Subir scripts parchados y complemento juntos. Al iniciar, revisar consola,
 `datapack list enabled` y `/navepremios privado`. Si hace falta:
 `datapack enable "file/AstralRPG-NavePremios.zip" last` (no sustituye reinicio).

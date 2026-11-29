@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "cycles": [
+    {
+      "cycle": 1,
+      "failures": 0,
+      "checks": [
+        "AstralDecor activo",
+        "Combate 15 bloqueo=true",
+        "Combate 16 bloqueo=false",
+        "dano real x1.25",
+        "comando execute",
+        "encantamientos y gema conservados old10=false",
+        "PDC ajeno conservado",
+        "requisito migrado a 16",
+        "bonus migrado a .25",
+        "comando execute",
+        "segunda migracion no cambia el item",
+        "comando execute",
+        "encantamientos y gema conservados old10=true",
+        "PDC ajeno conservado",
+        "requisito migrado a 16",
+        "bonus migrado a .25",
+        "comando execute",
+        "segunda migracion no cambia el item"
+      ]
+    },
+    {
+      "cycle": 2,
+      "failures": 0,
+      "checks": [
+        "AstralDecor activo",
+        "Combate 15 bloqueo=true",
+        "Combate 16 bloqueo=false",
+        "dano real x1.25",
+        "comando execute",
+        "encantamientos y gema conservados old10=false",
+        "PDC ajeno conservado",
+        "requisito migrado a 16",
+        "bonus migrado a .25",
+        "comando execute",
+        "segunda migracion no cambia el item",
+        "comando execute",
+        "encantamientos y gema conservados old10=true",
+        "PDC ajeno conservado",
+        "requisito migrado a 16",
+        "bonus migrado a .25",
+        "comando execute",
+        "segunda migracion no cambia el item"
+      ]
+    }
+  ],
+  "sha256": {
+    "AstralDecor.jar": "6e08ea69c6f5fe3b9b93992e5b57409650414b7fae3df9af4bbc8028ce8ff51a",
+    "AstralRPG-Items.zip": "91900f26a9594aa7596ae45383a24a8fa4522721ef01a772c90a75f4ddd36a19",
+    "AstralNudillos.jar": "8928383903d6e666efd1ae2412457cd93066cfc5f5bcff7b5713834a2ba9d7d4"
+  },
+  "scope": "Paper local; jugador simulado. Sin despliegue ni verificacion visual remota."
+}

@@ -1,0 +1,170 @@
+menu_title: '&f&#ffe9a8Opalo'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lDonde se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cavernas de Cristal: vetas en Corazon de'
+    - '&7Opalo y Onix.'
+    - '&7Su guardian (Corazón de Ónix) la suelta'
+    - '&7segura.'
+    - '&7Vacio Estelar: vetas en todas las islas'
+    - '&7(Impecable o mejor) y en los meteoritos.'
+    - '&7Tambien en cofres de mazmorra.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: PAPER
+    slot: 2
+    amount: 1
+    display_name: '&bÓpalo Crudo'
+    item_model: 'astral:gemas/opalo_1'
+    lore:
+    - '&7En arma: +6% daño a élites y jefes'
+    - '&7En armadura (cada pieza): +3% Defensa de'
+    - '&7la pieza'
+    - '&8Calidad &7Cruda'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&bÓpalo Pulido'
+    item_model: 'astral:gemas/opalo_2'
+    lore:
+    - '&7En arma: +10% daño a élites y jefes'
+    - '&7En armadura (cada pieza): +5% Defensa de'
+    - '&7la pieza'
+    - '&8Calidad &aPulida'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&bÓpalo Impecable'
+    item_model: 'astral:gemas/opalo_3'
+    lore:
+    - '&7En arma: +15% daño a élites y jefes'
+    - '&7En armadura (cada pieza): +8% Defensa de'
+    - '&7la pieza'
+    - '&8Calidad &9Impecable'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&bÓpalo Perfecto'
+    item_model: 'astral:gemas/opalo_4'
+    lore:
+    - '&7En arma: +21% daño a élites y jefes, +2%'
+    - '&7daño'
+    - '&7En armadura (cada pieza): +11% Defensa'
+    - '&7de la pieza, +5% resistencia al empuje'
+    - '&8Calidad &dPerfecta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&bÓpalo Estelar'
+    item_model: 'astral:gemas/opalo_5'
+    lore:
+    - '&7En arma: +28% daño a élites y jefes, +3%'
+    - '&7daño'
+    - '&7En armadura (cada pieza): +15% Defensa'
+    - '&7de la pieza, +10% resistencia al empuje'
+    - '&8Calidad &bEstelar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_amatista'
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gema_onix'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

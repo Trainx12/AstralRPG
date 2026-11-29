@@ -8,7 +8,7 @@ items:
     display_name: '&#5555FFVarita de Curación'
     item_model: 'astral:varita_curacion'
     lore:
-    - '&7Arma especial - cualquier clase'
+    - '&7Arma especial Tier 3 - cualquier clase'
     - '&7Daño: &c+286'
     - '&7Velocidad de ataque: &f1,6'
     - ''

@@ -360,43 +360,43 @@ conditions:
     false: "%condition:am_bar_7%"
   am_time_bar_1:
     conditions:
-      - "%objective_score_{am_minutes}%>=188"
-    true: "<gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
-    false: "<#665477>■■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=30"
+    true: "<gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
+    false: "<#665477>■■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
   am_time_bar_2:
     conditions:
-      - "%objective_score_{am_minutes}%>=375"
-    true: "<gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=60"
+    true: "<gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_1%"
   am_time_bar_3:
     conditions:
-      - "%objective_score_{am_minutes}%>=563"
-    true: "<gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=90"
+    true: "<gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_2%"
   am_time_bar_4:
     conditions:
-      - "%objective_score_{am_minutes}%>=750"
-    true: "<gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=120"
+    true: "<gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_3%"
   am_time_bar_5:
     conditions:
-      - "%objective_score_{am_minutes}%>=938"
-    true: "<gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=150"
+    true: "<gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_4%"
   am_time_bar_6:
     conditions:
-      - "%objective_score_{am_minutes}%>=1125"
-    true: "<gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=180"
+    true: "<gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_5%"
   am_time_bar_7:
     conditions:
-      - "%objective_score_{am_minutes}%>=1313"
-    true: "<gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{am_minutes}%/1500 min"
+      - "%objective_score_{am_minutes}%>=210"
+    true: "<gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{am_minutes}%/240 min"
     false: "%condition:am_time_bar_6%"
   am_time_bar:
     conditions:
-      - "%objective_score_{am_minutes}%>=1500"
-    true: "<gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>1500/1500 min"
+      - "%objective_score_{am_minutes}%>=240"
+    true: "<gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>240/240 min"
     false: "%condition:am_time_bar_7%"
   am_location:
     conditions:

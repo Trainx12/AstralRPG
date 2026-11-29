@@ -58,6 +58,39 @@ public final class AstralDecor extends JavaPlugin implements Listener {
         asuraCombo.put(p.getUniqueId(),new Combo(count%asuraHits,tick,e.getEntity().getUniqueId()));
         if(count==asuraHits)healFraction(p,asuraHeal);
     }
+    // AuraSkills valida la mano principal; los nudillos aportan desde la secundaria.
+    private final Map<UUID,Integer> glovesWarning = new HashMap<>();
+    private boolean glovesLevel(Player p, ItemStack gloves) {
+        int required=16;
+        var req=gloves.getItemMeta().getPersistentDataContainer().get(
+            NamespacedKey.fromString("auraskills:item_requirements"),PersistentDataType.TAG_CONTAINER);
+        if(req!=null) required=Math.max(required,req.getOrDefault(
+            NamespacedKey.fromString("auraskills:fighting"),PersistentDataType.INTEGER,16));
+        try {
+            var plugin=Bukkit.getPluginManager().getPlugin("AuraSkills");
+            if(plugin==null || !plugin.isEnabled())return false;
+            var loader=plugin.getClass().getClassLoader();
+            var api=Class.forName("dev.aurelium.auraskills.api.AuraSkillsApi",true,loader);
+            var skills=Class.forName("dev.aurelium.auraskills.api.skill.Skills",true,loader);
+            var skill=Class.forName("dev.aurelium.auraskills.api.skill.Skill",true,loader);
+            var userType=Class.forName("dev.aurelium.auraskills.api.user.SkillsUser",true,loader);
+            Object user=api.getMethod("getUser",UUID.class).invoke(api.getMethod("get").invoke(null),p.getUniqueId());
+            return (int)userType.getMethod("getSkillLevel",skill).invoke(user,skills.getField("FIGHTING").get(null))>=required;
+        } catch(ReflectiveOperationException | RuntimeException ex) {return false;}
+    }
+    @EventHandler(priority=EventPriority.LOWEST,ignoreCancelled=true)
+    public void glovesRequirement(EntityDamageByEntityEvent e) {
+        if(!(e.getDamageSource().getCausingEntity() instanceof Player p))return;
+        ItemStack gloves=p.getInventory().getItemInOffHand();
+        if(!equipmentId(gloves).equals("guantes_meteoro") || glovesLevel(p,gloves))return;
+        e.setCancelled(true);
+        int tick=Bukkit.getCurrentTick();
+        if(tick-glovesWarning.getOrDefault(p.getUniqueId(),tick-40)>=40) {
+            glovesWarning.put(p.getUniqueId(),tick);
+            p.sendMessage("Los Nudillos de Rubi requieren Combate 16. Quitalos de la mano secundaria para atacar.");
+        }
+    }
+    @EventHandler public void glovesQuit(PlayerQuitEvent e) {glovesWarning.remove(e.getPlayer().getUniqueId());}
     private void healFraction(Player p,double pct) {
         double max=p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue();
         p.heal(max*pct,org.bukkit.event.entity.EntityRegainHealthEvent.RegainReason.CUSTOM);
@@ -880,7 +913,7 @@ public final class AstralDecor extends JavaPlugin implements Listener {
         hats.clear(); hats.addAll(active);
     }
     public void onEnable() {
-        new AstralGomera(this, new AstralSpell(this));
+        new AstralSpell(this); // la Gomera es plugin aparte desde 26/11 (gomera.py)
         gacha=new AstralGacha(this);
         mounts=new AstralMounts(this);
         merchant=new AstralMerchant(this);

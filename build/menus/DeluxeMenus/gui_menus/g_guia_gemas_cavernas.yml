@@ -1,0 +1,250 @@
+menu_title: '&f&#ffe9a8Cavernas de Cristal'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'c0':
+    material: KNOWLEDGE_BOOK
+    slot: 1
+    amount: 1
+    display_name: '&6&lCavernas de Cristal'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Caverna enorme y cerrada de 1.000 x'
+    - '&71.000. Entrada: /menu > Portales.'
+    - '&7Requisito: equipo tier 4 o la Tumba'
+    - '&7ganada.'
+    - '&7Las vetas de gema se pican con taladro'
+    - '&7de Rubi (tier 4) o mejor.'
+    - '&7El mundo se regenera cada 3 dias (avisa'
+    - '&7antes).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: KNOWLEDGE_BOOK
+    slot: 2
+    amount: 1
+    display_name: '&6&lCalidad de las vetas'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Normal: Cruda 87,9%, Pulida 10,0%,'
+    - '&7Impecable 2,0%, Perfecta 0,1%.'
+    - '&7Honda (debajo de Y 0): Cruda 71,9%,'
+    - '&7Pulida 22,0%, Impecable 5,5%, Perfecta'
+    - '&70,5%, Estelar 0,1%.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: AMETHYST_CLUSTER
+    slot: 3
+    amount: 1
+    display_name: '&5&lJardin de Amatista'
+    lore:
+    - '&7Gemas: Amatista.'
+    - '&7Mobs tier 4.'
+    - '&7Al norte (ahi esta el campamento).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: EMERALD
+    slot: 4
+    amount: 1
+    display_name: '&a&lGrietas de Jade'
+    lore:
+    - '&7Gemas: Jade.'
+    - '&7Mobs tier 4.'
+    - '&7Al este.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: REDSTONE
+    slot: 5
+    amount: 1
+    display_name: '&c&lForja de Rubi'
+    lore:
+    - '&7Gemas: Rubí, Topacio.'
+    - '&7Mobs tier 4.'
+    - '&7Al sur.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: LAPIS_LAZULI
+    slot: 6
+    amount: 1
+    display_name: '&9&lLago de Zafiro'
+    lore:
+    - '&7Gemas: Zafiro.'
+    - '&7Mobs tier 4.'
+    - '&7Al oeste.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: OBSIDIAN
+    slot: 7
+    amount: 1
+    display_name: '&8&lCorazon de Opalo y Onix'
+    lore:
+    - '&7Gemas: Ópalo, Ónix.'
+    - '&7Mobs tier 5.'
+    - '&7Centro de la caverna (lo mas hondo).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&#b58cffCristal Astral en bruto'
+    item_model: 'astral:cavernas/cristal_caverna'
+    lore:
+    - '&7Se vende en el campamento de las'
+    - '&7Cavernas.'
+    - '&6Se vende a 8.500$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&#7fe0ffGeoda Estelar'
+    item_model: 'astral:cavernas/geoda_estelar'
+    lore:
+    - '&7Rara y honda. Se vende en el campamento'
+    - '&7de las Cavernas.'
+    - '&6Se vende a 76.000$'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&#f0d0ffPolvo de Cristal'
+    item_model: 'astral:cavernas/polvo_cristal'
+    lore:
+    - '&7Clic derecho: 10 min de gemas de mejor'
+    - '&7calidad en las Cavernas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: KNOWLEDGE_BOOK
+    slot: 13
+    amount: 1
+    display_name: '&6&lMobs'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Golems de Amatista, Jade, Rubi, Zafiro y'
+    - '&7Onix, y Aranas de Cristal.'
+    - '&7Tier 4 afuera y tier 5 en el Corazon.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: KNOWLEDGE_BOOK
+    slot: 14
+    amount: 1
+    display_name: '&6&lGuardianes'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Cada zona tiene un mini jefe que aparece'
+    - '&7cada tanto y suelta gemas de su zona'
+    - '&7(Pulida segura, a veces Impecable).'
+    - '&7Muy raro: Perfecta (5%) o Estelar'
+    - '&7(0,5%).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: KNOWLEDGE_BOOK
+    slot: 15
+    amount: 1
+    display_name: '&6&lComisiones'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&73 misiones por dia (picar vetas, matar'
+    - '&7mobs o un guardian).'
+    - '&7Dan Polvo de Cristal: mejora la calidad'
+    - '&7de las gemas por un rato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas'
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_gemas_vacio'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

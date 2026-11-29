@@ -207,6 +207,8 @@ def mythic_yaml():
            '- skill{s=NAVE_CAP_CUBO} @PlayersInRing{min=5;max=40;sort=RANDOM;limit=1} ~onTimer:120',
            '- skill{s=NAVE_CAP_SALTO} @PlayersInRadius{r=40;sort=RANDOM;limit=1} ~onTimer:260',
            '- skill{s=NAVE_CAP_BARRIDO} @self ~onTimer:180 ?playerwithin{d=7}',
+           # 28/11 (dueno): todos los jefes pegan de lejos (disparo 2x2, meteoro, extra al que tiene baston).
+           *['- ' + x for x in __import__('mobs.jefes_combate', fromlist=['x']).lejos('astral_capitan_vacio')],
            # a la mitad de vida llama Ojos del Vacio (summon antes del addtag: las dos lineas miran la misma etiqueta)
            f'- summon{{type={VOLADOR};amount={JEFE_OJOS};radius=5;yRadius=3}} @self ~onDamaged ?healthpercent{{p=<0.5}} ?!hastag{{tag=vac.f2}}',
            "- message{m='&5El Coloso Estelar llama a los Ojos del Vacio.'} @PlayersInRadius{r=48} ~onDamaged ?healthpercent{p=<0.5} ?!hastag{tag=vac.f2}",

@@ -59,6 +59,26 @@ public final class MountProbe extends JavaPlugin implements Listener {
             kr.toxicity.model.api.BetterModel.platform().adapter().player(player.getUniqueId()),box,
             kr.toxicity.model.api.nms.ModelInteractionHand.RIGHT,new org.joml.Vector3f()).call();
     }
+    /** Pasa el paquete de equipo por el filtro real de BetterModel: el cliente tiene que recibir la silla. */
+    void clientSaddle(org.bukkit.entity.AbstractHorse horse,String id) {
+        try {
+            var registry=kr.toxicity.model.api.BetterModel.registryOrNull(horse.getUniqueId());
+            check(registry!=null && registry.trackers().stream().noneMatch(t->t.hideOption().equipment()),id+" BetterModel no oculta el equipo");
+            var handler=kr.toxicity.model.api.BetterModel.player(player.getUniqueId()).orElse(null);
+            if(handler==null){check(false,id+" sin canal BetterModel del jugador");return;}
+            var nms=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
+            var packet=new ClientboundSetEquipmentPacket(nms.getId(),List.of(com.mojang.datafixers.util.Pair.of(
+                net.minecraft.world.entity.EquipmentSlot.SADDLE,nms.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).copy())));
+            var m=handler.getClass().getDeclaredMethod("handle",Packet.class);m.setAccessible(true);
+            Object out=m.invoke(handler,packet);
+            boolean saddled=out instanceof ClientboundSetEquipmentPacket eq && eq.getSlots().stream().anyMatch(pair->
+                pair.getFirst()==net.minecraft.world.entity.EquipmentSlot.SADDLE && !pair.getSecond().isEmpty());
+            check(saddled,id+" el cliente recibe la silla (puede conducir)");
+            var stack=nms.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE);
+            var eq=stack.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+            check(eq!=null && eq.slot()==net.minecraft.world.entity.EquipmentSlot.SADDLE && eq.assetId().isEmpty(),id+" silla cuenta como ensillado y no se dibuja");
+        } catch(Exception ex){failures++;getLogger().log(java.util.logging.Level.SEVERE,"MOUNT FAIL cliente",ex);}
+    }
     public boolean onCommand(org.bukkit.command.CommandSender sender,org.bukkit.command.Command command,String label,String[] args) {
       try {
         if(player==null){player=fake(Bukkit.getWorlds().getFirst());player.setGameMode(GameMode.SURVIVAL);}
@@ -78,6 +98,8 @@ public final class MountProbe extends JavaPlugin implements Listener {
                   check(player.getVehicle()==horse,id+" asiento nativo");
                   var nativeHorse=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
                   check(nativeHorse.getControllingPassenger()==((org.bukkit.craftbukkit.entity.CraftPlayer)player).getHandle(),id+" jinete tiene control");
+                  check(astral.AstralMounts.isHiddenSaddle(horse.getInventory().getSaddle()),id+" silla sin dibujo");
+                  clientSaddle(horse,id);
                   player.leaveVehicle();horse.remove();
                 });
               });

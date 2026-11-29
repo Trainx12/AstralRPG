@@ -9,8 +9,8 @@ items:
     item_model: 'astral:libro_invocador_7'
     lore:
     - '&#7b5cffInvocador VII'
-    - '&7Clic derecho: invoca 3 esqueletos por 20 s'
-    - '&7Cada uno: 6.250 de vida, 468.750 de dano por golpe'
+    - '&7Clic derecho: invoca 3 esqueletos por 30 s'
+    - '&7Cada uno: 12.500 de vida, 1.979.167 de dano por golpe'
     - '&7Atraen a los mobs: te cubren de los golpes'
     - '&bCosto: 650 de mana'
     - '&aRecarga: 30 s'
@@ -29,8 +29,8 @@ items:
     item_model: 'astral:libro_invocador_5'
     lore:
     - '&#7b5cffInvocador V'
-    - '&7Clic derecho: invoca 2 esqueletos por 20 s'
-    - '&7Cada uno: 2.000 de vida, 18.750 de dano por golpe'
+    - '&7Clic derecho: invoca 2 esqueletos por 30 s'
+    - '&7Cada uno: 4.000 de vida, 87.500 de dano por golpe'
     - '&7Atraen a los mobs: te cubren de los golpes'
     - '&bCosto: 400 de mana'
     - '&aRecarga: 30 s'

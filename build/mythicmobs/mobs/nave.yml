@@ -33,6 +33,9 @@ astral_nave_capitan:
   Drops:
   - exp 500
   Skills:
+  - 'skill{s=AST_JEFE_METEORO_astral_capitan_vacio} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120'
+  - 'skill{s=AST_JEFE_MAGO_astral_capitan_vacio} @PlayersInRing{min=7;max=48} ~onTimer:40'
+  - 'skill{s=AST_JEFE_MAGO_METEORO_astral_capitan_vacio} @PlayersInRing{min=7;max=48} ~onTimer:100'
   - 'skill{s=NAVE_CAP_MODELO} @self ~onSpawn'
   - 'skill{s=NAVE_CAP_MODELO} @self ~onLoad'
   - 'skill{s=NAVE_CAP_APARECE} @self ~onSpawn'

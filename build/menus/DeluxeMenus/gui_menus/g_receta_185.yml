@@ -21,7 +21,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 9'
     - ''
-    - '&cRequiere: Combate 52'
+    - '&cRequiere: Combate 61'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA GUADAÑA'
     item_flags:
@@ -48,7 +48,7 @@ items:
     - '&7Durabilidad: &f7.201'
     - '&7Tier: 8'
     - ''
-    - '&cRequiere: Combate 47'
+    - '&cRequiere: Combate 54'
     - '&7Se fabrica solo en la Forja (supera 3x3)'
     - '&b&lDIVINA GUADAÑA'
     item_flags:

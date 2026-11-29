@@ -155,11 +155,25 @@ ALTO_JEFE_MUNDO = 6.0
 ANCESTRAL_VIDA = 5 / 3  # 28/11: T2 = 100.000 HP (base 60.000); todos los tiers a un tercio
 
 
-def escala_mundo(mid, s=2.0):
-    """Escala del modelo para el jefe del Survival: la de siempre, pero sin pasar de ALTO_JEFE_MUNDO de alto."""
-    from mobs.tamanos import dimensions
-    alto = dimensions(mid, s)[1]
-    return s if alto <= ALTO_JEFE_MUNDO else round(s * ALTO_JEFE_MUNDO / alto, 3)
+def escala_mundo(mid, s=2.0, visible=False):
+    """Escala del modelo para el jefe del Survival: la de siempre, pero sin pasar de ALTO_JEFE_MUNDO de alto.
+
+    28/11 (dueno: Cangrejo Ancestral enorme a PepeMega): el alto que se VE es alto_modelo x s x scale vanilla, y
+    la scale vanilla tambien crece con s (tamanos.scale = alto_modelo x s / alto vanilla). Antes se topeaba solo
+    alto_modelo x s y se veian de 9 a 16 bloques. Con visible=True (ancestrales del evento) se topea lo visible
+    (alto ~ s^2: raiz cuadrada). Sin visible queda la cuenta vieja: AST_MODEL_<jefe> tambien lo usa la Tumba."""
+    import math
+    from mobs.tamanos import dimensions, visible_height
+    if not visible:
+        alto = dimensions(mid, s)[1]
+        return s if alto <= ALTO_JEFE_MUNDO else round(s * ALTO_JEFE_MUNDO / alto, 3)
+    alto = visible_height(mid, s, MOBS[mid]['type'])
+    if alto <= ALTO_JEFE_MUNDO:
+        return s
+    n = round(s * math.sqrt(ALTO_JEFE_MUNDO / alto), 3)
+    while visible_height(mid, n, MOBS[mid]['type']) > ALTO_JEFE_MUNDO:
+        n = round(n - 0.001, 3)
+    return n
 
 
 # Persecucion de los jefes del Survival: si el objetivo queda a mas de 6 bloques salta hacia el; si se
@@ -546,6 +560,10 @@ def metaskills():
         # esta misma skill pero mide 4,1 y no cambia. Cumbre, Forja y Bosque tienen skill propia.
         scale = f';s={escala_mundo(mid)}' if d['kind'] == 'jefe' else ''
         out += [f"AST_MODEL_{mid}:", "  Skills:", "  - addtag{tag=astral.seen} @self", f"  - model{{m={mid}{scale}}} @self"]
+        if d['kind'] == 'jefe':
+            # 28/11: el del Survival tiene skill propia con el tope de 6 sobre lo que SE VE (la Tumba sigue con la de arriba).
+            out += [f"AST_MODEL_{mid}_mundo:", "  Skills:", "  - addtag{tag=astral.seen} @self",
+                    f"  - model{{m={mid};s={escala_mundo(mid, visible=True)}}} @self"]
         if mid == "astral_goblin":
             out[-1] = "  - delay 1"
         if d["kind"] == "montura":
@@ -592,7 +610,7 @@ def metaskills():
                 f"  - model{{m={mid};s=2.0}} @self", "  - delay 2", f"  - tint{{c={color}}} @self",
                 # El del Survival (evento cada 3 h): mismo modelo, hasta ALTO_JEFE_MUNDO de alto.
                 f"AST_MODEL_{mid}_ancestral_mundo:", "  Skills:", "  - addtag{tag=astral.seen} @self",
-                f"  - model{{m={mid};s={escala_mundo(mid)}}} @self", "  - delay 2", f"  - tint{{c={color}}} @self",
+                f"  - model{{m={mid};s={escala_mundo(mid, visible=True)}}} @self", "  - delay 2", f"  - tint{{c={color}}} @self",
                 f"AST_ANCESTRAL_SEVA_{mid}:", "  Skills:",
                 f"  - 'message{{m=\"&7{name} &7se desvanecio... nadie pudo con el.\"}} @PlayersOnServer'",
                 "  - remove @self",
@@ -613,7 +631,7 @@ def metaskills():
     ancestral_mundo = False
     for line in out:
         if line.endswith(':') and not line.startswith(' '):
-            ancestral_mundo = line.startswith('AST_MODEL_') and line.endswith('_ancestral_mundo:')
+            ancestral_mundo = line.startswith('AST_MODEL_') and line.endswith('_mundo:')
         import re
         match=re.fullmatch(r'  - model\{m=([^;}]+)(?:;s=([^}]+))?\} @self',line)
         attrs = []
@@ -674,7 +692,8 @@ def spawn_entry(key, mob, s, chance):
 def main():
     for sub in ("mobs", "skills", "randomspawns"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
-    mobs = [mob_block(mid, dict(d, mundo=True) if d["kind"] == "jefe" else d) for mid, d in MOBS.items()]
+    mobs = [mob_block(mid, dict(d, mundo=True, model_skill=f"AST_MODEL_{mid}_mundo") if d["kind"] == "jefe" else d)
+            for mid, d in MOBS.items()]
     mobs += [mob_block(f"{mid}_elite", MOBS[mid], model=mid, elite=e) for mid, e in ELITES.items()]
     mobs += [mob_block(f"{mid}_ancestral", dict(ancestral_def(mid), mundo=True, model_skill=f"AST_MODEL_{mid}_ancestral_mundo"),
                        model=mid, elite=e) for mid, e in ANCESTRALES.items()]
