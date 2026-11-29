@@ -177,8 +177,14 @@ public final class AstralClases extends JavaPlugin implements Listener {
         if (!(e instanceof LivingEntity le) || le.isDead() || e instanceof Player || e instanceof ArmorStand) return false;
         if (e.isInvulnerable() || !le.hasAI()) return false;
         Set<String> tags = e.getScoreboardTags();
-        if (tags.contains("astral.pet") || tags.contains(TAG_INV)) return false;
+        if (aliado(e) || tags.contains(TAG_INV)) return false;
         return e instanceof Enemy || tierMob(e) > 0;
+    }
+
+    private boolean aliado(Entity e) {
+        return e instanceof org.bukkit.entity.Tameable t && t.isTamed()
+                || e.getScoreboardTags().stream().anyMatch(t -> t.equals("astral.pet") || t.startsWith("astral.pet.")
+                || t.equals("astral.npc") || t.equals("astral.no_combat_xp"));
     }
 
     private Equipo equipo(Player p) {
@@ -497,7 +503,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
             if (mh != null) { mh.setBaseValue(vida); e.setHealth(vida); }
             var ad = e.getAttribute(Attribute.ATTACK_DAMAGE);
             if (ad != null) ad.setBaseValue(dano);
-            e.setCustomNameVisible(true);
+            e.setCustomNameVisible(false); // Unico cartel: TextDisplay; AstralDecor tambien refleja el nombre en el modelo.
             cartel(e, p.getName());
             if (e.getEquipment() != null) e.getEquipment().clear();
             lista.add(e.getUniqueId());
@@ -588,6 +594,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
                 .append(net.kyori.adventure.text.Component.text("❤ " + fmt.format(Math.ceil(Math.max(0, e.getHealth()))) + " / " + fmt.format(Math.round(max)),
                         net.kyori.adventure.text.format.NamedTextColor.RED));
         e.customName(texto);
+        e.setCustomNameVisible(false);
         Entity d = carteles.containsKey(e.getUniqueId()) ? Bukkit.getEntity(carteles.get(e.getUniqueId())) : null;
         org.bukkit.entity.TextDisplay td = d instanceof org.bukkit.entity.TextDisplay x && x.isValid() ? x : null;
         if (td == null) {
@@ -822,8 +829,8 @@ public final class AstralClases extends JavaPlugin implements Listener {
         Entity atacante = e.getDamager();
         if (atacante instanceof Projectile pr && pr.getShooter() instanceof Entity s) atacante = s;
         // Nadie del lado de los jugadores lastima a una invocacion; las invocaciones no lastiman jugadores ni mascotas.
-        if (esInvocacion(e.getEntity()) && (atacante instanceof Player || esInvocacion(atacante))) { e.setCancelled(true); return; }
-        if (esInvocacion(atacante) && (e.getEntity() instanceof Player || e.getEntity().getScoreboardTags().contains("astral.pet")))
+        if (esInvocacion(e.getEntity()) && (atacante instanceof Player || esInvocacion(atacante) || aliado(atacante))) { e.setCancelled(true); return; }
+        if (esInvocacion(atacante) && (e.getEntity() instanceof Player || aliado(e.getEntity())))
             e.setCancelled(true);
     }
 
@@ -950,7 +957,8 @@ public final class AstralClases extends JavaPlugin implements Listener {
     public void alApuntar(EntityTargetEvent e) {
         Entity t = e.getTarget();
         // Invocaciones: nunca contra jugadores, mascotas u otras invocaciones.
-        if (esInvocacion(e.getEntity()) && t != null && (t instanceof Player || t.getScoreboardTags().contains("astral.pet"))) {
+        if (t != null && ((esInvocacion(e.getEntity()) && (t instanceof Player || aliado(t) || esInvocacion(t)))
+                || (esInvocacion(t) && aliado(e.getEntity()) && !esInvocacion(e.getEntity())))) {
             e.setCancelled(true);
             return;
         }

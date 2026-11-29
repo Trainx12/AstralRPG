@@ -441,6 +441,11 @@ public final class AstralDecor extends JavaPlugin implements Listener {
     }
     private void migrateTableLore(ItemStack item) {
         if(item==null || !item.hasItemMeta())return;
+        // AstralClases mantiene estos numeros desde clases.json. El datapack instalado puede
+        // conservar la ficha anterior: no revertir cada segundo la correccion del libro.
+        if("libro".equals(item.getItemMeta().getPersistentDataContainer().get(
+                new NamespacedKey("astral","clase_arma"),PersistentDataType.STRING))
+                && Bukkit.getPluginManager().isPluginEnabled("AstralClases"))return;
         ItemStack snapshot=item.asOne();
         if(!tableMigrationCache.containsKey(snapshot)) {
             org.bukkit.inventory.meta.ItemMeta migrated=null;
@@ -1146,15 +1151,31 @@ public final class AstralDecor extends JavaPlugin implements Listener {
     private static boolean wildMob(Entity e) {
         return e instanceof Mob && !(e instanceof Tameable t && t.isTamed());
     }
+    /** La invocacion es aliada del jugador, pero su cuerpo sigue siendo un Mob vanilla.
+     * Solo ella puede intercambiar golpes con enemigos; mascotas/NPC y el resto de mobs conservan la proteccion. */
+    private static boolean summonCombat(Entity a, Entity b) {
+        if(a==null || b==null)return false;
+        boolean invA=a.getScoreboardTags().contains("astral.invocacion");
+        boolean invB=b.getScoreboardTags().contains("astral.invocacion");
+        if(invA==invB)return false;
+        Entity rival=invA?b:a;
+        if(!(rival instanceof Mob) || rival instanceof Tameable t && t.isTamed())return false;
+        var tags=rival.getScoreboardTags();
+        if(tags.stream().anyMatch(t->t.equals("astral.pet") || t.startsWith("astral.pet.")
+                || t.equals("astral.npc") || t.equals("astral.no_combat_xp")))return false;
+        return rival instanceof Enemy || tags.stream().anyMatch(t->t.matches("astral\\.mt(?:[1-9]|10)"));
+    }
     @EventHandler(ignoreCancelled=true, priority=EventPriority.HIGH)
     public void noInfighting(EntityDamageByEntityEvent e) {
         Entity attacker=e.getDamager();
         if(attacker instanceof Projectile pr && pr.getShooter() instanceof Entity shooter) attacker=shooter;
+        if(summonCombat(attacker,e.getEntity()))return;
         if(wildMob(attacker) && e.getEntity() instanceof LivingEntity && !(e.getEntity() instanceof Player)
             && !(e.getEntity() instanceof ArmorStand)) e.setCancelled(true);
     }
     @EventHandler(ignoreCancelled=true, priority=EventPriority.HIGH)
     public void noInfightingTarget(EntityTargetLivingEntityEvent e) {
+        if(summonCombat(e.getEntity(),e.getTarget()))return;
         if(wildMob(e.getEntity()) && e.getTarget()!=null && !(e.getTarget() instanceof Player)) e.setCancelled(true);
     }
     // Colision entre mobs: si dos cajas se meten una en otra, se empujan suave hacia afuera (no se solapan).

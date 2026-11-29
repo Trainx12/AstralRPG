@@ -4,6 +4,10 @@ python tools/probar_invocacion_paper.py --java <bin JDK25> [--base .local/testsr
 
 Paper local con el datapack, AuraSkills, MythicMobs + BetterModel, AstralClases y AstralProgression (+GriefPrevention):
 InvocacionProbe comprueba que no sea invulnerable, vida/golpe nuevos, 3 golpes, enemigo mas cercano, 30 s y lore.
+
+Para reproducir el bloqueo remoto del 29/11, incluir AstralDecor y los demas plugins reales
+con --overlay y usar --probe datapack-src/test_runtime/InvocacionServidorProbe.java --observer.
+Ver build/deploy/invocacion-29-11.md. Sin AstralDecor, el ensayo anterior no detectaba su regla de combate.
 """
 import argparse
 import hashlib
@@ -29,12 +33,19 @@ def offline_uuid(name):
     return str(uuid.UUID(bytes=bytes(h)))
 
 
-def run(java, base, pack=None, progression=None, reuse=False):
-    work = ROOT / '.local/invocacion-probe'
+def run(java, base, pack=None, progression=None, reuse=False, work=None, overlay=None, probe=None, clases=None, observer=False):
+    work = (work or ROOT / '.local/invocacion-probe').resolve()
+    local = (ROOT / '.local').resolve()
+    if work == local or not work.is_relative_to(local):
+        raise ValueError('El ensayo debe estar en una subcarpeta propia de .local')
+    marker = work / '.invocacion-probe'
+    if work.exists() and not marker.exists() and work != ROOT / '.local/invocacion-probe':
+        raise ValueError('Usar una carpeta nueva o creada por este ensayo')
     if work.exists() and not reuse:
         shutil.rmtree(work)
     srv = work / 'srv'
     srv.mkdir(parents=True, exist_ok=True)
+    marker.touch()
     for name in ('libraries', 'versions', 'cache'):
         if not (srv / name).exists():
             shutil.copytree(base / name, srv / name, copy_function=shutil.copy2)
@@ -53,7 +64,7 @@ def run(java, base, pack=None, progression=None, reuse=False):
     for name in ('ExcellentEnchants', 'nightcore'):
         if (base / 'plugins' / name).exists() and not (plugins / name).exists():
             shutil.copytree(base / 'plugins' / name, plugins / name)
-    shutil.copy2(ROOT / 'build/clases/AstralClases.jar', plugins / 'AstralClases.jar')
+    shutil.copy2(clases or ROOT / 'build/clases/AstralClases.jar', plugins / 'AstralClases.jar')
     shutil.copy2(progression or ROOT / 'build/runtime/AstralProgression.jar', plugins / 'AstralProgression.jar')
     shutil.copy2(ROOT / 'build/combat-28-11/AstralNudillos.jar', plugins / 'AstralNudillos.jar')
     shutil.copy2(ROOT / '.local/tanda5a/GriefPrevention.jar', plugins / 'GriefPrevention.jar')
@@ -75,16 +86,19 @@ def run(java, base, pack=None, progression=None, reuse=False):
     fixture['AST_MODEL_astral_mapache'] = normal['AST_MODEL_astral_mapache']
     (plugins / 'MythicMobs/Skills').mkdir(exist_ok=True)
     (plugins / 'MythicMobs/Skills/enemigos.yml').write_text(yaml.safe_dump(fixture), encoding='utf8')
-    deps = [*srv.joinpath('libraries').rglob('*.jar'), plugins / 'auraskills.jar', plugins / 'mythicmobs.jar']
+    if overlay:
+        shutil.copytree(overlay, plugins, dirs_exist_ok=True)
+    deps = [*srv.joinpath('libraries').rglob('*.jar'), *plugins.glob('*.jar')]
     subprocess.run([str(java / 'java'), '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-encoding', 'UTF-8', '-nowarn', '-classpath',
-                    os.pathsep.join(map(str, deps)), '-d', str(work), str(ROOT / 'datapack-src/test_runtime/InvocacionProbe.java')],
+                    os.pathsep.join(map(str, deps)), '-d', str(work), str(probe or ROOT / 'datapack-src/test_runtime/InvocacionProbe.java')],
                    check=True)
+    probe_name = probe.stem if probe else 'InvocacionProbe'
     with zipfile.ZipFile(plugins / 'InvocacionProbe.jar', 'w') as z:
-        for f in (work / 'astraltest').glob('InvocacionProbe*.class'):
+        for f in (work / 'astraltest').glob(probe_name + '*.class'):
             z.write(f, 'astraltest/' + f.name)
-        z.writestr('plugin.yml', "name: InvocacionProbe\nversion: 1\nmain: astraltest.InvocacionProbe\napi-version: '26.1.2'\n"
+        z.writestr('plugin.yml', f"name: InvocacionProbe\nversion: 1\nmain: astraltest.{probe_name}\napi-version: '26.1.2'\n"
                                  "depend: [AuraSkills, AstralClases, AstralProgression]\n")
-    (work / 'bot.js').write_text(BOT.replace('__PORT__', str(PORT)).replace('__NAME__', BOT_NAME)
+    (work / 'bot.js').write_text((BOT + (OBSERVER if observer else '')).replace('__PORT__', str(PORT)).replace('__NAME__', BOT_NAME)
                                  .replace('__NM__', (ROOT / '.local/asw-test/node_modules').as_posix()))
     log = work / 'paper.log'
     bot = None
@@ -121,6 +135,12 @@ client.on('end', r => { console.log('END', r); process.exit(0); });
 setTimeout(() => process.exit(0), 300000);
 """
 
+OBSERVER = """
+const friend = mc.createClient({host: '127.0.0.1', port: __PORT__, username: 'InvFriend', auth: 'offline', version: '26.1.2'});
+friend.on('error', e => console.log('FRIEND ERR', e.message));
+friend.on('position', p => friend.write('teleport_confirm', {teleportId: p.teleportId}));
+"""
+
 
 if __name__ == '__main__':
     a = argparse.ArgumentParser(description=__doc__)
@@ -129,5 +149,11 @@ if __name__ == '__main__':
     a.add_argument('--pack', type=Path)
     a.add_argument('--progression', type=Path)
     a.add_argument('--reuse', action='store_true', help='Reusar exclusivamente el servidor de ensayo local')
+    a.add_argument('--work', type=Path, help='Directorio exclusivo del ensayo local')
+    a.add_argument('--overlay', type=Path, help='Plugins/configs adicionales copiados solo al ensayo')
+    a.add_argument('--probe', type=Path, help='Variante de InvocacionProbe.java para el ensayo')
+    a.add_argument('--clases', type=Path, help='JAR de clases a comparar')
+    a.add_argument('--observer', action='store_true', help='Conectar tambien InvFriend para verificar protecciones de otros jugadores')
     args = a.parse_args()
-    run(args.java.resolve(), args.base.resolve(), args.pack, args.progression, args.reuse)
+    run(args.java.resolve(), args.base.resolve(), args.pack, args.progression, args.reuse,
+        args.work, args.overlay, args.probe, args.clases, args.observer)
