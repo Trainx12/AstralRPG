@@ -35,3 +35,21 @@ on join:
             set {astral.pet_retiro_1611::%{_u}%::dragon} to true
             execute console command "crates give virtual gacha_monturas 1 %{_n}% -s"
             send "&6Tu mascota retirada (dragon) fue compensada con 1 llave virtual de la Gacha de Monturas. &eUsala con /crates mass-open gacha_monturas virtual 1." to player
+    wait 3 seconds
+    player is online
+    if {astral.mascotavuelve.publico} is not true:
+        name of player is not "ByTrainx"
+        stop
+    execute console command "execute as %name of player% if score @s petsel matches 6.. run scoreboard players operation @s mascota = @s petsel"
+
+command /mascotavuelve <text>:
+    permission: op
+    trigger:
+        if arg-1 is "publico":
+            set {astral.mascotavuelve.publico} to true
+            send "&aMascota al reconectar: abierta para todos." to sender
+        else if arg-1 is "privado":
+            delete {astral.mascotavuelve.publico}
+            send "&eMascota al reconectar: solo ByTrainx." to sender
+        else:
+            send "&7/mascotavuelve publico | privado" to sender

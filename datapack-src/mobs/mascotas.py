@@ -90,7 +90,9 @@ def mob_yml():
                   f"skill{{s=PET_{pid}_BONUS2}} @owner ~onTimer:40",
                   f"skill{{s=PET_{pid}_BONUS3}} @owner ~onTimer:40",
                   f"skill{{s=PET_{pid}_EVOLUCION}} @owner ~onTimer:100",
-                  "teleport @owner ~onTimer:40 ?!playerwithin{d=20}"]
+                  # 26/11: antes '?!playerwithin{d=20}' miraba a CUALQUIER jugador: con companeros cerca no
+                  # volvia nunca al dueno y se quedaba con ellos. Ahora mide la distancia al dueno.
+                  "skill{s=PET_LEJOS} @owner ~onTimer:20"]
         if d.get("brillo"):
             skills.append(f"skill{{s=PET_{pid}_MARCA}} @owner ~onTimer:40")
         if d.get("rescate"):
@@ -113,6 +115,11 @@ def mob_yml():
     return "\n".join(L) + "\n"
 
 
+# 28/11: escala minima de la entidad (Minecraft no deja menos) y el modelo compensado para verse igual.
+PET_ESCALA = 0.0625
+PET_MODELO_S = 1 / PET_ESCALA
+
+
 def skill_yml():
     L = ["# Mascotas (generado por datapack-src/mobs/mascotas.py)", ""]
     p = "<target.name>"
@@ -125,7 +132,11 @@ def skill_yml():
               "  - addtag{tag=astral.pet} @self",
               '  - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self',
               f"  - addtag{{tag=astral.pet.{pid}}} @self",
-              f"  - model{{m={model}}} @self", ""]
+              # 28/11: sin caja. El chancho base queda al minimo (1/16) y el modelo se agranda x16: se ve igual,
+              # pero no ataja golpes, flechas ni clics en las mazmorras. step_height 1 para que suba bloques igual.
+              f'  - command{{c="minecraft:attribute <caster.uuid> minecraft:scale base set {PET_ESCALA}"}} @self',
+              '  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self',
+              f"  - model{{m={model};s={PET_MODELO_S:g}}} @self", ""]
         # chequeo: si el dueno ya no la tiene elegida, la mascota se va
         L += [f"PET_{pid}_CHEQUEO:", "  TargetConditions:", f"  - score{{o=petsel;v={n}}} false", "  Skills:",
               sk("particles{p=poof;amount=12;hS=0.4;vS=0.4} @self"), sk("remove @self"), ""]
@@ -140,7 +151,9 @@ def skill_yml():
             L += [f"PET_{pid}_BONUS{t + 1}:"] + cond + ["  Skills:"] + lines + [""]
         # nivel 30: mas grande y con particulas
         L += [f"PET_{pid}_EVOLUCION:", "  TargetConditions:", f"  - score{{o={lv};v={NIVEL_MAX}to{NIVEL_MAX}}} true", "  Skills:",
-              sk(f"model{{m={model};s=1.35}} @self"),
+              # tambien aca: una mascota que ya estaba afuera antes del cambio se veria x16 hasta volver a invocarla
+              sk(f'command{{c="minecraft:attribute <caster.uuid> minecraft:scale base set {PET_ESCALA}"}} @self'),
+              sk(f"model{{m={model};s={1.35 * PET_MODELO_S:g}}} @self"),
               # rastro de su color en efectos Alto (plugin AstralEfectos)
               sk("addtag{tag=astral.pet.evo} @self"),
               sk("particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self"), ""]
@@ -232,6 +245,9 @@ def skill_yml():
     niv += ['command{c="execute as @a[scores={petkills=1..}] run scoreboard players set @s petkills 0"} @self',
             'command{c="execute if entity @a run scoreboard players enable @a mascota"} @self']
     L += ["MASC_NIVELES:", "  Skills:"] + [sk(x) for x in niv] + [""]
+    # se llama con @owner: si el dueno esta a mas de 10 bloques, la mascota aparece al lado suyo
+    L += ["PET_LEJOS:", "  TargetConditions:", "  - distance{d=>10} true", "  Skills:",
+          sk("particles{p=poof;amount=8;hS=0.3;vS=0.3} @self"), sk("teleport"), ""]
     return "\n".join(L) + "\n"
 
 
@@ -276,6 +292,18 @@ def migration_skript():
                   f'            set {{astral.pet_retiro_1611::%{{_u}}%::{pid}}} to true',
                   '            execute console command "crates give virtual gacha_monturas 1 %{_n}% -s"',
                   f'            send "&6Tu mascota retirada ({pid}) fue compensada con 1 llave virtual de la Gacha de Monturas. &eUsala con /crates mass-open gacha_monturas virtual 1." to player']
+    # 26/11: al volver a entrar aparece la misma mascota que tenia afuera (petsel queda guardado al salir;
+    # MASC_INVOCAR la invoca de nuevo). Regla del dueno: solo ByTrainx hasta `/mascotavuelve publico`.
+    lines += ['    wait 3 seconds', '    player is online',
+              '    if {astral.mascotavuelve.publico} is not true:', '        name of player is not "ByTrainx"', '        stop',
+              '    execute console command "execute as %name of player% if score @s petsel matches 6.. run scoreboard players operation @s mascota = @s petsel"',
+              '',
+              'command /mascotavuelve <text>:', '    permission: op', '    trigger:',
+              '        if arg-1 is "publico":', '            set {astral.mascotavuelve.publico} to true',
+              '            send "&aMascota al reconectar: abierta para todos." to sender',
+              '        else if arg-1 is "privado":', '            delete {astral.mascotavuelve.publico}',
+              '            send "&eMascota al reconectar: solo ByTrainx." to sender',
+              '        else:', '            send "&7/mascotavuelve publico | privado" to sender']
     return '\n'.join(lines) + '\n'
 
 

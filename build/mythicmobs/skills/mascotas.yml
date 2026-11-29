@@ -7,7 +7,9 @@ PET_MODELO_fenix:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.fenix} @self
-  - model{m=astral_pet_fenix} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_fenix;s=16} @self
 
 PET_fenix_CHEQUEO:
   TargetConditions:
@@ -40,7 +42,8 @@ PET_fenix_EVOLUCION:
   TargetConditions:
   - score{o=plv_fenix;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_fenix;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_fenix;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -142,7 +145,9 @@ PET_MODELO_ghastito:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.ghastito} @self
-  - model{m=astral_pet_ghastito} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_ghastito;s=16} @self
 
 PET_ghastito_CHEQUEO:
   TargetConditions:
@@ -175,7 +180,8 @@ PET_ghastito_EVOLUCION:
   TargetConditions:
   - score{o=plv_ghastito;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_ghastito;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_ghastito;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -229,7 +235,9 @@ PET_MODELO_bombardero:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.bombardero} @self
-  - model{m=astral_pet_bombardero} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_bombardero;s=16} @self
 
 PET_bombardero_CHEQUEO:
   TargetConditions:
@@ -262,7 +270,8 @@ PET_bombardero_EVOLUCION:
   TargetConditions:
   - score{o=plv_bombardero;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_bombardero;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_bombardero;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -316,7 +325,9 @@ PET_MODELO_canonero:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.canonero} @self
-  - model{m=astral_pet_canonero} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_canonero;s=16} @self
 
 PET_canonero_CHEQUEO:
   TargetConditions:
@@ -349,7 +360,8 @@ PET_canonero_EVOLUCION:
   TargetConditions:
   - score{o=plv_canonero;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_canonero;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_canonero;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -403,7 +415,9 @@ PET_MODELO_encapuchado:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.encapuchado} @self
-  - model{m=astral_pet_encapuchado} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_encapuchado;s=16} @self
 
 PET_encapuchado_CHEQUEO:
   TargetConditions:
@@ -436,7 +450,8 @@ PET_encapuchado_EVOLUCION:
   TargetConditions:
   - score{o=plv_encapuchado;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_encapuchado;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_encapuchado;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -490,7 +505,9 @@ PET_MODELO_llamita:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.llamita} @self
-  - model{m=astral_pet_llamita} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_llamita;s=16} @self
 
 PET_llamita_CHEQUEO:
   TargetConditions:
@@ -523,7 +540,8 @@ PET_llamita_EVOLUCION:
   TargetConditions:
   - score{o=plv_llamita;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_llamita;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_llamita;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -577,7 +595,9 @@ PET_MODELO_hondero:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.hondero} @self
-  - model{m=astral_pet_hondero} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_hondero;s=16} @self
 
 PET_hondero_CHEQUEO:
   TargetConditions:
@@ -610,7 +630,8 @@ PET_hondero_EVOLUCION:
   TargetConditions:
   - score{o=plv_hondero;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_hondero;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_hondero;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -664,7 +685,9 @@ PET_MODELO_saqueador:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.saqueador} @self
-  - model{m=astral_pet_saqueador} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_saqueador;s=16} @self
 
 PET_saqueador_CHEQUEO:
   TargetConditions:
@@ -697,7 +720,8 @@ PET_saqueador_EVOLUCION:
   TargetConditions:
   - score{o=plv_saqueador;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_saqueador;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_saqueador;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -751,7 +775,9 @@ PET_MODELO_brujita:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.brujita} @self
-  - model{m=astral_pet_brujita} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_brujita;s=16} @self
 
 PET_brujita_CHEQUEO:
   TargetConditions:
@@ -784,7 +810,8 @@ PET_brujita_EVOLUCION:
   TargetConditions:
   - score{o=plv_brujita;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_brujita;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_brujita;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -838,7 +865,9 @@ PET_MODELO_desierto:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.desierto} @self
-  - model{m=astral_pet_desierto} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_desierto;s=16} @self
 
 PET_desierto_CHEQUEO:
   TargetConditions:
@@ -871,7 +900,8 @@ PET_desierto_EVOLUCION:
   TargetConditions:
   - score{o=plv_desierto;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_desierto;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_desierto;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -925,7 +955,9 @@ PET_MODELO_jungla:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.jungla} @self
-  - model{m=astral_pet_jungla} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_jungla;s=16} @self
 
 PET_jungla_CHEQUEO:
   TargetConditions:
@@ -958,7 +990,8 @@ PET_jungla_EVOLUCION:
   TargetConditions:
   - score{o=plv_jungla;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_jungla;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_jungla;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1012,7 +1045,9 @@ PET_MODELO_frondoso:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.frondoso} @self
-  - model{m=astral_pet_frondoso} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_frondoso;s=16} @self
 
 PET_frondoso_CHEQUEO:
   TargetConditions:
@@ -1045,7 +1080,8 @@ PET_frondoso_EVOLUCION:
   TargetConditions:
   - score{o=plv_frondoso;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_frondoso;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_frondoso;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1099,7 +1135,9 @@ PET_MODELO_micelio:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.micelio} @self
-  - model{m=astral_pet_micelio} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_micelio;s=16} @self
 
 PET_micelio_CHEQUEO:
   TargetConditions:
@@ -1132,7 +1170,8 @@ PET_micelio_EVOLUCION:
   TargetConditions:
   - score{o=plv_micelio;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_micelio;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_micelio;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1186,7 +1225,9 @@ PET_MODELO_pradera:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.pradera} @self
-  - model{m=astral_pet_pradera} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_pradera;s=16} @self
 
 PET_pradera_CHEQUEO:
   TargetConditions:
@@ -1219,7 +1260,8 @@ PET_pradera_EVOLUCION:
   TargetConditions:
   - score{o=plv_pradera;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_pradera;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_pradera;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1273,7 +1315,9 @@ PET_MODELO_sabana:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.sabana} @self
-  - model{m=astral_pet_sabana} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_sabana;s=16} @self
 
 PET_sabana_CHEQUEO:
   TargetConditions:
@@ -1306,7 +1350,8 @@ PET_sabana_EVOLUCION:
   TargetConditions:
   - score{o=plv_sabana;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_sabana;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_sabana;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1360,7 +1405,9 @@ PET_MODELO_nieve:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.nieve} @self
-  - model{m=astral_pet_nieve} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_nieve;s=16} @self
 
 PET_nieve_CHEQUEO:
   TargetConditions:
@@ -1393,7 +1440,8 @@ PET_nieve_EVOLUCION:
   TargetConditions:
   - score{o=plv_nieve;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_nieve;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_nieve;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1447,7 +1495,9 @@ PET_MODELO_pantano:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.pantano} @self
-  - model{m=astral_pet_pantano} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_pantano;s=16} @self
 
 PET_pantano_CHEQUEO:
   TargetConditions:
@@ -1480,7 +1530,8 @@ PET_pantano_EVOLUCION:
   TargetConditions:
   - score{o=plv_pantano;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_pantano;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_pantano;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1534,7 +1585,9 @@ PET_MODELO_honguito:
   - addtag{tag=astral.pet} @self
   - command{c="minecraft:data merge entity <caster.uuid> {Invulnerable:1b}"} @self
   - addtag{tag=astral.pet.honguito} @self
-  - model{m=astral_pet_honguito} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self
+  - command{c="minecraft:attribute <caster.uuid> minecraft:step_height base set 1"} @self
+  - model{m=astral_pet_honguito;s=16} @self
 
 PET_honguito_CHEQUEO:
   TargetConditions:
@@ -1567,7 +1620,8 @@ PET_honguito_EVOLUCION:
   TargetConditions:
   - score{o=plv_honguito;v=30to30} true
   Skills:
-  - 'model{m=astral_pet_honguito;s=1.35} @self'
+  - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
+  - 'model{m=astral_pet_honguito;s=21.6} @self'
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
@@ -1918,4 +1972,11 @@ MASC_NIVELES:
   - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players operation @s pmod_honguito %= #nivel petkills"} @self'
   - 'command{c="execute as @a[scores={petkills=1..}] run scoreboard players set @s petkills 0"} @self'
   - 'command{c="execute if entity @a run scoreboard players enable @a mascota"} @self'
+
+PET_LEJOS:
+  TargetConditions:
+  - distance{d=>10} true
+  Skills:
+  - 'particles{p=poof;amount=8;hS=0.3;vS=0.3} @self'
+  - 'teleport'
 
