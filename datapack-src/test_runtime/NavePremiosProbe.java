@@ -103,6 +103,10 @@ public final class NavePremiosProbe extends JavaPlugin {
         },7);
     }
     boolean click(Player p,int slot) {
+        if(slot==13) {
+            var n=org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(p.getInventory().getItemInMainHand());
+            slot=n.getOrDefault(net.minecraft.core.component.DataComponents.CUSTOM_DATA,net.minecraft.world.item.component.CustomData.EMPTY).copyTag().getCompoundOrEmpty("astral").getByteOr("alas_vacio",(byte)0)==1?41:36;
+        }
         var e=new org.bukkit.event.inventory.InventoryClickEvent(p.getOpenInventory(),org.bukkit.event.inventory.InventoryType.SlotType.CONTAINER,slot,
             org.bukkit.event.inventory.ClickType.LEFT,org.bukkit.event.inventory.InventoryAction.PICKUP_ALL);
         Bukkit.getPluginManager().callEvent(e);return e.isCancelled();
@@ -118,7 +122,15 @@ public final class NavePremiosProbe extends JavaPlugin {
         Bukkit.getScheduler().runTaskLater(this,()->{try {
         other.getInventory().setItemInMainHand(chest.clone());other.performCommand("alasforja");
         check(!other.getOpenInventory().getTitle().contains("Forja"),"otro jugador no abre en privado");
-        owner.performCommand("alasforja");check(click(owner,11),"no extrae la copia de la pechera");click(owner,13);
+        owner.performCommand("alasforja");
+        var gui=owner.getOpenInventory().getTopInventory();
+        check(gui.getSize()==54,"ventana seis filas");
+        check(gui.getItem(20).equals(chest),"pechera en slot 20");
+        check(gui.getItem(24).getAmount()==1,"alas reales en slot 24");
+        for(int slot:new int[]{36,37,38,39,41,42,43,44}) check(gui.getItem(slot).getItemMeta().getItemModel().toString().equals("astral:viajes/blank"),"boton invisible slot "+slot);
+        for(int slot:new int[]{41,42,43,44}) click(owner,slot);
+        check(owner.getInventory().getItemInMainHand().equals(chest),"boton inactivo no transforma");
+        check(click(owner,20),"no extrae la copia de la pechera");click(owner,13);
         check(!org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(owner.getInventory().getItemInMainHand()).has(net.minecraft.core.component.DataComponents.GLIDER),"primer clic no transforma");
         click(owner,13);
         var combined=owner.getInventory().getItemInMainHand();
@@ -146,12 +158,12 @@ public final class NavePremiosProbe extends JavaPlugin {
         economy.withdrawPlayer(owner,economy.getBalance(owner));
         owner.performCommand("alasforja");click(owner,13);click(owner,13);
         check(org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(owner.getInventory().getItemInMainHand()).has(net.minecraft.core.component.DataComponents.GLIDER),"sin plata conserva alas y pechera");
-        check(owner.getOpenInventory().getTopInventory().getItem(13).getItemMeta().getLore().toString().contains("insuficiente"),"precio y error visibles en menu");
+        check(owner.getOpenInventory().getTopInventory().getItem(41).getItemMeta().getLore().toString().contains("insuficiente"),"precio y error visibles en menu");
         owner.closeInventory();economy.depositPlayer(owner,150000000);
         for(int i=1;i<36;i++)owner.getInventory().setItem(i,new ItemStack(Material.STONE,64));
         owner.performCommand("alasforja");click(owner,13);click(owner,13);
         check(economy.getBalance(owner)==150000000,"inventario lleno no cobra");
-        check(owner.getOpenInventory().getTopInventory().getItem(13).getItemMeta().getLore().toString().contains("Libera"),"inventario lleno bloquea sin perder alas");
+        check(owner.getOpenInventory().getTopInventory().getItem(41).getItemMeta().getLore().toString().contains("Libera"),"inventario lleno bloquea sin perder alas");
         owner.closeInventory();owner.getInventory().setItem(1,null);
         owner.performCommand("alasforja");click(owner,13);check(economy.getBalance(owner)==150000000,"confirmacion no cobra antes del segundo clic");click(owner,13);
         check(economy.getBalance(owner)==0,"separar cobra 150 millones exactos");
@@ -175,7 +187,7 @@ public final class NavePremiosProbe extends JavaPlugin {
         check(astral.has(net.minecraft.core.component.DataComponents.GLIDER),"combina pechera Astral");
         check(astral.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS).equals(before.get(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS)),"combinar conserva todos los atributos Astral");
         owner.getInventory().addItem(wings.clone());owner.performCommand("alasforja");
-        check(owner.getOpenInventory().getTopInventory().getItem(13).getItemMeta().getDisplayName().contains("Separar") && owner.getInventory().contains(Material.ELYTRA),"pieza combinada solo permite separar, sin consumir otra ala");owner.closeInventory();
+        check(owner.getOpenInventory().getTopInventory().getItem(41).getItemMeta().getDisplayName().contains("Separar") && owner.getInventory().contains(Material.ELYTRA),"pieza combinada solo permite separar, sin consumir otra ala");owner.closeInventory();
         cmd("execute as ByTrainx run function astral:forge/ipl/berserker_2_chestplate/berserker_1_chestplate {slot:\"weapon.mainhand\"}");
         astral=org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(owner.getInventory().getItemInMainHand());
         check(astral.has(net.minecraft.core.component.DataComponents.GLIDER),"subir tier conserva glider");

@@ -46,6 +46,8 @@ public final class AstralAlas extends JavaPlugin implements Listener {
         try(var in=getResource("assets.json")) {
             for(var v:JsonParser.parseReader(new InputStreamReader(in)).getAsJsonArray()) assets.add(v.getAsString());
         } catch(Exception ex) {throw new IllegalStateException("Falta indice de equipment",ex);}
+        try(var in=getResource("title.txt")) {title=new String(Objects.requireNonNull(in).readAllBytes(),java.nio.charset.StandardCharsets.UTF_8);}
+        catch(Exception ex) {throw new IllegalStateException("Falta titulo de ventana",ex);}
         Bukkit.getPluginManager().registerEvents(this,this);
         getCommand("naveidentify").setExecutor((sender,command,label,args)->{
             if(sender instanceof Player && !sender.isOp()) return true;
@@ -70,24 +72,40 @@ public final class AstralAlas extends JavaPlugin implements Listener {
     void open(Player p) {
         if(!allowed(p)) return;
         if(!chest(p.getInventory().getItemInMainHand())) {p.sendMessage("§eSostene una pechera en la mano principal.");return;}
-        var s=new Session(p);s.inventory=Bukkit.createInventory(s,27,"Alas del Vacio - Forja");
-        s.inventory.setItem(11,s.before.clone());
-        s.inventory.setItem(13,icon(s.separate?Material.SHEARS:Material.ELYTRA,s.separate?"§dSeparar Alas del Vacio":"§dCombinar Alas del Vacio",
-                s.separate?"§7Precio: §f150.000.000 de plata":"§7Consume 1 Alas del Vacio de tu inventario.","§eClic para revisar y confirmar."));
-        s.inventory.setItem(22,icon(Material.BARRIER,"§cCancelar"));p.openInventory(s.inventory);
+        var s=new Session(p);
+        s.inventory=Bukkit.createInventory(s,54,net.kyori.adventure.text.Component.text(title).color(net.kyori.adventure.text.format.NamedTextColor.WHITE));
+        s.inventory.setItem(20,s.before.clone());
+        ItemStack wings=null;
+        for(int i=0;i<36;i++) if(wing(p.getInventory().getItem(i))) {wings=p.getInventory().getItem(i).clone();break;}
+        if(wings==null && wing(p.getInventory().getItemInOffHand())) wings=p.getInventory().getItemInOffHand().clone();
+        if(s.separate) {
+            wings=icon(Material.ELYTRA,"§dAlas del Vacio","§7Muestra: recibiras unas alas al separar.");
+            var m=wings.getItemMeta();m.setItemModel(NamespacedKey.fromString("astral:alas_vacio"));wings.setItemMeta(m);
+        }
+        if(wings!=null) {wings.setAmount(1);s.inventory.setItem(24,wings);}
+        buttons(s,null);p.openInventory(s.inventory);
     }
-    void error(Session s,String message) {s.inventory.setItem(13,icon(Material.BARRIER,"§cNo se pudo completar",message,"§ePodes volver a intentar o cancelar."));}
+    String title;
+    void buttons(Session s,String error) {
+        for(boolean separate: new boolean[]{false,true}) {
+            boolean active=separate==s.separate;
+            String reason=separate?"La pechera no tiene alas combinadas.":"La pechera ya tiene alas combinadas.";
+            var button=icon(Material.PAPER,active?(s.confirm?"§aConfirmar (segundo clic)":separate?"§dSeparar Alas del Vacio":"§dCombinar Alas del Vacio"):"§8No disponible",
+                active?(error!=null?error:separate?"§7Precio: §f150.000.000 de plata":"§7Consume 1 Alas del Vacio de tu inventario."):"§7No disponible: "+reason,
+                active?"§eSegundo clic para confirmar. ESC para cancelar.":"§7ESC para cerrar.");
+            var m=button.getItemMeta();m.setItemModel(NamespacedKey.fromString("astral:viajes/blank"));button.setItemMeta(m);
+            for(int i=separate?41:36;i<=(separate?44:39);i++) s.inventory.setItem(i,button.clone());
+        }
+    }
+    void error(Session s,String message) {s.confirm=false;buttons(s,message);}
     @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e) {
         if(!(e.getView().getTopInventory().getHolder() instanceof Session s)) return;
         e.setCancelled(true);
         if(!(e.getWhoClicked() instanceof Player p)||s.done) return;
-        if(e.getRawSlot()==22) {p.closeInventory();return;}
-        if(e.getRawSlot()!=13) return;
+        int slot=e.getRawSlot();
+        if(!(s.separate?slot>=41&&slot<=44:slot>=36&&slot<=39)) return;
         if(!allowed(p)||p.getInventory().getHeldItemSlot()!=s.slot||!s.before.equals(p.getInventory().getItemInMainHand())) {p.closeInventory();return;}
-        if(!s.confirm) {
-            s.confirm=true;
-            var i=s.inventory.getItem(13);var m=i.getItemMeta();m.setDisplayName("§aConfirmar (segundo clic)");i.setItemMeta(m);return;
-        }
+        if(!s.confirm) {s.confirm=true;buttons(s,null);return;}
         if(s.separate) separate(p,s);else combine(p,s);
         if(s.done) p.closeInventory();
     }

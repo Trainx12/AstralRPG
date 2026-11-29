@@ -150,7 +150,9 @@ def runtime(assets):
                         str(ROOT/'datapack-src/runtime/AstralAlas.java')],check=True)
         files={p.relative_to(target).as_posix():p.read_bytes() for p in (target/'astral').glob('AstralAlas*.class')}
         files['assets.json']=json.dumps(sorted(assets))
-        files['plugin.yml']="name: AstralAlas\nversion: 1.0.0\nmain: astral.AstralAlas\napi-version: '26.1.2'\ndepend: [Skript, Vault]\nsoftdepend: [Essentials]\ncommands:\n  alasforja: {}\n  naveidentify:\n    permission: op\n"
+        from ventanas_19_11 import titulo
+        files['title.txt']=titulo('alas').removeprefix('&f')
+        files['plugin.yml']="name: AstralAlas\nversion: 1.1.0\nmain: astral.AstralAlas\napi-version: '26.1.2'\ndepend: [Skript, Vault]\nsoftdepend: [Essentials]\ncommands:\n  alasforja: {}\n  naveidentify:\n    permission: op\n"
         write_zip(OUT/'AstralAlas.jar',files)
 
 

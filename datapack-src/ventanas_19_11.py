@@ -25,11 +25,11 @@ BANCO_VISTAS = ('banco', 'depositar', 'retirar', 'mejorar', 'movimiento', 'cuent
 VENTANAS = {'cavernas_aviso': 4, 'comisiones': 6, 'efectos': 6, **{f'banco_{v}': 6 for v in BANCO_VISTAS},
             'subastas_inicio': 6, **{f'banco_mejorar{n}': 6 for n in (1, 2, 3, 4)},
             'oceano_aviso': 6, 'trade': 6,   # 23/11: /trade de AxTrade (ventana_trade.py)
-            'renacer': 6}   # 25/11: Renacer en las Minas (ventana_renacer.py)
+            'renacer': 6, 'alas': 6}   # 25/11: Renacer en las Minas (ventana_renacer.py)
 # Fondos nuevos a doble resolucion (disenos Gemini 20/11, ventanas_20_11.py): reemplazan al armado de aca.
 NUEVAS_2011 = ('comisiones', 'subastas_inicio', *(f'banco_{v}' for v in BANCO_VISTAS),
                *(f'banco_mejorar{n}' for n in (1, 2, 3, 4)),   # Mejorar con el nivel actual remarcado
-               'efectos', 'oceano_aviso', 'trade', 'renacer')   # 21/11: diseno nuevo del dueno (ventanas_20_11.efectos)
+               'efectos', 'oceano_aviso', 'trade', 'renacer', 'alas')   # 21/11: diseno nuevo del dueno (ventanas_20_11.efectos)
 # Piezas del Banco que ahora estan dibujadas en el fondo (20/11): el item queda invisible (solo nombre y lore).
 BANCO_INVISIBLES = ('b_depositar', 'b_retirar', 'b_mejorar_cuenta', 'b_todo', 'b_mitad', 'b_otra', 'b_atras', 'b_cerrar',
                     'b_confirmar_dep', 'b_confirmar_ret', 'b_mejorar', 'b_volver_banco', 'i_saldo', 'i_encima', 'i_cuenta', 'i_limite')
@@ -44,6 +44,8 @@ def _tiles_hd(kind):
     im = panel_hd(kind)
     j = NUEVAS_2011.index(kind)
     base = 0xF3E0 + 16 * j if j < 2 else 0xF410 + 16 * (j - 2)   # 0xF400 es el espacio de +112
+    if kind == 'alas':
+        base = 0xF6C0  # bloque reservado; el FINAL valida que no haya colisiones
     alto = im.height // 2
     filas = [(0, 56)] + [(y, min(y + 112, alto)) for y in range(56, alto, 112)]
     out, t = [], 0
