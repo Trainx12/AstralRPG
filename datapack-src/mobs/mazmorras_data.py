@@ -164,6 +164,8 @@ def catalog():
             enemies.append(mid); blocks.append(block)
         rooms = []
         if key == "santuario":
+            from mobs.santuario_invocaciones import attach, IDS
+            helpers.update(IDS)
             waves = []
             for source in WAVES:
                 if source.isupper():
@@ -174,6 +176,7 @@ def catalog():
                     # Jefe final (el dueno): vida y dano propios, sin los factores por oleada de abajo.
                     from mobs.trainx import mob_block as trainx_block
                     mid, block, add = trainx_block()
+                    block = attach(source, block)
                     blocks.append(block); helpers.update(add)
                     waves.append([(mid, 1, 0)])
                     continue
@@ -188,6 +191,7 @@ def catalog():
                 # Golpe mas fuerte: x1.2 el primero hasta x1.7 el ultimo (despues Skript aplica el x tier 5).
                 factor = 1.2 + 0.1 * WAVES.index(source)
                 block = re.sub(r'(?m)^(  Damage: )(\S+)', lambda m: m[1] + str(round(float(m[2]) * factor, 1)), block, count=1)
+                block = attach(source, block)
                 blocks.append(block); helpers.update(add)
                 waves.append([(mid, 1, 0)])
             rooms.append(dict(id="sala1", name=definition["labels"][0], centro=definition["points"][0],

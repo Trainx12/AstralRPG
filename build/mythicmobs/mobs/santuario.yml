@@ -15,12 +15,12 @@ astral_santuario_control_sala1:
     Collidable: false
   Skills:
   - 'skill{s=SANTUARIO_SALA1_INICIO} @self ~onTimer:20 ?playerwithin{d=150} ?!hastag{tag=santuario.on}'
-  - 'skill{s=SANTUARIO_SALA1_OLA2} @self ~onTimer:20 ?hastag{tag=santuario.ola1} ?!hastag{tag=santuario.ola2} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
-  - 'skill{s=SANTUARIO_SALA1_OLA3} @self ~onTimer:20 ?hastag{tag=santuario.ola2} ?!hastag{tag=santuario.ola3} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
-  - 'skill{s=SANTUARIO_SALA1_OLA4} @self ~onTimer:20 ?hastag{tag=santuario.ola3} ?!hastag{tag=santuario.ola4} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
-  - 'skill{s=SANTUARIO_SALA1_OLA5} @self ~onTimer:20 ?hastag{tag=santuario.ola4} ?!hastag{tag=santuario.ola5} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
-  - 'skill{s=SANTUARIO_SALA1_OLA6} @self ~onTimer:20 ?hastag{tag=santuario.ola5} ?!hastag{tag=santuario.ola6} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
-  - 'skill{s=SANTUARIO_SALA1_LIMPIA} @self ~onTimer:20 ?hastag{tag=santuario.ola6} ?!hastag{tag=santuario.fin} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA2} @self ~onTimer:20 ?hastag{tag=santuario.ola1} ?!hastag{tag=santuario.ola2} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA3} @self ~onTimer:20 ?hastag{tag=santuario.ola2} ?!hastag{tag=santuario.ola3} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA4} @self ~onTimer:20 ?hastag{tag=santuario.ola3} ?!hastag{tag=santuario.ola4} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA5} @self ~onTimer:20 ?hastag{tag=santuario.ola4} ?!hastag{tag=santuario.ola5} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_OLA6} @self ~onTimer:20 ?hastag{tag=santuario.ola5} ?!hastag{tag=santuario.ola6} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
+  - 'skill{s=SANTUARIO_SALA1_LIMPIA} @self ~onTimer:20 ?hastag{tag=santuario.ola6} ?!hastag{tag=santuario.fin} ?!hastag{tag=santuario.espera} ?mobsinradius{types=HUSK,STRAY,VEX,WITCH,astral_chaman,astral_golem_forja,astral_momia,astral_santuario_add_arquero,astral_santuario_add_espantapajaros,astral_santuario_add_guardian,astral_santuario_add_momia,astral_santuario_add_nigromante,astral_santuario_add_rescoldo,astral_santuario_chaman_eco,astral_santuario_coloso_musgoso_eco,astral_santuario_golem_forja_eco,astral_santuario_momia_eco,astral_santuario_trainx,astral_santuario_yeti_eco,astral_trainx_estrella,astral_yeti;a=0;r=158}'
   - 'skill{s=SANTUARIO_SALA1_RESET} @self ~onTimer:200 ?hastag{tag=santuario.on} ?!playerwithin{d=158}'
 
 astral_santuario_cofre:
@@ -130,8 +130,13 @@ astral_santuario_coloso_musgoso_eco:
   - exp 30
   - diamond 1 0.15
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_COLOSO_MUSGOSO} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=MINA_ONDA_GUARDIAN} @self ~onTimer:160
-  - skill{s=MINA_GUARDIAN_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}
+  - skill{s=SAN_ADD_COLOSO_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}
   - skill{s=MINA_GUARDIAN_F3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=mina.f3}
   - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onSpawn
   - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onLoad
@@ -219,6 +224,11 @@ astral_santuario_chaman_eco:
   - exp 30
   - diamond 1 0.15
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_CHAMAN} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onSpawn
   - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onLoad
   - state{s=attack} @self ~onAttack
@@ -247,7 +257,6 @@ astral_santuario_chaman_eco:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
   - potion{type=POISON;duration=80;level=1} @PlayersInRadius{r=8} ~onTimer:220
-  - summon{type=WITCH;amount=1;radius=3} @self ~onTimer:400
   - message{m="&2Un canto extrano sale del pantano..."} @PlayersInRadius{r=40} ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
@@ -260,9 +269,9 @@ astral_santuario_chaman_eco:
   - skill{s=AST_JEFE_METEORO_astral_chaman} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:100
-  - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
-  - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
-  - skill{s=AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=SAN_ADD_AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=SAN_ADD_AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - randomskill{skills=AST_AFIJO_astral_chaman_ancestral_vamp,AST_AFIJO_astral_chaman_ancestral_expl,AST_AFIJO_astral_chaman_ancestral_blind,AST_AFIJO_astral_chaman_ancestral_veloz,AST_AFIJO_astral_chaman_ancestral_mald} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -313,6 +322,11 @@ astral_santuario_momia_eco:
   - exp 30
   - diamond 1 0.15
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_MOMIA} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onSpawn
   - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onLoad
   - state{s=attack} @self ~onAttack
@@ -339,7 +353,6 @@ astral_santuario_momia_eco:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
-  - summon{type=HUSK;amount=2;radius=3} @self ~onTimer:300
   - potion{type=SLOW;duration=80;level=1} @target ~onAttack 0.4
   - message{m="&eLa Momia Ancestral despierta..."} @PlayersInRadius{r=30} ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
@@ -353,10 +366,10 @@ astral_santuario_momia_eco:
   - skill{s=AST_JEFE_METEORO_astral_momia} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:100
-  - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
-  - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
-  - skill{s=AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
-  - skill{s=AST_FASE_astral_momia_3_cura} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=SAN_ADD_AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=SAN_ADD_AST_FASE_astral_momia_3_cura} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
   - randomskill{skills=AST_AFIJO_astral_momia_ancestral_vamp,AST_AFIJO_astral_momia_ancestral_expl,AST_AFIJO_astral_momia_ancestral_blind,AST_AFIJO_astral_momia_ancestral_veloz,AST_AFIJO_astral_momia_ancestral_mald} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -407,6 +420,11 @@ astral_santuario_yeti_eco:
   - exp 30
   - diamond 1 0.15
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_YETI} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onSpawn
   - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onLoad
   - state{s=attack} @self ~onAttack
@@ -448,10 +466,10 @@ astral_santuario_yeti_eco:
   - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
-  - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
-  - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
-  - skill{s=AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
-  - skill{s=AST_FASE_astral_yeti_3_frio} @self ~onTimer:80 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=SAN_ADD_AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=SAN_ADD_AST_FASE_astral_yeti_3_frio} @self ~onTimer:80 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
   - randomskill{skills=AST_AFIJO_astral_yeti_ancestral_vamp,AST_AFIJO_astral_yeti_ancestral_expl,AST_AFIJO_astral_yeti_ancestral_blind,AST_AFIJO_astral_yeti_ancestral_veloz,AST_AFIJO_astral_yeti_ancestral_mald} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -503,6 +521,11 @@ astral_santuario_golem_forja_eco:
   - exp 30
   - diamond 1 0.15
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_GOLEM_FORJA} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onSpawn
   - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onLoad
   - state{s=attack} @self ~onAttack
@@ -544,10 +567,10 @@ astral_santuario_golem_forja_eco:
   - skill{s=AST_JEFE_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:100
-  - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
-  - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
-  - skill{s=AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
-  - skill{s=AST_FASE_astral_golem_forja_3_empuje} @self ~onTimer:140 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
+  - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
+  - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
+  - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_3_empuje} @self ~onTimer:140 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
   - randomskill{skills=AST_AFIJO_astral_golem_forja_ancestral_vamp,AST_AFIJO_astral_golem_forja_ancestral_expl,AST_AFIJO_astral_golem_forja_ancestral_blind,AST_AFIJO_astral_golem_forja_ancestral_veloz,AST_AFIJO_astral_golem_forja_ancestral_mald} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -595,6 +618,11 @@ astral_santuario_trainx:
   Drops:
   - exp 600
   Skills:
+  - addtag{tag=santuario.adds.jefe} @self ~onSpawn
+  - addtag{tag=santuario.adds.jefe} @self ~onLoad
+  - skill{s=SAN_ADD_TRAINX} @self ~onTimer:560 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - 'skill{s=AST_JEFE_METEORO_astral_trainx} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120'
   - 'skill{s=AST_JEFE_MAGO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:40'
   - 'skill{s=AST_JEFE_MAGO_METEORO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:100'

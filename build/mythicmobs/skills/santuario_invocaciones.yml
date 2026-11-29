@@ -1,0 +1,264 @@
+SAN_ADD_UNO_GUARDIAN:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_GUARDIAN;sync=true} @Location{x=260.5;y=66;z=260.5}
+SAN_ADD_TECHO_GUARDIAN:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_GUARDIAN;sync=true} @Location{x=260.5;y=65;z=260.5}
+SAN_ADD_CABEZA_GUARDIAN:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_GUARDIAN;sync=true} @Location{x=260.5;y=64;z=260.5}
+SAN_ADD_PISO_GUARDIAN:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_guardian;amount=1;radius=0;onSurface=false}
+SAN_ADD_UNO_ESPANTAPAJAROS:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=66;z=252.5}
+SAN_ADD_TECHO_ESPANTAPAJAROS:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=65;z=252.5}
+SAN_ADD_CABEZA_ESPANTAPAJAROS:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_ESPANTAPAJAROS;sync=true} @Location{x=252.5;y=64;z=252.5}
+SAN_ADD_PISO_ESPANTAPAJAROS:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_espantapajaros;amount=1;radius=0;onSurface=false}
+SAN_ADD_UNO_MOMIA:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_MOMIA;sync=true} @Location{x=260.5;y=66;z=252.5}
+SAN_ADD_TECHO_MOMIA:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_MOMIA;sync=true} @Location{x=260.5;y=65;z=252.5}
+SAN_ADD_CABEZA_MOMIA:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_MOMIA;sync=true} @Location{x=260.5;y=64;z=252.5}
+SAN_ADD_PISO_MOMIA:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_momia;amount=1;radius=0;onSurface=false}
+SAN_ADD_UNO_ARQUERO:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_ARQUERO;sync=true} @Location{x=252.5;y=66;z=260.5}
+SAN_ADD_TECHO_ARQUERO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_ARQUERO;sync=true} @Location{x=252.5;y=65;z=260.5}
+SAN_ADD_CABEZA_ARQUERO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_ARQUERO;sync=true} @Location{x=252.5;y=64;z=260.5}
+SAN_ADD_PISO_ARQUERO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_arquero;amount=1;radius=0;onSurface=false}
+SAN_ADD_UNO_RESCOLDO:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_RESCOLDO;sync=true} @Location{x=260.5;y=66;z=252.5}
+SAN_ADD_TECHO_RESCOLDO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_RESCOLDO;sync=true} @Location{x=260.5;y=65;z=252.5}
+SAN_ADD_CABEZA_RESCOLDO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_RESCOLDO;sync=true} @Location{x=260.5;y=64;z=252.5}
+SAN_ADD_PISO_RESCOLDO:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_rescoldo;amount=1;radius=0;onSurface=false}
+SAN_ADD_UNO_NIGROMANTE:
+  Conditions:
+  - hastag{tag=santuario.adds.permitido} true
+  - playerwithin{d=40} true
+  - mobsinradius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;amount=0to3;radius=320}
+    true
+  Skills:
+  - skill{s=SAN_ADD_TECHO_NIGROMANTE;sync=true} @Location{x=252.5;y=66;z=252.5}
+SAN_ADD_TECHO_NIGROMANTE:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_CABEZA_NIGROMANTE;sync=true} @Location{x=252.5;y=65;z=252.5}
+SAN_ADD_CABEZA_NIGROMANTE:
+  TargetConditions:
+  - inblock{m=AIR} true
+  Skills:
+  - skill{s=SAN_ADD_PISO_NIGROMANTE;sync=true} @Location{x=252.5;y=64;z=252.5}
+SAN_ADD_PISO_NIGROMANTE:
+  TargetConditions:
+  - inblock{m=AIR} true
+  - onblock{m=*GLASS} true
+  Skills:
+  - summon{type=astral_santuario_add_nigromante;amount=1;radius=0;onSurface=false}
+SAN_ADD_COLOSO_MUSGOSO:
+  Skills:
+  - skill{s=SAN_ADD_UNO_GUARDIAN;sync=true} @self
+  - skill{s=SAN_ADD_UNO_GUARDIAN;sync=true} @self
+SAN_ADD_CHAMAN:
+  Skills:
+  - skill{s=SAN_ADD_UNO_ESPANTAPAJAROS;sync=true} @self
+  - skill{s=SAN_ADD_UNO_ESPANTAPAJAROS;sync=true} @self
+SAN_ADD_MOMIA:
+  Skills:
+  - skill{s=SAN_ADD_UNO_MOMIA;sync=true} @self
+  - skill{s=SAN_ADD_UNO_MOMIA;sync=true} @self
+SAN_ADD_YETI:
+  Skills:
+  - skill{s=SAN_ADD_UNO_ARQUERO;sync=true} @self
+  - skill{s=SAN_ADD_UNO_ARQUERO;sync=true} @self
+SAN_ADD_GOLEM_FORJA:
+  Skills:
+  - skill{s=SAN_ADD_UNO_RESCOLDO;sync=true} @self
+  - skill{s=SAN_ADD_UNO_RESCOLDO;sync=true} @self
+SAN_ADD_TRAINX:
+  Skills:
+  - skill{s=SAN_ADD_UNO_ARQUERO;sync=true} @self
+  - skill{s=SAN_ADD_UNO_NIGROMANTE;sync=true} @self
+SAN_ADD_APOYO:
+  Skills:
+  - randomskill{skills=SAN_ADD_UNO_ARQUERO,SAN_ADD_UNO_NIGROMANTE;sync=true} @self
+SAN_ADD_LIMPIA:
+  Skills:
+  - remove @MobsInRadius{types=astral_santuario_add_guardian,astral_santuario_add_espantapajaros,astral_santuario_add_momia,astral_santuario_add_arquero,astral_santuario_add_rescoldo,astral_santuario_add_nigromante;r=320}
+SAN_ADD_COLOSO_F2:
+  Skills:
+  - addtag{tag=mina.f2} @self
+SAN_ADD_AST_FASE_astral_momia_2:
+  Skills:
+  - addtag{tag=astral.fase2} @self
+  - message{m="&eLa Momia Ancestral levanta una tormenta de arena!"} @PlayersInRadius{r=40}
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - potion{type=BLINDNESS;duration=60;level=0} @PlayersInRadius{r=12}
+SAN_ADD_AST_FASE_astral_momia_2_onda:
+  Skills:
+  - particles{p=cloud;amount=60;hS=5;vS=0.2;speed=0} @self
+  - sound{s=entity.husk.converted_to_zombie;v=1.5} @self
+  - delay 20
+  - particles{p=cloud;amount=120;hS=5;vS=0.6;speed=0.1} @self
+  - basedamage{multiplier=2} @PlayersInRadius{r=5}
+SAN_ADD_AST_FASE_astral_momia_3:
+  Skills:
+  - addtag{tag=astral.fase3} @self
+  - 'message{m="&6&lLa Momia Ancestral entra en furia: matala antes de que se cure!"}
+    @PlayersInRadius{r=40}'
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - potion{type=RESISTANCE;duration=160;level=2} @self
+SAN_ADD_AST_FASE_astral_momia_3_cura:
+  Skills:
+  - heal{a=8} @self
+  - particles{p=happy_villager;amount=20;hS=1;vS=1.5} @self
+SAN_ADD_AST_FASE_astral_yeti_2:
+  Skills:
+  - addtag{tag=astral.fase2} @self
+  - 'message{m="&fEl Yeti golpea el piso: la montana tiembla!"} @PlayersInRadius{r=40}'
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+SAN_ADD_AST_FASE_astral_yeti_2_onda:
+  Skills:
+  - particles{p=snowflake;amount=60;hS=6;vS=0.2;speed=0} @self
+  - sound{s=entity.ravager.roar;v=1.5} @self
+  - delay 20
+  - particles{p=snowflake;amount=120;hS=6;vS=0.6;speed=0.1} @self
+  - basedamage{multiplier=2} @PlayersInRadius{r=6}
+SAN_ADD_AST_FASE_astral_yeti_3:
+  Skills:
+  - addtag{tag=astral.fase3} @self
+  - message{m="&b&lEl Yeti se cubre de hielo y se vuelve mas rapido!"} @PlayersInRadius{r=40}
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - potion{type=RESISTANCE;duration=160;level=2} @self
+  - potion{type=SPEED;duration=999999;level=0} @self
+SAN_ADD_AST_FASE_astral_yeti_3_frio:
+  Skills:
+  - potion{type=SLOWNESS;duration=60;level=1} @PlayersInRadius{r=10}
+  - particles{p=snowflake;amount=80;hS=8;vS=1} @self
+SAN_ADD_AST_FASE_astral_golem_forja_2:
+  Skills:
+  - addtag{tag=astral.fase2} @self
+  - message{m="&cEl Golem de la Forja se pone al rojo vivo!"} @PlayersInRadius{r=40}
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - potion{type=SPEED;duration=999999;level=0} @self
+SAN_ADD_AST_FASE_astral_golem_forja_2_onda:
+  Skills:
+  - particles{p=lava;amount=60;hS=5;vS=0.2;speed=0} @self
+  - sound{s=entity.blaze.shoot;v=1.5} @self
+  - delay 20
+  - particles{p=lava;amount=120;hS=5;vS=0.6;speed=0.1} @self
+  - basedamage{multiplier=2} @PlayersInRadius{r=5}
+  - ignite{ticks=60} @PlayersInRadius{r=5}
+SAN_ADD_AST_FASE_astral_golem_forja_3:
+  Skills:
+  - addtag{tag=astral.fase3} @self
+  - 'message{m="&4&lEl Golem de la Forja va a explotar de calor: alejate de el!"}
+    @PlayersInRadius{r=40}'
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - potion{type=STRENGTH;duration=999999;level=0} @self
+SAN_ADD_AST_FASE_astral_golem_forja_3_empuje:
+  Skills:
+  - throw{velocity=6;velocityY=3} @PlayersInRadius{r=4}
+  - particles{p=flame;amount=60;hS=2;vS=1} @self
+SAN_ADD_AST_FASE_astral_chaman_2:
+  Skills:
+  - addtag{tag=astral.fase2} @self
+  - message{m="&2El Chaman invoca espiritus del pantano!"} @PlayersInRadius{r=40}
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+SAN_ADD_AST_FASE_astral_chaman_2_veneno:
+  Skills:
+  - potion{type=POISON;duration=60;level=1} @PlayersInRadius{r=6}
+  - particles{p=witch;amount=60;hS=5;vS=0.5} @self
+SAN_ADD_AST_FASE_astral_chaman_3:
+  Skills:
+  - addtag{tag=astral.fase3} @self
+  - message{m="&a&lEl Chaman bebe una pocion y se cura!"} @PlayersInRadius{r=40}
+  - sound{s=entity.wither.spawn;v=0.6;p=1.4} @PlayersInRadius{r=40}
+  - heal{a=60} @self
