@@ -6,6 +6,8 @@ Salida: build/rankings/astral_rankings.sk (-> plugins/Skript/scripts/) y build/r
 - Parkour (Spiral, Spiral 2, Paradise 3): menor tiempo de largada a meta. La largada es salir de la llegada
   (3 bloques); la meta la fija un OP parado en ella: /ranking meta <id>. Cartel atras de la llegada.
 - Mazmorra Infinita: nivel mas alto aguantado al menos 2 minutos (tier x 100 + subidas extra).
+  30/11 (dueno): solo cuenta si la sala arranca en el tier del jugador o mas alto (mejor arma o armadura
+  Astral; si en la partida saca algo de mas tier, deja de contar) y la velocidad multiplica (INF_MULT).
 - Santuario: menor tiempo de aparicion a muerte de Trainx (el grupo entero).
 - Minas Astrales y Bosque: bloques y troncos sacados en la semana.
 Cierre: lunes 00:00 hora Argentina. Premios al top 3 de cada ranking; titulos que solo salen de aca (/trofeos).
@@ -47,6 +49,11 @@ RANKINGS = [
     ('minas', 'Minas Astrales', 'mayor', ('Senor de las Minas', 'Pico de Oro', 'Picapiedra')),
     ('bosque', 'Bosque', 'mayor', ('Lenador Supremo', 'Hacha de Plata', 'Guardabosques')),
 ]
+# 30/11 (dueno): Infinita. Puntos = (tier + subidas de X+) x 100 x multiplicador de la velocidad (en %).
+# Facil/Normal/Dificil/Pesadilla = ids 1..4 de SPEEDS en infinita.py.
+INF_MULT = {1: 100, 2: 120, 3: 140, 4: 160}
+INF_VEL = {1: 'Facil', 2: 'Normal', 3: 'Dificil', 4: 'Pesadilla'}
+INF_DESDE = 2969   # rk_semana() del lunes 30/11/2026 00:00 AR: antes, regla vieja (cualquier tier, sin velocidad)
 UNIDAD = {'infinita': 'nivel', 'trainx': 'tiempo', 'minas': 'bloques', 'bosque': 'troncos'}
 TITULO_COLOR = {0: '&6', 1: '&7', 2: '&c'}
 
@@ -196,6 +203,8 @@ def skript():
         f'    if {{astral.rk.campeon::{rid}}} is set:\n        add 1 to {{_i}}\n'
         f'        set {{_t}} to "%{{_t}}%,{{text:\'{n}: \',color:\'yellow\'}},{{text:\'%{{astral.rk.campeon::{rid}}}%\\n\',color:\'white\'}}"'
         for rid, n, _, _ in RANKINGS)
+    inf_mult = '\n'.join(f'    if {{_vel}} is {k}:\n        return {m / 100}' for k, m in INF_MULT.items())
+    inf_vel = '\n'.join(f'    if {{_vel}} is {k}:\n        return "{n}"' for k, n in INF_VEL.items())
     plata_txt = ', '.join(f'{p}°: {PLATA[p]:,}$'.replace(',', '.') for p in (1, 2, 3))
     return f'''# Generado por datapack-src/rankings.py. No editar a mano (docs/DESEOS_Y_RANKINGS.md).
 # Rankings semanales: parkour, Infinita, Santuario, Minas y Bosque. Cierre: lunes 00:00 (Argentina).
@@ -225,6 +234,8 @@ function rk_valor(r: text, v: number) :: text:
     if rk_menor({{_r}}) is true:
         return rk_tiempo({{_v}})
     if {{_r}} is "infinita":
+        if {{_v}} >= 100000:
+            return inf_rk_texto({{_v}})
         set {{_t}} to floor({{_v}} / 100)
         set {{_x}} to {{_v}} - {{_t}} * 100
         if {{_t}} >= 11:
@@ -425,14 +436,72 @@ every 1 second:
         delete {{-rk.t0::%uuid of loop-player%}}
 
 # ------------------------------------------------------------------ Mazmorra Infinita
+# Desde el 30/11: valor = puntos x 100000 + tier x 1000 + subidas x 10 + velocidad (los puntos ordenan).
+# Valores viejos (< 100000) = tier x 100 + subidas.
+function inf_rk_mult(vel: number) :: number:
+{inf_mult}
+    return 1
+
+function inf_rk_vel(vel: number) :: text:
+{inf_vel}
+    return "?"
+
+function inf_rk_texto(v: number) :: text:
+    set {{_pts}} to floor({{_v}} / 100000)
+    set {{_r}} to {{_v}} - {{_pts}} * 100000
+    set {{_t}} to floor({{_r}} / 1000)
+    set {{_r}} to {{_r}} - {{_t}} * 1000
+    set {{_x}} to floor({{_r}} / 10)
+    set {{_vel}} to {{_r}} - {{_x}} * 10
+    set {{_tt}} to "Tier %{{_t}}%"
+    if {{_t}} >= 11:
+        set {{_tt}} to "Tier X+"
+        if {{_x}} > 0:
+            set {{_tt}} to "Tier X+ (+%{{_x}}%)"
+    return "%{{_tt}}% %inf_rk_vel({{_vel}})% · %{{_pts}}% pts"
+
+function inf_rk_valor(t: number, x: number, vel: number) :: number:
+    set {{_pts}} to floor(({{_t}} + {{_x}}) * 100 * inf_rk_mult({{_vel}}))
+    return {{_pts}} * 100000 + {{_t}} * 1000 + {{_x}} * 10 + {{_vel}}
+
+# Tier del jugador por encima del de arranque de la sala (mejor arma Astral o armadura puesta, del datapack).
+function inf_rk_arriba(p: player, t0: number) :: boolean:
+    set {{_u}} to uuid of {{_p}}
+    execute console command "execute as %{{_u}}% if score @s astral.wt matches %{{_t0}} + 1%.. run tag @s add astral.rkinfnulo"
+    execute console command "execute as %{{_u}}% if score @s astral.at matches %{{_t0}} + 1%.. run tag @s add astral.rkinfnulo"
+    if scoreboard tags of {{_p}} contain "astral.rkinfnulo":
+        execute console command "tag %{{_u}}% remove astral.rkinfnulo"
+        return true
+    return false
+
 every 5 seconds:
     loop all players:
         set {{_n}} to name of world of loop-player
         {{-inf.tier::%{{_n}}%}} is set
         gamemode of loop-player is survival or adventure
-        set {{_sg}} to {{-inf.seg::%{{_n}}%}} ? 0
-        {{_sg}} >= 120
-        rk_mejor(loop-player, "infinita", {{-inf.tier::%{{_n}}%}} * 100 + ({{-inf.plus::%{{_n}}%}} ? 0))
+        set {{_id}} to uuid of loop-player
+        if rk_semana() < {INF_DESDE}:
+            if ({{-inf.seg::%{{_n}}%}} ? 0) >= 120:
+                rk_mejor(loop-player, "infinita", {{-inf.tier::%{{_n}}%}} * 100 + ({{-inf.plus::%{{_n}}%}} ? 0))
+        else:
+            set {{_t0}} to {{-inf.t0::%{{_n}}%}} ? {{-inf.tier::%{{_n}}%}}
+            set {{_vel}} to {{-inf.vel::%{{_n}}%}} ? 1
+            set {{_run}} to {{-inf.id::%{{_n}}%}} ? {{_n}}
+            if "%{{-rk.inf.run::%{{_id}}%}}%" is not {{_run}}:
+                set {{-rk.inf.run::%{{_id}}%}} to {{_run}}
+                delete {{-rk.inf.nulo::%{{_id}}%}}
+                if inf_rk_arriba(loop-player, {{_t0}}) is true:
+                    set {{-rk.inf.nulo::%{{_id}}%}} to true
+                    send "&7[Ranking] &cEsta partida no cuenta para el ranking: &7tu equipo es de un tier mas alto que la sala. Para entrar al ranking elegi tu tier o uno mas alto." to loop-player
+                else:
+                    send "&6[Ranking] &aEsta partida cuenta para el ranking. &7Velocidad %inf_rk_vel({{_vel}})%: puntos x%inf_rk_mult({{_vel}})%. &8(aguanta 2 minutos)" to loop-player
+            else if {{-rk.inf.nulo::%{{_id}}%}} is not set:
+                if inf_rk_arriba(loop-player, {{_t0}}) is true:
+                    set {{-rk.inf.nulo::%{{_id}}%}} to true
+                    send "&7[Ranking] &cEsta partida dejo de contar para el ranking: &7agarraste equipo de un tier mas alto que la sala." to loop-player
+            {{-rk.inf.nulo::%{{_id}}%}} is not set
+            ({{-inf.seg::%{{_n}}%}} ? 0) >= 120
+            rk_mejor(loop-player, "infinita", inf_rk_valor({{-inf.tier::%{{_n}}%}}, ({{-inf.plus::%{{_n}}%}} ? 0), {{_vel}}))
 
 # ------------------------------------------------------------------ comandos
 command /ranking [<text>] [<text>]:

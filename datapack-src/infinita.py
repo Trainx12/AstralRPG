@@ -175,6 +175,9 @@ def script(primera=None, cada=None, aviso=None):
          '        set {-inf.tier::%{_n}%} to {_tier}',
          '        set {-inf.plus::%{_n}%} to 0',
          '        set {-inf.vel::%{_n}%} to {_vel}',
+         # 29/11 (dueno): tier de arranque e id de la partida, para el ranking (rankings.py).
+         '        set {-inf.t0::%{_n}%} to {_tier}',
+         '        set {-inf.id::%{_n}%} to "%{_n}%-%unix timestamp of now%"',
          '        set {-inf.seg::%{_n}%} to 0',
          f'        set {{-inf.next::%{{_n}}%}} to {PRIMERA_SUBIDA}',
          '        set {-inf.kills::%{_n}%} to 0',
@@ -214,6 +217,8 @@ def script(primera=None, cada=None, aviso=None):
          '    delete {-inf.tier::%{_n}%}',
          '    delete {-inf.plus::%{_n}%}',
          '    delete {-inf.vel::%{_n}%}',
+         '    delete {-inf.t0::%{_n}%}',
+         '    delete {-inf.id::%{_n}%}',
          '    delete {-inf.seg::%{_n}%}',
          '    delete {-inf.next::%{_n}%}',
          '    delete {-inf.kills::%{_n}%}',

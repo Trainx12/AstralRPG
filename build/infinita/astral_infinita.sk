@@ -108,6 +108,8 @@ function inf_entrar(p: player, tier: number, vel: number):
         set {-inf.tier::%{_n}%} to {_tier}
         set {-inf.plus::%{_n}%} to 0
         set {-inf.vel::%{_n}%} to {_vel}
+        set {-inf.t0::%{_n}%} to {_tier}
+        set {-inf.id::%{_n}%} to "%{_n}%-%unix timestamp of now%"
         set {-inf.seg::%{_n}%} to 0
         set {-inf.next::%{_n}%} to 1200
         set {-inf.kills::%{_n}%} to 0
@@ -149,6 +151,8 @@ function inf_limpiar(n: text):
     delete {-inf.tier::%{_n}%}
     delete {-inf.plus::%{_n}%}
     delete {-inf.vel::%{_n}%}
+    delete {-inf.t0::%{_n}%}
+    delete {-inf.id::%{_n}%}
     delete {-inf.seg::%{_n}%}
     delete {-inf.next::%{_n}%}
     delete {-inf.kills::%{_n}%}
