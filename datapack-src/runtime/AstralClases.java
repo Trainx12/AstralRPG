@@ -106,6 +106,16 @@ public final class AstralClases extends JavaPlugin implements Listener {
     // Barras
     private final Map<UUID, BossBar> barrasRecarga = new HashMap<>();
     private boolean interno = false;   // dano que genera este plugin (no se vuelve a procesar)
+    public boolean isInternalDamage() { return interno; }
+    private double radioEncantado(Player p) {
+        var mesa = Bukkit.getPluginManager().getPlugin("AstralMesa");
+        if (mesa == null) return 0;
+        try {
+            Object effects = mesa.getClass().getField("nuevos").get(mesa);
+            return .5 * (int) effects.getClass().getMethod("enchantLevel", ItemStack.class, String.class)
+                .invoke(effects, p.getInventory().getItemInMainHand(), "barrido_amplio");
+        } catch (ReflectiveOperationException ex) { return 0; }
+    }
     private final Map<org.bukkit.event.Event, Boolean> cancelacionPrevia = new IdentityHashMap<>();
 
     private boolean combateInvocacion(Entity a, Entity b) {
@@ -419,7 +429,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
         if (ahora - ultimoBarrido.getOrDefault(p.getUniqueId(), 0L) < 600) return;  // ~golpe cargado de guadana
         ultimoBarrido.put(p.getUniqueId(), ahora);
         Equipo q = equipo(p);
-        double radio = d(seg, "radio") + q.get("radio");
+        double radio = d(seg, "radio") + q.get("radio") + radioEncantado(p);
         double pct = q.piezas("segador") >= 4 ? d(seg, "barrido_pct_set") : d(seg, "barrido_pct");
         double dano = golpe * pct / 100 * (1 + q.get("tajo") / 100);
         for (LivingEntity e : enArea(p, radio, true, victima, (int) d(seg, "barrido_max"))) danoInterno(e, dano, p);

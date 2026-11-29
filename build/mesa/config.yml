@@ -249,6 +249,20 @@ nombres:
   astral:amplitud: Amplitud
   astral:concentracion: Concentración
   astral:escarcha: Escarcha
+  astral:francotirador: Francotirador
+  astral:rebote: Rebote
+  astral:rafaga: Ráfaga
+  astral:puno_hierro: Puño de Hierro
+  astral:cosecha_almas: Cosecha de Almas
+  astral:barrido_amplio: Barrido Amplio
+  astral:sombra: Sombra
+  astral:rebote_piedra: Rebote de Piedra
+  astral:prospector: Prospector
+  astral:lenador_veloz: Leñador Veloz
+  astral:pescador_astral: Suerte del Pescador Astral
+  astral:agilidad: Agilidad
+  astral:saqueo_astral: Saqueo Astral
+  astral:experto: Experto
 botella:
   costo-xp: 5
 conducto:
@@ -475,6 +489,29 @@ descripciones:
     últimos 5 s.
   astral:escarcha: 10% de aplicar lentitud II durante 2 s al acertar un hechizo. Nunca
     a jefes.
+  astral:francotirador: +2% de daño por nivel cada 10 bloques al disparar; máximo
+    +6/12/18%.
+  astral:rebote: 15/25% de saltar al enemigo más cercano a 5 bloques con 50% del daño.
+    No vuelve a rebotar.
+  astral:rafaga: Cada quinto golpe seguido hace +10/20/30% de daño. Se corta tras
+    2 s sin pegar.
+  astral:puno_hierro: 5/10% de aturdir durante 0,5 s. Nunca a jefes.
+  astral:cosecha_almas: Matar un mob cura 1/2/3% de vida máxima. Máximo una vez cada
+    0,5 s.
+  astral:barrido_amplio: +0,5 bloques por nivel al radio del tajo de la guadaña.
+  astral:sombra: +5% de daño por nivel al primer golpe a un enemigo si le pegás por
+    la espalda.
+  astral:rebote_piedra: La piedra pega a 1/2 enemigos adicionales a 4 bloques con
+    50% del daño.
+  astral:prospector: +2% por nivel de chance de un mineral extra en las Minas Astrales.
+    No sale de las minas.
+  astral:lenador_veloz: +5% de XP de Tala por nivel con hacha o motosierra.
+  astral:pescador_astral: '+2% por nivel de chance de pescar un material de tu tier
+    (Combate, Arquería o Hechicería: el mayor).'
+  astral:agilidad: +2% de velocidad de movimiento por nivel.
+  astral:saqueo_astral: +3% de plata por nivel al matar mobs. No aumenta cofres, minas,
+    rankings ni jefes de mazmorra.
+  astral:experto: +2% de XP de habilidades por nivel. Solo cuenta la pechera.
 precio-subasta:
   activo: true
   publico: false

@@ -361,7 +361,7 @@ def dano_real():
 
 
 PLUGIN_YML = """name: AstralMesa
-version: 1.6.4
+version: 1.6.5
 main: astral.AstralMesa
 api-version: '26.1.2'
 description: Mesa de encantamientos con todos los encantamientos (vanilla y de plugins) salvo las mejoras del Herrero

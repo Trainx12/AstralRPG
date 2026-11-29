@@ -32,6 +32,11 @@ def run(java, base, work, probe='EncMagia', extra_scripts=(), artifacts=None):
         shutil.copy2(ROOT/'.local/testsrv/plugins'/name,plugins/name)
     # Usar el Temple ya balanceado de producción, no el +5% por cada medio corazón vanilla.
     if probe=='EncNuevos':
+        for name in ('Vault.jar','EssentialsX.jar'):
+            shutil.copy2(ROOT/'.local/testsrv/plugins'/name,plugins/name)
+        shutil.copy2(ROOT/'build/clases/AstralClases.jar',plugins/'AstralClases.jar')
+        shutil.copy2(ROOT/'build/gomera/AstralGomera.jar',plugins/'AstralGomera.jar')
+        shutil.copy2(ROOT/'.local/renacer-minas-probe/plugins/AstralMinasLimite.jar',plugins/'AstralMinasLimite.jar')
         shutil.copy2(ROOT/'build/runtime/AstralProgression.jar',plugins/'AstralProgression.jar')
         shutil.copy2(ROOT/'build/jefes/AstralJefesInmunes.jar',plugins/'AstralJefesInmunes.jar')
         shutil.copy2(ROOT/'.local/tanda5a/GriefPrevention.jar',plugins/'GriefPrevention.jar')
@@ -65,6 +70,9 @@ def run(java, base, work, probe='EncMagia', extra_scripts=(), artifacts=None):
     for name in extra_scripts:
         shutil.copy2(ROOT/'build/gameplay'/name,scripts/name)
     if probe=='EncNuevos':
+        shutil.copy2(ROOT/'build/economia/Skript/scripts/astral_economia.sk',scripts/'astral_economia.sk')
+        shutil.copy2(ROOT/'build/minas/Skript/scripts/astral_minas.sk',scripts/'astral_minas.sk')
+        shutil.copy2(ROOT/'build/rankings/astral_rankings.sk',scripts/'astral_rankings.sk')
         (scripts/'encnuevosprobe.sk').write_text('''command /encnuevosespera <player> <boolean>:
     executable by: console
     trigger:
@@ -76,6 +84,15 @@ def run(java, base, work, probe='EncMagia', extra_scripts=(), artifacts=None):
             send "MAGIA PASS Recuperacion espera correcta" to console
         else:
             send "MAGIA FAIL Recuperacion espera incorrecta" to console
+
+command /encnuevossaqueo <player> <number>:
+    executable by: console
+    trigger:
+        set {_n} to astral_eco_saqueo(arg-1, 100)
+        if {_n} is arg-2:
+            send "MAGIA PASS Saqueo Astral %{_n}% de 100" to console
+        else:
+            send "MAGIA FAIL Saqueo Astral %{_n}% esperaba %arg-2%" to console
 ''',encoding='utf8')
     (scripts/'encmagiaprobe.sk').write_text('''command /encmagiapago <player>:
     executable by: console

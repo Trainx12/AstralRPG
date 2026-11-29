@@ -1596,12 +1596,23 @@ function am_material(t: itemtype) :: itemtype:
         return copper block
     return {_t}
 
-function am_drops(b: block, tool: item) :: items:
+function am_drops(b: block, tool: item, p: player) :: items:
     set {_d::*} to drops of {_b} using {_tool}
     if am_material(type of {_b}) is copper block:
         # Conservar el requisito de herramienta: sin drops vanilla no regalar cobre.
         if {_d::1} is set:
-            return copper block
+            set {_d::*} to copper block
+    # Prospector: una unidad (no todo el stack de Fortuna); siempre pasa por am_give/AstralMinasLimite.
+    if {_d::1} is set:
+        if {_p} has scoreboard tag "astral.encnuevos":
+            if am_can_break({_b}, {_p}) is true:
+                set {_t} to am_material(type of {_b})
+                if {_t} is not stone or cobblestone or netherrack:
+                    set {_n} to level of astral:prospector of {_tool}
+                    if {_n} > 0:
+                        chance of (min({_n}, 3) * 2)%:
+                            set {_extra} to 1 of type of {_d::1}
+                            add {_extra} to {_d::*}
     return {_d::*}
 
 function am_can_break(b: block, p: player) :: boolean:
@@ -1867,7 +1878,7 @@ function am_drill(p: player, origin: location, area: number, dir: text) :: numbe
     loop {-am.off::%{_area}%::%{_dir}%::*}:
         set {_b} to block at ({_origin} ~ loop-value)
         if am_can_break({_b}, {_p}) is true:
-            set {_d::*} to am_drops({_b}, {_p}'s tool)
+            set {_d::*} to am_drops({_b}, {_p}'s tool, {_p})
             add am_xp(type of {_b}) to {_x}
             set block at {_b} to air
             am_give({_p}, {_d::*})
@@ -1888,7 +1899,7 @@ function am_vein(p: player, origin: location, max: number, t: itemtype):
     loop blocks in radius 3.5 around {_origin}:
         if am_material(type of loop-block) is am_material({_t}):
             if am_can_break(loop-block, {_p}) is true:
-                set {_d::*} to am_drops(loop-block, {_p}'s tool)
+                set {_d::*} to am_drops(loop-block, {_p}'s tool, {_p})
                 add am_xp(type of loop-block) to {_x}
                 set block at loop-block to air
                 am_give({_p}, {_d::*})
@@ -1921,7 +1932,7 @@ on uncancelled break with priority monitor:
         stop
     set {_i} to am_id(location of event-block)
     am_count(player, {_i}, 1)
-    set {_d::*} to am_drops(event-block, player's tool)
+    set {_d::*} to am_drops(event-block, player's tool, player)
     # Ropa de Minero (oficios.py): con el set completo, 10% de mineral extra.
     if scoreboard tags of player contains "astral.ofi_minero":
         if {_d::1} is set:

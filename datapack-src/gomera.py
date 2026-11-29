@@ -18,7 +18,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'gomera'
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 STAMP = (2026, 11, 26, 0, 0, 0)
 PROBADORES = ['ByTrainx']
 PUBLICO = True   # 26/11: el dueno pidio abrirla a todos

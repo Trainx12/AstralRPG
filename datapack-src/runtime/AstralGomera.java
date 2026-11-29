@@ -125,6 +125,11 @@ public final class AstralGomera extends JavaPlugin implements Listener {
         Snowball stone = p.launchProjectile(Snowball.class, p.getEyeLocation().getDirection().multiply(speed * (0.35 + 0.65 * charge)));
         stone.setItem(pebble);
         stone.addScoreboardTag("astral.gomera");
+        var mesa = Bukkit.getPluginManager().getPlugin("AstralMesa");
+        if (mesa != null) try {
+            Object effects = mesa.getClass().getField("nuevos").get(mesa);
+            effects.getClass().getMethod("snapshot", Player.class, Projectile.class, ItemStack.class).invoke(effects,p,stone,item);
+        } catch (ReflectiveOperationException ex) { getLogger().warning("No pude guardar los encantamientos de la Gomera."); }
         stone.getPersistentDataContainer().set(damageKey, PersistentDataType.DOUBLE, damage * charge);
         Bukkit.getScheduler().runTaskLater(this, stone::remove, 60);
         p.setCooldown(item, cooldownTicks);
@@ -163,6 +168,6 @@ public final class AstralGomera extends JavaPlugin implements Listener {
         Double amount = stone.getPersistentDataContainer().get(damageKey, PersistentDataType.DOUBLE);
         if (!(e.getEntity() instanceof LivingEntity victim) || !(stone.getShooter() instanceof Player shooter) || amount == null
             || !eligible(victim, shooter)) { e.setCancelled(true); return; }
-        e.setDamage(amount);
+        if (!stone.getScoreboardTags().contains("astral.encnuevos.rebote")) e.setDamage(amount);
     }
 }

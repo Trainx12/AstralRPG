@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class NuevosTests(unittest.TestCase):
     def test_catalogo(self):
-        self.assertEqual(len(NUEVOS),14)
+        self.assertEqual(len(NUEVOS),28)
         c=config()
         with zipfile.ZipFile(ROOT/'build/AstralRPG-Items.zip') as z:
             for key,(name,maximum,kind,desc) in NUEVOS.items():
@@ -20,7 +20,7 @@ class NuevosTests(unittest.TestCase):
                 self.assertNotIn('exclusive_set',data)
                 self.assertEqual(c['nombres']['astral:'+key],name)
                 self.assertEqual(c['descripciones']['astral:'+key],desc)
-                self.assertEqual(data['slots'],['armor'] if kind in ('armadura','pechera') else ['mainhand'])
+                self.assertEqual(data['slots'],['armor'] if kind in ('armadura','pechera','botas') else ['hand'] if kind=='nudillos' else ['mainhand'])
             for name,value in [('apagar',-1),('publico',1)]:
                 self.assertIn(f'#pub astral.encnuevos {value}',z.read(f'data/astral/function/encnuevos/{name}.mcfunction').decode())
             load=z.read('data/astral/function/encnuevos/load.mcfunction').decode()

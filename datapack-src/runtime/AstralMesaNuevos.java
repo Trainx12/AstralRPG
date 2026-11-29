@@ -9,12 +9,16 @@ import org.bukkit.event.entity.*;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.*;
+import org.bukkit.event.player.PlayerFishEvent;
+import dev.aurelium.auraskills.api.event.skill.XpGainEvent;
 
 /** Efectos públicos. El scoreboard del datapack es la única llave de emergencia. */
 public final class AstralMesaNuevos implements Listener {
     public static final Set<String> IDS = Set.of("crecimiento", "recuperacion", "ultimo_aliento",
         "matagigantes", "ejecutor", "combo", "alcance", "quiebra", "renuevo", "purificar",
-        "escudo_sagrado", "amplitud", "concentracion", "escarcha");
+        "escudo_sagrado", "amplitud", "concentracion", "escarcha", "francotirador", "rebote",
+        "rafaga", "puno_hierro", "cosecha_almas", "barrido_amplio", "sombra", "rebote_piedra",
+        "prospector", "lenador_veloz", "pescador_astral", "agilidad", "saqueo_astral", "experto");
     final AstralMesa plugin;
     final NamespacedKey growth = NamespacedKey.fromString("astral:crecimiento"),
         sacred = NamespacedKey.fromString("astral:escudo_sagrado"),
@@ -28,6 +32,13 @@ public final class AstralMesaNuevos implements Listener {
     final Map<UUID, Break> breaks = new HashMap<>();
     final Map<UUID, Renew> renews = new HashMap<>();
     final Map<UUID, Shield> shields = new HashMap<>();
+    final Map<UUID, Chain> bursts = new HashMap<>();
+    final Map<UUID, Long> harvest = new HashMap<>();
+    final NamespacedKey agility = NamespacedKey.fromString("astral:agilidad");
+    final NamespacedKey stunKey = NamespacedKey.fromString("astral:puno_hierro");
+    record Stun(LivingEntity mob, long until) {}
+    final Map<UUID, Stun> stuns = new HashMap<>();
+    boolean secondary;
     java.util.function.DoubleSupplier random = Math::random;
     long tick;
 
@@ -47,7 +58,18 @@ public final class AstralMesaNuevos implements Listener {
         boolean staff = id.matches("baston_([1-9]|10)"), blast = id.equals("varita_estallido");
         return switch (key) {
             case "crecimiento", "recuperacion" -> armor;
-            case "ultimo_aliento" -> mat.endsWith("_CHESTPLATE");
+            case "ultimo_aliento", "experto" -> mat.endsWith("_CHESTPLATE");
+            case "agilidad" -> mat.endsWith("_BOOTS");
+            case "francotirador", "rebote" -> mat.equals("BOW") || mat.equals("CROSSBOW");
+            case "rafaga", "puno_hierro" -> id.equals("guantes_meteoro") || id.startsWith("nudillos_") || id.startsWith("guantes_");
+            case "cosecha_almas", "barrido_amplio" -> id.startsWith("guadana_");
+            case "sombra" -> id.startsWith("cuchillo_");
+            case "rebote_piedra" -> id.equals("gomera");
+            case "prospector" -> mat.endsWith("_PICKAXE") || id.startsWith("taladro_");
+            case "lenador_veloz" -> mat.endsWith("_AXE") || id.startsWith("motosierra_");
+            case "pescador_astral" -> mat.equals("FISHING_ROD");
+            case "saqueo_astral" -> mat.endsWith("_SWORD") || mat.endsWith("_AXE") || mat.equals("BOW") || mat.equals("CROSSBOW") || mat.equals("TRIDENT") || mat.equals("MACE") ||
+                id.matches("(espada|hacha|guadana|cuchillo|lanza|baston|ballesta|arco|guantes|nudillos)_.*") || id.equals("gomera") || id.equals("varita_estallido");
             // Espadas, hachas, guadañas y cuchillos Astral; nunca lanzas ni herramientas vanilla.
             case "matagigantes", "ejecutor", "combo" -> id.startsWith("espada_") || id.startsWith("hacha_") || id.startsWith("guadana_") || id.startsWith("cuchillo_");
             case "alcance", "quiebra" -> id.startsWith("lanza_");
@@ -63,6 +85,10 @@ public final class AstralMesaNuevos implements Listener {
         return ench == null ? 0 : Math.min(ench.getMaxLevel(), item.getEnchantmentLevel(ench));
     }
     int hand(Player p, String key) { return level(p.getInventory().getItemInMainHand(), key); }
+    int fists(Player p, String key) {
+        return Math.max(hand(p,key),level(p.getInventory().getItemInOffHand(),key));
+    }
+    public int enchantLevel(ItemStack item, String key) { return level(item,key); }
     int armor(Player p, String key, boolean sum) {
         int n = 0;
         for (var item : p.getInventory().getArmorContents()) n = sum ? n + level(item,key) : Math.max(n,level(item,key));
@@ -86,6 +112,14 @@ public final class AstralMesaNuevos implements Listener {
         }
         modifier(p, Attribute.MAX_HEALTH, growth, armor(p,"crecimiento",true)*.01, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
         modifier(p, Attribute.ENTITY_INTERACTION_RANGE, reach, hand(p,"alcance")*.25, AttributeModifier.Operation.ADD_NUMBER);
+        modifier(p, Attribute.MOVEMENT_SPEED, agility, level(p.getInventory().getBoots(),"agilidad")*.02, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        if(enabled()) p.addScoreboardTag("astral.encnuevos"); else p.removeScoreboardTag("astral.encnuevos");
+        var offhand=p.getInventory().getItemInOffHand();
+        int offLoot=accepts("rafaga",offhand)?level(offhand,"saqueo_astral"):0;
+        for(int n=1;n<=3;n++) {
+            String tag="astral.saqueosec"+n;
+            if(offLoot==n) p.addScoreboardTag(tag); else p.removeScoreboardTag(tag);
+        }
         for (int n=1;n<=3;n++) {
             String tag="astral.recup"+n;
             if (armor(p,"recuperacion",false)==n) p.addScoreboardTag(tag); else p.removeScoreboardTag(tag);
@@ -109,6 +143,12 @@ public final class AstralMesaNuevos implements Listener {
         }
         breaks.values().removeIf(b -> !enabled() || b.until<=tick);
         chains.values().removeIf(c -> !enabled() || tick-c.at>=40);
+        bursts.values().removeIf(c -> !enabled() || tick-c.at>=40);
+        harvest.entrySet().removeIf(e -> tick-e.getValue()>=10);
+        stuns.values().removeIf(s -> {
+            if(enabled() && tick<s.until && !s.mob.isDead()) return false;
+            clearStun(s.mob); return true;
+        });
         shields.entrySet().removeIf(en -> {
             Player p=Bukkit.getPlayer(en.getKey()); Shield s=en.getValue();
             if (p==null) return false;
@@ -174,7 +214,7 @@ public final class AstralMesaNuevos implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
     public void combat(EntityDamageByEntityEvent e) {
-        if (!(e.getDamager() instanceof Player p) || !(e.getEntity() instanceof LivingEntity mob) || !enabled()) return;
+        if (!(e.getDamager() instanceof Player p) || !(e.getEntity() instanceof LivingEntity mob) || !enabled() || secondary || classSecondary()) return;
         if (spell(e,p)) {
             // Bastones ya suman Concentración al #pct del cast; Estallido no pasa por cast.
             if (AstralMesaMagia.itemId(p.getInventory().getItemInMainHand()).equals("varita_estallido")) e.setDamage(e.getDamage()*(1+concentration(p)));
@@ -183,6 +223,10 @@ public final class AstralMesaNuevos implements Listener {
         if (e.getCause()!=EntityDamageEvent.DamageCause.ENTITY_ATTACK && e.getCause()!=EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK) return;
         int giant=hand(p,"matagigantes"), combo=hand(p,"combo");
         double bonus=0;
+        Chain burst=bursts.get(p.getUniqueId());
+        int next=burst!=null && tick-burst.at<40 ? burst.hits+1 : 1;
+        if(next%5==0) bonus+=fists(p,"rafaga")*.10;
+        if(hand(p,"sombra")>0 && !mob.getPersistentDataContainer().has(shadowKey(p)) && behind(p,mob)) bonus+=hand(p,"sombra")*.05;
         int own=tier(mob,p,true);
         if (giant>0 && own>0 && tier(mob,p,false)>own) bonus+=giant*.03;
         if (combo>0) {
@@ -200,13 +244,25 @@ public final class AstralMesaNuevos implements Listener {
     }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void hit(EntityDamageByEntityEvent e) {
-        if (!(e.getDamager() instanceof Player p) || !(e.getEntity() instanceof LivingEntity mob) || !enabled() || e.getFinalDamage()<=0) return;
+        if (!(e.getDamager() instanceof Player p) || !(e.getEntity() instanceof LivingEntity mob) || !enabled() || e.getFinalDamage()<=0 || secondary || classSecondary()) return;
         if (spell(e,p)) {
             if (hand(p,"escarcha")>0 && !(mob instanceof Player) && !boss(mob) && random.getAsDouble()<.10)
                 mob.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS,40,1));
             return;
         }
         if (e.getCause()!=EntityDamageEvent.DamageCause.ENTITY_ATTACK && e.getCause()!=EntityDamageEvent.DamageCause.ENTITY_SWEEP_ATTACK) return;
+        if(fists(p,"rafaga")>0) {
+            Chain old=bursts.get(p.getUniqueId());
+            bursts.put(p.getUniqueId(),new Chain(mob.getUniqueId(),tick,old!=null && tick-old.at<40 ? (old.hits+1)%5 : 1));
+        } else bursts.remove(p.getUniqueId());
+        int stun=fists(p,"puno_hierro");
+        if(stun>0 && !boss(mob) && random.getAsDouble()<stun*.05) {
+            mob.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS,10,9));
+            var jump=mob.getAttribute(Attribute.JUMP_STRENGTH);
+            if(jump!=null && jump.getModifier(stunKey)==null)
+                jump.addTransientModifier(new AttributeModifier(stunKey,-1,AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+            stuns.put(mob.getUniqueId(),new Stun(mob,tick+10));
+        }
         if (hand(p,"combo")>0) {
             Chain old=chains.get(p.getUniqueId());
             int hits=old!=null && old.target.equals(mob.getUniqueId()) && tick-old.at<40 ? old.hits+1 : 1;
@@ -214,6 +270,134 @@ public final class AstralMesaNuevos implements Listener {
         } else chains.remove(p.getUniqueId());
         int n=hand(p,"quiebra");
         if (n>0 && !(mob instanceof Player)) breaks.put(mob.getUniqueId(),new Break(n,tick+80));
+    }
+    NamespacedKey shadowKey(Player p) { return new NamespacedKey("astral","sombra_"+p.getUniqueId()); }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void firstHit(EntityDamageByEntityEvent e) {
+        if(!enabled() || e.getFinalDamage()<=0 || !(e.getEntity() instanceof LivingEntity mob)) return;
+        Entity source=e.getDamageSource().getCausingEntity();
+        if(source instanceof Player p && !mob.getPersistentDataContainer().has(shadowKey(p)))
+            mob.getPersistentDataContainer().set(shadowKey(p),PersistentDataType.BYTE,(byte)1);
+    }
+    void clearStun(LivingEntity mob) {
+        var jump=mob.getAttribute(Attribute.JUMP_STRENGTH);
+        if(jump!=null) jump.removeModifier(stunKey);
+    }
+    boolean behind(Player p, LivingEntity mob) {
+        var delta=p.getLocation().toVector().subtract(mob.getLocation().toVector()).setY(0);
+        return delta.lengthSquared()>1e-8 && mob.getLocation().getDirection().setY(0).dot(delta)<0;
+    }
+    boolean classSecondary() {
+        var other=Bukkit.getPluginManager().getPlugin("AstralClases");
+        if(other==null) return false;
+        try { return (boolean)other.getClass().getMethod("isInternalDamage").invoke(other); }
+        catch(ReflectiveOperationException ex) { return false; }
+    }
+    @EventHandler(priority=EventPriority.MONITOR)
+    public void killed(EntityDeathEvent e) {
+        Player p=e.getEntity().getKiller();
+        if(p==null || e.getEntity() instanceof Player || !enemy(e.getEntity(),p)) return;
+        int n=hand(p,"cosecha_almas");
+        if(n>0 && !harvest.containsKey(p.getUniqueId())) {
+            harvest.put(p.getUniqueId(),tick);heal(p,max(p)*n*.01,p.getUniqueId());
+        }
+    }
+    NamespacedKey shotKey(String name) { return new NamespacedKey("astral","encnuevos_"+name); }
+    /** Captura el arma al disparar; cambiarla en vuelo no cambia los efectos. */
+    public void snapshot(Player p, Projectile projectile, ItemStack item) {
+        var data=projectile.getPersistentDataContainer();
+        for(String key:List.of("francotirador","rebote","rebote_piedra","saqueo_astral"))
+            data.set(shotKey(key),PersistentDataType.INTEGER,level(item,key));
+        data.set(shotKey("x"),PersistentDataType.DOUBLE,p.getLocation().getX());
+        data.set(shotKey("y"),PersistentDataType.DOUBLE,p.getLocation().getY());
+        data.set(shotKey("z"),PersistentDataType.DOUBLE,p.getLocation().getZ());
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void bow(EntityShootBowEvent e) {
+        if(e.getEntity() instanceof Player p && e.getProjectile() instanceof AbstractArrow arrow) snapshot(p,arrow,e.getBow());
+    }
+    int shot(Projectile projectile,String key) {
+        return enabled()?projectile.getPersistentDataContainer().getOrDefault(shotKey(key),PersistentDataType.INTEGER,0):0;
+    }
+    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
+    public void sniper(EntityDamageByEntityEvent e) {
+        if(secondary || !(e.getDamager() instanceof AbstractArrow arrow) || !(arrow.getShooter() instanceof Player)) return;
+        int n=shot(arrow,"francotirador");
+        var data=arrow.getPersistentDataContainer();
+        if(n==0 || !data.has(shotKey("x"))) return;
+        var origin=new Location(arrow.getWorld(),data.get(shotKey("x"),PersistentDataType.DOUBLE),
+            data.get(shotKey("y"),PersistentDataType.DOUBLE),data.get(shotKey("z"),PersistentDataType.DOUBLE));
+        double steps=Math.min(3,Math.floor(origin.distance(e.getEntity().getLocation())/10));
+        e.setDamage(e.getDamage()*(1+.02*n*steps));
+    }
+    boolean enemy(LivingEntity mob,Player p) {
+        if(mob==p || mob.isInvulnerable() || mob instanceof ArmorStand || mob instanceof Villager || mob instanceof WanderingTrader) return false;
+        var tags=mob.getScoreboardTags();
+        if(tags.stream().anyMatch(t->t.equals("astral.pet") || t.startsWith("astral.pet.") || t.equals("astral.npc") || t.equals("astral.invocacion") || t.equals("astral.no_combat_xp") || t.equals("astral.mercader"))) return false;
+        if(mob instanceof Tameable tame && tame.getOwner()!=null) return false;
+        if(mob instanceof Player target) return p.getWorld().getName().toLowerCase(Locale.ROOT).matches(".*(arena|duel).*") && p.getWorld().getPVP() &&
+            target.getGameMode()!=GameMode.CREATIVE && target.getGameMode()!=GameMode.SPECTATOR;
+        return mob instanceof Enemy || mob.hasAI();
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void ricochet(EntityDamageByEntityEvent e) {
+        if(secondary || !enabled() || e.getFinalDamage()<=0 || !(e.getDamager() instanceof Projectile projectile) ||
+            !(projectile.getShooter() instanceof Player p) || !(e.getEntity() instanceof LivingEntity original)) return;
+        int stone=shot(projectile,"rebote_piedra"), arrow=shot(projectile,"rebote");
+        if(stone==0 && (arrow==0 || random.getAsDouble()>=(arrow==1?.15:.25))) return;
+        double radius=stone>0?4:5;
+        int count=stone>0?stone:1;
+        var center=original.getLocation();
+        var targets=original.getWorld().getNearbyLivingEntities(center,radius).stream()
+            .filter(m->m!=original && !m.isDead() && enemy(m,p) && m.getLocation().distanceSquared(center)<=radius*radius && original.hasLineOfSight(m))
+            .sorted(Comparator.comparingDouble(m->m.getLocation().distanceSquared(center))).limit(count).toList();
+        double amount=e.getDamage()*.5;
+        // Diferir hasta finalizar el golpe original. Fuente de proyectil: respeta protecciones/credito y no activa golpes de melee.
+        Bukkit.getScheduler().runTask(plugin,()->{
+            if(!enabled() || !p.isOnline()) return;
+            secondary=true;
+            projectile.addScoreboardTag("astral.encnuevos.rebote");
+            try {
+                for(var target:targets) if(!target.isDead() && target.isValid() && enemy(target,p)) {
+                    var source=org.bukkit.damage.DamageSource.builder(stone>0?org.bukkit.damage.DamageType.THROWN:org.bukkit.damage.DamageType.ARROW)
+                        .withCausingEntity(p).withDirectEntity(projectile).build();
+                    target.damage(amount,source);
+                }
+            } finally { projectile.removeScoreboardTag("astral.encnuevos.rebote");secondary=false; }
+        });
+    }
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true)
+    public void xp(XpGainEvent e) {
+        Player p=Bukkit.getPlayer(e.getUser().getUuid());
+        if(p==null || e.getAmount()<=0) return;
+        double bonus=level(p.getInventory().getChestplate(),"experto")*.02;
+        if(e.getSkill().getId().getKey().equals("foraging")) bonus+=hand(p,"lenador_veloz")*.05;
+        e.setAmount(e.getAmount()*(1+bonus));
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void fishing(PlayerFishEvent e) {
+        if(e.getState()==PlayerFishEvent.State.FISHING) {
+            ItemStack rod=e.getHand()==org.bukkit.inventory.EquipmentSlot.OFF_HAND?e.getPlayer().getInventory().getItemInOffHand():e.getPlayer().getInventory().getItemInMainHand();
+            e.getHook().getPersistentDataContainer().set(shotKey("pesca"),PersistentDataType.INTEGER,level(rod,"pescador_astral"));
+        }
+        if(e.getState()!=PlayerFishEvent.State.CAUGHT_FISH || !(e.getCaught() instanceof Item caught) || !enabled()) return;
+        int n=e.getHook().getPersistentDataContainer().getOrDefault(shotKey("pesca"),PersistentDataType.INTEGER,0);
+        if(random.getAsDouble()>=n*.02) return;
+        var progression=Bukkit.getPluginManager().getPlugin("AstralProgression");
+        if(progression==null) return;
+        try {
+            int t=0;
+            for(String skill:List.of("fighting","archery","sorcery")) t=Math.max(t,
+                (int)progression.getClass().getMethod("playerTier",Player.class,String.class).invoke(progression,e.getPlayer(),skill));
+            // Tabla de materiales existente por tier; no crear una economia de pesca paralela.
+            String[] materials={"","fragmento_cristal","cristal_arcano","cristal_refinado","netherita_reforzada","nucleo_astral",
+                "fragmento_ocaso","esquirla_eclipse","nucleo_supernova","esencia_vacio","corazon_fin"};
+            if(t<1 || t>=materials.length) return;
+            var table=Bukkit.getLootTable(NamespacedKey.fromString("astral:item/"+materials[t]));
+            if(table==null) return;
+            for(var item:table.populateLoot(new Random(),new org.bukkit.loot.LootContext.Builder(caught.getLocation()).killer(e.getPlayer()).build()))
+                caught.getWorld().dropItem(caught.getLocation(),item).setVelocity(caught.getVelocity());
+        } catch(ReflectiveOperationException ex) { plugin.getLogger().warning("No pude consultar el tier de Pesca."); }
     }
     boolean boss(LivingEntity mob) {
         if (mob.getScoreboardTags().contains("astral.sinestados") || mob instanceof Wither || mob instanceof EnderDragon || mob instanceof Warden || mob instanceof ElderGuardian) return true;
@@ -251,11 +435,16 @@ public final class AstralMesaNuevos implements Listener {
         p.sendActionBar(net.kyori.adventure.text.Component.text("¡Último Aliento te salvó! Recarga: 5 minutos."));
     }
     void close() {
+        for(var stun:stuns.values()) clearStun(stun.mob);
+        stuns.clear();
         for (Player p:Bukkit.getOnlinePlayers()) {
             modifier(p,Attribute.MAX_HEALTH,growth,0,AttributeModifier.Operation.MULTIPLY_SCALAR_1);
             modifier(p,Attribute.ENTITY_INTERACTION_RANGE,reach,0,AttributeModifier.Operation.ADD_NUMBER);
+            modifier(p,Attribute.MOVEMENT_SPEED,agility,0,AttributeModifier.Operation.MULTIPLY_SCALAR_1);
             p.removeScoreboardTag("astral.concentrado");
             p.removeScoreboardTag("astral.ejecutor");
+            p.removeScoreboardTag("astral.encnuevos");
+            for(int n=1;n<=3;n++) p.removeScoreboardTag("astral.saqueosec"+n);
             for(int n=1;n<=2;n++) p.removeScoreboardTag("astral.amplitud"+n);
             for(int n=1;n<=3;n++) p.removeScoreboardTag("astral.recup"+n);
             Shield shield=shields.remove(p.getUniqueId());
@@ -264,7 +453,7 @@ public final class AstralMesaNuevos implements Listener {
     }
     @EventHandler public void quit(org.bukkit.event.player.PlayerQuitEvent e) {
         UUID id=e.getPlayer().getUniqueId();
-        damaged.remove(id);chains.remove(id);renews.remove(id);
+        damaged.remove(id);chains.remove(id);bursts.remove(id);harvest.remove(id);renews.remove(id);
         Shield shield=shields.remove(id);
         if(shield!=null)clearShield(e.getPlayer(),shield);
     }

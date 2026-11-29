@@ -430,6 +430,17 @@ function astral_eco_gema(p: player) :: number:
 function astral_eco_valor(p: player, n: number) :: number:
     return floor({_n} * astral_eco_mult({_p}) * (1 + astral_eco_gema({_p}) / 100))
 
+function astral_eco_saqueo(p: player, n: number) :: number:
+    if {_p} has scoreboard tag "astral.encnuevos":
+        set {_nivel} to level of astral:saqueo_astral of {_p}'s tool
+        # Nudillos de secundaria: cuenta el mayor nivel entre las armas, nunca se suman.
+        loop 3 times:
+            set {_tag} to "astral.saqueosec%loop-number%"
+            if {_p} has scoreboard tag {_tag}:
+                set {_nivel} to max({_nivel}, loop-number)
+        return {_n} * (1 + min({_nivel}, 3) * 0.03)
+    return {_n}
+
 function astral_eco_dar(p: player, n: number):
     set {_v} to astral_eco_valor({_p}, {_n})
     set {-eco.ultimo::%uuid of {_p}%} to {_v}
@@ -440,6 +451,7 @@ function astral_eco_dar(p: player, n: number):
 # 24/11 (dueno): en mazmorras de party la plata de cada mob se reparte en partes iguales con los companeros
 # del mismo mundo (como la XP de AstralProgression). Mismo permiso: astral.xp.partysplit.
 function astral_eco_repartir(p: player, n: number):
+    set {_n} to astral_eco_saqueo({_p}, {_n})
     set {_l} to {-party.lider::%uuid of {_p}%}
     set {_solo} to true
     if {_l} is set:
@@ -549,7 +561,7 @@ on death:
     victim does not have scoreboard tag "ad.vanilla"
     victim does not have scoreboard tag "inf.mob"
     {-eco.tiermaz::%name of world of victim%} is not set
-    astral_eco_dar(attacker, astral_eco_vanilla(victim))
+    astral_eco_dar(attacker, astral_eco_saqueo(attacker, astral_eco_vanilla(victim)))
 
 # Mazmorra Infinita (24/11): sus mobs salen por comando (tag inf.mob) y pagan la mitad que los vanilla del Survival (26/11)
 # segun el tier elegido; el +25% de vida de cada subida en X+ tambien suma (con el mismo tope). Con party
