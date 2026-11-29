@@ -42,7 +42,7 @@ def run(java,base,runtime):
     shutil.copy2(ROOT/'datapack-src/mobs/bettermodel_config.yml',plugins/'BetterModel/config.yml')
     packs=server/'probe/datapacks';packs.mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/'build/AstralRPG-Items.zip',packs/'AstralRPG-Items.zip')
-    deps=[*server.joinpath('libraries').rglob('*.jar'),*server.joinpath('versions').rglob('*.jar'),plugins/'mythicmobs.jar',plugins/'bettermodel.jar']
+    deps=[*server.joinpath('libraries').rglob('*.jar'),*server.joinpath('versions').rglob('*.jar'),plugins/'mythicmobs.jar',plugins/'bettermodel.jar',plugins/'AstralDecor.jar']
     subprocess.run([str(java),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-classpath',os.pathsep.join(map(str,deps)),
                     '-d',str(work),str(ROOT/'datapack-src/test_runtime/MountProbe.java')],check=True)
     with zipfile.ZipFile(plugins/'MountProbe.jar','w') as z:

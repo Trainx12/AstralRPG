@@ -18,7 +18,7 @@ import org.bukkit.util.Vector;
 import io.lumine.mythic.bukkit.MythicBukkit;
 
 /** Monta nativa: un solo asiento, silla y propietario persistentes en el caballo. */
-final class AstralMounts implements Listener {
+public final class AstralMounts implements Listener {
     private final JavaPlugin plugin;
     private final Map<UUID,Integer> chillUntil=new HashMap<>();
     private final Map<UUID,Integer> clicks=new HashMap<>();
@@ -51,12 +51,12 @@ final class AstralMounts implements Listener {
        en el cliente el caballo no se puede conducir (el movimiento lo calcula el cliente) y la silla vanilla
        aparecia un momento sobre el caballo invisible. La silla real queda SIN dibujo (equippable sin modelo):
        cuenta como ensillado para el cliente y solo se ve la silla del modelo 3D. */
-    static ItemStack hiddenSaddle() {
+    public static ItemStack hiddenSaddle() {
         ItemStack saddle=new ItemStack(Material.SADDLE);var meta=saddle.getItemMeta();
         var equip=meta.getEquippable();equip.setSlot(EquipmentSlot.SADDLE);equip.setModel(null);meta.setEquippable(equip);
         saddle.setItemMeta(meta);return saddle;
     }
-    static boolean isHiddenSaddle(ItemStack item) {
+    public static boolean isHiddenSaddle(ItemStack item) {
         return item!=null && item.getType()==Material.SADDLE && item.hasItemMeta() && item.getItemMeta().hasEquippable() &&
             item.getItemMeta().getEquippable().getModel()==null;
     }
@@ -77,7 +77,7 @@ final class AstralMounts implements Listener {
             registry.refresh();
             // Reenviar el equipo ahora que BetterModel ya no lo vacia.
             if(e instanceof AbstractHorse h) {ItemStack s=h.getInventory().getSaddle();
-                if(s!=null && !s.getType().isAir()) {h.getInventory().setSaddle(null);Bukkit.getScheduler().runTask(plugin,()->{if(h.isValid())h.getInventory().setSaddle(hiddenSaddle());});}}
+                if(s!=null && !s.getType().isAir())for(Player viewer:h.getTrackedBy())viewer.sendEquipmentChange(h,EquipmentSlot.SADDLE,s);}
         }
     }
     @EventHandler(ignoreCancelled=true)

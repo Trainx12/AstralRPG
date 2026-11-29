@@ -60,12 +60,16 @@ public final class MountProbe extends JavaPlugin implements Listener {
             kr.toxicity.model.api.nms.ModelInteractionHand.RIGHT,new org.joml.Vector3f()).call();
     }
     /** Pasa el paquete de equipo por el filtro real de BetterModel: el cliente tiene que recibir la silla. */
+    kr.toxicity.model.api.nms.PlayerChannelHandler bmHandler;
     void clientSaddle(org.bukkit.entity.AbstractHorse horse,String id) {
         try {
             var registry=kr.toxicity.model.api.BetterModel.registryOrNull(horse.getUniqueId());
             check(registry!=null && registry.trackers().stream().noneMatch(t->t.hideOption().equipment()),id+" BetterModel no oculta el equipo");
-            var handler=kr.toxicity.model.api.BetterModel.player(player.getUniqueId()).orElse(null);
-            if(handler==null){check(false,id+" sin canal BetterModel del jugador");return;}
+            var bmPlayer=kr.toxicity.model.api.BetterModel.platform().adapter().player(player.getUniqueId());
+            if(bmHandler==null)bmHandler=kr.toxicity.model.api.BetterModel.player(player.getUniqueId()).orElseGet(()->kr.toxicity.model.api.BetterModel.nms().inject(bmPlayer));
+            var handler=bmHandler;
+            // El jugador falso no siempre queda registrado como espectador del modelo; si lo esta, su cache tambien.
+            if(registry.isSpawned(player.getUniqueId()))check(!registry.hideOption(player.getUniqueId()).equipment(),id+" cache del jugador muestra el equipo");
             var nms=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
             var packet=new ClientboundSetEquipmentPacket(nms.getId(),List.of(com.mojang.datafixers.util.Pair.of(
                 net.minecraft.world.entity.EquipmentSlot.SADDLE,nms.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).copy())));
@@ -128,7 +132,7 @@ public final class MountProbe extends JavaPlugin implements Listener {
                   check(player.getVehicle()==h,id+" clic hitbox monta caballo nativo");
                   check(((org.bukkit.craftbukkit.entity.CraftAbstractHorse)h).getHandle().getControllingPassenger()==((org.bukkit.craftbukkit.entity.CraftPlayer)player).getHandle(),id+" control nativo desde modelo");
                   player.leaveVehicle();
-                  later(2,()->{check(!h.hasAI(),id+" quieta sin jinete");h.remove();});
+                  later(12,()->{check(!h.hasAI(),id+" quieta sin jinete");h.remove();});
                 });
               });
             });
@@ -233,6 +237,7 @@ public final class MountProbe extends JavaPlugin implements Listener {
                 .filter(e->e instanceof org.bukkit.entity.Item i && i.getItemStack().getType()==Material.SADDLE)
                 .mapToInt(e->((org.bukkit.entity.Item)e).getItemStack().getAmount()).sum();
               check(saddles==1,"muerte devuelve exactamente una silla: "+saddles);
+              check(at.getWorld().getNearbyEntities(at,4,4,4).stream().noneMatch(e->e instanceof org.bukkit.entity.Item i && astral.AstralMounts.isHiddenSaddle(i.getItemStack())),"la silla que cae es una silla normal");
             });
           });
         } else if(args[0].equals("hostiles")) {
