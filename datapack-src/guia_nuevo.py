@@ -193,10 +193,11 @@ def receta(name, caption, resultado, ingredientes, info, back, nave=False, rid=N
     for n, (it, slot) in enumerate(zip(ingredientes, g.INGREDIENTS)):
         lines += g.yaml_item(f'material{n}', slot, it)
     tip = ['&7Sacas los materiales de tu inventario.', '&7Tenes que estar al lado de una', '&7Mesa de Herreria.']
+    if rid:
+        lines += g.forge_items(rid)
     for k, slot in enumerate(g.FORGE):
         if rid:
-            lines += g.yaml_item(f'forjar{k}', slot, dict(name='&6&lForjar', lore=tip, model='astral:viajes/blank'),
-                                 ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] trigger astral.forja set {rid}'])
+            pass
         else:
             lines += g.yaml_item(f'metodo{k}', slot, info if slot == 40 else dict(name=' ', model='astral:viajes/blank'))
     lines += g.nav_items({'back': [f'[openguimenu] {back}']}, name)

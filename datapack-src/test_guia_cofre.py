@@ -57,7 +57,9 @@ class GuiaCofreTest(unittest.TestCase):
         for name, menu in self.menus.items():
             if N.PUBLICO or name not in privados | {'guia_astral', 'g_atlas_seccion_materiales'}:
                 self.assertNotIn('open_requirement', menu, name)
-                for item in menu['items'].values():
+                for key_item, item in menu['items'].items():
+                    if key_item.endswith('_nuevo'):  # Forjar sin cerrar (oculto, guia_cofre.forge_items)
+                        continue
                     self.assertNotIn('view_requirement', item, name)
 
         for recipe in catalog()['recipes']:

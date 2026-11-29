@@ -18,7 +18,7 @@ items:
     - '&7Tajo en area: &a60%&7 del golpe a hasta &a8&7 mobs adelante'
     - '&7Cada baja te cura &a0,5%&7 de vida'
     - '&7Matar mobs reinicia el enfriamiento de hechizos'
-    - '&7Durabilidad: &f7.201'
+    - '&7Durabilidad: &f7.200'
     - '&7Tier: 8'
     - ''
     - '&cRequiere: Combate 54'
@@ -45,7 +45,7 @@ items:
     - '&7Tajo en area: &a60%&7 del golpe a hasta &a8&7 mobs adelante'
     - '&7Cada baja te cura &a0,5%&7 de vida'
     - '&7Matar mobs reinicia el enfriamiento de hechizos'
-    - '&7Durabilidad: &f7.201'
+    - '&7Durabilidad: &f7.200'
     - '&7Tier: 7'
     - ''
     - '&cRequiere: Combate 47'
@@ -119,6 +119,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 184'
+    priority: 2
+  'forjar0_nuevo':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 184'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10184'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'forjar1':
     material: PAPER
     slot: 40
@@ -137,6 +172,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 184'
+    priority: 2
+  'forjar1_nuevo':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 184'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10184'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'forjar2':
     material: PAPER
     slot: 41
@@ -155,6 +225,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 184'
+    priority: 2
+  'forjar2_nuevo':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 184'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10184'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'volver':
     material: PAPER
     slot: 45

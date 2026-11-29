@@ -894,6 +894,40 @@ def nav_items(nav, name=None):
     return lines
 
 
+# 29/11/2026 (dueno): forjar sin salir de la Guia. Clic izquierdo = forjar 1 (la ventana queda abierta),
+# clic derecho = forjar todo lo que alcance (trigger astral.forja set N+10000, build.py forge/todo).
+# Oculto: solo ByTrainx (requirements de guia_ampliacion) hasta FORJAR_GUIA_PUBLICO = True; los demas siguen
+# con el boton viejo (cierra y forja 1). El datapack tambien frena "forjar todo" con #pub astral.forjatodo.
+FORJAR_GUIA_PUBLICO = False
+FORJAR_TODO = 10000
+
+
+def forge_items(rid):
+    import yaml
+    from guia_ampliacion import requirements
+    tip = ['&7Sacas los materiales de tu inventario.', '&7Tenes que estar al lado de una', '&7Mesa de Herreria.']
+    nuevo = dict(name='&6&lForjar', model='astral:viajes/blank',
+                 lore=tip + ['', '&eClic izquierdo: &fforjar 1', '&eClic derecho: &fforjar todo lo que alcance',
+                             '&7La Guia queda abierta.'])
+    left = ['[sound] UI_BUTTON_CLICK', f'[player] trigger astral.forja set {rid}']
+    right = ['[sound] UI_BUTTON_CLICK', f'[player] trigger astral.forja set {int(rid) + FORJAR_TODO}']
+    req = ['    view_requirement:'] + ['      ' + x for x in yaml.safe_dump(
+        dict(requirements=requirements()), sort_keys=False).splitlines()]
+    lines = []
+    for k, slot in enumerate(FORGE):
+        if not FORJAR_GUIA_PUBLICO:
+            lines += yaml_item(f'forjar{k}', slot, dict(name='&6&lForjar', lore=tip, model='astral:viajes/blank'),
+                               ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] trigger astral.forja set {rid}'])
+            lines.append('    priority: 2')
+        lines += yaml_item(f'forjar{k}_nuevo', slot, nuevo)
+        lines += ['    left_click_commands:'] + [f'    - {q(x)}' for x in left]
+        lines += ['    right_click_commands:'] + [f'    - {q(x)}' for x in right]
+        lines.append('    priority: 1')
+        if not FORJAR_GUIA_PUBLICO:
+            lines += req
+    return lines
+
+
 def recipe_menu(name, caption, recipe, nav, cards):
     lines = [f"menu_title: {q(title(BG_CHARS['receta'], caption))}", 'size: 54', 'items:']
     out = stack_item(recipe['out'])
@@ -910,10 +944,14 @@ def recipe_menu(name, caption, recipe, nav, cards):
         it['name'] = f"&f{ing['count']}x " + re.sub(r'^(&(#[0-9a-fA-F]{6}|[0-9a-fk-or]))+', '', it['name'])
         slot = INGREDIENTS[n] if n < len(INGREDIENTS) else 42 + n - len(INGREDIENTS)
         lines += yaml_item(f'material{n}', slot, it)
-    tip = ['&7Sacas los materiales de tu inventario.', '&7Tenes que estar al lado de una', '&7Mesa de Herreria.']
-    for k, slot in enumerate(FORGE):
-        lines += yaml_item(f'forjar{k}', slot, dict(name='&6&lForjar', lore=tip, model='astral:viajes/blank'),
-                           ['[sound] UI_BUTTON_CLICK', '[close]'] + nav.get('forge', []))
+    rid = next((m.group(1) for c in nav.get('forge', []) for m in [re.search(r'astral\.forja set (\d+)', c)] if m), None)
+    if rid:
+        lines += forge_items(rid)
+    else:
+        tip = ['&7Sacas los materiales de tu inventario.', '&7Tenes que estar al lado de una', '&7Mesa de Herreria.']
+        for k, slot in enumerate(FORGE):
+            lines += yaml_item(f'forjar{k}', slot, dict(name='&6&lForjar', lore=tip, model='astral:viajes/blank'),
+                               ['[sound] UI_BUTTON_CLICK', '[close]'] + nav.get('forge', []))
     nav = {k: v for k, v in nav.items() if k != 'forge'}
     lines += yaml_item('volver', 45, dict(name='&eVolver', model=NAV_MODELS['back']),
                        ['[sound] UI_BUTTON_CLICK'] + volver_pagina(name, nav.get('back', [f'[openguimenu] {MENU}'])))

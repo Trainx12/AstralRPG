@@ -2269,16 +2269,22 @@ for idx, (out, n, ings, group) in enumerate(RECIPES, start=1):
     for _tier in (1, 5):
         if f'tier:{_tier},' in it['components']['minecraft:custom_data'] or f'tier:{_tier}}}' in it['components']['minecraft:custom_data'] or out == f'baston_{_tier}':
             lines.append(f"function {NS}:quest/event/forge{_tier}")
+    # Forjar todo (#fq=1): sin sonido ni mensaje por vuelta; forge/todo avisa una vez al final.
+    _q = "execute unless score #fq astral.tmp matches 1 run "
     lines += [
-        "playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 1 1",
-        "playsound minecraft:block.enchantment_table.use player @s ~ ~ ~ 0.8 1.4",
-        "particle minecraft:enchant ~ ~1 ~ 0.5 0.5 0.5 1 40",
-        "tellraw @s " + json.dumps([txt("Forjaste: ", "gray"), txt(it["name"] + (f" x{n}" if n > 1 else ""), it["color"])]),
+        f"data modify storage {NS}:tmp forge.nombre set value {json.dumps(it['name'])}",
+        f"data modify storage {NS}:tmp forge.color set value {json.dumps(it['color'])}",
+        f"data modify storage {NS}:tmp forge.n set value {n}",
+        _q + "playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 1 1",
+        _q + "playsound minecraft:block.enchantment_table.use player @s ~ ~ ~ 0.8 1.4",
+        _q + "particle minecraft:enchant ~ ~1 ~ 0.5 0.5 0.5 1 40",
+        _q + "tellraw @s " + json.dumps([txt("Forjaste: ", "gray"), txt(it["name"] + (f" x{n}" if n > 1 else ""), it["color"])]),
         "return 1",
     ]
     fn(f"forge/r/{idx}", lines)
 
 fn("forge/missing", [
+    "execute if score #fq astral.tmp matches 1 run return 0",
     "tellraw @s " + json.dumps([txt("Te falta: ", "red"),
                                 {"nbt": "forge.missing[]", "storage": f"{NS}:tmp", "separator": txt(", ", "red"),
                                  "color": "gold", "italic": False}]),
@@ -2291,12 +2297,44 @@ for dy in (0, -1, 1, -2, 2, -3, 3):
         for dz in range(-3, 4):
             near.append(f"execute if block ~{dx} ~{dy} ~{dz} minecraft:smithing_table run return 1")
 fn("forge/near", near + ["return 0"])
+# 29/11/2026 (dueno): "forjar todo" desde la Guia = trigger astral.forja set receta+10000 (clic derecho).
+# #pub astral.forjatodo: 1 = todos; si no, solo ByTrainx (los demas forjan 1).
 fn("forge/craft", [
+    "scoreboard players set #fq astral.tmp 0",
+    "scoreboard players set #ft astral.tmp 0",
+    "execute if score @s astral.forja matches 10000.. run scoreboard players set #ft astral.tmp 1",
+    "execute if score #ft astral.tmp matches 1 run scoreboard players remove @s astral.forja 10000",
+    "execute if score #ft astral.tmp matches 1 unless score #pub astral.forjatodo matches 1 unless entity @s[name=ByTrainx] "
+    "run scoreboard players set #ft astral.tmp 0",
     f"execute store result storage {NS}:tmp forge.id int 1 run scoreboard players get @s astral.forja",
     "scoreboard players reset @s astral.forja",
     f"execute unless function {NS}:forge/near run return run tellraw @s " + json.dumps(
         [txt("Tenes que estar al lado de una ", "red"), txt("Mesa de Herreria", "gold"), txt(" para forjar.", "red")]),
+    f"execute if score #ft astral.tmp matches 1 run return run function {NS}:forge/todo",
     f"function {NS}:forge/dispatch with storage {NS}:tmp forge",
+])
+fn("forge/todo", [
+    "scoreboard players set #fc astral.tmp 0",
+    "scoreboard players set #fq astral.tmp 1",
+    f"function {NS}:forge/todo_paso with storage {NS}:tmp forge",
+    "scoreboard players set #fq astral.tmp 0",
+    # No alcanzo para ninguna: forjar 1 normal muestra "Te falta: ..."
+    f"execute if score #fc astral.tmp matches 0 run return run function {NS}:forge/dispatch with storage {NS}:tmp forge",
+    f"execute store result score #fn astral.tmp run data get storage {NS}:tmp forge.n",
+    "scoreboard players operation #fn astral.tmp *= #fc astral.tmp",
+    "playsound minecraft:block.smithing_table.use player @s ~ ~ ~ 1 1",
+    "playsound minecraft:block.enchantment_table.use player @s ~ ~ ~ 0.8 1.4",
+    "particle minecraft:enchant ~ ~1 ~ 0.5 0.5 0.5 1 40",
+    "tellraw @s " + json.dumps([txt("Forjaste: ", "gray"),
+                                {"nbt": "forge.nombre", "storage": f"{NS}:tmp", "color": "gold", "italic": False},
+                                txt(" x", "gold"), {"score": {"name": "#fn", "objective": "astral.tmp"}, "color": "gold"},
+                                txt(" (todo lo que alcanzaba)", "gray")]),
+    "return 1",
+])
+fn("forge/todo_paso", [
+    f"$execute store result score #fok astral.tmp run function {NS}:forge/r/$(id)",
+    "execute if score #fok astral.tmp matches 1 run scoreboard players add #fc astral.tmp 1",
+    f"execute if score #fok astral.tmp matches 1 if score #fc astral.tmp matches ..63 run function {NS}:forge/todo_paso with storage {NS}:tmp forge",
 ])
 fn("forge/dispatch", [f"$function {NS}:forge/r/$(id)"])
 
@@ -3018,6 +3056,7 @@ load.append("scoreboard objectives add astraldef dummy")
 load.append("scoreboard objectives add astral.protdef dummy")
 load.append("execute unless score #pub astral.protdef matches -1..1 run scoreboard players set #pub astral.protdef 0")
 load.append("scoreboard objectives add astral.filo dummy")
+load.append("scoreboard objectives add astral.forjatodo dummy")
 load.append("execute unless score #pub astral.filo matches -1..1 run scoreboard players set #pub astral.filo 0")
 load.append("scoreboard objectives add astral.vandef dummy")
 load.append("scoreboard objectives add astral.vanp dummy")

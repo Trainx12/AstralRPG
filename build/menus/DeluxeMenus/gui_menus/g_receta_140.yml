@@ -16,7 +16,7 @@ items:
     - '&a40%&7 de curarte al golpear (Regeneración III, &a2&7 s).'
     - '&#5555FFFuria II'
     - '&a+5%&7 de daño por cada &a10%&7 de vida perdida (hasta &a+45%&7).'
-    - '&7Durabilidad: &f7.201'
+    - '&7Durabilidad: &f7.200'
     - '&7Tier: 5'
     - ''
     - '&cRequiere: Combate 34'
@@ -42,7 +42,7 @@ items:
     - '&a30%&7 de curarte al golpear (Regeneración III, &a2&7 s).'
     - ''
     - '&7Inmune al empuje mientras la empunas'
-    - '&7Durabilidad: &f7.201'
+    - '&7Durabilidad: &f7.200'
     - '&7Tier: 4'
     - ''
     - '&cRequiere: Combate 28'
@@ -102,6 +102,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 140'
+    priority: 2
+  'forjar0_nuevo':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 140'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10140'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'forjar1':
     material: PAPER
     slot: 40
@@ -120,6 +155,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 140'
+    priority: 2
+  'forjar1_nuevo':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 140'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10140'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'forjar2':
     material: PAPER
     slot: 41
@@ -138,6 +208,41 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] trigger astral.forja set 140'
+    priority: 2
+  'forjar2_nuevo':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lForjar'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Sacas los materiales de tu inventario.'
+    - '&7Tenes que estar al lado de una'
+    - '&7Mesa de Herreria.'
+    - ''
+    - '&eClic izquierdo: &fforjar 1'
+    - '&eClic derecho: &fforjar todo lo que alcance'
+    - '&7La Guia queda abierta.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 140'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[player] trigger astral.forja set 10140'
+    priority: 1
+    view_requirement:
+      requirements:
+        prueba:
+          type: has permission
+          permission: astral.guia.ampliacion
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: ByTrainx
   'volver':
     material: PAPER
     slot: 45
