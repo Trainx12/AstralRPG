@@ -64,7 +64,11 @@ def definitions():
         'AIGoalSelectors':['clear','meleeattack','lookatplayers','randomstroll'],'AITargetSelectors':['clear'],
         'Skills':['addtag{tag=astral.mercader} @self ~onSpawn','addtag{tag=astral.seen} @self ~onSpawn',
             'model{m=astral_goblin} @self ~onSpawn','model{m=astral_goblin} @self ~onLoad',
-            'remove @self ~onTimer:6000']}
+            # 29/11: ~onTimer usa el reloj GLOBAL de MythicMobs (se iba entre 0 y 5 min). AstralMerchant ya lo saca a
+            # los 5 min; esto es solo respaldo: cuenta sus propios segundos y se va a los 6 min.
+            'setvariable{var=caster.gob_seg;value=0;type=INTEGER} @self ~onSpawn',
+            'variableadd{var=caster.gob_seg;amount=1} @self ~onTimer:20',
+            'remove @self ~onTimer:20 ?variableinrange{var=caster.gob_seg;value=>359}']}
     return mobs,skills
 
 

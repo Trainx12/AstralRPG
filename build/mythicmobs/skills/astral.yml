@@ -494,6 +494,13 @@ AST_AFIJO_astral_cara_elite_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&5Cara del Abismo &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_cangrejo_elite:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_cangrejo_elite_vamp,AST_AFIJO_astral_cangrejo_elite_expl,AST_AFIJO_astral_cangrejo_elite_blind,AST_AFIJO_astral_cangrejo_elite_veloz,AST_AFIJO_astral_cangrejo_elite_invoc,AST_AFIJO_astral_cangrejo_elite_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_cangrejo_elite_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_cangrejo_elite_vamp,AST_AFIJO_astral_cangrejo_elite_expl,AST_AFIJO_astral_cangrejo_elite_blind,AST_AFIJO_astral_cangrejo_elite_veloz,AST_AFIJO_astral_cangrejo_elite_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_cangrejo_elite_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -512,10 +519,21 @@ AST_AFIJO_astral_cangrejo_elite_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&9Cangrejo Abisal &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_cangrejo_elite_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&9Cangrejo Abisal &5Invocador"} @self'
 AST_AFIJO_astral_cangrejo_elite_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&9Cangrejo Abisal &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_momia_ancestral:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_momia_ancestral_vamp,AST_AFIJO_astral_momia_ancestral_expl,AST_AFIJO_astral_momia_ancestral_blind,AST_AFIJO_astral_momia_ancestral_veloz,AST_AFIJO_astral_momia_ancestral_invoc,AST_AFIJO_astral_momia_ancestral_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_momia_ancestral_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_momia_ancestral_vamp,AST_AFIJO_astral_momia_ancestral_expl,AST_AFIJO_astral_momia_ancestral_blind,AST_AFIJO_astral_momia_ancestral_veloz,AST_AFIJO_astral_momia_ancestral_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_momia_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -534,10 +552,21 @@ AST_AFIJO_astral_momia_ancestral_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&6&lFarao Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_momia_ancestral_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&6&lFarao Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_momia_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&6&lFarao Ancestral &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_yeti_ancestral:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_yeti_ancestral_vamp,AST_AFIJO_astral_yeti_ancestral_expl,AST_AFIJO_astral_yeti_ancestral_blind,AST_AFIJO_astral_yeti_ancestral_veloz,AST_AFIJO_astral_yeti_ancestral_invoc,AST_AFIJO_astral_yeti_ancestral_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_yeti_ancestral_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_yeti_ancestral_vamp,AST_AFIJO_astral_yeti_ancestral_expl,AST_AFIJO_astral_yeti_ancestral_blind,AST_AFIJO_astral_yeti_ancestral_veloz,AST_AFIJO_astral_yeti_ancestral_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_yeti_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -556,10 +585,21 @@ AST_AFIJO_astral_yeti_ancestral_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&b&lYeti Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_yeti_ancestral_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&b&lYeti Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_yeti_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&b&lYeti Ancestral &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_golem_forja_ancestral:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_golem_forja_ancestral_vamp,AST_AFIJO_astral_golem_forja_ancestral_expl,AST_AFIJO_astral_golem_forja_ancestral_blind,AST_AFIJO_astral_golem_forja_ancestral_veloz,AST_AFIJO_astral_golem_forja_ancestral_invoc,AST_AFIJO_astral_golem_forja_ancestral_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_golem_forja_ancestral_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_golem_forja_ancestral_vamp,AST_AFIJO_astral_golem_forja_ancestral_expl,AST_AFIJO_astral_golem_forja_ancestral_blind,AST_AFIJO_astral_golem_forja_ancestral_veloz,AST_AFIJO_astral_golem_forja_ancestral_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_golem_forja_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -578,10 +618,21 @@ AST_AFIJO_astral_golem_forja_ancestral_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&4&lColoso de la Forja Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_golem_forja_ancestral_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&4&lColoso de la Forja Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_golem_forja_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&4&lColoso de la Forja Ancestral &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_cangrejo_ancestral:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_cangrejo_ancestral_vamp,AST_AFIJO_astral_cangrejo_ancestral_expl,AST_AFIJO_astral_cangrejo_ancestral_blind,AST_AFIJO_astral_cangrejo_ancestral_veloz,AST_AFIJO_astral_cangrejo_ancestral_invoc,AST_AFIJO_astral_cangrejo_ancestral_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_cangrejo_ancestral_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_cangrejo_ancestral_vamp,AST_AFIJO_astral_cangrejo_ancestral_expl,AST_AFIJO_astral_cangrejo_ancestral_blind,AST_AFIJO_astral_cangrejo_ancestral_veloz,AST_AFIJO_astral_cangrejo_ancestral_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_cangrejo_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -600,10 +651,21 @@ AST_AFIJO_astral_cangrejo_ancestral_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&d&lCangrejo Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_cangrejo_ancestral_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&d&lCangrejo Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_cangrejo_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
   - 'setname{name="&d&lCangrejo Ancestral &8Maldito"} @self'
+AST_AFIJO_ELEGIR_astral_chaman_ancestral:
+  Skills:
+  - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self'
+  - 'randomskill{skills=AST_AFIJO_astral_chaman_ancestral_vamp,AST_AFIJO_astral_chaman_ancestral_expl,AST_AFIJO_astral_chaman_ancestral_blind,AST_AFIJO_astral_chaman_ancestral_veloz,AST_AFIJO_astral_chaman_ancestral_invoc,AST_AFIJO_astral_chaman_ancestral_mald} @self ?hastag{tag=astral.mini_ok}'
+  - 'skill{s=AST_AFIJO_astral_chaman_ancestral_invoc} @self ?!hastag{tag=astral.mini_ok} ?hastag{tag=astral.mini_dueno}'
+  - 'randomskill{skills=AST_AFIJO_astral_chaman_ancestral_vamp,AST_AFIJO_astral_chaman_ancestral_expl,AST_AFIJO_astral_chaman_ancestral_blind,AST_AFIJO_astral_chaman_ancestral_veloz,AST_AFIJO_astral_chaman_ancestral_mald} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}'
 AST_AFIJO_astral_chaman_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
@@ -622,6 +684,10 @@ AST_AFIJO_astral_chaman_ancestral_veloz:
   - addtag{tag=astral.af_veloz} @self
   - 'setname{name="&2&lGran Chaman Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
+AST_AFIJO_astral_chaman_ancestral_invoc:
+  Skills:
+  - addtag{tag=astral.af_invoc} @self
+  - 'setname{name="&2&lGran Chaman Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_chaman_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
@@ -645,10 +711,12 @@ AST_MODEL_astral_momia_ancestral_mundo:
 AST_ANCESTRAL_SEVA_astral_momia:
   Skills:
   - 'message{m="&7&6&lFarao Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_momia_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_momia:
   Skills:
   - 'message{m="&7&6&lFarao Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_momia_mini}
   - remove @self
 AST_MODEL_astral_yeti_ancestral:
   Skills:
@@ -669,10 +737,12 @@ AST_MODEL_astral_yeti_ancestral_mundo:
 AST_ANCESTRAL_SEVA_astral_yeti:
   Skills:
   - 'message{m="&7&b&lYeti Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_yeti_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_yeti:
   Skills:
   - 'message{m="&7&b&lYeti Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_yeti_mini}
   - remove @self
 AST_MODEL_astral_golem_forja_ancestral:
   Skills:
@@ -693,10 +763,12 @@ AST_MODEL_astral_golem_forja_ancestral_mundo:
 AST_ANCESTRAL_SEVA_astral_golem_forja:
   Skills:
   - 'message{m="&7&4&lColoso de la Forja Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_golem_forja_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_golem_forja:
   Skills:
   - 'message{m="&7&4&lColoso de la Forja Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_golem_forja_mini}
   - remove @self
 AST_MODEL_astral_cangrejo_ancestral:
   Skills:
@@ -717,10 +789,12 @@ AST_MODEL_astral_cangrejo_ancestral_mundo:
 AST_ANCESTRAL_SEVA_astral_cangrejo:
   Skills:
   - 'message{m="&7&d&lCangrejo Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_cangrejo_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_cangrejo:
   Skills:
   - 'message{m="&7&d&lCangrejo Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_cangrejo_mini}
   - remove @self
 AST_MODEL_astral_chaman_ancestral:
   Skills:
@@ -741,11 +815,73 @@ AST_MODEL_astral_chaman_ancestral_mundo:
 AST_ANCESTRAL_SEVA_astral_chaman:
   Skills:
   - 'message{m="&7&2&lGran Chaman Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_chaman_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_chaman:
   Skills:
   - 'message{m="&7&2&lGran Chaman Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - remove @MobsInRadius{r=48;types=astral_chaman_mini}
   - remove @self
+AST_MINI_astral_momia:
+  Skills:
+  - 'command{c="execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_astral_momia,distance=..24]"} @self'
+  - summon{type=astral_momia_mini;amount=1;radius=3} @self ?score{o=astral.mini;v=0to3}
+AST_MODEL_astral_momia_mini:
+  Skills:
+  - addtag{tag=astral.seen} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.012385"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.607431"} @self
+  - model{m=astral_momia;s=0.963} @self
+  - delay 2
+  - tint{c=FFD24A} @self
+AST_MINI_astral_yeti:
+  Skills:
+  - 'command{c="execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_astral_yeti,distance=..24]"} @self'
+  - summon{type=astral_yeti_mini;amount=1;radius=3} @self ?score{o=astral.mini;v=0to3}
+AST_MODEL_astral_yeti_mini:
+  Skills:
+  - addtag{tag=astral.seen} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.952955"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_yeti;s=0.599} @self
+  - delay 2
+  - tint{c=9FE8FF} @self
+AST_MINI_astral_golem_forja:
+  Skills:
+  - 'command{c="execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_astral_golem_forja,distance=..24]"} @self'
+  - summon{type=astral_golem_forja_mini;amount=1;radius=3} @self ?score{o=astral.mini;v=0to3}
+AST_MODEL_astral_golem_forja_mini:
+  Skills:
+  - addtag{tag=astral.seen} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.859847"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_golem_forja;s=0.673} @self
+  - delay 2
+  - tint{c=FF6A2A} @self
+AST_MINI_astral_cangrejo:
+  Skills:
+  - 'command{c="execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_astral_cangrejo,distance=..24]"} @self'
+  - summon{type=astral_cangrejo_mini;amount=1;radius=3} @self ?score{o=astral.mini;v=0to3}
+AST_MODEL_astral_cangrejo_mini:
+  Skills:
+  - addtag{tag=astral.seen} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.489403"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.893642"} @self
+  - model{m=astral_cangrejo;s=0.949} @self
+  - delay 2
+  - tint{c=FF9AD0} @self
+AST_MINI_astral_chaman:
+  Skills:
+  - 'command{c="execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_astral_chaman,distance=..24]"} @self'
+  - summon{type=astral_chaman_mini;amount=1;radius=3} @self ?score{o=astral.mini;v=0to3}
+AST_MODEL_astral_chaman_mini:
+  Skills:
+  - addtag{tag=astral.seen} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.011603"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.606962"} @self
+  - model{m=astral_chaman;s=0.734} @self
+  - delay 2
+  - tint{c=7CFF6A} @self
 AST_MODEL_astral_espantapajaros_elite:
   Skills:
   - addtag{tag=astral.seen} @self

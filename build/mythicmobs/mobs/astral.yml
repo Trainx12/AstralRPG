@@ -1,5 +1,160 @@
 # Criaturas de AstralRPG (generado por datapack-src/mobs/mythic.py)
 
+astral_momia_mini:
+  Type: HUSK
+  Display: '&eMini Momia'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.33
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Drops: []
+  Skills:
+  - skill{s=AST_MODEL_astral_momia_mini} @self ~onSpawn
+  - addtag{tag=astral.mini_astral_momia} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_momia_mini} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn
+  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - skill{s=AST_MUERTE} @self ~onDeath
+
+astral_yeti_mini:
+  Type: RAVAGER
+  Display: '&bMini Yeti'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.33
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Drops: []
+  Skills:
+  - skill{s=AST_MODEL_astral_yeti_mini} @self ~onSpawn
+  - addtag{tag=astral.mini_astral_yeti} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_yeti_mini} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn
+  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - skill{s=AST_MUERTE} @self ~onDeath
+
+astral_golem_forja_mini:
+  Type: IRON_GOLEM
+  Display: '&cMini Golem'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.33
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Drops: []
+  Skills:
+  - skill{s=AST_MODEL_astral_golem_forja_mini} @self ~onSpawn
+  - addtag{tag=astral.mini_astral_golem_forja} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_golem_forja_mini} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn
+  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - skill{s=AST_MUERTE} @self ~onDeath
+
+astral_cangrejo_mini:
+  Type: ZOGLIN
+  Display: '&dMini Cangrejo'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.33
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Drops: []
+  Skills:
+  - skill{s=AST_MODEL_astral_cangrejo_mini} @self ~onSpawn
+  - addtag{tag=astral.mini_astral_cangrejo} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_cangrejo_mini} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn
+  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - skill{s=AST_MUERTE} @self ~onDeath
+
+astral_chaman_mini:
+  Type: EVOKER
+  Display: '&2Mini Chaman'
+  Health: 30
+  Damage: 4
+  Options:
+    PreventOtherDrops: true
+    Silent: true
+    PreventSunburn: true
+    Despawn: true
+    PreventRandomEquipment: true
+    MovementSpeed: 0.33
+  AIGoalSelectors:
+  - clear
+  - meleeattack
+  - randomstroll
+  - lookatplayers
+  AITargetSelectors:
+  - clear
+  - attacker
+  - players
+  Drops: []
+  Skills:
+  - skill{s=AST_MODEL_astral_chaman_mini} @self ~onSpawn
+  - addtag{tag=astral.mini_astral_chaman} @self ~onSpawn
+  - skill{s=AST_MODEL_astral_chaman_mini} @self ~onLoad
+  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn
+  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - skill{s=AST_MUERTE} @self ~onDeath
+
 astral_mapache:
   Type: ZOMBIE
   Display: '&6Mapache Rabioso'
@@ -1044,7 +1199,7 @@ astral_cangrejo_elite:
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
   - 'message{m="&b&lNuevo fragmento: &fFragmento de la Marea&7. Quedo guardado en &f/fragmentos&7."} @trigger ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}'
   - command{c="lp user <trigger.name> permission set astral.fragmento.marea true"} @self ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}
-  - randomskill{skills=AST_AFIJO_astral_cangrejo_elite_vamp,AST_AFIJO_astral_cangrejo_elite_expl,AST_AFIJO_astral_cangrejo_elite_blind,AST_AFIJO_astral_cangrejo_elite_veloz,AST_AFIJO_astral_cangrejo_elite_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_elite} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1052,8 +1207,10 @@ astral_cangrejo_elite:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_cangrejo} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_cangrejo_mini} ~onDeath
   - skill{s=AST_PLATA_ELITE} @self ~onDeath ?~isplayer
 
 astral_momia_ancestral:
@@ -1139,7 +1296,9 @@ astral_momia_ancestral:
   - sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
-  - skill{s=AST_ANCESTRAL_SEVA_astral_momia} @self ~onTimer:12000
+  - setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20
+  - skill{s=AST_ANCESTRAL_SEVA_astral_momia} @self ~onTimer:20 ?variableinrange{var=caster.anc_seg;value=>599}
   - skill{s=AST_ANCESTRAL_FUERA_astral_momia} @self ~onTimer:20 ?hastag{tag=astral.ancestral.fuera}
   - skill{s=AST_ANCESTRAL_FUERA_astral_momia} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &6&lFarao Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
@@ -1158,7 +1317,7 @@ astral_momia_ancestral:
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_momia_3_cura} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
-  - randomskill{skills=AST_AFIJO_astral_momia_ancestral_vamp,AST_AFIJO_astral_momia_ancestral_expl,AST_AFIJO_astral_momia_ancestral_blind,AST_AFIJO_astral_momia_ancestral_veloz,AST_AFIJO_astral_momia_ancestral_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_momia_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1166,8 +1325,10 @@ astral_momia_ancestral:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_momia} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_momia_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_yeti_ancestral:
@@ -1254,7 +1415,9 @@ astral_yeti_ancestral:
   - sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
-  - skill{s=AST_ANCESTRAL_SEVA_astral_yeti} @self ~onTimer:12000
+  - setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20
+  - skill{s=AST_ANCESTRAL_SEVA_astral_yeti} @self ~onTimer:20 ?variableinrange{var=caster.anc_seg;value=>599}
   - skill{s=AST_ANCESTRAL_FUERA_astral_yeti} @self ~onTimer:20 ?hastag{tag=astral.ancestral.fuera}
   - skill{s=AST_ANCESTRAL_FUERA_astral_yeti} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &b&lYeti Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
@@ -1273,7 +1436,7 @@ astral_yeti_ancestral:
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_yeti_3_frio} @self ~onTimer:80 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
-  - randomskill{skills=AST_AFIJO_astral_yeti_ancestral_vamp,AST_AFIJO_astral_yeti_ancestral_expl,AST_AFIJO_astral_yeti_ancestral_blind,AST_AFIJO_astral_yeti_ancestral_veloz,AST_AFIJO_astral_yeti_ancestral_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_yeti_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1281,8 +1444,10 @@ astral_yeti_ancestral:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_yeti} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_yeti_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_golem_forja_ancestral:
@@ -1370,7 +1535,9 @@ astral_golem_forja_ancestral:
   - sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
-  - skill{s=AST_ANCESTRAL_SEVA_astral_golem_forja} @self ~onTimer:12000
+  - setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20
+  - skill{s=AST_ANCESTRAL_SEVA_astral_golem_forja} @self ~onTimer:20 ?variableinrange{var=caster.anc_seg;value=>599}
   - skill{s=AST_ANCESTRAL_FUERA_astral_golem_forja} @self ~onTimer:20 ?hastag{tag=astral.ancestral.fuera}
   - skill{s=AST_ANCESTRAL_FUERA_astral_golem_forja} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &4&lColoso de la Forja Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
@@ -1389,7 +1556,7 @@ astral_golem_forja_ancestral:
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_golem_forja_3_empuje} @self ~onTimer:140 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
-  - randomskill{skills=AST_AFIJO_astral_golem_forja_ancestral_vamp,AST_AFIJO_astral_golem_forja_ancestral_expl,AST_AFIJO_astral_golem_forja_ancestral_blind,AST_AFIJO_astral_golem_forja_ancestral_veloz,AST_AFIJO_astral_golem_forja_ancestral_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_golem_forja_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1397,8 +1564,10 @@ astral_golem_forja_ancestral:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_golem_forja} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_golem_forja_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_cangrejo_ancestral:
@@ -1480,7 +1649,9 @@ astral_cangrejo_ancestral:
   - sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
-  - skill{s=AST_ANCESTRAL_SEVA_astral_cangrejo} @self ~onTimer:12000
+  - setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20
+  - skill{s=AST_ANCESTRAL_SEVA_astral_cangrejo} @self ~onTimer:20 ?variableinrange{var=caster.anc_seg;value=>599}
   - skill{s=AST_ANCESTRAL_FUERA_astral_cangrejo} @self ~onTimer:20 ?hastag{tag=astral.ancestral.fuera}
   - skill{s=AST_ANCESTRAL_FUERA_astral_cangrejo} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &d&lCangrejo Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
@@ -1500,7 +1671,7 @@ astral_cangrejo_ancestral:
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
-  - randomskill{skills=AST_AFIJO_astral_cangrejo_ancestral_vamp,AST_AFIJO_astral_cangrejo_ancestral_expl,AST_AFIJO_astral_cangrejo_ancestral_blind,AST_AFIJO_astral_cangrejo_ancestral_veloz,AST_AFIJO_astral_cangrejo_ancestral_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1508,8 +1679,10 @@ astral_cangrejo_ancestral:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_cangrejo} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_cangrejo_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_chaman_ancestral:
@@ -1597,7 +1770,9 @@ astral_chaman_ancestral:
   - sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn
   - potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200
-  - skill{s=AST_ANCESTRAL_SEVA_astral_chaman} @self ~onTimer:12000
+  - setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20
+  - skill{s=AST_ANCESTRAL_SEVA_astral_chaman} @self ~onTimer:20 ?variableinrange{var=caster.anc_seg;value=>599}
   - skill{s=AST_ANCESTRAL_FUERA_astral_chaman} @self ~onTimer:20 ?hastag{tag=astral.ancestral.fuera}
   - skill{s=AST_ANCESTRAL_FUERA_astral_chaman} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &2&lGran Chaman Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
@@ -1615,7 +1790,7 @@ astral_chaman_ancestral:
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
-  - randomskill{skills=AST_AFIJO_astral_chaman_ancestral_vamp,AST_AFIJO_astral_chaman_ancestral_expl,AST_AFIJO_astral_chaman_ancestral_blind,AST_AFIJO_astral_chaman_ancestral_veloz,AST_AFIJO_astral_chaman_ancestral_mald} @self ~onSpawn
+  - skill{s=AST_AFIJO_ELEGIR_astral_chaman_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1623,8 +1798,10 @@ astral_chaman_ancestral:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
+  - skill{s=AST_MINI_astral_chaman} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
+  - remove @MobsInRadius{r=48;types=astral_chaman_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_npc_expediciones:

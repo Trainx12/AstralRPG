@@ -376,4 +376,6 @@ astral_goblin_vendedor:
   - addtag{tag=astral.seen} @self ~onSpawn
   - model{m=astral_goblin} @self ~onSpawn
   - model{m=astral_goblin} @self ~onLoad
-  - remove @self ~onTimer:6000
+  - setvariable{var=caster.gob_seg;value=0;type=INTEGER} @self ~onSpawn
+  - variableadd{var=caster.gob_seg;amount=1} @self ~onTimer:20
+  - remove @self ~onTimer:20 ?variableinrange{var=caster.gob_seg;value=>359}

@@ -199,7 +199,11 @@ def ancestral_def(mid):
         "- sound{s=entity.ender_dragon.growl;v=0.5} @PlayersOnServer ~onSpawn",
         "- potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onSpawn",
         "- potion{type=RESISTANCE;duration=240;level=0;hasParticles=false} @self ~onTimer:200",
-        f"- skill{{s=AST_ANCESTRAL_SEVA_{mid}}} @self ~onTimer:{ANCESTRAL_MINUTOS * 1200}",
+        # 29/11: ~onTimer cuenta con el reloj GLOBAL de MythicMobs (no desde que aparece): onTimer:12000 lo
+        # sacaba en cualquier momento entre 0 y 10 min (Cangrejo 22:11 se fue en <5 min). Ahora cuenta sus segundos.
+        "- setvariable{var=caster.anc_seg;value=0;type=INTEGER} @self ~onSpawn",
+        "- variableadd{var=caster.anc_seg;amount=1} @self ~onTimer:20",
+        f"- skill{{s=AST_ANCESTRAL_SEVA_{mid}}} @self ~onTimer:20 ?variableinrange{{var=caster.anc_seg;value=>{ANCESTRAL_MINUTOS * 60 - 1}}}",
         # Evento cada X horas (ancestral_evento.py): si el jugador elegido se aleja o cambia de mundo,
         # el Skript le pone esta etiqueta y el jefe se va (sin premios).
         f"- skill{{s=AST_ANCESTRAL_FUERA_{mid}}} @self ~onTimer:20 ?hastag{{tag=astral.ancestral.fuera}}",
@@ -284,8 +288,90 @@ AFIJOS = {
 
 
 def afijos_de(mid):
-    """El Invocador llama a la version normal del mob; los jefes no invocan copias de si mismos."""
-    return [a for a in AFIJOS if not (a == "invoc" and MOBS[mid]["kind"] == "jefe")]
+    """El Invocador llama a la version normal del mob; en los jefes llama a sus MINI copias (ver MINIS)."""
+    return [a for a in AFIJOS if not (a == "invoc" and MOBS[mid]["kind"] == "jefe" and mid not in MINIS)]
+
+
+# 29/11 (dueno): el Invocador de los jefes (ancestrales y Cangrejo Abisal) llama mini versiones de si mismo:
+# ~2 bloques de alto, vida y dano de un mob comun de su tier (no de jefe), sin premios. Como mucho MINI_TOPE
+# vivas cerca. Oculto: solo sale cerca de ByTrainx (y ahi siempre) hasta `scoreboard players set #pub astral.mini 1`.
+MINI_ALTO = 2.0
+MINI_TOPE = 4
+MINI_VIDA = 30
+MINIS = {
+    "astral_momia": "&eMini Momia",
+    "astral_yeti": "&bMini Yeti",
+    "astral_golem_forja": "&cMini Golem",
+    "astral_cangrejo": "&dMini Cangrejo",
+    "astral_chaman": "&2Mini Chaman",
+}
+
+
+def escala_mini(mid):
+    """Escala del modelo para que lo que SE VE mida MINI_ALTO (alto visible ~ s^2)."""
+    import math
+    from mobs.tamanos import visible_height
+    t = MOBS[mid]["type"]
+    n = round(math.sqrt(MINI_ALTO / visible_height(mid, 1.0, t)), 3)
+    while visible_height(mid, n, t) > MINI_ALTO:
+        n = round(n - 0.001, 3)
+    return n
+
+
+def mini_invoc(base):
+    """Skills del afijo Invocador para un jefe: llama a su mini (con tope), en lugar de a una copia entera."""
+    return [f"skill{{s=AST_MINI_{base}}} @self ~onTimer:300 ?playerwithin{{d=12}} 0.5"]
+
+
+def mini_metaskill(base):
+    """Cuenta las minis cerca con su etiqueta (mobsinradius{m=<mob propio>} da error de configuracion) y llama una."""
+    return [f"AST_MINI_{base}:", "  Skills:",
+            f"  - 'command{{c=\"execute as <caster.uuid> at @s store result score @s astral.mini if entity @e[tag=astral.mini_{base},distance=..24]\"}} @self'",
+            f"  - summon{{type={base}_mini;amount=1;radius=3}} @self ?score{{o=astral.mini;v=0to{MINI_TOPE - 1}}}"]
+
+
+def afijo_lineas(base, real):
+    """Lineas de skill del mob: elegir el afijo al aparecer (gateado si es jefe) y sus efectos repetidos."""
+    if MOBS[base]["kind"] != "jefe" or base not in MINIS:
+        return ["- randomskill{skills=" + ",".join(f"AST_AFIJO_{real}_{x}" for x in afijos_de(base)) + "} @self ~onSpawn"]
+    # 29/11: en una metaskill (corre en orden; en el mob las lineas ~onSpawn no) y con comillas: '#pub' sin
+    # comillas es un comentario de YAML (cortaba el comando, que corria en cada golpe: "command error").
+    return [f"- skill{{s=AST_AFIJO_ELEGIR_{real}}} @self ~onSpawn"]
+
+
+def afijo_elegir(base, real):
+    """Metaskill AST_AFIJO_ELEGIR_<real> (jefes con MINIS): abierto = azar con Invocador; oculto = Invocador
+    solo cerca de ByTrainx (y ahi siempre); el resto, azar sin Invocador."""
+    todos = ",".join(f"AST_AFIJO_{real}_{x}" for x in afijos_de(base))
+    sin = ",".join(f"AST_AFIJO_{real}_{x}" for x in afijos_de(base) if x != "invoc")
+    lineas = [
+        'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self',
+        'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..128] run tag @s add astral.mini_dueno"} @self',
+        "randomskill{skills=" + todos + "} @self ?hastag{tag=astral.mini_ok}",
+        f"skill{{s=AST_AFIJO_{real}_invoc}} @self ?!hastag{{tag=astral.mini_ok}} ?hastag{{tag=astral.mini_dueno}}",
+        "randomskill{skills=" + sin + "} @self ?!hastag{tag=astral.mini_ok} ?!hastag{tag=astral.mini_dueno}",
+    ]
+    return [f"AST_AFIJO_ELEGIR_{real}:", "  Skills:"] + ["  - '" + x.replace("'", "''") + "'" for x in lineas]
+
+
+def mini_block(mid):
+    name = MINIS[mid]
+    d = MOBS[mid]
+    lines = [f"{mid}_mini:", f"  Type: {d['type']}", f"  Display: '{name}'", f"  Health: {MINI_VIDA}",
+             "  Damage: 4", "  Options:", "    PreventOtherDrops: true", "    Silent: true", "    PreventSunburn: true",
+             "    Despawn: true", "    PreventRandomEquipment: true", f"    MovementSpeed: {d.get('speed', 0.3)}",
+             "  AIGoalSelectors:", "  - clear", "  - meleeattack", "  - randomstroll", "  - lookatplayers",
+             "  AITargetSelectors:", "  - clear", "  - attacker", "  - players",
+             "  Drops: []", "  Skills:",
+             f"  - skill{{s=AST_MODEL_{mid}_mini}} @self ~onSpawn",
+             f"  - addtag{{tag=astral.mini_{mid}}} @self ~onSpawn",
+             f"  - skill{{s=AST_MODEL_{mid}_mini}} @self ~onLoad",
+             # tier del jugador cercano: vida (mob/tN) y dano (astral.mtN) de un mob comun, + [T#] y vida en el nombre
+             '  - command{c="execute as <caster.uuid> at @s run function astral:mob/mini"} @self ~onSpawn',
+             "  - sound{s=entity.chicken.egg;p=1.6;v=1.2} @self ~onSpawn",
+             f"  - state{{s={d.get('attack_animation', 'attack')}}} @self ~onAttack",
+             "  - skill{s=AST_MUERTE} @self ~onDeath"]
+    return "\n".join(lines) + "\n"
 
 
 def con_condicion(skill, cond):
@@ -515,10 +601,13 @@ def mob_block(mid, d, model=None, elite=None):
             for tname, (_, every) in timers.items():
                 sk.append(f"- skill{{s=AST_FASE_{base}_{n}_{tname}}} @self ~onTimer:{every} ?hastag{{tag=astral.fase{n}}} ?playerwithin{{d=24}}")
     if elite:
-        sk.append("- randomskill{skills=" + ",".join(f"AST_AFIJO_{real}_{a}" for a in afijos_de(base)) + "} @self ~onSpawn")
+        sk += afijo_lineas(base, real)
         for a in afijos_de(base):
-            for x in AFIJOS[a][2]:
+            repetidas = mini_invoc(base) if (a == "invoc" and base in MINIS and d["kind"] == "jefe") else AFIJOS[a][2]
+            for x in repetidas:
                 sk.append("- " + con_condicion(x.replace("<base>", base), f"?hastag{{tag=astral.af_{a}}}"))
+        if base in MINIS and d["kind"] == "jefe":
+            sk.append(f"- remove @MobsInRadius{{r=48;types={base}_mini}} ~onDeath")
     cat = plata_categoria(d, elite)
     if cat:
         # Plata del mob segun su tier (economia.py). x(1 + renacimientos) en astral_economia.sk.
@@ -600,6 +689,8 @@ def metaskills():
     variantes = [(mid, "elite", ename) for mid, (_, ename) in ELITES.items()]
     variantes += [(mid, "ancestral", ename) for mid, (_, ename) in ANCESTRALES.items()]
     for mid, suf, ename in variantes:
+        if mid in MINIS and MOBS[mid]["kind"] == "jefe":
+            out += afijo_elegir(mid, f"{mid}_{suf}")
         for a in afijos_de(mid):
             label, once, _ = AFIJOS[a]
             out += [f"AST_AFIJO_{mid}_{suf}_{a}:", "  Skills:", f"  - addtag{{tag=astral.af_{a}}} @self",
@@ -613,10 +704,16 @@ def metaskills():
                 f"  - model{{m={mid};s={escala_mundo(mid, visible=True)}}} @self", "  - delay 2", f"  - tint{{c={color}}} @self",
                 f"AST_ANCESTRAL_SEVA_{mid}:", "  Skills:",
                 f"  - 'message{{m=\"&7{name} &7se desvanecio... nadie pudo con el.\"}} @PlayersOnServer'",
+                f"  - remove @MobsInRadius{{r=48;types={mid}_mini}}",
                 "  - remove @self",
                 f"AST_ANCESTRAL_FUERA_{mid}:", "  Skills:",
                 f"  - 'message{{m=\"&7{name} &7se desvanecio: el elegido se alejo.\"}} @PlayersOnServer'",
+                f"  - remove @MobsInRadius{{r=48;types={mid}_mini}}",
                 "  - remove @self"]
+    for mid in MINIS:
+        out += mini_metaskill(mid)
+        out += [f"AST_MODEL_{mid}_mini:", "  Skills:", "  - addtag{tag=astral.seen} @self",
+                f"  - model{{m={mid};s={escala_mini(mid)}}} @self", "  - delay 2", f"  - tint{{c={ANCESTRALES[mid][0]}}} @self"]
     for mid, (color, _) in ELITES.items():
         out += [f"AST_MODEL_{mid}_elite:", "  Skills:", "  - addtag{tag=astral.seen} @self",
                 f"  - model{{m={mid};s=1.35}} @self", "  - delay 2",
@@ -631,7 +728,7 @@ def metaskills():
     ancestral_mundo = False
     for line in out:
         if line.endswith(':') and not line.startswith(' '):
-            ancestral_mundo = line.startswith('AST_MODEL_') and line.endswith('_mundo:')
+            ancestral_mundo = line.startswith('AST_MODEL_') and line.endswith(('_mundo:', '_mini:'))
         import re
         match=re.fullmatch(r'  - model\{m=([^;}]+)(?:;s=([^}]+))?\} @self',line)
         attrs = []
@@ -692,7 +789,9 @@ def spawn_entry(key, mob, s, chance):
 def main():
     for sub in ("mobs", "skills", "randomspawns"):
         os.makedirs(os.path.join(OUT, sub), exist_ok=True)
-    mobs = [mob_block(mid, dict(d, mundo=True, model_skill=f"AST_MODEL_{mid}_mundo") if d["kind"] == "jefe" else d)
+    # Minis primero: mobsinradius{m=..._mini} de los jefes falla si el mob se define despues (29/11).
+    mobs = [mini_block(mid) for mid in MINIS]
+    mobs += [mob_block(mid, dict(d, mundo=True, model_skill=f"AST_MODEL_{mid}_mundo") if d["kind"] == "jefe" else d)
             for mid, d in MOBS.items()]
     mobs += [mob_block(f"{mid}_elite", MOBS[mid], model=mid, elite=e) for mid, e in ELITES.items()]
     mobs += [mob_block(f"{mid}_ancestral", dict(ancestral_def(mid), mundo=True, model_skill=f"AST_MODEL_{mid}_ancestral_mundo"),
