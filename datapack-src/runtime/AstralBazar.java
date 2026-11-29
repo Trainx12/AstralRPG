@@ -199,6 +199,14 @@ public final class AstralBazar extends JavaPlugin implements Listener {
     void nav(Player p,Screen s,int[] back,int[] close,Runnable action){hit(s,back,Material.ARROW,"Volver",action);if(close!=null)hit(s,close,Material.BARRIER,"Cerrar",p::closeInventory);}
     static final String[] CATS={"Combate","Bosque","Oceano","Consumibles","Especiales"};
     static final String[] CAT_NAMES={"Combate","Bosque","Océano","Consumibles","Especiales"};
+    // 28/11 pedido del dueno: pestanas de la columna izquierda. "Todo" (se abre al entrar) muestra solo
+    // productos con ofertas de venta u ordenes de compra activas; Bosque y Oceano van en un mismo boton.
+    static final String TODO="Todo";
+    static final String[] TABS={TODO,"Combate","Bosque+Oceano","Consumibles","Especiales"};
+    static final String[] TAB_NAMES={"Todo","Combate","Bosque y Océano","Consumibles","Especiales"};
+    static boolean inTab(String tab,String category){
+        return tab.isEmpty()||tab.equals(TODO)||tab.equals(category)||(tab.equals("Bosque+Oceano")&&(category.equals("Bosque")||category.equals("Oceano")));
+    }
     // Older catalogs remain safe to load; orders refer only to product IDs.
     static String category(String id,String old){
         return switch(id){
@@ -211,12 +219,14 @@ public final class AstralBazar extends JavaPlugin implements Listener {
     static final int[][] CAT_SLOTS={{9,10,18,19},{11,12,20,21},{13,22},{14,15,23,24},{16,17,25,26}};
     static final int PAGE=36;
     void open(Player p,Screen s){p.openInventory(s.inv);}
-    void home(Player p){listing(p,CATS[0],"",0);}
+    void home(Player p){listing(p,TODO,"",0);}
     static final int[] PRODUCT_SLOTS={2,3,4,5,6,7,8,11,12,13,14,15,16,17,20,21,22,23,24,25,26,29,30,31,32,33,34,35,38,39,40,41,42,43,44};
     void listing(Player p,String cat,String search,int page){checked(()->{
-        List<Product> list=products.values().stream().filter(x->(cat.isEmpty()||cat.equals(x.category))&&(search.isEmpty()||normalize(x.name).contains(normalize(search)))).toList();
+        Set<String> active=cat.equals(TODO)?store.activeProducts():null;
+        List<Product> list=products.values().stream().filter(x->inTab(cat,x.category)&&(active==null||active.contains(x.id))&&(search.isEmpty()||normalize(x.name).contains(normalize(search)))).toList();
         Screen s=screen(p,"productos","Bazar - Inicio",6);int start=page*PRODUCT_SLOTS.length;
-        for(int i=0;i<CATS.length;i++){String c=CATS[i];hit(s,at(i*9,i*9+1),Material.CHEST,(c.equals(cat)?"► ":"")+CAT_NAMES[i],()->listing(p,c,"",0),"Clic para ver productos.");}
+        for(int i=0;i<TABS.length;i++){String c=TABS[i];hit(s,at(i*9,i*9+1),Material.CHEST,(c.equals(cat)?"► ":"")+TAB_NAMES[i],()->listing(p,c,"",0),c.equals(TODO)?"Todo lo que hoy se compra o se vende.":"Clic para ver productos.");}
+        if(cat.equals(TODO)&&list.isEmpty())button(s,22,Material.PAPER,"Todavía no hay nada a la venta",null,"Elegí una categoría para ver","todos los productos y crear órdenes.");
         for(int i=0;i<PRODUCT_SLOTS.length&&start+i<list.size();i++){
             Product x=list.get(start+i);ItemStack icon=x.item.clone();icon.setAmount(1);var m=icon.getItemMeta();
             var sell=store.book(x.id,false);var buy=store.book(x.id,true);

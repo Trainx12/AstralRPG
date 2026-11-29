@@ -148,6 +148,12 @@ public final class BazarStore implements AutoCloseable {
         }return out;
     }
     static Order order(ResultSet r)throws SQLException{return new Order(r.getLong("id"),r.getString("owner"),r.getString("product"),r.getBoolean("buy"),r.getInt("quantity"),r.getInt("remaining"),r.getLong("price"),r.getLong("gross"),r.getLong("tax"),r.getInt("filled"),r.getBoolean("cancelled"));}
+    /** Productos con al menos una oferta de venta u orden de compra activa (pestana Todo). */
+    public synchronized java.util.Set<String> activeProducts()throws SQLException {
+        var out=new java.util.HashSet<String>();
+        try(var q=db.prepareStatement("SELECT DISTINCT product FROM orders WHERE remaining>0");var r=q.executeQuery()){while(r.next())out.add(r.getString(1));}
+        return out;
+    }
     public synchronized List<Level> book(String product,boolean buy)throws SQLException {
         var out=new ArrayList<Level>();
         try(var q=db.prepareStatement("SELECT price,SUM(remaining),COUNT(*) FROM orders WHERE product=? AND buy=? AND remaining>0 GROUP BY price ORDER BY price "+(buy?"DESC":"ASC")+" LIMIT 7")){

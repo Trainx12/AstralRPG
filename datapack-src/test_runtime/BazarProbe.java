@@ -89,13 +89,14 @@ public final class BazarProbe {
         for(var entry:Map.of("netherita_fundida","Combate","netherita_reforzada","Combate","madera_estelar","Bosque","palo_reforzado","Bosque","perla_abisal","Oceano","coral_astral","Oceano").entrySet())
             ok(b.products.get(entry.getKey()).category().equals(entry.getValue()),"categoría nueva "+entry.getKey());
         b.home(a);var home=(AstralBazar.Screen)a.getOpenInventory().getTopInventory().getHolder();
-        ok(home.inv.getItem(0).getItemMeta().getDisplayName().contains("► Combate"),"Combate seleccionado por defecto");
-        for(int slot:List.of(9,18)){
-            home.actions.get(slot).run();var inv=a.getOpenInventory().getTopInventory();
-            String cat=slot==9?"Bosque":"Oceano";int count=0;
-            for(int i:AstralBazar.PRODUCT_SLOTS)if(inv.getItem(i)!=null){count++;String identity=AstralBazar.identity(inv.getItem(i));ok(b.products.values().stream().anyMatch(p->p.category().equals(cat)&&AstralBazar.identity(p.item()).equals(identity)),"filtro "+cat);}
-            ok(count==2,"dos productos en "+cat);
-        }
+        ok(home.inv.getItem(0).getItemMeta().getDisplayName().contains("► Todo"),"Todo seleccionado por defecto");
+        ok(home.inv.getItem(9).getItemMeta().getDisplayName().contains("Combate")&&home.inv.getItem(18).getItemMeta().getDisplayName().contains("Bosque y Océano"),"pestañas Combate y Bosque y Océano");
+        {var active=b.store.activeProducts();int count=0;
+            for(int i:AstralBazar.PRODUCT_SLOTS)if(home.inv.getItem(i)!=null&&home.actions.containsKey(i)){count++;String identity=AstralBazar.identity(home.inv.getItem(i));ok(b.products.values().stream().anyMatch(p->active.contains(p.id())&&AstralBazar.identity(p.item()).equals(identity)),"Todo solo muestra productos con órdenes");}
+            ok(count==Math.min(active.size(),AstralBazar.PRODUCT_SLOTS.length),"Todo muestra cada producto activo");}
+        {home.actions.get(18).run();var inv=a.getOpenInventory().getTopInventory();int count=0;
+            for(int i:AstralBazar.PRODUCT_SLOTS)if(inv.getItem(i)!=null){count++;String identity=AstralBazar.identity(inv.getItem(i));ok(b.products.values().stream().anyMatch(p->(p.category().equals("Bosque")||p.category().equals("Oceano"))&&AstralBazar.identity(p.item()).equals(identity)),"filtro Bosque y Océano");}
+            ok(count==4,"cuatro productos en Bosque y Océano");}
     }
     void run()throws Exception {
         String u=a.getUniqueId().toString(),v=z.getUniqueId().toString();
@@ -214,7 +215,10 @@ public final class BazarProbe {
         b.home(a);var home=(AstralBazar.Screen)a.getOpenInventory().getTopInventory().getHolder();
         ok(!a.getOpenInventory().getTitle().equals("Bazar - Inicio")&&home.artwork,"inicio con diseno (glifo)");
         for(int i=0;i<5;i++)ok(home.actions.containsKey(i*9),"categoría columna "+i);
-        ok(Arrays.stream(AstralBazar.PRODUCT_SLOTS).anyMatch(i->home.inv.getItem(i)!=null),"inicio ya muestra productos");
+        ok(home.inv.getItem(0).getItemMeta().getDisplayName().contains("► Todo"),"inicio abre en Todo");
+        b.listing(a,"Combate","",0);var combate=(AstralBazar.Screen)a.getOpenInventory().getTopInventory().getHolder();
+        ok(Arrays.stream(AstralBazar.PRODUCT_SLOTS).anyMatch(i->combate.inv.getItem(i)!=null),"categoría muestra productos");
+        b.home(a);home=(AstralBazar.Screen)a.getOpenInventory().getTopInventory().getHolder();
         for(int slot:new int[]{45,46,47,48,53})ok(home.actions.containsKey(slot),"inicio acción "+slot);
         b.listing(a,"Combate","",0);var listing=a.getOpenInventory().getTopInventory();
         var icon=listing.getItem(AstralBazar.PRODUCT_SLOTS[0]);

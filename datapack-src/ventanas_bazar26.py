@@ -123,47 +123,83 @@ def productos():
 
 
 def categorias_131(im):
-    """Conserva marco, espadas, cana y los dos botones inferiores del Gemini original."""
+    """28/11: columna Todo / Combate / Bosque y Oceano / Consumibles / Especiales.
+    Todo con marco, letras y cofre del propio Gemini; Bosque y Oceano reusa el boton 'Bosque y pesca' original."""
     original = im.copy()
     def banda(r):
         return (4 * K, round(fila(r) * K), 64 * K, round(fila(r + 1) * K))
-    im.paste(original.crop(banda(1)), (4 * K, round(fila(0) * K)))
-    for r, nombre in ((1, 'Bosque'), (2, 'Oceano')):
-        boton = original.crop(banda(2))
-        d = ImageDraw.Draw(boton)
-        # El interior azul se toma del propio boton, sin tocar sus bordes dorados.
-        fondo = boton.getpixel((53 * K, 5 * K))
-        d.rectangle((3 * K, 2 * K, 57 * K, 15 * K), fill=fondo)
-        if r == 2:
-            # Cana de Bosque y pesca, a su misma escala y posicion.
-            boton.alpha_composite(original.crop((7*K, round((fila(2)+2)*K), 23*K, round((fila(2)+16)*K))), (3*K, 2*K))
-        else:
-            # Arbol pixel: paleta azul/verde del icono original, sin alterar el marco.
-            arbol = ['....aa....', '...abba...', '..abbcca..', '.abbbccca.', 'aabbbcccaa', '..abccca..', '.abbbccca.', 'aaabccaaaa', '....tt....', '....tt....', '...tttt...']
-            pal = {'a':'#173f37', 'b':'#41936c', 'c':'#76bf83', 't':'#a77946'}
-            for y,line in enumerate(arbol):
-                for x,p in enumerate(line):
-                    if p in pal:d.rectangle(((6+x)*K,(3+y)*K,(7+x)*K-1,(4+y)*K-1),fill=pal[p])
-        # Letras recortadas del propio Gemini, sin cambiar fuente ni escala.
-        if r == 1:
-            label = original.crop((55, 192, 100, 205))
-        else:
-            # C cerrada por su reflejo para O; las minusculas ya existen en las etiquetas.
+    def letra(x0, x1, base, alto=10, bajo=3, espejo=False):
+        # Recorte de una letra del Gemini: ancho x0..x1 (px), alto desde la linea de base.
+        c = original.crop((x0, base - alto, x1 + 1, base + bajo + 1))
+        if espejo:
             from PIL import ImageOps
-            cap = original.crop((55, 159, 62, 176))
-            arr = np.asarray(cap).copy()
-            mirror = np.asarray(ImageOps.mirror(cap))
-            take = mirror[:, :, :3].sum(2) > arr[:, :, :3].sum(2)
-            arr[take] = mirror[take]
-            chars = [Image.fromarray(arr), original.crop((79, 268, 85, 285)),
-                     original.crop((100, 159, 107, 176)), original.crop((88, 159, 94, 176)),
-                     original.crop((68, 124, 75, 141)), original.crop((62, 159, 69, 176))]
-            label = Image.new('RGBA', (sum(c.width for c in chars), 17), fondo)
-            x = 0
-            for c in chars:
-                label.paste(c, (x, 0)); x += c.width
-        boton.alpha_composite(label, (round(39*K-label.width/2), round(9*K-label.height/2)))
-        im.paste(boton, (4*K, round(fila(r)*K)))
+            c = ImageOps.mirror(c)
+        a = np.asarray(c).copy()
+        lum = a[:, :, :3].min(2).astype(float)
+        a[:, :, 3] = np.clip((lum - 45) * 255 / 110, 0, 255).astype(np.uint8)
+        return Image.fromarray(a)
+    def letra_O():
+        from PIL import ImageOps
+        cap = letra(54, 61, 172)
+        arr = np.asarray(cap).copy(); mirror = np.asarray(ImageOps.mirror(cap))
+        take = mirror[:, :, 3] > arr[:, :, 3]; arr[take] = mirror[take]
+        return Image.fromarray(arr)
+    def letra_T():
+        # T armada con el mismo trazo de las letras del Gemini (grosor 3: 176/255/111, barra de 2 filas).
+        ref_b = np.asarray(original.crop((80, 163, 83, 173)))
+        color = ref_b.reshape(-1, 4)[ref_b[:, :, :3].sum(2).argmax()]
+        lum = np.zeros((14, 8))
+        lum[1, 0:7] = 190; lum[2, 0:7] = 255
+        lum[3:11, 2] = 176; lum[3:11, 3] = 255; lum[3:11, 4] = 111
+        out = np.zeros((14, 8, 4), np.uint8); out[:, :, :3] = color[:3]
+        out[:, :, 3] = lum.astype(np.uint8)
+        return Image.fromarray(out)
+    def renglon(chars, fondo, sep=1, espacio=None):
+        ancho = sum(c.width for c in chars if c is not None) + sep * (len(chars) - 1) + sum((espacio or 3) for c in chars if c is None)
+        alto = max(c.height for c in chars if c is not None)
+        out = Image.new('RGBA', (ancho, alto)); x = 0
+        for c in chars:
+            if c is None:
+                x += espacio or 3; continue
+            out.alpha_composite(c, (x, 0)); x += c.width + sep
+        return out
+    filas_orig = {1: original.crop(banda(1)), 2: original.crop(banda(2)), 3: original.crop(banda(3)), 4: original.crop(banda(4))}
+    # Todo: boton de Combate vacio + cofre de la barra de abajo + 'Todo'.
+    boton = filas_orig[1].copy(); d = ImageDraw.Draw(boton)
+    fondo = boton.getpixel((53 * K, 5 * K))
+    d.rectangle((3 * K, 2 * K, 57 * K, 16 * K), fill=fondo)
+    cofre = original.crop((round(col(2) * K) + 7, round(fila(5) * K) + 7, round(col(3) * K) - 7, round(fila(6) * K) - 8))
+    a = np.asarray(cofre).copy(); bg = a[0, 0, :3].astype(int)
+    lejos = np.abs(a[:, :, :3].astype(int) - bg).sum(2) > 60
+    caja = Image.fromarray(a).crop((*np.nonzero(lejos.any(0))[0][[0]], *np.nonzero(lejos.any(1))[0][[0]],
+                                    np.nonzero(lejos.any(0))[0][-1] + 1, np.nonzero(lejos.any(1))[0][-1] + 1))
+    # El fondo azul del casillero se cambia por el del boton.
+    ca = np.asarray(caja).copy(); m = np.abs(ca[:, :, :3].astype(int) - bg).sum(2) <= 60
+    ca[m] = np.asarray(Image.new('RGBA', (1, 1), fondo))[0, 0]
+    caja = Image.fromarray(ca); caja.thumbnail((24, 24), Image.Resampling.NEAREST)
+    boton.paste(caja, (round(13 * K - caja.width / 2), round(9 * K - caja.height / 2)))
+    todo = renglon([letra_T(), letra(62, 68, 172), letra(79, 86, 172, espejo=True), letra(62, 68, 172)], fondo, sep=0)
+    boton.alpha_composite(todo, (round(39 * K - todo.width / 2), round(9 * K - todo.height / 2) + 1))
+    im.paste(boton, (4 * K, round(fila(0) * K)))
+    # Combate baja una fila (boton original sin tocar).
+    im.paste(filas_orig[1], (4 * K, round(fila(1) * K)))
+    # Bosque y Oceano: boton 'Bosque y pesca'; 'pesca' -> 'Oceano' con letras del mismo Gemini y arbolito.
+    boton = filas_orig[2].copy(); d = ImageDraw.Draw(boton)
+    fondo = boton.getpixel((53 * K, 5 * K))
+    y0 = round(fila(2) * K)
+    d.rectangle((50 - 4 * K, 205 - y0, 120 - 4 * K, 218 - y0), fill=fondo)
+    linea = renglon([letra(54, 61, 213), None, letra_O(), letra(86, 92, 213), letra(72, 79, 213),
+                     letra(93, 99, 213), letra(67, 74, 136), letra(62, 69, 202)], fondo, sep=0, espacio=3)
+    boton.alpha_composite(linea, (55 - 4 * K, 213 - 10 - y0))
+    arbol = ['....aa....', '...abba...', '..abbcca..', '.abbbccca.', 'aabbbcccaa', '..abccca..', '.abbbccca.', 'aaabccaaaa', '....tt....', '....tt....']
+    pal = {'a': '#173f37', 'b': '#41936c', 'c': '#76bf83', 't': '#a77946'}
+    for y, line in enumerate(arbol):
+        for x, px in enumerate(line):
+            if px in pal:
+                d.rectangle((2 * K + x * 1 + 2, 3 * K + y * 1 + 4, 2 * K + x * 1 + 2, 3 * K + y * 1 + 4), fill=pal[px])
+    im.paste(boton, (4 * K, round(fila(2) * K)))
+    im.paste(filas_orig[3], (4 * K, round(fila(3) * K)))
+    im.paste(filas_orig[4], (4 * K, round(fila(4) * K)))
 
 
 # ================================================================== Producto
