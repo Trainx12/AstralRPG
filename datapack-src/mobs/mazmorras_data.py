@@ -69,7 +69,8 @@ def coloso_santuario():
     _, block, add = variant("santuario", "cangrejo", ancestral=True, boss=True)
     mid = "astral_santuario_coloso_musgoso_eco"
     block = block.replace("astral_santuario_cangrejo_eco:", mid + ":", 1)
-    block = block.replace("Type: SPIDER", "Type: IRON_GOLEM", 1)
+    # 29/11: el Cangrejo paso de SPIDER a ZOGLIN (tamanos.py 23/11) y el Coloso quedaba ZOGLIN en el repo.
+    block = re.sub(r"(?m)^  Type: (SPIDER|ZOGLIN)$", "  Type: IRON_GOLEM", block, count=1)
     block = block.replace("Cangrejo Ancestral", "Coloso Musgoso Ancestral")
     block = block.replace("Color: PINK", "Color: PURPLE")
     block = block.replace("  - nautilus_shell 1 0.6", "  - moss_block 2-4 0.6").replace("  - prismarine_shard 2-5 1", "  - mossy_cobblestone 2-5 1")

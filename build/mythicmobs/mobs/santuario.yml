@@ -93,7 +93,7 @@ astral_npc_santuario:
   - 'skill{s=SANTUARIO_ENTRAR} @trigger ~onInteract'
 
 astral_santuario_coloso_musgoso_eco:
-  Type: ZOGLIN
+  Type: IRON_GOLEM
   Display: '&d&lColoso Musgoso Ancestral'
   Health: 7875000
   Damage: 17.3
