@@ -1884,6 +1884,47 @@ fn('mob/jefe_vida', [
     *[f'execute if score @s astral.mt matches {t} run attribute @s minecraft:max_health base set {25*VIDA_REF[t]}' for t in range(1, TIER_MAX + 1)],
     'data modify entity @s Health set value 1.0E30f',
 ])
+# 28/11 (dueno): Wither y Warden de Minecraft como jefes del Survival: al aparecer toman el tier del jugador
+# mas cercano (vida de jefe_vida, dano astral.jmN) y muestran [T#] + vida encima. No usa mob/jefe_mundo porque
+# ese toma el tier del elegido del evento ancestral. #pub astral.jvan: 1 todos, 0 (por defecto) solo cerca de
+# ByTrainx, -1 apagado. Los que tienen nombre (MythicMobs, etiqueta con nombre) no se tocan.
+put(f"data/{NS}/tags/entity_type/jefe_vanilla.json", {"values": ["minecraft:wither", "minecraft:warden"]})
+fn("mob/jefe_vanilla", [
+    "tag @s add astral.seen",
+    "execute if data entity @s CustomName run return 0",
+    *[f"execute if dimension minecraft:{w} run return 0" for w in _minijuegos()],
+    f"execute if predicate {NS}:in_sanctuary run return 0",
+    "execute if score #pub astral.jvan matches -1 run return 0",
+    "execute if score #pub astral.jvan matches 0 unless entity @p[distance=..128,gamemode=!spectator,name=ByTrainx] run return 0",
+    "scoreboard players set #mt astral.tmp 1",
+    f"execute as @p[distance=..128,gamemode=!spectator] run function {NS}:player/lvl",
+    "execute if entity @a[distance=..128,gamemode=!spectator] run scoreboard players operation #mt astral.tmp = @p[distance=..128,gamemode=!spectator] astral.wt",
+    "execute if score #mt astral.tmp matches ..0 run scoreboard players set #mt astral.tmp 1",
+    "scoreboard players operation @s astral.mt = #mt astral.tmp",
+    f"function {NS}:mob/jefe_vida",
+    *[f"execute if score #mt astral.tmp matches {t} run tag @s add astral.jm{t}" for t in range(1, TIER_MAX + 1)],
+    "tag @s add ad.boss.scaled",
+    # Nombre de Minecraft como CustomName: mob/nombre le suma [T#] adelante y la vida atras.
+    *[f'execute if entity @s[type=minecraft:{e}] run data modify entity @s CustomName set value {{translate:"entity.minecraft.{e}"}}'
+      for e in ("wither", "warden")],
+    f"function {NS}:mob/nombre",
+])
+# Funciones propias (load y loop cada 1 s): asi la entrega va en un datapack chico sin pisar load ni loop/t20.
+fn("jvan/load", [
+    "scoreboard objectives add astral.jvan dummy",
+    "execute unless score #pub astral.jvan matches -1..1 run scoreboard players set #pub astral.jvan 0",
+    f"schedule function {NS}:jvan/loop 20t replace",
+])
+fn("jvan/loop", [
+    f"execute as @e[type=#{NS}:jefe_vanilla,tag=!astral.seen] at @s run function {NS}:mob/jefe_vanilla",
+    f"schedule function {NS}:jvan/loop 20t replace",
+])
+fn("jvan/publico", ["scoreboard players set #pub astral.jvan 1",
+                    'tellraw @s {"text":"Wither y Warden por tier: ABIERTO a todos","color":"green"}'])
+fn("jvan/privado", ["scoreboard players set #pub astral.jvan 0",
+                    'tellraw @s {"text":"Wither y Warden por tier: solo cerca de ByTrainx","color":"yellow"}'])
+fn("jvan/apagar", ["scoreboard players set #pub astral.jvan -1",
+                   'tellraw @s {"text":"Wither y Warden por tier: APAGADO (como en Minecraft)","color":"red"}'])
 for t in range(1, TIER_MAX + 1):
     fn(f"mob/t{t}", [
         f"attribute @s minecraft:max_health modifier add {NS}:tier {round(VIDA_MOB[t] - 1, 4)} add_multiplied_base",
@@ -3029,7 +3070,7 @@ fn("loop/t20", [
     f"function {NS}:elite/fx",
     f"schedule function {NS}:loop/t20 20t replace",
 ])
-put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load"]})
+put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load", f"{NS}:jvan/load"]})
 put("data/minecraft/tags/function/tick.json", {"values": [f"{NS}:tick"]})
 
 # chance predicates
