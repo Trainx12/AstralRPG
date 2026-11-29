@@ -82,8 +82,57 @@ def apply(files,items,versions,old_preds):
         'data modify storage astral:guantes_upgrade requirements set value {"auraskills:fighting":16}',
     ]+[f'execute if items entity @s {slot} {gloves_old} run item modify entity @s {slot} astral:guantes_mano_secundaria'
        for slot in slots])
+    # 29/11 (dueno): no se gastaba nada. La Forja borraba el componente damage ("!minecraft:damage") y sin el el juego
+    # trata el objeto como irrompible. Equipo que ya tienen: durabilidad de 12 mazmorras, contador en 0 y ficha
+    # (nombre + lore) de nuevo para que "Durabilidad" diga el numero real. Taladros y motosierras: indestructibles.
+    from balance_equipo import ARMOR_MIN, WEAPON_MIN
+    nub='!minecraft:unbreakable'
+    dur_preds=[
+        (f'*[minecraft:custom_data~{{astral:{{type:"armor"}}}},{nub},!minecraft:max_damage={ARMOR_MIN}]','desgaste_armadura'),
+        (f'*[minecraft:custom_data~{{astral:{{type:"weapon"}}}},minecraft:max_damage,{nub},!minecraft:max_damage={WEAPON_MIN}]','desgaste_arma'),
+        (f'*[minecraft:custom_data~{{astral:{{type:"staff"}}}},{nub},!minecraft:max_damage={WEAPON_MIN}]','desgaste_arma'),
+        ('*[minecraft:custom_data~{astral:{type:"tool"}},!minecraft:unbreakable]','desgaste_herramienta'),
+        (f'*[minecraft:custom_data~{{astral:{{}}}},minecraft:max_damage,!minecraft:damage,{nub}]','desgaste_cero'),
+    ]
+    files['data/astral/item_modifier/desgaste_armadura.json']=json.dumps({'function':'minecraft:set_components',
+        'components':{'minecraft:max_damage':ARMOR_MIN,'minecraft:damage':0}})
+    files['data/astral/item_modifier/desgaste_arma.json']=json.dumps({'function':'minecraft:set_components',
+        'components':{'minecraft:max_damage':WEAPON_MIN,'minecraft:damage':0}})
+    files['data/astral/item_modifier/desgaste_herramienta.json']=json.dumps({'function':'minecraft:set_components',
+        'components':{'minecraft:unbreakable':{}}})
+    files['data/astral/item_modifier/desgaste_cero.json']=json.dumps({'function':'minecraft:set_components',
+        'components':{'minecraft:damage':0}})
+    def nbt_path(slot):
+        if slot.startswith('container.'):return f'Inventory[{{Slot:{slot.split(".")[1]}b}}]'
+        return 'equipment.'+{'armor.head':'head','armor.chest':'chest','armor.legs':'legs','armor.feet':'feet','weapon.offhand':'offhand'}[slot]
+    gate=' '.join(f'unless items entity @s {grp} {pred}' for pred,_ in dur_preds for grp in ('container.*','armor.*','weapon.offhand'))
+    dl=[f'execute {gate} run return 0']
+    for slot in slots:
+        name=slot.replace('.','_')
+        any_old=[f'execute if items entity @s {slot} {pred} run tag @s add astral.durfix' for pred,_ in dur_preds]  # incluye lo que sale de la Forja vieja sin damage
+        fn(f'upgrade/desgaste/{name}',['tag @s remove astral.durfix']+any_old+[
+            f'execute if items entity @s {slot} {pred} run item modify entity @s {slot} astral:{mod}' for pred,mod in dur_preds]+[
+            'execute if entity @s[tag=astral.durfix] run function astral:upgrade/desgaste_ficha '
+            + json.dumps({'slot':slot,'path':nbt_path(slot)}).replace('"slot"','slot').replace('"path"','path'),
+            'tag @s remove astral.durfix'])
+        # Cada linea vuelve a mirar el slot: despues del arreglo ya no coincide y no se repite.
+        dl+=[f'execute if items entity @s {slot} {pred} run function astral:upgrade/desgaste/{name}' for pred,_ in dur_preds]
+    fn('upgrade/desgaste',dl)
+    # Nivel de mejora del Herrero (arma, armadura o taladro) para elegir la ficha correcta (ficha/<id>/<nivel>).
+    fn('upgrade/desgaste_ficha',[
+        '$data modify storage astral:tmp durfix set value {slot:"$(slot)",id:"",L:0}',
+        '$data modify storage astral:tmp durfix.id set from entity @s $(path).components."minecraft:custom_data".astral.id',
+        '$execute store result score #la astral.tmp run data get entity @s $(path).components."minecraft:enchantments"."astral:mejora_arma"',
+        '$execute store result score #lb astral.tmp run data get entity @s $(path).components."minecraft:enchantments"."astral:mejora_armadura"',
+        '$execute store result score #lc astral.tmp run data get entity @s $(path).components."minecraft:enchantments"."astral:mejora_taladro"',
+        'scoreboard players operation #la astral.tmp += #lb astral.tmp',
+        'scoreboard players operation #la astral.tmp += #lc astral.tmp',
+        'execute store result storage astral:tmp durfix.L int 1 run scoreboard players get #la astral.tmp',
+        'function astral:upgrade/desgaste_ficha2 with storage astral:tmp durfix'])
+    fn('upgrade/desgaste_ficha2',['$item modify entity @s $(slot) astral:ficha/$(id)/$(L)'])
     fn('upgrade/check',['function astral:upgrade/carnivora_head', 'function astral:upgrade/varita_curacion_modelo',
-                        'function astral:upgrade/taladro_sin_golpe', 'function astral:upgrade/guantes_mano_secundaria']+[
+                        'function astral:upgrade/taladro_sin_golpe', 'function astral:upgrade/guantes_mano_secundaria',
+                        'function astral:upgrade/desgaste']+[
         f'execute if items entity @s {slot} {old} run function astral:upgrade/slot/{slot.replace(".","_")}'
         for slot in slots for old in old_preds])
     # El impulso lo aplica Skript con velocidad real; el datapack solo valida el objeto y solicita el uso.

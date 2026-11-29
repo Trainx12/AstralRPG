@@ -17,9 +17,11 @@ AGUA_PROYECTIL = round(HECHIZO[3] * (1+__import__('items').STAFFS[2]['mdmg']/100
 AGUA_MANA = MANA_HECHIZO[3]
 AGUA_CD = __import__('items').STAFFS[2]['cd']  # ticks, igual al baston T3 antes del CDR
 NADO_FACTOR = 1.5
-GOLPES_MAZMORRA = 200  # presupuesto conservador, no medicion con jugadores
-ARMOR_MIN = GOLPES_MAZMORRA * 12 + 1
-WEAPON_MIN = 600 * 12 + 1
+# 29/11 (dueno): TODO el equipo aguanta 12 mazmorras y despues hay que repararlo (Herrero), en todos los tiers.
+# 1 punto por golpe recibido (armadura) o dado/hechizo (arma, baston): AstralDecor desgasteAstral.
+GOLPES_MAZMORRA = 250  # golpes recibidos por pieza en una mazmorra (estimado, no medido)
+ARMOR_MIN = GOLPES_MAZMORRA * 12   # 3.000
+WEAPON_MIN = 600 * 12              # 7.200 golpes o hechizos
 
 
 def finalize(items, fichas):
@@ -37,10 +39,13 @@ def finalize(items, fichas):
         armor = iid in fichas and fichas[iid]['kind'] in ('helmet', 'chestplate', 'leggings', 'boots')
         # Toda armadura usa max_damage explicito; armas vanilla tambien migran al presupuesto.
         if armor:
-            c['minecraft:max_damage'] = max(ARMOR_MIN, c.get('minecraft:max_damage', 0))
+            c['minecraft:max_damage'] = ARMOR_MIN
         elif item['kind'] == 'weapon' and (iid not in fichas or fichas[iid]['kind'] not in ('drill','saw')) and any(k in item['base'] for k in ('sword', 'axe', 'hoe', 'bow', 'spear')):
             if 'minecraft:unbreakable' not in c:
-                c['minecraft:max_damage'] = max(WEAPON_MIN, c.get('minecraft:max_damage', 0))
+                c['minecraft:max_damage'] = WEAPON_MIN
+        elif 'type:"staff"' in raw:
+            # Bastones: se gastan 1 por hechizo (spell/cast, astral:desgaste_baston).
+            c['minecraft:max_damage'] = WEAPON_MIN
         if 'type:"utility"' in raw and any(k in item['base'] for k in ('pickaxe','shovel','hoe','fishing_rod','shield')):
             c['minecraft:max_damage'] = max(WEAPON_MIN, c.get('minecraft:max_damage',0))
             c['minecraft:lore'].insert(1,txt('Durabilidad: '+num(c['minecraft:max_damage'])))

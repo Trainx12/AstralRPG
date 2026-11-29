@@ -546,11 +546,9 @@ for i, d in enumerate(DRILLS):
             txt("Mas rapido que un pico de netherita" if d["area"] == 1 else f"Rompe en area {AREA_NAMES[d['area']]}", "gold"),
             txt(f"Velocidad: {d['speed']} (pico de netherita: 9)", "gray"),
             txt("Pica piedra, menas y tierra", "dark_gray"),txt("Shift: rompe solo el bloque apuntado.", "yellow")]
-    if t >= 3:
-        extra["minecraft:unbreakable"] = {}
-        lore.append(txt("Indestructible", "aqua"))
-    else:
-        extra["minecraft:max_damage"] = d["dur"]
+    # 29/11 (dueno): taladros y motosierras son lo unico que no se rompe (todos los tiers).
+    extra["minecraft:unbreakable"] = {}
+    lore.append(txt("Indestructible", "aqua"))
     if d.get("ench"):
         extra["minecraft:enchantments"] = d["ench"]
     lore.append(req_line("mining", d["lvl"]))
@@ -575,11 +573,8 @@ for i, c in enumerate(CHAINSAWS):
             txt(f"Velocidad: {c['speed']} (hacha de netherita: 9)", "gray"),txt("Shift: corta un solo bloque.", "yellow")]
     if c["chain"]:
         lore.append(txt("Solo en arboles naturales (con hojas)", "dark_gray"))
-    if t >= 3:
-        extra["minecraft:unbreakable"] = {}
-        lore.append(txt("Indestructible", "aqua"))
-    else:
-        extra["minecraft:max_damage"] = c["dur"]
+    extra["minecraft:unbreakable"] = {}
+    lore.append(txt("Indestructible", "aqua"))
     lore.append(req_line("foraging", c["lvl"]))
     add_item(iid, "minecraft:netherite_axe", c["name"], c["color"], lore,
              {"type": "tool", "tool": "saw", "tier": t, "chain": c["chain"]}, extra=extra,
@@ -678,7 +673,7 @@ from escala import VIDA_PIEZA as _VIDA_PIEZA, defensa_pieza as _defensa_pieza
 register_clases(add_item, RECIPES, txt, armor_attrs, aura_pdc, _defensa_pieza, req_line, ARMOR_SETS, ARMOR_DURABILITY,
                 _VIDA_PIEZA, STAFFS)
 from mesa import prepare as prepare_mesa, export as export_mesa
-from balance_equipo import finalize as finalize_balance
+from balance_equipo import finalize as finalize_balance, WEAPON_MIN as _WMIN
 finalize_balance(ITEMS, FICHAS)
 # 25/11 (dueno: "no se juntan los items iguales"): los items que se APILAN (materiales, manzanas, frascos...)
 # llevan SU PROPIA version: solo cambia si cambia ese item. Antes todos llevaban ITEM_VERSION y cada subida
@@ -1292,8 +1287,21 @@ cast += [
     f"execute anchored eyes positioned ^ ^ ^0.8 run function {NS}:spell/fx_rayo with storage {NS}:tmp spell",
     f"execute anchored eyes positioned ^ ^ ^0.8 run function {NS}:spell/trace with storage {NS}:tmp spell",
     "tag @s remove astral.caster",
+    # 29/11 (dueno): el baston se gasta 1 por hechizo (WEAPON_MIN = 12 mazmorras) y se repara en el Herrero.
+    f"item modify entity @s weapon.mainhand {NS}:desgaste_baston",
+    f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{type:"staff"}}}},minecraft:damage~{{damage:{_WMIN - 100}}}] run tellraw @s '
+    + json.dumps([txt("A tu baston le quedan 100 hechizos: ", "red"), txt("reparalo en el Herrero.", "yellow")]),
+    f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{type:"staff"}}}},minecraft:damage~{{damage:{{min:{_WMIN}}}}}] run function {NS}:spell/romper',
 ]
 fn("spell/cast", cast)
+fn("spell/romper", [
+    "item replace entity @s weapon.mainhand with minecraft:air",
+    "playsound minecraft:entity.item.break player @a[distance=..16] ~ ~ ~ 1 1",
+    "tellraw @s " + json.dumps(txt("Tu baston se rompio.", "red")),
+])
+# set_damage: desgaste = floor((1 - fraccion) * max); -1,5/max deja exactamente +1 (margen de medio punto contra redondeo).
+put(f"data/{NS}/item_modifier/desgaste_baston.json",
+    {"function": "minecraft:set_damage", "damage": -1.5 / _WMIN, "add": True})
 fn("spell/trace", [
     'summon minecraft:marker ~ ~ ~ {Tags:["astral.spell.trace"]}',
     'kill @e[type=minecraft:marker,tag=astral.spell.trace,distance=0..]',
@@ -3121,7 +3129,8 @@ for iid, source in FICHAS.items():
         put(f'data/{NS}/item_modifier/upgrade/{iid}/{L}.json', upgrade)
 # Forja en el lugar: sale reparada, sin componentes que la pieza nueva no tiene, y conserva encantamientos.
 for _out, _prev in sorted(CHAIN):
-    _gone = {"!minecraft:damage": {}}
+    # 29/11: damage en 0 (reparada), NO "!minecraft:damage": sin ese componente el juego la toma como irrompible.
+    _gone = {"minecraft:damage": 0}
     for _k in ITEMS[_prev]["components"]:
         if _k not in ITEMS[_out]["components"] and _k != "minecraft:enchantments":
             _gone["!" + _k] = {}
