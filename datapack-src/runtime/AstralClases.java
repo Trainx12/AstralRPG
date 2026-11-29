@@ -33,6 +33,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTargetEvent;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.entity.PlayerDeathEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
@@ -105,6 +106,36 @@ public final class AstralClases extends JavaPlugin implements Listener {
     // Barras
     private final Map<UUID, BossBar> barrasRecarga = new HashMap<>();
     private boolean interno = false;   // dano que genera este plugin (no se vuelve a procesar)
+    private final Map<org.bukkit.event.Event, Boolean> cancelacionPrevia = new IdentityHashMap<>();
+
+    private boolean combateInvocacion(Entity a, Entity b) {
+        if (a instanceof Projectile pr && pr.getShooter() instanceof Entity tirador) a = tirador;
+        if (a == null || b == null || esInvocacion(a) == esInvocacion(b)) return false;
+        Entity rival = esInvocacion(a) ? b : a;
+        return rival instanceof Mob && !aliado(rival) && (rival instanceof Enemy || tierMob(rival) > 0);
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = false)
+    public void recordarDano(EntityDamageByEntityEvent e) {
+        if (combateInvocacion(e.getDamager(), e.getEntity())) cancelacionPrevia.put(e, e.isCancelled());
+    }
+
+    @EventHandler(priority = EventPriority.NORMAL, ignoreCancelled = false)
+    public void recordarObjetivo(EntityTargetLivingEntityEvent e) {
+        if (combateInvocacion(e.getEntity(), e.getTarget())) cancelacionPrevia.put(e, e.isCancelled());
+    }
+
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+    public void restaurarObjetivo(EntityTargetLivingEntityEvent e) {
+        if (e.isCancelled() && Boolean.FALSE.equals(cancelacionPrevia.get(e))
+                && combateInvocacion(e.getEntity(), e.getTarget())) e.setCancelled(false);
+    }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+    public void limpiarDano(EntityDamageByEntityEvent e) { cancelacionPrevia.remove(e); }
+
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+    public void limpiarObjetivo(EntityTargetLivingEntityEvent e) { cancelacionPrevia.remove(e); }
 
     @Override
     public void onEnable() {
@@ -134,6 +165,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
         for (UUID dueno : new ArrayList<>(invocaciones.keySet())) quitarInvocaciones(dueno);
         for (Provocacion g : provocados.values()) Bukkit.getMobGoals().removeGoal(g.mob, g);
         provocados.clear();
+        cancelacionPrevia.clear();
         barrasRecarga.values().forEach(BossBar::removeAll);
     }
 
@@ -834,8 +866,13 @@ public final class AstralClases extends JavaPlugin implements Listener {
             e.setCancelled(true);
     }
 
-    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
     public void alPegar(EntityDamageByEntityEvent e) {
+        // AstralDecor 1.24.x cancela en HIGH. Restaurar antes de escalar/atribuir el golpe,
+        // incluso si ese listener se registro antes. Nunca restaurar otra vez el cooldown propio.
+        if (e.isCancelled() && Boolean.FALSE.equals(cancelacionPrevia.get(e))
+                && combateInvocacion(e.getDamager(), e.getEntity())) e.setCancelled(false);
+        if (e.isCancelled()) return;
         if (interno) return;
         Entity atacante = e.getDamager();
         // Invocacion pegando: credito del dueno (botin, XP y almas) y la mitad a jefes.

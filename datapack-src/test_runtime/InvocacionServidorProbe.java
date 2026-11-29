@@ -9,6 +9,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.*;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
+import org.bukkit.event.entity.EntityTargetLivingEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -19,6 +20,15 @@ import java.util.*;
 /** Survival real: libro T3, zombis T3/T4, sin alterar vida, IA ni objetivos de la invocacion. */
 public final class InvocacionServidorProbe extends JavaPlugin implements Listener {
     private int pasos, fallas;
+    private boolean cancelarAntes, sintetico;
+    @EventHandler(priority=EventPriority.LOW)
+    public void proteccionDano(EntityDamageByEntityEvent e) {
+        if (cancelarAntes) e.setCancelled(true);
+    }
+    @EventHandler(priority=EventPriority.LOW)
+    public void proteccionObjetivo(EntityTargetLivingEntityEvent e) {
+        if (cancelarAntes) e.setCancelled(true);
+    }
     private final Map<UUID, Integer> dados = new HashMap<>(), recibidos = new HashMap<>();
     private void ok(boolean valor, String mensaje) {
         pasos++; if (!valor) fallas++;
@@ -28,6 +38,7 @@ public final class InvocacionServidorProbe extends JavaPlugin implements Listene
     private void cmd(String texto) { Bukkit.dispatchCommand(Bukkit.getConsoleSender(), texto); }
     @EventHandler(priority=EventPriority.MONITOR)
     public void dano(EntityDamageByEntityEvent e) {
+        if (sintetico) return;
         if (!e.getDamager().getScoreboardTags().contains("astral.invocacion")
                 && !e.getEntity().getScoreboardTags().contains("astral.invocacion")) return;
         getLogger().info("INV golpe " + e.getDamager().getType() + " -> " + e.getEntity().getType()
@@ -116,6 +127,37 @@ public final class InvocacionServidorProbe extends JavaPlugin implements Listene
                 org.bukkit.event.entity.EntityTargetEvent.TargetReason.CUSTOM);
         Bukkit.getPluginManager().callEvent(objetivo);
         ok(objetivo.isCancelled(),"mobs comunes siguen sin elegirse como objetivo");
+        // Simula una proteccion previa a NORMAL, sin modificar claims/config del servidor.
+        cancelarAntes=true;
+        try {
+            for (Mob a : List.of((Mob) inv, uno)) {
+                LivingEntity b = a==inv ? uno : inv;
+                var golpe = new EntityDamageByEntityEvent(a,b,
+                        org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK,5);
+                Bukkit.getPluginManager().callEvent(golpe);
+                ok(golpe.isCancelled(),"cancelacion previa de dano se conserva en ambas direcciones");
+                var target = new EntityTargetLivingEntityEvent(a,b,
+                        org.bukkit.event.entity.EntityTargetEvent.TargetReason.CUSTOM);
+                Bukkit.getPluginManager().callEvent(target);
+                ok(target.isCancelled(),"cancelacion previa de objetivo se conserva en ambas direcciones");
+            }
+        } finally { cancelarAntes=false; }
+        Arrow flecha=w.spawn(uno.getLocation(),Arrow.class);
+        flecha.setShooter(uno);
+        var proyectil=new EntityDamageByEntityEvent(flecha,inv,
+                org.bukkit.event.entity.EntityDamageEvent.DamageCause.PROJECTILE,5);
+        sintetico=true;
+        try { Bukkit.getPluginManager().callEvent(proyectil); } finally { sintetico=false; }
+        ok(!proyectil.isCancelled(),"proyectil de enemigo puede danar invocacion");
+        flecha.remove();
+        try {
+            var plugin=Bukkit.getPluginManager().getPlugin("AstralClases");
+            var campo=plugin.getClass().getDeclaredField("cancelacionPrevia");
+            campo.setAccessible(true);
+            ok(((Map<?,?>)campo.get(plugin)).isEmpty(),"MONITOR limpia eventos registrados");
+        } catch (NoSuchFieldException ex) {
+            ok(false,"version anterior sin seguimiento de cancelaciones");
+        } catch (ReflectiveOperationException ex) { throw new RuntimeException(ex); }
         Wolf mascota=w.spawn(p.getLocation().add(0,0,3),Wolf.class);
         mascota.setOwner(p); mascota.addScoreboardTag("astral.mt3");
         double vidaInv=inv.getHealth(), vidaPet=mascota.getHealth();

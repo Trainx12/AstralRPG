@@ -334,7 +334,7 @@ def _staff_lvl(t):
 
 
 PLUGIN_YML = """name: AstralClases
-version: 1.3.1
+version: 1.3.2
 main: astral.AstralClases
 api-version: '26.1.2'
 depend: [AuraSkills]

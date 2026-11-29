@@ -1,118 +1,98 @@
-# Invocacion: combate y cartel (29/11/2026)
+# Invocacion: correccion compatible con AstralDecor instalado (29/11/2026)
 
-Preparado y probado localmente. Despliegue remoto pendiente de Claude; esta tarea
-solo leyo/descargo archivos del servidor Empower. No se subio nada ni se ejecuto
-ningun comando remoto, recarga o reinicio. Aternos es la copia historica.
+Preparado localmente; despliegue pendiente de Claude. No se subieron archivos ni
+se ejecutaron comandos remotos, recargas o reinicios. El servidor principal es
+Empower; Aternos sigue como copia historica.
 
-## Causa comprobada
+## Causa y alcance
 
-`AstralDecor.noInfightingTarget` cancelaba cualquier objetivo no jugador de un
-mob salvaje. El golem de la invocacion y los zombis entraban en esa regla, por lo
-que ni siquiera llegaban a ejecutar el ataque. `noInfighting` tambien cancelaba
-el dano entre esos cuerpos. La prueba anterior no cargaba AstralDecor.
+AstralDecor 1.24.11 cancela en HIGH el dano y los objetivos entre mobs, incluyendo
+los cuerpos de la invocacion. AstralClases 1.3.2 registra por identidad del evento
+su cancelacion en NORMAL y, en HIGHEST, restaura solo invocacion <-> enemigo valido
+si no venia cancelado. MONITOR elimina el registro, tambien en eventos cancelados.
+El rival debe ser Mob hostil (Enemy) o tener astral.mt1..10; se excluyen jugadores,
+domesticados, astral.pet/astral.pet.*, astral.npc y astral.no_combat_xp.
+Los proyectiles se comprueban por su tirador. La escala de dano y el credito del
+dueno se aplican despues de restaurar el golpe, conservando su cooldown.
 
-Con los JAR descargados del servidor, en `world` el zombi T3 quedo en 11.000,
-el T4 en 55.000 y la invocacion en 600, sin objetivos: 8 fallos de combate sobre
-12 comprobaciones. El mismo escenario sin AstralDecor pasa. La regresion ampliada
-anterior al arreglo dio 14 fallos sobre 28 comprobaciones (incluye mascota y cartel).
+Las cancelaciones anteriores al registro NORMAL se respetan. Esta compatibilidad
+no identifica al plugin que cancelo despues de NORMAL: puede levantar tambien una
+cancelacion de otro listener posterior a ese registro. Los listeners posteriores
+a HIGHEST conservan su capacidad de cancelar. Se prueba la proteccion previa con
+un listener LOW; no equivale a certificar todos los claims/regiones remotos.
 
-La excepcion nueva solo permite invocacion <-> enemigo hostil o con tier Astral;
-no habilita peleas entre mobs comunes ni contra jugadores, mascotas, domesticados
-o NPC. No descancela eventos: WorldGuard y las demas protecciones conservan su control.
-Se conserva el balance de `clases.invocacion(t)` y el credito del dueno.
-La migracion de fichas de AstralDecor tambien respeta el libro administrado por
-AstralClases: no vuelve a imponer los numeros viejos del datapack instalado.
+Se conserva todo AstralClases 1.3.1, incluido el cartel unico. No se modifica ni
+se entrega AstralDecor: el servidor debe conservar 1.24.11, SHA-1
+`1e30105489fedf08f026e0ca3555ce56a241b5f7`, identico a `build/monturas/AstralDecor.jar`.
+No instalar `build/runtime/AstralDecor.jar` (linea 1.25.x).
+El cambio previo migrateTableLore es cosmetico: evita sobrescrituras temporales
+del lore, pero no interviene en vida, dano, objetivos ni lanzamiento de invocaciones.
+Queda fuera de esta entrega. AstralProgression instalado tampoco se reemplaza:
+SHA-1 `8f442539e1badcfccc9cb5d4db420a99edc08f3c`.
 
-El segundo cartel se explica por `AstralDecor.modelNames`, que refleja el nombre
-de la entidad en BetterModel, ademas del TextDisplay de AstralClases. Se conserva
-un TextDisplay por cuerpo y se oculta el nombre base/modelado. El libro T3 crea
-dos cuerpos intencionalmente; no se reduce su cantidad.
+## Unico archivo a instalar
 
-AstralProgression instalado: SHA-1 `8f442539e1badcfccc9cb5d4db420a99edc08f3c`,
-igual a `build/ancestrales-28-11/AstralProgression.jar`; ya excluye la invocacion
-de las mascotas invulnerables. No reemplazarlo por el de `build/runtime/`.
-AstralClases anterior: `adff0211e9083f08deb284f0de97f21b14eea4c5` (1.3.0).
-
-## Archivos a instalar juntos
-
-| Local | Destino remoto | Version | SHA-1 |
+| Local | Destino remoto con servidor encendido | Version | SHA-1 |
 | --- | --- | --- | --- |
-| `build/runtime/AstralDecor.jar` | `/plugins/AstralDecor.jar` | 1.25.3 | `1521f09828beb6baf93b88e1cc7a1f80021176ad` |
-| `build/clases/AstralClases.jar` | `/plugins/AstralClases.jar` | 1.3.1 | `8e0f992cbd74b6a2468f57380edeb06146d075cc` |
+| `build/clases/AstralClases.jar` | `/plugins/update/AstralClases.jar` | 1.3.2 | `e1e79862e29a56624d2d65d809bc99983c0dd983` |
 
-AstralDecor remoto era 1.24.11. El nuevo JAR se genera desde la fuente actual
-versionada (1.25.3): incluye tambien las correcciones ya comprometidas de 1.25.x;
-conservar las configuraciones y datos existentes. Esta entrega no instala sus
-datapacks, recetas, modelos ni otros archivos asociados a entregas anteriores.
-No incluye ningun cambio local previo ajeno a esta tarea.
+Respaldar primero el JAR instalado. Paper aplica la carpeta update en el proximo
+arranque. Alternativa: con el servidor apagado, reemplazar solo
+`/plugins/AstralClases.jar` y arrancar. No instalar ningun otro archivo de build.
 
-Con el servidor encendido, subir cada JAR a `/plugins/update/` con el mismo nombre
-de la tabla. Paper los reemplaza al proximo arranque. Alternativa: con el servidor
-apagado, reemplazar solamente esos dos JAR en `/plugins/` y arrancar.
-Hacer respaldo de ambos JAR anteriores antes de reemplazarlos.
+**Requiere reinicio completo.** No hay comando de recarga para este cambio;
+no usar `/reload`, `mm reload` ni `skript reload`. La subida a update puede hacerse
+encendido. Esperar el reinicio diario autorizado o la orden del dueno; esta tarea
+no autoriza apagar/reiniciar. Nunca sustituir mundos ni usar Worlds > Upload.
 
-**Requiere reinicio completo.** No hacer hot reload de JAR, `/reload`, `mm reload`
-ni `skript reload`: no hay YAML, scripts, resource pack ni datapack para instalar.
-No reiniciar por cuenta propia: esperar el reinicio diario autorizado o una orden
-del dueno. No tocar mundos ni usar Worlds > Upload.
+## Verificacion remota pendiente
 
-## Verificaciones despues del reinicio
+1. Consola: AstralClases 1.3.2 habilitado y AstralDecor conserva 1.24.11; comprobar
+   hashes y que Paper aplico update sin errores nuevos.
+2. En world, libro T3 contra zombis T3/T4: ambos intercambian golpes y bajan vida
+   real/visible; dos cuerpos y un cartel por cuerpo. Revision visual con cliente real.
+3. Dueno, segundo jugador, mascota y domesticado siguen protegidos; mobs comunes
+   no pelean entre ellos. Verificar tambien una region/claim protegido real.
+4. Si hay problemas, restaurar solo el AstralClases respaldado en el siguiente
+   reinicio; no cambiar mundos ni protecciones globales.
 
-1. Consola: AstralDecor 1.25.3 y AstralClases 1.3.1 habilitados sin errores nuevos.
-   Comprobar hashes instalados y que `/plugins/update/` ya se aplico.
-2. Prueba del dueno: en `world`, usar un libro T3 cerca de zombis T3 y T4.
-   Los zombis deben elegir la invocacion, cada golpe aceptado debe bajarle vida,
-   y ella debe bajar la vida del enemigo y su numero visible.
-3. Un solo cartel por cuerpo, vida actualizada; dos cuerpos para el libro T3.
-   Verificar visualmente con cliente real: el ensayo local no certifica el render remoto.
-4. Probar dueno, otro jugador y mascota: no se lastiman ni se eligen como rivales.
-   Confirmar que mobs comunes sigan sin pelear entre ellos.
+## Reproduccion local
 
-Si algo falla, conservar la consola y volver a los dos JAR respaldados en el
-siguiente reinicio; no modificar protecciones globales ni mundos para compensarlo.
+`InvocacionServidorProbe` con AstralDecor 1.24.11: el control AstralClases 1.3.0
+dio 22 fallos en 58 comprobaciones (incluye cartel/protecciones y diagnostico de
+seguimiento ausente); zombis T3/T4 sin objetivo, vida 11.000/55.000 intacta.
+AstralClases 1.3.2 dio **79 comprobaciones, cero fallos**: combate en ambas
+direcciones, 600 HP T3, golpe base 3.833, dano recibido 120/440, un cartel,
+dos cuerpos, jugadores/mascota, mobs comunes, proyectiles por tirador,
+cancelaciones anteriores a NORMAL y limpieza del mapa en MONITOR.
 
-## Pruebas locales y reproduccion
+Primera corrida del ensayo original: 119/120; la primera escena de la matriz
+world/SURVIVAL no dio un golpe saliente. La entidad elevada a 10.000 HP para
+aislar IA termino con maximo 20 y murio antes de atacar. No se altero la prueba
+ni el balance para compensarlo; se repitio el ensayo con los mismos JAR:
+**120 comprobaciones, cero fallos**, incluidos lore, duracion, presupuesto de
+golpes, cooldown y matriz de enemigos en world/bosque, survival/creativo.
+La causa de esa anomalía aislada de vida queda sin determinar.
 
-Regresion `InvocacionServidorProbe`: ultima corrida 67 comprobaciones, 0 fallos
-con los JAR definitivos (el conteo incluye cada impacto y varia segun la IA).
-Ensayo original `tools/probar_invocacion_paper.py`: 120 comprobaciones, 0 fallos,
-con el mismo overlay real y despues de corregir la sobrescritura del lore.
-Invocaciones T3 conservan 600 HP y golpe base 3.833 (3.771,67 despues de armadura
-natural del zombi); reciben 120 de un zombi T3 y 440 de uno T4 en el ensayo.
-Se verifica vida real por impacto, texto de vida, un cartel, dos cuerpos,
-dueno/segundo jugador/mascota y proteccion entre mobs comunes.
-
-Plugins habilitados comprobados: AstralDecor, AstralClases, AstralProgression,
-AstralMesa, AstralParty, AstralJefesInmunes, AstralTamanos, MythicMobs, BetterModel,
-GriefPrevention; ademas AuraSkills, AstralNudillos, Skript y PlaceholderAPI.
-Se usan el datapack remoto y las configs remotas de BetterModel, tamanos,
-GriefPrevention y defaults de MythicMobs. No se clonan los mundos/claims, jugadores
-ni todos los scripts del servidor. Los scripts revisados de escala/regeneracion/
-Temple no explican esta cancelacion general entre mobs.
-
-Las copias y los registros quedan solo en `.local/invocacion-29-11/`.
-El overlay contiene los JAR adicionales y las configs respetando sus rutas bajo
-`plugins/`; despues del control anterior, solo AstralDecor del overlay se reemplazo
-por el generado. Para repetir (JDK y dependencias Paper locales requeridos):
+Compilar: `python datapack-src/clases.py --jdk <jdk25-bin>`.
+El overlay privado conserva los JAR/configs descargados; AstralDecor se copia de
+`build/monturas/AstralDecor.jar` y se comprueba su SHA-1 antes del ensayo.
+No recompilar AstralDecor. El datapack remoto y AstralProgression remoto se usan
+como fixtures; no se copian mundos, jugadores ni todos los scripts/claims.
 
 ```text
-python datapack-src/clases.py --jdk <jdk25-bin>
-python datapack-src/build_runtime.py --jdk <jdk25-bin> --server .local/testsrv
-python tools/probar_invocacion_paper.py --java <jdk25-bin> --work .local/invocacion-repetir --pack .local/invocacion-29-11/remote/Items.zip --progression .local/invocacion-29-11/remote/AstralProgression.jar --overlay .local/invocacion-29-11/overlay --probe datapack-src/test_runtime/InvocacionServidorProbe.java --observer
-python tools/probar_invocacion_paper.py --java <jdk25-bin> --work .local/invocacion-repetir --reuse --pack .local/invocacion-29-11/remote/Items.zip --progression .local/invocacion-29-11/remote/AstralProgression.jar --overlay .local/invocacion-29-11/overlay
+python tools/probar_invocacion_paper.py --java <jdk25-bin> --work .local/invocacion-correccion-base --pack .local/invocacion-29-11/remote/Items.zip --progression .local/invocacion-29-11/remote/AstralProgression.jar --overlay .local/invocacion-29-11/overlay --probe datapack-src/test_runtime/InvocacionServidorProbe.java --observer
+python tools/probar_invocacion_paper.py --java <jdk25-bin> --work .local/invocacion-correccion-base --reuse --pack .local/invocacion-29-11/remote/Items.zip --progression .local/invocacion-29-11/remote/AstralProgression.jar --overlay .local/invocacion-29-11/overlay
 ```
 
-Para el control anterior, usar `--clases` apuntando al JAR viejo y un overlay
-que conserve AstralDecor anterior. Nunca usar la carpeta de un servidor real como
-`--work`. Los ensayos usan exclusivamente 127.0.0.1:25621 y se apagan al terminar.
+Control negativo: agregar `--clases .local/invocacion-29-11/remote/AstralClases.jar`
+(1.3.0, SHA-1 `adff0211e9083f08deb284f0de97f21b14eea4c5`).
+Los ensayos usan 127.0.0.1:25621 y se apagan al terminar. Logs y fixtures quedan
+solo en .local. Consultas de actualizaciones pueden devolver HTTP 403; los avisos
+de metaskills ajenos al fixture y API obsoleta no certifican fallos de combate.
 
-Avisos de ensayo: consultas de actualizaciones de PacketEvents/Skript devuelven
-HTTP 403; faltan metaskills de mobs ajenos al fixture y aparecen advertencias de
-API obsoleta. No son errores del combate probado. No se afirma una copia completa
-del servidor ni una verificacion visual con cliente real.
+## Aviso cuando quede en vivo
 
-## Aviso para cuando quede en vivo
-
-Pendiente de publicar despues de verificar el reinicio (no se envio):
+Pendiente de publicar despues de comprobar el reinicio:
 "Invocador: las invocaciones vuelven a combatir y recibir golpes de los enemigos.
 Corregimos el nombre duplicado y la proteccion entre invocaciones y mascotas."
