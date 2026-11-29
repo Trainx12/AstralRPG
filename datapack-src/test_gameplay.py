@@ -69,6 +69,9 @@ class GameplayTests(unittest.TestCase):
         self.assertNotIn('loop-player is swimming:',text)
         self.assertIn('on player jump key press:\n    if astral_dungeon(world of player) is true:\n        stop',text)
         self.assertNotIn('flight mode',text)
+        # 28/11/2026: se pueden llevar, no usar (no hay revision de inventario al entrar).
+        self.assertNotIn('astral_forbidden',text)
+        self.assertIn('on toggle gliding:',text)
 
     def test_titles_are_owned_permanently_and_equipping_is_guarded(self):
         for _,_,_,commands in cosmetic_rewards():

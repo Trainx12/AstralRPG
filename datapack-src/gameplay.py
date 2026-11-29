@@ -446,33 +446,13 @@ function astral_builder(p: player) :: boolean:
             return true
     return false
 
-function astral_forbidden(p: player) :: boolean:
-    loop all items in inventory of {_p}:
-        if loop-item is elytra or ender pearl or chorus fruit or wind charge or water bucket:
-            return true
-        if loop-item is enchanted with riptide:
-            return true
-        if "%type of loop-item%" contains "trapdoor":
-            return true
-        if "%type of loop-item%" contains "boat":
-            return true
-        if "%type of loop-item%" contains "minecart":
-            return true
-    if chestplate of {_p} is elytra:
-        return true
-    if offhand item of {_p} is elytra or ender pearl or chorus fruit or wind charge or water bucket:
-        return true
-    if offhand item of {_p} is enchanted with riptide:
-        return true
-    return false
-
-on teleport:
-    if astral_dungeon(world of event-location) is true:
-        if astral_builder(player) is false:
-            if world of player is not world of event-location:
-                if astral_forbidden(player) is true:
-                    cancel event
-                    send "&cGuarda los objetos de escape antes de entrar: elitras, perlas, chorus, trampillas, cargas de viento, Propulsion, agua, botes y vagonetas." to player
+# 28/11/2026: los objetos de escape se pueden LLEVAR a la mazmorra (no se pueden poner bloques);
+# lo que se bloquea es USARLOS adentro: perlas, chorus, cargas de viento, Propulsion, botes, agua y elitras.
+on toggle gliding:
+    if event-entity is a player:
+        if astral_dungeon(world of event-entity) is true:
+            if astral_builder(event-entity) is false:
+                cancel event
 
 on break:
     if astral_dungeon(world of player) is true:

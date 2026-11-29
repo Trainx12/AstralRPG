@@ -39,6 +39,58 @@ def dungeons():
     return out
 
 
+def requisitos():
+    """28/11/2026: nadie entra (ni llevado por la party) sin haber ganado la mazmorra anterior.
+    Mismo permiso que las expediciones (astral.completada.<anterior>); los OP pasan."""
+    from viajes_mazmorras import PROGRESO, completada, destinations
+    names = {d['key']: d['name'] for d in destinations()}
+    L = []
+    for i, key in enumerate(PROGRESO[1:], 1):
+        prev = PROGRESO[i - 1]
+        L += [f'    if {{_key}} is "{key}":',
+              f'        set {{_req}} to "{completada(prev)}"',
+              f'        set {{_reqn}} to "{names[prev]}"']
+    L += ['    if {_req} is set:',
+          '        if {_p} does not have permission {_req}:',
+          '            send "&cPrimero termina la mazmorra &f%{_reqn}%&c." to {_p}',
+          '            stop']
+    return L
+
+
+def revision_party():
+    """28/11/2026 (pedido del dueno): la party entra completa o no entra nadie.
+    - Alguien sin la mazmorra anterior ganada: cartel a los que estan en el lobby y en el chat quien y cual le falta.
+    - Alguien fuera del lobby (Survival u otro mundo): tampoco entra el lider; al de afuera le llega
+      "Intento de inicio de mazmorra"."""
+    cartel = ('send title "&c&lMazmorra bloqueada" with subtitle "&fAlguien no cumple con lo necesario para esta mazmorra" '
+              'to {_aca::*} for 4 seconds with fadein 5 ticks and fadeout 10 ticks')
+    return [
+        '        # Revision de la party (28/11/2026): entran todos o ninguno.',
+        '        loop {_m::*}:',
+        '            if loop-value is {_p}:',
+        '                add loop-value to {_aca::*}',
+        '            else if name of world of loop-value is "lobby" or name of world of {_p}:',
+        '                add loop-value to {_aca::*}',
+        '            else:',
+        '                add loop-value to {_lejos::*}',
+        '            if {_req} is set:',
+        '                if loop-value does not have permission {_req}:',
+        '                    add loop-value to {_falta::*}',
+        '        if {_falta::*} is set:',
+        '            ' + cartel,
+        '            loop {_falta::*}:',
+        '                send "&e%name of loop-value% &cno cumple con lo necesario: &ftiene que vencer &e%{_reqn}% &fantes de entrar a &e%{_nombre}%&f." to {_aca::*}',
+        '            stop',
+        '        if {_lejos::*} is set:',
+        '            ' + cartel,
+        '            loop {_lejos::*}:',
+        '                send "&e%name of loop-value% &cno esta en el lobby y no se puede comenzar la mazmorra. &fQue vuelva al lobby o sacalo de la party para iniciar." to {_aca::*}',
+        '            send title "&e&lIntento de inicio de mazmorra" with subtitle "&fTu party quiere entrar a %{_nombre}%" to {_lejos::*} for 4 seconds with fadein 5 ticks and fadeout 10 ticks',
+        '            send "&eTus companeros de party quieren iniciar &f%{_nombre}%&e, pero no pueden mientras estes en el Survival (fuera del lobby). &fVolve al lobby con &a/spawn &fo sali de la party con &c/party salir&f." to {_lejos::*}',
+        '            stop',
+    ]
+
+
 def all_worlds():
     return [bukkit(dim) for d in dungeons() for dim in d['dims']]
 
@@ -219,6 +271,7 @@ def script(minutos=MINUTOS_FIN):
             L += [f'        set {{_dim::{n}}} to "{dim}"', f'        set {{_mundo::{n}}} to "{bukkit(dim)}"']
     L += ['    if {_nombre} is not set:',
           '        stop',
+          *requisitos(),
           '    # 1) Si un companero de party ya esta adentro, va a su copia.',
           '    set {_m::*} to party_miembros({_p})',
           '    set {_elegida} to 0',
@@ -235,6 +288,7 @@ def script(minutos=MINUTOS_FIN):
           '        set {_grupo::*} to {_p}',
           '    else:',
           '        set {_nueva} to true',
+          *revision_party(),
           '        # 2) Primera copia vacia (y vacia hace un rato, para que se reinicien las salas).',
           f'        loop {COPIES} times:',
           '            set {_w} to world({_mundo::%loop-number%})',
