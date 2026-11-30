@@ -2,7 +2,7 @@
 # Tier y dano propios de cada arma: special_weapons.py / balance_equipo.py.
 options:
     cd_agua: 1.1
-    dano_danza: 12500
+    dano_danza: 62500
     dano_estallido: 18750.0
     # Mana y recargas: los completa special_weapons.py desde escala.py (referencia Hypixel).
     mana_destello: 50
@@ -174,7 +174,7 @@ function asw_requirement(p: player) :: boolean:
         if asw_level({_p}, "fighting", "Combate", 22) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.espada_sombras":
-        if asw_level({_p}, "fighting", "Combate", 28) is false:
+        if asw_level({_p}, "fighting", "Combate", 34) is false:
             return false
     if scoreboard tags of {_p} contains "astral.special.espada_destello":
         if asw_level({_p}, "fighting", "Combate", 16) is false:

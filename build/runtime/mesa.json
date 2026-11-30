@@ -5502,7 +5502,7 @@
     "group": "Especiales",
     "table": false,
     "requirements": {
-      "auraskills:fighting": 28
+      "auraskills:fighting": 34
     }
   },
   {

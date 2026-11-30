@@ -3237,6 +3237,8 @@ if ITEM_VERSION == 32:
 
 from alas_forja import preserve_modifiers
 preserve_modifiers(files)
+from danza_ender import migrate as migrate_danza_ender
+migrate_danza_ender(files, ITEMS)
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)

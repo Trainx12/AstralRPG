@@ -1,7 +1,7 @@
 """Balance 16/11: datos compartidos por fichas, generadores y ensayo."""
 from escala import DANO, HECHIZO, MANA_HECHIZO
 
-SPECIAL_TIERS = {'espada_destello': 2, 'espada_tormenta': 3, 'espada_sombras': 4,
+SPECIAL_TIERS = {'espada_destello': 2, 'espada_tormenta': 3, 'espada_sombras': 5,
                  'hacha_terremoto': 3, 'varita_estallido': 4, 'varita_curacion': 3}
 TALISMAN_PCT = (.05, .10, .20)
 LANZA_DANO = .9
