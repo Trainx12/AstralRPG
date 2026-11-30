@@ -115,6 +115,27 @@ ITEM_NOMBRE = {'chispa_astral': 'Chispa Astral', 'chispa_astral_pl': 'Chispas As
                'manzana_esmeralda': 'Manzana Esmeralda'}
 
 
+ITEM_NOMBRE_TODOS = {'chispa_astral': ('Chispa Astral', 'Chispas Astrales'), 'gema_luminica': ('Gema Luminica', 'Gemas Luminicas'),
+                     'gema_luminica_perfecta': ('Gema Luminica Perfecta', 'Gemas Luminicas Perfectas'),
+                     'cristal_refinado': ('Cristal Refinado', 'Cristales Refinados'),
+                     'frasco_xp_pequeno': ('Frasco de XP pequeno', 'Frascos de XP pequenos'),
+                     'frasco_xp_grande': ('Frasco de XP grande', 'Frascos de XP grandes'),
+                     'frasco_xp_gigante': ('Frasco de XP gigante', 'Frascos de XP gigantes'),
+                     'manzana_esmeralda': ('Manzana Esmeralda', 'Manzanas Esmeralda'), 'barril_xp': ('Barril de XP', 'Barriles de XP')}
+
+
+def premio_lineas(pos):
+    """30/11 (dueno): lista clara de lo que recibe cada puesto, para el chat al entregar."""
+    out = [f'{PLATA[pos]:,}$ de plata'.replace(',', '.')]
+    out += [f'{n} {"tiradas" if n > 1 else "tirada"} del Gacha {"de Cosmeticos" if g == "gacha_cosmeticos" else "RPG"}'
+            for g, n in TIRADAS[pos]]
+    for item, n in ITEMS[pos]:
+        uno, varios = ITEM_NOMBRE_TODOS.get(item, (item, item))
+        out.append(f'{n} {varios}' if n > 1 else uno)
+    out.append(f'+{XP_EXTRA[pos]}%% de experiencia de skills por {DIAS_EXTRA} dias')
+    return out
+
+
 def premio_texto(pos):
     """Resumen corto del premio de un puesto (para el aviso al entrar a la zona)."""
     partes = [f'{PLATA[pos]:,}$'.replace(',', '.')]
@@ -185,19 +206,29 @@ def skript():
         f'    if {{_w}} is "{d["world"]}":\n        set {{-rk.pk::%uuid of {{_p}}%}} to "parkour_{pid}"\n'
         f'        set {{-rk.ini::%uuid of {{_p}}%}} to location({d["arrival"][0]}, {d["arrival"][1]}, {d["arrival"][2]}, world of {{_p}})'
         for pid, d in lleg.items())
+    # 30/11 (dueno): los premios se dan de a uno, en orden, con la lista de lo que recibe (antes todo de golpe:
+    # rk_premio tenia esperas y Skript seguia con el proximo premio sin esperar, asi que se mezclaban).
     premios = []
+    I = ' ' * 12
     for pos in (1, 2, 3):
-        cmd = [f'        execute console command "eco give %{{_n}}% {PLATA[pos]}"']
-        for gid, n in TIRADAS[pos]:
-            cmd += [f'        execute console command "crates give virtual {gid} {n} %{{_n}}% -s"',
-                    f'        wait 1 second',
-                    f'        execute console command "sudo %{{_n}}% crates mass-open {gid} virtual {n}"',
-                    '        wait 8 seconds']
+        cmd = [f'{I}send "&7Recibis:" to {{_p}}']
+        cmd += [f'{I}send "  &a+ &f{t}" to {{_p}}' for t in premio_lineas(pos)]
+        cmd += [f'{I}send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({{_t}})%" to {{_p}}']
+        if pos == 1:
+            cmd += [f'{I}send "  &a+ &fTitulo de {DIAS_EXTRA} dias &e&l«{TITULO_SEMANA[1]}» &fy &d&lAura de Campeon" to {{_p}}']
+        cmd += [f'{I}wait 3 seconds',
+                f'{I}execute console command "eco give %{{_n}}% {PLATA[pos]}"']
         for item, n in ITEMS[pos]:
-            cmd += [f'        execute console command "loot give %{{_n}}% loot astral:item/{item}"'] * n
-        cmd += [f'        execute console command "lp user %{{_n}}% permission settemp auraskills.multiplier.{XP_EXTRA[pos]} true {DIAS_EXTRA}d replace"',
-                f'        send "&b✦ +{XP_EXTRA[pos]}%% de experiencia de skills por {DIAS_EXTRA} dias." to {{_p}}']
-        premios.append(f'    if {{_pos}} is {pos}:\n' + '\n'.join(cmd))
+            cmd += [f'{I}execute console command "loot give %{{_n}}% loot astral:item/{item}"'] * n
+        cmd += [f'{I}execute console command "lp user %{{_n}}% permission settemp auraskills.multiplier.{XP_EXTRA[pos]} true {DIAS_EXTRA}d replace"']
+        for gid, n in TIRADAS[pos]:
+            nom = 'Cosmeticos' if gid == 'gacha_cosmeticos' else 'RPG'
+            cmd += [f'{I}send "&d✦ Abriendo {n} {"tiradas" if n > 1 else "tirada"} del Gacha {nom}..." to {{_p}}',
+                    f'{I}execute console command "crates give virtual {gid} {n} %{{_n}}% -s"',
+                    f'{I}wait 1 second',
+                    f'{I}execute console command "sudo %{{_n}}% crates mass-open {gid} virtual {n}"',
+                    f'{I}wait 6 seconds']
+        premios.append(f'        if {{_pos}} is {pos}:\n' + '\n'.join(cmd))
     premios = '\n'.join(premios)
     campeones = '\n'.join(
         f'    if {{astral.rk.campeon::{rid}}} is set:\n        add 1 to {{_i}}\n'
@@ -565,6 +596,10 @@ function rk_cerrar():
     broadcast "&6&l✦ Cierre semanal de los rankings ✦"
 {chr(10).join(f'    rk_cerrar_uno("{rid}")' for rid in ids)}
     rk_borrar_puntajes()
+    # Primero se cierra todo y despues se avisa a cada uno con la lista completa de sus tops.
+    wait 5 seconds
+    loop all players:
+        rk_entregar(loop-player)
 
 # 23/11: al cerrar todo vuelve a 0 (puntajes de la semana, grupos y record), no queda nada de la semana anterior.
 function rk_borrar_puntajes():
@@ -593,48 +628,85 @@ function rk_cerrar_uno(r: text):
 
 function rk_premio_pendiente(u: text, r: text, pos: number):
     add "%{{_r}}%|%{{_pos}}%" to {{astral.rk.premio::%{{_u}}%::*}}
-    loop all players:
-        "%uuid of loop-player%" is {{_u}}
-        rk_entregar(loop-player)
 
 on join:
-    wait 8 seconds
+    # Espera a que cargue el pack de texturas para que el aviso no pase de largo.
+    wait 12 seconds
     player is online
     rk_entregar(player)
 
+function rk_puesto_color(pos: number) :: text:
+    if {{_pos}} is 1:
+        return "{COLOR_PUESTO[1]}"
+    if {{_pos}} is 2:
+        return "{COLOR_PUESTO[2]}"
+    return "{COLOR_PUESTO[3]}"
+
+# 30/11 (dueno): al entrar, aviso en pantalla + lista en el chat de los tops donde quedo y en que puesto,
+# y despues los premios de cada top, de a uno. Si se desconecta en el medio, lo que falta queda guardado.
 function rk_entregar(p: player):
     set {{_id}} to uuid of {{_p}}
+    {{-rk.entregando::%{{_id}}%}} is not set
+    size of {{astral.rk.premio::%{{_id}}%::*}} > 0
+    set {{-rk.entregando::%{{_id}}%}} to true
     set {{_n}} to name of {{_p}}
     loop {{astral.rk.premio::%{{_id}}%::*}}:
         add loop-value to {{_lista::*}}
     delete {{astral.rk.premio::%{{_id}}%::*}}
+    set {{_total}} to size of {{_lista::*}}
+    play sound "ui.toast.challenge_complete" to {{_p}}
+    if {{_total}} is 1:
+        send title "&6&l✦ ¡Premio de ranking! ✦" with subtitle "&eQuedaste en un top de la semana" to {{_p}} for 5 seconds
+    else:
+        send title "&6&l✦ ¡Premios de ranking! ✦" with subtitle "&eQuedaste en %{{_total}}% tops de la semana" to {{_p}} for 5 seconds
+    send " " to {{_p}}
+    send "&6&l✦ Rankings semanales: recibis recompensas ✦" to {{_p}}
+    send "&7La semana cerro y entraste en estos tops:" to {{_p}}
     loop {{_lista::*}}:
         set {{_parts::*}} to loop-value split at "|"
+        set {{_pos}} to {{_parts::2}} parsed as integer
+        send "  %rk_puesto_color({{_pos}})%%{{_pos}}%° puesto &7en &f%rk_nombre({{_parts::1}})%" to {{_p}}
+    send "&7Ahora te damos los premios de cada uno, de a uno." to {{_p}}
+    wait 5 seconds
+    set {{_i}} to 0
+    while {{_i}} < {{_total}}:
+        add 1 to {{_i}}
+        if {{_p}} is not online:
+            # Se fue: lo que falta queda para la proxima vez que entre.
+            set {{_j}} to {{_i}}
+            while {{_j}} <= {{_total}}:
+                add {{_lista::%{{_j}}%}} to {{astral.rk.premio::%{{_id}}%::*}}
+                add 1 to {{_j}}
+            delete {{-rk.entregando::%{{_id}}%}}
+            stop
+        set {{_parts::*}} to {{_lista::%{{_i}}%}} split at "|"
         set {{_r}} to {{_parts::1}}
         set {{_pos}} to {{_parts::2}} parsed as integer
-        send "&6&l✦ Premio de ranking: &e%rk_nombre({{_r}})% &6%{{_pos}}%° puesto" to {{_p}}
-        play sound "ui.toast.challenge_complete" to {{_p}}
         set {{_t}} to rk_titulo({{_r}}, {{_pos}})
+        send " " to {{_p}}
+        send "&6&l✦ Premio %{{_i}}% de %{{_total}}%: &e&l%rk_nombre({{_r}})% &7- %rk_puesto_color({{_pos}})%%{{_pos}}%° puesto" to {{_p}}
+        send title "&e%rk_nombre({{_r}})%" with subtitle "%rk_puesto_color({{_pos}})%%{{_pos}}%° puesto" to {{_p}} for 3 seconds
+        play sound "entity.player.levelup" to {{_p}}
         execute console command "lp user %{{_n}}% permission set astral.ranking.titulo.%{{_t}}% true"
-        send "&7Titulo exclusivo desbloqueado: %rk_titulo_texto({{_t}})% &7(equipalo con &f/trofeos&7)" to {{_p}}
         if {{_pos}} is 1:
             execute console command "lp user %{{_n}}% permission set astral.ranking.aura true"
             execute console command "lp user %{{_n}}% permission settemp astral.ranking.titulo.{TITULO_SEMANA[0]} true {DIAS_EXTRA}d replace"
-            send "&7Titulo de {DIAS_EXTRA} dias: &e&l«{TITULO_SEMANA[1]}» &7(&f/trofeos&7)." to {{_p}}
-            send "&7Cosmetico exclusivo: &d&lAura de Campeon &7(&f/trofeos aura&7)." to {{_p}}
+{premios}
+        if {{_pos}} is 1:
             if {{_r}} starts with "parkour_":
                 if {{_p}} has permission "astral.mascota.{MASCOTA_PARKOUR}":
+                    send "&6✦ Ya tenias la mascota &f&lFenix&6: te damos 10 tiradas de Monturas." to {{_p}}
                     execute console command "crates give virtual gacha_monturas 10 %{{_n}}% -s"
                     wait 1 second
                     execute console command "sudo %{{_n}}% crates mass-open gacha_monturas virtual 10"
-                    wait 8 seconds
+                    wait 6 seconds
                 else:
                     execute console command "lp user %{{_n}}% permission set astral.mascota.{MASCOTA_PARKOUR} true"
                     send "&6✦ Mascota rara: &f&lFenix&6. Llamala desde &f/mascotas&6." to {{_p}}
-        rk_premio({{_p}}, {{_n}}, {{_pos}})
-
-function rk_premio(p: player, n: text, pos: number):
-{premios}
+        wait 3 seconds
+    send " " to {{_p}}
+    send "&a✦ Listo: ya tenes todos tus premios de ranking. &7Tus titulos estan en &f/trofeos&7." to {{_p}}
+    delete {{-rk.entregando::%{{_id}}%}}
 
 # ------------------------------------------------------------------ trofeos: titulos y aura
 function rk_titulo_texto(k: text) :: text:

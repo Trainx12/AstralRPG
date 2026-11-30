@@ -533,6 +533,10 @@ function rk_cerrar():
     rk_cerrar_uno("minas")
     rk_cerrar_uno("bosque")
     rk_borrar_puntajes()
+    # Primero se cierra todo y despues se avisa a cada uno con la lista completa de sus tops.
+    wait 5 seconds
+    loop all players:
+        rk_entregar(loop-player)
 
 # 23/11: al cerrar todo vuelve a 0 (puntajes de la semana, grupos y record), no queda nada de la semana anterior.
 function rk_borrar_puntajes():
@@ -561,99 +565,173 @@ function rk_cerrar_uno(r: text):
 
 function rk_premio_pendiente(u: text, r: text, pos: number):
     add "%{_r}%|%{_pos}%" to {astral.rk.premio::%{_u}%::*}
-    loop all players:
-        "%uuid of loop-player%" is {_u}
-        rk_entregar(loop-player)
 
 on join:
-    wait 8 seconds
+    # Espera a que cargue el pack de texturas para que el aviso no pase de largo.
+    wait 12 seconds
     player is online
     rk_entregar(player)
 
+function rk_puesto_color(pos: number) :: text:
+    if {_pos} is 1:
+        return "&6&l"
+    if {_pos} is 2:
+        return "&f&l"
+    return "&c"
+
+# 30/11 (dueno): al entrar, aviso en pantalla + lista en el chat de los tops donde quedo y en que puesto,
+# y despues los premios de cada top, de a uno. Si se desconecta en el medio, lo que falta queda guardado.
 function rk_entregar(p: player):
     set {_id} to uuid of {_p}
+    {-rk.entregando::%{_id}%} is not set
+    size of {astral.rk.premio::%{_id}%::*} > 0
+    set {-rk.entregando::%{_id}%} to true
     set {_n} to name of {_p}
     loop {astral.rk.premio::%{_id}%::*}:
         add loop-value to {_lista::*}
     delete {astral.rk.premio::%{_id}%::*}
+    set {_total} to size of {_lista::*}
+    play sound "ui.toast.challenge_complete" to {_p}
+    if {_total} is 1:
+        send title "&6&l✦ ¡Premio de ranking! ✦" with subtitle "&eQuedaste en un top de la semana" to {_p} for 5 seconds
+    else:
+        send title "&6&l✦ ¡Premios de ranking! ✦" with subtitle "&eQuedaste en %{_total}% tops de la semana" to {_p} for 5 seconds
+    send " " to {_p}
+    send "&6&l✦ Rankings semanales: recibis recompensas ✦" to {_p}
+    send "&7La semana cerro y entraste en estos tops:" to {_p}
     loop {_lista::*}:
         set {_parts::*} to loop-value split at "|"
+        set {_pos} to {_parts::2} parsed as integer
+        send "  %rk_puesto_color({_pos})%%{_pos}%° puesto &7en &f%rk_nombre({_parts::1})%" to {_p}
+    send "&7Ahora te damos los premios de cada uno, de a uno." to {_p}
+    wait 5 seconds
+    set {_i} to 0
+    while {_i} < {_total}:
+        add 1 to {_i}
+        if {_p} is not online:
+            # Se fue: lo que falta queda para la proxima vez que entre.
+            set {_j} to {_i}
+            while {_j} <= {_total}:
+                add {_lista::%{_j}%} to {astral.rk.premio::%{_id}%::*}
+                add 1 to {_j}
+            delete {-rk.entregando::%{_id}%}
+            stop
+        set {_parts::*} to {_lista::%{_i}%} split at "|"
         set {_r} to {_parts::1}
         set {_pos} to {_parts::2} parsed as integer
-        send "&6&l✦ Premio de ranking: &e%rk_nombre({_r})% &6%{_pos}%° puesto" to {_p}
-        play sound "ui.toast.challenge_complete" to {_p}
         set {_t} to rk_titulo({_r}, {_pos})
+        send " " to {_p}
+        send "&6&l✦ Premio %{_i}% de %{_total}%: &e&l%rk_nombre({_r})% &7- %rk_puesto_color({_pos})%%{_pos}%° puesto" to {_p}
+        send title "&e%rk_nombre({_r})%" with subtitle "%rk_puesto_color({_pos})%%{_pos}%° puesto" to {_p} for 3 seconds
+        play sound "entity.player.levelup" to {_p}
         execute console command "lp user %{_n}% permission set astral.ranking.titulo.%{_t}% true"
-        send "&7Titulo exclusivo desbloqueado: %rk_titulo_texto({_t})% &7(equipalo con &f/trofeos&7)" to {_p}
         if {_pos} is 1:
             execute console command "lp user %{_n}% permission set astral.ranking.aura true"
             execute console command "lp user %{_n}% permission settemp astral.ranking.titulo.campeon_de_la_semana true 7d replace"
-            send "&7Titulo de 7 dias: &e&l«Campeon de la Semana» &7(&f/trofeos&7)." to {_p}
-            send "&7Cosmetico exclusivo: &d&lAura de Campeon &7(&f/trofeos aura&7)." to {_p}
+        if {_pos} is 1:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f3.000.000$ de plata" to {_p}
+            send "  &a+ &f5 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &f2 tiradas del Gacha RPG" to {_p}
+            send "  &a+ &f2 Chispas Astrales" to {_p}
+            send "  &a+ &f3 Frascos de XP pequenos" to {_p}
+            send "  &a+ &f2 Frascos de XP grandes" to {_p}
+            send "  &a+ &fFrasco de XP gigante" to {_p}
+            send "  &a+ &fManzana Esmeralda" to {_p}
+            send "  &a+ &fGema Luminica Perfecta" to {_p}
+            send "  &a+ &f+10%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            send "  &a+ &fTitulo de 7 dias &e&l«Campeon de la Semana» &fy &d&lAura de Campeon" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 3000000"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_gigante"
+            execute console command "loot give %{_n}% loot astral:item/manzana_esmeralda"
+            execute console command "loot give %{_n}% loot astral:item/gema_luminica_perfecta"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.10 true 7d replace"
+            send "&d✦ Abriendo 5 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 5 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 5"
+            wait 6 seconds
+            send "&d✦ Abriendo 2 tiradas del Gacha RPG..." to {_p}
+            execute console command "crates give virtual gacha_rpg 2 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 2"
+            wait 6 seconds
+        if {_pos} is 2:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f1.500.000$ de plata" to {_p}
+            send "  &a+ &f3 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &f1 tirada del Gacha RPG" to {_p}
+            send "  &a+ &fChispa Astral" to {_p}
+            send "  &a+ &f2 Frascos de XP pequenos" to {_p}
+            send "  &a+ &fFrasco de XP grande" to {_p}
+            send "  &a+ &f2 Cristales Refinados" to {_p}
+            send "  &a+ &f+5%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 1500000"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
+            send "&d✦ Abriendo 3 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 3 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 3"
+            wait 6 seconds
+            send "&d✦ Abriendo 1 tirada del Gacha RPG..." to {_p}
+            execute console command "crates give virtual gacha_rpg 1 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 1"
+            wait 6 seconds
+        if {_pos} is 3:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f750.000$ de plata" to {_p}
+            send "  &a+ &f2 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &fGema Luminica" to {_p}
+            send "  &a+ &fFrasco de XP pequeno" to {_p}
+            send "  &a+ &fFrasco de XP grande" to {_p}
+            send "  &a+ &fCristal Refinado" to {_p}
+            send "  &a+ &f+5%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 750000"
+            execute console command "loot give %{_n}% loot astral:item/gema_luminica"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
+            send "&d✦ Abriendo 2 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 2 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 2"
+            wait 6 seconds
+        if {_pos} is 1:
             if {_r} starts with "parkour_":
                 if {_p} has permission "astral.mascota.fenix":
+                    send "&6✦ Ya tenias la mascota &f&lFenix&6: te damos 10 tiradas de Monturas." to {_p}
                     execute console command "crates give virtual gacha_monturas 10 %{_n}% -s"
                     wait 1 second
                     execute console command "sudo %{_n}% crates mass-open gacha_monturas virtual 10"
-                    wait 8 seconds
+                    wait 6 seconds
                 else:
                     execute console command "lp user %{_n}% permission set astral.mascota.fenix true"
                     send "&6✦ Mascota rara: &f&lFenix&6. Llamala desde &f/mascotas&6." to {_p}
-        rk_premio({_p}, {_n}, {_pos})
-
-function rk_premio(p: player, n: text, pos: number):
-    if {_pos} is 1:
-        execute console command "eco give %{_n}% 3000000"
-        execute console command "crates give virtual gacha_cosmeticos 5 %{_n}% -s"
-        wait 1 second
-        execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 5"
-        wait 8 seconds
-        execute console command "crates give virtual gacha_rpg 2 %{_n}% -s"
-        wait 1 second
-        execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 2"
-        wait 8 seconds
-        execute console command "loot give %{_n}% loot astral:item/chispa_astral"
-        execute console command "loot give %{_n}% loot astral:item/chispa_astral"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_gigante"
-        execute console command "loot give %{_n}% loot astral:item/manzana_esmeralda"
-        execute console command "loot give %{_n}% loot astral:item/gema_luminica_perfecta"
-        execute console command "lp user %{_n}% permission settemp auraskills.multiplier.10 true 7d replace"
-        send "&b✦ +10%% de experiencia de skills por 7 dias." to {_p}
-    if {_pos} is 2:
-        execute console command "eco give %{_n}% 1500000"
-        execute console command "crates give virtual gacha_cosmeticos 3 %{_n}% -s"
-        wait 1 second
-        execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 3"
-        wait 8 seconds
-        execute console command "crates give virtual gacha_rpg 1 %{_n}% -s"
-        wait 1 second
-        execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 1"
-        wait 8 seconds
-        execute console command "loot give %{_n}% loot astral:item/chispa_astral"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
-        execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
-        execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
-        execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
-        send "&b✦ +5%% de experiencia de skills por 7 dias." to {_p}
-    if {_pos} is 3:
-        execute console command "eco give %{_n}% 750000"
-        execute console command "crates give virtual gacha_cosmeticos 2 %{_n}% -s"
-        wait 1 second
-        execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 2"
-        wait 8 seconds
-        execute console command "loot give %{_n}% loot astral:item/gema_luminica"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
-        execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
-        execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
-        execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
-        send "&b✦ +5%% de experiencia de skills por 7 dias." to {_p}
+        wait 3 seconds
+    send " " to {_p}
+    send "&a✦ Listo: ya tenes todos tus premios de ranking. &7Tus titulos estan en &f/trofeos&7." to {_p}
+    delete {-rk.entregando::%{_id}%}
 
 # ------------------------------------------------------------------ trofeos: titulos y aura
 function rk_titulo_texto(k: text) :: text:
