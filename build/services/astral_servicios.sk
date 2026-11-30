@@ -5394,10 +5394,13 @@ function asg_open(p: player, mode: text):
             set slot (49 + loop-number) of {_inv} to {_g}
         set slot 45 of {_inv} to asg_icon("astral:servicios/forja_atras_0", "&eDevolver objeto")
         set slot 53 of {_inv} to asg_icon("astral:servicios/forja_cerrar_0", "&cCerrar y devolver")
-    # Acceso oculto a Alas del Vacio.
+    # Acceso a Alas del Vacio: publico con navepremios publico (29/11), si no solo el dueno.
     if {_mode} is "forge":
+        set {_alasok} to {navepremios.publico}
         if name of {_p} is "ByTrainx":
-            set slot 9 of {_inv} to elytra named "&dAlas del Vacio"
+            set {_alasok} to true
+        if {_alasok} is true:
+            set slot 9 of {_inv} to asg_icon("astral:alas_vacio", "&dAlas del Vacio")
             set lore of slot 9 of {_inv} to "&7Combinar o separar alas de una pechera." and "&7Sostene la pechera en la mano principal."
     asg_refresh({_p})
     open {_inv} to {_p}

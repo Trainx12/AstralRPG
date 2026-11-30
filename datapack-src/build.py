@@ -1894,6 +1894,21 @@ fn('mob/jefe_mundo', [
     *[f'execute if score #mt astral.tmp matches {t} run tag @s add astral.jm{t}' for t in range(1, TIER_MAX + 1)],
     'tag @s add ad.boss.scaled',
 ])
+# 29/11: mini copias del afijo Invocador de los jefes (mobs/mythic.py MINIS): tier del elegido o del jugador mas
+# cercano, pero vida (mob/tN) y dano (astral.mtN) de un mob comun, no de jefe. Sin elite ni azar de tier.
+fn('mob/mini', [
+    'tag @s add astral.seen',
+    'scoreboard players set #mt astral.tmp 1',
+    f'execute as @p[distance=..128,gamemode=!spectator] run function {NS}:player/lvl',
+    'execute if entity @a[distance=..128,gamemode=!spectator] run scoreboard players operation #mt astral.tmp = @p[distance=..128,gamemode=!spectator] astral.wt',
+    f'execute as @a[tag=astral.ancestral.target,limit=1] run function {NS}:player/lvl',
+    'execute if entity @a[tag=astral.ancestral.target,limit=1] run scoreboard players operation #mt astral.tmp = @a[tag=astral.ancestral.target,limit=1] astral.wt',
+    'execute if score #mt astral.tmp matches ..0 run scoreboard players set #mt astral.tmp 1',
+    *[f'execute if score #mt astral.tmp matches {t} run function {NS}:mob/t{t}' for t in range(1, TIER_MAX + 1)],
+    'scoreboard players operation @s astral.mt = #mt astral.tmp',
+    'data modify entity @s Health set value 1.0E30f',
+    f'function {NS}:mob/nombre',
+])
 fn('mob/jefe_vida', [
     *[f'execute if score @s astral.mt matches {t} run attribute @s minecraft:max_health base set {25*VIDA_REF[t]}' for t in range(1, TIER_MAX + 1)],
     'data modify entity @s Health set value 1.0E30f',
@@ -2908,6 +2923,7 @@ load = [
     "scoreboard objectives add astral.remd dummy",
     "scoreboard objectives add astral.ht dummy",
     "scoreboard objectives add astral.wt dummy",
+    "scoreboard objectives add astral.mini dummy",  # #pub 1 = mini copias del Invocador para todos (mythic.py MINIS)
     "scoreboard objectives add astral.at dummy",
     "scoreboard objectives add astral.mt dummy",
     "scoreboard objectives add astral.rem dummy",

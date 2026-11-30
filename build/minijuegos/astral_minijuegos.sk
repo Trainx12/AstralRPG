@@ -108,7 +108,11 @@ function astral_parkour_mode(p: player):
         remove "astral.op" from scoreboard tags of {_p}
         astral_mj_devolver({_p})
         if {astral.minijuegos.mode::%{_u}%} is set:
-            set gamemode of {_p} to {astral.minijuegos.mode::%{_u}%}
+            # 30/11: el modo guardado al entrar (Aventura del lobby) pisaba al del mundo de destino
+            # y quien salia directo al Survival (/home) quedaba en Aventura. Multiverse ya pone el
+            # modo de cada mundo; solo se devuelve creativo/espectador de un OP.
+            if {astral.minijuegos.mode::%{_u}%} is creative or spectator:
+                set gamemode of {_p} to {astral.minijuegos.mode::%{_u}%}
             delete {astral.minijuegos.mode::%{_u}%}
 
 # Dropper: al caer al agua bien abajo se pasa al siguiente nivel.

@@ -14,6 +14,22 @@ final class AstralGacha {
     private final NamespacedKey luck=new NamespacedKey("astral","suerte_hasta");
     private final Map<UUID,String> waiting=new HashMap<>();
     private static final Map<String,Integer> LIMITS=Map.of("gacha_rpg",50,"gacha_monturas",40,"gacha_cosmeticos",20);
+    /** Lugares libres que necesita el premio mas grande de cada gacha (ej. Cuero x4 = 4 objetos). */
+    private static final Map<String,Integer> NEED=Map.of("gacha_rpg",4,"gacha_monturas",2,"gacha_cosmeticos",1);
+    private final Map<UUID,Long> full=new HashMap<>();
+    private void warnFull(Player p,int need,String left) {
+        p.sendActionBar(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(
+            "<red>Inventario lleno</red> <gray>- libera <yellow>"+need+"</yellow> lugar"+(need>1?"es":"")+" para seguir ("+left+" tirada"+(left.equals("1")?"":"s")+" guardada"+(left.equals("1")?"":"s")+")"));
+        long now=System.currentTimeMillis();
+        Long last=full.get(p.getUniqueId());
+        if(last==null || now-last>60000) {
+            full.put(p.getUniqueId(),now);
+            p.sendMessage(net.kyori.adventure.text.minimessage.MiniMessage.miniMessage().deserialize(
+                "<gold>(!)</gold> <gray>Tus premios del gacha estan en pausa porque tu inventario esta lleno. "
+                +"Libera <yellow>"+need+"</yellow> lugar"+(need>1?"es":"")+" y siguen solos: no se pierde ninguna tirada."));
+            p.playSound(p.getLocation(),Sound.BLOCK_NOTE_BLOCK_BASS,1f,0.8f);
+        }
+    }
     AstralGacha(JavaPlugin plugin) {
         this.plugin=plugin;
         Bukkit.getScheduler().runTaskTimer(plugin,()->{
@@ -85,7 +101,11 @@ final class AstralGacha {
             var give=Class.forName("com.badbones69.crazycrates.paper.api.PrizeManager",true,loader)
                 .getMethod("givePrize",Player.class,c.getClass(),prize);
             boolean first=Boolean.parseBoolean(job[3]);
-            if(first && p.getInventory().firstEmpty()<0)return;
+            // Cada premio (no solo el primero) espera lugar: lo que no entra se perdia. Las tiradas quedan guardadas.
+            int need=NEED.get(gid),free=0;
+            for(var it:p.getInventory().getStorageContents())if(it==null || it.getType().isAir())free++;
+            if(free<need){warnFull(p,need,job[1]);return;}
+            full.remove(p.getUniqueId());
             Object chosen=first?null:c.getClass().getMethod("pickPrize",Player.class).invoke(c,p);
             if(!first && chosen==null)throw new IllegalStateException("Sin premio disponible");
             p.getPersistentDataContainer().set(flight,PersistentDataType.STRING,gid+","+before);

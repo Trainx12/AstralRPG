@@ -634,7 +634,7 @@ on load:
 # siempre (on load no ve los chunks sin cargar). Cada numero cuenta su edad y a los 3 s se borra, aunque sea viejo.
 every 1 second:
     execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg] run scoreboard players add @e[type=minecraft:text_display,tag=astral.dmg] astral.dmgedad 1"
-    execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}] run kill @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}]"
+    execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}] run minecraft:kill @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}]"
 
 # Arena PvP: stats propias contra jugadores (gameplay.py PVP_PCT). Corre al final, despues de la defensa.
 function astral_pvp_tier(a: player) :: number:
