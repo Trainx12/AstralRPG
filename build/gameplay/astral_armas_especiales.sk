@@ -520,15 +520,15 @@ function asw_quake(p: player):
     if {_qu} is 5:
         set {_quakeDamage} to {_quakeDamage} * 1.15
     if {_qu} is 6:
-        set {_quakeDamage} to {_quakeDamage} * 1.19
+        set {_quakeDamage} to {_quakeDamage} * 1.2
     if {_qu} is 7:
-        set {_quakeDamage} to {_quakeDamage} * 1.23
+        set {_quakeDamage} to {_quakeDamage} * 1.26
     if {_qu} is 8:
-        set {_quakeDamage} to {_quakeDamage} * 1.27
+        set {_quakeDamage} to {_quakeDamage} * 1.34
     if {_qu} is 9:
-        set {_quakeDamage} to {_quakeDamage} * 1.32
+        set {_quakeDamage} to {_quakeDamage} * 1.44
     if {_qu} is 10:
-        set {_quakeDamage} to {_quakeDamage} * 1.4
+        set {_quakeDamage} to {_quakeDamage} * 1.6
     set {_center} to location of {_p}
     play sound "entity.iron_golem.attack" with volume 0.9 and pitch 0.5 at {_p}
     execute console command "astralfx golpe %asw_dimension(world of {_p})% %x-coordinate of {_center}% %y-coordinate of {_center}% %z-coordinate of {_center}% c8a070 5 piedra"
@@ -672,15 +672,15 @@ function asw_hero(p: player):
     if {_lv} is 5:
         set {_heroDamage} to {_heroDamage} * 1.15
     if {_lv} is 6:
-        set {_heroDamage} to {_heroDamage} * 1.19
+        set {_heroDamage} to {_heroDamage} * 1.2
     if {_lv} is 7:
-        set {_heroDamage} to {_heroDamage} * 1.23
+        set {_heroDamage} to {_heroDamage} * 1.26
     if {_lv} is 8:
-        set {_heroDamage} to {_heroDamage} * 1.27
+        set {_heroDamage} to {_heroDamage} * 1.34
     if {_lv} is 9:
-        set {_heroDamage} to {_heroDamage} * 1.32
+        set {_heroDamage} to {_heroDamage} * 1.44
     if {_lv} is 10:
-        set {_heroDamage} to {_heroDamage} * 1.4
+        set {_heroDamage} to {_heroDamage} * 1.6
     asw_area({_p}, location of {_p}, 3, {_heroDamage}, "player")
     execute console command "astralfx golpe %asw_dimension(world of {_p})% %x-coordinate of {_p}% %y-coordinate of {_p}% %z-coordinate of {_p}% ffe9a0 3 luz"
     play sound "entity.player.attack.sweep" with volume 1 and pitch 1 at {_p}

@@ -400,7 +400,8 @@ MEJORAS = {
     9: (MEJORAS_PLATA[8], 0.5, [("chispa_astral", 3), ("nucleo_astral", 1)]),
     10: (MEJORAS_PLATA[9], 0.4, [("chispa_astral", 5), ("nucleo_astral", 1)]),
 }
-MEJORA_MINADO = [0.05, 0.10, 0.15, 0.20, 0.25, 0.30, 0.36, 0.42, 0.50, 0.60]
+# 30/11/2026: +6..+10 rinden mas cada nivel (cuestan mucha plata y chispas); +1..+5 sin cambios.
+MEJORA_MINADO = [0.05, 0.10, 0.15, 0.20, 0.25, 0.33, 0.42, 0.53, 0.66, 0.85]
 
 
 def mejora_de(iid, kind):
@@ -408,8 +409,8 @@ def mejora_de(iid, kind):
     return "mejora_armadura" if kind == "armor" else "mejora_taladro" if any(d["id"] == iid for d in DRILLS) else "mejora_arma"
 
 
-MEJORA_DANO = [1.03, 1.06, 1.09, 1.12, 1.15, 1.19, 1.23, 1.27, 1.32, 1.40]   # x dano del arma
-MEJORA_VIDA = [0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4, 4.5, 5]                       # % de vida por pieza (4 piezas +10 = +21%)
+MEJORA_DANO = [1.03, 1.06, 1.09, 1.12, 1.15, 1.20, 1.26, 1.34, 1.44, 1.60]   # x dano del arma
+MEJORA_VIDA = [0.5, 1, 1.5, 2, 2.5, 3.5, 4.5, 6, 7.5, 9]                     # % de vida por pieza (4 piezas +10 = +41%)
 
 # Tiers 6 a 10 (14/11/2026): armas, materiales y drops nuevos. Ver items_t6_10.py.
 from items_t6_10 import extend_weapons as _extend_weapons

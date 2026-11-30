@@ -51,6 +51,15 @@ def menu_data():
     items['gacha']={'slot':8,'material':'PAPER','item_model':'astral:cosmeticos/nav_gacha','item_flags':['HIDE_ATTRIBUTES'],'display_name':'&6&lConseguir mas titulos',
                     'lore':['&7Abre la gacha Galeria Celeste.','&7Consulta sus precios y premios antes de tirar.'],
                     'click_commands':['[openguimenu] gacha_cosmeticos_cos']}
+    # 30/11 (dueno): los titulos de ranking solo se equipaban con /trofeos y no aparecian aca.
+    # Boton que abre la lista con [Equipar]; solo lo ve quien gano alguno.
+    from rankings import titulos as rk_titulos
+    rk={f'rk_{k}':{'type':'has permission','permission':'astral.ranking.titulo.'+k} for k in rk_titulos()}
+    items['ranking']={'slot':6,'material':'GOLDEN_HELMET','item_flags':['HIDE_ATTRIBUTES'],
+                      'display_name':'&6&lTitulos de ranking',
+                      'lore':['&7Los que ganaste en el top 3','&7de los rankings semanales.','','&eClic para verlos y equiparlos.'],
+                      'view_requirement':{'minimum_requirements':1,'requirements':rk},
+                      'click_commands':['[close]','[player] trofeos']}
     items['back']={'slot':45,'material':'PAPER','item_model':'astral:cosmeticos/nav_back','item_flags':['HIDE_ATTRIBUTES'],'display_name':'&fVolver a Cosmeticos','click_commands':['[openguimenu] cosmeticos']}
     items['close']={'slot':53,'material':'PAPER','item_model':'astral:cosmeticos/nav_close','item_flags':['HIDE_ATTRIBUTES'],'display_name':'&cCerrar','click_commands':['[close]']}
     return {'menu_title':title(),'open_command':['titulos'],'register_command':True,'size':54,'items':items}
