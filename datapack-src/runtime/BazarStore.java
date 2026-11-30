@@ -17,6 +17,8 @@ public final class BazarStore implements AutoCloseable {
                            long claim, String product, int qty, byte[] item, String basket) {}
     public record Level(long price, int qty, int orders) {}
     public record Fill(int qty, long gross, long tax) {}
+    /** Aviso estilo Hypixel: una orden que quedo en el libro se lleno (todo o parte). */
+    public record Notice(long order, String product, boolean buy, int qty, long cents, boolean done) {}
     final Connection db;
     final Map<String,Product> products;
     boolean dynamicEnabled=true;
@@ -40,6 +42,7 @@ public final class BazarStore implements AutoCloseable {
         sql("CREATE TABLE IF NOT EXISTS trades(id INTEGER PRIMARY KEY AUTOINCREMENT,product TEXT,buyer TEXT,seller TEXT,qty INTEGER,price INTEGER,tax INTEGER,at INTEGER)");
         sql("CREATE INDEX IF NOT EXISTS history ON trades(product,at)");
         sql("CREATE TABLE IF NOT EXISTS journal(id INTEGER PRIMARY KEY AUTOINCREMENT,owner TEXT,kind TEXT,cents INTEGER,before_balance REAL,claim_id INTEGER,product TEXT,qty INTEGER,item BLOB,basket TEXT,state TEXT NOT NULL DEFAULT 'pending')");
+        sql("CREATE TABLE IF NOT EXISTS notices(id INTEGER PRIMARY KEY AUTOINCREMENT,owner TEXT NOT NULL,order_id INTEGER NOT NULL,product TEXT NOT NULL,buy INTEGER NOT NULL,qty INTEGER NOT NULL,cents INTEGER NOT NULL,done INTEGER NOT NULL DEFAULT 0)");
         sql("CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER,owner TEXT,action TEXT,detail TEXT)");
         sql("CREATE TABLE IF NOT EXISTS price_limits(product TEXT PRIMARY KEY,min INTEGER NOT NULL,max INTEGER NOT NULL,low_idle INTEGER NOT NULL DEFAULT 0,high_idle INTEGER NOT NULL DEFAULT 0,day TEXT NOT NULL DEFAULT '',low_dir INTEGER NOT NULL DEFAULT 0,high_dir INTEGER NOT NULL DEFAULT 0)");
         for(var p:products.values())sql("INSERT OR IGNORE INTO price_limits(product,min,max) VALUES(?,?,?)",p.id,p.min,p.max);
@@ -200,7 +203,25 @@ public final class BazarStore implements AutoCloseable {
     Order find(long id)throws SQLException {
         try(var q=db.prepareStatement("SELECT * FROM orders WHERE id=?")){bind(q,id);try(var r=q.executeQuery()){if(!r.next())throw new IllegalArgumentException("Orden inexistente.");return order(r);}}
     }
-    void match(long id)throws Exception {
+    void match(long id)throws Exception {match(id,false);}
+    void notice(Order o,int qty,long cents)throws SQLException {
+        int left=(int)scalar("SELECT remaining FROM orders WHERE id=?",o.id);
+        sql("INSERT INTO notices(owner,order_id,product,buy,qty,cents,done) VALUES(?,?,?,?,?,?,?)",o.owner,o.id,o.product,o.buy,qty,cents,left==0);
+    }
+    public synchronized Set<String> noticeOwners()throws SQLException {
+        Set<String> out=new HashSet<>();try(var q=db.prepareStatement("SELECT DISTINCT owner FROM notices");var r=q.executeQuery()){while(r.next())out.add(r.getString(1));}return out;
+    }
+    /** Devuelve y borra los avisos del jugador, sumados por orden. */
+    public synchronized List<Notice> takeNotices(String owner)throws Exception {
+        return tx(()->{
+            var out=new ArrayList<Notice>();
+            try(var q=db.prepareStatement("SELECT order_id,product,buy,SUM(qty),SUM(cents),MAX(done) FROM notices WHERE owner=? GROUP BY order_id ORDER BY MIN(id)")){
+                bind(q,owner);try(var r=q.executeQuery()){while(r.next())out.add(new Notice(r.getLong(1),r.getString(2),r.getBoolean(3),r.getInt(4),r.getLong(5),r.getBoolean(6)));}
+            }
+            sql("DELETE FROM notices WHERE owner=?",owner);return out;
+        });
+    }
+    void match(long id,boolean notifyTaker)throws Exception {
         Order taker=find(id);int left=taker.remaining;
         // Bound work on the primary thread. Unfilled quantity remains in the book.
         var makers=new ArrayList<Order>();
@@ -219,13 +240,15 @@ public final class BazarStore implements AutoCloseable {
             sql("UPDATE orders SET remaining=remaining-?,filled=filled+? WHERE id IN (?,?)",n,n,id,maker.id);
             sql("UPDATE orders SET gross=gross+?,tax=tax+? WHERE id=?",gross,fee,seller.id);
             sql("INSERT INTO trades(product,buyer,seller,qty,price,tax,at) VALUES(?,?,?,?,?,?,?)",taker.product,buyer,seller.owner,n,maker.price,fee,System.currentTimeMillis());
+            notice(maker,n,maker.buy?0:gross-fee);
+            if(notifyTaker)notice(find(id),n,taker.buy?0:gross-fee);
             audit(buyer,"match",id+"/"+maker.id+" qty="+n+" gross="+gross+" tax="+fee);left-=n;
         }
     }
     public synchronized void drain()throws Exception {
         // Finish large books in bounded batches, once per second, including offline owners.
         long id=scalar("SELECT t.id FROM orders t WHERE t.remaining>0 AND EXISTS (SELECT 1 FROM orders m WHERE m.product=t.product AND m.buy<>t.buy AND m.owner<>t.owner AND m.remaining>0 AND m.id<t.id AND ((t.buy=1 AND m.price<=t.price) OR (t.buy=0 AND m.price>=t.price))) ORDER BY t.id LIMIT 1");
-        if(id>0)tx(()->{match(id);return null;});
+        if(id>0)tx(()->{match(id,true);return null;});
     }
     public synchronized void cancel(String owner,long id)throws Exception {tx(()->{cancelInternal(owner,id);audit(owner,"cancel",Long.toString(id));return null;});}
     void cancelInternal(String owner,long id)throws Exception {

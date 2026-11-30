@@ -351,6 +351,9 @@ def config():
         # (escala.FILO_PCT). Solo a quien tiene la etiqueta astral.filo (la pone el datapack: ByTrainx hasta
         # /function astral:filo/publico). Lo que depende de algo (Furia, Emboscada, Trueno) no se suma.
         'dano-real': dano_real(),
+        # 30/11 (dueno): el item quedaba dibujado en el cursor despues de soltarlo (lineas agregadas por paquetes
+        # cambian la huella del clic). Solo ByTrainx hasta `astralmesa cursor publico`.
+        'cursor': {'activo': True, 'publico': False, 'solo': ['ByTrainx']},
     }
 
 
@@ -361,7 +364,7 @@ def dano_real():
 
 
 PLUGIN_YML = """name: AstralMesa
-version: 1.6.5
+version: 1.6.6
 main: astral.AstralMesa
 api-version: '26.1.2'
 description: Mesa de encantamientos con todos los encantamientos (vanilla y de plugins) salvo las mejoras del Herrero

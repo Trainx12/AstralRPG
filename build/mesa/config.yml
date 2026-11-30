@@ -574,3 +574,8 @@ dano-real:
   - 1.27
   - 1.32
   - 1.4
+cursor:
+  activo: true
+  publico: false
+  solo:
+  - ByTrainx

@@ -273,6 +273,25 @@ public final class BazarProbe {
         int cancelSlot=-1;for(int i:ordersUI.rightActions.keySet())if(ordersUI.inv.getItem(i).getItemMeta().getDisplayName().contains("#"+buyerOrder+" "))cancelSlot=i;
         ok(cancelSlot>=0&&ordersUI.inv.getItem(45).getItemMeta().getDisplayName().contains("Cobrar todo"),"órdenes ventana única con cobrar todo y clic derecho");
         ordersUI.rightActions.get(cancelSlot).run();ok(s.find(buyerOrder).remaining()==0,"clic derecho cancela restante");
+        // 1.5.1 estilo Hypixel: al llenarse tu orden te avisa y cobra solo.
+        s.takeNotices(u);s.takeNotices(v);s.credit(u,100L*yp);s.credit(v,100L*yp);
+        ys.setAmount(3);z.getInventory().clear();z.getInventory().setItem(0,ys.clone());b.depositProduct(z,y,3);
+        long restSell=s.create(v,y.id(),false,3,yp,false);
+        long takerBuy=s.create(u,y.id(),true,2,yp,false);
+        ok(s.noticeOwners().contains(v)&&!s.noticeOwners().contains(u),"aviso solo al dueño de la orden que esperaba");
+        double zCash=b.economy.getBalance(z);b.deliverNotices();
+        ok(Math.abs(b.economy.getBalance(z)-zCash-(2*yp-BazarStore.tax(2*yp))/100.0)<.01&&s.orderMoney(v,restSell)==0,"venta llenada cobra sola al saldo");
+        ok(!s.noticeOwners().contains(v),"aviso entregado una vez");
+        zCash=b.economy.getBalance(z);b.deliverNotices();ok(b.economy.getBalance(z)==zCash,"aviso no paga dos veces");
+        AstralBazar.Product w=null;for(var c:b.products.values())if(c!=y&&c!=x&&s.book(c.id(),true).isEmpty()&&s.book(c.id(),false).isEmpty()){w=c;break;}
+        long wp=w.min()+100;var ws=w.item().clone();
+        z.getInventory().clear();s.create(v,w.id(),true,2,wp,false);
+        a.getInventory().clear();ws.setAmount(2);a.getInventory().setItem(0,ws.clone());b.depositProduct(a,w,2);s.create(u,w.id(),false,2,wp,true);
+        b.deliverNotices();ok(b.count(z,w)==2&&s.available(v,w.id())==0,"compra llenada llega sola al inventario");
+        for(int i=0;i<36;i++)z.getInventory().setItem(i,new ItemStack(Material.STONE,64));
+        s.create(v,w.id(),true,1,wp,false);ws.setAmount(1);a.getInventory().setItem(0,ws.clone());b.depositProduct(a,w,1);s.create(u,w.id(),false,1,wp,true);
+        b.deliverNotices();ok(s.available(v,w.id())==1,"inventario lleno: queda en Mis órdenes");
+        z.getInventory().clear();b.collectAll(z);s.cancel(v,restSell);b.collectAll(z);b.collectAll(a);
         // Entradas: comando conservado, cancelación, vencimiento y captura del chat.
         String[] inputValue={""};b.ask(a,"Prueba",text->inputValue[0]=text);b.onCommand(a,b.getCommand("bazar"),"bazar",new String[]{"entrada","12,34"});ok(inputValue[0].equals("12,34"),"entrada por comando compatible");
         b.ask(a,"Prueba",text->inputValue[0]="no");b.acceptInput(a,"cancelar");ok(inputValue[0].equals("12,34")&&!b.inputs.containsKey(a.getUniqueId()),"cancelar entrada sin callback");

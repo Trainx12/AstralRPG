@@ -64,7 +64,7 @@ public final class AstralBazar extends JavaPlugin implements Listener {
             getServer().getPluginManager().registerEvents(this,this);
             getCommand("bazar").setExecutor(this);
             Bukkit.getScheduler().runTaskTimer(this,this::clock,1200,1200);
-            Bukkit.getScheduler().runTaskTimer(this,()->{if(!paused&&healthy)try{store.drain();}catch(Exception e){failure(e);}},20,20);
+            Bukkit.getScheduler().runTaskTimer(this,()->{if(!paused&&healthy)try{store.drain();deliverNotices();}catch(Exception e){failure(e);}},20,20);
             getLogger().info("Bazar privado listo: "+products.size()+" productos. publico="+getConfig().getBoolean("publico"));
         } catch(Exception e){getLogger().log(java.util.logging.Level.SEVERE,"No se pudo iniciar Bazar; deshabilitado",e);getServer().getPluginManager().disablePlugin(this);}
     }
@@ -133,7 +133,42 @@ public final class AstralBazar extends JavaPlugin implements Listener {
     Equipment gear(ItemStack item){String ident=identity(item);if(ident.isEmpty())return null;for(var e:equipment)if(e.item.getType()==item.getType()&&e.identity.equals(ident))return e;return null;}
     boolean improved(ItemStack item,Equipment e){return !item.isSimilar(e.item);}
     String owner(Player p){return p.getUniqueId().toString();}
+    boolean quiet;
     void say(CommandSender p,String s){p.sendMessage("§6Bazar §7» §f"+s);}
+    /** Estilo Hypixel: cuando otro jugador llena tu orden te llega un aviso en el chat con sonido.
+     * Ademas la plata (y los objetos si entran) van directo, sin tener que ir a Mis ordenes. */
+    void deliverNotices()throws Exception {
+        var owners=store.noticeOwners();if(owners.isEmpty())return;
+        for(String o:owners){
+            UUID id;try{id=UUID.fromString(o);}catch(IllegalArgumentException e){continue;}
+            Player p=Bukkit.getPlayer(id);
+            if(p==null||!p.isOnline()||busy.contains(p.getUniqueId()))continue;
+            if(store.pending().stream().anyMatch(t->t.owner().equals(o)))continue;
+            if(!busy.add(p.getUniqueId()))continue;
+            try{notify(p,store.takeNotices(o));}
+            catch(IllegalArgumentException e){getLogger().warning("Aviso Bazar "+p.getName()+": "+e.getMessage());}
+            finally{busy.remove(p.getUniqueId());}
+        }
+    }
+    void notify(Player p,List<BazarStore.Notice> list)throws Exception {
+        boolean full=false;
+        for(var n:list){
+            Product x=products.get(n.product());String name=x==null?n.product():x.name;
+            String kind=n.buy()?"orden de compra":"oferta de venta";
+            p.sendMessage("§6[Bazar] §e"+(n.done()?"¡Tu "+kind+" de §a"+name+"§e se completó!":"Se llenó parte de tu "+kind+" de §a"+name+"§e."));
+            quiet=true;
+            try{
+                var o=store.find(n.order());
+                if(o.owner().equals(owner(p)))collectOrder(p,n.order());
+            }finally{quiet=false;}
+            boolean left=false;for(var c:store.claims(owner(p)))if(c.basket().isEmpty()&&store.claimOrder(c.id())==n.order())left=true;
+            if(n.buy())p.sendMessage("§7  Recibiste §f"+n.qty()+"x "+name+(left?"§7 (lo que no entró quedó en §f/bazar §7→ Mis órdenes)":"§7 en tu inventario."));
+            else p.sendMessage("§7  Vendiste §f"+n.qty()+"x§7 y cobraste §6"+money(n.cents())+"§7 (ya en tu plata).");
+            full|=left;
+        }
+        if(!list.isEmpty())p.playSound(p.getLocation(),Sound.ENTITY_EXPERIENCE_ORB_PICKUP,1f,1.2f);
+        if(full)p.sendActionBar(net.kyori.adventure.text.Component.text("Inventario lleno: retirá el resto en /bazar",net.kyori.adventure.text.format.NamedTextColor.YELLOW));
+    }
     boolean allowed(Player p){return getConfig().getBoolean("publico",false)||p.hasPermission("astral.bazar.usar");}
     void check(Player p){if(!allowed(p))throw new IllegalArgumentException("Próximamente.");if(paused||!healthy)throw new IllegalArgumentException("Bazar pausado; tus bienes siguen guardados.");
         try{if(store.pending().stream().anyMatch(t->t.owner().equals(owner(p))))throw new IllegalArgumentException("Transferencia pendiente de conciliación; avisá al administrador.");}
@@ -465,7 +500,7 @@ public final class AstralBazar extends JavaPlugin implements Listener {
         if(amount<=0){say(p,"No hay plata para retirar.");return;}
         long id=store.prepare(owner(p),"money_out",amount,economy.getBalance(p),0,"",0,null,order>0?"order:"+order:"");
         var response=economy.depositPlayer(p,amount/100.0);store.settle(id,response.transactionSuccess());
-        if(!response.transactionSuccess())throw new IllegalArgumentException("Vault rechazó el retiro; el saldo sigue guardado.");say(p,"Retiraste "+money(amount));
+        if(!response.transactionSuccess())throw new IllegalArgumentException("Vault rechazó el retiro; el saldo sigue guardado.");if(!quiet)say(p,"Retiraste "+money(amount));
     }
     void depositProduct(Player p,Product x,int amount)throws Exception {
         if(count(p,x)<amount)throw new IllegalArgumentException("No tenés suficientes productos idénticos; no se aceptan vanilla, renombrados ni mejorados.");
@@ -481,10 +516,10 @@ public final class AstralBazar extends JavaPlugin implements Listener {
     void withdraw(Player p,BazarStore.Claim c)throws Exception {
         ItemStack unit=claimItem(c);int free=0,max=unit.getMaxStackSize();
         for(ItemStack it:p.getInventory().getStorageContents())if(it==null||it.getType().isAir())free+=max;else if(it.isSimilar(unit))free+=Math.max(0,max-it.getAmount());
-        int qty=Math.min(free,c.qty());if(qty==0){say(p,"Inventario lleno. Todo sigue para retirar.");return;}
+        int qty=Math.min(free,c.qty());if(qty==0){if(!quiet)say(p,"Inventario lleno. Todo sigue para retirar.");return;}
         long id=store.prepare(owner(p),"item_out",0,0,c.id(),c.product(),qty,null,"");
         int left=qty;while(left>0){ItemStack stack=unit.clone();int n=Math.min(max,left);stack.setAmount(n);if(!p.getInventory().addItem(stack).isEmpty())throw new IllegalStateException("Inventario cambió durante retiro");left-=n;}
-        p.getPersistentDataContainer().set(receipt,PersistentDataType.LONG,id);p.saveData();store.settle(id,true);say(p,"Retiraste "+qty+"; el resto sigue guardado.");
+        p.getPersistentDataContainer().set(receipt,PersistentDataType.LONG,id);p.saveData();store.settle(id,true);if(!quiet)say(p,"Retiraste "+qty+"; el resto sigue guardado.");
     }
     void recoverMoney()throws Exception {
         for(var t:store.pending())if(t.kind().startsWith("money_")){

@@ -67,7 +67,15 @@ public final class AstralMesa extends JavaPlugin implements Listener {
     boolean danoActivo = true;
     double filoPct = 3;
     double[] mejoraDano = {};
-    Object paquetes;  // AstralMesaPaquetes si hay packetevents
+    Object paquetes;  // listener registrado en packetevents (envoltorio)
+    AstralMesaPaquetes oyente;  // el nuestro, para las huellas del cursor
+    // 30/11 (dueno): el item quedaba dibujado en el cursor tras soltarlo. Las lineas que se agregan por paquetes
+    // cambian la "huella" que el cliente manda en cada clic; AstralMesaPaquetes la vuelve a la del item real.
+    volatile boolean cursorActivo = true, cursorPublico = false;
+    volatile Set<String> cursorSolo = Set.of();
+    public boolean arreglaCursor(Player p) {
+        return cursorActivo && p != null && (cursorPublico || cursorSolo.contains(p.getName()));
+    }
 
     // ---------- Precio de subasta abajo de armas y armaduras Astral (estilo Hypixel) ----------
     public record InfoAstral(String id, String tipo, int tier) {}
@@ -138,6 +146,9 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         porEncantamiento = c.getDouble("precio-subasta.por-nivel-encantamiento", 0.04);
         porHerrero = c.getDouble("precio-subasta.por-nivel-herrero", 0.10);
         danoActivo = c.getBoolean("dano-real.activo", true);
+        cursorActivo = c.getBoolean("cursor.activo", true);
+        cursorPublico = c.getBoolean("cursor.publico", false);
+        cursorSolo = new HashSet<>(c.getStringList("cursor.solo"));
         filoPct = c.getDouble("dano-real.filo-porcentaje", 3);
         mejoraDano = c.getDoubleList("dano-real.mejora").stream().mapToDouble(Double::doubleValue).toArray();
         tabla(c, "precio-subasta.base-arma", baseArma);
@@ -322,6 +333,19 @@ public final class AstralMesa extends JavaPlugin implements Listener {
             s.sendMessage(Component.text("Precio de subasta: " + (precioActivo ? "activo" : "apagado") + ", "
                 + (precioPublico ? "PUBLICO" : "solo " + precioSolo) + ". Equipos en subasta: " + n
                 + ". (/astralmesa precios publico|privado|actualizar)", NamedTextColor.GREEN));
+            return true;
+        }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("cursor")) {
+            String sub = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+            if (sub.equals("publico") || sub.equals("privado")) {
+                getConfig().set("cursor.publico", sub.equals("publico"));
+                saveConfig();
+                cursorPublico = sub.equals("publico");
+            }
+            int n = oyente != null ? oyente.huellas.size() : 0;
+            s.sendMessage(Component.text("Arreglo del cursor: " + (cursorActivo ? "activo" : "apagado") + ", "
+                + (cursorPublico ? "PUBLICO" : "solo " + cursorSolo) + ". Jugadores con huellas: " + n
+                + ". (/astralmesa cursor publico|privado)", NamedTextColor.GREEN));
             return true;
         }
         if (args.length == 1 && args[0].equalsIgnoreCase("faltan")) {
@@ -871,6 +895,7 @@ public final class AstralMesa extends JavaPlugin implements Listener {
     @EventHandler
     public void alSalir(PlayerQuitEvent e) {
         if (e.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof Mesa m) devolver(e.getPlayer(), m);
+        if (oyente != null) oyente.huellas.remove(e.getPlayer().getUniqueId());
     }
 }
 
@@ -881,60 +906,170 @@ final class AstralMesaPaquetes implements com.github.retrooper.packetevents.even
     AstralMesaPaquetes(AstralMesa mesa) { this.mesa = mesa; }
 
     static Object registrar(AstralMesa m) {
+        m.oyente = new AstralMesaPaquetes(m);
         return com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager().registerListener(
-            new AstralMesaPaquetes(m), com.github.retrooper.packetevents.event.PacketListenerPriority.NORMAL);
+            m.oyente, com.github.retrooper.packetevents.event.PacketListenerPriority.NORMAL);
     }
     static void quitar(Object l) {
         com.github.retrooper.packetevents.PacketEvents.getAPI().getEventManager().unregisterListener((com.github.retrooper.packetevents.event.PacketListenerCommon) l);
     }
 
     com.github.retrooper.packetevents.protocol.item.ItemStack pasar(com.github.retrooper.packetevents.protocol.item.ItemStack pe, boolean decorar) {
-        return pasar(pe, decorar, false, false, false);
+        return pasar(pe, decorar, false, false, false, null);
     }
-    com.github.retrooper.packetevents.protocol.item.ItemStack pasar(com.github.retrooper.packetevents.protocol.item.ItemStack pe, boolean decorar, boolean precio, boolean filo, boolean stellar) {
+    com.github.retrooper.packetevents.protocol.item.ItemStack pasar(com.github.retrooper.packetevents.protocol.item.ItemStack pe, boolean decorar, boolean precio, boolean filo, boolean stellar, Player quien) {
         if (pe == null || pe.isEmpty()) return null;
         try {
             var b = io.github.retrooper.packetevents.util.SpigotConversionUtil.toBukkitItemStack(pe);
             var r = decorar ? mesa.decorar(b, precio, filo, stellar) : mesa.limpiar(b);
-            return r == null ? null : io.github.retrooper.packetevents.util.SpigotConversionUtil.fromBukkitItemStack(r);
+            if (r == null) return null;
+            var nuevo = io.github.retrooper.packetevents.util.SpigotConversionUtil.fromBukkitItemStack(r);
+            if (quien != null && mesa.arreglaCursor(quien)) anotar(quien, b, r);
+            return nuevo;
         } catch (Throwable t) { return null; }
+    }
+
+    // ---------- Huella del clic (30/11) ----------
+    // Desde 1.21.5 cada clic de inventario trae la "huella" (hash por componente) de lo que el cliente cree tener
+    // en el cursor y en los slots que cambio. El cliente ve el item con nuestras lineas agregadas, asi que su huella
+    // no coincide con la del item real: el server cree que se desincronizo y le reenvia el cursor. Con lag, ese
+    // reenvio llega despues de soltar el item y queda dibujado en el cursor. Al mandar un item decorado se anota
+    // huella decorada -> huella real (con el mismo calculo del server), y al recibir el clic se cambia una por otra.
+    record Firma(Map<String, Integer> puestos, Set<String> sacados) {}
+    /** Por jugador: huella decorada -> huella real. Pocas entradas (las ultimas usadas). */
+    final Map<UUID, Map<Firma, Firma>> huellas = new java.util.concurrent.ConcurrentHashMap<>();
+    static java.lang.reflect.Field cacheHuella;
+    static volatile boolean huellaRota;
+
+    @SuppressWarnings("unchecked")
+    static net.minecraft.network.HashedPatchMap.HashGenerator calculador(Player p) throws ReflectiveOperationException {
+        // El mismo cache con el que el server compara (ServerPlayer.containerSynchronizer): misma cuenta, mismo resultado.
+        Object sync = ((org.bukkit.craftbukkit.entity.CraftPlayer) p).getHandle().containerSynchronizer;
+        var f = cacheHuella;
+        if (f == null) { f = sync.getClass().getDeclaredField("cache"); f.setAccessible(true); cacheHuella = f; }
+        var cache = (com.google.common.cache.LoadingCache<net.minecraft.core.component.TypedDataComponent<?>, Integer>) f.get(sync);
+        return cache::getUnchecked;
+    }
+
+    static Firma firma(ItemStack item, net.minecraft.network.HashedPatchMap.HashGenerator h) {
+        var patch = net.minecraft.network.HashedPatchMap.create(org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(item).getComponentsPatch(), h);
+        var puestos = new HashMap<String, Integer>();
+        patch.addedComponents().forEach((t, v) -> puestos.put(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(t).toString(), v));
+        var sacados = new HashSet<String>();
+        patch.removedComponents().forEach(t -> sacados.add(net.minecraft.core.registries.BuiltInRegistries.DATA_COMPONENT_TYPE.getKey(t).toString()));
+        return new Firma(Map.copyOf(puestos), Set.copyOf(sacados));
+    }
+
+    void anotar(Player p, ItemStack real, ItemStack decorado) {
+        if (huellaRota) return;
+        try { anotar(p.getUniqueId(), calculador(p), real, decorado); }
+        catch (Throwable t) {
+            huellaRota = true;
+            mesa.getLogger().warning("Arreglo del cursor apagado (no pude calcular la huella): " + t);
+        }
+    }
+    void anotar(UUID id, net.minecraft.network.HashedPatchMap.HashGenerator h, ItemStack real, ItemStack decorado) {
+        Firma r = firma(real, h), d = firma(decorado, h);
+        if (r.equals(d)) return;
+        huellas.computeIfAbsent(id, k -> Collections.synchronizedMap(new LinkedHashMap<Firma, Firma>(64, 0.75f, true) {
+            @Override protected boolean removeEldestEntry(Map.Entry<Firma, Firma> e) { return size() > 512; }
+        })).put(d, r);
+    }
+
+    static Firma firma(com.github.retrooper.packetevents.protocol.item.HashedStack hs) {
+        var c = hs.getComponents();
+        var puestos = new HashMap<String, Integer>();
+        c.getAddedComponents().forEach((t, v) -> puestos.put(t.getName().toString(), v));
+        var sacados = new HashSet<String>();
+        c.getRemovedComponents().forEach(t -> sacados.add(t.getName().toString()));
+        return new Firma(Map.copyOf(puestos), Set.copyOf(sacados));
+    }
+
+    /** Huella del item real si esta era la de un item decorado por nosotros; null si no hay que tocarla. */
+    static com.github.retrooper.packetevents.protocol.item.HashedStack real(Map<Firma, Firma> anotadas, com.github.retrooper.packetevents.protocol.item.HashedStack hs) {
+        if (hs == null || hs.getComponents() == null) return null;
+        Firma r = anotadas.get(firma(hs));
+        if (r == null) return null;
+        var puestos = new HashMap<com.github.retrooper.packetevents.protocol.component.ComponentType<?>, Integer>();
+        for (var en : r.puestos().entrySet()) {
+            var t = com.github.retrooper.packetevents.protocol.component.ComponentTypes.getByName(en.getKey());
+            if (t == null) return null;
+            puestos.put(t, en.getValue());
+        }
+        var sacados = new HashSet<com.github.retrooper.packetevents.protocol.component.ComponentType<?>>();
+        for (String n : r.sacados()) {
+            var t = com.github.retrooper.packetevents.protocol.component.ComponentTypes.getByName(n);
+            if (t == null) return null;
+            sacados.add(t);
+        }
+        return new com.github.retrooper.packetevents.protocol.item.HashedStack(hs.getItem(), hs.getCount(),
+            new com.github.retrooper.packetevents.protocol.component.HashedComponentPatchMap(puestos, sacados));
+    }
+
+    void corregirClic(com.github.retrooper.packetevents.event.PacketReceiveEvent e) {
+        if (!(e.getPlayer() instanceof Player p) || !mesa.arreglaCursor(p)) return;
+        var anotadas = huellas.get(p.getUniqueId());
+        if (anotadas == null || anotadas.isEmpty()) return;
+        var w = new com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientClickWindow(e);
+        boolean cambio = false;
+        var slots = w.getHashedSlots();
+        if (slots != null && !slots.isEmpty()) {
+            var nuevos = new HashMap<>(slots);
+            boolean algun = false;
+            for (var en : slots.entrySet()) {
+                var n = en.getValue() == null || en.getValue().isEmpty() ? null : real(anotadas, en.getValue().get());
+                if (n != null) { nuevos.put(en.getKey(), Optional.of(n)); algun = true; }
+            }
+            if (algun) { w.setHashedSlots(nuevos); cambio = true; }
+        }
+        var cursor = w.getCarriedHashedStack();
+        if (cursor != null && cursor.isPresent()) {
+            var n = real(anotadas, cursor.get());
+            if (n != null) { w.setCarriedHashedStack(Optional.of(n)); cambio = true; }
+        }
+        if (cambio) e.markForReEncode(true);
     }
 
     @Override public void onPacketSend(com.github.retrooper.packetevents.event.PacketSendEvent e) {
         var t = e.getPacketType();
         boolean precio, filo, stellar;
-        try { Object o = e.getPlayer(); precio = o instanceof Player p && mesa.verPrecio(p); filo = o instanceof Player q && AstralMesa.verFilo(q); stellar = o instanceof Player r && AstralMesa.verStellarity(r); }
+        Player quien = null;
+        try { Object o = e.getPlayer(); quien = o instanceof Player q0 ? q0 : null; precio = o instanceof Player p && mesa.verPrecio(p); filo = o instanceof Player q && AstralMesa.verFilo(q); stellar = o instanceof Player r && AstralMesa.verStellarity(r); }
         catch (Throwable x) { precio = false; filo = false; stellar = false; }
         if (t == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server.SET_SLOT) {
             var w = new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetSlot(e);
-            var n = pasar(w.getItem(), true, precio, filo, stellar);
+            var n = pasar(w.getItem(), true, precio, filo, stellar, quien);
             if (n != null) { w.setItem(n); e.markForReEncode(true); }
         } else if (t == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server.WINDOW_ITEMS) {
             var w = new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerWindowItems(e);
             var items = new ArrayList<>(w.getItems());
             boolean cambio = false;
             for (int i = 0; i < items.size(); i++) {
-                var n = pasar(items.get(i), true, precio, filo, stellar);
+                var n = pasar(items.get(i), true, precio, filo, stellar, quien);
                 if (n != null) { items.set(i, n); cambio = true; }
             }
             var carried = w.getCarriedItem();
             if (carried.isPresent()) {
-                var n = pasar(carried.get(), true, precio, filo, stellar);
+                var n = pasar(carried.get(), true, precio, filo, stellar, quien);
                 if (n != null) { w.setCarriedItem(n); cambio = true; }
             }
             if (cambio) { w.setItems(items); e.markForReEncode(true); }
         } else if (t == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server.SET_CURSOR_ITEM) {
             var w = new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetCursorItem(e);
-            var n = pasar(w.getStack(), true, precio, filo, stellar);
+            var n = pasar(w.getStack(), true, precio, filo, stellar, quien);
             if (n != null) { w.setStack(n); e.markForReEncode(true); }
         } else if (t == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Server.SET_PLAYER_INVENTORY) {
             var w = new com.github.retrooper.packetevents.wrapper.play.server.WrapperPlayServerSetPlayerInventory(e);
-            var n = pasar(w.getStack(), true, precio, filo, stellar);
+            var n = pasar(w.getStack(), true, precio, filo, stellar, quien);
             if (n != null) { w.setStack(n); e.markForReEncode(true); }
         }
     }
 
     @Override public void onPacketReceive(com.github.retrooper.packetevents.event.PacketReceiveEvent e) {
+        if (e.getPacketType() == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Client.CLICK_WINDOW) {
+            try { corregirClic(e); } catch (Throwable ignored) {}
+            return;
+        }
         if (e.getPacketType() == com.github.retrooper.packetevents.protocol.packettype.PacketType.Play.Client.CREATIVE_INVENTORY_ACTION) {
             var w = new com.github.retrooper.packetevents.wrapper.play.client.WrapperPlayClientCreativeInventoryAction(e);
             var n = pasar(w.getItemStack(), false);

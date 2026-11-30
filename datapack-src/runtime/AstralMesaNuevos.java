@@ -51,9 +51,11 @@ public final class AstralMesaNuevos implements Listener {
         var obj = Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.encnuevos");
         return obj == null || obj.getScore("#pub").getScore() != -1;
     }
+    // 30/11 (TPS): itemId serializa el item entero. Durante sync() se calcula una sola vez por item.
+    static IdentityHashMap<ItemStack,String> memo;
     public static boolean accepts(String key, ItemStack item) {
         if (item == null) return false;
-        String id = AstralMesaMagia.itemId(item), mat = item.getType().name();
+        String id = memo != null ? memo.computeIfAbsent(item, AstralMesaMagia::itemId) : AstralMesaMagia.itemId(item), mat = item.getType().name();
         boolean armor = mat.endsWith("_HELMET") || mat.endsWith("_CHESTPLATE") || mat.endsWith("_LEGGINGS") || mat.endsWith("_BOOTS");
         boolean staff = id.matches("baston_([1-9]|10)"), blast = id.equals("varita_estallido");
         return switch (key) {
@@ -110,11 +112,19 @@ public final class AstralMesaNuevos implements Listener {
             modifier(p,Attribute.MAX_ABSORPTION,sacred,0,AttributeModifier.Operation.ADD_NUMBER);
             p.setAbsorptionAmount(Math.min(p.getAbsorptionAmount(),absorption.getValue()));
         }
-        modifier(p, Attribute.MAX_HEALTH, growth, armor(p,"crecimiento",true)*.01, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
-        modifier(p, Attribute.ENTITY_INTERACTION_RANGE, reach, hand(p,"alcance")*.25, AttributeModifier.Operation.ADD_NUMBER);
-        modifier(p, Attribute.MOVEMENT_SPEED, agility, level(p.getInventory().getBoots(),"agilidad")*.02, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
-        if(enabled()) p.addScoreboardTag("astral.encnuevos"); else p.removeScoreboardTag("astral.encnuevos");
-        var offhand=p.getInventory().getItemInOffHand();
+        // 30/11 (TPS): cada item se lee una vez (antes ~25 lecturas por jugador por tick).
+        var inv=p.getInventory();
+        ItemStack main=inv.getItemInMainHand(), offhand=inv.getItemInOffHand();
+        ItemStack[] worn=inv.getArmorContents();
+        memo=new IdentityHashMap<>();
+        try {
+        int growthSum=0, recup=0;
+        for (var item:worn) { growthSum+=level(item,"crecimiento"); recup=Math.max(recup,level(item,"recuperacion")); }
+        modifier(p, Attribute.MAX_HEALTH, growth, growthSum*.01, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        modifier(p, Attribute.ENTITY_INTERACTION_RANGE, reach, level(main,"alcance")*.25, AttributeModifier.Operation.ADD_NUMBER);
+        modifier(p, Attribute.MOVEMENT_SPEED, agility, level(worn[0],"agilidad")*.02, AttributeModifier.Operation.MULTIPLY_SCALAR_1);
+        boolean on=enabled();
+        if(on) p.addScoreboardTag("astral.encnuevos"); else p.removeScoreboardTag("astral.encnuevos");
         int offLoot=accepts("rafaga",offhand)?level(offhand,"saqueo_astral"):0;
         for(int n=1;n<=3;n++) {
             String tag="astral.saqueosec"+n;
@@ -122,19 +132,28 @@ public final class AstralMesaNuevos implements Listener {
         }
         for (int n=1;n<=3;n++) {
             String tag="astral.recup"+n;
-            if (armor(p,"recuperacion",false)==n) p.addScoreboardTag(tag); else p.removeScoreboardTag(tag);
+            if (recup==n) p.addScoreboardTag(tag); else p.removeScoreboardTag(tag);
         }
-        if (enabled() && tick-damaged.getOrDefault(p.getUniqueId(),tick-100)>=100) p.addScoreboardTag("astral.concentrado");
+        if (on && tick-damaged.getOrDefault(p.getUniqueId(),tick-100)>=100) p.addScoreboardTag("astral.concentrado");
         else p.removeScoreboardTag("astral.concentrado");
-        if (hand(p,"ejecutor")>0) p.addScoreboardTag("astral.ejecutor"); else p.removeScoreboardTag("astral.ejecutor");
+        if (level(main,"ejecutor")>0) p.addScoreboardTag("astral.ejecutor"); else p.removeScoreboardTag("astral.ejecutor");
+        int amp=level(main,"amplitud");
         for(int n=1;n<=2;n++) {
-            if(hand(p,"amplitud")==n) p.addScoreboardTag("astral.amplitud"+n); else p.removeScoreboardTag("astral.amplitud"+n);
+            if(amp==n) p.addScoreboardTag("astral.amplitud"+n); else p.removeScoreboardTag("astral.amplitud"+n);
         }
+        } finally { memo=null; }
     }
+    // Cambiar de mano o de equipo: se revisa al tick siguiente; el resto cada 10 ticks (y siempre antes de pegar).
+    final Set<UUID> dirty = new HashSet<>();
+    @EventHandler public void held(org.bukkit.event.player.PlayerItemHeldEvent e) { dirty.add(e.getPlayer().getUniqueId()); }
+    @EventHandler public void swap(org.bukkit.event.player.PlayerSwapHandItemsEvent e) { dirty.add(e.getPlayer().getUniqueId()); }
+    @EventHandler public void click(org.bukkit.event.inventory.InventoryClickEvent e) { dirty.add(e.getWhoClicked().getUniqueId()); }
+    @EventHandler public void close(org.bukkit.event.inventory.InventoryCloseEvent e) { dirty.add(e.getPlayer().getUniqueId()); }
+    @EventHandler public void join(org.bukkit.event.player.PlayerJoinEvent e) { dirty.add(e.getPlayer().getUniqueId()); }
     void update() {
         tick++;
         for (Player p:Bukkit.getOnlinePlayers()) {
-            sync(p);
+            if (tick%10==0 || dirty.remove(p.getUniqueId())) sync(p);
             Long until=p.getPersistentDataContainer().get(cooldown,PersistentDataType.LONG);
             if (until!=null && until<=System.currentTimeMillis()) {
                 p.getPersistentDataContainer().remove(cooldown);
@@ -453,6 +472,7 @@ public final class AstralMesaNuevos implements Listener {
     }
     @EventHandler public void quit(org.bukkit.event.player.PlayerQuitEvent e) {
         UUID id=e.getPlayer().getUniqueId();
+        dirty.remove(id);
         damaged.remove(id);chains.remove(id);bursts.remove(id);harvest.remove(id);renews.remove(id);
         Shield shield=shields.remove(id);
         if(shield!=null)clearShield(e.getPlayer(),shield);

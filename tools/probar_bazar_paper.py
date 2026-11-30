@@ -20,8 +20,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def run(java, base):
     with zipfile.ZipFile(ROOT / 'build/bazar/AstralBazar.jar') as jar:
-        if 'version: 1.5.0' not in jar.read('plugin.yml').decode():
-            raise SystemExit('Generar AstralBazar 1.5.0 antes de probar.')
+        if 'version: 1.5.1' not in jar.read('plugin.yml').decode():
+            raise SystemExit('Generar AstralBazar 1.5.1 antes de probar.')
     with socket.socket() as sock:
         sock.bind(('127.0.0.1', 0))
         port = sock.getsockname()[1]
