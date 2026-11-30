@@ -39,6 +39,7 @@ def run(java, base, jar, ee):
         shutil.copy2(viejo, plugins/'AstralMesa/config.yml')
     for n in ('excellentenchants.jar', 'nightcore.jar', 'packetevents.jar'):
         shutil.copy2(ee/n, plugins/n)
+    shutil.copy2(base/'plugins/auraskills.jar', plugins/'auraskills.jar')  # AstralMesa depende de AuraSkills (XP de oficios)
     trad = ROOT/'build/excellentenchants/enchants'
     if trad.exists():  # descripciones en espanol (ee_descripciones.py)
         shutil.copytree(trad, plugins/'ExcellentEnchants/enchants')
