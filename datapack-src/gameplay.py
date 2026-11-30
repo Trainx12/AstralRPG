@@ -391,32 +391,40 @@ on uncancelled damage of living entity with priority monitor:
     set {_dano} to astral_fmt({_real} * {_f})
     set {_v} to astral_fmt({_vida} * {_f})
     set {_max} to astral_fmt(max health of victim * 2 * {_f})
-    set {_color} to "white"
+    set {_color} to "&f"
     if damage cause is lightning:
-        set {_color} to "aqua"
+        set {_color} to "&b"
     else if damage cause is entity explosion or block explosion:
-        set {_color} to "gold"
+        set {_color} to "&6"
     else if damage cause is projectile:
-        set {_color} to "yellow"
-    set {_id} to random integer between 1 and 999999999
+        set {_color} to "&e"
     set {_l} to location of victim
     set {_x} to x-coordinate of {_l} + random number between -0.4 and 0.4
     set {_y} to y-coordinate of {_l} + 2.1 + random number between 0 and 0.3
     set {_z} to z-coordinate of {_l} + random number between -0.4 and 0.4
-    set {_d} to astral_dim(world of victim)
-    execute console command "execute in %{_d}% run summon minecraft:text_display %{_x}% %{_y}% %{_z}% {billboard:""center"",see_through:1b,shadow:1b,background:0,Tags:[""astral.dmg"",""astral.dmg%{_id}%""],text:[{text:""-%{_dano}%"",color:""%{_color}%"",bold:1b},{text:""\n❤ %{_v}% / %{_max}%"",color:""red"",bold:0b}]}"
+    # 30/11 (TPS): antes summon/kill por consola en cada golpe (con @e en todos los mundos y 2 lineas de log).
+    # Ahora el cartel sale directo de Skript, no se guarda en el mundo y se borra por referencia.
+    spawn a text display at location({_x}, {_y}, {_z}, world of victim)
+    set {_e} to last spawned entity
+    prevent {_e} from persisting
+    set billboard of {_e} to center
+    make {_e} visible through walls
+    apply drop shadow to {_e}
+    set color of {_e} to rgb(0, 0, 0, 0)
+    add "astral.dmgv" to scoreboard tags of {_e}
+    set {_t} to "%{_color}%&l-%{_dano}%%nl%&r&c❤ %{_v}% / %{_max}%"
+    set text of {_e} to colored {_t}
     wait 25 ticks
-    execute console command "minecraft:kill @e[type=minecraft:text_display,tag=astral.dmg%{_id}%]"
+    kill {_e}
 
+# Carteles viejos (tag astral.dmg, de antes del 30/11) que quedaron guardados en chunks sin cargar.
 on load:
     execute console command "minecraft:kill @e[type=minecraft:text_display,tag=astral.dmg]"
-    execute console command "minecraft:scoreboard objectives add astral.dmgedad dummy"
+    # Los nuevos que quedaron sin borrar al recargar el script.
+    execute console command "minecraft:kill @e[type=minecraft:text_display,tag=astral.dmgv]"
 
-# 23/11: si el server se reinicia antes de los 25 ticks, el "wait" se pierde y el numero queda flotando para
-# siempre (on load no ve los chunks sin cargar). Cada numero cuenta su edad y a los 3 s se borra, aunque sea viejo.
-every 1 second:
-    execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg] run scoreboard players add @e[type=minecraft:text_display,tag=astral.dmg] astral.dmgedad 1"
-    execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}] run minecraft:kill @e[type=minecraft:text_display,tag=astral.dmg,scores={astral.dmgedad=3..}]"
+every 30 seconds:
+    execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg] run kill @e[type=minecraft:text_display,tag=astral.dmg]"
 '''.replace('__FACTORES__', factores)
 
 
