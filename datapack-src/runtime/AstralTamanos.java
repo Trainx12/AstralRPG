@@ -8,6 +8,8 @@ import kr.toxicity.model.api.BetterModel;
 import kr.toxicity.model.api.tracker.EntityTracker;
 import kr.toxicity.model.api.tracker.EntityTrackerRegistry;
 import kr.toxicity.model.api.tracker.ModelScaler;
+import kr.toxicity.model.api.event.CreateEntityTrackerEvent;
+import kr.toxicity.model.api.event.ModelEventListener;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
@@ -38,8 +40,9 @@ public final class AstralTamanos extends JavaPlugin {
     final Map<String, Double> altos = new HashMap<>();
     double factor; List<String> excluir; List<String> mundosExcluidos;
     int ajustados, redibujados;
-    /** Ultima escala total (entidad x modelo) que vio cada tracker: si cambia, BetterModel no redibuja solo las piezas quietas. */
-    final Map<UUID, Double> ultimaEscala = new HashMap<>();
+    /** Identidad del tracker: un mismo UUID recibe trackers nuevos al cargar el chunk. */
+    final Map<EntityTracker, Double> ultimaEscala = new IdentityHashMap<>();
+    ModelEventListener creaciones;
     org.bukkit.NamespacedKey kVisible;
 
     @Override public void onEnable() {
@@ -48,8 +51,27 @@ public final class AstralTamanos extends JavaPlugin {
         factor = getConfig().getDouble("factor", 0.9);
         excluir = getConfig().getStringList("excluir-modelos");
         mundosExcluidos = getConfig().getStringList("mundos-excluidos");
+        creaciones = BetterModel.eventBus().subscribe(this::isEnabled, CreateEntityTrackerEvent.class, event -> {
+            // El evento puede llegar durante la lectura del NBT, antes de restaurar los atributos.
+            // Registrar en el hilo principal y observar tambien el paso 1 -> escala final.
+            EntityTracker t = event.tracker();
+            Bukkit.getScheduler().runTask(this, () -> { if (!t.isClosed()) redibujar(t); });
+        });
+        Bukkit.getScheduler().runTaskTimer(this, this::vigilar, 1, 1);
         Bukkit.getScheduler().runTaskLater(this, this::leerModelos, 40);
         Bukkit.getScheduler().runTaskTimer(this, this::ajustar, 100, 40);
+    }
+
+    @Override public void onDisable() {
+        if (creaciones != null) creaciones.unregister();
+        ultimaEscala.clear();
+    }
+
+    void vigilar() {
+        for (EntityTracker t : new ArrayList<>(ultimaEscala.keySet())) {
+            if (t.isClosed()) ultimaEscala.remove(t);
+            else redibujar(t);
+        }
     }
 
     void leerModelos() {
@@ -122,7 +144,6 @@ public final class AstralTamanos extends JavaPlugin {
 
     void ajustar() {
         if (altos.isEmpty()) return;
-        Set<UUID> vistos = new HashSet<>();
         for (World w : Bukkit.getWorlds()) {
             boolean fuera = false;
             for (String m : mundosExcluidos) if (w.getName().startsWith(m)) fuera = true;
@@ -131,12 +152,10 @@ public final class AstralTamanos extends JavaPlugin {
                 if (e instanceof Player || !(e instanceof Enemy || e instanceof IronGolem) || e.isDead() || e.getTicksLived() < 60) continue;
                 EntityTrackerRegistry reg = BetterModel.registryOrNull(e.getUniqueId());
                 if (reg == null) continue;
-                vistos.add(e.getUniqueId());
                 for (EntityTracker t : reg.trackers()) { if (ajustar(e, t)) ajustados++; break; }
-                for (EntityTracker t : reg.trackers()) redibujar(e, t);
+                for (EntityTracker t : reg.trackers()) redibujar(t);
             }
         }
-        ultimaEscala.keySet().retainAll(vistos);
     }
 
     /**
@@ -144,10 +163,10 @@ public final class AstralTamanos extends JavaPlugin {
      * reenvia las piezas que la animacion mueve; si la escala cambia despues de aparecer (este plugin, skills de MythicMobs),
      * las piezas quietas quedan con el tamano viejo. Cuando cambia, forzar que reenvie todas (ahora y 2 ticks despues).
      */
-    void redibujar(LivingEntity e, EntityTracker t) {
-        AttributeInstance sc = e.getAttribute(Attribute.SCALE);
-        double total = (sc == null ? 1 : sc.getValue()) * t.scaler().scale(t);
-        Double antes = ultimaEscala.put(e.getUniqueId(), total);
+    void redibujar(EntityTracker t) {
+        // ModelScaler.entity() YA incluye el atributo de la entidad. No multiplicarlo otra vez.
+        double total = t.scaler().scale(t);
+        Double antes = ultimaEscala.put(t, total);
         if (antes != null && Math.abs(antes - total) < 1e-4) return;
         t.forceUpdate(true);
         Bukkit.getScheduler().runTaskLater(this, () -> { if (!t.isClosed()) t.forceUpdate(true); }, 2);
