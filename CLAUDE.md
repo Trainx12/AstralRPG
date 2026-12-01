@@ -55,6 +55,7 @@ python cavernas.py --jdk <java25>  # Cavernas de Cristal: plugin AstralCavernas,
 python bazar.py --jdk <java25>     # Bazar privado: AstralBazar.jar, config/productos y entrega; docs/BAZAR_FASE1.md
 python llegada_survival.py         # 3 s sin dano al llegar/reaparecer/conectarse en el Survival -> build/gameplay/astral_llegada.sk
 python ancestral_evento.py         # jefe ancestral cada 3 h al lado de un jugador del Survival; se va si el elegido se aleja/cambia de mundo (solo ByTrainx hasta /ancestral publico) -> build/gameplay/astral_ancestral.sk (+ mobs/mythic.py)
+python requisito_santuario.py     # forjar armas/armaduras T6+ pide Santuario vencido (marca astral.santuario desde el permiso) -> build/gameplay/astral_req_santuario.sk; el freno vive en build.py (pide_santuario); solo ByTrainx hasta /reqsant publico; zz-AstralRPG-ForjarTodo pisa forge/r: rearmarlo
 python tpa_survival.py            # /tpa solo dentro del Survival (sin Nether Hub) -> build/gameplay/astral_tpa.sk + permisos en tpa_comandos.txt
 python reinicio_vacio.py           # reinicio cuando el server queda vacio 5 min con cambios pendientes (reiniciopendiente) -> build/gameplay/astral_reinicio_vacio.sk; arranque: tools/arranque_automatico.py
 python regen_fuera_pelea.py        # curacion fuera de pelea (20 s sin dano, 4%/s, sin comida; solo ByTrainx hasta /regenfuera publico) -> build/gameplay/astral_regen.sk

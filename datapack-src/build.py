@@ -864,6 +864,43 @@ def inplace_fn(out, prev):
 
 
 # ---------------------------------------------------------------------------
+# REQUISITO: SANTUARIO VENCIDO PARA FORJAR EQUIPO TIER 6+ (01/12/2026, pedido del dueno)
+# astral.santuario = 1 lo pone requisito_santuario.py (Skript) a quien tiene astral.completada.santuario.
+# Regla del dueno: solo frena a ByTrainx hasta `scoreboard players set #pub astral.reqsant 1`.
+# ---------------------------------------------------------------------------
+REQ_SANT_TIER = 6
+
+
+def tier_item(out):
+    m = _re.search(r'tier:(\d+)[,}]', ITEMS[out]["components"]["minecraft:custom_data"])
+    return int(m.group(1)) if m else 0
+
+
+def pide_santuario(out):
+    # Taladros y motosierras son herramientas de minar: no piden el Santuario.
+    if out.startswith(("taladro", "motosierra")):
+        return False
+    return ITEMS[out]["kind"] in ("weapon", "armor") and tier_item(out) >= REQ_SANT_TIER
+
+
+_SIN_SANT = [txt("Para forjar equipo tier 6 tenes que vencer el ", "red"), txt("Santuario Celestial", "gold"), txt(".", "red")]
+# Guia (como el jugador): 1 = le falta el Santuario y el requisito aplica.
+fn("forge/sin_sant", [
+    "execute if score @s astral.santuario matches 1 run return 0",
+    "execute unless score #pub astral.reqsant matches 1 unless entity @s[name=ByTrainx] run return 0",
+    "execute unless score #fq astral.tmp matches 1 run tellraw @s " + json.dumps(_SIN_SANT),
+    "execute unless score #fq astral.tmp matches 1 run playsound minecraft:entity.villager.no player @s ~ ~ ~ 0.7 1",
+    "return 1",
+])
+# Mesa de herreria (como el item, en la mesa): mira a los jugadores agachados cerca (los que pueden forjar ahi).
+fn("altar/sin_sant", [
+    f"execute if entity @a[distance=..5,predicate={NS}:sneaking,scores={{astral.santuario=1}}] run return 0",
+    f"execute unless score #pub astral.reqsant matches 1 unless entity @a[distance=..5,predicate={NS}:sneaking,name=ByTrainx] run return 0",
+    f"title @a[distance=..5,predicate={NS}:sneaking] actionbar " + json.dumps(_SIN_SANT, ensure_ascii=False),
+    "return 1",
+])
+
+# ---------------------------------------------------------------------------
 # ALTAR (Forja Astral)
 # ---------------------------------------------------------------------------
 SUBS = set()
@@ -877,6 +914,8 @@ for (out, n, ings, group) in RECIPES:
     lines = []
     for (k, c, _) in keys:
         lines.append(f"execute unless entity @e[type=minecraft:item,distance=..1.2,predicate={NS}:ing/{k}] run return 0")
+    if pide_santuario(out):
+        lines.append(f"execute if function {NS}:altar/sin_sant run return 0")
     prev = chain_prev(out, n, ings)
     if prev:
         inplace_fn(out, prev)
@@ -2348,6 +2387,8 @@ RID = {}
 for idx, (out, n, ings, group) in enumerate(RECIPES, start=1):
     RID[idx] = (out, n, ings)
     lines = [f"data modify storage {NS}:tmp forge.missing set value []"]
+    if pide_santuario(out):
+        lines.insert(0, f"execute if function {NS}:forge/sin_sant run return 0")
     for (kind, ident, count) in ings:
         lines.append(f"execute store result score #h astral.tmp run clear @s {ing_pred(kind, ident)} 0")
         lines.append(f"execute if score #h astral.tmp matches ..{count - 1} run data modify storage {NS}:tmp forge.missing "
@@ -3161,6 +3202,8 @@ load.append("scoreboard objectives add astral.protdef dummy")
 load.append("execute unless score #pub astral.protdef matches -1..1 run scoreboard players set #pub astral.protdef 0")
 load.append("scoreboard objectives add astral.filo dummy")
 load.append("scoreboard objectives add astral.forjatodo dummy")
+load.append("scoreboard objectives add astral.santuario dummy")
+load.append("scoreboard objectives add astral.reqsant dummy")
 load.append("execute unless score #pub astral.filo matches -1..1 run scoreboard players set #pub astral.filo 0")
 load.append("scoreboard objectives add astral.vandef dummy")
 load.append("scoreboard objectives add astral.vanp dummy")
