@@ -120,7 +120,12 @@ def variant(key, source, ancestral=False, boss=False):
             data['skills'] = list(data.get('skills', [])) + ['- potion{type=FIRE_RESISTANCE;duration=2147483647;level=0;hasParticles=false} @self ~onSpawn']
     if key == 'cumbre' and source == 'yeti' and boss:
         data['model_skill'] = 'AST_MODEL_astral_yeti_cumbre'
-    if boss: data["suppress_quest"] = True  # credito compartido al terminar la sala
+    if boss:
+        data["suppress_quest"] = True  # credito de sala final, o por eco en el Santuario
+        if key == "santuario":
+            event = "boss" if source == "cangrejo" else source
+            data["skills"] = list(data.get("skills", [])) + [
+                f'- command{{c="execute as <target.name> at @s run function astral:quest/event/{event}"}} @PlayersInRadius{{r={RADIUS}}} ~onDeath']
     if ancestral:
         # Conserva modelo, tintado, fases, afijo y drops del Ancestral. La prueba
         # no anuncia un evento mundial ni desaparece a mitad del combate.

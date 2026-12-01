@@ -350,6 +350,7 @@ def mob_block():
         'teleport @SpawnLocation ~onTimer:20 ?inblock{m=WATER}',
         'teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=48}',
         'skill{s=TRAINX_MUERE} @self ~onDeath',
+        'command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=150} ~onDeath',
     ]
     lines = [
         f'{MOB_ID}:', '  Type: ZOMBIE', "  Display: '&d&lTrainx'", f'  Health: {vida()}',

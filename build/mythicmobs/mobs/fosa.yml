@@ -32,6 +32,7 @@ astral_fosa_cangrejo:
   - addtag{tag=fosa.jefe} @self ~onSpawn
   - command{c="mazpuntaje fin <caster.l.w>"} @self ~onDeath
   - addtag{tag=fosa.jefe} @self ~onLoad
+  - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=40} ~onDeath
   - summon{type=DROWNED;amount=4;radius=4} @self ~onDamaged ?healthpercent{p=<0.5} ?!hastag{tag=fosa.f2}
   - message{m="&bEl Cangrejo llama a sus ahogados..."} @PlayersInRadius{r=60} ~onDamaged ?healthpercent{p=<0.5} ?!hastag{tag=fosa.f2}
   - addtag{tag=fosa.f2} @self ~onDamaged ?healthpercent{p=<0.5}
@@ -54,6 +55,10 @@ astral_fosa_cangrejo:
   - skill{s=AST_JEFE_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}

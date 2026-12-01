@@ -14,7 +14,7 @@ CHAPTERS = [
     "Llegar al Refugio: habla con el Herrero y forja una pieza de tier I.",
     "Los campos: mata 10 Espantapajaros, 10 Armored Grubs y 1 elite; entrega 3 Esencias al Cronista.",
     "La marea: derrota al Cangrejo en las playas y volve con el Cronista.",
-    "El bosque: mata 15 Caras Voladoras y derrota al Chaman.",
+    "El bosque: mata 15 monstruos hostiles cualquiera y derrota al Chaman.",
     "Minas Olvidadas: completa las cuatro salas.",
     "Arena con memoria: derrota a la Momia.",
     "El silencio blanco: derrota al Yeti.",
@@ -51,8 +51,8 @@ STORY_TEXT = [
      "En las playas hay un Cangrejo gigante que lo tiene adentro. La marea lo volvio enorme y enojado.",
      "Derrotalo. No hace falta que me traigas nada: el fragmento te va a reconocer cuando lo venzas."],
     ["El fragmento de la marea esta tranquilo. El siguiente esta en el bosque del pantano.",
-     "Las Caras Voladoras cuidan a un Chaman que uso el fragmento para hacer magia oscura.",
-     "Mata 15 Caras Voladoras para abrir camino y derrota al Chaman."],
+     "Un Chaman uso el fragmento para hacer magia oscura y el bosque esta lleno de monstruos.",
+     "Mata 15 monstruos hostiles cualquiera para abrir camino y derrota al Chaman."],
     ["Los mineros del Refugio cavaron demasiado hondo y encontraron un fragmento en las Minas Olvidadas.",
      "Nadie volvio a salir. Dicen que la lampara del jefe minero sigue prendida.",
      "Completa las cuatro salas de las Minas. Anda con equipo bueno y comida."],
@@ -102,7 +102,7 @@ STORY = {"cangrejo": (3, 1, "fragmento_marea"), "chaman": (4, 2, "fragmento_pant
          "yeti": (7, 5, "fragmento_hielo"), "golem_forja": (8, 6, "fragmento_fuego")}
 
 
-def generate(files, items):
+def generate(files, items, *, bridge=True):
     from historia_items import REWARDS as HISTORIA_REWARDS, CARD as HISTORIA_CARD
     def fn(name, lines):
         files[f"data/{NS}/function/quest/{name}.mcfunction"] = "\n".join(lines) + "\n"
@@ -219,10 +219,11 @@ def generate(files, items):
         fn("event/" + name, ["execute if dimension minecraft:arena run return 0",
                              "execute if entity @s[gamemode=spectator] run return 0", call("sync")] + lines)
 
-    event("hostil", [inc("hostil")])
+    # aq.face conserva las bajas antiguas: ahora cualquier hostil sirve en el capitulo 4.
+    event("hostil", [inc("hostil"), "execute if score @s aq.state matches 4 run " + inc("face")])
     event("espantapajaros", [call("event/hostil"), "execute if score @s aq.state matches 2 run " + inc("scare")])
     event("abejorro", [call("event/hostil"), "execute if score @s aq.state matches 2 run " + inc("bee")])
-    event("cara", [call("event/hostil"), "execute if score @s aq.state matches 4 run " + inc("face")])
+    event("cara", [call("event/hostil")])
     event("arana", [call("event/hostil"), inc("spider")])
     event("elite", [inc("elite"), "execute if score @s aq.state matches 2 run " + inc("helite")])
     event("nightmare", [inc("nightmare")])
@@ -230,8 +231,18 @@ def generate(files, items):
     event("upgrade", [inc("upgrade")])
     event("forge1", ["execute if score @s aq.accepted matches 1 if score @s aq.state matches 1 run scoreboard players set @s aq.forge1 1"])
     event("forge5", ["execute if score @s aq.accepted matches 1 if score @s aq.state matches 8 run scoreboard players set @s aq.forge5 1"])
+    event("boss", [inc("boss")])
+    # Solo al morir; no hay predicados NBT por golpe ni recorridas de entidades.
+    # MythicMobs marca las criaturas con hook propio para no duplicar esa baja.
+    files["data/astral/advancement/quest/hostil.json"] = json.dumps({
+        "criteria": {"kill": {"trigger": "minecraft:player_killed_entity", "conditions": {"entity": [
+            {"condition": "minecraft:entity_properties", "entity": "this", "predicate": {"type": "#astral:hostile"}},
+            {"condition": "minecraft:inverted", "term": {"condition": "minecraft:entity_properties",
+             "entity": "this", "predicate": {"nbt": '{Tags:["aq.hostil_hook"]}'}}}]}}},
+        "rewards": {"function": "astral:quest/hostil_kill"}})
+    fn("hostil_kill", ["advancement revoke @s only astral:quest/hostil", call("event/hostil")])
     for boss, (state, flag, item) in STORY.items():
-        event(boss, [inc("mine" if boss == "mina" else "boss"),
+        event(boss, [call("event/boss"), *([inc("mine")] if boss == "mina" else []),
                      f"execute if score @s aq.accepted matches 1 if score @s aq.state matches {state} if score @s aq.f{flag} matches 0 run " + call(f"fragment/{flag}")])
         # El fragmento no se entrega como item: lo guarda el cofre (o el Cangrejo) en /fragmentos.
         fn(f"fragment/{flag}", [f"scoreboard players set @s aq.f{flag} 1",
@@ -316,7 +327,9 @@ def generate(files, items):
         cond = f"if score @s aq.f{flag} matches 1"
         if boss == "chaman": cond += " if score @s aq.face matches 15.."
         if boss == "golem_forja": cond += " if score @s aq.forge5 matches 1"
-        fn(f"chapter/{state}", [f"execute {cond} run return run " + call(f"complete/{state}"), msg(CHAPTERS[state - 1])])
+        fn(f"chapter/{state}", [f"execute {cond} run return run " + call(f"complete/{state}"), msg(CHAPTERS[state - 1])] + ([
+            'tellraw @s [{"text":"Monstruos: "},{"score":{"name":"@s","objective":"aq.face"}},{"text":"/15"}]'
+        ] if boss == "chaman" else []))
     fn("chapter/9", [msg("Cronista: guarde el eco de cada fragmento que trajiste. Juntos vuelven a encender la estrella.", "aqua"), call("complete/9")])
     # Los recuerdos no se consumen: no son llaves transferibles, ni ingredientes.
     # Evitar premiar tier I mas de una vez, aun repitiendo el trigger.
@@ -435,7 +448,8 @@ def generate(files, items):
         key = f"data/astral/function/drop/elite{t}.mcfunction"
         files[key] += call("event/elite") + "\n"
         if t >= 4: files[key] += call("event/nightmare") + "\n"
-    write_bridge()
+    if bridge:
+        write_bridge()
 
 
 def write_bridge():

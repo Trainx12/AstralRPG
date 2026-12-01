@@ -37,6 +37,7 @@ def definitions():
         mob=deepcopy(mobs['astral_golem_'+kind])
         mob['Skills']=[s for s in mob['Skills'] if not s.startswith('glowbone')]
         mob['Skills'][:0]=['addtag{tag=inf.mob} @self ~onSpawn','addtag{tag=inf.nuevo} @self ~onSpawn','addtag{tag=astral.seen} @self ~onSpawn']
+        mob['Skills'].append('command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=48} ~onDeath')
         mobs['astral_golem_'+kind+'_infinita']=mob
     from mobs.mazmorra import MINA
     from mobs.mazmorras_data import catalog

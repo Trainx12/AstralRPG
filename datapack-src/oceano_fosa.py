@@ -54,6 +54,8 @@ def boss_block():
              # Puntaje de la Fosa (mazmorras_puntaje.py): no pasa por mazfin, termina al morir el Cangrejo.
              '  - command{c="mazpuntaje fin <caster.l.w>"} @self ~onDeath',
              '  - addtag{tag=fosa.jefe} @self ~onLoad',
+             # 01/12/2026 (pedido del dueno): cualquier cangrejo cuenta para el capitulo 3 del Cronista.
+             '  - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=40} ~onDeath',
              # Es una arana (cangrejo): sin esto se ahogaria en su propia fosa.
              '  - potion{type=WATER_BREATHING;duration=2147483647;level=0;hasParticles=false} @self ~onSpawn',
              f'  - summon{{type=DROWNED;amount={ESCOLTA};radius=4}} @self ~onDamaged ?healthpercent{{p=<0.5}} ?!hastag{{tag=fosa.f2}}',

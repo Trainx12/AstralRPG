@@ -590,10 +590,16 @@ def mob_block(mid, d, model=None, elite=None):
     # Un evento personal por baja. Las variantes de mazmorra reutilizan este
     # mismo bloque y por eso conservan tanto las fases como la historia.
     if d["kind"] in ("hostil", "jefe") and not d.get("suppress_quest"):
+        if d["kind"] == "hostil":
+            # onDamaged cubre criaturas persistentes ya cargadas al hacer mm reload.
+            sk += [f'- addtag{{tag=aq.hostil_hook}} @self ~{trigger}' for trigger in ('onSpawn', 'onLoad', 'onDamaged')]
         _event = base.removeprefix("astral_")
         if _event not in ("espantapajaros", "abejorro", "arana", "cara", "cangrejo", "chaman", "momia", "yeti", "golem_forja"):
             _event = "hostil"
-        sk.append(f'- command{{c="execute as <trigger.name> at @s run function astral:quest/event/{_event}"}} @self ~onDeath ?~isplayer')
+        if d["kind"] == "jefe":
+            sk.append(f'- command{{c="execute as <target.name> at @s run function astral:quest/event/{_event}"}} @PlayersInRadius{{r=48}} ~onDeath')
+        else:
+            sk.append(f'- command{{c="execute as <trigger.name> at @s run function astral:quest/event/{_event}"}} @self ~onDeath ?~isplayer')
         # 01/12/2026: el Fragmento de la Marea sale SOLO del cofre de la Fosa del Crustaceo
         # (cofre_mazmorra.py PREMIOS["fosa"]); los cangrejos jefes del Survival ya no lo dan.
     if elite and d["kind"] == "hostil":

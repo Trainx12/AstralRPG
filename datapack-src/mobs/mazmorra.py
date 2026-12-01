@@ -151,6 +151,8 @@ def mob_yml(dungeon=None):
             L += ["  Equipment:"] + [f"  - {e}" for e in d["equip"]]
         L += ["  Drops:", "  - exp 15"]
         sk = list(d.get("skills", [])) + list(d.get("drops", []))
+        if d.get("boss") and mid != "astral_mina_guardian":
+            sk.append('command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=40} ~onDeath')
         if d.get("model"):
             m, sc, col = d["model"]
             sk = ['skill{s=AST_MUERTE} @self ~onDeath', f"skill{{s=MINA_MODELO_{mid}}} @self ~onSpawn", f"skill{{s=MINA_MODELO_{mid}}} @self ~onLoad",

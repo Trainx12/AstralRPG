@@ -47,6 +47,20 @@ on damage of living entity with priority highest:
 {tiers}
     {{_v}} > 0
     set damage to damage * (max health of victim) * 2 / {{_v}}
+
+# Solo cuerpos de jefe: ni el allay portador del Shulking ni sus ayudantes.
+# La Empress muere al finalizar su animacion; no se cuenta al cambiar de fase.
+on death of living entity:
+    set {{_jefe}} to false
+    if victim has scoreboard tag "in.hovering_inferno":
+        set {{_jefe}} to true
+    if victim has scoreboard tag "stellarity.empress_of_light.death_animation":
+        set {{_jefe}} to true
+    if victim has scoreboard tag "stellarity.shulking.body":
+        set {{_jefe}} to true
+    if {{_jefe}} is true:
+        loop all players in radius 48 around victim:
+            execute console command "execute as %loop-player% at @s run function astral:quest/event/boss"
 '''
 
 

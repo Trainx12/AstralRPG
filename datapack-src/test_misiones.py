@@ -138,13 +138,18 @@ class AcceptanceTransitions(unittest.TestCase):
         def command(line):
             if line.startswith('execute '):
                 condition, nested = line[8:].split(' run ',1)
-                match = re.fullmatch(r'(if|unless) score (@s|#today) (aq\.[a-z0-9]+) matches ([0-9.]+)', condition)
-                self.assertIsNotNone(match, condition)
-                mode, who, objective, interval = match.groups()
-                value = scores.get((who,objective))
-                low, _, high = interval.partition('..')
-                valid = value is not None and (value >= int(low) if low else True) and (value <= int(high) if high else '..' in interval or value == int(low))
-                return command(nested) if valid == (mode == 'if') else False
+                if condition in ('if dimension minecraft:arena', 'if entity @s[gamemode=spectator]'):
+                    return False  # jugador de prueba en survival, fuera de arenas
+                matches = list(re.finditer(r'(if|unless) score (@s|#today) (aq\.[a-z0-9]+) matches ([0-9.]+)', condition))
+                self.assertEqual(' '.join(m.group(0) for m in matches), condition)
+                for match in matches:
+                    mode, who, objective, interval = match.groups()
+                    value = scores.get((who,objective))
+                    low, _, high = interval.partition('..')
+                    valid = value is not None and (value >= int(low) if low else True) and (value <= int(high) if high else '..' in interval or value == int(low))
+                    if valid != (mode == 'if'):
+                        return False
+                return command(nested)
             if line.startswith('return run '):
                 command(line[11:]); return True
             if line.startswith('return '): return True
@@ -215,6 +220,82 @@ class AcceptanceTransitions(unittest.TestCase):
         self.assertEqual(scores['@s','aqmoney'],DIARIA_PLATA[2])
         self.run_function('daily/claim/12',scores,effects)
         self.assertEqual(scores['@s','aqmoney'],DIARIA_PLATA[2])
+
+    def test_fosa_and_dungeon_boss_credit_story_and_daily_once(self):
+        from oceano_fosa import boss_block
+        from mobs.mazmorras_data import catalog
+        self.assertEqual(boss_block().count('quest/event/cangrejo'), 1)
+        self.assertIn('@PlayersInRadius{r=40} ~onDeath', boss_block())
+        for event, state, fragment in [('cangrejo', 3, 1), ('chaman', 4, 2), ('momia', 6, 3),
+                                       ('yeti', 7, 5), ('golem_forja', 8, 6), ('mina', 5, 4)]:
+            scores={('@s','aq.state'):state,('@s','aq.accepted'):1,('@s','aq.active2'):1,
+                    ('@s','aq.boss'):0,('@s',f'aq.f{fragment}'):0}
+            self.run_function('event/'+event,scores,[])
+            self.assertEqual(scores['@s',f'aq.f{fragment}'],1)
+            self.assertEqual(scores['@s','aq.boss'],1)
+            if event == 'mina': self.assertEqual(scores['@s','aq.mine'],1)
+        for dungeon in catalog():
+            from mobs.mazmorra import skill_yml
+            skills=skill_yml(dungeon)
+            self.assertEqual(skills.count('quest/event/'+dungeon['event']),1)
+            if dungeon['key'] != 'santuario':
+                self.assertNotIn('quest/event/',dungeon['mob_blocks'])
+        sanctuary=next(d for d in catalog() if d['key']=='santuario')['mob_blocks']
+        for event in ('chaman','momia','yeti','golem_forja'):
+            self.assertEqual(sanctuary.count('quest/event/'+event),1)
+        self.assertEqual(sanctuary.count('quest/event/boss'),2)  # Coloso y Trainx
+        self.assertNotIn('quest/event/cangrejo',sanctuary)
+        self.assertNotIn('quest/event/mina',sanctuary)  # no completo Minas
+
+    def test_chapter_four_any_hostile_preserves_progress_and_cara_is_single(self):
+        scores={('@s','aq.state'):4,('@s','aq.accepted'):1,('@s','aq.face'):7,('@s','aq.f2'):1}
+        effects=[]
+        for _ in range(7): self.run_function('event/hostil',scores,effects)
+        self.run_function('chapter/4',scores,effects)
+        self.assertEqual(scores['@s','aq.state'],4)
+        self.run_function('event/cara',scores,effects)
+        self.assertEqual(scores['@s','aq.face'],15)
+        self.run_function('chapter/4',scores,effects)
+        self.assertEqual(scores['@s','aq.state'],5)
+        for state,accepted in [(4,0),(3,1)]:
+            scores={('@s','aq.state'):state,('@s','aq.accepted'):accepted,('@s','aq.face'):9}
+            self.run_function('event/hostil',scores,[])
+            self.assertEqual(scores['@s','aq.face'],9)
+
+    def test_vanilla_hostile_hook_excludes_mythic_personal_hook(self):
+        advancement=json.loads(self.files['data/astral/advancement/quest/hostil.json'])
+        self.assertIn('aq.hostil_hook',str(advancement))
+        from mobs import mythic
+        block=mythic.mob_block('astral_cara',mythic.MOBS['astral_cara'])
+        self.assertEqual(block.count('addtag{tag=aq.hostil_hook}'),3)
+        self.assertEqual(block.count('quest/event/cara'),1)
+        self.assertIn('Monstruos: ',menus.misiones_menu(0))
+        self.assertNotIn('Caras Voladoras',misiones.CHAPTERS[3])
+
+    def test_all_survival_variants_and_infinite_golems_have_single_shared_hook(self):
+        from pathlib import Path
+        import yaml
+        from instancias import copias
+        from correcciones_goblin import definitions
+        mobs=yaml.safe_load((Path(__file__).resolve().parents[1]/'build/mythicmobs/mobs/astral.yml').read_text(encoding='utf8'))
+        for boss in ('cangrejo','chaman','momia','yeti','golem_forja'):
+            for suffix in ('','_elite','_ancestral'):
+                if 'astral_'+boss+suffix not in mobs:
+                    self.assertEqual(suffix, '_elite')  # solo Cangrejo tiene variante elite actualmente
+                    continue
+                skills=mobs['astral_'+boss+suffix]['Skills']
+                hooks=[s for s in skills if 'quest/event/'+boss in s]
+                self.assertEqual(len(hooks),1)
+                self.assertIn('@PlayersInRadius{r=48} ~onDeath',hooks[0])
+        for world in ('mina','bosque','tumba','cumbre_hielo','forja_volcano','santuario_azeroth'):
+            self.assertEqual(len(copias(world)),6)
+        special,_=definitions()
+        for kind in ('bosque','hielo','cristal'):
+            hooks=[s for s in special['astral_golem_'+kind+'_infinita']['Skills'] if 'quest/event/boss' in s]
+            self.assertEqual(len(hooks),1)
+        from jefes_externos import script
+        self.assertEqual(script().count('quest/event/boss'),1)
+        self.assertIn('stellarity.empress_of_light.death_animation',script())
 
     def test_legacy_journal_does_not_auto_claim_counters(self):
         journal = self.files['data/astral/function/quest/cronista.mcfunction']

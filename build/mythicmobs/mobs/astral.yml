@@ -190,6 +190,9 @@ astral_mapache:
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/cuero_tratado"} @self ~onDeath 0.15
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/hostil"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -229,6 +232,9 @@ astral_pinguino:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/fragmento_cristal"} @self ~onDeath 0.12
   - command{c="astralchill <trigger.uuid>"} @trigger ~onAttack ?~isplayer
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/hostil"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -256,6 +262,9 @@ astral_espantapajaros:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 0.08
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/fragmento_umbrio"} @self ~onDeath 0.1
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/espantapajaros"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -287,6 +296,9 @@ astral_goblin:
   - skill{s=AST_MODEL_astral_goblin} @self ~onLoad
   - command{c="execute as <caster.uuid> at @s run function astral:mob/roll"} @self ~onSpawn
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/hostil"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -313,6 +325,9 @@ astral_abejorro:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_umbria_fragmentada"} @self ~onDeath 0.08
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 0.06
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/abejorro"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -349,6 +364,9 @@ astral_arana:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/fragmento_cristal"} @self ~onDeath 0.15
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/cristal_arcano"} @self ~onDeath 0.03
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/arana"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -375,6 +393,9 @@ astral_cara:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_umbria"} @self ~onDeath 0.03
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.05
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cara"} @self ~onDeath ?~isplayer
   - skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer
 
@@ -621,7 +642,7 @@ astral_momia:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/momia"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/momia"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -700,7 +721,7 @@ astral_yeti:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/yeti"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/yeti"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -780,7 +801,7 @@ astral_golem_forja:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/golem_forja"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/golem_forja"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -855,7 +876,7 @@ astral_cangrejo:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
@@ -934,7 +955,7 @@ astral_chaman:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/chaman"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/chaman"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -974,6 +995,9 @@ astral_espantapajaros_elite:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/espantapajaros"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_espantapajaros_elite_vamp,AST_AFIJO_astral_espantapajaros_elite_expl,AST_AFIJO_astral_espantapajaros_elite_blind,AST_AFIJO_astral_espantapajaros_elite_veloz,AST_AFIJO_astral_espantapajaros_elite_invoc,AST_AFIJO_astral_espantapajaros_elite_mald} @self ~onSpawn
@@ -1022,6 +1046,9 @@ astral_abejorro_elite:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/abejorro"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_abejorro_elite_vamp,AST_AFIJO_astral_abejorro_elite_expl,AST_AFIJO_astral_abejorro_elite_blind,AST_AFIJO_astral_abejorro_elite_veloz,AST_AFIJO_astral_abejorro_elite_invoc,AST_AFIJO_astral_abejorro_elite_mald} @self ~onSpawn
@@ -1080,6 +1107,9 @@ astral_arana_elite:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/arana"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_arana_elite_vamp,AST_AFIJO_astral_arana_elite_expl,AST_AFIJO_astral_arana_elite_blind,AST_AFIJO_astral_arana_elite_veloz,AST_AFIJO_astral_arana_elite_invoc,AST_AFIJO_astral_arana_elite_mald} @self ~onSpawn
@@ -1128,6 +1158,9 @@ astral_cara_elite:
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 0.3
   - skill{s=AST_MUERTE} @self ~onDeath
+  - addtag{tag=aq.hostil_hook} @self ~onSpawn
+  - addtag{tag=aq.hostil_hook} @self ~onLoad
+  - addtag{tag=aq.hostil_hook} @self ~onDamaged
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cara"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_cara_elite_vamp,AST_AFIJO_astral_cara_elite_expl,AST_AFIJO_astral_cara_elite_blind,AST_AFIJO_astral_cara_elite_veloz,AST_AFIJO_astral_cara_elite_invoc,AST_AFIJO_astral_cara_elite_mald} @self ~onSpawn
@@ -1218,7 +1251,7 @@ astral_cangrejo_elite:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_elite} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -1336,7 +1369,7 @@ astral_momia_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/momia"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/momia"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -1459,7 +1492,7 @@ astral_yeti_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/yeti"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/yeti"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -1583,7 +1616,7 @@ astral_golem_forja_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/golem_forja"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/golem_forja"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -1701,7 +1734,7 @@ astral_cangrejo_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
@@ -1824,7 +1857,7 @@ astral_chaman_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
   - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
-  - command{c="execute as <trigger.name> at @s run function astral:quest/event/chaman"} @self ~onDeath ?~isplayer
+  - command{c="execute as <target.name> at @s run function astral:quest/event/chaman"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}

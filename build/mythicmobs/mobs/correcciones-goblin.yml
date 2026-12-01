@@ -124,6 +124,7 @@ astral_golem_bosque_infinita:
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
   - sound{s=entity.iron_golem.death;v=0.6} @self ~onDeath
   - command{c="execute as <caster.uuid> at @s run function astral:golems/xp"} @self ~onDeath
+  - command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=48} ~onDeath
 astral_golem_cristal_infinita:
   Type: ZOMBIE
   Display: '&aGolem de cristal'
@@ -157,6 +158,7 @@ astral_golem_cristal_infinita:
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
   - sound{s=entity.iron_golem.death;v=0.6} @self ~onDeath
   - command{c="execute as <caster.uuid> at @s run function astral:golems/xp"} @self ~onDeath
+  - command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=48} ~onDeath
 astral_golem_hielo_infinita:
   Type: ZOMBIE
   Display: '&aGolem de hielo'
@@ -190,6 +192,7 @@ astral_golem_hielo_infinita:
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
   - sound{s=entity.iron_golem.death;v=0.6} @self ~onDeath
   - command{c="execute as <caster.uuid> at @s run function astral:golems/xp"} @self ~onDeath
+  - command{c="execute as <target.name> at @s run function astral:quest/event/boss"} @PlayersInRadius{r=48} ~onDeath
 astral_golem_cristal_mina_sala1:
   Type: ZOMBIE
   Display: '&aGolem de cristal'

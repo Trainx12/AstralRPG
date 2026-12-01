@@ -636,7 +636,7 @@ def misiones_menu(current_page=0):
         1: ['&7Herrero: &f' + SCORE.format('aq.herrero') + '/1', '&7Forja tier I: &f' + SCORE.format('aq.forge1') + '/1'],
         2: ['&7Espantapajaros: &f' + SCORE.format('aq.scare') + '/10', '&7Armored Grubs: &f' + SCORE.format('aq.bee') + '/10', '&7Elites: &f' + SCORE.format('aq.helite') + '/1'],
         3: ['&7Cangrejo: &f' + SCORE.format('aq.f1') + '/1'],
-        4: ['&7Caras: &f' + SCORE.format('aq.face') + '/15', '&7Chaman: &f' + SCORE.format('aq.f2') + '/1'],
+        4: ['&7Monstruos: &f' + SCORE.format('aq.face') + '/15', '&7Chaman: &f' + SCORE.format('aq.f2') + '/1'],
         5: ['&7Minas: &f' + SCORE.format('aq.f4') + '/1'], 6: ['&7Momia: &f' + SCORE.format('aq.f3') + '/1'],
         7: ['&7Yeti: &f' + SCORE.format('aq.f5') + '/1'],
         8: ['&7Forja tier V: &f' + SCORE.format('aq.forge5') + '/1', '&7Golem: &f' + SCORE.format('aq.f6') + '/1'],
