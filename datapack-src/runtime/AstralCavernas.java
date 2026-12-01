@@ -285,7 +285,8 @@ public final class AstralCavernas extends JavaPlugin implements Listener {
         Block b = e.getBlock();
         if (enCampamento(b.getX(), b.getZ()) && b.getY() >= campY && b.getY() <= campY + 2) { e.setCancelled(true); aviso(e.getPlayer(), "el campamento no se rompe."); return; }
         int n = nota(b);
-        if (n < 0) return;
+        // 30/11: roca y bloques comunes no sueltan nada ni pasan por Telequinesis/dobles de habilidades.
+        if (n < 0) { e.setDropItems(false); if (rotos.size() > 64) rotos.values().removeIf(t -> Bukkit.getCurrentTick() - t > 2); rotos.put(b.getLocation().toCenterLocation(), (long) Bukkit.getCurrentTick()); return; }
         if (drillTier(e.getPlayer().getInventory().getItemInMainHand()) < drillTier) { e.setCancelled(true); aviso(e.getPlayer(), "las vetas se pican con taladro de Rubi o mejor."); return; }
         avance(e.getPlayer(), "veta", notaObjetivo.getOrDefault(n, ""), 1);
     }
@@ -407,6 +408,17 @@ public final class AstralCavernas extends JavaPlugin implements Listener {
         Location c = e.getBlock().getLocation().add(.5, .5, .5);
         c.getWorld().spawnParticle(Particle.DUST, c, 25, .35, .35, .35, 0, new Particle.DustOptions(colorNota(n), 1.4f));
         c.getWorld().playSound(c, Sound.BLOCK_AMETHYST_CLUSTER_BREAK, 1f, 1f);
+    }
+
+    // 30/11: objetos comunes que aparecen en el tick de romper roca (dobles de AuraSkills, etc.) se borran.
+    final Map<Location, Long> rotos = new HashMap<>();
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true) public void sobrante(org.bukkit.event.entity.ItemSpawnEvent e) {
+        if (rotos.isEmpty() || !here(e.getLocation().getWorld())) return;
+        long ahora = Bukkit.getCurrentTick();
+        rotos.values().removeIf(t -> ahora - t > 2);
+        if (!astralId(e.getEntity().getItemStack()).isEmpty()) return;
+        for (Location l : rotos.keySet())
+            if (l.getWorld().equals(e.getLocation().getWorld()) && l.distanceSquared(e.getLocation()) < 2.25) { e.setCancelled(true); return; }
     }
 
     // Recoleccion (20/11): lo picado va directo al inventario para que no se llene el piso de items. La roca y los

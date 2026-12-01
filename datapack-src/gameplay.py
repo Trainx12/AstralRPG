@@ -14,6 +14,8 @@ DUNGEONS=expand(('bosque','tumba','mina','cumbre','forja','santuario',
 from infinita import WORLDS as INFINITA
 DUNGEONS=DUNGEONS+tuple(INFINITA)
 PROTECTED=('lobby',)+DUNGEONS+('cavernas','reino','exp_desierto','exp_hielo','exp_santuario')
+# 30/11 pedido del dueno: morir en el End del Survival no hace perder las cosas (sin tumba).
+CONSERVAR=('world_the_end',)
 # Altura absoluta de rescate. Mina tiene salas bajo Y=0; no usar el mismo limite.
 RESCUE_HEIGHTS=expand_map({'lobby':60, 'bosque':0, 'tumba':0, 'mina':-60,
                 'cumbre':0, 'forja':0, 'santuario':0, 'santuario_azeroth':0, SANCTUARY_BUKKIT_WORLD:0})
@@ -152,6 +154,7 @@ def apply(files,items,versions,old_preds):
             continue  # esta dimension pertenece al datapack, no a Multiverse
         commands += [f'mv gamerule set minecraft:keep_inventory true {world}']
     commands += ['execute in minecraft:santuario_azeroth run gamerule minecraft:keep_inventory true']
+    commands += [f'mv gamerule set minecraft:keep_inventory true {world}' for world in CONSERVAR]
     for world in DUNGEONS:
         if world.startswith('santuario_azeroth'):
             continue  # WorldGuard identifica el nombre Bukkit
@@ -920,7 +923,7 @@ def patch_graves(config):
     config['interact-only-own']=True   # 23/11: con el server publico, solo el dueno abre su tumba
     # 24/11: la tumba ponia la armadura sin pasar por los requisitos de AuraSkills: todo vuelve al inventario.
     config['auto-equip-armor']=False
-    config['disabled-worlds']=list(dict.fromkeys(config.get('disabled-worlds',[])+list(PROTECTED)))
+    config['disabled-worlds']=list(dict.fromkeys(config.get('disabled-worlds',[])+list(PROTECTED)+list(CONSERVAR)))
     return config
 
 def prepare_plugin_configs():

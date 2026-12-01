@@ -284,15 +284,92 @@ public final class AstralStellarity extends JavaPlugin implements Listener {
     @EventHandler public void click(InventoryClickEvent e) { if(e.getWhoClicked() instanceof Player p) Bukkit.getScheduler().runTask(this,()->scan(p)); }
     @EventHandler public void drag(InventoryDragEvent e) { if(e.getWhoClicked() instanceof Player p) Bukkit.getScheduler().runTask(this,()->scan(p)); }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void pickup(EntityPickupItemEvent e) { if(e.getEntity() instanceof Player p) e.getItem().setItemStack(convert(p,e.getItem().getItemStack())); }
+    // 30/11: los barriles de las fortalezas de Stellarity sin botin (o con una tabla que no existe, la cerveceria)
+    // salian vacios. La primera vez que alguien los abre se llenan una sola vez con la tabla de deposito.
+    // Nunca los que puso un jugador (astralprogression:placed) ni los que ya se generaron.
+    final NamespacedKey relleno = new NamespacedKey("astralstellarity", "relleno");
+    static final NamespacedKey PLACED = NamespacedKey.fromString("astralprogression:placed");
+    static final NamespacedKey GENERATED = NamespacedKey.fromString("astralprogression:generated");
+    static final String[] TABLAS_BARRIL = {"stellarity:stronghold/storage", "stellarity:stronghold/storage", "stellarity:stronghold/junk", "stellarity:stronghold/farm"};
+    static boolean tablaVacia(org.bukkit.loot.LootTable t) {
+        return t instanceof org.bukkit.craftbukkit.CraftLootTable c && c.getHandle() == net.minecraft.world.level.storage.loot.LootTable.EMPTY;
+    }
+    static boolean enFortaleza(org.bukkit.block.Block b) {
+        for (var gs : b.getWorld().getStructures(b.getX() >> 4, b.getZ() >> 4)) {
+            String key = gs.getStructure().getKey().toString();
+            if (key.contains("stronghold") && gs.getBoundingBox().contains(b.getX() + .5, b.getY() + .5, b.getZ() + .5)) return true;
+        }
+        return false;
+    }
+    @EventHandler(priority=EventPriority.LOW) public void barril(PlayerInteractEvent e) {
+        if (e.getAction() != org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK || e.getClickedBlock() == null || e.getClickedBlock().getType() != Material.BARREL) return;
+        if (e.useInteractedBlock() == Event.Result.DENY) return;
+        var b = e.getClickedBlock();
+        if (!(b.getState() instanceof org.bukkit.block.Barrel barrel)) return;
+        var pdc = barrel.getPersistentDataContainer();
+        if (pdc.has(relleno) || pdc.has(PLACED) || pdc.has(GENERATED)) return;
+        var actual = barrel.getLootTable();
+        if (actual != null ? !tablaVacia(actual) : !barrel.getInventory().isEmpty()) return;
+        if (!enFortaleza(b)) return;
+        String tabla = TABLAS_BARRIL[Math.floorMod(b.getX() * 31 + b.getY() * 17 + b.getZ() * 7, TABLAS_BARRIL.length)];
+        var nueva = Bukkit.getLootTable(NamespacedKey.fromString(tabla));
+        if (nueva == null || tablaVacia(nueva)) return;
+        pdc.set(relleno, PersistentDataType.BYTE, (byte) 1);
+        barrel.setLootTable(nueva, new Random().nextLong());
+        barrel.update();
+    }
+    // 30/11: spawners de prueba y bovedas (Stellarity en el End y trial chambers) suman premios Astral.
+    // Catalogo = el de cofres de AstralProgression (loot: id -> tier). Tope: End 5, resto 4; ominoso +1 objeto.
+    // Spawner: 2 objetos; boveda: 3 (uno del tier tope). Oculto: solo ByTrainx hasta /stellarity spawners si.
+    final Random azar = new Random();
+    List<String> catalogo(int tier) {
+        var prog = Bukkit.getPluginManager().getPlugin("AstralProgression");
+        var sec = prog == null ? null : prog.getConfig().getConfigurationSection("loot");
+        List<String> out = new ArrayList<>();
+        if (sec != null) for (String id : sec.getKeys(false)) if (sec.getInt(id + ".tier") == tier) out.add(id);
+        return out;
+    }
+    ItemStack premio(int tope, boolean exacto, Location loc) {
+        int t = tope;
+        if (!exacto) { double r = azar.nextDouble(); t = r < .5 ? tope : r < .85 ? tope - 1 : Math.max(1, tope - 2); }
+        for (; t >= 1; t--) {
+            var ids = catalogo(t);
+            if (ids.isEmpty()) continue;
+            var tabla = Bukkit.getLootTable(NamespacedKey.fromString("astral:item/" + ids.get(azar.nextInt(ids.size()))));
+            if (tabla == null) continue;
+            var items = tabla.populateLoot(azar, new org.bukkit.loot.LootContext.Builder(loc).build());
+            if (!items.isEmpty()) return items.iterator().next();
+        }
+        return null;
+    }
+    @EventHandler(priority=EventPriority.HIGH, ignoreCancelled=true) public void premioSpawner(org.bukkit.event.block.BlockDispenseLootEvent e) {
+        Player p = e.getPlayer();
+        var b = e.getBlock();
+        if (p == null || !(getConfig().getBoolean("spawners-publico", false) || p.getName().equals("ByTrainx"))) return;
+        boolean boveda = b.getType() == Material.VAULT;
+        if (!boveda && b.getType() != Material.TRIAL_SPAWNER) return;
+        boolean ominoso = b.getBlockData() instanceof org.bukkit.block.data.type.TrialSpawner ts ? ts.isOminous()
+            : b.getBlockData() instanceof org.bukkit.block.data.type.Vault v && v.isOminous();
+        int tope = b.getWorld().getEnvironment() == World.Environment.THE_END ? 5 : 4;
+        int cuantos = (boveda ? 3 : 2) + (ominoso ? 1 : 0);
+        List<ItemStack> loot = new ArrayList<>(e.getDispensedLoot());
+        Location loc = b.getLocation().toCenterLocation();
+        for (int i = 0; i < cuantos; i++) { ItemStack it = premio(tope, boveda && i == 0, loc); if (it != null) loot.add(it); }
+        e.setDispensedLoot(loot);
+        p.sendMessage(Component.text("✦ Premio Astral: ", NamedTextColor.LIGHT_PURPLE).append(Component.text((cuantos) + " objetos extra (hasta Tier " + tope + ").", NamedTextColor.GRAY)));
+    }
     @Override public boolean onCommand(CommandSender s,Command c,String label,String[] args) {
         if(!s.hasPermission("astral.stellarity.admin")) return true;
         if(args.length==2 && args[0].equalsIgnoreCase("publico") && List.of("si","no").contains(args[1])) {
             getConfig().set("publico",args[1].equals("si")); saveConfig(); Bukkit.getOnlinePlayers().forEach(this::scan);
+        } else if(args.length==2 && args[0].equalsIgnoreCase("spawners") && List.of("si","no").contains(args[1])) {
+            getConfig().set("spawners-publico",args[1].equals("si")); saveConfig();
+            s.sendMessage("Premios Astral de spawners/bovedas: "+(args[1].equals("si")?"PUBLICO":"solo ByTrainx"));
         } else if(args.length==1 && args[0].equalsIgnoreCase("recargar")) { reloadConfig(); loadTable(); Bukkit.getOnlinePlayers().forEach(this::scan); }
         else if(args.length==1 && args[0].equalsIgnoreCase("ver") && s instanceof Player p) {
             scan(p); s.sendMessage("Stellarity: "+id(p.getInventory().getItemInMainHand())+" "+row(p.getInventory().getItemInMainHand()));
         }
-        s.sendMessage("Stellarity: "+(getConfig().getBoolean("publico",false)?"PUBLICO":"solo ByTrainx")+". /stellarity publico si|no, recargar, ver");
+        s.sendMessage("Stellarity: "+(getConfig().getBoolean("publico",false)?"PUBLICO":"solo ByTrainx")+". /stellarity publico si|no, spawners si|no, recargar, ver");
         return true;
     }
 }
