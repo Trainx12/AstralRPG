@@ -1,0 +1,6 @@
+# Generado por mobs/santuario_invocaciones.py. Arreglo publico (01/12).
+command /santuarioadds [<text>] [<text>]:
+    permission: op
+    trigger:
+        send "&aAyudantes del Santuario activos para todos; tope cuatro por copia." to sender
+        send "&7Diagnostico: /astralencuentro estado. Balance nuevo: scoreboard #pub astral.solo." to sender

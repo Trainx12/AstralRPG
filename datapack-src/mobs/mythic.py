@@ -800,7 +800,9 @@ def spawns():
 # config-spawning.yml queda con Generator: NONE.
 ACCION_APARICION = "REPLACE"
 # Mundos donde AST_MODEL no pone escala (predicado astral:in_sanctuary de build.py).
-MUNDOS_SANTUARIO = ('santuario', 'santuario_interstellar', *__import__('instancias').copias('santuario_azeroth'))
+MUNDOS_SANTUARIO = tuple(w for name in ('santuario', 'santuario_interstellar',
+                         *__import__('instancias').copias('santuario_azeroth'))
+                         for w in (name, 'world_minecraft_' + name))
 
 
 def spawn_entry(key, mob, s, chance):

@@ -1,59 +1,6 @@
-# Generado por mobs/santuario_invocaciones.py. Oculto por defecto.
-function santuario_adds_actualizar():
-    execute console command "execute in minecraft:santuario_azeroth as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-    execute console command "execute in minecraft:santuario_azeroth_2 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth_2 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth_2 as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-    execute console command "execute in minecraft:santuario_azeroth_3 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth_3 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth_3 as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-    execute console command "execute in minecraft:santuario_azeroth_4 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth_4 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth_4 as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-    execute console command "execute in minecraft:santuario_azeroth_5 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth_5 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth_5 as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-    execute console command "execute in minecraft:santuario_azeroth_6 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s remove santuario.adds.permitido"
-    if {astral.santuarioadds.publico} is true:
-        execute console command "execute in minecraft:santuario_azeroth_6 as @e[tag=santuario.adds.jefe,distance=0..] run tag @s add santuario.adds.permitido"
-    else:
-        execute console command "execute in minecraft:santuario_azeroth_6 as @e[tag=santuario.adds.jefe,distance=0..] if entity @a[name=ByTrainx,distance=0..] run tag @s add santuario.adds.permitido"
-
-on load:
-    santuario_adds_actualizar()
-
-every 1 second:
-    santuario_adds_actualizar()
-
-command /santuarioadds <text> [<text>]:
+# Generado por mobs/santuario_invocaciones.py. Arreglo publico (01/12).
+command /santuarioadds [<text>] [<text>]:
     permission: op
     trigger:
-        if arg-1 is "estado":
-            if {astral.santuarioadds.publico} is true:
-                send "&eInvocaciones del Santuario: publico." to sender
-            else:
-                send "&aInvocaciones privadas: solo copias con ByTrainx." to sender
-        else if arg-1 is "publico":
-            if arg-2 is "si":
-                set {astral.santuarioadds.publico} to true
-            else if arg-2 is "no":
-                set {astral.santuarioadds.publico} to false
-            else:
-                send "&cUso: /santuarioadds publico si|no" to sender
-                stop
-            santuario_adds_actualizar()
-            send "&aInterruptor actualizado. Consultar /santuarioadds estado." to sender
-        else:
-            send "&cUso: /santuarioadds estado | publico si|no" to sender
+        send "&aAyudantes del Santuario activos para todos; tope cuatro por copia." to sender
+        send "&7Diagnostico: /astralencuentro estado. Balance nuevo: scoreboard #pub astral.solo." to sender

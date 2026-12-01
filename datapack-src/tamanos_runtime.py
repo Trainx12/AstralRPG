@@ -19,12 +19,12 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'tamanos'
-VERSION = '1.2.0'
+VERSION = '1.2.1'
 STAMP = (2026, 12, 1, 0, 0, 0)
 FACTOR = 0.9
 EXCLUIR = ['astral_pet_', 'astral_npc_', 'astral_cofre_', 'astral_maquina_', 'astral_invocacion', 'astral_fx_',
            'astral_vendedor', 'astral_poses']
-MUNDOS_EXCLUIDOS = ['santuario']   # como tamanos.skills(protect_sanctuary): el Santuario no escala
+MUNDOS_EXCLUIDOS = ['santuario', 'world_minecraft_santuario']
 
 PLUGIN_YML = f"""name: AstralTamanos
 version: {VERSION}

@@ -302,7 +302,7 @@ def build(skin=None):
     m.bone('espada', _px(6, 13, 0), 'arm_r')
     m.bone('baston', _px(-6, 13, 0), 'arm_l')
     weapon(m, espadas3d.espada_dios_guerra(), 'espada', _px(6, 13, -0.5), grip_y=-3.5, forward=True)
-    weapon(m, varitas3d.astral(), 'baston', _px(-6, 13, 0), grip_y=1.0, forward=False)
+    weapon(m, varitas3d.astral(), 'baston', _px(-6, 13, -0.5), grip_y=1.0, forward=True)
     m.bone('mtag_nombre', (0, 32 * K + 8, 0), 'root')
     animations(m)
     return m
@@ -339,7 +339,7 @@ def mob_block():
         f'skill{{s=TRAINX_BARRIDO}} @self ~onTimer:220 ?playerwithin{{d={DISTANCIA_CERCA + 1}}}',
         f'skill{{s=TRAINX_RAYO}} @PlayersInRing{{min={DISTANCIA_CERCA};max=40}} ~onTimer:40',
         'skill{s=TRAINX_LLUVIA} @self ~onTimer:300 ?playerwithin{d=40}',
-        'skill{s=TRAINX_DASH} @PlayersInRing{min=12;max=40;sort=FURTHEST;limit=1} ~onTimer:300',
+        'skill{s=TRAINX_DASH} @self ~onTimer:300',
         # Fases
         'skill{s=TRAINX_FASE2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=trainx.f2}',
         'skill{s=TRAINX_FASE3} @self ~onDamaged ?healthpercent{p=<0.3} ?!hastag{tag=trainx.f3}',
@@ -455,7 +455,8 @@ def skills_yaml():
         if name in ('TRAINX_BARRIDO', 'TRAINX_LLUVIA', 'TRAINX_DASH'):
             out += ['  Cooldown: 8']
         out += ['  Skills:', *['  - ' + q(s) for s in skills], '']
-    return '\n'.join(out)
+    from santuario_dificultad import combat_skills
+    return combat_skills('\n'.join(out))
 
 
 def write_skills(out_dir):

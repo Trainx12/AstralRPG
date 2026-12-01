@@ -145,6 +145,9 @@ public final class AstralTamanos extends JavaPlugin {
     void ajustar() {
         if (altos.isEmpty()) return;
         for (World w : Bukkit.getWorlds()) {
+            // Tambien con configs previas: Paper antepone world_minecraft_ a las dimensiones.
+            String normal = w.getName().replaceFirst("^world_minecraft_", "");
+            if (normal.startsWith("santuario")) continue;
             boolean fuera = false;
             for (String m : mundosExcluidos) if (w.getName().startsWith(m)) fuera = true;
             if (fuera) continue;

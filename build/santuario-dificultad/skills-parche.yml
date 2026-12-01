@@ -1,0 +1,105 @@
+AST_JEFE_DASH_astral_momia:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_yeti:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_golem_forja:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_cangrejo:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_chaman:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_coloso_musgoso:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_mina_capataz:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+AST_JEFE_DASH_astral_mina_golem:
+  Cooldown: 10
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self
+TRAINX_DASH:
+  Cooldown: 8
+  Skills:
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=TRAINX_DASH_BASE} @PlayersInRing{min=12;max=40;sort=FURTHEST;limit=1}
+    ?!hastag{tag=astral.solo.activo}
+TRAINX_DASH_BASE:
+  Skills:
+  - state{s=dash} @self
+  - sound{s=entity.ender_dragon.flap;v=2;p=0.8} @self
+  - delay 3
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - particles{p=sweep_attack;amount=8;hS=2;vS=0.5;y=2} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    ff5fd2 3 arcano"}
+  - skill{s=TRAINX_DANO_28_BASE} @PlayersInRadius{r=4}
+  - skill{s=TRAINX_DANO_28_DURO} @PlayersInRadius{r=4}
+TRAINX_DANO_28_BASE:
+  Conditions:
+  - hastag{tag=astral.san.trainx} false
+  Skills:
+  - damage{a=28}
+TRAINX_DANO_28_DURO:
+  Conditions:
+  - hastag{tag=astral.san.trainx} true
+  Skills:
+  - damage{a=31}
+TRAINX_DANO_72_BASE:
+  Conditions:
+  - hastag{tag=astral.san.trainx} false
+  Skills:
+  - damage{a=72}
+TRAINX_DANO_72_DURO:
+  Conditions:
+  - hastag{tag=astral.san.trainx} true
+  Skills:
+  - damage{a=79}
+TRAINX_DANO_45_BASE:
+  Conditions:
+  - hastag{tag=astral.san.trainx} false
+  Skills:
+  - damage{a=45}
+TRAINX_DANO_45_DURO:
+  Conditions:
+  - hastag{tag=astral.san.trainx} true
+  Skills:
+  - damage{a=50}
+TRAINX_DANO_30_BASE:
+  Conditions:
+  - hastag{tag=astral.san.trainx} false
+  Skills:
+  - damage{a=30}
+TRAINX_DANO_30_DURO:
+  Conditions:
+  - hastag{tag=astral.san.trainx} true
+  Skills:
+  - damage{a=33}
+SAN_ADD_UNO_GUARDIAN:
+  Skills:
+  - command{c="astralencuentro ayuda <caster.uuid> guardian"} @self
+SAN_ADD_UNO_MOMIA:
+  Skills:
+  - command{c="astralencuentro ayuda <caster.uuid> momia"} @self
+SAN_ADD_UNO_ARQUERO:
+  Skills:
+  - command{c="astralencuentro ayuda <caster.uuid> arquero"} @self
+SAN_ADD_UNO_RESCOLDO:
+  Skills:
+  - command{c="astralencuentro ayuda <caster.uuid> rescoldo"} @self
+SAN_ADD_UNO_NIGROMANTE:
+  Skills:
+  - command{c="astralencuentro ayuda <caster.uuid> nigromante"} @self

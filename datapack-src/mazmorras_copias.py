@@ -323,6 +323,8 @@ def script(minutos=MINUTOS_FIN):
           '    # Copia nueva para el grupo: se borra lo que quedo tirado cerca de la llegada (las salas se limpian al vaciarse).',
           '    if {_grupo::*} is set:',
           '        wait 2 seconds',
+          '        loop {_grupo::*}:',
+          '            execute console command "astralencuentro entrada %uuid of loop-value%"',
           *limpiar('%{_d}%', '        '),
           '',
           'command /mazentrar <player> <text>:',

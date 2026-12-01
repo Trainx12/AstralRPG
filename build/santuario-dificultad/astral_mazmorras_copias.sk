@@ -1,0 +1,1841 @@
+# Generado por mazmorras_copias.py: 6 copias por mazmorra, parties y 8 minutos tras el jefe.
+# Variables {-...}: solo memoria. Se borran al reiniciar (nadie queda adentro tras un reinicio).
+
+function party_miembros(p: player) :: players:
+    set {_l} to {-party.lider::%uuid of {_p}%}
+    if {_l} is not set:
+        return {_p}
+    return {-party.miembros::%{_l}%::*}
+
+# AstralParty mantiene la API que consumen mazentrar e Infinita.
+command /astralpartysync <text> <text> [<player>]:
+    executable by: console
+    trigger:
+        if arg-1 is "clear":
+            delete {-party.lider::*}
+            delete {-party.miembros::*}
+        else if arg-1 is "add":
+            if arg-3 is set:
+                set {-party.lider::%uuid of arg-3%} to arg-2
+                set {-party.miembros::%arg-2%::%uuid of arg-3%} to arg-3
+
+on load:
+    wait 1 tick
+    execute console command "astralpartyinternal sync"
+
+function maz_jugadores(w: world) :: number:
+    set {_c} to 0
+    loop all players:
+        world of loop-player is {_w}
+        add 1 to {_c}
+    return {_c}
+
+function maz_entrar(p: player, key: text):
+    if {_key} is "bosque":
+        set {_nombre} to "Bosque Sombrio"
+        set {_tp} to "1468.5 101 1570.5 0 0"
+        set {_dim::1} to "bosque"
+        set {_mundo::1} to "bosque"
+        set {_dim::2} to "bosque_2"
+        set {_mundo::2} to "bosque_2"
+        set {_dim::3} to "bosque_3"
+        set {_mundo::3} to "bosque_3"
+        set {_dim::4} to "bosque_4"
+        set {_mundo::4} to "bosque_4"
+        set {_dim::5} to "bosque_5"
+        set {_mundo::5} to "bosque_5"
+        set {_dim::6} to "bosque_6"
+        set {_mundo::6} to "bosque_6"
+    if {_key} is "mina":
+        set {_nombre} to "Minas Olvidadas"
+        set {_tp} to "10.5 -45 -124.5 0 0"
+        set {_dim::1} to "mina"
+        set {_mundo::1} to "mina"
+        set {_dim::2} to "mina_2"
+        set {_mundo::2} to "mina_2"
+        set {_dim::3} to "mina_3"
+        set {_mundo::3} to "mina_3"
+        set {_dim::4} to "mina_4"
+        set {_mundo::4} to "mina_4"
+        set {_dim::5} to "mina_5"
+        set {_mundo::5} to "mina_5"
+        set {_dim::6} to "mina_6"
+        set {_mundo::6} to "mina_6"
+    if {_key} is "tumba":
+        set {_nombre} to "Tumba del Rey de Arena"
+        set {_tp} to "-148.426 62 -97.473 0 0"
+        set {_dim::1} to "tumba"
+        set {_mundo::1} to "tumba"
+        set {_dim::2} to "tumba_2"
+        set {_mundo::2} to "tumba_2"
+        set {_dim::3} to "tumba_3"
+        set {_mundo::3} to "tumba_3"
+        set {_dim::4} to "tumba_4"
+        set {_mundo::4} to "tumba_4"
+        set {_dim::5} to "tumba_5"
+        set {_mundo::5} to "tumba_5"
+        set {_dim::6} to "tumba_6"
+        set {_mundo::6} to "tumba_6"
+    if {_key} is "cumbre":
+        set {_nombre} to "Cumbre Helada"
+        set {_tp} to "-25.6 33 -23.4 49.9 0"
+        set {_dim::1} to "cumbre_hielo"
+        set {_mundo::1} to "cumbre_hielo"
+        set {_dim::2} to "cumbre_hielo_2"
+        set {_mundo::2} to "cumbre_hielo_2"
+        set {_dim::3} to "cumbre_hielo_3"
+        set {_mundo::3} to "cumbre_hielo_3"
+        set {_dim::4} to "cumbre_hielo_4"
+        set {_mundo::4} to "cumbre_hielo_4"
+        set {_dim::5} to "cumbre_hielo_5"
+        set {_mundo::5} to "cumbre_hielo_5"
+        set {_dim::6} to "cumbre_hielo_6"
+        set {_mundo::6} to "cumbre_hielo_6"
+    if {_key} is "forja":
+        set {_nombre} to "Corazon de la Forja"
+        set {_tp} to "23.2 13 -159.4 151.5 0"
+        set {_dim::1} to "forja_volcano"
+        set {_mundo::1} to "forja_volcano"
+        set {_dim::2} to "forja_volcano_2"
+        set {_mundo::2} to "forja_volcano_2"
+        set {_dim::3} to "forja_volcano_3"
+        set {_mundo::3} to "forja_volcano_3"
+        set {_dim::4} to "forja_volcano_4"
+        set {_mundo::4} to "forja_volcano_4"
+        set {_dim::5} to "forja_volcano_5"
+        set {_mundo::5} to "forja_volcano_5"
+        set {_dim::6} to "forja_volcano_6"
+        set {_mundo::6} to "forja_volcano_6"
+    if {_key} is "santuario":
+        set {_nombre} to "Santuario Celestial"
+        set {_tp} to "256.5 64 281.5 180 0"
+        set {_dim::1} to "santuario_azeroth"
+        set {_mundo::1} to "world_minecraft_santuario_azeroth"
+        set {_dim::2} to "santuario_azeroth_2"
+        set {_mundo::2} to "world_minecraft_santuario_azeroth_2"
+        set {_dim::3} to "santuario_azeroth_3"
+        set {_mundo::3} to "world_minecraft_santuario_azeroth_3"
+        set {_dim::4} to "santuario_azeroth_4"
+        set {_mundo::4} to "world_minecraft_santuario_azeroth_4"
+        set {_dim::5} to "santuario_azeroth_5"
+        set {_mundo::5} to "world_minecraft_santuario_azeroth_5"
+        set {_dim::6} to "santuario_azeroth_6"
+        set {_mundo::6} to "world_minecraft_santuario_azeroth_6"
+    if {_key} is "fosa":
+        set {_nombre} to "Fosa del Crustaceo"
+        set {_tp} to "4.5 112 93.5 0 0"
+        set {_dim::1} to "fosa"
+        set {_mundo::1} to "fosa"
+        set {_dim::2} to "fosa_2"
+        set {_mundo::2} to "fosa_2"
+        set {_dim::3} to "fosa_3"
+        set {_mundo::3} to "fosa_3"
+    if {_key} is "nave":
+        set {_nombre} to "Nave del Vacio"
+        set {_tp} to "-20.5 72 94.5 180 0"
+        set {_dim::1} to "nave"
+        set {_mundo::1} to "nave"
+        set {_dim::2} to "nave_2"
+        set {_mundo::2} to "nave_2"
+        set {_dim::3} to "nave_3"
+        set {_mundo::3} to "nave_3"
+    if {_nombre} is not set:
+        stop
+    if {_key} is "mina":
+        set {_req} to "astral.completada.bosque"
+        set {_reqn} to "Bosque Sombrio"
+    if {_key} is "tumba":
+        set {_req} to "astral.completada.mina"
+        set {_reqn} to "Minas Olvidadas"
+    if {_key} is "cumbre":
+        set {_req} to "astral.completada.tumba"
+        set {_reqn} to "Tumba del Rey de Arena"
+    if {_key} is "forja":
+        set {_req} to "astral.completada.cumbre"
+        set {_reqn} to "Cumbre Helada"
+    if {_key} is "santuario":
+        set {_req} to "astral.completada.forja"
+        set {_reqn} to "Corazon de la Forja"
+    if {_req} is set:
+        if {_p} does not have permission {_req}:
+            send "&cPrimero termina la mazmorra &f%{_reqn}%&c." to {_p}
+            stop
+    # 1) Si un companero de party ya esta adentro, va a su copia.
+    set {_m::*} to party_miembros({_p})
+    set {_elegida} to 0
+    loop 6 times:
+        set {_w} to world({_mundo::%loop-number%})
+        if {_w} is set:
+            loop {_m::*}:
+                loop-value-2 is not {_p}
+                world of loop-value-2 is {_w}
+                set {_elegida} to loop-number
+        if {_elegida} > 0:
+            exit loop
+    if {_elegida} > 0:
+        set {_grupo::*} to {_p}
+    else:
+        set {_nueva} to true
+        # Revision de la party (28/11/2026): entran todos o ninguno.
+        loop {_m::*}:
+            if loop-value is {_p}:
+                add loop-value to {_aca::*}
+            else if name of world of loop-value is "lobby" or name of world of {_p}:
+                add loop-value to {_aca::*}
+            else:
+                add loop-value to {_lejos::*}
+            if {_req} is set:
+                if loop-value does not have permission {_req}:
+                    add loop-value to {_falta::*}
+        if {_falta::*} is set:
+            send title "&c&lMazmorra bloqueada" with subtitle "&fAlguien no cumple con lo necesario para esta mazmorra" to {_aca::*} for 4 seconds with fadein 5 ticks and fadeout 10 ticks
+            loop {_falta::*}:
+                send "&e%name of loop-value% &cno cumple con lo necesario: &ftiene que vencer &e%{_reqn}% &fantes de entrar a &e%{_nombre}%&f." to {_aca::*}
+            stop
+        if {_lejos::*} is set:
+            send title "&c&lMazmorra bloqueada" with subtitle "&fAlguien no cumple con lo necesario para esta mazmorra" to {_aca::*} for 4 seconds with fadein 5 ticks and fadeout 10 ticks
+            loop {_lejos::*}:
+                send "&e%name of loop-value% &cno esta en el lobby y no se puede comenzar la mazmorra. &fQue vuelva al lobby o sacalo de la party para iniciar." to {_aca::*}
+            send title "&e&lIntento de inicio de mazmorra" with subtitle "&fTu party quiere entrar a %{_nombre}%" to {_lejos::*} for 4 seconds with fadein 5 ticks and fadeout 10 ticks
+            send "&eTus companeros de party quieren iniciar &f%{_nombre}%&e, pero no pueden mientras estes en el Survival (fuera del lobby). &fVolve al lobby con &a/spawn &fo sali de la party con &c/party salir&f." to {_lejos::*}
+            stop
+        # 2) Primera copia vacia (y vacia hace un rato, para que se reinicien las salas).
+        loop 6 times:
+            set {_w} to world({_mundo::%loop-number%})
+            if {_w} is set:
+                if maz_jugadores({_w}) is 0:
+                    if {-maz.vacia::%{_mundo::%loop-number%}%} is set:
+                        if difference between {-maz.vacia::%{_mundo::%loop-number%}%} and now >= 15 seconds:
+                            set {_elegida} to loop-number
+                            exit loop
+        if {_elegida} is 0:
+            send "&cMazmorra ocupada: &flas %size of {_dim::*}% copias de %{_nombre}% estan en uso. &7Proba en unos minutos." to {_p}
+            stop
+        # La party entra junta: los companeros que esten en el lobby.
+        loop {_m::*}:
+            if loop-value is {_p}:
+                add loop-value to {_grupo::*}
+            else if name of world of loop-value is "lobby" or name of world of {_p}:
+                add loop-value to {_grupo::*}
+    set {_d} to {_dim::%{_elegida}%}
+    if {_nueva} is true:
+        delete {-maz.fin::%{_mundo::%{_elegida}%}%}
+        delete {-maz.aviso::%{_mundo::%{_elegida}%}%}
+        # Puntaje (mazmorras_puntaje.py): el reloj y las muertes empiezan con la party nueva.
+        execute console command "mazpuntaje inicio %{_mundo::%{_elegida}%}%"
+        execute console command "astralpartyinternal fresh %{_mundo::%{_elegida}%}%"
+        if {_key} is "mina":
+            execute console command "execute in minecraft:%{_d}% run function astral:tanda2/mina/fresh"
+        if {_key} is "bosque":
+            execute console command "execute in minecraft:%{_d}% run function astral:tanda2/bosque/fresh"
+        if {_key} is "tumba":
+            execute console command "execute in minecraft:%{_d}% run function astral:tanda2/tumba/fresh"
+        if {_key} is "cumbre":
+            execute console command "execute in minecraft:%{_d}% run function astral:tanda2/cumbre/fresh"
+        if {_key} is "forja":
+            execute console command "execute in minecraft:%{_d}% run function astral:tanda2/forja/fresh"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:item,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+    delete {-maz.vacia::%{_mundo::%{_elegida}%}%}
+    loop {_grupo::*}:
+        send "&8[&7%{_nombre}%&8] &7Entrando a la copia &f%{_elegida}%&7... &8(Para salir: /spawn)" to loop-value
+        execute console command "execute in minecraft:%{_d}% run minecraft:tp %uuid of loop-value% %{_tp}%"
+    # Copia nueva para el grupo: se borra lo que quedo tirado cerca de la llegada (las salas se limpian al vaciarse).
+    if {_grupo::*} is set:
+        wait 2 seconds
+        loop {_grupo::*}:
+            execute console command "astralencuentro entrada %uuid of loop-value%"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:item,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+        execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+
+command /mazentrar <player> <text>:
+    executable by: console
+    trigger:
+        maz_entrar(arg-1, arg-2)
+
+command /mazfin <text>:
+    executable by: console
+    trigger:
+        if {-maz.fin::%arg-1%} is set:
+            stop
+        execute console command "astralpartyinternal victory %arg-1%"
+        set {-maz.fin::%arg-1%} to now
+        execute console command "mazpuntaje fin %arg-1%"
+        set {_w} to world(arg-1)
+        if {_w} is set:
+            loop all players:
+                world of loop-player is {_w}
+                send "&6Ganaron! &fTienen 8 minutos para abrir el cofre. Despues vuelven al spawn." to loop-player
+                play sound "ui.toast.challenge_complete" with volume 1 to loop-player
+
+function maz_nombre(w: text) :: text:
+    if {_w} is "bosque" or "bosque_2" or "bosque_3" or "bosque_4" or "bosque_5" or "bosque_6":
+        return "Bosque Sombrio"
+    if {_w} is "mina" or "mina_2" or "mina_3" or "mina_4" or "mina_5" or "mina_6":
+        return "Minas Olvidadas"
+    if {_w} is "tumba" or "tumba_2" or "tumba_3" or "tumba_4" or "tumba_5" or "tumba_6":
+        return "Tumba del Rey de Arena"
+    if {_w} is "cumbre_hielo" or "cumbre_hielo_2" or "cumbre_hielo_3" or "cumbre_hielo_4" or "cumbre_hielo_5" or "cumbre_hielo_6":
+        return "Cumbre Helada"
+    if {_w} is "forja_volcano" or "forja_volcano_2" or "forja_volcano_3" or "forja_volcano_4" or "forja_volcano_5" or "forja_volcano_6":
+        return "Corazon de la Forja"
+    if {_w} is "world_minecraft_santuario_azeroth" or "world_minecraft_santuario_azeroth_2" or "world_minecraft_santuario_azeroth_3" or "world_minecraft_santuario_azeroth_4" or "world_minecraft_santuario_azeroth_5" or "world_minecraft_santuario_azeroth_6":
+        return "Santuario Celestial"
+    if {_w} is "fosa" or "fosa_2" or "fosa_3":
+        return "Fosa del Crustaceo"
+    if {_w} is "nave" or "nave_2" or "nave_3":
+        return "Nave del Vacio"
+    return "Mazmorra"
+
+
+# Mazmorras siempre de noche (sin avance del tiempo). Comandos de consola sin spam: log_admin_commands false.
+function maz_noche(reglas: boolean):
+    set {_w} to world("bosque")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("bosque_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("bosque_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("bosque_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("bosque_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("bosque_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:bosque_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("mina_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:mina_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("tumba_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:tumba_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("cumbre_hielo_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:cumbre_hielo_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("forja_volcano_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:forja_volcano_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("world_minecraft_santuario_azeroth_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:santuario_azeroth_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("nave")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:nave run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("nave_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:nave_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("nave_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:nave_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita_2")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita_2 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita_3")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita_3 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita_4")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita_4 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita_5")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita_5 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+    set {_w} to world("infinita_6")
+    if {_w} is set:
+        if {_reglas} is true:
+            execute console command "execute in minecraft:infinita_6 run gamerule minecraft:advance_time false"
+        if time in {_w} is not 0:00:
+            set time in {_w} to 0:00
+
+on load:
+    wait 5 seconds
+    maz_noche(true)
+
+on world load:
+    wait 1 second
+    maz_noche(true)
+
+every 1 minute:
+    maz_noche(false)
+
+every 5 seconds:
+    set {_w} to world("bosque")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque} is not set:
+                set {-maz.vacia::bosque} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque}
+            delete {-maz.aviso::bosque}
+        else:
+            delete {-maz.vacia::bosque}
+            if {-maz.fin::bosque} is set:
+                set {_t} to difference between {-maz.fin::bosque} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque}
+                    delete {-maz.aviso::bosque}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque} is not set:
+                        set {-maz.aviso::bosque} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("bosque_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque_2} is not set:
+                set {-maz.vacia::bosque_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque_2}
+            delete {-maz.aviso::bosque_2}
+        else:
+            delete {-maz.vacia::bosque_2}
+            if {-maz.fin::bosque_2} is set:
+                set {_t} to difference between {-maz.fin::bosque_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque_2}
+                    delete {-maz.aviso::bosque_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque_2} is not set:
+                        set {-maz.aviso::bosque_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("bosque_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque_3} is not set:
+                set {-maz.vacia::bosque_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque_3}
+            delete {-maz.aviso::bosque_3}
+        else:
+            delete {-maz.vacia::bosque_3}
+            if {-maz.fin::bosque_3} is set:
+                set {_t} to difference between {-maz.fin::bosque_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque_3}
+                    delete {-maz.aviso::bosque_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque_3} is not set:
+                        set {-maz.aviso::bosque_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("bosque_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque_4} is not set:
+                set {-maz.vacia::bosque_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque_4}
+            delete {-maz.aviso::bosque_4}
+        else:
+            delete {-maz.vacia::bosque_4}
+            if {-maz.fin::bosque_4} is set:
+                set {_t} to difference between {-maz.fin::bosque_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque_4}
+                    delete {-maz.aviso::bosque_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque_4} is not set:
+                        set {-maz.aviso::bosque_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("bosque_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque_5} is not set:
+                set {-maz.vacia::bosque_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque_5}
+            delete {-maz.aviso::bosque_5}
+        else:
+            delete {-maz.vacia::bosque_5}
+            if {-maz.fin::bosque_5} is set:
+                set {_t} to difference between {-maz.fin::bosque_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque_5}
+                    delete {-maz.aviso::bosque_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque_5} is not set:
+                        set {-maz.aviso::bosque_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("bosque_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::bosque_6} is not set:
+                set {-maz.vacia::bosque_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::bosque_6}
+            delete {-maz.aviso::bosque_6}
+        else:
+            delete {-maz.vacia::bosque_6}
+            if {-maz.fin::bosque_6} is set:
+                set {_t} to difference between {-maz.fin::bosque_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::bosque_6}
+                    delete {-maz.aviso::bosque_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::bosque_6} is not set:
+                        set {-maz.aviso::bosque_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina} is not set:
+                set {-maz.vacia::mina} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina}
+            delete {-maz.aviso::mina}
+        else:
+            delete {-maz.vacia::mina}
+            if {-maz.fin::mina} is set:
+                set {_t} to difference between {-maz.fin::mina} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina}
+                    delete {-maz.aviso::mina}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina} is not set:
+                        set {-maz.aviso::mina} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina_2} is not set:
+                set {-maz.vacia::mina_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina_2}
+            delete {-maz.aviso::mina_2}
+        else:
+            delete {-maz.vacia::mina_2}
+            if {-maz.fin::mina_2} is set:
+                set {_t} to difference between {-maz.fin::mina_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina_2}
+                    delete {-maz.aviso::mina_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina_2} is not set:
+                        set {-maz.aviso::mina_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina_3} is not set:
+                set {-maz.vacia::mina_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina_3}
+            delete {-maz.aviso::mina_3}
+        else:
+            delete {-maz.vacia::mina_3}
+            if {-maz.fin::mina_3} is set:
+                set {_t} to difference between {-maz.fin::mina_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina_3}
+                    delete {-maz.aviso::mina_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina_3} is not set:
+                        set {-maz.aviso::mina_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina_4} is not set:
+                set {-maz.vacia::mina_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina_4}
+            delete {-maz.aviso::mina_4}
+        else:
+            delete {-maz.vacia::mina_4}
+            if {-maz.fin::mina_4} is set:
+                set {_t} to difference between {-maz.fin::mina_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina_4}
+                    delete {-maz.aviso::mina_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina_4} is not set:
+                        set {-maz.aviso::mina_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina_5} is not set:
+                set {-maz.vacia::mina_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina_5}
+            delete {-maz.aviso::mina_5}
+        else:
+            delete {-maz.vacia::mina_5}
+            if {-maz.fin::mina_5} is set:
+                set {_t} to difference between {-maz.fin::mina_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina_5}
+                    delete {-maz.aviso::mina_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina_5} is not set:
+                        set {-maz.aviso::mina_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("mina_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::mina_6} is not set:
+                set {-maz.vacia::mina_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::mina_6}
+            delete {-maz.aviso::mina_6}
+        else:
+            delete {-maz.vacia::mina_6}
+            if {-maz.fin::mina_6} is set:
+                set {_t} to difference between {-maz.fin::mina_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::mina_6}
+                    delete {-maz.aviso::mina_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::mina_6} is not set:
+                        set {-maz.aviso::mina_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba} is not set:
+                set {-maz.vacia::tumba} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba}
+            delete {-maz.aviso::tumba}
+        else:
+            delete {-maz.vacia::tumba}
+            if {-maz.fin::tumba} is set:
+                set {_t} to difference between {-maz.fin::tumba} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba}
+                    delete {-maz.aviso::tumba}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba} is not set:
+                        set {-maz.aviso::tumba} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba_2} is not set:
+                set {-maz.vacia::tumba_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba_2}
+            delete {-maz.aviso::tumba_2}
+        else:
+            delete {-maz.vacia::tumba_2}
+            if {-maz.fin::tumba_2} is set:
+                set {_t} to difference between {-maz.fin::tumba_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba_2}
+                    delete {-maz.aviso::tumba_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba_2} is not set:
+                        set {-maz.aviso::tumba_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba_3} is not set:
+                set {-maz.vacia::tumba_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba_3}
+            delete {-maz.aviso::tumba_3}
+        else:
+            delete {-maz.vacia::tumba_3}
+            if {-maz.fin::tumba_3} is set:
+                set {_t} to difference between {-maz.fin::tumba_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba_3}
+                    delete {-maz.aviso::tumba_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba_3} is not set:
+                        set {-maz.aviso::tumba_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba_4} is not set:
+                set {-maz.vacia::tumba_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba_4}
+            delete {-maz.aviso::tumba_4}
+        else:
+            delete {-maz.vacia::tumba_4}
+            if {-maz.fin::tumba_4} is set:
+                set {_t} to difference between {-maz.fin::tumba_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba_4}
+                    delete {-maz.aviso::tumba_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba_4} is not set:
+                        set {-maz.aviso::tumba_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba_5} is not set:
+                set {-maz.vacia::tumba_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba_5}
+            delete {-maz.aviso::tumba_5}
+        else:
+            delete {-maz.vacia::tumba_5}
+            if {-maz.fin::tumba_5} is set:
+                set {_t} to difference between {-maz.fin::tumba_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba_5}
+                    delete {-maz.aviso::tumba_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba_5} is not set:
+                        set {-maz.aviso::tumba_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("tumba_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::tumba_6} is not set:
+                set {-maz.vacia::tumba_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::tumba_6}
+            delete {-maz.aviso::tumba_6}
+        else:
+            delete {-maz.vacia::tumba_6}
+            if {-maz.fin::tumba_6} is set:
+                set {_t} to difference between {-maz.fin::tumba_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::tumba_6}
+                    delete {-maz.aviso::tumba_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::tumba_6} is not set:
+                        set {-maz.aviso::tumba_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo} is not set:
+                set {-maz.vacia::cumbre_hielo} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo}
+            delete {-maz.aviso::cumbre_hielo}
+        else:
+            delete {-maz.vacia::cumbre_hielo}
+            if {-maz.fin::cumbre_hielo} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo}
+                    delete {-maz.aviso::cumbre_hielo}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo} is not set:
+                        set {-maz.aviso::cumbre_hielo} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo_2} is not set:
+                set {-maz.vacia::cumbre_hielo_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo_2}
+            delete {-maz.aviso::cumbre_hielo_2}
+        else:
+            delete {-maz.vacia::cumbre_hielo_2}
+            if {-maz.fin::cumbre_hielo_2} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo_2}
+                    delete {-maz.aviso::cumbre_hielo_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo_2} is not set:
+                        set {-maz.aviso::cumbre_hielo_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo_3} is not set:
+                set {-maz.vacia::cumbre_hielo_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo_3}
+            delete {-maz.aviso::cumbre_hielo_3}
+        else:
+            delete {-maz.vacia::cumbre_hielo_3}
+            if {-maz.fin::cumbre_hielo_3} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo_3}
+                    delete {-maz.aviso::cumbre_hielo_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo_3} is not set:
+                        set {-maz.aviso::cumbre_hielo_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo_4} is not set:
+                set {-maz.vacia::cumbre_hielo_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo_4}
+            delete {-maz.aviso::cumbre_hielo_4}
+        else:
+            delete {-maz.vacia::cumbre_hielo_4}
+            if {-maz.fin::cumbre_hielo_4} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo_4}
+                    delete {-maz.aviso::cumbre_hielo_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo_4} is not set:
+                        set {-maz.aviso::cumbre_hielo_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo_5} is not set:
+                set {-maz.vacia::cumbre_hielo_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo_5}
+            delete {-maz.aviso::cumbre_hielo_5}
+        else:
+            delete {-maz.vacia::cumbre_hielo_5}
+            if {-maz.fin::cumbre_hielo_5} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo_5}
+                    delete {-maz.aviso::cumbre_hielo_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo_5} is not set:
+                        set {-maz.aviso::cumbre_hielo_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("cumbre_hielo_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::cumbre_hielo_6} is not set:
+                set {-maz.vacia::cumbre_hielo_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::cumbre_hielo_6}
+            delete {-maz.aviso::cumbre_hielo_6}
+        else:
+            delete {-maz.vacia::cumbre_hielo_6}
+            if {-maz.fin::cumbre_hielo_6} is set:
+                set {_t} to difference between {-maz.fin::cumbre_hielo_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::cumbre_hielo_6}
+                    delete {-maz.aviso::cumbre_hielo_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::cumbre_hielo_6} is not set:
+                        set {-maz.aviso::cumbre_hielo_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano} is not set:
+                set {-maz.vacia::forja_volcano} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano}
+            delete {-maz.aviso::forja_volcano}
+        else:
+            delete {-maz.vacia::forja_volcano}
+            if {-maz.fin::forja_volcano} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano}
+                    delete {-maz.aviso::forja_volcano}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano} is not set:
+                        set {-maz.aviso::forja_volcano} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano_2} is not set:
+                set {-maz.vacia::forja_volcano_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano_2}
+            delete {-maz.aviso::forja_volcano_2}
+        else:
+            delete {-maz.vacia::forja_volcano_2}
+            if {-maz.fin::forja_volcano_2} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano_2}
+                    delete {-maz.aviso::forja_volcano_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano_2} is not set:
+                        set {-maz.aviso::forja_volcano_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano_3} is not set:
+                set {-maz.vacia::forja_volcano_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano_3}
+            delete {-maz.aviso::forja_volcano_3}
+        else:
+            delete {-maz.vacia::forja_volcano_3}
+            if {-maz.fin::forja_volcano_3} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano_3}
+                    delete {-maz.aviso::forja_volcano_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano_3} is not set:
+                        set {-maz.aviso::forja_volcano_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano_4} is not set:
+                set {-maz.vacia::forja_volcano_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano_4}
+            delete {-maz.aviso::forja_volcano_4}
+        else:
+            delete {-maz.vacia::forja_volcano_4}
+            if {-maz.fin::forja_volcano_4} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano_4}
+                    delete {-maz.aviso::forja_volcano_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano_4} is not set:
+                        set {-maz.aviso::forja_volcano_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano_5} is not set:
+                set {-maz.vacia::forja_volcano_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano_5}
+            delete {-maz.aviso::forja_volcano_5}
+        else:
+            delete {-maz.vacia::forja_volcano_5}
+            if {-maz.fin::forja_volcano_5} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano_5}
+                    delete {-maz.aviso::forja_volcano_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano_5} is not set:
+                        set {-maz.aviso::forja_volcano_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("forja_volcano_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::forja_volcano_6} is not set:
+                set {-maz.vacia::forja_volcano_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::forja_volcano_6}
+            delete {-maz.aviso::forja_volcano_6}
+        else:
+            delete {-maz.vacia::forja_volcano_6}
+            if {-maz.fin::forja_volcano_6} is set:
+                set {_t} to difference between {-maz.fin::forja_volcano_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::forja_volcano_6}
+                    delete {-maz.aviso::forja_volcano_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::forja_volcano_6} is not set:
+                        set {-maz.aviso::forja_volcano_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth}
+            if {-maz.fin::world_minecraft_santuario_azeroth} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth_2} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth_2}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth_2}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth_2}
+            if {-maz.fin::world_minecraft_santuario_azeroth_2} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth_2}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth_2} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth_3} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth_3}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth_3}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth_3}
+            if {-maz.fin::world_minecraft_santuario_azeroth_3} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth_3}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth_3} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth_4")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth_4} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth_4} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth_4}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth_4}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth_4}
+            if {-maz.fin::world_minecraft_santuario_azeroth_4} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth_4} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth_4}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth_4}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth_4} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth_4} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth_5")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth_5} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth_5} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth_5}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth_5}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth_5}
+            if {-maz.fin::world_minecraft_santuario_azeroth_5} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth_5} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth_5}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth_5}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth_5} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth_5} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("world_minecraft_santuario_azeroth_6")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::world_minecraft_santuario_azeroth_6} is not set:
+                set {-maz.vacia::world_minecraft_santuario_azeroth_6} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::world_minecraft_santuario_azeroth_6}
+            delete {-maz.aviso::world_minecraft_santuario_azeroth_6}
+        else:
+            delete {-maz.vacia::world_minecraft_santuario_azeroth_6}
+            if {-maz.fin::world_minecraft_santuario_azeroth_6} is set:
+                set {_t} to difference between {-maz.fin::world_minecraft_santuario_azeroth_6} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::world_minecraft_santuario_azeroth_6}
+                    delete {-maz.aviso::world_minecraft_santuario_azeroth_6}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::world_minecraft_santuario_azeroth_6} is not set:
+                        set {-maz.aviso::world_minecraft_santuario_azeroth_6} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("fosa")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::fosa} is not set:
+                set {-maz.vacia::fosa} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::fosa}
+            delete {-maz.aviso::fosa}
+        else:
+            delete {-maz.vacia::fosa}
+            if {-maz.fin::fosa} is set:
+                set {_t} to difference between {-maz.fin::fosa} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::fosa}
+                    delete {-maz.aviso::fosa}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::fosa} is not set:
+                        set {-maz.aviso::fosa} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("fosa_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::fosa_2} is not set:
+                set {-maz.vacia::fosa_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::fosa_2}
+            delete {-maz.aviso::fosa_2}
+        else:
+            delete {-maz.vacia::fosa_2}
+            if {-maz.fin::fosa_2} is set:
+                set {_t} to difference between {-maz.fin::fosa_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::fosa_2}
+                    delete {-maz.aviso::fosa_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::fosa_2} is not set:
+                        set {-maz.aviso::fosa_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("fosa_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::fosa_3} is not set:
+                set {-maz.vacia::fosa_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::fosa_3}
+            delete {-maz.aviso::fosa_3}
+        else:
+            delete {-maz.vacia::fosa_3}
+            if {-maz.fin::fosa_3} is set:
+                set {_t} to difference between {-maz.fin::fosa_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::fosa_3}
+                    delete {-maz.aviso::fosa_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::fosa_3} is not set:
+                        set {-maz.aviso::fosa_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("nave")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::nave} is not set:
+                set {-maz.vacia::nave} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::nave}
+            delete {-maz.aviso::nave}
+        else:
+            delete {-maz.vacia::nave}
+            if {-maz.fin::nave} is set:
+                set {_t} to difference between {-maz.fin::nave} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::nave}
+                    delete {-maz.aviso::nave}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::nave} is not set:
+                        set {-maz.aviso::nave} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("nave_2")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::nave_2} is not set:
+                set {-maz.vacia::nave_2} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::nave_2}
+            delete {-maz.aviso::nave_2}
+        else:
+            delete {-maz.vacia::nave_2}
+            if {-maz.fin::nave_2} is set:
+                set {_t} to difference between {-maz.fin::nave_2} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::nave_2}
+                    delete {-maz.aviso::nave_2}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::nave_2} is not set:
+                        set {-maz.aviso::nave_2} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player
+    set {_w} to world("nave_3")
+    if {_w} is set:
+        if maz_jugadores({_w}) is 0:
+            if {-maz.vacia::nave_3} is not set:
+                set {-maz.vacia::nave_3} to now
+                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
+                execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
+                execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
+                execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
+                execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:trident,distance=0..]"
+                execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
+            delete {-maz.fin::nave_3}
+            delete {-maz.aviso::nave_3}
+        else:
+            delete {-maz.vacia::nave_3}
+            if {-maz.fin::nave_3} is set:
+                set {_t} to difference between {-maz.fin::nave_3} and now
+                if {_t} >= 8 minutes:
+                    loop all players:
+                        world of loop-player is {_w}
+                        send "&eSe termino el tiempo en la mazmorra: volviste al spawn." to loop-player
+                        execute console command "spawn %name of loop-player%"
+                    delete {-maz.fin::nave_3}
+                    delete {-maz.aviso::nave_3}
+                else if {_t} >= 7 minutes:
+                    if {-maz.aviso::nave_3} is not set:
+                        set {-maz.aviso::nave_3} to true
+                        loop all players:
+                            world of loop-player is {_w}
+                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player

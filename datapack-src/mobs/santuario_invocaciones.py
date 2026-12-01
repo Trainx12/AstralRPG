@@ -19,14 +19,18 @@ TAG = 'santuario.adds.permitido'
 
 def attach(source, block):
     # Las invocaciones viejas eludian tanto el interruptor como el limite nuevo.
-    block = '\n'.join(l for l in block.splitlines() if 'summon{' not in l) + '\n'
+    block = '\n'.join(l for l in block.splitlines() if 'summon{' not in l
+                      and 'AST_MINI_' not in l and '_mini}' not in l) + '\n'
     block = block.replace('s=MINA_GUARDIAN_F2}', 's=SAN_ADD_COLOSO_F2}')
     # Copias de las fases: mismos efectos, sin los summons del mundo.
     block = re.sub(r's=(AST_FASE_[^;}]+)', r's=SAN_ADD_\1', block)
+    if source != 'trainx':
+        block = re.sub(r's=(?:AST_MODEL_[^;}]+|MINA_MODELO_astral_mina_guardian)',
+                       's=SAN_MODELO_' + source.upper(), block)
     hooks = [f'addtag{{tag=santuario.adds.jefe}} @self ~onSpawn',
              f'addtag{{tag=santuario.adds.jefe}} @self ~onLoad',
-             f'skill{{s=SAN_ADD_{source.upper()}}} @self ~onTimer:560 ?playerwithin{{d=40}}',
-             'skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}',
+             f'skill{{s=SAN_ADD_{source.upper()}}} @self ~onTimer:560',
+             'skill{s=SAN_ADD_APOYO} @self ~onTimer:880',
              'skill{s=SAN_ADD_LIMPIA} @self ~onDeath']
     return block.replace('  Skills:\n', '  Skills:\n' + ''.join('  - ' + h + '\n' for h in hooks), 1)
 
@@ -61,35 +65,14 @@ def definitions():
         if kind == 'arquero':
             mob['Equipment'] = ['BOW HAND']
         mobs[PREFIX + kind] = mob
-    condition = f'mobsinradius{{types={",".join(IDS)};amount=0to3;radius=320}} true'
-    # Un summon por skill, sin delays y sincronicos: recontar antes de CADA mob
-    # impide pasar de 3 a 5 cuando coincide el apoyo con la pareja tematica.
-    # Conservar los puntos existentes aunque se retire un tipo del catalogo.
-    offsets = dict(guardian=(4, 4), momia=(4, -4), arquero=(-4, 4),
-                   rescoldo=(4, -4), nigromante=(-4, -4))
-    for kind in KINDS:
-        x, _, z = CENTER
-        dx, dz = offsets[kind]
-        x += dx
-        z += dz
-        # Validar cabeza, pies y piso sobre ubicaciones explicitas antes del summon.
-        leaf = 'SAN_ADD_PISO_' + kind.upper()
-        head = 'SAN_ADD_CABEZA_' + kind.upper()
-        roof = 'SAN_ADD_TECHO_' + kind.upper()
-        location = f'@Location{{x={x};y={FLOOR_Y};z={z}}}'
-        skills['SAN_ADD_UNO_' + kind.upper()] = dict(
-            Conditions=[f'hastag{{tag={TAG}}} true', 'playerwithin{d=40} true', condition],
-            Skills=[f'skill{{s={roof};sync=true}} @Location{{x={x};y={FLOOR_Y + 2};z={z}}}'])
-        skills[roof] = dict(TargetConditions=['inblock{m=AIR} true'],
-                            Skills=[f'skill{{s={head};sync=true}} @Location{{x={x};y={FLOOR_Y + 1};z={z}}}'])
-        skills[head] = dict(TargetConditions=['inblock{m=AIR} true'],
-                            Skills=[f'skill{{s={leaf};sync=true}} {location}'])
-        # El piso comprobado de esta arena es vidrio; no aceptar aire, agua ni paneles.
-        skills[leaf] = dict(TargetConditions=['inblock{m=AIR} true', 'onblock{m=*GLASS} true'],
-                            Skills=[f'summon{{type={PREFIX + kind};amount=1;radius=0;onSurface=false}}'])
     for source, kinds in THEMES.items():
         skills['SAN_ADD_' + source.upper()] = dict(Skills=[
             f'skill{{s=SAN_ADD_UNO_{k.upper()};sync=true}} @self' for k in kinds])
+    # Bukkit comprueba participantes, piso/aire en varias posiciones y limite por copia.
+    # Evita depender de TargetConditions sobre @Location (no es una entidad en MM 5.13).
+    for kind in KINDS:
+        skills['SAN_ADD_UNO_' + kind.upper()] = dict(Skills=[
+            f'command{{c="astralencuentro ayuda <caster.uuid> {kind}"}} @self'])
     skills['SAN_ADD_APOYO'] = dict(Skills=[
         'randomskill{skills=SAN_ADD_UNO_ARQUERO,SAN_ADD_UNO_NIGROMANTE;sync=true} @self'])
     skills['SAN_ADD_LIMPIA'] = dict(Skills=[f'remove @MobsInRadius{{types={",".join(IDS)};r=320}}'])
@@ -100,33 +83,19 @@ def definitions():
             data = deepcopy(data)
             data['Skills'] = [s for s in data['Skills'] if 'summon{' not in s]
             skills['SAN_ADD_' + name] = data
+    from santuario_dificultad import sanctuary_models
+    skills.update(sanctuary_models())
     return mobs, skills
 
 
 def script():
-    lines = ['# Generado por mobs/santuario_invocaciones.py. Oculto por defecto.',
-             'function santuario_adds_actualizar():']
-    for world in copias(WORLD):
-        command = f'execute in minecraft:{world} as @e[tag=santuario.adds.jefe,distance=0..]'
-        lines += [f'    execute console command "{command} run tag @s remove {TAG}"',
-                  '    if {astral.santuarioadds.publico} is true:',
-                  f'        execute console command "{command} run tag @s add {TAG}"',
-                  '    else:',
-                  f'        execute console command "{command} if entity @a[name=ByTrainx,distance=0..] run tag @s add {TAG}"']
-    lines += ['', 'on load:', '    santuario_adds_actualizar()', '', 'every 1 second:',
-              '    santuario_adds_actualizar()', '', 'command /santuarioadds <text> [<text>]:',
-              '    permission: op', '    trigger:', '        if arg-1 is "estado":',
-              '            if {astral.santuarioadds.publico} is true:',
-              '                send "&eInvocaciones del Santuario: publico." to sender',
-              '            else:', '                send "&aInvocaciones privadas: solo copias con ByTrainx." to sender',
-              '        else if arg-1 is "publico":', '            if arg-2 is "si":',
-              '                set {astral.santuarioadds.publico} to true',
-              '            else if arg-2 is "no":', '                set {astral.santuarioadds.publico} to false',
-              '            else:', '                send "&cUso: /santuarioadds publico si|no" to sender',
-              '                stop', '            santuario_adds_actualizar()',
-              '            send "&aInterruptor actualizado. Consultar /santuarioadds estado." to sender',
-              '        else:', '            send "&cUso: /santuarioadds estado | publico si|no" to sender']
-    return '\n'.join(lines) + '\n'
+    return '''# Generado por mobs/santuario_invocaciones.py. Arreglo publico (01/12).
+command /santuarioadds [<text>] [<text>]:
+    permission: op
+    trigger:
+        send "&aAyudantes del Santuario activos para todos; tope cuatro por copia." to sender
+        send "&7Diagnostico: /astralencuentro estado. Balance nuevo: scoreboard #pub astral.solo." to sender
+'''
 
 
 def generate(out):

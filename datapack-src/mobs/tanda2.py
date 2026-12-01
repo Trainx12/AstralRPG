@@ -292,7 +292,8 @@ def generate(files):
         for x in range(-3,4) for z in range(-3,4) if x*x+z*z <= 9])
     # Objetivos propios: no dependen de ejecutar comandos de instalacion manuales.
     load='data/astral/function/load.mcfunction'
-    files[load]+='\n'+ '\n'.join('scoreboard objectives add '+o+' dummy' for o in ('ad.party','ad.n','ad.i','ad.clock','ad.alive','ad.q','ad.qm','ad.w','ad.ped','astral.jefesduros'))+'\n'
+    files.setdefault(load, '')
+    files[load]+='\n'+ '\n'.join('scoreboard objectives add '+o+' dummy' for o in ('ad.party','ad.n','ad.i','ad.clock','ad.alive','ad.q','ad.qm','ad.w','ad.ped','ad.spawn','ad.point','astral.jefesduros'))+'\n'
     maintenance=[]
     for d in ds:
         key=d['key']
@@ -318,7 +319,7 @@ def generate(files):
             # una sola busqueda por sala y el mismo numero de ticks por controlador (comportamiento igual).
             from instancias import copias
             maintenance.append(f'execute as {control} at @s run function astral:{p}/tick_copias')
-            fn(p+'/tick_copias',[f'function astral:{p}/tick']*len(copias(d['world'])))
+            fn(p+'/tick_copias',[f'function astral:{p}/tick']*(1 if key=='forja' else len(copias(d['world']))))
             cap=OLEADA_TOPE_FORJA if key=='forja' else OLEADA_TOPE_CUMBRE if key=='cumbre' else OLEADA_TOPE
             # distance=0.. limita al mundo del controlador: las 6 copias no se pisan.
             sel=f'@e[tag={t},distance=0..,nbt=!{{Health:0.0f}}]'
@@ -360,6 +361,7 @@ def generate(files):
                 choices=[pt]+[v for v in r['spawn_points'] if v!=pt]
                 payload=p+f'/safe/{m.lower()}_{suffix}'
                 lines[0]=lines[0].replace(f' {x} {y} {z} ', ' ~ ~ ~ ', 1)
+                lines[0]='execute store success score @s ad.spawn run '+lines[0]
                 fn(payload,lines)
                 guards=[]
                 if key=='cumbre' and not r.get('boss_room'):
@@ -374,13 +376,24 @@ def generate(files):
                                       f'if block ~ ~2 ~ #astral:spawn_air run return run function astral:{payload}')
                 if key=='forja' and not r.get('boss_room'):
                     # 30/11: salon enorme; con jefes duros aparecen a FORJA_CERCA bloques de algun jugador.
-                    lo,hi=FORJA_CERCA
-                    for px,py,pz in choices:
+                    lo,hi=8,18
+                    guards += ['execute unless score @s ad.point matches 0.. run scoreboard players set @s ad.point 0',
+                               'scoreboard players operation #start ad.point = @s ad.point',
+                               'scoreboard players add @s ad.point 1',
+                               f'execute if score @s ad.point matches {len(choices)}.. run scoreboard players set @s ad.point 0']
+                    for index,(px,py,pz) in enumerate(choices):
                         floor=get(d['world'],px,py-1,pz)
-                        guards.append(f'execute positioned {px} {py} {pz} if entity @a[distance={lo}..{hi},gamemode=!spectator] '
-                                      f'if entity @s[tag=astral.duro_ok] unless entity @a[distance=..{lo-1},gamemode=!spectator] if block ~ ~-1 ~ {floor} '
+                        candidate=(f'execute positioned {px} {py} {pz} if entity @a[distance={lo}..{hi},gamemode=!spectator] '
+                                      f'unless entity @a[distance=..{lo-0.001},gamemode=!spectator] '
+                                      f'unless entity @e[tag={t},distance=..4.999] if block ~ ~-1 ~ {floor} '
                                       f'if block ~ ~ ~ #astral:spawn_air if block ~ ~1 ~ #astral:spawn_air '
                                       f'if block ~ ~2 ~ #astral:spawn_air run return run function astral:{payload}')
+                        guards.append(f'execute if score #start ad.point matches ..{index} run '+candidate)
+                    # Dar la vuelta al indice sin caer en puntos sin validar distancia/separacion.
+                    for index,(px,py,pz) in enumerate(choices):
+                        guards.append(guards[4+index].replace(f'if score #start ad.point matches ..{index}',
+                                                            f'if score #start ad.point matches {index+1}..'))
+                    return guards
                 for px,py,pz in choices:
                     floor=get(d['world'],px,py-1,pz)
                     guards.append(f'execute positioned {px} {py} {pz} if block ~ ~-1 ~ {floor} '
@@ -417,7 +430,8 @@ def generate(files):
                 fn(p+f'/w{n}/pick',pick)
                 picks.append(f'execute if score @s ad.w matches {n} run function astral:{p}/w{n}/pick')
                 # ceil(base * 40% * jugadores extra), repartido siguiendo la composicion base.
-                lines=[f'tag @s add {key}.espera',f'tag @s add {busy}',
+                lines=[f'tag @s add astral.enc.snapshot', f'tag @s add astral.enc.{t}',
+                       f'tag @s add {key}.espera',f'tag @s add {busy}',
                        f'scoreboard players set @s ad.w {n}','scoreboard players set @s ad.q 0',
                        f'execute store result score @s ad.party run execute if entity @a[distance=..{r["r"]},gamemode=!spectator]',
                        'scoreboard players remove @s ad.party 2','scoreboard players set @s ad.n 0',
@@ -428,21 +442,20 @@ def generate(files):
                        'scoreboard players operation @s ad.n /= #hundred ad.n',
                        f'scoreboard players set @s ad.qm {len(base)}','scoreboard players operation @s ad.qm += @s ad.n',
                        'scoreboard players set @s ad.clock 0']
-                if n==1: lines += [f'function astral:{p}/arrival']
-                lines += [f'function astral:{p}/pop']*(OLEADA_TOPE_FORJA_DURO if key=='forja' else cap)
+                if n==1 and key!='forja': lines += [f'function astral:{p}/arrival']
+                lines += [f'function astral:{p}/pop']*(2 if key=='forja' else cap)
                 # Cola nueva cargada: recien ahora el tick puede soltar la espera.
                 lines += [f'tag @s remove {pedida}']
                 fn(p+f'/wave{n}',lines)
             # 30/11: Forja con jefes duros (astral.duro_ok en el control) llega a OLEADA_TOPE_FORJA_DURO vivos.
             topes=[f'execute if score @s ad.alive matches {cap}.. run return 0']
             if key=='forja' and not r.get('boss_room'):
-                topes=[f'execute if score @s ad.alive matches {OLEADA_TOPE_FORJA_DURO}.. run return 0',
-                       f'execute if score @s ad.alive matches {cap}.. run execute unless entity @s[tag=astral.duro_ok] run return 0']
+                topes=[f'execute if score @s ad.alive matches 12.. run return 0']
             fn(p+'/pop',['execute unless score @s ad.q < @s ad.qm run return 0',
                          f'execute store result score @s ad.alive run execute if entity {wave_sel}',
                          *topes,
-                         *picks,
-                         'scoreboard players add @s ad.q 1'])
+                         'scoreboard players set @s ad.spawn 0', *picks,
+                         'execute if score @s ad.spawn matches 1 run scoreboard players add @s ad.q 1'])
             # Rescate (pedido del dueno 13/11): un mob de la sala metido dentro de bloques (tierra, roca,
             # obsidiana...) vuelve a un punto de aparicion validado de la sala.
             sx,sy,sz=r['spawn_points'][0]
@@ -462,8 +475,8 @@ def generate(files):
                        f'execute if score @s ad.ped matches {umbral}.. run scoreboard players set @s ad.ped 0']
             fn(p+'/tick',[f'execute unless entity @s[tag={key}.on] run return 0', rescue, *stale,
                           'scoreboard players add @s ad.clock 20',
-                          *[f'execute if score @s ad.clock matches {OLEADA_INTERVALO}.. run function astral:{p}/pop']*(OLEADA_TANDA_CUMBRE if key=='cumbre' else OLEADA_TANDA),
-                          f'execute if score @s ad.clock matches {OLEADA_INTERVALO}.. run scoreboard players set @s ad.clock 0',
+                          *[f'execute if score @s ad.clock matches {20 if key=="forja" else OLEADA_INTERVALO}.. run function astral:{p}/pop']*(1 if key=='forja' else OLEADA_TANDA_CUMBRE if key=='cumbre' else OLEADA_TANDA),
+                          f'execute if score @s ad.clock matches {20 if key=="forja" else OLEADA_INTERVALO}.. run scoreboard players set @s ad.clock 0',
                           f'execute if score @s ad.q < @s ad.qm run tag @s add {key}.espera',
                           f'execute unless score @s ad.q < @s ad.qm unless entity @s[tag={pedida}] run tag @s remove {key}.espera',
                           f'tag @s remove {busy}',f'execute if entity {sel} run tag @s add {busy}',

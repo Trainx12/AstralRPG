@@ -289,7 +289,8 @@ def vida():
     mundos = '\n'.join(f'    if {{_n}} is "{w}" or "minecraft:{w}" or "world_minecraft_{w}":\n        return {DANO_JEFE[t]}'
                        for w, t in TIER_MAZMORRA.items())
     mundos += f'\n    if {{_n}} is "{SANCTUARY_BUKKIT_WORLD}":\n        return {DANO_JEFE[5]}'
-    return r'''
+    from santuario_dificultad import damage_functions
+    return damage_functions() + r'''
 # Escala de vida (escala.py, referencia Hypixel): el jugador tiene 100 de vida base y la armadura suma mucho.
 # - Mob con tier (astral.mt#): su golpe, flecha o explosion x DANO_MOB del tier.
 # - Mob sin tier dentro de una mazmorra (jefes de MythicMobs): x DANO_MOB del tier de la mazmorra.
@@ -357,9 +358,10 @@ on damage of player with priority high:
             if {_m} is 0:
                 set {_m} to astral_dano_mundo(world of victim)
             if {_m} > 0:
+                set {_skill} to true
                 if astral_jefes_duros(victim) is true:
                     set {_m} to {_m} * astral_duro_factor(attacker, world of victim)
-                    set {_skill} to true
+                set {_m} to {_m} * astral_encuentro_factor(attacker)
                 set {_k} to {_m}
         # Defensa (Hypixel): golpes, flechas, explosiones y PvP x 100 / (defensa + 100).
         set {_d} to astral_defensa(victim)
@@ -376,11 +378,13 @@ on damage of player with priority high:
 # 30/11 (dueno: "ni me hacian nada los ataques a distancia de ningun jefe"): MythicMobs (basedamage/damage de las
 # skills: disparo, golpe al piso, meteoro, embestida...) vuelve a poner SU dano despues de este handler, y quedaba
 # sin la escala del tier (medido en Paper: 520 calculado -> 9,7 aplicado). Al final (monitor) se repone lo calculado.
-# Con los jefes duros (solo ByTrainx hasta /jefesduros publico).
+# Correccion publica; el balance oculto ya se aplico una sola vez en high.
 on damage of player with priority monitor:
     set {_x} to {-astral.dmgx::%uuid of victim%}
     delete {-astral.dmgx::%uuid of victim%}
     {_x} is set
+    event is not cancelled
+    damage > 0
     if damage < {_x} / 2:
         set damage to {_x}
 

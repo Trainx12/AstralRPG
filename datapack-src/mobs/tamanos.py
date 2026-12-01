@@ -95,7 +95,8 @@ def preset_skills(model,s,entity,mundos_santuario):
     if not p: return None
     n,s2=p
     guard='execute unless predicate astral:in_sanctuary run '
-    w=','.join(mundos_santuario)
+    w=','.join(dict.fromkeys(w for name in mundos_santuario
+               for w in (name, 'world_minecraft_' + name.removeprefix('world_minecraft_'))))
     return [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}"}} @self',
             f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,n*.6)):.6f}"}} @self',
             f'model{{m={model};s={s2}}} @self ?!world{{w={w}}}',

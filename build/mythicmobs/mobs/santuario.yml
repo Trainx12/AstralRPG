@@ -132,14 +132,14 @@ astral_santuario_coloso_musgoso_eco:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_COLOSO_MUSGOSO} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_COLOSO_MUSGOSO} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - skill{s=MINA_ONDA_GUARDIAN} @self ~onTimer:160
   - skill{s=SAN_ADD_COLOSO_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}
   - skill{s=MINA_GUARDIAN_F3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=mina.f3}
-  - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onSpawn
-  - skill{s=MINA_MODELO_astral_mina_guardian} @self ~onLoad
+  - skill{s=SAN_MODELO_COLOSO_MUSGOSO} @self ~onSpawn
+  - skill{s=SAN_MODELO_COLOSO_MUSGOSO} @self ~onLoad
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -180,7 +180,7 @@ astral_santuario_coloso_musgoso_eco:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_coloso_musgoso} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_coloso_musgoso} @self ~onTimer:240
   - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_ancestral} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -189,10 +189,8 @@ astral_santuario_coloso_musgoso_eco:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
-  - skill{s=AST_MINI_astral_cangrejo} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
-  - remove @MobsInRadius{r=48;types=astral_cangrejo_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_santuario_chaman_eco:
@@ -236,11 +234,11 @@ astral_santuario_chaman_eco:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_CHAMAN} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_CHAMAN} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
-  - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onSpawn
-  - skill{s=AST_MODEL_astral_chaman_ancestral} @self ~onLoad
+  - skill{s=SAN_MODELO_CHAMAN} @self ~onSpawn
+  - skill{s=SAN_MODELO_CHAMAN} @self ~onLoad
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -285,7 +283,7 @@ astral_santuario_chaman_eco:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_chaman} @self ~onTimer:240
   - skill{s=SAN_ADD_AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=SAN_ADD_AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=SAN_ADD_AST_FASE_astral_chaman_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -297,10 +295,8 @@ astral_santuario_chaman_eco:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
-  - skill{s=AST_MINI_astral_chaman} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
-  - remove @MobsInRadius{r=48;types=astral_chaman_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_santuario_momia_eco:
@@ -343,11 +339,11 @@ astral_santuario_momia_eco:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_MOMIA} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_MOMIA} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
-  - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onSpawn
-  - skill{s=AST_MODEL_astral_momia_ancestral} @self ~onLoad
+  - skill{s=SAN_MODELO_MOMIA} @self ~onSpawn
+  - skill{s=SAN_MODELO_MOMIA} @self ~onLoad
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -391,7 +387,7 @@ astral_santuario_momia_eco:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_momia} @self ~onTimer:240
   - skill{s=SAN_ADD_AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=SAN_ADD_AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=SAN_ADD_AST_FASE_astral_momia_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -404,10 +400,8 @@ astral_santuario_momia_eco:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
-  - skill{s=AST_MINI_astral_momia} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
-  - remove @MobsInRadius{r=48;types=astral_momia_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_santuario_yeti_eco:
@@ -450,11 +444,11 @@ astral_santuario_yeti_eco:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_YETI} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_YETI} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
-  - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onSpawn
-  - skill{s=AST_MODEL_astral_yeti_ancestral} @self ~onLoad
+  - skill{s=SAN_MODELO_YETI} @self ~onSpawn
+  - skill{s=SAN_MODELO_YETI} @self ~onLoad
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/alma_corrupta"} @self ~onDeath 1.0
@@ -500,7 +494,7 @@ astral_santuario_yeti_eco:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_yeti} @self ~onTimer:240
   - skill{s=SAN_ADD_AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=SAN_ADD_AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=SAN_ADD_AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -513,10 +507,8 @@ astral_santuario_yeti_eco:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
-  - skill{s=AST_MINI_astral_yeti} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
-  - remove @MobsInRadius{r=48;types=astral_yeti_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_santuario_golem_forja_eco:
@@ -560,11 +552,11 @@ astral_santuario_golem_forja_eco:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_GOLEM_FORJA} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_GOLEM_FORJA} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
-  - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onSpawn
-  - skill{s=AST_MODEL_astral_golem_forja_ancestral} @self ~onLoad
+  - skill{s=SAN_MODELO_GOLEM_FORJA} @self ~onSpawn
+  - skill{s=SAN_MODELO_GOLEM_FORJA} @self ~onLoad
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/nucleo_furia"} @self ~onDeath 1.0
@@ -610,7 +602,7 @@ astral_santuario_golem_forja_eco:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @self ~onTimer:240
   - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=SAN_ADD_AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -623,10 +615,8 @@ astral_santuario_golem_forja_eco:
   - damage{a=6} @PlayersInRadius{r=4} ~onDeath ?hastag{tag=astral.af_expl}
   - potion{type=RESISTANCE;duration=240;level=0} @self ~onTimer:200 ?hastag{tag=astral.af_blind}
   - potion{type=SPEED;duration=240;level=1} @self ~onTimer:200 ?hastag{tag=astral.af_veloz}
-  - skill{s=AST_MINI_astral_golem_forja} @self ~onTimer:300 ?playerwithin{d=12} ?hastag{tag=astral.af_invoc} 0.5
   - potion{type=WEAKNESS;duration=60;level=0} @PlayersInRadius{r=5} ~onTimer:60 ?hastag{tag=astral.af_mald}
   - particles{p=smoke;amount=30;hS=2;vS=1} @self ~onTimer:60 ?hastag{tag=astral.af_mald}
-  - remove @MobsInRadius{r=48;types=astral_golem_forja_mini} ~onDeath
   - skill{s=AST_PLATA_ANCESTRAL} @self ~onDeath ?~isplayer
 
 astral_santuario_trainx:
@@ -666,8 +656,8 @@ astral_santuario_trainx:
   Skills:
   - addtag{tag=santuario.adds.jefe} @self ~onSpawn
   - addtag{tag=santuario.adds.jefe} @self ~onLoad
-  - skill{s=SAN_ADD_TRAINX} @self ~onTimer:560 ?playerwithin{d=40}
-  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}
+  - skill{s=SAN_ADD_TRAINX} @self ~onTimer:560
+  - skill{s=SAN_ADD_APOYO} @self ~onTimer:880
   - skill{s=SAN_ADD_LIMPIA} @self ~onDeath
   - 'skill{s=AST_JEFE_METEORO_astral_trainx} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120'
   - 'skill{s=AST_JEFE_MAGO_astral_trainx} @PlayersInRing{min=7;max=48} ~onTimer:40'
@@ -681,7 +671,7 @@ astral_santuario_trainx:
   - 'skill{s=TRAINX_BARRIDO} @self ~onTimer:220 ?playerwithin{d=7}'
   - 'skill{s=TRAINX_RAYO} @PlayersInRing{min=6;max=40} ~onTimer:40'
   - 'skill{s=TRAINX_LLUVIA} @self ~onTimer:300 ?playerwithin{d=40}'
-  - 'skill{s=TRAINX_DASH} @PlayersInRing{min=12;max=40;sort=FURTHEST;limit=1} ~onTimer:300'
+  - 'skill{s=TRAINX_DASH} @self ~onTimer:300'
   - 'skill{s=TRAINX_FASE2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=trainx.f2}'
   - 'skill{s=TRAINX_FASE3} @self ~onDamaged ?healthpercent{p=<0.3} ?!hastag{tag=trainx.f3}'
   - 'skill{s=TRAINX_LLUVIA} @self ~onTimer:180 ?hastag{tag=trainx.f2} ?playerwithin{d=40}'

@@ -39,8 +39,9 @@ class SantuarioInvocacionesTests(unittest.TestCase):
             boss = self.bosses[wave[0][0]]
             skills = '\n'.join(boss['Skills'])
             self.assertIn(f'SAN_ADD_{source.upper()}', skills)
-            self.assertIn('~onTimer:560 ?playerwithin{d=40}', skills)
-            self.assertIn('SAN_ADD_APOYO} @self ~onTimer:880 ?playerwithin{d=40}', skills)
+            self.assertIn('~onTimer:560', skills)
+            self.assertIn('SAN_ADD_APOYO} @self ~onTimer:880', skills)
+            self.assertNotIn('~onTimer:560 ?playerwithin{d=40}', skills)
             self.assertIn('SAN_ADD_LIMPIA} @self ~onDeath', skills)
             self.assertNotIn('summon{', skills)
             self.assertNotIn('s=AST_FASE_', skills)
@@ -53,32 +54,16 @@ class SantuarioInvocacionesTests(unittest.TestCase):
         for mid in IDS:
             kind = mid.removeprefix('astral_santuario_add_').upper()
             one = self.skills['SAN_ADD_UNO_' + kind]
-            conditions = '\n'.join(one['Conditions'])
-            self.assertIn('amount=0to3;radius=320', conditions)
-            self.assertTrue(all(mid in conditions for mid in IDS))
-            self.assertIn('playerwithin{d=40} true', conditions)
-            self.assertIn(f'hastag{{tag={TAG}}} true', conditions)
-            self.assertIn(';sync=true}', one['Skills'][0])
-            self.assertIn(';y=66;', one['Skills'][0])
-            roof = self.skills['SAN_ADD_TECHO_' + kind]
-            self.assertEqual(roof['TargetConditions'], ['inblock{m=AIR} true'])
-            self.assertIn(';y=65;', roof['Skills'][0])
-            head = self.skills['SAN_ADD_CABEZA_' + kind]
-            self.assertEqual(head['TargetConditions'], ['inblock{m=AIR} true'])
-            self.assertIn(';y=64;', head['Skills'][0])
-            floor = self.skills['SAN_ADD_PISO_' + kind]
-            self.assertIn('onblock{m=*GLASS} true', floor['TargetConditions'])
-            self.assertIn('inblock{m=AIR} true', floor['TargetConditions'])
-            self.assertIn('amount=1;radius=0;onSurface=false', floor['Skills'][0])
+            self.assertEqual(one['Skills'], [f'command{{c="astralencuentro ayuda <caster.uuid> {kind.lower()}"}} @self'])
+            self.assertNotIn('Conditions', one)
+            # Piso, participantes y tope se miden en el banco Paper R2.
 
     def test_private_defaults_and_instance_scope(self):
         sk = script()
         self.assertIn('permission: op', sk)
-        self.assertNotIn('on load:\n    set {astral.santuarioadds.publico} to true', sk)
-        self.assertEqual(sk.count('name=ByTrainx,distance=0..'), 6)
-        self.assertEqual(sk.count('run tag @s remove ' + TAG), 6)
-        self.assertIn('if {astral.santuarioadds.publico} is true:', sk)
-        self.assertIn('arg-2 is "no"', sk)
+        self.assertIn('activos para todos', sk)
+        self.assertNotIn('every 1 second', sk)
+        self.assertNotIn('astral.santuarioadds.publico', sk)
         self.assertNotIn('@NearestPlayer', sk)
 
     def test_tier_five_without_loot_and_reset_integration(self):
@@ -121,7 +106,14 @@ class SantuarioInvocacionesTests(unittest.TestCase):
             for sub, generate in (('mobs', mob_yml), ('skills', skill_yml)):
                 path = f'build/mythicmobs/{sub}/{dungeon["key"]}.yml'
                 before = subprocess.check_output(['git', 'show', 'HEAD:' + path], cwd=ROOT).decode('utf-8')
-                self.assertEqual(yaml.safe_load(generate(dungeon)), yaml.safe_load(before), path)
+                # La R2 cambia el disparador comun de embestida; todo lo demas permanece.
+                def without_dash(text):
+                    data=yaml.safe_load(text)
+                    for value in data.values():
+                        if isinstance(value,dict) and 'Skills' in value:
+                            value['Skills']=[s for s in value['Skills'] if 'AST_JEFE_DASH_' not in s]
+                    return data
+                self.assertEqual(without_dash(generate(dungeon)), without_dash(before), path)
 
 
 if __name__ == '__main__':

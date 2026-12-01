@@ -113,8 +113,7 @@ def dash(model):
     if model not in TEMAS or not TEMAS[model]['slam']:
         return []
     return [*duro_check(),
-            f'skill{{s=AST_JEFE_DASH_{model}}} @PlayersInRing{{min={DASH_MIN};max={DASH_MAX};sort=RANDOM;limit=1}} '
-            f'~onTimer:{DASH_CADA} ?hastag{{tag={TAG_DURO}}}']
+            f'skill{{s=AST_JEFE_DASH_{model}}} @self ~onTimer:{DASH_CADA}']
 
 
 def lejos(model):
@@ -197,7 +196,7 @@ def metaskills():
                 f'  - command{{c="astralfx estallido <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> {COLOR_JEFE.get(model, "#ffffff").lstrip("#")} 0.7 {ELEM_JEFE.get(model, "")}"}}',
                 f'  - particles{{p={p};amount=25;hS=1;vS=1;y=1.5;speed=0.08}} @self',
                 f'  - projectile{{onTick=AST_JEFE_DISPARO_TICK_{model};onHit=AST_JEFE_DISPARO_HIT_{model};v={DISPARO_V};i=1;hR={DISPARO_R};vR={DISPARO_VR};mr=52;'
-                f'{bala(t)};hnp=true}}',
+                f'{bala(t)};hp=true;hnp=false}}',
                 '',
                 f'AST_JEFE_DISPARO_TICK_{model}:', '  Skills:',
                 # Rastro grueso: nube del tamano de la bala + estela que queda atras.
@@ -255,9 +254,10 @@ def metaskills():
                 '  Skills:',
                 f'  - sound{{s={t["snd"]};v=1.0;p=1.5}} @self',
                 f'  - projectile{{onTick=AST_JEFE_DISPARO_TICK_{model};onHit=AST_JEFE_MAGO_HIT_{model};v={DISPARO_V + 4};i=1;'
-                f'hR={DISPARO_R};vR={DISPARO_VR};mr=52;{bala(t)}}}', '',
+                f'hR={DISPARO_R};vR={DISPARO_VR};mr=52;hp=true;hnp=false;{bala(t)}}}', '',
                 f'AST_JEFE_MAGO_HIT_{model}:', '  Skills:',
                 f'  - basedamage{{multiplier={MAGO_X}}}',
                 '  - potion{type=SLOWNESS;duration=30;level=0}',
                 f'  - particles{{p={p};amount=14;hS=0.5;vS=0.5;speed=0.05}} @origin', '']
-    return '\n'.join(out) + '\n'
+    from santuario_dificultad import combat_skills
+    return combat_skills('\n'.join(out) + '\n')
