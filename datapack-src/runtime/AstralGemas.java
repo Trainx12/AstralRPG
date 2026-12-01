@@ -49,6 +49,8 @@ public final class AstralGemas extends JavaPlugin implements Listener {
     private static final String PREFIX = "astral_gema_";
     private static final String[] TRAITS = {"max_mana", "mana_regen", "crit_chance", "crit_damage"};
     private final Map<String, Object[][]> traits = new HashMap<>();
+    // Items de mano secundaria con mana (ej. Eco de la Estrella): clave de un modificador de atributo del item.
+    private final Map<String, Object[][]> manoSecundaria = new HashMap<>();
     private final Map<String, Map<String, Double>> efectos = new HashMap<>();
     private final Map<UUID, String> last = new HashMap<>();
     private final Map<UUID, Integer> ultimaCura = new HashMap<>();
@@ -80,6 +82,17 @@ public final class AstralGemas extends JavaPlugin implements Listener {
             espinasProb = root.get("espinas_prob").getAsDouble();
             espinasJefes = root.get("espinas_jefes").getAsDouble();
             for (var t : root.getAsJsonArray("tags_jefes")) tagsJefes.add(t.getAsString());
+            if (root.has("mano_secundaria")) {
+                for (var e : root.getAsJsonObject("mano_secundaria").entrySet()) {
+                    JsonArray arr = e.getValue().getAsJsonArray();
+                    Object[][] list = new Object[arr.size()][];
+                    for (int i = 0; i < arr.size(); i++) {
+                        JsonArray m = arr.get(i).getAsJsonArray();
+                        list[i] = new Object[]{m.get(0).getAsString(), m.get(1).getAsString(), m.get(2).getAsDouble()};
+                    }
+                    manoSecundaria.put(e.getKey(), list);
+                }
+            }
         } catch (Exception ex) {
             getLogger().severe("No se pudo leer gemas.json: " + ex);
         }
@@ -131,12 +144,25 @@ public final class AstralGemas extends JavaPlugin implements Listener {
         }
     }
 
+    private void traitsManoSecundaria(Map<String, Double> sum, ItemStack item) {
+        if (manoSecundaria.isEmpty() || item == null || item.isEmpty() || !item.hasItemMeta()) return;
+        var mods = item.getItemMeta().getAttributeModifiers();
+        if (mods == null) return;
+        for (var mod : mods.values()) {
+            Object[][] list = manoSecundaria.get(mod.getKey().toString());
+            if (list == null) continue;
+            for (Object[] m : list) sum.merge(m[0] + "|" + m[1], (Double) m[2], Double::sum);
+            return;   // un item cuenta una sola vez
+        }
+    }
+
     // ------------------------------------------------------------ cada segundo: AuraSkills y plata
     private void scan(Player p) {
         Map<String, Double> sum = new TreeMap<>();
         var inv = p.getInventory();
         traitsDe(sum, inv.getItemInMainHand(), "_arma_");
         for (ItemStack piece : inv.getArmorContents()) traitsDe(sum, piece, "_armadura_");
+        traitsManoSecundaria(sum, inv.getItemInOffHand());
         double plata = efectos(inv.getItemInMainHand(), "_arma_").getOrDefault("plata", 0d);
         for (ItemStack piece : inv.getArmorContents()) plata += efectos(piece, "_armadura_").getOrDefault("plata", 0d);
         int pl = (int) Math.min(63, Math.round(plata));

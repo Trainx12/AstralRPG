@@ -1256,6 +1256,10 @@ for ti, tier in enumerate(ARMOR_SETS["mago"]["tiers"]):
             cast.append(f"{sel} run scoreboard players add #pct astral.tmp {int(round(st['mdmg'] * 100 / 4))}")
         if "cdr" in st:
             cast.append(f"{sel} run scoreboard players add #cdr astral.tmp {int(round(st['cdr'] / 4))}")
+# Eco de la Estrella (ultimo premio del Cronista) en la mano secundaria: +ECO_MAGIA% de dano magico.
+from historia_items import ECO_MAGIA as _ECO_MAGIA
+cast.append(f'execute if items entity @s weapon.offhand *[minecraft:custom_data~{{{NS}:{{id:"eco_estrella"}}}}] '
+            f"run scoreboard players add #pct astral.tmp {_ECO_MAGIA * 100}")
 # Mejora del Herrero en el baston: mismo % que el dano de un arma (MEJORA_DANO).
 cast.append("scoreboard players set #mej astral.tmp 100")
 for _lvl, _f in enumerate(MEJORA_DANO, 1):
@@ -1412,6 +1416,13 @@ for ti, tier in enumerate(ARMOR_SETS["arquero"]["tiers"]):
         bow.append(f'execute as @a[tag=astral.shooter,limit=1] if items entity @s armor.chest '
                    f'*[minecraft:custom_data~{{{NS}:{{id:"arquero_{ti + 1}_chestplate"}}}}] '
                    f'if score #red astral.tmp matches 0.. run scoreboard players add #red astral.tmp {d}')
+# Eco de la Estrella en la mano secundaria: flechas de arcos y ballestas Astral +ECO_FLECHAS% (multiplica el
+# dano base de la flecha; Punteria tambien multiplica, asi que el total sube lo mismo).
+from historia_items import ECO_FLECHAS as _ECO_FLECHAS
+_ECO_OFF = f'weapon.offhand *[minecraft:custom_data~{{{NS}:{{id:"eco_estrella"}}}}]'
+_ECO_ESCALA = f"{(1 + _ECO_FLECHAS / 100) / 1000:g}"
+bow.append(f"execute if items entity @a[tag=astral.shooter,limit=1] {_ECO_OFF} store result entity @s damage double "
+           f"{_ECO_ESCALA} run data get entity @s damage 1000")
 bow.append("execute if score #red astral.tmp matches ..-1 run return run tag @a remove astral.shooter")
 for red in range(0, 200, 5):
     lo = red
@@ -1495,6 +1506,8 @@ fn("bow/setup", [
     "data modify entity @s Owner set from entity @a[tag=astral.archer,limit=1] UUID",
     "data modify entity @s crit set value 1b",
     "data modify entity @s damage set value 2.0d",
+    f"execute if items entity @a[tag=astral.archer,limit=1] {_ECO_OFF} run data modify entity @s damage set value "
+    f"{2.0 * (1 + _ECO_FLECHAS / 100):g}d",
     # 23/11: el arco viaja con la flecha: asi aplica Punteria del tier (sin esto pegaba como flecha vanilla).
     "data modify entity @s weapon set from entity @a[tag=astral.archer,limit=1] SelectedItem",
     "execute if score #free astral.tmp matches 1 run data modify entity @s pickup set value 2b",
@@ -3314,6 +3327,23 @@ from alas_forja import preserve_modifiers
 preserve_modifiers(files)
 from danza_ender import migrate as migrate_danza_ender
 migrate_danza_ender(files, ITEMS)
+
+# 01/12: Eco de la Estrella con bonos de mago y arquero. Los bonos andan por id (tambien en los viejos);
+# esto solo les pone la lore nueva a los que ya existen, sin tocar la version global (Combat v32).
+from historia_items import ECO_MARCA as _ECO_MARCA
+_eco_old = (f'*[minecraft:custom_data~{{{NS}:{{id:"eco_estrella"}}}},'
+            f'!minecraft:custom_data~{{{NS}:{{eco:{_ECO_MARCA}}}}}]')
+files[f"data/{NS}/item_modifier/eco_estrella.json"] = json.dumps([
+    {"function": "minecraft:set_custom_data", "tag": f"{{{NS}:{{eco:{_ECO_MARCA}}}}}"},
+    {"function": "minecraft:set_lore", "mode": "replace_all", "lore": ITEMS["eco_estrella"]["components"]["minecraft:lore"]},
+], ensure_ascii=False)
+_eco_slots = [f"container.{n}" for n in range(36)] + ["weapon.offhand"]
+files[f"data/{NS}/function/upgrade/eco_estrella.mcfunction"] = "\n".join(
+    [f"execute unless items entity @s container.* {_eco_old} unless items entity @s weapon.offhand {_eco_old} run return 0"]
+    + [f"execute if items entity @s {s} {_eco_old} run item modify entity @s {s} {NS}:eco_estrella" for s in _eco_slots]) + "\n"
+# Al principio por si upgrade/check vuelve a cortar con return 0 (hoy combat_migration lo reescribe sin corte).
+files[f"data/{NS}/function/upgrade/check.mcfunction"] = (f"function {NS}:upgrade/eco_estrella\n"
+                                                         + files[f"data/{NS}/function/upgrade/check.mcfunction"])
 
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)

@@ -82,12 +82,23 @@ _define(8, "martillo_golem", 1, "Martillo del Golem",
               ("attack_speed", "add_multiplied_base", 0.05)])
 # Defensa: igual que el Talisman de Roca (build.py player/def lee ECO_DEFENSA), sin sumarse a el (misma mano).
 ECO_DEFENSA = 0.05
+# 01/12 (dueno): tambien para magos y arqueros.
+# Mana y regeneracion: AstralGemas (gemas.py) lo pasa a AuraSkills al ver el modificador astral:eco_estrella_0
+# en la mano secundaria. Dano magico: spell/cast (build.py). Flechas: bow/norm y bow/setup (build.py).
+ECO_MANA = 20          # % mana maximo
+ECO_MANA_REGEN = 10    # % regeneracion de mana
+ECO_MAGIA = 5          # % dano magico (hechizo de los bastones)
+ECO_FLECHAS = 10       # % dano de flechas (arcos y ballestas Astral)
+ECO_MARCA = 2          # astral:{eco:2} = el item ya tiene la lore nueva (migracion en build.py)
 _define(9, "eco_estrella", 1, "Eco de la Estrella",
         name="Eco de la Estrella", color="#fff08a", model="astral:eco_estrella",
         lore=["Un pedacito de la Estrella Astral encendida. Mano secundaria.",
               "+10% de vida maxima", "+5% de dano", "+5% de velocidad", "+5% de velocidad de ataque",
               f"+{int(ECO_DEFENSA * 100)}% de Defensa Astral", "+40% de resistencia al empuje",
-              "+0.5 bloques de alcance para pegar"],
+              "+0.5 bloques de alcance para pegar",
+              f"Mago: +{ECO_MANA}% de mana maximo", f"Mago: +{ECO_MANA_REGEN}% de regeneracion de mana",
+              f"Mago: +{ECO_MAGIA}% de dano magico",
+              f"Arquero: +{ECO_FLECHAS}% de dano de flechas"],
         mods=[("max_health", "add_multiplied_base", 0.10), ("attack_damage", "add_multiplied_base", 0.05),
               ("movement_speed", "add_multiplied_base", 0.05), ("attack_speed", "add_multiplied_base", 0.05),
               ("armor", "add_multiplied_base", ECO_DEFENSA), ("knockback_resistance", "add_value", 0.4),
@@ -99,6 +110,8 @@ def register(add_item, txt):
         lore.append(txt(TRADE[0], TRADE[1]))
         extra = {"minecraft:max_stack_size": it.get("stack", 1)}
         data = {"type": "historia"}
+        if iid == "eco_estrella":
+            data["eco"] = ECO_MARCA
         if "mods" in it:
             extra["minecraft:attribute_modifiers"] = _offhand(iid, it["mods"])
             extra["minecraft:tooltip_display"] = {"hidden_components": ["minecraft:attribute_modifiers"]}

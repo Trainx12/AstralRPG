@@ -985,16 +985,24 @@ def tabla_runtime():
                 if d:
                     efx[f'{NS}:{ench_id(t, v, q)}'] = d
     return {'traits': tabla_auraskills(), 'efectos': efx, 'robo_prob': ROBO_PROB, 'robo_espera': ROBO_ESPERA_TICKS,
-            'espinas_prob': ESPINAS_PROB, 'espinas_jefes': ESPINAS_JEFES, 'tags_jefes': list(TAGS_JEFES)}
+            'espinas_prob': ESPINAS_PROB, 'espinas_jefes': ESPINAS_JEFES, 'tags_jefes': list(TAGS_JEFES),
+            'mano_secundaria': mano_secundaria()}
+
+
+def mano_secundaria():
+    """Items de mano secundaria que dan mana (AuraSkills). Clave: un modificador de atributo del item,
+    asi tambien cuentan los que ya tienen los jugadores."""
+    from historia_items import ECO_MANA, ECO_MANA_REGEN
+    return {f'{NS}:eco_estrella_0': [['max_mana', 'ADD_PERCENT', ECO_MANA], ['mana_regen', 'ADD_PERCENT', ECO_MANA_REGEN]]}
 
 
 PLUGIN_YML = """name: AstralGemas
-version: 1.1.0
+version: 1.2.0
 main: astral.AstralGemas
 api-version: '26.1.2'
 depend: [AuraSkills]
 softdepend: [MythicMobs]
-description: Gemas engarzadas - mana, critico, robo de vida, espinas, dano a jefes y plata
+description: Gemas engarzadas (mana, critico, robo de vida, espinas, dano a jefes, plata) y mana del Eco de la Estrella
 """
 
 
