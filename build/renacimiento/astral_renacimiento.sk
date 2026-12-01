@@ -237,15 +237,7 @@ command /astraldeseo <text> <text>:
             if arg-2 is "otro":
                 set {_ok} to true
         if arg-1 is "lite":
-            if arg-2 is "plata":
-                set {_ok} to true
-            if arg-2 is "tier":
-                set {_ok} to true
-            if arg-2 is "tiradas":
-                set {_ok} to true
-            if arg-2 is "arma":
-                set {_ok} to true
-            if arg-2 is "cosmetico":
+            if arg-2 is "pedido":
                 set {_ok} to true
         if {_ok} is false:
             stop
@@ -255,6 +247,8 @@ command /astraldeseo <text> <text>:
                 send "&dEscribi en el chat cuanta plata queres &7(solo el numero, maximo &e250.000.000$&7)." to player
             else:
                 send "&dEscribi en el chat cuanta plata queres &7(solo el numero, maximo &e62.500.000$&7)." to player
+        else if arg-2 is "pedido":
+            send "&dEscribi en el chat que le queres pedir al Admin &7(un solo mensaje, bien explicado)." to player
         else:
             send "&dEscribi tu deseo en el chat, bien explicado &7(un solo mensaje)." to player
         send "&7Para volver a la ventana, escribi &fcancelar&7." to player

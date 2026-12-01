@@ -88,13 +88,16 @@ def apply(kind, data):
         items['confirmar_0'].update(slot=40,material='PAPER',item_model='astral:boton_renacer')
         items['pierdes']['slot']=11;items['conservas']['slot']=15
     if kind in ('deseo','deseo_lite'):
-        cats=('plata','tier','arma','personalizada','otro') if kind=='deseo' else ('plata','tier','tiradas','arma','cosmetico')
-        for key,slot in zip(cats,(18,20,22,24,26)):
-            items[key]['slot']=slot
+        if kind=='deseo':
+            for key,slot in zip(('plata','tier','arma','personalizada','otro'),(18,20,22,24,26)):
+                items[key]['slot']=slot
+        else:
+            # 01/12: deseo lite = un solo pedido libre al Admin, en el centro.
+            items['pedido']['slot']=22
         items['reglas']['slot']=42
     for key,item in items.items():
         alias={'confirmar_0':'renacer','volver':'volver','cerrar':'cerrar','titulo':'info'}.get(key,key)
-        if kind=='deseo_lite' and key=='tier':alias='tier_lite'
+        if kind=='deseo_lite' and key=='pedido':alias='otro'
         if (BUTTONS/f'boton_{alias}.png').exists():item['item_model']='astral:boton_'+alias
     return data
 
@@ -122,7 +125,7 @@ def panel(kind):
     labels={
       'configuraciones':((11,'BAJO'),(13,'MEDIO'),(15,'ALTO')),
       'deseo':tuple(zip((18,20,22,24,26),('PLATA','TIER','EQUIPO','ARMA','OTRO'))),
-      'deseo_lite':tuple(zip((18,20,22,24,26),('PLATA','2 PZS','TIRADAS','EQUIPO','COSM.'))),
+      'deseo_lite':((22,'PEDIR'),),
       'renacer':((11,'PERDES'),(15,'CONSERVAS'),(40,'RENACER')),
       'oceano_aviso':((11,'ENTRAR'),(15,'VOLVER')),
     }

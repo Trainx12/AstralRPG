@@ -54,12 +54,12 @@ CATEGORIAS = {
           '&7habilidad de las que ya existen.']),
         ('otro', 'WRITABLE_BOOK', '&f&lOtro deseo', ['&7Escribilo con tus palabras.', '&7Tiene que respetar las reglas.']),
     ],
+    # 01/12 (dueno): las 5 opciones fijas (10 tiradas, etc.) quedaban feas; ahora un solo pedido libre al Admin.
     'lite': [
-        ('plata', 'GOLD_INGOT', '&e&lPlata', [f'&7Hasta &e{plata(tope_lite())}&7.']),
-        ('tier', 'ANVIL', '&d&lSubir 1 tier a 2 piezas', ['&7Dos piezas de tu equipo', '&7(armas o armadura).']),
-        ('tiradas', 'CHEST', '&6&l10 tiradas gratis', ['&7De UNA gacha a eleccion:', '&7Armas, Monturas o Cosmeticos.']),
-        ('arma', 'IRON_SWORD', '&b&lUn arma o armadura Astral', ['&7Una que ya exista,', '&7de tu tier actual.']),
-        ('cosmetico', 'LEATHER_HELMET', '&a&lUn cosmetico', ['&7Uno de la gacha de Cosmeticos', '&7a eleccion.']),
+        ('pedido', 'WRITABLE_BOOK', '&d&lPedir deseo al Admin',
+         ['&7Escribi en el chat lo que queres,', '&7con tus palabras.', '',
+          '&7Algo chico: plata, una pieza,', '&7un cosmetico, una ayuda...', '',
+          '&7El Admin lo lee y te responde.']),
     ],
 }
 REGLAS = ['&c&lNo se puede pedir:', '&7- Creativo o cambiar de modo de juego.', '&7- OP, permisos o comandos de admin.',
@@ -68,7 +68,8 @@ REGLAS = ['&c&lNo se puede pedir:', '&7- Creativo o cambiar de modo de juego.', 
           '&7- Quitarle algo o perjudicar a otro jugador.', '&7- Nada ofensivo.', '',
           '&e&lTodos los deseos los revisa el Admin,', '&eaunque no rompan ninguna regla.',
           '&7Puede rechazarlo o pedirte que lo cambies.']
-REGLAS_LITE = REGLAS[:9] + ['&7- Un arma personalizada o el deseo completo.'] + REGLAS[9:]
+REGLAS_LITE = ([r if 'tope' not in r else f'&7- Plata por encima de &e{plata(tope_lite())}&7.' for r in REGLAS[:9]]
+               + ['&7- Un arma personalizada o el deseo completo.'] + REGLAS[9:])
 
 
 # ------------------------------------------------------------------ ventanas (DeluxeMenus)
@@ -338,6 +339,8 @@ command /astraldeseo <text> <text>:
                 send "&dEscribi en el chat cuanta plata queres &7(solo el numero, maximo &e{plata(tope())}&7)." to player
             else:
                 send "&dEscribi en el chat cuanta plata queres &7(solo el numero, maximo &e{plata(tope_lite())}&7)." to player
+        else if arg-2 is "pedido":
+            send "&dEscribi en el chat que le queres pedir al Admin &7(un solo mensaje, bien explicado)." to player
         else:
             send "&dEscribi tu deseo en el chat, bien explicado &7(un solo mensaje)." to player
         send "&7Para volver a la ventana, escribi &fcancelar&7." to player
