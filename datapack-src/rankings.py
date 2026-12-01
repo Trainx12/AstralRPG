@@ -193,6 +193,26 @@ def trofeos_lineas():
     return chr(10).join(out)
 
 
+def especiales_lineas():
+    """01/12 (dueno): /trofeos tambien muestra los titulos que no salen en gachas.
+    Portador de la Estrella no es permiso: lo da el Cronista (aq.state 10 = historia terminada)."""
+    from cosmeticos_ui import SPECIAL_TITLES, key_for
+    color = {'&e&l': 'yellow', '&c&l': 'red', '&6&l': 'gold', '&b&l': 'aqua'}
+
+    def linea(n, c, comando):
+        js = (f"[{{text:'  «{n}» ',color:'{color[c]}',bold:true}},"
+              f"{{text:'[Equipar]',color:'green',bold:false,click_event:{{action:'run_command',command:'{comando}'}}}}]")
+        return f'            execute console command "tellraw %name of player% {js}"'
+    out = ['        execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"',
+           '        if scoreboard tags of player contains "aq.portador":',
+           '            add 1 to {_c}', linea('Portador de la Estrella', '&b&l', '/trofeos portador')]
+    for n, c, _ in SPECIAL_TITLES:
+        k = key_for(n)
+        out += [f'        if player has permission "astral.cosmetico.titulo.{k}":',
+                '            add 1 to {_c}', linea(n, c, f'/titulo {k}')]
+    return chr(10).join(out)
+
+
 def skript():
     ids = [r[0] for r in RANKINGS]
     nombres = '\n'.join(f'    if {{_r}} is "{rid}":\n        return "{n}"' for rid, n, _, _ in RANKINGS)
@@ -727,19 +747,31 @@ command /trofeos [<text>]:
                 set {{astral.rk.aura::%uuid of player%}} to true
                 send "&dAura de Campeon encendida." to player
             stop
+        if arg-1 is "portador":
+            execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"
+            if scoreboard tags of player does not contain "aq.portador":
+                send "&7Portador de la Estrella se gana terminando la historia del Cronista." to player
+                stop
+            execute console command "lp user %name of player% meta setprefix 100 ""&b&l«Portador de la Estrella»"""
+            execute console command "lp user %name of player% meta removeprefix 110"
+            delete {{astral.rk.equipado::%uuid of player%}}
+            send "&aTitulo equipado: &b&l«Portador de la Estrella»" to player
+            stop
         if arg-1 is set:
             if player does not have permission "astral.ranking.titulo.%arg-1%":
                 send "&cTodavia no ganaste ese titulo." to player
                 stop
             execute console command "lp user %name of player% meta setprefix 100 ""%rk_titulo_texto(arg-1)%"""
+            execute console command "lp user %name of player% meta removeprefix 110"
             set {{astral.rk.equipado::%uuid of player%}} to arg-1
             send "&aTitulo equipado: %rk_titulo_texto(arg-1)%" to player
             stop
         send "&6&l--- Tus trofeos ---" to player
         set {{_c}} to 0
 {trofeos_lineas()}
+{especiales_lineas()}
         if {{_c}} is 0:
-            send "&7Todavia no tenes titulos de ranking. Se ganan cada lunes en el top 3 de &f/ranking&7." to player
+            send "&7Todavia no tenes titulos de ranking ni especiales. Los de ranking se ganan cada lunes en el top 3 de &f/ranking&7." to player
         if player has permission "astral.ranking.aura":
             send "&d✦ Aura de Campeon: &f/trofeos aura &7(prender o apagar)" to player
 

@@ -55,8 +55,8 @@ def menu_data():
     # Boton que abre la lista con [Equipar] (/trofeos avisa si todavia no ganaste ninguno).
     # Sin view_requirement: con la lista de permisos no se mostraba en DeluxeMenus.
     items['ranking']={'slot':6,'material':'NAME_TAG',
-                      'display_name':'&6&lTitulos de ranking',
-                      'lore':['&7Los que ganaste en el top 3','&7de los rankings semanales.','','&eClic para verlos y equiparlos.'],
+                      'display_name':'&6&lTitulos de ranking y especiales',
+                      'lore':['&7Los que ganaste en el top 3','&7de los rankings semanales y los','&7que no salen en gachas (historia, premios).','','&eClic para verlos y equiparlos.'],
                       'click_commands':['[close]','[player] trofeos']}
     items['back']={'slot':45,'material':'PAPER','item_model':'astral:cosmeticos/nav_back','item_flags':['HIDE_ATTRIBUTES'],'display_name':'&fVolver a Cosmeticos','click_commands':['[openguimenu] cosmeticos']}
     items['close']={'slot':53,'material':'PAPER','item_model':'astral:cosmeticos/nav_close','item_flags':['HIDE_ATTRIBUTES'],'display_name':'&cCerrar','click_commands':['[close]']}
@@ -124,13 +124,16 @@ def script():
     lines=['# Generado por cosmeticos.py. Equipar cambia solo el prefijo cosmetico de prioridad 100.',
            'command /titulo [<text>]:','    executable by: players','    trigger:',
            '        if arg-1 is not set:','            execute console command "dm open cosmeticos_titulos %name of player%"','            stop',
-           '        if arg-1 is "quitar":','            execute console command "lp user %name of player% meta removeprefix 100"','            stop']
+           '        if arg-1 is "quitar":','            execute console command "lp user %name of player% meta removeprefix 100"',
+           # El Cronista pone Portador de la Estrella en prioridad 110: taparia cualquier otro titulo.
+           '            execute console command "lp user %name of player% meta removeprefix 110"','            stop']
     for _,name,col in [*TITLES,*((None,n,c) for n,c,_ in SPECIAL_TITLES)]:
         key=key_for(name)
         lines += [f'        if arg-1 is "{key}":',
                   f'            if player does not have permission "astral.cosmetico.titulo.{key}":',
                   '                send "&cTodavia no obtuviste este titulo." to player','                stop',
                   f'            execute console command "lp user %name of player% meta setprefix 100 ""{col}«{name}»"""',
+                  '            execute console command "lp user %name of player% meta removeprefix 110"',
                   f'            send "&aTitulo equipado: {name}. Tus otros titulos siguen guardados." to player','            stop']
     lines += ['        send "&eUsa /cosmeticos para elegir un titulo." to player']
     return '\n'.join(lines)+'\n'

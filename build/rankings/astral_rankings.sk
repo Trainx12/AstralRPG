@@ -783,11 +783,22 @@ command /trofeos [<text>]:
                 set {astral.rk.aura::%uuid of player%} to true
                 send "&dAura de Campeon encendida." to player
             stop
+        if arg-1 is "portador":
+            execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"
+            if scoreboard tags of player does not contain "aq.portador":
+                send "&7Portador de la Estrella se gana terminando la historia del Cronista." to player
+                stop
+            execute console command "lp user %name of player% meta setprefix 100 ""&b&l«Portador de la Estrella»"""
+            execute console command "lp user %name of player% meta removeprefix 110"
+            delete {astral.rk.equipado::%uuid of player%}
+            send "&aTitulo equipado: &b&l«Portador de la Estrella»" to player
+            stop
         if arg-1 is set:
             if player does not have permission "astral.ranking.titulo.%arg-1%":
                 send "&cTodavia no ganaste ese titulo." to player
                 stop
             execute console command "lp user %name of player% meta setprefix 100 ""%rk_titulo_texto(arg-1)%"""
+            execute console command "lp user %name of player% meta removeprefix 110"
             set {astral.rk.equipado::%uuid of player%} to arg-1
             send "&aTitulo equipado: %rk_titulo_texto(arg-1)%" to player
             stop
@@ -841,8 +852,21 @@ command /trofeos [<text>]:
         if player has permission "astral.ranking.titulo.campeon_de_la_semana":
             add 1 to {_c}
             execute console command "tellraw %name of player% [{text:'  «Campeon de la Semana» ',color:'yellow'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos campeon_de_la_semana'}}]"
+        execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"
+        if scoreboard tags of player contains "aq.portador":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Portador de la Estrella» ',color:'aqua',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/trofeos portador'}}]"
+        if player has permission "astral.cosmetico.titulo.cazador_de_bugs":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Cazador de Bugs» ',color:'yellow',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo cazador_de_bugs'}}]"
+        if player has permission "astral.cosmetico.titulo.dueno":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Dueño» ',color:'red',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo dueno'}}]"
+        if player has permission "astral.cosmetico.titulo.minero_renacido":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Minero Renacido» ',color:'gold',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo minero_renacido'}}]"
         if {_c} is 0:
-            send "&7Todavia no tenes titulos de ranking. Se ganan cada lunes en el top 3 de &f/ranking&7." to player
+            send "&7Todavia no tenes titulos de ranking ni especiales. Los de ranking se ganan cada lunes en el top 3 de &f/ranking&7." to player
         if player has permission "astral.ranking.aura":
             send "&d✦ Aura de Campeon: &f/trofeos aura &7(prender o apagar)" to player
 

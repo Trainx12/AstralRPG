@@ -1063,10 +1063,11 @@
     "ranking": {
       "slot": 6,
       "material": "NAME_TAG",
-      "display_name": "&6&lTitulos de ranking",
+      "display_name": "&6&lTitulos de ranking y especiales",
       "lore": [
         "&7Los que ganaste en el top 3",
-        "&7de los rankings semanales.",
+        "&7de los rankings semanales y los",
+        "&7que no salen en gachas (historia, premios).",
         "",
         "&eClic para verlos y equiparlos."
       ],
