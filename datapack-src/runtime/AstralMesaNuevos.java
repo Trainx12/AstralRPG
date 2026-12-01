@@ -202,18 +202,32 @@ public final class AstralMesaNuevos implements Listener {
         if (hand(source,"purificar")>0) for (var type:List.of(PotionEffectType.WITHER,PotionEffectType.POISON,PotionEffectType.SLOWNESS,PotionEffectType.WEAKNESS,PotionEffectType.BLINDNESS))
             if (target.hasPotionEffect(type)) { target.removePotionEffect(type); break; }
         if (shield>0 && target.getHealth()>=max(target)-.00001) {
+            // 01/12 (dueno): la absorcion de Minecraft no respeta la barra unica (setHealthScale 20) y con 10.000 de
+            // vida dibujaba una columna de cientos de corazones. Ahora es un escudo invisible: el plugin guarda el
+            // total (granted) y lo descuenta de los golpes en shieldHit. Mismo valor y duracion que antes.
             Shield old=shields.get(target.getUniqueId());
-            double previous=old==null ? target.getAbsorptionAmount() : Math.min(old.previous,target.getAbsorptionAmount());
             double grant=max(target)*shield*.05;
-            modifier(target,Attribute.MAX_ABSORPTION,sacred,grant,AttributeModifier.Operation.ADD_NUMBER);
-            target.setAbsorptionAmount(Math.max(previous,grant));
-            shields.put(target.getUniqueId(),new Shield(previous,Math.max(0,grant-previous),tick+200));
+            shields.put(target.getUniqueId(),new Shield(0,Math.max(grant,old==null ? 0 : old.granted),tick+200));
+            target.sendActionBar(net.kyori.adventure.text.Component.text(
+                "Escudo Sagrado: absorbe " + String.format(Locale.ROOT,"%,d",(long)grant).replace(',','.') + " de daño (10 s)"));
         }
     }
     void clearShield(Player p, Shield s) {
-        double current=p.getAbsorptionAmount();
-        p.setAbsorptionAmount(current-Math.min(s.granted,Math.max(0,current-s.previous)));
+        // El escudo ya no usa absorcion; solo limpia el atributo viejo (1.6.7 y anteriores) si quedo puesto.
         modifier(p,Attribute.MAX_ABSORPTION,sacred,0,AttributeModifier.Operation.ADD_NUMBER);
+    }
+    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true)
+    public void shieldHit(EntityDamageEvent e) {
+        if (!(e.getEntity() instanceof Player p)) return;
+        Shield s=shields.get(p.getUniqueId());
+        if (s==null || s.granted<=0 || tick>=s.until) return;
+        double fin=e.getFinalDamage();
+        if (fin<=0) return;
+        double take=Math.min(s.granted,fin);
+        shields.put(p.getUniqueId(),new Shield(0,s.granted-take,s.until));
+        if (take>=fin) { e.setCancelled(true); p.playSound(p.getLocation(),Sound.ITEM_SHIELD_BLOCK,.6f,1.4f); return; }
+        // El dano final es proporcional al base (armadura y resistencias multiplican): achicar el base en la misma proporcion.
+        e.setDamage(e.getDamage()*(fin-take)/fin);
     }
     boolean spell(EntityDamageByEntityEvent e,Player p) { return plugin.magia.spell(e,p); }
     @EventHandler(priority=EventPriority.LOWEST,ignoreCancelled=true)

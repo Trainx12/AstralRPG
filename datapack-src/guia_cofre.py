@@ -898,7 +898,7 @@ def nav_items(nav, name=None):
 # clic derecho = forjar todo lo que alcance (trigger astral.forja set N+10000, build.py forge/todo).
 # Oculto: solo ByTrainx (requirements de guia_ampliacion) hasta FORJAR_GUIA_PUBLICO = True; los demas siguen
 # con el boton viejo (cierra y forja 1). El datapack tambien frena "forjar todo" con #pub astral.forjatodo.
-FORJAR_GUIA_PUBLICO = False
+FORJAR_GUIA_PUBLICO = True
 FORJAR_TODO = 10000
 
 

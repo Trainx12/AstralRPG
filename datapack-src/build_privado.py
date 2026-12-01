@@ -82,6 +82,14 @@ def adapted(data, mid):
         if 'groups' in data:
             data['groups'].append(group)
         data['outliner'].append(group)
+        if mid != 'astral_vendedor':
+            # 01/12 (dueno): el Grub no mostraba "[T5] Armored Grub ❤ vida". El mob base es invisible y Minecraft no
+            # dibuja su nombre: lo dibuja BetterModel en el hueso 'mtag_' (los modelos propios ya lo tienen).
+            tag = dict(name='mtag_nombre', uuid=str(uuid.uuid5(uuid.NAMESPACE_URL, mid + '/mtag/group')),
+                       origin=[0, hi[1] + 3, 0], rotation=[0, 0, 0], children=[])
+            if 'groups' in data:
+                data['groups'].append({k: v for k, v in tag.items() if k != 'children'})
+            data['outliner'].append(tag)
     if mid == 'astral_vendedor':
         # Hueso 'mtag_' de BetterModel 3.6.0: dibuja el nombre del mob encima del modelo.
         tag = dict(name='mtag_nombre', uuid=str(uuid.uuid5(uuid.NAMESPACE_URL, mid + '/mtag/group')),
@@ -172,9 +180,11 @@ def private_configs(models):
             for suffix, factor in factors:
                 # Atributos vanilla como en tanda3a: alto del modelo y step_height.
                 # El ancho vanilla depende de la especie; las medidas se registran para revision.
+                # 01/12: tamano final de AstralTamanos desde que aparece (tamanos.preset), con el alto del modelo privado.
+                from mobs.mythic import MUNDOS_SANTUARIO
+                final = tamanos.preset_skills(mid, factor, entity, MUNDOS_SANTUARIO)
                 skills[f'AST_MODEL_{mid}{suffix}']['Skills'] = [
-                    'addtag{tag=astral.seen} @self', f'model{{m={mid};s={factor}}} @self',
-                    *tamanos.skills(mid, factor, entity)]
+                    'addtag{tag=astral.seen} @self', *final]
         pet_skills = yaml.safe_load((ROOT / 'build/mythicmobs/skills/mascotas.yml').read_text(encoding='utf-8'))
         for pid, *_ in PETS:
             for skill in (f'PET_MODELO_{pid}', f'PET_{pid}_EVOLUCION'):

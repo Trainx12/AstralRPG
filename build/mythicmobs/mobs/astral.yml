@@ -258,6 +258,7 @@ astral_espantapajaros:
   Skills:
   - skill{s=AST_MODEL_astral_espantapajaros} @self ~onSpawn
   - skill{s=AST_MODEL_astral_espantapajaros} @self ~onLoad
+  - command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/roll"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 0.08
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/fragmento_umbrio"} @self ~onDeath 0.1
@@ -321,6 +322,7 @@ astral_abejorro:
   Skills:
   - skill{s=AST_MODEL_astral_abejorro} @self ~onSpawn
   - skill{s=AST_MODEL_astral_abejorro} @self ~onLoad
+  - command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/roll"} @self ~onSpawn
   - state{s=attack} @self ~onAttack
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/gema_umbria_fragmentada"} @self ~onDeath 0.08
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/esencia_elite"} @self ~onDeath 0.06
@@ -1001,6 +1003,7 @@ astral_espantapajaros_elite:
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/espantapajaros"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_espantapajaros_elite_vamp,AST_AFIJO_astral_espantapajaros_elite_expl,AST_AFIJO_astral_espantapajaros_elite_blind,AST_AFIJO_astral_espantapajaros_elite_veloz,AST_AFIJO_astral_espantapajaros_elite_invoc,AST_AFIJO_astral_espantapajaros_elite_mald} @self ~onSpawn
+  - command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/mini"} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}
@@ -1052,6 +1055,7 @@ astral_abejorro_elite:
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/abejorro"} @self ~onDeath ?~isplayer
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer
   - randomskill{skills=AST_AFIJO_astral_abejorro_elite_vamp,AST_AFIJO_astral_abejorro_elite_expl,AST_AFIJO_astral_abejorro_elite_blind,AST_AFIJO_astral_abejorro_elite_veloz,AST_AFIJO_astral_abejorro_elite_invoc,AST_AFIJO_astral_abejorro_elite_mald} @self ~onSpawn
+  - command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/mini"} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=explosion;amount=6;hS=2} @self ~onDeath ?hastag{tag=astral.af_expl}

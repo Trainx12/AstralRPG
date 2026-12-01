@@ -71,6 +71,36 @@ def skills(model,s,entity,protect_sanctuary=True):
     return [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {sc}"}} @self',
             f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,sc*.6)):.6f}"}} @self']
 
+# 01/12 (dueno: Espantapajaros Infernal desarmado): AstralTamanos (FACTOR 0,9) cambiaba la escala a los 3 s de aparecer
+# (3,48 -> 10,9) y BetterModel dejaba piezas quietas con el tamano viejo. Ahora el mob aparece YA con el tamano final del
+# plugin: escala = 0,9 x visible / alto real de la entidad y model{s} compensado para verse igual. El plugin mide <2% de
+# diferencia y no lo toca. Solo tipos que el plugin ajusta (Enemy/IronGolem); alto REAL de la caja (zoglin 1,4, no ,9).
+ALTO_REAL={'SKELETON':1.99,'CREEPER':1.7,'VEX':.8,'SPIDER':.9,'ZOMBIE':1.95,'PHANTOM':.5,'HUSK':1.95,'RAVAGER':2.2,
+           'IRON_GOLEM':2.7,'EVOKER':1.95,'ZOGLIN':1.4}
+FACTOR_PLUGIN=.9   # tamanos_runtime.FACTOR
+EXCLUIR_PLUGIN=('astral_pet_','astral_npc_','astral_cofre_','astral_maquina_','astral_invocacion','astral_fx_',
+                'astral_vendedor','astral_poses')   # tamanos_runtime.EXCLUIR
+
+def preset(model,s,entity):
+    """(escala de la entidad, s del modelo) finales de AstralTamanos, o None si el plugin no toca este mob."""
+    if entity not in ALTO_REAL or model.startswith(EXCLUIR_PLUGIN): return None
+    h=dimensions(model,1)[1]
+    visible=h*s*scale(model,s,entity)
+    n=max(.0625,min(16,FACTOR_PLUGIN*visible/ALTO_REAL[entity]))
+    return round(n,6),round(visible/(h*n),6)
+
+def preset_skills(model,s,entity,mundos_santuario):
+    """Atributos + model{} con el tamano final. En el Santuario (sin escala, el plugin no actua) queda el s de siempre."""
+    p=preset(model,s,entity)
+    if not p: return None
+    n,s2=p
+    guard='execute unless predicate astral:in_sanctuary run '
+    w=','.join(mundos_santuario)
+    return [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}"}} @self',
+            f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,n*.6)):.6f}"}} @self',
+            f'model{{m={model};s={s2}}} @self ?!world{{w={w}}}',
+            f'model{{m={model};s={s:g}}} @self ?world{{w={w}}}']
+
 def rows():
     from mobs.mythic import MOBS,ELITES,ANCESTRALES
     out=[]

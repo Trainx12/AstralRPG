@@ -304,8 +304,9 @@ function am_menu(p: player):
         set {_n} to am_renac({_p})
         set {_bonus} to round(100 * @RENACER_BONUS@ * {_n})
         if am_renacer_ready({_p}) is true:
-            set {_after} to {_bonus} + 100 * @RENACER_BONUS@
-            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+15 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/@RENACER_MAX@" and "&eClic para confirmar."
+            set {_paso} to round(100 * @RENACER_BONUS@)
+            set {_after} to {_bonus} + {_paso}
+            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+%{_paso}% por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/@RENACER_MAX@" and "&eClic para confirmar."
         else if {_n} > 0:
             set slot 47 of {_inv} to nether star named "&6Minero Renacido" with lore "&7Bonus actual: +%{_bonus}% por ciento." and "&7Renacimientos: %{_n}%/@RENACER_MAX@"
     set slot 49 of {_inv} to barrier named "&bVolver al lobby" with lore "&7Te lleva al spawn del lobby."

@@ -1595,7 +1595,8 @@ fn("mine/placed", [f"execute if dimension minecraft:the_end run scoreboard playe
 fn("mine/endstone", [
     "scoreboard players reset @s astral.m_es",
     "execute if score @s astral.des matches 1.. run return run scoreboard players remove @s astral.des 1",
-    f"execute if dimension minecraft:the_end if entity @s[y=-64,dy=114] if predicate {chance(0.04)} run function {NS}:drop/give {{id:\"fragmento_cristal\",name:\"Fragmento de Cristal Arcano\"}}",
+    # 01/12: sin tope de altura (antes solo y<=50 y las islas del End estan casi todas arriba: no salia nunca).
+    f"execute if dimension minecraft:the_end if predicate {chance(0.04)} run function {NS}:drop/give {{id:\"fragmento_cristal\",name:\"Fragmento de Cristal Arcano\"}}",
 ])
 fn("mine/chorus", [
     "scoreboard players reset @s astral.m_ch",

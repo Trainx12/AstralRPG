@@ -118,7 +118,7 @@ class FichaTests(unittest.TestCase):
         # Varita de Curacion: habilidad con costo de mana.
         wand=list(map(text,self.components('varita_curacion')['minecraft:lore']))
         self.assertIn('Habilidad: Curación  CLIC DERECHO',wand)
-        self.assertIn('Costo de maná: 60',wand)
+        self.assertIn('Costo de maná: 20% de tu maná máximo (mín. 60)',wand)
 
 
 if __name__=='__main__':unittest.main()

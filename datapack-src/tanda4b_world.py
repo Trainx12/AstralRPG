@@ -16,19 +16,21 @@ def generate(files):
     # 23/11: la mena nunca aparecia (faltaba ubicarla; no tocamos los biomas de Stellarity). Ahora cada 10 s,
     # alrededor de cada jugador del End (fuera de la isla central), se prueba colocarla en piedra del End
     # ya existente (place feature solo reemplaza end_stone; si queda al aire se descarta un 60%).
+    # 01/12: no se veia nunca (2 intentos cada 10 s en 113x41x113 y casi todo escondido). Ahora 1 intento cada
+    # 5 s cerca del jugador y de la superficie (81x19x81), y las vetas a la vista no se descartan.
     put('data/astral/worldgen/configured_feature/asura_ore.json',{
-        'type':'minecraft:ore','config':{'size':4,'discard_chance_on_air_exposure':.6,
+        'type':'minecraft:ore','config':{'size':5,'discard_chance_on_air_exposure':0,
         'targets':[{'target':{'predicate_type':'minecraft:block_match','block':'minecraft:end_stone'},
         'state':{'Name':'minecraft:note_block','Properties':ORE_STATE}}]}})
     NL = chr(10)
     files['data/astral/function/tanda4b/asura/tick.mcfunction'] = NL.join([
-        'schedule function astral:tanda4b/asura/tick 10s replace',
+        'schedule function astral:tanda4b/asura/tick 5s replace',
         'execute as @a[gamemode=!spectator] at @s if dimension minecraft:the_end unless entity @s[x=-400,z=-400,dx=800,dz=800] run function astral:tanda4b/asura/jugador',
     ]) + NL
     azar = [f'execute store result storage astral:tmp asura.{k} int 1 run random value {r}'
-            for k, r in (('x', '-56..56'), ('y', '-24..16'), ('z', '-56..56'))]
+            for k, r in (('x', '-40..40'), ('y', '-12..6'), ('z', '-40..40'))]
     files['data/astral/function/tanda4b/asura/jugador.mcfunction'] = NL.join(
-        (azar + ['function astral:tanda4b/asura/poner with storage astral:tmp asura']) * 2) + NL
+        azar + ['function astral:tanda4b/asura/poner with storage astral:tmp asura']) + NL
     files['data/astral/function/tanda4b/asura/poner.mcfunction'] = (
         '$execute positioned ~$(x) ~$(y) ~$(z) if block ~ ~ ~ minecraft:end_stone run place feature astral:asura_ore ~ ~ ~' + NL)
     state={'condition':'minecraft:block_state_property','block':'minecraft:note_block','properties':{'instrument':'banjo','note':'24'}}

@@ -142,10 +142,18 @@ for _l in (_V, _VF):
 MINAS_VALOR = _VF[:6] + [round(_VF[5] * MINAS_SUBA ** ((n - 6) / (len(MIXES) - 6))) for n in range(7, len(MIXES) + 1)]
 
 
+# 01/12 (dueno): Netherita III no convenia (790 contra 752 de Diamante III, y cuesta muchisimo llegar).
+# Ahora paga el doble que Diamante III: 1.505 por bloque = 2.600.000 por inventario sin hotbar (27 x 64).
+# Solo cambia la venta rapida de quien tiene Netherita III abierta; MINAS_VALOR (Cavernas/Vacio) queda igual.
+NETHERITA_III_VALOR = round(2_600_000 / (27 * 64))
+
+
 def mult(rank):
     """Multiplicador de la venta rapida segun la mina mas alta abierta ({-am.mult::rango})."""
     if rank <= 6:   # Tier I: pagan igual que antes (Esmeralda I es la referencia)
         return 1
+    if rank == len(MIXES):
+        return round(NETHERITA_III_VALOR / _VF[rank - 1], 4)
     return round(MINAS_VALOR[rank - 1] / _VF[rank - 1], 4)
 
 
@@ -235,7 +243,7 @@ def _lista(nums, union):
     return ", ".join(nums[:-1]) + f" {union} " + nums[-1]
 
 
-RENACER_BONUS = 0.15   # 26/11 (dueno): +15% por renacimiento (antes 10%)
+RENACER_BONUS = 0.25   # 01/12 (dueno): +25% por renacimiento (antes 15%, y 10% al principio)
 RENACER_MAX = 10
 
 

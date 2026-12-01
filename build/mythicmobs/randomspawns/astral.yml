@@ -62,7 +62,7 @@ spawn_astral_abejorro:
   Action: REPLACE
   Type: astral_abejorro
   Worlds: world
-  Chance: 0.04
+  Chance: 0.3
   Priority: 1
   Reason: NATURAL
   Biomes:
@@ -76,7 +76,7 @@ spawn_astral_abejorro_elite:
   Action: REPLACE
   Type: astral_abejorro_elite
   Worlds: world
-  Chance: 0.006
+  Chance: 0.045
   Priority: 1
   Reason: NATURAL
   Biomes:

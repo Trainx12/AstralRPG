@@ -103,21 +103,24 @@ AST_MUERTE:
 AST_MODEL_astral_mapache:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.782639"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.354389"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
-  - model{m=astral_mapache;s=0.7} @self
+  - model{m=astral_mapache;s=1.545894} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_mapache;s=0.7} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_pinguino:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.798077"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.573234"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
-  - model{m=astral_pinguino} @self
+  - model{m=astral_pinguino;s=1.392236} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_pinguino;s=1} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_espantapajaros:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.578125"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.546875"} @self
-  - model{m=astral_espantapajaros} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.982056"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.589234"} @self
+  - model{m=astral_espantapajaros;s=0.430976} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_espantapajaros;s=1} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_goblin:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -125,21 +128,24 @@ AST_MODEL_astral_goblin:
 AST_MODEL_astral_abejorro:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.296875"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.778125"} @self
-  - model{m=astral_abejorro} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.513696"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.908218"} @self
+  - model{m=astral_abejorro;s=0.85676} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_abejorro;s=1} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_arana:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.083333"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.650000"} @self
-  - model{m=astral_arana} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.679018"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_arana;s=1.595442} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_arana;s=1} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_cara:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.35"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.010000"} @self
-  - model{m=astral_cara} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 10.10025"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 6.060150"} @self
+  - model{m=astral_cara;s=0.331675} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cara;s=1} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_grillo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -207,69 +213,80 @@ AST_MOUNT_astral_pterodactilo:
 AST_MODEL_astral_momia:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.102564"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.261538"} @self
-  - model{m=astral_momia;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.978698"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.387219"} @self
+  - model{m=astral_momia;s=1.056911} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_momia;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_momia_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.753538"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.052123"} @self
-  - model{m=astral_momia;s=1.668} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.767407"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.660444"} @self
+  - model{m=astral_momia;s=1.056911} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_momia;s=1.668} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_yeti:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.726818"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.636091"} @self
-  - model{m=astral_yeti;s=1.714} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 6.691983"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 4.015190"} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=1.714} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_yeti_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.651364"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.990818"} @self
-  - model{m=astral_yeti;s=1.038} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.454302"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.472581"} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=1.038} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_golem_forja:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.221804"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.333082"} @self
-  - model{m=astral_golem_forja;s=1.739} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 4.442771"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.665663"} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=1.739} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_golem_forja_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.48972"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.893832"} @self
-  - model{m=astral_golem_forja;s=1.166} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.997339"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.198403"} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=1.166} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_cangrejo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.138889"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.883333"} @self
-  - model{m=astral_cangrejo;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.700447"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.420268"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_cangrejo_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.581736"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.549042"} @self
-  - model{m=astral_cangrejo;s=1.645} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.856387"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.313832"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=1.645} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_chaman:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.75641"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.653846"} @self
-  - model{m=astral_chaman;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 6.838017"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 4.102810"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_chaman_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.753077"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.051846"} @self
-  - model{m=astral_chaman;s=1.272} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.765951"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.659571"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=1.272} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_yeti_cumbre:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.909091"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.145455"} @self
-  - model{m=astral_yeti;s=1.2} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.280165"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.968099"} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=1.2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_SILLA_VER:
   Skills:
   - delay 3
@@ -695,17 +712,19 @@ AST_AFIJO_astral_chaman_ancestral_mald:
 AST_MODEL_astral_momia_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.102564"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.261538"} @self
-  - model{m=astral_momia;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.978698"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.387219"} @self
+  - model{m=astral_momia;s=1.056911} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_momia;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FFD24A} @self
 AST_MODEL_astral_momia_ancestral_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.753538"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.052123"} @self
-  - model{m=astral_momia;s=1.668} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.767407"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.660444"} @self
+  - model{m=astral_momia;s=1.056911} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_momia;s=1.668} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FFD24A} @self
 AST_ANCESTRAL_SEVA_astral_momia:
@@ -721,17 +740,19 @@ AST_ANCESTRAL_FUERA_astral_momia:
 AST_MODEL_astral_yeti_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.181818"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.909091"} @self
-  - model{m=astral_yeti;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 9.11157"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 5.466942"} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=9FE8FF} @self
 AST_MODEL_astral_yeti_ancestral_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.651364"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.990818"} @self
-  - model{m=astral_yeti;s=1.038} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.454302"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.472581"} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=1.038} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=9FE8FF} @self
 AST_ANCESTRAL_SEVA_astral_yeti:
@@ -747,17 +768,19 @@ AST_ANCESTRAL_FUERA_astral_yeti:
 AST_MODEL_astral_golem_forja_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.555266"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.533160"} @self
-  - model{m=astral_golem_forja;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.876446"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.525868"} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF6A2A} @self
 AST_MODEL_astral_golem_forja_ancestral_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.48972"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.893832"} @self
-  - model{m=astral_golem_forja;s=1.166} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.997339"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.198403"} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=1.166} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF6A2A} @self
 AST_ANCESTRAL_SEVA_astral_golem_forja:
@@ -773,17 +796,19 @@ AST_ANCESTRAL_FUERA_astral_golem_forja:
 AST_MODEL_astral_cangrejo_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.138889"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.883333"} @self
-  - model{m=astral_cangrejo;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.700447"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.420268"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF9AD0} @self
 AST_MODEL_astral_cangrejo_ancestral_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.581736"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.549042"} @self
-  - model{m=astral_cangrejo;s=1.645} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.856387"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.313832"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=1.645} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF9AD0} @self
 AST_ANCESTRAL_SEVA_astral_cangrejo:
@@ -799,17 +824,19 @@ AST_ANCESTRAL_FUERA_astral_cangrejo:
 AST_MODEL_astral_chaman_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.75641"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.653846"} @self
-  - model{m=astral_chaman;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 6.838017"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 4.102810"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=7CFF6A} @self
 AST_MODEL_astral_chaman_ancestral_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.753077"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.051846"} @self
-  - model{m=astral_chaman;s=1.272} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.765951"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.659571"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=1.272} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=7CFF6A} @self
 AST_ANCESTRAL_SEVA_astral_chaman:
@@ -829,9 +856,10 @@ AST_MINI_astral_momia:
 AST_MODEL_astral_momia_mini:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.012385"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.607431"} @self
-  - model{m=astral_momia;s=0.963} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.922431"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_momia;s=1.056911} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_momia;s=0.963} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FFD24A} @self
 AST_MINI_astral_yeti:
@@ -841,9 +869,10 @@ AST_MINI_astral_yeti:
 AST_MODEL_astral_yeti_mini:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.952955"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.817311"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
-  - model{m=astral_yeti;s=0.599} @self
+  - model{m=astral_yeti;s=0.698413} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_yeti;s=0.599} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=9FE8FF} @self
 AST_MINI_astral_golem_forja:
@@ -853,9 +882,10 @@ AST_MINI_astral_golem_forja:
 AST_MODEL_astral_golem_forja_mini:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.859847"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.665403"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
-  - model{m=astral_golem_forja;s=0.673} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=0.673} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF6A2A} @self
 AST_MINI_astral_cangrejo:
@@ -865,9 +895,10 @@ AST_MINI_astral_cangrejo:
 AST_MODEL_astral_cangrejo_mini:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.489403"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.893642"} @self
-  - model{m=astral_cangrejo;s=0.949} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.283457"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.770074"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=0.949} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF9AD0} @self
 AST_MINI_astral_chaman:
@@ -877,63 +908,71 @@ AST_MINI_astral_chaman:
 AST_MODEL_astral_chaman_mini:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.011603"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.606962"} @self
-  - model{m=astral_chaman;s=0.734} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.921006"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=0.734} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=7CFF6A} @self
 AST_MODEL_astral_espantapajaros_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.480469"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.088281"} @self
-  - model{m=astral_espantapajaros;s=1.35} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 10.902297"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 6.541378"} @self
+  - model{m=astral_espantapajaros;s=0.430976} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_espantapajaros;s=1.35} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FF3A3A} @self
 AST_MODEL_astral_abejorro_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.750781"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.050469"} @self
-  - model{m=astral_abejorro;s=1.35} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.758711"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.655227"} @self
+  - model{m=astral_abejorro;s=0.85676} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_abejorro;s=1.35} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=FFC020} @self
 AST_MODEL_astral_arana_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.4625"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.877500"} @self
-  - model{m=astral_arana;s=1.35} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.23751"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.742506"} @self
+  - model{m=astral_arana;s=1.595442} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_arana;s=1.35} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=40FFD0} @self
 AST_MODEL_astral_cara_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 4.5225"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.713500"} @self
-  - model{m=astral_cara;s=1.35} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 16"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 8.000000"} @self
+  - model{m=astral_cara;s=0.381586} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cara;s=1.35} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=A040FF} @self
 AST_MODEL_astral_cangrejo_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.11875"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.271250"} @self
-  - model{m=astral_cangrejo;s=1.35} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.597266"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.558360"} @self
+  - model{m=astral_cangrejo;s=1.101278} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_cangrejo;s=1.35} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
   - delay 2
   - tint{c=60A0FF} @self
 AST_MODEL_astral_golem_forja_mazmorra:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.555266"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.533160"} @self
-  - model{m=astral_golem_forja;s=2.0} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.876446"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.525868"} @self
+  - model{m=astral_golem_forja;s=0.869664} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_golem_forja;s=2} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_MODEL_astral_chaman_bosque:
   Skills:
   - addtag{tag=astral.seen} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.929487"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.157692"} @self
-  - model{m=astral_chaman;s=1.4} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.350628"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.010377"} @self
+  - model{m=astral_chaman;s=0.806202} @self ?!world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
+  - model{m=astral_chaman;s=1.4} @self ?world{w=santuario,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6}
 AST_YETI_PISOTON:
   Skills:
   - particles{p=snowflake;amount=100;hS=18;vS=0.2} @self

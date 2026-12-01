@@ -463,7 +463,7 @@ on load:
     set {-am.cost::20} to 250000000
     set {-am.costv::20} to 2500000000
     set {-am.value::20} to 4500.0
-    set {-am.mult::20} to 0.1756
+    set {-am.mult::20} to 0.3344
     set {-am.valuev::20} to 15000.0
     delete {-am.price::*}
     delete {-am.pricev::*}
@@ -1130,8 +1130,8 @@ function am_renacer_confirm(p: player):
     # Ventana con el diseno del dueno (ventana_renacer.py): botones dibujados en la fila 6, items invisibles encima.
     set {_n} to am_renac({_p})
     set {_inv} to chest inventory with 6 rows named am_renacer_titulo({_n})
-    set {_a} to round({_n} * 100 * 0.15)
-    set {_d} to round(({_n} + 1) * 100 * 0.15)
+    set {_a} to round({_n} * 100 * 0.25)
+    set {_d} to round(({_n} + 1) * 100 * 0.25)
     loop 45, 46, 47 and 48:
         set slot loop-value of {_inv} to am_renacer_pieza("&a&lRenacer", ("&7Volves a Carbon I. Bloques y minutos a 0.", "&7Plata de minerales: &f+%{_a}%%% &7-> &6+%{_d}%%%", "&7Conservas inventario, oro y habilidades." and "&eClic para renacer."))
     loop 50, 51, 52 and 53:
@@ -1153,13 +1153,13 @@ function am_renacer_titulo(n: number) :: text:
     if {_n} is 2:
         return "&f"
     if {_n} is 3:
-        return "&f"
+        return "&f"
     if {_n} is 4:
-        return "&f"
+        return "&f"
     if {_n} is 5:
-        return "&f"
+        return "&f"
     if {_n} is 6:
-        return "&f"
+        return "&f"
     if {_n} is 7:
         return "&f"
     if {_n} is 8:
@@ -1383,10 +1383,11 @@ function am_menu(p: player):
         set item model of slot {_slot} of {_inv} to "astral:viajes/mine_%{_i}%_%{_state}%"
     if am_renacer_enabled({_p}) is true:
         set {_n} to am_renac({_p})
-        set {_bonus} to round(100 * 0.15 * {_n})
+        set {_bonus} to round(100 * 0.25 * {_n})
         if am_renacer_ready({_p}) is true:
-            set {_after} to {_bonus} + 100 * 0.15
-            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+15 por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/10" and "&eClic para confirmar."
+            set {_paso} to round(100 * 0.25)
+            set {_after} to {_bonus} + {_paso}
+            set slot 47 of {_inv} to nether star named "&6Renacer en las Minas" with lore "&7Volves a Carbon I; bloques y minutos a 0." and "&7Plata: +%{_bonus}% -> +%{_after}% por ciento." and "&7+%{_paso}% por ciento permanente por renacimiento." and "&7Primer renacer: titulo Minero Renacido." and "&7Renacimientos: %{_n}%/10" and "&eClic para confirmar."
         else if {_n} > 0:
             set slot 47 of {_inv} to nether star named "&6Minero Renacido" with lore "&7Bonus actual: +%{_bonus}% por ciento." and "&7Renacimientos: %{_n}%/10"
     set slot 49 of {_inv} to barrier named "&bVolver al lobby" with lore "&7Te lleva al spawn del lobby."
@@ -1469,7 +1470,7 @@ function am_sell_value(p: player, sell: boolean) :: number:
     if name of world of {_p} is "astral_minas":
         set {_total} to {_total} * am_mult({_p})
         if am_renacer_enabled({_p}) is true:
-            set {_total} to {_total} * (1 + 0.15 * am_renac({_p}))
+            set {_total} to {_total} * (1 + 0.25 * am_renac({_p}))
     return round({_total} * 100) / 100
 
 function am_sale_menu(p: player):

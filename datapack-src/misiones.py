@@ -293,8 +293,25 @@ def generate(files, items, *, bridge=True):
                     "execute if score @s aq.state matches 1 run " + msg("Herrero: acercate a una mesa de herreria y forja equipo de tier I desde la Guia AstralRPG.", "gold"),
                     "execute if score @s aq.state matches 8 run " + msg("Herrero: el ultimo fragmento esta en mi antiguo golem. Forja tier V y vence al Golem de Forja.", "gold"),
                     call("deliver/herrero")])
+    # Inventario lleno = el premio se perdia (01/12). Contar lugares libres antes de cobrar y no dejar cobrar si falta.
+    fn("libres", ["scoreboard players set #libre aq.tmp 0"]
+       + [f"execute unless items entity @s container.{n} * run scoreboard players add #libre aq.tmp 1" for n in range(36)])
+
+    def lugar(need):
+        if need <= 0:
+            return []
+        palabra = "lugar libre" if need == 1 else "lugares libres"
+        return [call("libres"), f"execute if score #libre aq.tmp matches ..{need - 1} run return run "
+                + msg(f"Necesitas {need} {palabra} en el inventario para cobrar. Hace lugar y volve a cobrar.", "red")]
+
+    def need_of(state, extra):
+        ids = {iid for iid, _ in HISTORIA_REWARDS.get(state, [])}
+        ids |= {x.rsplit("/", 1)[1] for x in extra if x.startswith("loot give @s loot astral:item/")}
+        return len(ids)
+
     def complete(state, extra=()):
         amount = STORY_MONEY[state - 1]
+        check = lugar(need_of(state, extra))
         # Items del Modo Historia (historia_items.py): solo se consiguen aca; se pueden comerciar.
         # Se vuelven a dar si el jugador renace y repite la historia (pedido del dueno 22/11).
         for iid, count in HISTORIA_REWARDS.get(state, []):
@@ -302,7 +319,7 @@ def generate(files, items, *, bridge=True):
                 raise ValueError(f"Premio inexistente: {iid}")
             extra = list(extra) + [f"loot give @s loot astral:item/{iid}"] * count + [
                 msg(f"El Cronista te entrega: {HISTORIA_CARD[iid][1]}. Solo se consigue en la historia.", "gold")]
-        fn(f"complete/{state}", [f"scoreboard players set @s aq.state {state + 1}", "scoreboard players set @s aq.accepted 0", money(amount)] + list(extra)
+        fn(f"complete/{state}", check + [f"scoreboard players set @s aq.state {state + 1}", "scoreboard players set @s aq.accepted 0", money(amount)] + list(extra)
            + [msg(f"Capitulo terminado. Recompensa: {texto(amount)}.", "green")]
            + ([msg(CHAPTERS[state], "aqua")] if state < 9 else []))
     complete(1)
@@ -322,7 +339,7 @@ def generate(files, items, *, bridge=True):
                      "execute if score @s aq.scare matches 10.. if score @s aq.bee matches 10.. if score @s aq.helite matches 1.. if score #have aq.tmp matches 3.. run return run " + call("fields_done"),
                      msg(CHAPTERS[1]),
                      'tellraw @s [{"text":"Espantapajaros: "},{"score":{"name":"@s","objective":"aq.scare"}},{"text":"/10 | Armored Grubs: "},{"score":{"name":"@s","objective":"aq.bee"}},{"text":"/10 | Elites: "},{"score":{"name":"@s","objective":"aq.helite"}},{"text":"/1"}]'])
-    fn("fields_done", [f"clear @s {pred} 3", call("complete/2")])
+    fn("fields_done", lugar(need_of(2, ())) + [f"clear @s {pred} 3", call("complete/2")])
     for boss, (state, flag, _) in STORY.items():
         cond = f"if score @s aq.f{flag} matches 1"
         if boss == "chaman": cond += " if score @s aq.face matches 15.."
@@ -339,7 +356,7 @@ def generate(files, items, *, bridge=True):
         if iid not in items:
             raise ValueError(f"Premio inexistente: {iid}")
         choice.append(f"execute if score @s aq.reward matches {n} run return run " + call(f"choice/{n}"))
-        fn(f"choice/{n}", ["tag @s remove aq.choice", "scoreboard players set @s aq.reward 0", f"loot give @s loot astral:item/{iid}"])
+        fn(f"choice/{n}", lugar(1) + ["tag @s remove aq.choice", "scoreboard players set @s aq.reward 0", f"loot give @s loot astral:item/{iid}"])
     fn("choice", choice + ["scoreboard players set @s aq.reward 0", msg("Elegi un numero entre 1 y 12.", "red")])
 
     # Entregas: primero comprobar TODO y despues quitarlo, sin consumir parcialmente.

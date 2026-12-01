@@ -43,7 +43,7 @@ class Cobertura(unittest.TestCase):
         self.assertEqual(minas.COSTS_VIEJOS[-1], 2_500_000_000)
 
     def test_recorte_minas_25_11(self):
-        """La mina mas alta abierta siempre paga mas; Tier I igual que antes; Netherita III ~790 por bloque."""
+        """La mina mas alta abierta siempre paga mas; Tier I igual que antes; Netherita III 1.505 por bloque (01/12: 2,6M por inventario)."""
         vf = [minas.mine_value(m[1], m[2], m[3], E.MINAS_FORTUNA) for m in minas.MINES]
         v = [minas.mine_value(m[1], m[2], m[3]) for m in minas.MINES]
         for r in range(1, len(minas.MINES) + 1):
@@ -54,7 +54,8 @@ class Cobertura(unittest.TestCase):
         paga = [round(vf[r - 1] * minas.mult(r)) for r in range(1, len(vf) + 1)]
         self.assertEqual(paga, sorted(paga))
         self.assertTrue(all(minas.mult(r) == 1 for r in range(1, 7)))
-        self.assertLessEqual(paga[-1], 800)
+        self.assertEqual(paga[-1], 1505)   # 01/12 (dueno): el doble que Diamante III
+        self.assertEqual(round(1505 * 27 * 64, -5), 2_600_000)
         self.assertEqual(minas.MINES[4][-1], minas.COSTS_VIEJOS[4])   # Esmeralda I: mismo costo
         sk = minas.script()
         self.assertIn('set {-am.mult::13} to', sk)

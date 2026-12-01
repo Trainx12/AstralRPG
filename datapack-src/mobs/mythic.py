@@ -56,7 +56,9 @@ MOBS = {
                             drops=["honeycomb 1-2 0.4", "string 1 0.4", "exp 8"],
                             astral=[("gema_umbria_fragmentada", 0.08), ("esencia_elite", 0.06)],
                             skills=[],
-                            spawn=dict(chance=0.04, biomes=["minecraft:flower_forest", "minecraft:dark_forest", "minecraft:swamp",
+                            # 01/12 (dueno): 0,04 casi no salia (REPLACE solo cambia apariciones naturales y de dia
+                            # al aire libre casi no hay). 0,15 y despues 0,30 -> Reina 0,045.
+                            spawn=dict(chance=0.30, biomes=["minecraft:flower_forest", "minecraft:dark_forest", "minecraft:swamp",
                                                             "minecraft:mangrove_swamp"])),
     "astral_arana": dict(kind="hostil", type="ZOGLIN", hostile_ai=True, name="&5Arana Amatista", hp=26, damage=5, speed=0.3,
                          drops=["string 1-3 0.9", "spider_eye 1 0.5", "amethyst_shard 1-2 0.5", "exp 8"],
@@ -533,6 +535,10 @@ def mob_block(mid, d, model=None, elite=None):
                    '- command{c="minecraft:data modify entity <caster.uuid> Health set value 1.0E30f"} @self ~onSpawn']
     if mid in ("astral_mapache", "astral_pinguino"):
         sk += ['- command{c="execute as <caster.uuid> at @s run function astral:mob/roll"} @self ~onSpawn']
+    # 01/12 (dueno): Armored Grub y Espantapajaros salian sin tier ni vida (AST_MODEL pone astral.seen y el tick no lo toma).
+    # Comun: tier del mundo + chance de elite como cualquier mob. Reina: tier del jugador sin otra elite encima.
+    if mid in ("astral_abejorro", "astral_espantapajaros"):
+        sk += ['- command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/roll"} @self ~onSpawn']
     if mid in ("astral_mapache", "astral_pinguino"):
         # 25/11: el lobby tiene mob-spawning allow (vendedores), asi que los huevos de la gacha
         # funcionaban ahi y la montura no se podia usar (WorldGuard no deja montar). Se borra al
@@ -611,6 +617,9 @@ def mob_block(mid, d, model=None, elite=None):
                 sk.append(f"- skill{{s=AST_FASE_{base}_{n}_{tname}}} @self ~onTimer:{every} ?hastag{{tag=astral.fase{n}}} ?playerwithin{{d=24}}")
     if elite:
         sk += afijo_lineas(base, real)
+        if mid in ("astral_abejorro_elite", "astral_espantapajaros_elite"):
+            # 01/12: despues del afijo (setname pisaria el [T#] y la vida).
+            sk.append('- command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/mini"} @self ~onSpawn')
         for a in afijos_de(base):
             repetidas = mini_invoc(base) if (a == "invoc" and base in MINIS and d["kind"] == "jefe") else AFIJOS[a][2]
             for x in repetidas:
@@ -728,7 +737,7 @@ def metaskills():
                 f"  - model{{m={mid};s=1.35}} @self", "  - delay 2",
                 f"  - tint{{c={color}}} @self"]
     # Atributos junto al mismo modelo: los eventos spawn/load llaman esta skill.
-    from mobs.tamanos import skills as size_skills, SPECIAL
+    from mobs.tamanos import skills as size_skills, SPECIAL, preset_skills
     out += ['AST_MODEL_astral_golem_forja_mazmorra:', '  Skills:',
             '  - addtag{tag=astral.seen} @self', '  - model{m=astral_golem_forja;s=2.0} @self',
             'AST_MODEL_astral_chaman_bosque:', '  Skills:',
@@ -739,6 +748,11 @@ def metaskills():
         match=re.fullmatch(r'  - model\{m=([^;}]+)(?:;s=([^}]+))?\} @self',line)
         attrs = []
         if match and MOBS[match[1]]['kind'] != 'montura':
+            # 01/12: tamano final de AstralTamanos desde que aparece (ver tamanos.preset); asi no se desarma.
+            final = preset_skills(match[1], float(match[2] or 1), MOBS[match[1]]['type'], MUNDOS_SANTUARIO)
+            if final:
+                sized += ['  - ' + x for x in final]
+                continue
             attrs = ['  - '+x for x in size_skills(match[1],float(match[2] or 1),MOBS[match[1]]['type'])]
         # 27/11: BetterModel debe crear TODAS las piezas con la escala definitiva.
         # Cambiar scale despues de model{} deja piezas quietas con la transformacion
@@ -785,6 +799,8 @@ def spawns():
 # las apariciones normales del juego se cambia por la criatura astral, asi nunca hay mas mobs que el tope vanilla.
 # config-spawning.yml queda con Generator: NONE.
 ACCION_APARICION = "REPLACE"
+# Mundos donde AST_MODEL no pone escala (predicado astral:in_sanctuary de build.py).
+MUNDOS_SANTUARIO = ('santuario', 'santuario_interstellar', *__import__('instancias').copias('santuario_azeroth'))
 
 
 def spawn_entry(key, mob, s, chance):

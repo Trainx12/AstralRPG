@@ -63,8 +63,27 @@ items:
     - HIDE_ENCHANTS
     - HIDE_DYE
   'c4':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 23
+    amount: 1
+    display_name: '&6Informacion'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&#30241bTier I–X · Multiplicadores sobre la base:'
+    - '&#30241b1: vida ×25, daño ×22; 2: vida ×120, daño'
+    - '&#30241b×48; 3: vida ×575, daño ×120; 4: vida'
+    - '&#30241b×2750, daño ×440; 5: vida ×13125, daño'
+    - '&#30241b×1600; 6: vida ×62500, daño ×3760; 7: vida'
+    - '&#30241b×296875, daño ×7500; 8: vida ×1.40625e+06,'
+    - '&#30241bdaño ×14680; 9: vida ×6.64062e+06, daño'
+    - '&#30241b×29200; 10: vida ×3.125e+07, daño ×53200'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 24
     amount: 1
     display_name: '&#7fe0a0Esencia de Elite'
     item_model: 'astral:esencia_elite'
@@ -79,9 +98,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c5':
+  'c6':
     material: PAPER
-    slot: 24
+    slot: 25
     amount: 1
     display_name: '&#4a3360Fragmento Umbrio'
     item_model: 'astral:fragmento_umbrio'
