@@ -186,7 +186,9 @@ SECRETO_NOTA_PESOS = 'B'
 # Cifras finales (ya en la escala nueva, sin plata()). Antes eran 30k..1M la historia y 30k/75k/150k las
 # diarias: quedaron por debajo de lo que paga un jefe del mismo tier. Cada capitulo queda cerca del jefe
 # de mazmorra de su tier (Minas T2 = 300k, Tumba T3 = 800k, Cumbre T4 = 2M, Forja T5 = 5M).
-HISTORIA_PLATA = [50_000, 100_000, 200_000, 300_000, 500_000, 1_000_000, 2_500_000, 6_000_000, 10_000_000]
+# 01/12/2026 (dueno): recompensa de historia x5, porque la recompensa es bajisima.
+# Las diarias conservan su tabla independiente.
+HISTORIA_PLATA = [250_000, 500_000, 1_000_000, 1_500_000, 2_500_000, 5_000_000, 12_500_000, 30_000_000, 50_000_000]
 DIARIA_PLATA = [100_000, 250_000, 600_000]   # facil, media, dificil
 
 # ------------------------------------------------------------------ servicios
