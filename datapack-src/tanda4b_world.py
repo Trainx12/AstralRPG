@@ -50,12 +50,14 @@ def generate(files):
     m=deepcopy(plant()['astral_bosque_planta'])
     m['Options'].update(Despawn=True,Glowing=False)
     m['Skills']=[s for s in m['Skills'] if not s.startswith('glowbone{')]
-    m['Skills'][0]='skill{s=AST_PLANTA_SALVAJE_INICIO} @self ~onSpawn'
+    # Reemplazar el inicio por contenido: la primera skill es AST_MUERTE.
+    m['Skills']=['skill{s=AST_PLANTA_SALVAJE_INICIO} @self ~onSpawn'
+                 if s=='skill{s=AST_PLANTA_INICIO} @self ~onSpawn' else s for s in m['Skills']]
     m['Skills']+=['command{c="execute as <caster.uuid> at @s run function astral:tanda4b/planta/drop"} @self ~onDeath']
     from economia import plata as _x
     m['Drops']=[f'money {_x(15)} 1']
     sk={'AST_PLANTA_SALVAJE_INICIO':{'Skills':['addtag{tag=astral.wildplant} @self',
-        'command{c="execute as <caster.uuid> at @s run function astral:mob/roll"} @self',
+        'command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/roll"} @self',
         'skill{s=AST_PLANTA_MODELO} @self']}}
     for folder,value in [('mobs',{'astral_planta_salvaje':m}),('skills',sk)]:
         dest=ROOT/'build/mythicmobs'/folder/'tanda4b.yml'
