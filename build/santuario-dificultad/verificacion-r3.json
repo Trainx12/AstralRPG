@@ -1,0 +1,15 @@
+{
+  "checks": 34,
+  "failures": 0,
+  "paper": "26.1.2-74",
+  "mythicmobs": "5.13.0",
+  "solo-publico": false,
+  "jefesduros-publico": true,
+  "scope": [
+    "remote-yaml-patch",
+    "timer-240-legacy-sanctuary-and-mina-without-owner",
+    "timer-240-new-jump-with-owner",
+    "active-tag-all-11-main-bosses",
+    "forest-shaman-exception"
+  ]
+}

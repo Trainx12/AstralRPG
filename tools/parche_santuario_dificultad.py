@@ -20,14 +20,25 @@ def blocks(text):
 
 def patch(relative,text,replacements):
     data=yaml.safe_load(text)
+    if data is None: return text  # archivo solo con comentarios (ej. skills/bazar.yml del server)
     if not isinstance(data,dict): raise ValueError(f'YAML sin secciones: {relative}')
     original=blocks(text)
     if relative.startswith('skills/'):
         for key,value in replacements.items():
+            if key.startswith('AST_JEFE_DASH_BASE_'): continue  # cuerpo remoto conservado
             if key not in data: continue
             if data[key]==value: continue
             # Reemplazar solo los ataques de dash, no el modelo privado ni otras skills.
             text=text.replace(original[key],yaml.safe_dump({key:value},allow_unicode=True,sort_keys=False)+'\n',1)
+        # Agregar la embestida anterior sin perder efectos propios de la base remota.
+        for key,value in data.items():
+            if not key.startswith('AST_JEFE_DASH_') or key.startswith('AST_JEFE_DASH_BASE_'): continue
+            base=key.replace('AST_JEFE_DASH_', 'AST_JEFE_DASH_BASE_', 1)
+            if base in data or base not in replacements: continue
+            skills=value.get('Skills',[])
+            legacy=any('lunge{' in s for s in skills)
+            body={'Skills':skills} if legacy else replacements[base]
+            text+='\n'+yaml.safe_dump({base:body},allow_unicode=True,sort_keys=False)
         if relative=='skills/trainx.yml' and 'TRAINX_DASH_BASE' not in data:
             text+='\n'+yaml.safe_dump({'TRAINX_DASH_BASE':replacements['TRAINX_DASH_BASE']},allow_unicode=True,sort_keys=False)
         # El nombre Bukkit corregido se agrega sin retirar las variantes anteriores.
@@ -90,7 +101,8 @@ def main(source,dest):
         for f in (source/folder).glob('*.yml'):
             rel=f.relative_to(source).as_posix()
             old=f.read_text(encoding='utf8');new=patch(rel,old,replacements)
-            if old!=new: updates[rel]=(old,new)
+            # No entregar archivos cuyo unico cambio es el salto de linea final.
+            if old.rstrip('\r\n')!=new.rstrip('\r\n'): updates[rel]=(old,new)
     for rel,(old,new) in updates.items():
         out=dest/'subir'/rel;backup=dest/'respaldo'/rel
         if backup.exists() and backup.read_text(encoding='utf8')!=old: raise ValueError(f'Ya existe otro respaldo: {backup}')

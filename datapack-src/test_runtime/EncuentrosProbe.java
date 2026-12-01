@@ -72,6 +72,86 @@ public final class EncuentrosProbe extends JavaPlugin implements Listener {
         check(Math.abs(scale-1)<1e-5 && Math.abs(total-2)<1e-5,"tamano jefe="+index+" t="+time+" scale="+scale+" total="+total+" valid="+boss.isValid()+" age="+boss.getTicksLived());
     }
     long helpers(World w){return w.getLivingEntities().stream().filter(e->e.getScoreboardTags().contains("santuario.adds")).count();}
+    int jumps() throws Exception {
+        var f=encounters.getClass().getDeclaredField("saltos");f.setAccessible(true);return f.getInt(encounters);
+    }
+    void regressionDash() throws Exception {
+        var board=Bukkit.getScoreboardManager().getMainScoreboard();
+        for(String name:List.of("astral.solo","astral.wt","astral.jefesduros"))
+            if(board.getObjective(name)==null)board.registerNewObjective(name,"dummy");
+        board.getObjective("astral.solo").getScore("#pub").setScore(0);
+        board.getObjective("astral.jefesduros").getScore("#pub").setScore(1);
+        var sanctuary=world("world_minecraft_santuario_azeroth");var common=world("mina");
+        for(var w:List.of(sanctuary,common)) {
+            for(int x=230;x<=285;x++)for(int z=240;z<=275;z++)w.getBlockAt(x,63,z).setType(Material.GLASS);
+            for(int x=14;x<=18;x++)for(int z=14;z<=18;z++)w.getChunkAt(x,z).setForceLoaded(true);
+        }
+        var normal=fake("R3Normal",sanctuary);var owner=fake("ByTrainx",Bukkit.getWorlds().getFirst());
+        // PlayersInRing excluye invulnerables por defecto: usar supervivencia real con vida de ensayo.
+        for(var p:List.of(normal,owner)) {
+            p.setInvulnerable(false);p.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100000000);p.setHealth(100000000);
+        }
+        dashStage(0,sanctuary,common,normal,owner);
+    }
+    void dashStage(int stage,World sanctuary,World common,Player normal,Player owner) throws Exception {
+        if(stage==4){getLogger().info("R3 DONE");return;}
+        boolean hidden=stage>=2;var w=stage%2==0?sanctuary:common;
+        normal.teleport(new Location(w,266.5,64,256.5));
+        owner.teleport(hidden?normal.getLocation():new Location(Bukkit.getWorlds().getFirst(),0,100,0));
+        String id=stage%2==0?"astral_santuario_momia_eco":"astral_mina_guardian";
+        Location start=new Location(w,256.5,64,256.5);
+        var boss=(LivingEntity)MythicBukkit.inst().getAPIHelper().spawnMythicMob(id,start);
+        // Los otros ensayos congelan mobs en onSpawn. Para lunge necesitamos fisica real,
+        // pero sin persecucion de IA que pueda confundirse con una embestida.
+        boss.setAI(true);boss.setGravity(true);
+        if(boss instanceof Mob mob){mob.setAware(false);mob.setTarget(normal);}
+        final int before=jumps();final double[] max={0},speed={0};
+        Bukkit.getScheduler().runTaskLater(this,()->{
+            check(boss.getScoreboardTags().contains("astral.solo.activo")==hidden,"r3 activo="+hidden+" jefe="+id);
+            check(boss.getScoreboardTags().contains("astral.duro_ok"),"r3 jefesduros publico jefe="+id);
+        },120);
+        var monitor=new org.bukkit.scheduler.BukkitRunnable(){public void run(){if(boss.isValid()){
+            max[0]=Math.max(max[0],boss.getLocation().distance(start));speed[0]=Math.max(speed[0],boss.getVelocity().length());
+        }}};
+        monitor.runTaskTimer(this,1,1);
+        // Se ejecuta el timer REAL de 240 ticks, sin invocar salto ni la metaskill desde el test.
+        Bukkit.getScheduler().runTaskLater(this,()->{
+            try {
+                monitor.cancel();
+                check(max[0]>2,"r3 embestida timer real hidden="+hidden+" jefe="+id+" desplazamiento="+max[0]
+                    +" velocidad="+speed[0]+" base="+boss.getScoreboardTags().contains("r3.dash.base")+" AI="+boss.hasAI());
+                check(boss.getScoreboardTags().contains("r3.dash.base")!=hidden,"r3 cuerpo anterior exclusivo hidden="+hidden+" jefe="+id);
+                check(hidden?jumps()>before:jumps()==before,"r3 ruta "+(hidden?"salto nuevo":"dash anterior")+" jefe="+id);
+                if(hidden)check(boss.getLocation().distance(normal.getLocation())<.5,"r3 salto aterriza jefe="+id);
+                boss.remove();
+                if(stage==2) {
+                    checkAllActive(w);
+                    Bukkit.getScheduler().runTaskLater(this,()->{
+                        try{dashStage(stage+1,sanctuary,common,normal,owner);}
+                        catch(Exception ex){failures++;getLogger().severe("R2 EXCEPTION "+ex);}
+                    },20);
+                }else dashStage(stage+1,sanctuary,common,normal,owner);
+            }catch(Exception ex){failures++;getLogger().severe("R2 EXCEPTION "+ex);}
+        },290);
+    }
+    void checkAllActive(World w) throws Exception {
+        var ids=List.of("astral_santuario_coloso_musgoso_eco","astral_santuario_chaman_eco","astral_santuario_momia_eco",
+            "astral_santuario_yeti_eco","astral_santuario_golem_forja_eco","astral_santuario_trainx",
+            "astral_mina_guardian","astral_bosque_chaman","astral_tumba_momia","astral_cumbre_yeti","astral_forja_golem_forja");
+        for(String id:ids) {
+            var e=(LivingEntity)MythicBukkit.inst().getAPIHelper().spawnMythicMob(id,new Location(w,244.5,64,250.5));
+            Bukkit.getScheduler().runTaskLater(this,()->{
+                check(e.getScoreboardTags().contains("astral.solo.activo"),"r3 tag todos los jefes "+id);
+                if(id.equals("astral_bosque_chaman"))try {
+                    int count=jumps();Location original=e.getLocation();call("salto",new Class<?>[]{LivingEntity.class},e);
+                    var field=encounters.getClass().getDeclaredField("saltando");field.setAccessible(true);
+                    check(e.getLocation().equals(original) && jumps()==count && !((Set<?>)field.get(encounters)).contains(e.getUniqueId()),
+                        "r3 excepcion Chaman del Bosque");
+                }catch(Exception ex){failures++;getLogger().severe("R2 EXCEPTION "+ex);}
+                e.remove();
+            },5);
+        }
+    }
     int score(Entity e,String name){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(name);return o==null?0:o.getScore(e.getUniqueId().toString()).getScore();}
     void forja() throws Exception {
         for(int copy=0;copy<2;copy++) {
@@ -209,6 +289,7 @@ public final class EncuentrosProbe extends JavaPlugin implements Listener {
         try {
             switch(args[0]) {
                 case "setup" -> setup();
+                case "regressiondash" -> regressionDash();
                 case "balance" -> {
                     World a=worlds.getFirst(),b=worlds.get(1);Player owner=players.getFirst(),p2=players.get(1),p3=players.get(2);
                     var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");

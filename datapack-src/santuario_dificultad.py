@@ -51,8 +51,13 @@ def combat_skills(text):
     """Sustituye solo metaskills de salto; declara colision de proyectiles a jugadores."""
     data = yaml.safe_load(text)
     for key, value in list(data.items()):
-        if key.startswith('AST_JEFE_DASH_'):
-            value['Skills'] = ['command{c="astralencuentro salto <caster.uuid>"} @self']
+        if key.startswith('AST_JEFE_DASH_') and not key.startswith('AST_JEFE_DASH_BASE_'):
+            model = key.removeprefix('AST_JEFE_DASH_')
+            base = 'AST_JEFE_DASH_BASE_' + model
+            if base not in data:
+                data[base] = dict(Skills=list(value['Skills']))
+            value['Skills'] = ['command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}',
+                f'skill{{s={base}}} @PlayersInRing{{min=5;max=28;sort=RANDOM;limit=1}} ?!hastag{{tag=astral.solo.activo}} ?hastag{{tag=astral.duro_ok}}']
         if key == 'TRAINX_DASH':
             data['TRAINX_DASH_BASE'] = dict(Skills=[new for s in value['Skills'] for new in trainx_damage(s)])
             value['Skills'] = ['command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}',
@@ -78,10 +83,14 @@ def sanctuary_models():
     # El Santuario siempre uso el modelo x2 sin el ajuste tardio del Survival.
     models = dict(coloso_musgoso='astral_coloso_musgoso', chaman='astral_chaman', momia='astral_momia',
                   yeti='astral_yeti', golem_forja='astral_golem_forja')
+    # 01/12 (Claude): conservar el color de ancestral (tint) y la marca astral.seen que tenian AST_MODEL_*_ancestral.
+    tints = dict(chaman='7CFF6A', momia='FFD24A', yeti='9FE8FF', golem_forja='FF6A2A')
     return {'SAN_MODELO_' + k.upper(): dict(Skills=[
+        'addtag{tag=astral.seen} @self',
         'command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self',
         'command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self',
-        f'model{{m={m};s=2}} @self']) for k, m in models.items()}
+        f'model{{m={m};s=2}} @self',
+        *([ 'delay 2', f'tint{{c={tints[k]}}} @self'] if k in tints else [])]) for k, m in models.items()}
 
 
 def compile_plugin(jdk, server):
@@ -120,8 +129,6 @@ def deployment():
           ('build/santuario-dificultad/zz-AstralRPG-Encuentros.zip','world/datapacks/zz-AstralRPG-Encuentros.zip'),
           *[(f'build/santuario-dificultad/{name}.sk',f'plugins/Skript/scripts/{name}.sk') for name in
             ('astral_gameplay','astral_mazmorras_copias','astral_santuario_adds')],
-          *[(f'build/santuario-dificultad/menus/cofre_{key}.yml',f'plugins/DeluxeMenus/gui_menus/cofre_{key}.yml') for key in
-            ('bosque','mina','tumba','cumbre','forja','santuario')],
           ('.local/terceros/AstralRPG-privado/build/entregas/santuario-dificultad-01-12/models/astral_trainx.bbmodel',
            'plugins/BetterModel/models/astral_trainx.bbmodel')]
     table='\n'.join(f'| `{a}` | `{b}` |' for a,b in rows)
@@ -129,6 +136,10 @@ def deployment():
                    for p in [OUT/'AstralEncuentros.jar',ROOT/'build/tamanos/AstralTamanos.jar',OUT/'zz-AstralRPG-Encuentros.zip'] if p.exists())
     report=json.loads((OUT/'verificacion.json').read_text(encoding='utf8')) if (OUT/'verificacion.json').exists() else {}
     verification=f'Paper: {report.get("checks",0)} comprobaciones; fallos: {report.get("failures","sin bateria final certificada")}.'
+    r3_path=OUT/'verificacion-r3.json'
+    if r3_path.exists():
+        r3=json.loads(r3_path.read_text(encoding='utf8'))
+        verification+=f' Ronda 3 sobre YAML remotos parcheados: {r3["checks"]} comprobaciones; fallos: {r3["failures"]}.'
     return f'''# Santuario y dificultad — 01/12/2026
 
 Entrega generada por `datapack-src/santuario_dificultad.py`. Instalacion remota **pendiente**.
@@ -152,7 +163,8 @@ Oculto por encuentro/copia, habilitado solo si esta ByTrainx: balance solo/dos/t
 rayo 50, estrella 33). No cambia el Golem salvo el balance general del grupo. Embestida comun sin
 tope artificial de distancia, marca de posicion de 18 ticks, trayectoria calculada de 20 ticks y un
 impacto al aterrizar sobre los participantes de esa copia. Chaman del Bosque conserva su excepcion.
-Trainx conserva su dash anterior fuera del circuito oculto.
+Los jefes con embestida comun conservan su dash anterior fuera del circuito oculto si astral.duro_ok
+esta activo. Trainx conserva su alternativa anterior independiente de ese tag.
 
 | Grupo al inicio del encuentro | Vida jefe | Dano | Vida oleada |
 | --- | --- | --- | --- |
@@ -177,24 +189,41 @@ del servidor; no crear arboles duplicados. El JAR existente se coloca en update 
 No subir `build/AstralRPG-Items.zip`: tiene trabajo de otra tarea. El complemento de esta entrega
 cambia solamente funciones de oleadas; habilitarlo con prioridad superior al pack principal.
 Si ya hay complementos que reemplazan esas mismas funciones, revisar el orden antes de continuar.
+Los archivos `build/santuario-dificultad/menus/*.yml` quedan excluidos de esta entrega:
+Claude parchea solamente el lore de plata sobre los menus remotos, conservando todos sus item_model.
 
 ## MythicMobs privado: parche, nunca YAML completo del repo
 
 Descargar los YAML actuales de `plugins/MythicMobs/mobs` y `skills` a
-`.local/santuario-r2-remoto/MythicMobs/`. Ejecutar desde la raiz:
+`.local/santuario-r2-remoto-1796167717/MythicMobs/`. Ejecutar desde la raiz:
 
 ```text
-py tools/parche_santuario_dificultad.py --origen .local/santuario-r2-remoto/MythicMobs --salida .local/deploy-santuario-01-12
+py tools/parche_santuario_dificultad.py --origen .local/santuario-r2-remoto-1796167717/MythicMobs --salida .local/deploy-santuario-01-12-r3
 ```
 
-La herramienta imprime cada archivo exacto a subir: `.local/deploy-santuario-01-12/subir/<ruta>`
+La herramienta imprime cada archivo exacto a subir: `.local/deploy-santuario-01-12-r3/subir/<ruta>`
 va a `plugins/MythicMobs/<ruta>` y deja los originales en `respaldo/`.
 Modifica solo bloques de embestida, lineas de colision/dano, condiciones de mundo de AST_MODEL,
 los disparadores de ayudantes y las cinco referencias de modelo en mobs/santuario.yml.
 Conserva modelos privados, texturas, NPC y demas configuracion. Rechaza bases incompletas.
-Cambios previstos sobre la base publica anterior: mobs/astral.yml, cumbre.yml, forja.yml, fosa.yml,
-mazmorra.yml, santuario.yml y tumba.yml; skills/astral.yml, santuario_invocaciones.yml y trainx.yml;
-agrega skills/santuario_dificultad.yml. La lista impresa tras leer la base remota es la definitiva.
+Lista exacta r3, relativa a `.local/deploy-santuario-01-12-r3/subir/`; cada ruta conserva el mismo
+destino relativo dentro de `plugins/MythicMobs/`:
+
+```text
+mobs/astral.yml
+mobs/cumbre.yml
+mobs/forja.yml
+mobs/mazmorra.yml
+mobs/santuario.yml
+mobs/tumba.yml
+skills/astral.yml
+skills/santuario_invocaciones.yml
+skills/trainx.yml
+skills/santuario_dificultad.yml
+```
+
+Los ocho cuerpos AST_JEFE_DASH_BASE conservan las Skills remotas originales; veinte mobs mantienen
+AST_JEFE_DURO_CHECK. Se excluyen el YAML vacio de bazar y ExampleSkills.yml (solo cambiaba el salto final).
 No subir `skills-parche.yml`: es un insumo local del parche.
 
 ## FINAL privado y reinicio
@@ -248,6 +277,16 @@ MythicMobs 5.13.0, BetterModel 3.6.0, Skript 2.17.1). Regresiones: `py -m unitte
 test_santuario_dificultad test_santuario_invocaciones test_trainx_deseos test_mazmorras_copias`
 desde datapack-src. El banco usa pisos sinteticos propios, jugadores NMS simulados y mobs reales;
 no certifica recorrido, paredes, desniveles, animacion vista en cliente ni consola remota.
+Reproducir la regresion r3 (Python con PyYAML/Pillow y Java 25 disponibles):
+
+```text
+py tools/probar_santuario_dificultad_paper.py --java <java25.exe> --base .local/santuario-r2-paper-13/paper --work .local/santuario-r3-paper-nuevo --dash-patch .local/deploy-santuario-01-12-r3/subir --dash-source .local/santuario-r2-remoto-1796167717/MythicMobs
+```
+
+La prueba mantiene #pub astral.solo=0 y #pub astral.jefesduros=1. Observa el timer real de 240 ticks
+de Momia del Santuario y Coloso de Minas, primero sin ByTrainx (dash viejo) y luego con el dueno
+(salto nuevo). Aisla otros ataques en el banco para medir exclusivamente la embestida. Comprueba
+tambien astral.solo.activo en los once jefes principales y la excepcion del Chaman del Bosque.
 Forja: se congelan los enemigos para medir posiciones y se apartan tras cada muestra para
 liberar puntos; se comprueba tambien que sin jugadores no consuma cola y reintente al volver.
 Pendiente: prueba del dueno T5/T6 con su equipo real, revision visual en cliente, comparar YAML
@@ -316,13 +355,8 @@ def generate():
     from mobs.santuario_invocaciones import script as adds_script
     for path in (OUT/'astral_santuario_adds.sk',ROOT/'build/gameplay/astral_santuario_adds.sk'):
         path.write_text(adds_script(),encoding='utf8')
-    from cofre_mazmorra import cofre_menu
-    from mobs.mazmorra import MINA
-    from mobs.mazmorras_data import catalog
-    menus=OUT/'menus';menus.mkdir(exist_ok=True)
-    for d in [MINA]+catalog():
-        (menus / f'cofre_{d["key"]}.yml').write_text(yaml.safe_dump(cofre_menu(d),allow_unicode=True,sort_keys=False),encoding='utf8')
-    print(f'Entrega aislada: {len(delta)} entradas de datapack, seis menus, Skript y parches. {OUT}')
+    # Menus excluidos: el lore se parchea sobre los remotos conservando sus item_model.
+    print(f'Entrega aislada: {len(delta)} entradas de datapack, Skript y parches (sin menus). {OUT}')
 
 
 if __name__ == '__main__':

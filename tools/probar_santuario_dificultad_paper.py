@@ -16,7 +16,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'datapack-src'))
 
 
-def run(java,base,work,focused=False):
+def run(java,base,work,focused=False,dash_patch=None,dash_source=None):
     if not work.resolve().is_relative_to(ROOT/'.local') or work.exists(): raise ValueError('Elegir un banco nuevo dentro de .local')
     server=work/'paper';server.mkdir(parents=True)
     for name in ('libraries','versions','cache'):
@@ -69,6 +69,28 @@ def run(java,base,work,focused=False):
         for sub in ('mobs','skills'):
             src=ROOT/f'build/mythicmobs/{sub}/{name}.yml'
             if src.exists(): shutil.copy2(src,plugins/f'MythicMobs/{sub}/{name}.yml')
+    if dash_patch:
+        if not dash_source: raise ValueError('--dash-source es obligatorio con --dash-patch')
+        # Probar exactamente los YAML privados remotos y el parche r3, solo en el banco.
+        for src in (dash_source,dash_patch):
+            for sub in ('mobs','skills'):
+                for f in (src/sub).glob('*.yml'): shutil.copy2(f,plugins/'MythicMobs'/sub/f.name)
+        # Aislar la embestida: conservar su timer y DURO_CHECK, sin otros ataques/movimientos.
+        for f in (plugins/'MythicMobs/mobs').glob('*.yml'):
+            data=yaml.safe_load(f.read_text(encoding='utf8'))
+            if not isinstance(data,dict): continue
+            for value in data.values():
+                if not isinstance(value,dict): continue
+                value['Skills']=[s for s in value.get('Skills',[]) if '~onTimer:' not in s
+                    or 'AST_JEFE_DASH_' in s or 'AST_JEFE_DURO_CHECK' in s]
+            f.write_text(yaml.safe_dump(data,allow_unicode=True,sort_keys=False),encoding='utf8')
+        # Marca de observacion del cuerpo anterior; no cambia condiciones, velocidad ni dano.
+        f=plugins/'MythicMobs/skills/astral.yml'
+        data=yaml.safe_load(f.read_text(encoding='utf8'))
+        for key,value in data.items():
+            if key.startswith('AST_JEFE_DASH_BASE_'):
+                value['Skills'].insert(0,'addtag{tag=r3.dash.base} @self')
+        f.write_text(yaml.safe_dump(data,allow_unicode=True,sort_keys=False),encoding='utf8')
     scripts=plugins/'Skript/scripts';scripts.mkdir(parents=True)
     from gameplay import vida
     # Ruta real de dano y defensa, sin funciones de otros plugins no instalados en este banco.
@@ -115,7 +137,15 @@ def run(java,base,work,focused=False):
                 time.sleep(1)
             else: raise TimeoutError(str(log))
             cmd('mm reload');time.sleep(4)
-            if focused:
+            if dash_patch:
+                cmd('encuentrosprobe regressiondash')
+                for _ in range(150):
+                    content=log.read_text(encoding='utf8',errors='replace')
+                    if 'R3 DONE' in content or 'R2 EXCEPTION' in content: break
+                    time.sleep(1)
+                else: raise TimeoutError('No termino la prueba de embestida: '+str(log))
+                cmd('encuentrosprobe result');time.sleep(2)
+            elif focused:
                 cmd('encuentrosprobe forja');time.sleep(16)
                 cmd('encuentrosprobe result');time.sleep(2)
             else:
@@ -126,7 +156,17 @@ def run(java,base,work,focused=False):
     print('\n'.join(l for l in content.splitlines() if 'R2 ' in l or '[Skript]' in l and ('error' in l.lower() or 'Line ' in l)))
     if 'R2 RESULT failures=0' not in content or 'R2 FAIL' in content or 'R2 EXCEPTION' in content: raise AssertionError(str(log))
     if 'All scripts loaded without errors.' not in content:raise AssertionError('Skript no cargo limpio: '+str(log))
-    if focused:return
+    if focused or dash_patch:
+        if dash_patch:
+            from santuario_dificultad import OUT,deployment
+            checks=int(re.search(r'R2 RESULT failures=0 checks=(\d+)',content)[1])
+            (OUT/'verificacion-r3.json').write_text(json.dumps({'checks':checks,'failures':0,
+                'paper':'26.1.2-74','mythicmobs':'5.13.0','solo-publico':False,'jefesduros-publico':True,
+                'scope':['remote-yaml-patch','timer-240-legacy-sanctuary-and-mina-without-owner',
+                         'timer-240-new-jump-with-owner','active-tag-all-11-main-bosses','forest-shaman-exception']},indent=2)+'\n',encoding='utf8')
+            (ROOT/'build/deploy/santuario-dificultad-01-12.md').write_text(deployment(),encoding='utf8')
+        print('Log privado:',log)
+        return
     from santuario_dificultad import OUT,deployment
     checks=int(re.search(r'R2 RESULT failures=0 checks=(\d+)',content)[1])
     (OUT/'verificacion.json').write_text(json.dumps({'checks':checks,'failures':0,
@@ -157,4 +197,6 @@ if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     for key in ('java','base','work'):ap.add_argument('--'+key,type=Path,required=True)
     ap.add_argument('--focused-forja',action='store_true')
-    a=ap.parse_args();run(a.java.resolve(),a.base.resolve(),a.work.resolve(),a.focused_forja)
+    ap.add_argument('--dash-patch',type=Path)
+    ap.add_argument('--dash-source',type=Path)
+    a=ap.parse_args();run(a.java.resolve(),a.base.resolve(),a.work.resolve(),a.focused_forja,a.dash_patch,a.dash_source)

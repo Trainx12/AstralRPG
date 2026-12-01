@@ -233,6 +233,9 @@ def metaskills():
         if t['slam']:
             color = COLOR_JEFE.get(model, "#ffffff").lstrip("#")
             out += [f'AST_JEFE_DASH_{model}:', '  Cooldown: 10', '  Skills:',
+                    '  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}',
+                    f'  - skill{{s=AST_JEFE_DASH_BASE_{model}}} @PlayersInRing{{min={DASH_MIN};max={DASH_MAX};sort=RANDOM;limit=1}} ?!hastag{{tag=astral.solo.activo}} ?hastag{{tag={TAG_DURO}}}',
+                    '', f'AST_JEFE_DASH_BASE_{model}:', '  Skills:',
                     '  - sound{s=entity.ravager.roar;v=2;p=1.3} @self',
                     f'  - sound{{s={t["snd"]};v=1.8;p=0.6}} @self',
                     f'  - particles{{p={p};amount=40;hS=1.2;vS=1.5;y=1;speed=0.08}} @self',

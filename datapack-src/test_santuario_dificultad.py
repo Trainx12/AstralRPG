@@ -14,6 +14,32 @@ patcher=importlib.util.module_from_spec(spec);spec.loader.exec_module(patcher)
 
 
 class EntregaTests(unittest.TestCase):
+    def test_closed_encounter_keeps_dash_for_every_slam_model(self):
+        from mobs.jefes_combate import TEMAS, metaskills, dash
+        data=yaml.safe_load(metaskills())
+        self.assertEqual(yaml.safe_load(combat_skills(metaskills())),data)
+        for model,theme in TEMAS.items():
+            if not theme['slam']: continue
+            with self.subTest(model=model):
+                key='AST_JEFE_DASH_'+model; base='AST_JEFE_DASH_BASE_'+model
+                skills=data[key]['Skills']
+                self.assertIn('?hastag{tag=astral.solo.activo}',skills[0])
+                self.assertIn('skill{s='+base+'} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}',skills[1])
+                self.assertIn('?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}',skills[1])
+                self.assertIn('lunge{velocity=3.2;velocityY=0.35} @target',data[base]['Skills'])
+                self.assertIn('basedamage{multiplier=1.6} @PlayersInRadius{r=5}',data[base]['Skills'])
+                self.assertIn('throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}',data[base]['Skills'])
+                self.assertTrue(any('AST_JEFE_DURO_CHECK' in s for s in dash(model)))
+
+    def test_patch_keeps_exact_remote_dash_body_and_empty_yaml(self):
+        from mobs.jefes_combate import metaskills
+        replacements={k:v for k,v in yaml.safe_load(metaskills()).items() if k.startswith('AST_JEFE_DASH_')}
+        raw='AST_JEFE_DASH_astral_momia:\n  Cooldown: 10\n  Skills:\n  - lunge{velocity=3.2;velocityY=0.35} @target\n  - sound{s=privado.propio} @self\n'
+        new=patcher.patch('skills/astral.yml',raw,replacements)
+        self.assertEqual(yaml.safe_load(new)['AST_JEFE_DASH_BASE_astral_momia']['Skills'],yaml.safe_load(raw)['AST_JEFE_DASH_astral_momia']['Skills'])
+        self.assertEqual(patcher.patch('skills/astral.yml',new,replacements),new)
+        self.assertEqual(patcher.patch('skills/bazar.yml','# solo comentario\n',replacements),'# solo comentario\n')
+
     def test_patch_preserves_private_models_and_unrelated_blocks(self):
         raw='''# privado de prueba, sin arte
 AST_MODEL_propio:
@@ -80,10 +106,17 @@ TRAINX_MODELO:
 
     def test_explicit_sanctuary_model_not_survival_preset(self):
         models=sanctuary_models()
+        tints={'CHAMAN':'7CFF6A','MOMIA':'FFD24A','YETI':'9FE8FF','GOLEM_FORJA':'FF6A2A'}
         for name,data in models.items():
+            self.assertEqual(data['Skills'][0],'addtag{tag=astral.seen} @self')
             self.assertIn('minecraft:scale base set 1',str(data))
             self.assertIn(';s=2}',str(data))
             self.assertNotIn('predicate',str(data))
+            kind=name.removeprefix('SAN_MODELO_')
+            if kind in tints:
+                self.assertEqual(data['Skills'][-2:],['delay 2',f'tint{{c={tints[kind]}}} @self'])
+            else:
+                self.assertNotIn('tint{',str(data))
 
 
 if __name__=='__main__': unittest.main()

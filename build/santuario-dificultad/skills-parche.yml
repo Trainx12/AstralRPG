@@ -1,35 +1,195 @@
 AST_JEFE_DASH_astral_momia:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_momia:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.husk.ambient;v=1.8;p=0.6} @self
+  - particles{p=cloud;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=cloud;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=cloud;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    f2d27a 5 arena"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_yeti:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_yeti:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.ravager.roar;v=1.8;p=0.6} @self
+  - particles{p=snowflake;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=snowflake;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=snowflake;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    bfefff 5 hielo"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_golem_forja:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_golem_forja:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.blaze.shoot;v=1.8;p=0.6} @self
+  - particles{p=flame;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=flame;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=flame;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    ff6a1a 5 fuego"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_cangrejo:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_cangrejo:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.guardian.attack;v=1.8;p=0.6} @self
+  - particles{p=bubble_pop;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    3fd0ff 5 agua"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_chaman:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_chaman:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.evoker.prepare_attack;v=1.8;p=0.6} @self
+  - particles{p=happy_villager;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=happy_villager;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=happy_villager;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    7cff5a 5 veneno"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_coloso_musgoso:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_coloso_musgoso} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_coloso_musgoso:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.iron_golem.attack;v=1.8;p=0.6} @self
+  - particles{p=spore_blossom_air;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=spore_blossom_air;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=spore_blossom_air;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    5fe05a 5 naturaleza"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_mina_capataz:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_mina_capataz} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_mina_capataz:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.drowned.shoot;v=1.8;p=0.6} @self
+  - particles{p=bubble_pop;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    4fe0c8 5 agua"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 AST_JEFE_DASH_astral_mina_golem:
   Cooldown: 10
   Skills:
-  - command{c="astralencuentro salto <caster.uuid>"} @self
+  - command{c="astralencuentro salto <caster.uuid>"} @self ?hastag{tag=astral.solo.activo}
+  - skill{s=AST_JEFE_DASH_BASE_astral_mina_golem} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1}
+    ?!hastag{tag=astral.solo.activo} ?hastag{tag=astral.duro_ok}
+AST_JEFE_DASH_BASE_astral_mina_golem:
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.iron_golem.attack;v=1.8;p=0.6} @self
+  - particles{p=crit;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=crit;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=crit;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z>
+    c8c8c8 5 piedra"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 TRAINX_DASH:
   Cooldown: 8
   Skills:
