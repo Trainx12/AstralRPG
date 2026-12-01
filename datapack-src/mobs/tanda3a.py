@@ -64,7 +64,7 @@ def grounded(points, world='bosque'):
 def plant_skills():
     init=['addtag{tag=ad.bosque.sala1} @self','addtag{tag=ad.bosque.sala1.wave} @self',
           'addtag{tag=ad.vanilla} @self',
-          'command{c="execute as <caster.uuid> at @s run function astral:mob/roll"} @self',
+          'command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] at @s run function astral:mob/roll"} @self',
           'skill{s=AST_PLANTA_MODELO} @self']
     # No reroll al cargar un chunk: conserva tier, vida y pertenencia a la sala.
     data={'AST_PLANTA_INICIO':{'Skills':init},
