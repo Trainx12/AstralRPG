@@ -49,6 +49,10 @@ astral_mina_guardian:
   - skill{s=AST_JEFE_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_coloso_musgoso} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_coloso_musgoso} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=40}
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0
   - command{c="execute at <caster.uuid> run loot spawn ~ ~0.5 ~ loot astral:item/chispa_astral"} @self ~onDeath 1.0

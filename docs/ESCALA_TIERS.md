@@ -170,3 +170,24 @@ Todo sale de `escala.py` y `items_t6_10.py`. Entrega: `build/deploy/tiers6-10.md
 - **Armas T6-T10:** se ven como el arma T5 de su familia hasta que el dueño elija modelos (`ARMA_MODELO`).
 - **Huecos sin modelo:** Berserker T6 y Arquero T8/T9 se ven como el T5 de su clase (`VISUAL` en `items_t6_10.py`).
 - `spigot.yml` necesita `maxHealth.max` y `attackDamage.max` en `1.0E12`.
+
+## Jefes duros (30/11/2026, OCULTO: solo ByTrainx hasta `/jefesduros publico`)
+
+Pedido del dueño (Mago T5 pasó la Forja solo; la Varita curaba más de lo que pegaban los jefes).
+Referencia: jugador de su tier con el set completo (T5: 8.000 de vida, 500 de defensa).
+
+- `DANO_GOLPE_JEFE_DURO`: T4 700 → 900, T5 1.000 → 2.200 (T1-T3 ya pegaban ~24% por golpe). Golem de la Forja:
+  ~7,5% → ~16% por golpe a un T5 (~20% a un Mago). Sube también el Santuario. Trainx y el Capitán llevan `astral.mt5`
+  (usan `DANO_MOB`) y no cambian. Jefes del Survival: matan en 6 golpes en vez de 8.
+- Embestida (`AST_JEFE_DASH_<modelo>`, `jefes_combate.py`): cada 12 s, aviso de ~1 s y lunge a un jugador a 5-28
+  bloques; pega 1,6 golpes en radio 5. No el Chamán del Bosque (río). Etiqueta `astral.duro_ok` (`AST_JEFE_DURO_CHECK`).
+- Forja: hasta 12 vivos, aparecen a 6-16 bloques de un jugador, lluvia de magma (`AST_FORJA_ERUPCION`) cada 6 s sobre
+  2 jugadores (4 s con el Golem bajo 25%), el Golem llama 4 esqueletos wither cada 25 s si quedan 2 o menos.
+- Varita de Curación: 20% del maná máximo (mínimo 60), `%auraskills_mana_max_int%` por `asw_datos`.
+- AstralJefesInmunes 1.2.0: apaga el fuego de los jefes cada 2 ticks y tras cada golpe (público, es un arreglo).
+- Abrir a todos: `/jefesduros publico` (pone `#pub astral.jefesduros 1`). Volver: `/jefesduros privado`.
+- **Arreglo (30/11, medido en Paper con un jugador de prueba):** el daño de las skills de MythicMobs (disparo, golpe al
+  piso, meteoro, embestida, magma) NUNCA se multiplicaba por el tier: MythicMobs vuelve a poner su daño después del
+  `on damage` de Skript (520 calculado → 9,7 aplicado). Ahora un handler en `monitor` repone lo calculado
+  (`{-astral.dmgx::uuid}`), con los jefes duros. Golem del Survival T5 contra Mago T5: disparo ~13%, golpe al piso
+  ~20%; en la Forja (×1,76) ~23% y ~35%.

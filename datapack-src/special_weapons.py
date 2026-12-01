@@ -19,7 +19,7 @@ WEAPONS = {
 }
 
 # Números de las habilidades actuales, separados de su presentación.
-from escala import FACTOR_ARMA, TIER_ESPECIAL, fmt, MANA_ESPECIAL, CD_DANZA, MANA_HECHIZO, CURACION
+from escala import FACTOR_ARMA, TIER_ESPECIAL, fmt, MANA_ESPECIAL, CD_DANZA, MANA_HECHIZO, CURACION, CURACION_MANA_PCT
 from balance_equipo import SPECIAL_TIERS
 from escala import DANO, HECHIZO
 from items import AXES, STAFFS
@@ -43,7 +43,7 @@ ABILITIES = {
     'varita_curacion': [dict(name='Curación', trigger='CLIC DERECHO', mana=MANA_ESPECIAL['curacion'], cooldown=1,
         description=[f"Cura el {CURACION['pct']}% de tu vida máxima por segundo",
                      f"durante {CURACION['segundos']} s, a vos y a los jugadores a {CURACION['radio']} bloques."],
-        notes=['Las curaciones de varita no se acumulan. Usable en el lobby.'])],
+        notes=[f'Cuesta el {CURACION_MANA_PCT}% de tu maná máximo (mínimo {MANA_ESPECIAL["curacion"]}).', 'Las curaciones de varita no se acumulan. Usable en el lobby.'])],
     'varita_estallido': [dict(name='Estallido', trigger='AL GOLPEAR', mana=MANA_ESPECIAL['estallido'],
         description=[f'Explosión de {fmt(WEAPONS['varita_estallido']['damage_total'])} de daño en radio 2.']),
         dict(name='Proyectil Explosivo', trigger='CLIC DERECHO', mana=MANA_ESPECIAL['estallido'], cooldown=1,
@@ -95,7 +95,7 @@ def script_options(text, requirements):
     values={'cd_agua':__import__('balance_equipo').AGUA_CD/20, 'dano_danza':WEAPONS['espada_sombras']['damage_total'], 'dano_estallido':WEAPONS['varita_estallido']['damage_total'], 'mana_destello':MANA_ESPECIAL['destello'],'mana_danza':MANA_ESPECIAL['danza'],'cd_danza':CD_DANZA,
             'mana_sismo':MANA_ESPECIAL['sismo'],'mana_estallido':MANA_ESPECIAL['estallido'],
             'mana_curacion':MANA_ESPECIAL['curacion'],'cura_pct':CURACION['pct'],
-            'cura_segundos':CURACION['segundos'],'cura_radio':CURACION['radio'],
+            'cura_segundos':CURACION['segundos'],'cura_radio':CURACION['radio'],'cura_mana_pct':CURACION_MANA_PCT,
             **{f'mana_baston_{t}':v for t,v in MANA_HECHIZO.items()}}
     values.update({f'req_baston_{t}': requirements[f'baston_{t}']['auraskills:sorcery'] for t in range(1, 11)})
     text = text.replace('    __REQUISITOS_OPCIONES__', '\n'.join(

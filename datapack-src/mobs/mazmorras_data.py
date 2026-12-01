@@ -83,7 +83,7 @@ def coloso_santuario():
         out.append(line)
     block = "\n".join(out) + "\n"
     # Golpe al piso y disparo con los colores del Coloso, no los del Cangrejo (jefes_combate.py).
-    for skill in ("AST_JEFE_SLAM_", "AST_JEFE_DISPARO_", "AST_JEFE_METEORO_", "AST_JEFE_MAGO_", "AST_JEFE_MAGO_METEORO_"):
+    for skill in ("AST_JEFE_SLAM_", "AST_JEFE_DISPARO_", "AST_JEFE_METEORO_", "AST_JEFE_MAGO_", "AST_JEFE_MAGO_METEORO_", "AST_JEFE_DASH_"):
         block = block.replace(skill + "astral_cangrejo", skill + "astral_coloso_musgoso")
     extra = ["  - skill{s=MINA_ONDA_GUARDIAN} @self ~onTimer:160",
              "  - skill{s=MINA_GUARDIAN_F2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=mina.f2}",
@@ -138,7 +138,9 @@ def variant(key, source, ancestral=False, boss=False):
     if key == "bosque" and boss:
         # 13/11: el altar tiene un rio enfrente. Sin salto (lo tiraba en medio del agua).
         # 26/11: sin Paso helado (pedido del dueno): ya no lleva botas frost_walker ni congela el agua.
-        block = "".join(l for l in block.splitlines(keepends=True) if "AST_JEFE_SALTO" not in l)
+        # 30/11: tampoco embestida (la lanzaria al rio igual que el salto).
+        block = "".join(l for l in block.splitlines(keepends=True) if "AST_JEFE_SALTO" not in l and "AST_JEFE_DASH_" not in l
+                        and "AST_JEFE_DURO_CHECK" not in l)
     if key == "tumba" and boss:
         # Only this summoned boss can acknowledge victory to its own controller.
         # Se avisa al control de la sala del jefe con un comando vanilla: los targeters de

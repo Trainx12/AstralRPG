@@ -14,6 +14,7 @@ options:
     cura_pct: 5
     cura_segundos: 5
     cura_radio: 7
+    cura_mana_pct: 20
     mana_baston_1: 30
     mana_baston_2: 50
     mana_baston_3: 90
@@ -100,10 +101,12 @@ command /asw_mana <player> <number>:
         set {-asw.mana::%uuid of arg-1%} to arg-2
 
 # Respuesta atomica: si un placeholder no es numerico, Skript rechaza toda la respuesta.
-command /asw_datos <player> <number> <number> <number> <number>:
+command /asw_datos <player> <number> <number> <number> <number> [<number>]:
     executable by: console
     trigger:
         set {-asw.mana::%uuid of arg-1%} to arg-2
+        # 30/11: mana maximo (Varita de Curacion cobra un % de el).
+        set {-asw.manamax::%uuid of arg-1%} to arg-6
         set {-asw.skill::%uuid of arg-1%::sorcery} to arg-3
         set {-asw.skill::%uuid of arg-1%::fighting} to arg-4
         set {-asw.skill::%uuid of arg-1%::archery} to arg-5
@@ -111,7 +114,8 @@ command /asw_datos <player> <number> <number> <number> <number>:
 function asw_request(p: player):
     delete {-asw.mana::%uuid of {_p}%}
     delete {-asw.skill::%uuid of {_p}%::*}
-    execute console command "dm execute %name of {_p}% [console] asw_datos %name of {_p}% %%auraskills_mana_int%% %%auraskills_sorcery%% %%auraskills_fighting%% %%auraskills_archery%%"
+    delete {-asw.manamax::%uuid of {_p}%}
+    execute console command "dm execute %name of {_p}% [console] asw_datos %name of {_p}% %%auraskills_mana_int%% %%auraskills_sorcery%% %%auraskills_fighting%% %%auraskills_archery%% %%auraskills_mana_max_int%%"
 
 function asw_level(p: player, skill: text, label: text, req: number) :: boolean:
     set {_level} to {-asw.skill::%uuid of {_p}%::%{_skill}%}
@@ -348,7 +352,19 @@ function asw_heal(p: player):
     if {-asw.healcd::%{_id}%} is set:
         if difference between now and {-asw.healcd::%{_id}%} is less than 1 second:
             stop
-    if asw_pay({_p}, {@mana_curacion}) is false:
+    # 30/11 (dueno): cuesta {@cura_mana_pct}% del mana maximo (minimo {@mana_curacion}); antes un Mago se curaba sin parar.
+    # Oculto con los jefes duros: solo ByTrainx hasta /jefesduros publico.
+    set {_costo} to {@mana_curacion}
+    set {_duro} to false
+    if {astral.jefesduros.publico} is true:
+        set {_duro} to true
+    if name of {_p} is "ByTrainx":
+        set {_duro} to true
+    if {_duro} is true:
+        set {_max} to {-asw.manamax::%{_id}%}
+        if {_max} is set:
+            set {_costo} to max({@mana_curacion}, round({_max} * {@cura_mana_pct} / 100))
+    if asw_pay({_p}, {_costo}) is false:
         stop
     set {-asw.healcd::%{_id}%} to now
     play sound "entity.player.levelup" with volume 0.5 and pitch 1.8 at {_p}

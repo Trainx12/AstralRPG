@@ -777,6 +777,92 @@ function astral_dano_tier(e: entity) :: number:
         return 22.0
     return 0
 
+# 30/11 Jefes duros (oculto): solo ByTrainx hasta /jefesduros publico.
+function astral_jefes_duros(p: player) :: boolean:
+    if {astral.jefesduros.publico} is true:
+        return true
+    if name of {_p} is "ByTrainx":
+        return true
+    return false
+
+function astral_duro_factor(e: entity, w: world) :: number:
+    loop 10 times:
+        if {_e} has scoreboard tag "astral.jm%loop-number%":
+            return 1.3333
+    loop 10 times:
+        if scoreboard tags of {_e} contains "astral.mt%loop-number%":
+            return 1
+    set {_n} to name of {_w}
+    if {_n} is "cumbre" or "minecraft:cumbre" or "world_minecraft_cumbre":
+        return 1.2857
+    if {_n} is "forja" or "minecraft:forja" or "world_minecraft_forja":
+        return 2.2
+    if {_n} is "santuario" or "minecraft:santuario" or "world_minecraft_santuario":
+        return 2.2
+    if {_n} is "cumbre_hielo" or "minecraft:cumbre_hielo" or "world_minecraft_cumbre_hielo":
+        return 1.2857
+    if {_n} is "cumbre_hielo_2" or "minecraft:cumbre_hielo_2" or "world_minecraft_cumbre_hielo_2":
+        return 1.2857
+    if {_n} is "cumbre_hielo_3" or "minecraft:cumbre_hielo_3" or "world_minecraft_cumbre_hielo_3":
+        return 1.2857
+    if {_n} is "cumbre_hielo_4" or "minecraft:cumbre_hielo_4" or "world_minecraft_cumbre_hielo_4":
+        return 1.2857
+    if {_n} is "cumbre_hielo_5" or "minecraft:cumbre_hielo_5" or "world_minecraft_cumbre_hielo_5":
+        return 1.2857
+    if {_n} is "cumbre_hielo_6" or "minecraft:cumbre_hielo_6" or "world_minecraft_cumbre_hielo_6":
+        return 1.2857
+    if {_n} is "forja_volcano" or "minecraft:forja_volcano" or "world_minecraft_forja_volcano":
+        return 2.2
+    if {_n} is "forja_volcano_2" or "minecraft:forja_volcano_2" or "world_minecraft_forja_volcano_2":
+        return 2.2
+    if {_n} is "forja_volcano_3" or "minecraft:forja_volcano_3" or "world_minecraft_forja_volcano_3":
+        return 2.2
+    if {_n} is "forja_volcano_4" or "minecraft:forja_volcano_4" or "world_minecraft_forja_volcano_4":
+        return 2.2
+    if {_n} is "forja_volcano_5" or "minecraft:forja_volcano_5" or "world_minecraft_forja_volcano_5":
+        return 2.2
+    if {_n} is "forja_volcano_6" or "minecraft:forja_volcano_6" or "world_minecraft_forja_volcano_6":
+        return 2.2
+    if {_n} is "santuario_interstellar" or "minecraft:santuario_interstellar" or "world_minecraft_santuario_interstellar":
+        return 2.2
+    if {_n} is "santuario_azeroth" or "minecraft:santuario_azeroth" or "world_minecraft_santuario_azeroth":
+        return 2.2
+    if {_n} is "santuario_azeroth_2" or "minecraft:santuario_azeroth_2" or "world_minecraft_santuario_azeroth_2":
+        return 2.2
+    if {_n} is "santuario_azeroth_3" or "minecraft:santuario_azeroth_3" or "world_minecraft_santuario_azeroth_3":
+        return 2.2
+    if {_n} is "santuario_azeroth_4" or "minecraft:santuario_azeroth_4" or "world_minecraft_santuario_azeroth_4":
+        return 2.2
+    if {_n} is "santuario_azeroth_5" or "minecraft:santuario_azeroth_5" or "world_minecraft_santuario_azeroth_5":
+        return 2.2
+    if {_n} is "santuario_azeroth_6" or "minecraft:santuario_azeroth_6" or "world_minecraft_santuario_azeroth_6":
+        return 2.2
+    if {_n} is "nave" or "minecraft:nave" or "world_minecraft_nave":
+        return 2.2
+    if {_n} is "nave_2" or "minecraft:nave_2" or "world_minecraft_nave_2":
+        return 2.2
+    if {_n} is "nave_3" or "minecraft:nave_3" or "world_minecraft_nave_3":
+        return 2.2
+    if {_n} is "world_minecraft_santuario_azeroth":
+        return 2.2
+    return 1
+
+command /jefesduros [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is "publico":
+            set {astral.jefesduros.publico} to true
+            execute console command "scoreboard players set #pub astral.jefesduros 1"
+            send "&aJefes duros ABIERTOS a todos." to sender
+        else if arg-1 is "privado":
+            delete {astral.jefesduros.publico}
+            execute console command "scoreboard players set #pub astral.jefesduros 0"
+            send "&eJefes duros solo para ByTrainx." to sender
+        else if {astral.jefesduros.publico} is true:
+            send "&7/jefesduros publico | privado (ahora: publico)" to sender
+        else:
+            send "&7/jefesduros publico | privado (ahora: privado)" to sender
+
 function astral_dano_mundo(w: world) :: number:
     set {_n} to name of {_w}
     if {_n} is "bosque" or "minecraft:bosque" or "world_minecraft_bosque":
@@ -880,6 +966,7 @@ function astral_defensa(p: player) :: number:
     return {_d}
 
 on damage of player with priority high:
+    delete {-astral.dmgx::%uuid of victim%}
     set {_k} to (max health of victim) / 10
     if attacker is set:
         if attacker is not a player:
@@ -887,6 +974,9 @@ on damage of player with priority high:
             if {_m} is 0:
                 set {_m} to astral_dano_mundo(world of victim)
             if {_m} > 0:
+                if astral_jefes_duros(victim) is true:
+                    set {_m} to {_m} * astral_duro_factor(attacker, world of victim)
+                    set {_skill} to true
                 set {_k} to {_m}
         # Defensa (Hypixel): golpes, flechas, explosiones y PvP x 100 / (defensa + 100).
         set {_d} to astral_defensa(victim)
@@ -894,9 +984,22 @@ on damage of player with priority high:
             set damage to damage * {_k}
         if {_d} > 0:
             set damage to damage * 100 / ({_d} + 100)
+        if {_skill} is true:
+            set {-astral.dmgx::%uuid of victim%} to damage
         stop
     if {_k} > 1:
         set damage to damage * {_k}
+
+# 30/11 (dueno: "ni me hacian nada los ataques a distancia de ningun jefe"): MythicMobs (basedamage/damage de las
+# skills: disparo, golpe al piso, meteoro, embestida...) vuelve a poner SU dano despues de este handler, y quedaba
+# sin la escala del tier (medido en Paper: 520 calculado -> 9,7 aplicado). Al final (monitor) se repone lo calculado.
+# Con los jefes duros (solo ByTrainx hasta /jefesduros publico).
+on damage of player with priority monitor:
+    set {_x} to {-astral.dmgx::%uuid of victim%}
+    delete {-astral.dmgx::%uuid of victim%}
+    {_x} is set
+    if damage < {_x} / 2:
+        set damage to {_x}
 
 # Regeneracion natural, pociones y robo de vida: tambien en proporcion a la vida maxima.
 on heal of player:

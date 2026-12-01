@@ -119,6 +119,15 @@ JEFE_MUNDO_REF = 16
 JEFE_MUNDO_GOLPES = 8
 DANO_JEFE_MUNDO = {t: round(VIDA_SET[t] * (DEFENSA_SET[t] + 100) / 100 / JEFE_MUNDO_GOLPES / JEFE_MUNDO_REF, 3)
                    for t in VIDA_SET}
+# 30/11 (dueno, Mago T5): los jefes de T4/T5 casi no lastimaban (Golem de la Forja ~7,5% de un jugador T5 por golpe,
+# Momia/Chaman ~24% en su tier) y la Varita curaba mas de lo que pegaban. "Jefes duros": T4 900 y T5 2.200
+# (Golem ~16-20% por golpe/disparo a un T5) y jefes del Survival en JEFE_MUNDO_GOLPES_DURO golpes. Trainx y el
+# Capitan del Vacio llevan astral.mt5 (usan DANO_MOB) y no cambian. Oculto: solo ByTrainx hasta /jefesduros publico.
+DANO_GOLPE_JEFE_DURO = {**DANO_GOLPE_JEFE, 4: 900, 5: 2200}
+JEFE_MUNDO_GOLPES_DURO = 6
+FACTOR_JEFE_DURO = {t: round(DANO_GOLPE_JEFE_DURO[t] / DANO_GOLPE_JEFE[t], 4) for t in DANO_GOLPE_JEFE}
+FACTOR_JEFE_MUNDO_DURO = round(JEFE_MUNDO_GOLPES / JEFE_MUNDO_GOLPES_DURO, 4)
+JEFES_DUROS_PRUEBA = "ByTrainx"
 # Caidas, lava, ahogo, mobs sin tier y PvP: se multiplican por (vida maxima / 20), asi pegan lo mismo
 # en proporcion que en Minecraft normal. La regeneracion natural y las pociones tambien.
 # Los numeros ya son reales: lo que se ve es lo real.
@@ -160,6 +169,14 @@ OLEADA_TOPE_CUMBRE = 11
 OLEADA_TANDA_CUMBRE = 3
 CUMBRE_VELOCIDAD = 0
 CUMBRE_CERCA = (6, 16)   # los mobs de la plaza aparecen a 6-16 bloques de algun jugador si hay punto libre
+# 30/11 (dueno): Forja facil y con mucho espacio (Mago T5 la paso solo). Con jefes duros: hasta 12 vivos, aparecen
+# cerca de los jugadores, cae magma cada FORJA_ERUPCION_CADA ticks (FURIA con el jefe bajo 25%) y el Golem llama
+# esqueletos wither cada FORJA_REFUERZO_CADA ticks.
+OLEADA_TOPE_FORJA_DURO = 12
+FORJA_CERCA = (6, 16)
+FORJA_ERUPCION_CADA = 120
+FORJA_ERUPCION_FURIA = 80
+FORJA_REFUERZO_CADA = 500
 OLEADA_INTERVALO = 100  # ticks: cinco segundos
 LLEGADA_MOBS = 4
 EXTRA_JUGADOR_PCT = 40
@@ -190,6 +207,9 @@ HECHIZO = {t: round(DANO[t] * FACTOR_HECHIZO) for t in DANO}
 MANA_ESPECIAL = {"destello": 50, "danza": 0, "sismo": 100, "estallido": 30, "curacion": 60}
 # Varita de Curacion (Wand of Healing): % de la vida maxima por segundo, segundos y radio.
 CURACION = {"pct": 5, "segundos": 5, "radio": 7}
+# 30/11 (dueno): la Varita costaba 60 fijo y un Mago T5 (~1.500 de mana) se curaba sin parar. Cuesta el
+# CURACION_MANA_PCT % del mana MAXIMO (minimo MANA_ESPECIAL["curacion"]). Oculto con /jefesduros como lo demas.
+CURACION_MANA_PCT = 20
 CD_DANZA = 15
 
 # Colores del [T#] en el nombre de los mobs.

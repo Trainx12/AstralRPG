@@ -171,3 +171,9 @@ TANDA2_forja_AST_FASE_astral_golem_forja_3_empuje:
   Skills:
   - throw{velocity=6;velocityY=3} @PlayersInRadius{r=4}
   - particles{p=flame;amount=60;hS=2;vS=1} @self
+TANDA2_FORJA_REFUERZO:
+  Cooldown: 5
+  Skills:
+  - sound{s=entity.wither_skeleton.ambient;v=2;p=0.6} @self
+  - 'command{c="execute as <caster.uuid> at @s store result score #ws ad.i if entity @e[type=wither_skeleton,distance=..64]"} @self'
+  - 'command{c="execute as <caster.uuid> at @s if score #ws ad.i matches ..2 run function astral:tanda2/forja/sala3/companions"} @self'

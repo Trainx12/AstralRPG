@@ -51,6 +51,9 @@ public final class AstralJefesInmunes extends JavaPlugin implements Listener {
         leer();
         getServer().getPluginManager().registerEvents(this, this);
         Bukkit.getScheduler().runTaskTimer(this, this::limpiar, 40, 20);
+        // 30/11: hechizos/encantamientos que ponen fuego directo (sin EntityCombustEvent) dejaban al jefe ardiendo
+        // hasta 1 s en cada golpe: con un Mago pegando seguido se veia siempre prendido fuego.
+        Bukkit.getScheduler().runTaskTimer(this, this::apagar, 41, 2);
     }
 
     private void leer() {
@@ -134,7 +137,15 @@ public final class AstralJefesInmunes extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskLater(this, () -> { if (e.isValid()) descongelar(e); }, 2);
     }
 
+    private void apagar() {
+        for (UUID id : jefes) {
+            Entity ent = Bukkit.getEntity(id);
+            if (ent != null && ent.getFireTicks() > 0 && ent instanceof LivingEntity e && activo(e)) ent.setFireTicks(0);
+        }
+    }
+
     private void descongelar(LivingEntity e) {
+        if (e.getFireTicks() > 0) e.setFireTicks(0);
         if (e.getFreezeTicks() > 0) e.setFreezeTicks(0);
         for (PotionEffect p : e.getActivePotionEffects()) if (malo(p.getType())) e.removePotionEffect(p.getType());
     }

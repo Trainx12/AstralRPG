@@ -20,7 +20,7 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'jefes'
-VERSION = '1.1.0'
+VERSION = '1.2.0'  # 30/11: fuego apagado cada 2 ticks y tras cada golpe (el Golem de la Forja se veia ardiendo)
 STAMP = (2026, 11, 26, 0, 0, 0)
 ETIQUETAS = ['ad.boss.scaled', 'cav.jefe', 'nave.jefe', 'fosa.jefe']
 PROBADORES = ['ByTrainx']

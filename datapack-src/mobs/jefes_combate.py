@@ -47,6 +47,24 @@ METEORO_ESCALA = '2,2,2'
 DISPARO_VR = 1.0
 
 
+# 30/11 (dueno): EMBESTIDA de todos los jefes (como el dash de Trainx, que era lo que mas costaba). Cada DASH_CADA
+# ticks elige a un jugador entre DASH_MIN y DASH_MAX bloques: aviso (rugido + anillo en el piso donde esta) y despues
+# se lanza hacia el y pega DASH_X golpes en radio DASH_R. Oculto: solo con la etiqueta astral.duro_ok (ByTrainx cerca
+# o `/jefesduros publico`), que pone AST_JEFE_DURO_CHECK.
+DASH_CADA, DASH_MIN, DASH_MAX = 240, 5, 28
+DASH_X, DASH_R = 1.6, 5
+TAG_DURO = 'astral.duro_ok'
+# Forja (30/11): lluvia de magma sobre los jugadores (oleadas y jefe). damage{a} lo escala Skript por el tier del mundo.
+ERUPCION_DANO = 10
+ERUPCION_R = 3
+
+
+def duro_check():
+    """Lineas de Skills (sin '- ') que mantienen astral.duro_ok en el mob (jefes y controles de sala)."""
+    return ['skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn', 'skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad',
+            'skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100']
+
+
 def bala(t, escala=BALA_ESCALA):
     return f'bulletType=DISPLAY;bulletMaterial={t["bloque"]};bulletScale={escala}'
 IMPACTO_TICKS = round(SLAM_IMPACTO * 20)
@@ -87,7 +105,16 @@ def triggers(model):
             f'skill{{s=AST_JEFE_DISPARO_{model}}} @PlayersInRing{{min={DISPARO_MIN};max={DISPARO_MAX}}} ~onTimer:{DISPARO_CADA}',
             'settarget @NearestPlayer{r=40} ~onTimer:30',
             'skill{s=AST_JEFE_SALTO} @target ~onTimer:40',
-            *distancia(model)]
+            *distancia(model), *dash(model)]
+
+
+def dash(model):
+    """30/11: embestida comun (no Capitan ni Trainx: slam=0, tienen la suya)."""
+    if model not in TEMAS or not TEMAS[model]['slam']:
+        return []
+    return [*duro_check(),
+            f'skill{{s=AST_JEFE_DASH_{model}}} @PlayersInRing{{min={DASH_MIN};max={DASH_MAX};sort=RANDOM;limit=1}} '
+            f'~onTimer:{DASH_CADA} ?hastag{{tag={TAG_DURO}}}']
 
 
 def lejos(model):
@@ -116,6 +143,29 @@ def metaskills():
            'AST_JEFE_SALTO:', '  Cooldown: 7', '  TargetConditions:', '  - distance{d=>11} true', '  Skills:',
            '  - sound{s=entity.ravager.step;v=1.2;p=0.6} @self',
            '  - leap{velocity=130;noise=0}', '']
+    out += ['AST_JEFE_DURO_CHECK:', '  Skills:', f'  - removetag{{tag={TAG_DURO}}} @self',
+            f'''  - 'command{{c="execute as <caster.uuid> if score #pub astral.jefesduros matches 1 run tag @s add {TAG_DURO}"}} @self' ''',
+            f'''  - 'command{{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..160] run tag @s add {TAG_DURO}"}} @self' ''',
+            '',
+            # Forja: cae magma donde esta el jugador (el anillo marca el lugar; moverse lo esquiva).
+            'AST_FORJA_ERUPCION:', '  Cooldown: 3', '  Skills:',
+            '  - sound{s=entity.blaze.shoot;v=1.6;p=0.5} @target',
+            f'  - particlering{{p=lava;radius={ERUPCION_R};points=36;amount=1;y=0.2}} @targetlocation',
+            f'  - particlering{{p=flame;radius={ERUPCION_R};points=36;amount=1;y=0.3}} @targetlocation',
+            '  - projectile{type=METEOR;hfs=16;onTick=AST_FORJA_ERUPCION_TICK;onEnd=AST_FORJA_ERUPCION_FIN;v=10;i=1;hR=1;vR=1;'
+            'hp=false;mr=40;bulletType=DISPLAY;bulletMaterial=MAGMA_BLOCK;bulletScale=2,2,2}',
+            '',
+            'AST_FORJA_ERUPCION_TICK:', '  Skills:',
+            '  - particles{p=flame;amount=8;hS=0.7;vS=0.7;speed=0} @origin',
+            '  - particles{p=large_smoke;amount=2;hS=0.4;vS=0.4;speed=0} @origin', '',
+            'AST_FORJA_ERUPCION_FIN:', '  Skills:',
+            '  - sound{s=entity.generic.explode;v=1.2;p=0.8} @origin',
+            '  - sound{s=block.lava.extinguish;v=1.2;p=0.6} @origin',
+            f'  - particlering{{p=lava;radius={ERUPCION_R};points=32;amount=2;y=0.2}} @origin',
+            '  - particles{p=lava;amount=30;hS=1.2;vS=2;y=1;speed=0.1} @origin',
+            '  - particles{p=flame;amount=40;hS=0.8;vS=2.5;y=1.5;speed=0.04} @origin',
+            f'  - damage{{a={ERUPCION_DANO}}} @PlayersNearOrigin{{r={ERUPCION_R}}}',
+            f'  - throw{{velocity=2;velocityY=5}} @PlayersNearOrigin{{r={ERUPCION_R}}}', '']
     for model, t in TEMAS.items():
         p = t['p']
         anim = (lambda st: [f'  - state{{s={st}}} @self']) if t.get('modelo', True) else (lambda st: [])
@@ -181,6 +231,25 @@ def metaskills():
                 f'  - particles{{p={p};amount=30;hS=1.2;vS=0.4;speed=0.05}} @origin',
                 f'  - basedamage{{multiplier={METEORO_X}}} @PlayersNearOrigin{{r={METEORO_R}}}',
                 f'  - {t["extra"]} @PlayersNearOrigin{{r={METEORO_R}}}', '']
+        if t['slam']:
+            color = COLOR_JEFE.get(model, "#ffffff").lstrip("#")
+            out += [f'AST_JEFE_DASH_{model}:', '  Cooldown: 10', '  Skills:',
+                    '  - sound{s=entity.ravager.roar;v=2;p=1.3} @self',
+                    f'  - sound{{s={t["snd"]};v=1.8;p=0.6}} @self',
+                    f'  - particles{{p={p};amount=40;hS=1.2;vS=1.5;y=1;speed=0.08}} @self',
+                    # Aviso en el piso donde esta el jugador: dos anillos antes de lanzarse.
+                    f'  - particlering{{p={p};radius=2.5;points=32;amount=1;y=0.2}} @targetlocation',
+                    '  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation',
+                    '  - delay 12',
+                    f'  - particlering{{p={p};radius=2.5;points=32;amount=1;y=0.2}} @targetlocation',
+                    '  - delay 6',
+                    '  - lunge{velocity=3.2;velocityY=0.35} @target',
+                    '  - delay 10',
+                    '  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self',
+                    '  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self',
+                    f'  - command{{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> {color} {DASH_R} {ELEM_JEFE.get(model, "")}"}}',
+                    f'  - basedamage{{multiplier={DASH_X}}} @PlayersInRadius{{r={DASH_R}}}',
+                    f'  - throw{{velocity=4;velocityY=2}} @PlayersInRadius{{r={DASH_R}}}', '']
         # Proyectil extra solo para el que tiene baston en la mano.
         out += [f'AST_JEFE_MAGO_{model}:', '  Cooldown: 1', '  TargetConditions:', f'  - hastag{{tag={TAG_MAGO}}} true',
                 '  Skills:',

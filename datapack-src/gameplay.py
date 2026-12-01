@@ -274,7 +274,12 @@ REGEN_COMIDA = 0.2   # fraccion de la regeneracion natural por comida (1 = como 
 
 def vida():
     """Escala de vida (escala.py): mobs con tier pegan DANO_GOLPE; lo demas, en proporcion a la vida."""
-    from escala import DANO_MOB, DANO_JEFE, DANO_JEFE_MUNDO, TIER_MAZMORRA
+    from escala import (DANO_MOB, DANO_JEFE, DANO_JEFE_MUNDO, TIER_MAZMORRA, FACTOR_JEFE_DURO,
+                        FACTOR_JEFE_MUNDO_DURO, JEFES_DUROS_PRUEBA)
+    # 30/11 "jefes duros" (escala.py): factor extra para jefes de mazmorra T4/T5 (sin astral.mt#) y jefes del Survival.
+    duros = '\n'.join(f'    if {{_n}} is "{w}" or "minecraft:{w}" or "world_minecraft_{w}":\n        return {FACTOR_JEFE_DURO[t]}'
+                      for w, t in TIER_MAZMORRA.items() if FACTOR_JEFE_DURO[t] != 1)
+    duros += f'\n    if {{_n}} is "{SANCTUARY_BUKKIT_WORLD}":\n        return {FACTOR_JEFE_DURO[5]}'
     # Jefes del Survival (astral.jmN, 26/11): su propia escala por tier, antes que la de los mobs con tier.
     tiers = '\n'.join(f'    if {{_e}} has scoreboard tag "astral.jm{t}":\n        return {DANO_JEFE_MUNDO[t]}'
                       for t in range(10, 0, -1)) + '\n' + '\n'.join(f'    if scoreboard tags of {{_e}} contains "astral.mt{t}":\n        return {DANO_MOB[t]}'
@@ -293,6 +298,41 @@ function astral_dano_tier(e: entity) :: number:
 __TIERS__
     return 0
 
+# 30/11 Jefes duros (oculto): solo ByTrainx hasta /jefesduros publico.
+function astral_jefes_duros(p: player) :: boolean:
+    if {astral.jefesduros.publico} is true:
+        return true
+    if name of {_p} is "__DUROS_PRUEBA__":
+        return true
+    return false
+
+function astral_duro_factor(e: entity, w: world) :: number:
+    loop 10 times:
+        if {_e} has scoreboard tag "astral.jm%loop-number%":
+            return __DURO_MUNDO__
+    loop 10 times:
+        if scoreboard tags of {_e} contains "astral.mt%loop-number%":
+            return 1
+    set {_n} to name of {_w}
+__DUROS__
+    return 1
+
+command /jefesduros [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is "publico":
+            set {astral.jefesduros.publico} to true
+            execute console command "scoreboard players set #pub astral.jefesduros 1"
+            send "&aJefes duros ABIERTOS a todos." to sender
+        else if arg-1 is "privado":
+            delete {astral.jefesduros.publico}
+            execute console command "scoreboard players set #pub astral.jefesduros 0"
+            send "&eJefes duros solo para __DUROS_PRUEBA__." to sender
+        else if {astral.jefesduros.publico} is true:
+            send "&7/jefesduros publico | privado (ahora: publico)" to sender
+        else:
+            send "&7/jefesduros publico | privado (ahora: privado)" to sender
+
 function astral_dano_mundo(w: world) :: number:
     set {_n} to name of {_w}
 __MUNDOS__
@@ -309,6 +349,7 @@ function astral_defensa(p: player) :: number:
     return {_d}
 
 on damage of player with priority high:
+    delete {-astral.dmgx::%uuid of victim%}
     set {_k} to (max health of victim) / 10
     if attacker is set:
         if attacker is not a player:
@@ -316,6 +357,9 @@ on damage of player with priority high:
             if {_m} is 0:
                 set {_m} to astral_dano_mundo(world of victim)
             if {_m} > 0:
+                if astral_jefes_duros(victim) is true:
+                    set {_m} to {_m} * astral_duro_factor(attacker, world of victim)
+                    set {_skill} to true
                 set {_k} to {_m}
         # Defensa (Hypixel): golpes, flechas, explosiones y PvP x 100 / (defensa + 100).
         set {_d} to astral_defensa(victim)
@@ -323,9 +367,22 @@ on damage of player with priority high:
             set damage to damage * {_k}
         if {_d} > 0:
             set damage to damage * 100 / ({_d} + 100)
+        if {_skill} is true:
+            set {-astral.dmgx::%uuid of victim%} to damage
         stop
     if {_k} > 1:
         set damage to damage * {_k}
+
+# 30/11 (dueno: "ni me hacian nada los ataques a distancia de ningun jefe"): MythicMobs (basedamage/damage de las
+# skills: disparo, golpe al piso, meteoro, embestida...) vuelve a poner SU dano despues de este handler, y quedaba
+# sin la escala del tier (medido en Paper: 520 calculado -> 9,7 aplicado). Al final (monitor) se repone lo calculado.
+# Con los jefes duros (solo ByTrainx hasta /jefesduros publico).
+on damage of player with priority monitor:
+    set {_x} to {-astral.dmgx::%uuid of victim%}
+    delete {-astral.dmgx::%uuid of victim%}
+    {_x} is set
+    if damage < {_x} / 2:
+        set damage to {_x}
 
 # Regeneracion natural, pociones y robo de vida: tambien en proporcion a la vida maxima.
 on heal of player:
@@ -337,7 +394,7 @@ on heal of player:
         set {_k} to {_k} * __REGEN_COMIDA__
     if {_k} > 1:
         set heal amount to heal amount * {_k}
-'''.replace('__REGEN_COMIDA__', str(REGEN_COMIDA)).replace('__TIERS__', tiers).replace('__MUNDOS__', mundos)
+'''.replace('__REGEN_COMIDA__', str(REGEN_COMIDA)).replace('__TIERS__', tiers).replace('__MUNDOS__', mundos)        .replace('__DUROS__', duros).replace('__DURO_MUNDO__', str(FACTOR_JEFE_MUNDO_DURO)).replace('__DUROS_PRUEBA__', JEFES_DUROS_PRUEBA)
 
 
 def indicador():

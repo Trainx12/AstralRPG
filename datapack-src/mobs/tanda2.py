@@ -8,7 +8,8 @@ import math
 import re
 from copy import deepcopy
 from escala import (VIDA_JEFE, OLEADA_TOPE, OLEADA_TOPE_FORJA, OLEADA_TANDA, OLEADA_TOPE_CUMBRE, OLEADA_TANDA_CUMBRE, CUMBRE_VELOCIDAD, CUMBRE_CERCA,
-                    OLEADA_INTERVALO, LLEGADA_MOBS, EXTRA_JUGADOR_PCT)
+                    OLEADA_INTERVALO, LLEGADA_MOBS, EXTRA_JUGADOR_PCT, OLEADA_TOPE_FORJA_DURO, FORJA_CERCA,
+                    FORJA_ERUPCION_CADA, FORJA_ERUPCION_FURIA, FORJA_REFUERZO_CADA)
 
 # Punto unico para reemplazar esqueletos por las variantes de la tanda 3.
 ESQUELETOS = {'normal': 'SKELETON', 'hielo': 'STRAY', 'forja': 'WITHER_SKELETON'}
@@ -138,6 +139,13 @@ def transform(text,d,kind):
             sk=control['Skills']
             if key != 'forja':
                 sk.insert(0,f'foreach{{s=AST_ESQ_CONVIERTE_{key}_{room["id"]};sync=true}} @EntitiesInRadius{{r={room["r"]+32}}} ~onTimer:5 ?hastag{{tag={key}.on}}')
+            if key=='forja' and not room.get('boss_room'):
+                # 30/11 (dueno): Forja mas dificil "de otra forma": cae magma sobre los jugadores de la sala activa.
+                # Oculto como los jefes duros (astral.duro_ok: ByTrainx cerca o /jefesduros publico).
+                from mobs.jefes_combate import duro_check, TAG_DURO
+                sk[0:0]=[*duro_check(),
+                         f'skill{{s=AST_FORJA_ERUPCION}} @PlayersInRadius{{r={room["r"]};sort=RANDOM;limit=2}} ~onTimer:{FORJA_ERUPCION_CADA} '
+                         f'?hastag{{tag={key}.on}} ?hastag{{tag={TAG_DURO}}}']
             if key in ('bosque','mina','cumbre') and not room.get('boss_room'):
                 sk.insert(0,f'foreach{{s=AST_GOLEM_CONVIERTE_{key}_{room["id"]};sync=true}} @EntitiesInRadius{{r={room["r"]+32}}} ~onTimer:5 ?hastag{{tag={key}.on}}')
             # El mantenimiento corre en loop/t20 del datapack. Pasarlo por
@@ -238,6 +246,12 @@ def transform(text,d,kind):
                 sk.append(f'command{{c="execute at <caster.uuid> run tag @e[type=armor_stand,distance=..160,name=\'Control {room["name"]}\'] add {key}.jefe.derrotado"}} @self ~onDeath')
             sk += [f'addtag{{tag={tag(d,room)}}} @self ~onSpawn']
             sk += [f'addtag{{tag={tag(d,room)}}} @self ~onLoad']
+            if key=='forja':
+                from mobs.jefes_combate import TAG_DURO
+                sk += [f'skill{{s=TANDA2_FORJA_REFUERZO}} @self ~onTimer:{FORJA_REFUERZO_CADA} ?hastag{{tag={TAG_DURO}}}',
+                       f'skill{{s=AST_FORJA_ERUPCION}} @PlayersInRadius{{r={room["r"]};sort=RANDOM;limit=2}} ~onTimer:{FORJA_ERUPCION_CADA} ?hastag{{tag={TAG_DURO}}}',
+                       f'skill{{s=AST_FORJA_ERUPCION}} @PlayersInRadius{{r={room["r"]};sort=RANDOM;limit=2}} ~onTimer:{FORJA_ERUPCION_FURIA} '
+                       f'?healthpercent{{p=<0.25}} ?hastag{{tag={TAG_DURO}}}']
             # Los ayudantes de fase tambien son vanilla y pertenecen a su sala.
             helper=cmd(path(d,room)+'/helpers')
             sk[:]=[re.sub(r'summon\{[^}]+\} @self',helper,s) if 'summon{' in s else s for s in sk]
@@ -255,6 +269,13 @@ def transform(text,d,kind):
                     value=deepcopy(value)
                     value['Skills']=[re.sub(r'summon\{[^}]+\} @self',helper,s) for s in value['Skills']]
                     data[f'TANDA2_{key}_'+name]=value
+        if key=='forja':
+            # 30/11: el Golem llama 4 esqueletos wither de la sala si quedan 2 o menos cerca (tope ~6).
+            p3=path(d,d['rooms'][-1])
+            data['TANDA2_FORJA_REFUERZO']={'Cooldown':5,'Skills':[
+                'sound{s=entity.wither_skeleton.ambient;v=2;p=0.6} @self',
+                'command{c="execute as <caster.uuid> at @s store result score #ws ad.i if entity @e[type=wither_skeleton,distance=..64]"} @self',
+                f'command{{c="execute as <caster.uuid> at @s if score #ws ad.i matches ..2 run function astral:{p3}/companions"}} @self']}
         if key=='mina':
             for name,value in data.items():
                 if name.startswith('MINA_GUARDIAN_'):
@@ -271,7 +292,7 @@ def generate(files):
         for x in range(-3,4) for z in range(-3,4) if x*x+z*z <= 9])
     # Objetivos propios: no dependen de ejecutar comandos de instalacion manuales.
     load='data/astral/function/load.mcfunction'
-    files[load]+='\n'+ '\n'.join('scoreboard objectives add '+o+' dummy' for o in ('ad.party','ad.n','ad.i','ad.clock','ad.alive','ad.q','ad.qm','ad.w','ad.ped'))+'\n'
+    files[load]+='\n'+ '\n'.join('scoreboard objectives add '+o+' dummy' for o in ('ad.party','ad.n','ad.i','ad.clock','ad.alive','ad.q','ad.qm','ad.w','ad.ped','astral.jefesduros'))+'\n'
     maintenance=[]
     for d in ds:
         key=d['key']
@@ -351,6 +372,15 @@ def generate(files):
                                       f'unless entity @a[distance=..{lo-1},gamemode=!spectator] if block ~ ~-1 ~ {floor} '
                                       f'if block ~ ~ ~ #astral:spawn_air if block ~ ~1 ~ #astral:spawn_air '
                                       f'if block ~ ~2 ~ #astral:spawn_air run return run function astral:{payload}')
+                if key=='forja' and not r.get('boss_room'):
+                    # 30/11: salon enorme; con jefes duros aparecen a FORJA_CERCA bloques de algun jugador.
+                    lo,hi=FORJA_CERCA
+                    for px,py,pz in choices:
+                        floor=get(d['world'],px,py-1,pz)
+                        guards.append(f'execute positioned {px} {py} {pz} if entity @a[distance={lo}..{hi},gamemode=!spectator] '
+                                      f'if entity @s[tag=astral.duro_ok] unless entity @a[distance=..{lo-1},gamemode=!spectator] if block ~ ~-1 ~ {floor} '
+                                      f'if block ~ ~ ~ #astral:spawn_air if block ~ ~1 ~ #astral:spawn_air '
+                                      f'if block ~ ~2 ~ #astral:spawn_air run return run function astral:{payload}')
                 for px,py,pz in choices:
                     floor=get(d['world'],px,py-1,pz)
                     guards.append(f'execute positioned {px} {py} {pz} if block ~ ~-1 ~ {floor} '
@@ -399,13 +429,18 @@ def generate(files):
                        f'scoreboard players set @s ad.qm {len(base)}','scoreboard players operation @s ad.qm += @s ad.n',
                        'scoreboard players set @s ad.clock 0']
                 if n==1: lines += [f'function astral:{p}/arrival']
-                lines += [f'function astral:{p}/pop']*cap
+                lines += [f'function astral:{p}/pop']*(OLEADA_TOPE_FORJA_DURO if key=='forja' else cap)
                 # Cola nueva cargada: recien ahora el tick puede soltar la espera.
                 lines += [f'tag @s remove {pedida}']
                 fn(p+f'/wave{n}',lines)
+            # 30/11: Forja con jefes duros (astral.duro_ok en el control) llega a OLEADA_TOPE_FORJA_DURO vivos.
+            topes=[f'execute if score @s ad.alive matches {cap}.. run return 0']
+            if key=='forja' and not r.get('boss_room'):
+                topes=[f'execute if score @s ad.alive matches {OLEADA_TOPE_FORJA_DURO}.. run return 0',
+                       f'execute if score @s ad.alive matches {cap}.. run execute unless entity @s[tag=astral.duro_ok] run return 0']
             fn(p+'/pop',['execute unless score @s ad.q < @s ad.qm run return 0',
                          f'execute store result score @s ad.alive run execute if entity {wave_sel}',
-                         f'execute if score @s ad.alive matches {cap}.. run return 0',
+                         *topes,
                          *picks,
                          'scoreboard players add @s ad.q 1'])
             # Rescate (pedido del dueno 13/11): un mob de la sala metido dentro de bloques (tierra, roca,
