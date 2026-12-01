@@ -76,7 +76,7 @@ def rows():
     out=[]
     for mid,d in MOBS.items():
         if d['kind']=='montura' or mid == 'astral_goblin': continue
-        s=2.0 if d['kind']=='jefe' else 1.0
+        s=2.0 if d['kind']=='jefe' else d.get('model_s',1.0)
         out.append((mid,mid,s,d['type']))
         if mid in ELITES: out.append((mid+'_elite',mid,1.35,d['type']))
         if mid in ANCESTRALES: out.append((mid+'_ancestral',mid,2.0,d['type']))

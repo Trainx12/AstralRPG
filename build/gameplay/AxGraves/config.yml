@@ -108,6 +108,7 @@ disabled-worlds:
 - exp_desierto
 - exp_hielo
 - exp_santuario
+- world_the_end
 blacklisted-death-causes:
 - EXAMPLE_DEATH_CAUSE
 blacklisted-items:

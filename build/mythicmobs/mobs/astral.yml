@@ -156,7 +156,7 @@ astral_chaman_mini:
   - skill{s=AST_MUERTE} @self ~onDeath
 
 astral_mapache:
-  Type: ZOMBIE
+  Type: ZOGLIN
   Display: '&6Mapache Rabioso'
   Health: 14
   Damage: 3
@@ -608,7 +608,7 @@ astral_momia:
   - potion{type=SLOW;duration=80;level=1} @target ~onAttack 0.4
   - message{m="&eLa Momia Ancestral despierta..."} @PlayersInRadius{r=30} ~onSpawn
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_momia} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -617,6 +617,10 @@ astral_momia:
   - skill{s=AST_JEFE_METEORO_astral_momia} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/momia"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -683,7 +687,7 @@ astral_yeti:
   - leap{velocity=150;noise=0} @target ~onTimer:160 0.5
   - message{m="&fUn rugido helado retumba en la montana..."} @PlayersInRadius{r=40} ~onSpawn
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_yeti} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -692,6 +696,10 @@ astral_yeti:
   - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/yeti"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -759,7 +767,7 @@ astral_golem_forja:
   - particles{p=flame;amount=40;hS=1;vS=1.5;speed=0.05} @self ~onTimer:40
   - message{m="&cEl suelo arde, el Golem de la Forja se levanta."} @PlayersInRadius{r=40} ~onSpawn
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_golem_forja} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -768,6 +776,10 @@ astral_golem_forja:
   - skill{s=AST_JEFE_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/golem_forja"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -830,7 +842,7 @@ astral_cangrejo:
   - throw{velocity=8;velocityY=4} @target ~onAttack 0.35
   - message{m="&6Algo enorme se arrastra por la arena..."} @PlayersInRadius{r=30} ~onSpawn
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_cangrejo} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -839,9 +851,11 @@ astral_cangrejo:
   - skill{s=AST_JEFE_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
-  - 'message{m="&b&lNuevo fragmento: &fFragmento de la Marea&7. Quedo guardado en &f/fragmentos&7."} @trigger ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}'
-  - command{c="lp user <trigger.name> permission set astral.fragmento.marea true"} @self ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
@@ -907,7 +921,7 @@ astral_chaman:
   - summon{type=WITCH;amount=1;radius=3} @self ~onTimer:400
   - message{m="&2Un canto extrano sale del pantano..."} @PlayersInRadius{r=40} ~onSpawn
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_chaman} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -916,6 +930,10 @@ astral_chaman:
   - skill{s=AST_JEFE_METEORO_astral_chaman} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/chaman"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1196,9 +1214,11 @@ astral_cangrejo_elite:
   - skill{s=AST_JEFE_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
-  - 'message{m="&b&lNuevo fragmento: &fFragmento de la Marea&7. Quedo guardado en &f/fragmentos&7."} @trigger ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}'
-  - command{c="lp user <trigger.name> permission set astral.fragmento.marea true"} @self ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}
   - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_elite} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
   - particles{p=heart;amount=4;vS=1} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -1303,7 +1323,7 @@ astral_momia_ancestral:
   - skill{s=AST_ANCESTRAL_FUERA_astral_momia} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &6&lFarao Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_momia} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -1312,6 +1332,10 @@ astral_momia_ancestral:
   - skill{s=AST_JEFE_METEORO_astral_momia} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_momia} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/momia"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1422,7 +1446,7 @@ astral_yeti_ancestral:
   - skill{s=AST_ANCESTRAL_FUERA_astral_yeti} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &b&lYeti Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_yeti} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -1431,6 +1455,10 @@ astral_yeti_ancestral:
   - skill{s=AST_JEFE_METEORO_astral_yeti} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_yeti} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/yeti"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1542,7 +1570,7 @@ astral_golem_forja_ancestral:
   - skill{s=AST_ANCESTRAL_FUERA_astral_golem_forja} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &4&lColoso de la Forja Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_golem_forja} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -1551,6 +1579,10 @@ astral_golem_forja_ancestral:
   - skill{s=AST_JEFE_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_golem_forja} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/golem_forja"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1656,7 +1688,7 @@ astral_cangrejo_ancestral:
   - skill{s=AST_ANCESTRAL_FUERA_astral_cangrejo} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &d&lCangrejo Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_cangrejo} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -1665,9 +1697,11 @@ astral_cangrejo_ancestral:
   - skill{s=AST_JEFE_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_cangrejo} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/cangrejo"} @self ~onDeath ?~isplayer
-  - 'message{m="&b&lNuevo fragmento: &fFragmento de la Marea&7. Quedo guardado en &f/fragmentos&7."} @trigger ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}'
-  - command{c="lp user <trigger.name> permission set astral.fragmento.marea true"} @self ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
   - skill{s=AST_FASE_astral_cangrejo_3_pinza} @self ~onTimer:100 ?hastag{tag=astral.fase3} ?playerwithin{d=24}
@@ -1777,7 +1811,7 @@ astral_chaman_ancestral:
   - skill{s=AST_ANCESTRAL_FUERA_astral_chaman} @self ~onLoad ?hastag{tag=astral.ancestral.fuera}
   - 'message{m="&6&l(!) &e<trigger.name> &7derroto a &2&lGran Chaman Ancestral&7!"} @PlayersOnServer ~onDeath ?isplayer'
   - leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}
-  - teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
+  - teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_JEFE_SLAM_astral_chaman} @self ~onTimer:30 ?playerwithin{d=6}
   - skill{s=AST_JEFE_DISPARO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:50
@@ -1786,6 +1820,10 @@ astral_chaman_ancestral:
   - skill{s=AST_JEFE_METEORO_astral_chaman} @PlayersInRing{min=7;max=48;sort=RANDOM;limit=1} ~onTimer:120
   - skill{s=AST_JEFE_MAGO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:40
   - skill{s=AST_JEFE_MAGO_METEORO_astral_chaman} @PlayersInRing{min=7;max=48} ~onTimer:100
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
+  - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
+  - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
   - command{c="execute as <trigger.name> at @s run function astral:quest/event/chaman"} @self ~onDeath ?~isplayer
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}

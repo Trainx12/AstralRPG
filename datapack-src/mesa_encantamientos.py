@@ -354,6 +354,10 @@ def config():
         # 30/11 (dueno): el item quedaba dibujado en el cursor despues de soltarlo (lineas agregadas por paquetes
         # cambian la huella del clic). Solo ByTrainx hasta `astralmesa cursor publico`.
         'cursor': {'activo': True, 'publico': False, 'solo': ['ByTrainx']},
+        # 30/11 (dueno): el Libro del Invocador no tenia encantamientos. Lleva los de los bastones mas Poder Arcano
+        # (dano de invocaciones), Fluidez (recarga), Sabio Arcano (mana) y Escudo de Mana. Solo ByTrainx hasta
+        # `astralmesa libro publico`.
+        'libro-invocador': {'publico': False, 'solo': ['ByTrainx']},
     }
 
 
@@ -364,7 +368,7 @@ def dano_real():
 
 
 PLUGIN_YML = """name: AstralMesa
-version: 1.6.6
+version: 1.6.7
 main: astral.AstralMesa
 api-version: '26.1.2'
 description: Mesa de encantamientos con todos los encantamientos (vanilla y de plugins) salvo las mejoras del Herrero

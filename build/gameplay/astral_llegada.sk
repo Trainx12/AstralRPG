@@ -45,12 +45,30 @@ on command:
             set {-astral.home::%uuid of player%} to now
             stop
 
+# 30/11: el portal del End y el del Nether mandaban de vuelta al Overworld. Un "ultimo lugar" viejo quedaba
+# guardado (ej. Survival -> lobby -> Nether Hub -> portal) y se usaba al pasar entre mundos del Survival.
+# Viajar DENTRO del Survival (world / world_nether / world_the_end entre si) nunca lleva al ultimo lugar y lo borra.
+# Ademas solo se vuelve al ultimo lugar al llegar al Overworld: el portal del End de Portales Astrales te dejaba en
+# el End y a los 2 ticks te mandaba al Overworld (venias de portales_astrales, que no es Survival).
+# {-astral.mundo::uuid} = mundo donde estaba antes del cambio (se guarda al entrar, al cambiar y al recargar).
+on load:
+    loop all players:
+        set {-astral.mundo::%uuid of loop-player%} to name of world of loop-player
+
 on world change:
     astral_llegada(player)
     set {_u} to uuid of player
+    set {_antes} to {-astral.mundo::%{_u}%}
+    set {-astral.mundo::%{_u}%} to name of world of player
     if astral_en_hub(location of player) is true:
         delete {-astral.salida::%{_u}%}
     else if astral_es_survival(world of player) is true:
+        if {_antes} is "world" or "world_nether" or "world_the_end":
+            delete {astral.ultimo::%{_u}%}
+            delete {-astral.salida::%{_u}%}
+            stop
+        # Llegar al End o al Nether (portal de Portales Astrales, etc.) no lleva al ultimo lugar: solo el Overworld.
+        name of world of player is "world"
         # 24/11: /home lleva a la casa, no al ultimo lugar.
         if {-astral.home::%{_u}%} is set:
             if difference between {-astral.home::%{_u}%} and now is less than 5 seconds:
@@ -81,6 +99,7 @@ on respawn:
     astral_vida_base(player, true)
 
 on join:
+    set {-astral.mundo::%uuid of player%} to name of world of player
     astral_llegada(player)
     astral_vida_base(player, false)
     astral_vida_salida(player)

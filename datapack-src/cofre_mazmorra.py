@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # id, nombre, modelo encendido, de donde sale. En el orden de la historia.
 FRAGMENTOS = [
-    ("marea", "Fragmento de la Marea", "astral:fragmento_marea", "el Cangrejo de las playas"),
+    ("marea", "Fragmento de la Marea", "astral:fragmento_marea", "el cofre de la Fosa del Crustaceo"),
     ("pantano", "Fragmento del Pantano", "astral:fragmento_pantano", "el cofre del Bosque Sombrio"),
     ("arena", "Fragmento de la Arena", "astral:fragmento_arena", "el cofre de la Tumba del Rey de Arena"),
     ("lampara", "Lampara del Minero", "astral:cofre/lampara", "el cofre de las Minas Olvidadas"),

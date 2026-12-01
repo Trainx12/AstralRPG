@@ -28,7 +28,10 @@ from mobs.jefes_combate import VELOCIDAD as VELOCIDAD_JEFE, triggers as jefe_tri
 
 MOBS = {
     # ---------------- fauna
-    "astral_mapache": dict(kind="hostil", type="ZOMBIE", name="&6Mapache Rabioso", hp=14, damage=3, speed=0.3, hostile_ai=True,
+    # 30/11 (dueno): se metia en los bloques y no se le podia pegar. Como zombi su caja era de 0,14 de ancho
+    # (AstralTamanos la saca del alto, y el mapache es bajo y largo). ZOGLIN (caja cuadrada, como las aranas)
+    # con model_s 0.7: se ve casi igual (0,55 de alto) y la caja queda de ~0,5 x 0,5.
+    "astral_mapache": dict(kind="hostil", type="ZOGLIN", model_s=0.7, name="&6Mapache Rabioso", hp=14, damage=3, speed=0.3, hostile_ai=True,
                            drops=["leather 1-2 0.8", "sweet_berries 1-3 0.5", "exp 3"],
                            astral=[("cuero_tratado", 0.15)],
                            spawn=dict(chance=0.06, biomes=["minecraft:forest", "minecraft:birch_forest", "minecraft:dark_forest",
@@ -180,7 +183,9 @@ def escala_mundo(mid, s=2.0, visible=False):
 # trabo detras de arboles o paredes y queda a mas de 18, aparece al lado (solo si el objetivo esta a < 48).
 PERSECUCION_MUNDO = [
     "- leap{velocity=110;noise=0} @target ~onTimer:60 ?!playerwithin{d=6} ?targetwithin{d=24}",
-    "- teleport{spreadh=3;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}",
+    # 30/11: spreadh=3 lo dejaba a 3 bloques del jugador, a veces dentro de una loma o del piso (el Cangrejo
+    # quedo enterrado). Va justo donde esta parado el jugador, que siempre es un lugar libre.
+    "- teleport{spreadh=0;spreadv=0} @target ~onTimer:200 ?!playerwithin{d=18} ?targetwithin{d=48}",
 ]
 
 
@@ -589,10 +594,8 @@ def mob_block(mid, d, model=None, elite=None):
         if _event not in ("espantapajaros", "abejorro", "arana", "cara", "cangrejo", "chaman", "momia", "yeti", "golem_forja"):
             _event = "hostil"
         sk.append(f'- command{{c="execute as <trigger.name> at @s run function astral:quest/event/{_event}"}} @self ~onDeath ?~isplayer')
-        if _event == "cangrejo":
-            # Sin mazmorra: su fragmento va a /fragmentos la primera vez que lo matas (cofre_mazmorra.py).
-            sk.append("- 'message{m=\"&b&lNuevo fragmento: &fFragmento de la Marea&7. Quedo guardado en &f/fragmentos&7.\"} @trigger ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}'")
-            sk.append('- command{c="lp user <trigger.name> permission set astral.fragmento.marea true"} @self ~onDeath ?~isplayer ?~!haspermission{p=astral.fragmento.marea}')
+        # 01/12/2026: el Fragmento de la Marea sale SOLO del cofre de la Fosa del Crustaceo
+        # (cofre_mazmorra.py PREMIOS["fosa"]); los cangrejos jefes del Survival ya no lo dan.
     if elite and d["kind"] == "hostil":
         sk.append('- command{c="execute as <trigger.name> at @s run function astral:quest/event/elite"} @self ~onDeath ?~isplayer')
     if d["kind"] == "jefe" and (not elite or d.get("ancestral")) and not d.get('stationary'):
@@ -647,7 +650,7 @@ def metaskills():
     for mid, d in MOBS.items():
         # Los jefes normales del Survival (Yeti y Golem pasaban los 6 bloques); la Momia de la Tumba usa
         # esta misma skill pero mide 4,1 y no cambia. Cumbre, Forja y Bosque tienen skill propia.
-        scale = f';s={escala_mundo(mid)}' if d['kind'] == 'jefe' else ''
+        scale = f';s={escala_mundo(mid)}' if d['kind'] == 'jefe' else (f";s={d['model_s']}" if d.get('model_s') else '')
         out += [f"AST_MODEL_{mid}:", "  Skills:", "  - addtag{tag=astral.seen} @self", f"  - model{{m={mid}{scale}}} @self"]
         if d['kind'] == 'jefe':
             # 28/11: el del Survival tiene skill propia con el tope de 6 sobre lo que SE VE (la Tumba sigue con la de arriba).
@@ -725,10 +728,7 @@ def metaskills():
             'AST_MODEL_astral_chaman_bosque:', '  Skills:',
             '  - addtag{tag=astral.seen} @self', '  - model{m=astral_chaman;s=1.4} @self']
     sized=[]
-    ancestral_mundo = False
     for line in out:
-        if line.endswith(':') and not line.startswith(' '):
-            ancestral_mundo = line.startswith('AST_MODEL_') and line.endswith(('_mundo:', '_mini:'))
         import re
         match=re.fullmatch(r'  - model\{m=([^;}]+)(?:;s=([^}]+))?\} @self',line)
         attrs = []
@@ -737,7 +737,9 @@ def metaskills():
         # 27/11: BetterModel debe crear TODAS las piezas con la escala definitiva.
         # Cambiar scale despues de model{} deja piezas quietas con la transformacion
         # anterior (cabeza flotante). Aplicar tambien en onLoad, antes de recrearlo.
-        sized += attrs + [line] if ancestral_mundo else [line] + attrs
+        # 30/11: el espantapajaros comun (scale 2,58 despues de model{}) se veia con las piezas separadas:
+        # va antes del modelo en TODAS las criaturas, no solo en ancestrales/minis.
+        sized += attrs + [line]
     out=sized
     out += ['AST_YETI_PISOTON:', '  Skills:',
             '  - particles{p=snowflake;amount=100;hS=18;vS=0.2} @self', '  - delay 20',
@@ -772,15 +774,29 @@ def spawns():
     return "\n".join(out) + "\n"
 
 
+# 30/11: el generador ADD (Generator CLUSTER) se traba solo con Paper 26.1 (error al leer entidades de un chunk) y,
+# cuando revive, no respeta LocalSpawningLimit: salieron ~190 espantapajaros en 2 min. Ahora REPLACE: una parte de
+# las apariciones normales del juego se cambia por la criatura astral, asi nunca hay mas mobs que el tope vanilla.
+# config-spawning.yml queda con Generator: NONE.
+ACCION_APARICION = "REPLACE"
+
+
 def spawn_entry(key, mob, s, chance):
-    lines = [f"spawn_{key}:", "  Action: ADD", f"  Type: {mob}", f"  Worlds: {s.get('world', 'world')}",
+    lines = [f"spawn_{key}:", f"  Action: {ACCION_APARICION}", f"  Type: {mob}", f"  Worlds: {s.get('world', 'world')}",
              f"  Chance: {chance}", "  Priority: 1", "  Reason: NATURAL", "  Biomes:"]
     lines += [f"  - {b}" for b in s["biomes"]]
     cond = []
     if s.get("night"):
-        cond.append("  - night true")
+        # 30/11: `night true` lee el tiempo de juego (Bukkit getTime), que en 26.1 queda desfasado de la noche que
+        # se ve (dormir salta solo la visible): a medianoche marcaba 15:14 y no salia ningun espantapajaros.
+        # Cielo abierto + oscuro sigue la noche real (de dia a cielo abierto la luz es 12..15).
+        cond += ["  - outside true", "  - lightlevel{l=0to7}"]
     if s.get("cave"):
         cond.append("  - outside false")
+    elif not s.get("night") and s.get("world", "world") == "world":   # el Nether no tiene cielo
+        # 30/11: con REPLACE la criatura toma el lugar de CUALQUIER aparicion del bioma, tambien la de zombis y
+        # esqueletos en cuevas: aves, grillos y el Cangrejo salian bajo tierra. Solo a cielo abierto.
+        cond.append("  - outside true")
     if cond:
         lines += ["  Conditions:"] + cond
     return lines

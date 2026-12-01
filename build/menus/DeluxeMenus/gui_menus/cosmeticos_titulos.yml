@@ -1062,10 +1062,7 @@
     },
     "ranking": {
       "slot": 6,
-      "material": "GOLDEN_HELMET",
-      "item_flags": [
-        "HIDE_ATTRIBUTES"
-      ],
+      "material": "NAME_TAG",
       "display_name": "&6&lTitulos de ranking",
       "lore": [
         "&7Los que ganaste en el top 3",
@@ -1073,75 +1070,6 @@
         "",
         "&eClic para verlos y equiparlos."
       ],
-      "view_requirement": {
-        "minimum_requirements": 1,
-        "requirements": {
-          "rk_rey_del_parkour": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.rey_del_parkour"
-          },
-          "rk_pies_de_pluma": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.pies_de_pluma"
-          },
-          "rk_saltarin": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.saltarin"
-          },
-          "rk_domador_del_infinito": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.domador_del_infinito"
-          },
-          "rk_caminante_eterno": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.caminante_eterno"
-          },
-          "rk_explorador_sin_fin": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.explorador_sin_fin"
-          },
-          "rk_verdugo_de_trainx": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.verdugo_de_trainx"
-          },
-          "rk_retador_de_trainx": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.retador_de_trainx"
-          },
-          "rk_testigo_de_la_estrella": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.testigo_de_la_estrella"
-          },
-          "rk_senor_de_las_minas": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.senor_de_las_minas"
-          },
-          "rk_pico_de_oro": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.pico_de_oro"
-          },
-          "rk_picapiedra": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.picapiedra"
-          },
-          "rk_lenador_supremo": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.lenador_supremo"
-          },
-          "rk_hacha_de_plata": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.hacha_de_plata"
-          },
-          "rk_guardabosques": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.guardabosques"
-          },
-          "rk_campeon_de_la_semana": {
-            "type": "has permission",
-            "permission": "astral.ranking.titulo.campeon_de_la_semana"
-          }
-        }
-      },
       "click_commands": [
         "[close]",
         "[player] trofeos"

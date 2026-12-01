@@ -99,14 +99,14 @@
     "family": "sword",
     "damage": 12500.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "max_attack_speed": 1.6,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Dano: 12.500",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Shulker Sword",
@@ -224,7 +224,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -242,14 +242,14 @@
     "family": "axe",
     "damage": 18452.381,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "max_attack_speed": 1.0,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Dano: 18.452",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Shulker Axe",
@@ -367,7 +367,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -385,14 +385,14 @@
     "family": "spear",
     "damage": 11250.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "max_attack_speed": 1.1,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Dano: 11.250",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Shulker Spear",
@@ -510,7 +510,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -528,14 +528,14 @@
     "family": "spear",
     "damage": 11250.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "max_attack_speed": 1.1,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Dano: 11.250",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Sandstorm Trident",
@@ -605,7 +605,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -623,14 +623,14 @@
     "family": "sword",
     "damage": 62500.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "max_attack_speed": 1.6,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Dano: 62.500",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Dragonblade",
@@ -712,7 +712,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -730,14 +730,14 @@
     "family": "sword",
     "damage": 62500.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "max_attack_speed": 1.6,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Dano: 62.500",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Tamaris",
@@ -819,7 +819,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -1119,14 +1119,14 @@
     "family": "sword",
     "damage": 312500.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "max_attack_speed": 1.6,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Dano: 312.500",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Kaleidoscope",
@@ -1196,7 +1196,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -1214,14 +1214,14 @@
     "family": "sword",
     "damage": 312500.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "max_attack_speed": 1.6,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Dano: 312.500",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Prismember",
@@ -1303,7 +1303,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -1415,14 +1415,14 @@
     "family": "scythe",
     "damage": 292968.75,
     "skill": "fighting",
-    "level": 37,
+    "level": 40,
     "max_attack_speed": 1.3,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Dano: 292.969",
-      "Requiere: Combate 37"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Starless Scythe",
@@ -1504,7 +1504,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 37",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -1522,14 +1522,14 @@
     "family": "sword",
     "damage": 312500.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "max_attack_speed": 1.6,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Dano: 312.500",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Stellar Striker",
@@ -1611,7 +1611,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -1629,14 +1629,14 @@
     "family": "scythe",
     "damage": 292968.75,
     "skill": "fighting",
-    "level": 37,
+    "level": 40,
     "max_attack_speed": 1.3,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Dano: 292.969",
-      "Requiere: Combate 37"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Harvester",
@@ -1718,7 +1718,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 37",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -1736,14 +1736,14 @@
     "family": "axe",
     "damage": 2355238.971,
     "skill": "fighting",
-    "level": 40,
+    "level": 47,
     "max_attack_speed": 1.0,
     "factor": 114889.70588235295,
     "version": 4,
     "lore": [
       "Tier: 7",
       "Dano: 2.355.239",
-      "Requiere: Combate 40"
+      "Requiere: Combate 47"
     ],
     "item_name": {
       "text": "Fluffy Hammer Of Justice",
@@ -1825,7 +1825,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 40",
+        "text": "Requiere: Combate 47",
         "color": "red",
         "italic": false
       },
@@ -1843,14 +1843,14 @@
     "family": "sword",
     "damage": 1562500.0,
     "skill": "fighting",
-    "level": 40,
+    "level": 47,
     "max_attack_speed": 1.6,
     "factor": 114889.70588235295,
     "version": 4,
     "lore": [
       "Tier: 7",
       "Dano: 1.562.500",
-      "Requiere: Combate 40"
+      "Requiere: Combate 47"
     ],
     "item_name": {
       "text": "The End",
@@ -1932,7 +1932,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 40",
+        "text": "Requiere: Combate 47",
         "color": "red",
         "italic": false
       },
@@ -1950,14 +1950,14 @@
     "family": "sword",
     "damage": 1562500.0,
     "skill": "fighting",
-    "level": 40,
+    "level": 47,
     "max_attack_speed": 1.6,
     "factor": 114889.70588235295,
     "version": 4,
     "lore": [
       "Tier: 7",
       "Dano: 1.562.500",
-      "Requiere: Combate 40"
+      "Requiere: Combate 47"
     ],
     "item_name": {
       "text": "Ancient Wooden Sword",
@@ -2039,7 +2039,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 40",
+        "text": "Requiere: Combate 47",
         "color": "red",
         "italic": false
       },
@@ -2058,14 +2058,14 @@
     "defense": 52,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 52",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Floral Hood",
@@ -2147,7 +2147,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2166,14 +2166,14 @@
     "defense": 140,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 140",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Floral Chestplate",
@@ -2255,7 +2255,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2274,14 +2274,14 @@
     "defense": 105,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 105",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Floral Leggings",
@@ -2363,7 +2363,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2382,14 +2382,14 @@
     "defense": 52,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 52",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Floral Boots",
@@ -2471,7 +2471,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2490,14 +2490,14 @@
     "defense": 52,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 52",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Champion Helmet",
@@ -2579,7 +2579,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2598,14 +2598,14 @@
     "defense": 140,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 140",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Chorus Champion Chestplate",
@@ -2687,7 +2687,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2706,14 +2706,14 @@
     "defense": 105,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 105",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Champion Leggings",
@@ -2795,7 +2795,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2814,14 +2814,14 @@
     "defense": 52,
     "health": 725.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 52",
       "Vida: +725",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Champion Boots",
@@ -2903,7 +2903,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -2922,14 +2922,14 @@
     "defense": 75,
     "health": 1975.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Defensa: 75",
       "Vida: +1.975",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Casco de Shulker",
@@ -3023,7 +3023,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -3042,14 +3042,14 @@
     "defense": 200,
     "health": 1975.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Defensa: 200",
       "Vida: +1.975",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Pechera de Shulker",
@@ -3143,7 +3143,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -3162,14 +3162,14 @@
     "defense": 150,
     "health": 1975.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Defensa: 150",
       "Vida: +1.975",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Pantalones de Shulker",
@@ -3263,7 +3263,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -3282,14 +3282,14 @@
     "defense": 75,
     "health": 1975.0,
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
       "Defensa: 75",
       "Vida: +1.975",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Botas de Shulker",
@@ -3383,7 +3383,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -3402,14 +3402,14 @@
     "defense": 98,
     "health": 3725.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 98",
       "Vida: +3.725",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Máscara Sagrada",
@@ -3491,7 +3491,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -3510,14 +3510,14 @@
     "defense": 260,
     "health": 3725.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 260",
       "Vida: +3.725",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Pechera Sagrada",
@@ -3599,7 +3599,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -3618,14 +3618,14 @@
     "defense": 195,
     "health": 3725.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 195",
       "Vida: +3.725",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Mallas Sagradas",
@@ -3707,7 +3707,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -3726,14 +3726,14 @@
     "defense": 98,
     "health": 3725.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 98",
       "Vida: +3.725",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Botas Sagradas",
@@ -3815,7 +3815,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -3834,14 +3834,14 @@
     "defense": 84,
     "health": 435.0,
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
       "Defensa: 84",
       "Vida: +435",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Phantom Wings",
@@ -3911,7 +3911,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -3930,14 +3930,14 @@
     "defense": 156,
     "health": 2235.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 156",
       "Vida: +2.235",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Dragon Wings",
@@ -4019,7 +4019,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -4038,14 +4038,14 @@
     "defense": 156,
     "health": 2235.0,
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
       "Defensa: 156",
       "Vida: +2.235",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Empress Wings",
@@ -4115,7 +4115,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -4361,12 +4361,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Shulker Hoe",
@@ -4460,7 +4460,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -4476,12 +4476,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Copper Elektra Shield",
@@ -4539,7 +4539,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -4555,12 +4555,12 @@
     "tier": 5,
     "kind": "utility",
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Crest of The End",
@@ -4618,7 +4618,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -4634,12 +4634,12 @@
     "tier": 6,
     "kind": "utility",
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Starstruck Shield",
@@ -4685,7 +4685,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -4701,12 +4701,12 @@
     "tier": 6,
     "kind": "utility",
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Prismatic Pearl",
@@ -4764,7 +4764,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -4780,12 +4780,12 @@
     "tier": 5,
     "kind": "utility",
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Life Crystal",
@@ -4843,7 +4843,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -4859,12 +4859,12 @@
     "tier": 6,
     "kind": "utility",
     "skill": "fighting",
-    "level": 35,
+    "level": 40,
     "factor": 24414.0625,
     "version": 4,
     "lore": [
       "Tier: 6",
-      "Requiere: Combate 35"
+      "Requiere: Combate 40"
     ],
     "item_name": {
       "text": "Soaring Insignia",
@@ -4922,7 +4922,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 35",
+        "text": "Requiere: Combate 40",
         "color": "red",
         "italic": false
       },
@@ -4938,12 +4938,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Endermans Hand",
@@ -5011,7 +5011,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -5027,12 +5027,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Decayed Clover",
@@ -5078,7 +5078,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -5094,12 +5094,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Fisher of Voids",
@@ -5145,7 +5145,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -5161,12 +5161,12 @@
     "tier": 5,
     "kind": "utility",
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Satchel of Voids",
@@ -5224,7 +5224,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -5240,12 +5240,12 @@
     "tier": 5,
     "kind": "utility",
     "skill": "fighting",
-    "level": 30,
+    "level": 34,
     "factor": 5208.333333333333,
     "version": 4,
     "lore": [
       "Tier: 5",
-      "Requiere: Combate 30"
+      "Requiere: Combate 34"
     ],
     "item_name": {
       "text": "Void Locket",
@@ -5315,7 +5315,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 30",
+        "text": "Requiere: Combate 34",
         "color": "red",
         "italic": false
       },
@@ -5331,12 +5331,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Bell Flower",
@@ -5382,7 +5382,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },
@@ -5398,12 +5398,12 @@
     "tier": 4,
     "kind": "utility",
     "skill": "fighting",
-    "level": 25,
+    "level": 28,
     "factor": 1322.751322751323,
     "version": 4,
     "lore": [
       "Tier: 4",
-      "Requiere: Combate 25"
+      "Requiere: Combate 28"
     ],
     "item_name": {
       "text": "Duskberry",
@@ -5461,7 +5461,7 @@
         "italic": false
       },
       {
-        "text": "Requiere: Combate 25",
+        "text": "Requiere: Combate 28",
         "color": "red",
         "italic": false
       },

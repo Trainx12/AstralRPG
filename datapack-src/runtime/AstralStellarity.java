@@ -358,6 +358,28 @@ public final class AstralStellarity extends JavaPlugin implements Listener {
         e.setDispensedLoot(loot);
         p.sendMessage(Component.text("✦ Premio Astral: ", NamedTextColor.LIGHT_PURPLE).append(Component.text((cuantos) + " objetos extra (hasta Tier " + tope + ").", NamedTextColor.GRAY)));
     }
+    // 01/12: los cofres de Stellarity (dungeons del End, fortaleza, capilla...) casi no traian nada Astral:
+    // AstralProgression solo mira el Survival y con chances minimas. Aca se suman objetos fijos al generarse.
+    // End: hasta Tier 5; fortaleza/dungeon/tesoros: 4; resto 3. Tesoros 3 objetos, basura 1, resto 2.
+    // Tambien cofres de Trial Chambers (hasta Tier 4). Oculto: solo ByTrainx hasta /stellarity cofres si.
+    @EventHandler(priority=EventPriority.HIGH, ignoreCancelled=true) public void premioCofre(org.bukkit.event.world.LootGenerateEvent e) {
+        if (e.isPlugin() || !(e.getEntity() instanceof Player p)) return;
+        if (!(getConfig().getBoolean("cofres-publico", false) || p.getName().equals("ByTrainx"))) return;
+        String key = e.getLootTable().getKey().toString();
+        boolean end = e.getWorld().getEnvironment() == World.Environment.THE_END;
+        boolean trial = key.startsWith("minecraft:chests/trial_chambers/");
+        if (!key.startsWith("stellarity:") && !trial && !(end && key.startsWith("minecraft:chests/"))) return;
+        var holder = e.getInventoryHolder();
+        if (!(holder instanceof org.bukkit.block.Container || holder instanceof org.bukkit.entity.minecart.StorageMinecart)) return;
+        if (holder instanceof org.bukkit.block.TileState ts && ts.getPersistentDataContainer().has(PLACED)) return;
+        String k = key.toLowerCase(Locale.ROOT);
+        int tope = end ? 5 : trial ? 4 : (k.contains("stronghold") || k.contains("dungeon") || k.contains("treasure") || k.contains("dragons_den")) ? 4 : 3;
+        int cuantos = (k.contains("treasure") || k.contains("dragons_den") || k.contains("dungeon") || k.contains("library") || k.contains("equipment")) ? 3
+            : (k.contains("junk") || k.contains("trash") || k.contains("pot") || k.contains("food") || k.contains("farm")) ? 1 : 2;
+        Location loc = e.getLootContext().getLocation();
+        Collection<ItemStack> loot = e.getLoot();
+        for (int i = 0; i < cuantos; i++) { ItemStack it = premio(tope, cuantos == 3 && i == 0, loc); if (it != null) loot.add(it); }
+    }
     @Override public boolean onCommand(CommandSender s,Command c,String label,String[] args) {
         if(!s.hasPermission("astral.stellarity.admin")) return true;
         if(args.length==2 && args[0].equalsIgnoreCase("publico") && List.of("si","no").contains(args[1])) {
@@ -365,6 +387,9 @@ public final class AstralStellarity extends JavaPlugin implements Listener {
         } else if(args.length==2 && args[0].equalsIgnoreCase("spawners") && List.of("si","no").contains(args[1])) {
             getConfig().set("spawners-publico",args[1].equals("si")); saveConfig();
             s.sendMessage("Premios Astral de spawners/bovedas: "+(args[1].equals("si")?"PUBLICO":"solo ByTrainx"));
+        } else if(args.length==2 && args[0].equalsIgnoreCase("cofres") && List.of("si","no").contains(args[1])) {
+            getConfig().set("cofres-publico",args[1].equals("si")); saveConfig();
+            s.sendMessage("Premios Astral en cofres de Stellarity: "+(args[1].equals("si")?"PUBLICO":"solo ByTrainx"));
         } else if(args.length==1 && args[0].equalsIgnoreCase("recargar")) { reloadConfig(); loadTable(); Bukkit.getOnlinePlayers().forEach(this::scan); }
         else if(args.length==1 && args[0].equalsIgnoreCase("ver") && s instanceof Player p) {
             scan(p); s.sendMessage("Stellarity: "+id(p.getInventory().getItemInMainHand())+" "+row(p.getInventory().getItemInMainHand()));

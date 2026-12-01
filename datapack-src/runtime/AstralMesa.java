@@ -73,6 +73,10 @@ public final class AstralMesa extends JavaPlugin implements Listener {
     // cambian la "huella" que el cliente manda en cada clic; AstralMesaPaquetes la vuelve a la del item real.
     volatile boolean cursorActivo = true, cursorPublico = false;
     volatile Set<String> cursorSolo = Set.of();
+    // 30/11 (dueno): encantamientos para el Libro del Invocador. Solo ByTrainx hasta `astralmesa libro publico`.
+    volatile boolean libroPublico = false;
+    volatile Set<String> libroSolo = Set.of();
+    public boolean libroHabilitado(Player p) { return p == null || libroPublico || libroSolo.contains(p.getName()); }
     public boolean arreglaCursor(Player p) {
         return cursorActivo && p != null && (cursorPublico || cursorSolo.contains(p.getName()));
     }
@@ -149,6 +153,8 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         cursorActivo = c.getBoolean("cursor.activo", true);
         cursorPublico = c.getBoolean("cursor.publico", false);
         cursorSolo = new HashSet<>(c.getStringList("cursor.solo"));
+        libroPublico = c.getBoolean("libro-invocador.publico", false);
+        libroSolo = new HashSet<>(c.getStringList("libro-invocador.solo"));
         filoPct = c.getDouble("dano-real.filo-porcentaje", 3);
         mejoraDano = c.getDoubleList("dano-real.mejora").stream().mapToDouble(Double::doubleValue).toArray();
         tabla(c, "precio-subasta.base-arma", baseArma);
@@ -335,6 +341,17 @@ public final class AstralMesa extends JavaPlugin implements Listener {
                 + ". (/astralmesa precios publico|privado|actualizar)", NamedTextColor.GREEN));
             return true;
         }
+        if (args.length >= 1 && args[0].equalsIgnoreCase("libro")) {
+            String sub = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
+            if (sub.equals("publico") || sub.equals("privado")) {
+                getConfig().set("libro-invocador.publico", sub.equals("publico"));
+                saveConfig();
+                libroPublico = sub.equals("publico");
+            }
+            s.sendMessage(Component.text("Encantamientos del Libro del Invocador: "
+                + (libroPublico ? "PUBLICO" : "solo " + libroSolo) + ". (/astralmesa libro publico|privado)", NamedTextColor.GREEN));
+            return true;
+        }
         if (args.length >= 1 && args[0].equalsIgnoreCase("cursor")) {
             String sub = args.length > 1 ? args[1].toLowerCase(Locale.ROOT) : "";
             if (sub.equals("publico") || sub.equals("privado")) {
@@ -387,7 +404,9 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         if (it == null || it.getType().isAir() || it.getType() == Material.ENCHANTED_BOOK) return List.of();
         var lista = new ArrayList<Opcion>();
         var tiene = it.getEnchantments();
-        boolean baston = esBaston(it), guadana = esGuadana(it);
+        boolean libroInv = esLibroInvocador(it);
+        if (libroInv && !libroHabilitado(p)) return List.of();
+        boolean baston = esBaston(it) || libroInv, guadana = esGuadana(it);
         for (Enchantment e : Registry.ENCHANTMENT) {
             boolean magico = e.getKey().getNamespace().equals("astral") && AstralMesaMagia.IDS.contains(e.getKey().getKey());
             boolean nuevo = e.getKey().getNamespace().equals("astral") && AstralMesaNuevos.IDS.contains(e.getKey().getKey());
@@ -658,6 +677,14 @@ public final class AstralMesa extends JavaPlugin implements Listener {
         if (it == null || it.getType() != Material.CARROT_ON_A_STICK || !it.hasItemMeta()) return false;
         String s = it.getItemMeta().getAsComponentString().replace(" ", "");
         return s.contains("w:\"staff\"") || s.contains("\"w\":\"staff\"");
+    }
+
+    /** Libros del Invocador: book con custom_data astral w:"book" (clases.py). Llevan lo mismo que los bastones
+     *  (utiles al matar o pasivos) y los magicos que sirven a la invocacion (AstralMesaMagia.accepts). */
+    public static boolean esLibroInvocador(ItemStack it) {
+        if (it == null || it.getType() != Material.BOOK || !it.hasItemMeta()) return false;
+        String s = it.getItemMeta().getAsComponentString().replace(" ", "");
+        return s.contains("w:\"book\"") || s.contains("\"w\":\"book\"");
     }
 
     /** Guadanas del Segador: azadas con custom_data astral w:"scythe" (build.py). */

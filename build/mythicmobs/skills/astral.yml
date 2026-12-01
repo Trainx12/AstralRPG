@@ -103,21 +103,21 @@ AST_MUERTE:
 AST_MODEL_astral_mapache:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_mapache} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.516026"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.782639"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_mapache;s=0.7} @self
 AST_MODEL_astral_pinguino:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_pinguino} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.798077"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_pinguino} @self
 AST_MODEL_astral_espantapajaros:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_espantapajaros} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.578125"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.546875"} @self
+  - model{m=astral_espantapajaros} @self
 AST_MODEL_astral_goblin:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -125,21 +125,21 @@ AST_MODEL_astral_goblin:
 AST_MODEL_astral_abejorro:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_abejorro} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.296875"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.778125"} @self
+  - model{m=astral_abejorro} @self
 AST_MODEL_astral_arana:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_arana} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.083333"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.650000"} @self
+  - model{m=astral_arana} @self
 AST_MODEL_astral_cara:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_cara} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.35"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.010000"} @self
+  - model{m=astral_cara} @self
 AST_MODEL_astral_grillo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -207,9 +207,9 @@ AST_MOUNT_astral_pterodactilo:
 AST_MODEL_astral_momia:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_momia;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.102564"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.261538"} @self
+  - model{m=astral_momia;s=2.0} @self
 AST_MODEL_astral_momia_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -219,9 +219,9 @@ AST_MODEL_astral_momia_mundo:
 AST_MODEL_astral_yeti:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_yeti;s=1.714} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.726818"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.636091"} @self
+  - model{m=astral_yeti;s=1.714} @self
 AST_MODEL_astral_yeti_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -231,9 +231,9 @@ AST_MODEL_astral_yeti_mundo:
 AST_MODEL_astral_golem_forja:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_golem_forja;s=1.739} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.221804"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.333082"} @self
+  - model{m=astral_golem_forja;s=1.739} @self
 AST_MODEL_astral_golem_forja_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -243,9 +243,9 @@ AST_MODEL_astral_golem_forja_mundo:
 AST_MODEL_astral_cangrejo:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_cangrejo;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.138889"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.883333"} @self
+  - model{m=astral_cangrejo;s=2.0} @self
 AST_MODEL_astral_cangrejo_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -255,9 +255,9 @@ AST_MODEL_astral_cangrejo_mundo:
 AST_MODEL_astral_chaman:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_chaman;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.75641"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.653846"} @self
+  - model{m=astral_chaman;s=2.0} @self
 AST_MODEL_astral_chaman_mundo:
   Skills:
   - addtag{tag=astral.seen} @self
@@ -267,9 +267,9 @@ AST_MODEL_astral_chaman_mundo:
 AST_MODEL_astral_yeti_cumbre:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_yeti;s=1.2} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.909091"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.145455"} @self
+  - model{m=astral_yeti;s=1.2} @self
 AST_SILLA_VER:
   Skills:
   - delay 3
@@ -695,9 +695,9 @@ AST_AFIJO_astral_chaman_ancestral_mald:
 AST_MODEL_astral_momia_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_momia;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.102564"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.261538"} @self
+  - model{m=astral_momia;s=2.0} @self
   - delay 2
   - tint{c=FFD24A} @self
 AST_MODEL_astral_momia_ancestral_mundo:
@@ -721,9 +721,9 @@ AST_ANCESTRAL_FUERA_astral_momia:
 AST_MODEL_astral_yeti_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_yeti;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.181818"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.909091"} @self
+  - model{m=astral_yeti;s=2.0} @self
   - delay 2
   - tint{c=9FE8FF} @self
 AST_MODEL_astral_yeti_ancestral_mundo:
@@ -747,9 +747,9 @@ AST_ANCESTRAL_FUERA_astral_yeti:
 AST_MODEL_astral_golem_forja_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_golem_forja;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.555266"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.533160"} @self
+  - model{m=astral_golem_forja;s=2.0} @self
   - delay 2
   - tint{c=FF6A2A} @self
 AST_MODEL_astral_golem_forja_ancestral_mundo:
@@ -773,9 +773,9 @@ AST_ANCESTRAL_FUERA_astral_golem_forja:
 AST_MODEL_astral_cangrejo_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_cangrejo;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.138889"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.883333"} @self
+  - model{m=astral_cangrejo;s=2.0} @self
   - delay 2
   - tint{c=FF9AD0} @self
 AST_MODEL_astral_cangrejo_ancestral_mundo:
@@ -799,9 +799,9 @@ AST_ANCESTRAL_FUERA_astral_cangrejo:
 AST_MODEL_astral_chaman_ancestral:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_chaman;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.75641"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.653846"} @self
+  - model{m=astral_chaman;s=2.0} @self
   - delay 2
   - tint{c=7CFF6A} @self
 AST_MODEL_astral_chaman_ancestral_mundo:
@@ -885,55 +885,55 @@ AST_MODEL_astral_chaman_mini:
 AST_MODEL_astral_espantapajaros_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_espantapajaros;s=1.35} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 3.480469"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.088281"} @self
+  - model{m=astral_espantapajaros;s=1.35} @self
   - delay 2
   - tint{c=FF3A3A} @self
 AST_MODEL_astral_abejorro_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_abejorro;s=1.35} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.750781"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.050469"} @self
+  - model{m=astral_abejorro;s=1.35} @self
   - delay 2
   - tint{c=FFC020} @self
 AST_MODEL_astral_arana_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_arana;s=1.35} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.4625"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.877500"} @self
+  - model{m=astral_arana;s=1.35} @self
   - delay 2
   - tint{c=40FFD0} @self
 AST_MODEL_astral_cara_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_cara;s=1.35} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 4.5225"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 2.713500"} @self
+  - model{m=astral_cara;s=1.35} @self
   - delay 2
   - tint{c=A040FF} @self
 AST_MODEL_astral_cangrejo_elite:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_cangrejo;s=1.35} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.11875"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.271250"} @self
+  - model{m=astral_cangrejo;s=1.35} @self
   - delay 2
   - tint{c=60A0FF} @self
 AST_MODEL_astral_golem_forja_mazmorra:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_golem_forja;s=2.0} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.555266"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.533160"} @self
+  - model{m=astral_golem_forja;s=2.0} @self
 AST_MODEL_astral_chaman_bosque:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_chaman;s=1.4} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.929487"} @self
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.157692"} @self
+  - model{m=astral_chaman;s=1.4} @self
 AST_YETI_PISOTON:
   Skills:
   - particles{p=snowflake;amount=100;hS=18;vS=0.2} @self
@@ -953,6 +953,35 @@ AST_JEFE_SALTO:
   Skills:
   - sound{s=entity.ravager.step;v=1.2;p=0.6} @self
   - leap{velocity=130;noise=0}
+
+AST_JEFE_DURO_CHECK:
+  Skills:
+  - removetag{tag=astral.duro_ok} @self
+  - 'command{c="execute as <caster.uuid> if score #pub astral.jefesduros matches 1 run tag @s add astral.duro_ok"} @self' 
+  - 'command{c="execute as <caster.uuid> at @s if entity @a[name=ByTrainx,distance=..160] run tag @s add astral.duro_ok"} @self' 
+
+AST_FORJA_ERUPCION:
+  Cooldown: 3
+  Skills:
+  - sound{s=entity.blaze.shoot;v=1.6;p=0.5} @target
+  - particlering{p=lava;radius=3;points=36;amount=1;y=0.2} @targetlocation
+  - particlering{p=flame;radius=3;points=36;amount=1;y=0.3} @targetlocation
+  - projectile{type=METEOR;hfs=16;onTick=AST_FORJA_ERUPCION_TICK;onEnd=AST_FORJA_ERUPCION_FIN;v=10;i=1;hR=1;vR=1;hp=false;mr=40;bulletType=DISPLAY;bulletMaterial=MAGMA_BLOCK;bulletScale=2,2,2}
+
+AST_FORJA_ERUPCION_TICK:
+  Skills:
+  - particles{p=flame;amount=8;hS=0.7;vS=0.7;speed=0} @origin
+  - particles{p=large_smoke;amount=2;hS=0.4;vS=0.4;speed=0} @origin
+
+AST_FORJA_ERUPCION_FIN:
+  Skills:
+  - sound{s=entity.generic.explode;v=1.2;p=0.8} @origin
+  - sound{s=block.lava.extinguish;v=1.2;p=0.6} @origin
+  - particlering{p=lava;radius=3;points=32;amount=2;y=0.2} @origin
+  - particles{p=lava;amount=30;hS=1.2;vS=2;y=1;speed=0.1} @origin
+  - particles{p=flame;amount=40;hS=0.8;vS=2.5;y=1.5;speed=0.04} @origin
+  - damage{a=10} @PlayersNearOrigin{r=3}
+  - throw{velocity=2;velocityY=5} @PlayersNearOrigin{r=3}
 
 AST_JEFE_SLAM_astral_momia:
   Cooldown: 9
@@ -1025,6 +1054,25 @@ AST_JEFE_METEORO_FIN_astral_momia:
   - particles{p=cloud;amount=30;hS=1.2;vS=0.4;speed=0.05} @origin
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=SLOWNESS;duration=40;level=1} @PlayersNearOrigin{r=3}
+
+AST_JEFE_DASH_astral_momia:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.husk.ambient;v=1.8;p=0.6} @self
+  - particles{p=cloud;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=cloud;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=cloud;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> f2d27a 5 arena"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 
 AST_JEFE_MAGO_astral_momia:
   Cooldown: 1
@@ -1112,6 +1160,25 @@ AST_JEFE_METEORO_FIN_astral_yeti:
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=SLOWNESS;duration=60;level=1} @PlayersNearOrigin{r=3}
 
+AST_JEFE_DASH_astral_yeti:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.ravager.roar;v=1.8;p=0.6} @self
+  - particles{p=snowflake;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=snowflake;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=snowflake;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> bfefff 5 hielo"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
+
 AST_JEFE_MAGO_astral_yeti:
   Cooldown: 1
   TargetConditions:
@@ -1197,6 +1264,25 @@ AST_JEFE_METEORO_FIN_astral_golem_forja:
   - particles{p=flame;amount=30;hS=1.2;vS=0.4;speed=0.05} @origin
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - ignite{ticks=50} @PlayersNearOrigin{r=3}
+
+AST_JEFE_DASH_astral_golem_forja:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.blaze.shoot;v=1.8;p=0.6} @self
+  - particles{p=flame;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=flame;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=flame;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> ff6a1a 5 fuego"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 
 AST_JEFE_MAGO_astral_golem_forja:
   Cooldown: 1
@@ -1284,6 +1370,25 @@ AST_JEFE_METEORO_FIN_astral_cangrejo:
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - throw{velocity=6;velocityY=2} @PlayersNearOrigin{r=3}
 
+AST_JEFE_DASH_astral_cangrejo:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.guardian.attack;v=1.8;p=0.6} @self
+  - particles{p=bubble_pop;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> 3fd0ff 5 agua"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
+
 AST_JEFE_MAGO_astral_cangrejo:
   Cooldown: 1
   TargetConditions:
@@ -1369,6 +1474,25 @@ AST_JEFE_METEORO_FIN_astral_chaman:
   - particles{p=happy_villager;amount=30;hS=1.2;vS=0.4;speed=0.05} @origin
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=POISON;duration=60;level=1} @PlayersNearOrigin{r=3}
+
+AST_JEFE_DASH_astral_chaman:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.evoker.prepare_attack;v=1.8;p=0.6} @self
+  - particles{p=happy_villager;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=happy_villager;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=happy_villager;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> 7cff5a 5 veneno"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 
 AST_JEFE_MAGO_astral_chaman:
   Cooldown: 1
@@ -1456,6 +1580,25 @@ AST_JEFE_METEORO_FIN_astral_coloso_musgoso:
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=SLOWNESS;duration=40;level=0} @PlayersNearOrigin{r=3}
 
+AST_JEFE_DASH_astral_coloso_musgoso:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.iron_golem.attack;v=1.8;p=0.6} @self
+  - particles{p=spore_blossom_air;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=spore_blossom_air;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=spore_blossom_air;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> 5fe05a 5 naturaleza"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
+
 AST_JEFE_MAGO_astral_coloso_musgoso:
   Cooldown: 1
   TargetConditions:
@@ -1539,6 +1682,25 @@ AST_JEFE_METEORO_FIN_astral_mina_capataz:
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=SLOWNESS;duration=40;level=0} @PlayersNearOrigin{r=3}
 
+AST_JEFE_DASH_astral_mina_capataz:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.drowned.shoot;v=1.8;p=0.6} @self
+  - particles{p=bubble_pop;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=bubble_pop;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> 4fe0c8 5 agua"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
+
 AST_JEFE_MAGO_astral_mina_capataz:
   Cooldown: 1
   TargetConditions:
@@ -1621,6 +1783,25 @@ AST_JEFE_METEORO_FIN_astral_mina_golem:
   - particles{p=crit;amount=30;hS=1.2;vS=0.4;speed=0.05} @origin
   - basedamage{multiplier=1.4} @PlayersNearOrigin{r=3}
   - potion{type=SLOWNESS;duration=40;level=0} @PlayersNearOrigin{r=3}
+
+AST_JEFE_DASH_astral_mina_golem:
+  Cooldown: 10
+  Skills:
+  - sound{s=entity.ravager.roar;v=2;p=1.3} @self
+  - sound{s=entity.iron_golem.attack;v=1.8;p=0.6} @self
+  - particles{p=crit;amount=40;hS=1.2;vS=1.5;y=1;speed=0.08} @self
+  - particlering{p=crit;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - particlering{p=crit;radius=1.5;points=20;amount=1;y=0.2} @targetlocation
+  - delay 12
+  - particlering{p=crit;radius=2.5;points=32;amount=1;y=0.2} @targetlocation
+  - delay 6
+  - lunge{velocity=3.2;velocityY=0.35} @target
+  - delay 10
+  - sound{s=entity.generic.explode;v=1.3;p=0.7} @self
+  - particles{p=explosion;amount=4;hS=1.5;vS=0.3} @self
+  - command{c="astralfx golpe <caster.l.w> <caster.l.x> <caster.l.y> <caster.l.z> c8c8c8 5 piedra"}
+  - basedamage{multiplier=1.6} @PlayersInRadius{r=5}
+  - throw{velocity=4;velocityY=2} @PlayersInRadius{r=5}
 
 AST_JEFE_MAGO_astral_mina_golem:
   Cooldown: 1

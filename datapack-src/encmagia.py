@@ -4,8 +4,8 @@ from pathlib import Path
 
 # id: nombre, máximo, destinos, descripción. La mesa filtra custom_data, no el material.
 MAGIA = {
-    'poder_arcano': ('Poder Arcano', 5, 'baston', '+4% de daño de hechizo por nivel.'),
-    'fluidez': ('Fluidez', 4, 'baston', '-5% de recarga de hechizo por nivel.'),
+    'poder_arcano': ('Poder Arcano', 5, 'baston', '+4% de daño de hechizo por nivel. En el Libro del Invocador: +4% de daño de las invocaciones.'),
+    'fluidez': ('Fluidez', 4, 'baston', '-5% de recarga de hechizo por nivel. En el Libro del Invocador: -5% de recarga de la invocación.'),
     'sifon_mana': ('Sifón de Maná', 3, 'ofensivo', 'Recupera 1/2/3% del maná máximo al acertar, una vez por lanzamiento.'),
     'marca_arcana': ('Marca Arcana', 3, 'baston', 'El enemigo recibe +5/8/12% de daño de hechizos durante 4 segundos. Renueva, no acumula.'),
     'bendicion': ('Bendición', 3, 'cura', '+10% de curación por nivel. También cura a tu party hasta 2 bloques más lejos.'),

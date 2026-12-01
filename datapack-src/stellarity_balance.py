@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/stellarity'
 STAMP = (2026, 11, 26, 0, 0, 0)
 PLUGIN = '''name: AstralStellarity
-version: 1.2.0
+version: 1.3.0
 main: astral.stellarity.AstralStellarity
 api-version: '26.1.2'
 softdepend: [AuraSkills, AstralMesa]
@@ -36,17 +36,37 @@ def defense_patch(text):
     return '\n'.join(lines) + '\n'
 
 
+# Stellarity original (terceros, no va al repo): copia del server en .local para el parche de abajo.
+STELLARITY_ZIP = ROOT / '.local/stellarity/Stellarity-5.4.2.zip'
+# Lag 01/12/2026: Stellarity leia el NBT de cada gato/gallina/vaca/rana/cerdo/lobo en CADA tick para ver si era
+# variante del End. La variante no cambia despues de aparecer: se revisa una sola vez y se marca astral.var_ok.
+ANIMAL_VIEJO = ('execute as @e[type=#stellarity:end_variant_animals,tag=!smithed.entity,nbt={variant:"stellarity:end"}] '
+                'run function stellarity:entity/animal/convert')
+ANIMAL_NUEVO = ('execute as @e[type=#stellarity:end_variant_animals,tag=!smithed.entity,tag=!astral.var_ok] '
+                'run function astral:compat/animal_end')
+
+
+def animal_patch(text):
+    assert ANIMAL_VIEJO in text, 'Stellarity cambio entity/main: revisar el parche de animales'
+    return text.replace(ANIMAL_VIEJO, ANIMAL_NUEVO)
+
+
 def generate():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT/'tiers.json').write_text(json.dumps(rows(),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
-    # Solo una funcion propia como overlay; verifica contra la version publicada, sin empaquetar trabajo previo.
-    published = subprocess.check_output(['git','show','HEAD:build/AstralRPG-Items.zip'],cwd=ROOT)
-    import io
-    with zipfile.ZipFile(io.BytesIO(published)) as z:
+    # player/def sale del datapack ya armado (build.py ya aplica defense_patch). Con la copia de git HEAD el
+    # Compat (que carga ultimo) pisaba cambios sin commit de player/def: 01/12 casi apaga Proteccion/Filo por puntaje.
+    with zipfile.ZipFile(ROOT/'build/AstralRPG-Items.zip') as z:
         original = z.read('data/astral/function/player/def.mcfunction').decode()
+    with zipfile.ZipFile(STELLARITY_ZIP) as z:
+        entity_main = z.read('data/stellarity/function/entity/main.mcfunction').decode()
     with zipfile.ZipFile(OUT/'AstralStellarity-Compat.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo('pack.mcmeta',STAMP),json.dumps({'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Compatibilidad propia AstralStellarity: Defensa sin barra vanilla'}}))
         z.writestr(zipfile.ZipInfo('data/astral/function/player/def.mcfunction',STAMP),defense_patch(original))
+        z.writestr(zipfile.ZipInfo('data/stellarity/function/entity/main.mcfunction',STAMP),animal_patch(entity_main))
+        z.writestr(zipfile.ZipInfo('data/astral/function/compat/animal_end.mcfunction',STAMP),
+                   'execute if entity @s[nbt={variant:"stellarity:end"}] run function stellarity:entity/animal/convert\n'
+                   'tag @s add astral.var_ok\n')
 
 
 def menus():

@@ -1,5 +1,5 @@
 spawn_astral_mapache:
-  Action: ADD
+  Action: REPLACE
   Type: astral_mapache
   Worlds: world
   Chance: 0.06
@@ -11,8 +11,10 @@ spawn_astral_mapache:
   - minecraft:dark_forest
   - minecraft:old_growth_pine_taiga
   - minecraft:taiga
+  Conditions:
+  - outside true
 spawn_astral_pinguino:
-  Action: ADD
+  Action: REPLACE
   Type: astral_pinguino
   Worlds: world
   Chance: 0.08
@@ -24,8 +26,10 @@ spawn_astral_pinguino:
   - minecraft:frozen_ocean
   - minecraft:snowy_beach
   - minecraft:frozen_peaks
+  Conditions:
+  - outside true
 spawn_astral_espantapajaros:
-  Action: ADD
+  Action: REPLACE
   Type: astral_espantapajaros
   Worlds: world
   Chance: 0.05
@@ -37,9 +41,10 @@ spawn_astral_espantapajaros:
   - minecraft:savanna
   - minecraft:meadow
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}
 spawn_astral_espantapajaros_elite:
-  Action: ADD
+  Action: REPLACE
   Type: astral_espantapajaros_elite
   Worlds: world
   Chance: 0.0075
@@ -51,9 +56,10 @@ spawn_astral_espantapajaros_elite:
   - minecraft:savanna
   - minecraft:meadow
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}
 spawn_astral_abejorro:
-  Action: ADD
+  Action: REPLACE
   Type: astral_abejorro
   Worlds: world
   Chance: 0.04
@@ -64,8 +70,10 @@ spawn_astral_abejorro:
   - minecraft:dark_forest
   - minecraft:swamp
   - minecraft:mangrove_swamp
+  Conditions:
+  - outside true
 spawn_astral_abejorro_elite:
-  Action: ADD
+  Action: REPLACE
   Type: astral_abejorro_elite
   Worlds: world
   Chance: 0.006
@@ -76,8 +84,10 @@ spawn_astral_abejorro_elite:
   - minecraft:dark_forest
   - minecraft:swamp
   - minecraft:mangrove_swamp
+  Conditions:
+  - outside true
 spawn_astral_arana:
-  Action: ADD
+  Action: REPLACE
   Type: astral_arana
   Worlds: world
   Chance: 0.05
@@ -91,7 +101,7 @@ spawn_astral_arana:
   Conditions:
   - outside false
 spawn_astral_arana_elite:
-  Action: ADD
+  Action: REPLACE
   Type: astral_arana_elite
   Worlds: world
   Chance: 0.0075
@@ -105,7 +115,7 @@ spawn_astral_arana_elite:
   Conditions:
   - outside false
 spawn_astral_cara:
-  Action: ADD
+  Action: REPLACE
   Type: astral_cara
   Worlds: world
   Chance: 0.03
@@ -117,9 +127,10 @@ spawn_astral_cara:
   - minecraft:dark_forest
   - minecraft:badlands
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}
 spawn_astral_cara_elite:
-  Action: ADD
+  Action: REPLACE
   Type: astral_cara_elite
   Worlds: world
   Chance: 0.0045
@@ -131,9 +142,10 @@ spawn_astral_cara_elite:
   - minecraft:dark_forest
   - minecraft:badlands
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}
 spawn_astral_grillo:
-  Action: ADD
+  Action: REPLACE
   Type: astral_grillo
   Worlds: world
   Chance: 0.025
@@ -143,8 +155,10 @@ spawn_astral_grillo:
   - minecraft:plains
   - minecraft:meadow
   - minecraft:sunflower_plains
+  Conditions:
+  - outside true
 spawn_astral_chocobo:
-  Action: ADD
+  Action: REPLACE
   Type: astral_chocobo
   Worlds: world
   Chance: 0.02
@@ -154,8 +168,10 @@ spawn_astral_chocobo:
   - minecraft:savanna
   - minecraft:savanna_plateau
   - minecraft:plains
+  Conditions:
+  - outside true
 spawn_astral_escarabajo:
-  Action: ADD
+  Action: REPLACE
   Type: astral_escarabajo
   Worlds: world
   Chance: 0.02
@@ -165,8 +181,10 @@ spawn_astral_escarabajo:
   - minecraft:jungle
   - minecraft:sparse_jungle
   - minecraft:bamboo_jungle
+  Conditions:
+  - outside true
 spawn_astral_lagarto:
-  Action: ADD
+  Action: REPLACE
   Type: astral_lagarto
   Worlds: world
   Chance: 0.025
@@ -176,8 +194,10 @@ spawn_astral_lagarto:
   - minecraft:swamp
   - minecraft:mangrove_swamp
   - minecraft:river
+  Conditions:
+  - outside true
 spawn_astral_ave:
-  Action: ADD
+  Action: REPLACE
   Type: astral_ave
   Worlds: world
   Chance: 0.01
@@ -188,8 +208,10 @@ spawn_astral_ave:
   - minecraft:stony_peaks
   - minecraft:jagged_peaks
   - minecraft:meadow
+  Conditions:
+  - outside true
 spawn_astral_pterodactilo:
-  Action: ADD
+  Action: REPLACE
   Type: astral_pterodactilo
   Worlds: world
   Chance: 0.008
@@ -200,8 +222,10 @@ spawn_astral_pterodactilo:
   - minecraft:eroded_badlands
   - minecraft:wooded_badlands
   - minecraft:jungle
+  Conditions:
+  - outside true
 spawn_astral_momia:
-  Action: ADD
+  Action: REPLACE
   Type: astral_momia
   Worlds: world
   Chance: 0.0015
@@ -209,8 +233,10 @@ spawn_astral_momia:
   Reason: NATURAL
   Biomes:
   - minecraft:desert
+  Conditions:
+  - outside true
 spawn_astral_momia_ancestral:
-  Action: ADD
+  Action: REPLACE
   Type: astral_momia_ancestral
   Worlds: world
   Chance: 0.000375
@@ -218,8 +244,10 @@ spawn_astral_momia_ancestral:
   Reason: NATURAL
   Biomes:
   - minecraft:desert
+  Conditions:
+  - outside true
 spawn_astral_yeti:
-  Action: ADD
+  Action: REPLACE
   Type: astral_yeti
   Worlds: world
   Chance: 0.0012
@@ -229,8 +257,10 @@ spawn_astral_yeti:
   - minecraft:frozen_peaks
   - minecraft:snowy_slopes
   - minecraft:ice_spikes
+  Conditions:
+  - outside true
 spawn_astral_yeti_ancestral:
-  Action: ADD
+  Action: REPLACE
   Type: astral_yeti_ancestral
   Worlds: world
   Chance: 0.0003
@@ -240,8 +270,10 @@ spawn_astral_yeti_ancestral:
   - minecraft:frozen_peaks
   - minecraft:snowy_slopes
   - minecraft:ice_spikes
+  Conditions:
+  - outside true
 spawn_astral_golem_forja:
-  Action: ADD
+  Action: REPLACE
   Type: astral_golem_forja
   Worlds: world_nether
   Chance: 0.002
@@ -252,7 +284,7 @@ spawn_astral_golem_forja:
   - minecraft:nether_wastes
   - minecraft:crimson_forest
 spawn_astral_golem_forja_ancestral:
-  Action: ADD
+  Action: REPLACE
   Type: astral_golem_forja_ancestral
   Worlds: world_nether
   Chance: 0.0005
@@ -263,7 +295,7 @@ spawn_astral_golem_forja_ancestral:
   - minecraft:nether_wastes
   - minecraft:crimson_forest
 spawn_astral_cangrejo:
-  Action: ADD
+  Action: REPLACE
   Type: astral_cangrejo
   Worlds: world
   Chance: 0.002
@@ -273,8 +305,10 @@ spawn_astral_cangrejo:
   - minecraft:beach
   - minecraft:stony_shore
   - minecraft:warm_ocean
+  Conditions:
+  - outside true
 spawn_astral_cangrejo_elite:
-  Action: ADD
+  Action: REPLACE
   Type: astral_cangrejo_elite
   Worlds: world
   Chance: 0.0003
@@ -284,8 +318,10 @@ spawn_astral_cangrejo_elite:
   - minecraft:beach
   - minecraft:stony_shore
   - minecraft:warm_ocean
+  Conditions:
+  - outside true
 spawn_astral_cangrejo_ancestral:
-  Action: ADD
+  Action: REPLACE
   Type: astral_cangrejo_ancestral
   Worlds: world
   Chance: 0.0005
@@ -295,8 +331,10 @@ spawn_astral_cangrejo_ancestral:
   - minecraft:beach
   - minecraft:stony_shore
   - minecraft:warm_ocean
+  Conditions:
+  - outside true
 spawn_astral_chaman:
-  Action: ADD
+  Action: REPLACE
   Type: astral_chaman
   Worlds: world
   Chance: 0.0015
@@ -306,9 +344,10 @@ spawn_astral_chaman:
   - minecraft:swamp
   - minecraft:mangrove_swamp
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}
 spawn_astral_chaman_ancestral:
-  Action: ADD
+  Action: REPLACE
   Type: astral_chaman_ancestral
   Worlds: world
   Chance: 0.000375
@@ -318,4 +357,5 @@ spawn_astral_chaman_ancestral:
   - minecraft:swamp
   - minecraft:mangrove_swamp
   Conditions:
-  - night true
+  - outside true
+  - lightlevel{l=0to7}

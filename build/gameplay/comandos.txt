@@ -45,6 +45,7 @@ mv gamerule set minecraft:keep_inventory true exp_desierto
 mv gamerule set minecraft:keep_inventory true exp_hielo
 mv gamerule set minecraft:keep_inventory true exp_santuario
 execute in minecraft:santuario_azeroth run gamerule minecraft:keep_inventory true
+mv gamerule set minecraft:keep_inventory true world_the_end
 rg flag -w bosque __global__ block-break deny
 rg flag -w bosque __global__ block-place deny
 rg flag -w bosque __global__ build deny

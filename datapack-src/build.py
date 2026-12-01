@@ -1664,6 +1664,10 @@ fn("player/def", [
     "execute if score #pub astral.filo matches 0 if entity @s[name=ByTrainx] run tag @s add astral.filo",
     "execute if score #pub astral.filo matches 0 unless entity @s[name=ByTrainx] run tag @s remove astral.filo",
     "execute if score #pub astral.filo matches -1 run tag @s remove astral.filo",
+    # Copia de las etiquetas en puntaje: los encantamientos leen el puntaje (leer la etiqueta por NBT
+    # copiaba al jugador entero en cada golpe: 45% de los ticks lentos el 30/11).
+    "execute store success score @s astral.protdef if entity @s[tag=astral.protdef]",
+    "execute store success score @s astral.filo if entity @s[tag=astral.filo]",
 ] + [f'execute store result score #p astral.tmp run data get storage {NS}:tmp eq.{slot}.components."minecraft:custom_data".astral.def\n'
      f"scoreboard players operation #d astral.tmp += #p astral.tmp\n"
      # Proteccion (escala.PROT_DEF_PCT): nivel x % de la Defensa de esta pieza, solo con astral.protdef.
@@ -1744,8 +1748,8 @@ fn("vandef/privado", ["scoreboard players set #pub astral.vandef 0", "tag @a rem
 fn("vandef/apagar", ["scoreboard players set #pub astral.vandef -1", "tag @a remove astral.vandef",
                      'tellraw @s {"text":"Armadura vanilla como Defensa: APAGADA (reduccion de Minecraft)","color":"red"}'])
 # Protecciones de Minecraft: mismo efecto que el original salvo para quien tiene astral.protdef (ahi da Defensa).
-_SIN_PROTDEF = {"condition": "minecraft:inverted", "term": {"condition": "minecraft:entity_properties",
-                "entity": "this", "predicate": {"nbt": '{Tags:["astral.protdef"]}'}}}
+_SIN_PROTDEF = {"condition": "minecraft:inverted", "term": {"condition": "minecraft:entity_scores",
+                "entity": "this", "scores": {"astral.protdef": {"min": 1}}}}
 def _prot_vanilla(ench, base, tag, anvil, weight, min_c, max_c, attrs=None):
     tags = ([{"expected": True, "id": f"minecraft:{tag}"}] if tag else []) + \
            [{"expected": False, "id": "minecraft:bypasses_invulnerability"}]
@@ -1770,7 +1774,7 @@ _prot_vanilla("blast_protection", 2.0, "is_explosion", 4, 2, (5, 8), (13, 8), {
 _prot_vanilla("projectile_protection", 2.0, "is_projectile", 2, 5, (3, 6), (9, 6))
 # Filo de Minecraft (26/11): +FILO_PCT% por nivel para quien tiene astral.filo; el resto, el +1..+3 fijo original.
 from escala import FILO_PCT
-_CON_FILO = {"condition": "minecraft:entity_properties", "entity": "attacker", "predicate": {"nbt": '{Tags:["astral.filo"]}'}}
+_CON_FILO = {"condition": "minecraft:entity_scores", "entity": "attacker", "scores": {"astral.filo": {"min": 1}}}
 put("data/minecraft/enchantment/sharpness.json", {
     "anvil_cost": 1, "description": {"translate": "enchantment.minecraft.sharpness"},
     "effects": {"minecraft:damage": [
@@ -1785,16 +1789,16 @@ put("data/minecraft/enchantment/sharpness.json", {
     "supported_items": "#minecraft:enchantable/sharp_weapon", "weight": 10})
 fn("filo/publico", ["scoreboard players set #pub astral.filo 1",
                     'tellraw @s {"text":"Filo en porcentaje: ABIERTO a todos (falta /astralmesa filo publico para la ficha)","color":"green"}'])
-fn("filo/privado", ["scoreboard players set #pub astral.filo 0", "tag @a remove astral.filo",
+fn("filo/privado", ["scoreboard players set #pub astral.filo 0", "tag @a remove astral.filo", "scoreboard players set @a astral.filo 0",
                     'tellraw @s {"text":"Filo en porcentaje: solo ByTrainx","color":"yellow"}'])
-fn("filo/apagar", ["scoreboard players set #pub astral.filo -1", "tag @a remove astral.filo",
+fn("filo/apagar", ["scoreboard players set #pub astral.filo -1", "tag @a remove astral.filo", "scoreboard players set @a astral.filo 0",
                    'tellraw @s {"text":"Filo en porcentaje: APAGADO (Filo de Minecraft)","color":"red"}'])
 # /function astral:protdef/publico abre la Proteccion-Defensa a todos; privado la deja solo en ByTrainx.
 fn("protdef/publico", ["scoreboard players set #pub astral.protdef 1",
                        'tellraw @s {"text":"Proteccion como Defensa: ABIERTA a todos","color":"green"}'])
-fn("protdef/privado", ["scoreboard players set #pub astral.protdef 0", "tag @a remove astral.protdef",
+fn("protdef/privado", ["scoreboard players set #pub astral.protdef 0", "tag @a remove astral.protdef", "scoreboard players set @a astral.protdef 0",
                        'tellraw @s {"text":"Proteccion como Defensa: solo ByTrainx","color":"yellow"}'])
-fn("protdef/apagar", ["scoreboard players set #pub astral.protdef -1", "tag @a remove astral.protdef",
+fn("protdef/apagar", ["scoreboard players set #pub astral.protdef -1", "tag @a remove astral.protdef", "scoreboard players set @a astral.protdef 0",
                       'tellraw @s {"text":"Proteccion como Defensa: APAGADA (Proteccion de Minecraft para todos)","color":"red"}'])
 # Vida base estilo Hypixel (escala.VIDA_JUGADOR_BASE). La armadura suma VIDA_PIEZA por pieza.
 fn("player/vida_base", [
@@ -1954,6 +1958,76 @@ fn("jvan/privado", ["scoreboard players set #pub astral.jvan 0",
                     'tellraw @s {"text":"Wither y Warden por tier: solo cerca de ByTrainx","color":"yellow"}'])
 fn("jvan/apagar", ["scoreboard players set #pub astral.jvan -1",
                    'tellraw @s {"text":"Wither y Warden por tier: APAGADO (como en Minecraft)","color":"red"}'])
+# 01/12 (dueno): jefes de Incendium (Hovering Inferno) y Stellarity (Empress of Light, Shulking) con tier.
+# Sus fases miran la vida real (Inferno <200/<450, Empress <=250, muerte 0..10), asi que NO se les sube la vida:
+# se les pone el tier del jugador mas cercano (astral.jmN = dano de jefe) y el Skript astral_jefes_externos.sk
+# achica cada golpe x vida_original / jefe_vida(tier): aguantan lo mismo que un jefe de su tier y las fases siguen.
+# Si mob/roll ya los habia tomado como mob comun, se deshace (modificadores, elite, Health 1e30, nombre).
+# #pub astral.jext: 1 todos, 0 (por defecto) solo cerca de ByTrainx, -1 apagado (quedan como antes).
+JEXT_NOMBRES = [
+    ("type=minecraft:blaze,tag=in.hovering_inferno", '{translate:"incendium.admin.menu.inferno",fallback:"Hovering Inferno",color:"#ff6600"}'),
+    ("type=minecraft:vindicator,tag=stellarity.empress_of_light", '{translate:"entity.stellarity.empress_of_light",fallback:"Empress of Light",color:"#AF4BFF"}'),
+    ("type=minecraft:shulker,tag=stellarity.shulking.body", '{translate:"entity.stellarity.shulking",fallback:"Shulking",color:"#FF00FF"}'),
+]
+fn("jext/jefe", [
+    "execute if score #pub astral.jext matches -1 run return 0",
+    "execute if score #pub astral.jext matches 0 unless entity @p[distance=..128,gamemode=!spectator,name=ByTrainx] run return 0",
+    "tag @s add astral.jx",
+    "tag @s add astral.seen",
+    # El cuerpo de la animacion de muerte de la Empress (5 de vida, invulnerable) no se toca.
+    "execute if entity @s[tag=stellarity.empress_of_light.death_animation] run return 0",
+    "scoreboard players set #mt astral.tmp 1",
+    f"execute as @p[distance=..128,gamemode=!spectator] run function {NS}:player/lvl",
+    "execute if entity @a[distance=..128,gamemode=!spectator] run scoreboard players operation #mt astral.tmp = @p[distance=..128,gamemode=!spectator] astral.wt",
+    "execute if score #mt astral.tmp matches ..0 run scoreboard players set #mt astral.tmp 1",
+    # Deshacer lo de mob comun (mob/roll + elite) si llego antes.
+    "execute if score @s astral.mt matches 1.. run tag @s add astral.jxfix",
+    *[f"attribute @s minecraft:{a} modifier remove {NS}:{m}" for a, m in (
+        ("max_health", "tier"), ("max_health", "mazmorra"), ("max_health", "elite"), ("attack_damage", "elite"),
+        ("movement_speed", "elite"), ("armor", "elite"), ("knockback_resistance", "elite"), ("follow_range", "elite"))],
+    *[f"tag @s remove astral.elite{i}" for i in ("", 1, 2, 3, 4, 5)],
+    *[f"tag @s remove astral.mt{t}" for t in range(1, TIER_MAX + 1)],
+    "tag @s remove astral.hpname",
+    "execute if entity @s[tag=astral.jxfix] store result entity @s Health float 1 run attribute @s minecraft:max_health get 1",
+    "tag @s remove astral.jxfix",
+    # Con el golpe achicado su armadura (Inferno 20, Empress 12) sacaria hasta 80% mas: sin armadura propia.
+    "execute unless entity @s[type=minecraft:shulker] run attribute @s minecraft:armor base set 0",
+    "execute unless entity @s[type=minecraft:shulker] run attribute @s minecraft:armor_toughness base set 0",
+    # Tier: dano de jefe (astral.jmN) y astral.mtN/astral.mt para premios como un mob de ese tier.
+    "scoreboard players operation @s astral.mt = #mt astral.tmp",
+    *[f"execute if score #mt astral.tmp matches {t} run tag @s add astral.jm{t}" for t in range(1, TIER_MAX + 1)],
+    *[f"execute if score #mt astral.tmp matches {t} run tag @s add astral.mt{t}" for t in range(1, TIER_MAX + 1)],
+    # El Shulking pega desde el allay que lo lleva: tambien con dano de jefe.
+    *[f"execute if entity @s[tag=stellarity.shulking.body] if score #mt astral.tmp matches {t} on vehicle run tag @s add astral.jm{t}"
+      for t in range(1, TIER_MAX + 1)],
+    "execute if entity @s[tag=stellarity.shulking.body] on vehicle run tag @s add astral.jx",
+    # Nombre: [T#] + nombre del jefe (sin corazones: la vida real es la de su datapack; la barra de jefe la muestra).
+    *[f"execute if entity @s[{sel}] run data modify entity @s CustomName set value {nom}" for sel, nom in JEXT_NOMBRES],
+    f"data modify storage {NS}:tmp mob.n set value []",
+    *[f"execute if score #mt astral.tmp matches {t} run data modify storage {NS}:tmp mob.n append value "
+      f"{{text:\"[T{t}] \",color:\"{COLOR_TIER[t]}\"}}" for t in range(1, TIER_MAX + 1)],
+    f"data modify storage {NS}:tmp mob.n append from entity @s CustomName",
+    f"data modify entity @s CustomName set from storage {NS}:tmp mob.n",
+    "data modify entity @s CustomNameVisible set value 1b",
+    "team leave @s[team=in.noname]",
+])
+fn("jext/load", [
+    "scoreboard objectives add astral.jext dummy",
+    "execute unless score #pub astral.jext matches -1..1 run scoreboard players set #pub astral.jext 0",
+    f"schedule function {NS}:jext/loop 20t replace",
+])
+fn("jext/loop", [
+    f"execute as @e[type=minecraft:blaze,tag=in.hovering_inferno,tag=!astral.jx] at @s run function {NS}:jext/jefe",
+    f"execute as @e[type=minecraft:vindicator,tag=stellarity.empress_of_light,tag=!astral.jx] at @s run function {NS}:jext/jefe",
+    f"execute as @e[type=minecraft:shulker,tag=stellarity.shulking.body,tag=!astral.jx] at @s run function {NS}:jext/jefe",
+    f"schedule function {NS}:jext/loop 20t replace",
+])
+fn("jext/publico", ["scoreboard players set #pub astral.jext 1",
+                    'tellraw @s {"text":"Jefes de Incendium/Stellarity por tier: ABIERTO a todos","color":"green"}'])
+fn("jext/privado", ["scoreboard players set #pub astral.jext 0",
+                    'tellraw @s {"text":"Jefes de Incendium/Stellarity por tier: solo cerca de ByTrainx","color":"yellow"}'])
+fn("jext/apagar", ["scoreboard players set #pub astral.jext -1",
+                   'tellraw @s {"text":"Jefes de Incendium/Stellarity por tier: APAGADO (como vienen)","color":"red"}'])
 for t in range(1, TIER_MAX + 1):
     fn(f"mob/t{t}", [
         f"attribute @s minecraft:max_health modifier add {NS}:tier {round(VIDA_MOB[t] - 1, 4)} add_multiplied_base",
@@ -3156,7 +3230,7 @@ fn("loop/t20", [
     f'execute as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{type:"staff"}}}}] run tag @s add astral.mago',
     f"schedule function {NS}:loop/t20 20t replace",
 ])
-put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load", f"{NS}:jvan/load"]})
+put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load", f"{NS}:jvan/load", f"{NS}:jext/load"]})
 put("data/minecraft/tags/function/tick.json", {"values": [f"{NS}:tick"]})
 
 # chance predicates

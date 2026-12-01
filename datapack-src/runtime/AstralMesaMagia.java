@@ -55,11 +55,14 @@ public final class AstralMesaMagia implements Listener {
     public static boolean accepts(String key, ItemStack item) {
         String id = itemId(item);
         boolean staff = id.matches("baston_([1-9]|10)"), heal = id.equals("varita_curacion"), blast = id.equals("varita_estallido");
+        // 30/11: Libro del Invocador (AstralClases lee Poder Arcano, Fluidez y Sabio Arcano al invocar).
+        boolean book = id.matches("libro_invocador_([1-9]|10)");
         return switch (key) {
             case "bendicion" -> heal;
             case "sifon_mana" -> staff || blast;
-            case "sabio_arcano", "escudo_mana" -> staff || heal || blast;
-            case "poder_arcano", "fluidez", "marca_arcana", "eco_arcano" -> staff;
+            case "sabio_arcano", "escudo_mana" -> staff || heal || blast || book;
+            case "poder_arcano", "fluidez" -> staff || book;
+            case "marca_arcana", "eco_arcano" -> staff;
             default -> false;
         };
     }

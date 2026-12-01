@@ -451,8 +451,10 @@ descripciones:
   nova_structures:wax_wings: La elytra no se gasta... salvo que vueles muy alto de
     día.
   nova_structures:wither_coated: Da efecto wither al golpear (el arma se gasta más).
-  astral:poder_arcano: +4% de daño de hechizo por nivel.
-  astral:fluidez: -5% de recarga de hechizo por nivel.
+  astral:poder_arcano: '+4% de daño de hechizo por nivel. En el Libro del Invocador:
+    +4% de daño de las invocaciones.'
+  astral:fluidez: '-5% de recarga de hechizo por nivel. En el Libro del Invocador:
+    -5% de recarga de la invocación.'
   astral:sifon_mana: Recupera 1/2/3% del maná máximo al acertar, una vez por lanzamiento.
   astral:marca_arcana: El enemigo recibe +5/8/12% de daño de hechizos durante 4 segundos.
     Renueva, no acumula.
@@ -576,6 +578,10 @@ dano-real:
   - 1.6
 cursor:
   activo: true
+  publico: false
+  solo:
+  - ByTrainx
+libro-invocador:
   publico: false
   solo:
   - ByTrainx

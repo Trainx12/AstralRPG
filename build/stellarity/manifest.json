@@ -4,17 +4,17 @@
     {
       "local": "build/stellarity/AstralStellarity.jar",
       "destino": "plugins/AstralStellarity.jar",
-      "sha256": "e9284ddaa3068a4842a8a634a9d561a9b2aaac1454f8b3d10bfc33c23bc03804"
+      "sha256": "3e9e20aaaf8464627ae5aef37cc440778a47f5bb0ffaca2834ff0c66b404cf58"
     },
     {
       "local": "build/mesa/AstralMesa.jar",
       "destino": "plugins/update/AstralMesa.jar",
-      "sha256": "21d798060d39dad2b5652fd81badb1b83311006d93529d7a4002acc9d4733ca1"
+      "sha256": "e02bb209263c28ec06aea8392efbf2a6ea5389ec5c756b4eb89056a70a26eb67"
     },
     {
       "local": "build/stellarity/tiers.json",
       "destino": "plugins/AstralStellarity/tiers.json",
-      "sha256": "7193d677061c6b8a7aec6a55c77a72afc44b75cdd89706950d5e4b5532ea2996"
+      "sha256": "4acc9873642fee4f610aab317cc73625b79bf15cd717e44dc3da676d77b2c728"
     },
     {
       "local": "build/stellarity/config.yml",
@@ -24,7 +24,7 @@
     {
       "local": "build/stellarity/AstralStellarity-Compat.zip",
       "destino": "world/datapacks/AstralStellarity-Compat.zip",
-      "sha256": "9490e2431f490c13fa424357f5ac26ae483f31b095e53a30906fed6aad28b653"
+      "sha256": "296869147a902d7309b5dd6402f86dc9618b975b2110501367c03c3e9c929a37"
     },
     {
       "local": "build/stellarity/menus/g_atlas_seccion_stellarity.yml",

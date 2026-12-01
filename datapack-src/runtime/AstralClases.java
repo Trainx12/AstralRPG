@@ -494,6 +494,13 @@ public final class AstralClases extends JavaPlugin implements Listener {
     }
 
     // ------------------------------------------------------------------------------------------ Invocador
+    /** Nivel de un encantamiento magico (astral:clave) en el libro; 0 si los magicos no estan habilitados para el jugador. */
+    private int encLibro(Player p, ItemStack it, String clave) {
+        if (it == null || !p.getScoreboardTags().contains("astral.encmagia")) return 0;
+        var e = org.bukkit.Registry.ENCHANTMENT.get(new org.bukkit.NamespacedKey("astral", clave));
+        return e == null ? 0 : Math.min(e.getMaxLevel(), it.getEnchantmentLevel(e));
+    }
+
     private void invocar(Player p, int t) {
         long ahora = System.currentTimeMillis();
         Long cd = invCdHasta.get(p.getUniqueId());
@@ -504,13 +511,17 @@ public final class AstralClases extends JavaPlugin implements Listener {
         if (user == null) return;
         if (user.getSkillLevel(Skills.SORCERY) < nivel) { aviso(p, "Necesitas Hechiceria " + nivel + " para este libro"); return; }
         double costo = inv.getAsJsonObject("mana").get(String.valueOf(t)).getAsDouble();
+        // 30/11 (dueno): encantamientos del libro (AstralMesa). Sabio Arcano -4% de mana, Poder Arcano +4% de dano
+        // de las invocaciones y Fluidez -5% de recarga, por nivel (mismos numeros que en los bastones).
+        ItemStack libro = p.getInventory().getItemInMainHand();
+        costo *= 1 - .04 * encLibro(p, libro, "sabio_arcano");
         if (user.getMana() < costo) { aviso(p, "Te falta mana: " + (int) costo + " (tenes " + (int) user.getMana() + ")"); return; }
         user.setMana(user.getMana() - costo);
         quitarInvocaciones(p.getUniqueId());
         Equipo q = equipo(p);
         JsonObject st = inv.getAsJsonObject("stats").getAsJsonObject(String.valueOf(t));
         double vida = st.get("vida").getAsDouble() * (1 + q.get("ivida") / 100);
-        double dano = st.get("dano").getAsDouble() * (1 + q.get("idano") / 100);
+        double dano = st.get("dano").getAsDouble() * (1 + q.get("idano") / 100) * (1 + .04 * encLibro(p, libro, "poder_arcano"));
         int n = inv.getAsJsonObject("cantidad").get(String.valueOf(t)).getAsInt();
         List<UUID> lista = new ArrayList<>();
         for (int i = 0; i < n; i++) {
@@ -554,7 +565,7 @@ public final class AstralClases extends JavaPlugin implements Listener {
         if (lista.isEmpty()) return;
         invocaciones.put(p.getUniqueId(), lista);
         invocacionFin.put(p.getUniqueId(), ahora + (long) (d(inv, "duracion") * 1000));
-        double recarga = d(inv, "recarga") * (1 - q.get("cdr") / 100);
+        double recarga = d(inv, "recarga") * (1 - q.get("cdr") / 100) * (1 - .05 * encLibro(p, libro, "fluidez"));
         invCdHasta.put(p.getUniqueId(), ahora + (long) (recarga * 1000));
         invCdTotal.put(p.getUniqueId(), recarga);
         p.getWorld().playSound(p.getLocation(), Sound.ENTITY_EVOKER_PREPARE_SUMMON, 1f, 1f);
