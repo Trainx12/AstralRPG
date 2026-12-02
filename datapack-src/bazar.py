@@ -28,7 +28,11 @@ if not {'--solo-compilar', '--solo-categorias'} & set(sys.argv):
     import gemas
     import manzanas
     from tanda4b import COINS
-    EQUIPO_POR_TIER = {t: E.PLATA_MOB_TIER[t] * 2 for t in range(1, 11)}
+    # Pedido del dueno 02/12/2026: T4 = $100.000; x2 por tier desde T4.
+    EQUIPO_POR_TIER = {
+        1: 10000, 2: 25000, 3: 50000, 4: 100000, 5: 200000,
+        6: 400000, 7: 800000, 8: 1600000, 9: 3200000, 10: 6400000,
+    }
 # Tabla editable: id -> (categoría, referencia). Nombre/material/componentes se leen
 # de los generadores reales, nunca se inventan duplicados de los ítems.
     PRODUCTOS = {iid: ('Combate', 15000) for iid in MATERIALS}
@@ -208,6 +212,10 @@ def generate():
     OUT.mkdir(parents=True, exist_ok=True)
     cfg = {'publico': False, 'pausado': False, 'respaldo-zona': 'America/Argentina/Buenos_Aires',
            'respaldo-hora': '04:45', 'equipo-precios': EQUIPO_POR_TIER}
+    # Conservar opciones operativas existentes al regenerar los precios del equipo.
+    if (OUT / 'config.yml').exists():
+        cfg.update(json.loads((OUT / 'config.yml').read_text(encoding='utf8')))
+    cfg['equipo-precios'] = EQUIPO_POR_TIER
     # JSON es YAML válido; evita depender de PyYAML para generar.
     (OUT / 'config.yml').write_text(json.dumps(cfg, ensure_ascii=False, indent=2)+'\n', encoding='utf8')
     data = {'productos': catalogo, 'equipo': equipo}

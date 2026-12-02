@@ -201,8 +201,8 @@ public final class BazarProbe {
         ok(cfg.getConfigurationSection("equipo").getKeys(false).stream().noneMatch(id->id.startsWith("taladro_")||id.startsWith("motosierra_")||id.equals("agua_pico")),"oficios taladros motosierras fuera de lista");
         a.getInventory().setItem(0,weapon);b.deposit(a,0,1,"equipo","sale");a.getInventory().setItem(1,armor);b.deposit(a,1,1,"equipo","sale");
         var tiers=new HashMap<Long,Integer>();for(var c:s.claims(u))if(c.basket().equals("sale"))tiers.put(c.id(),b.gear(b.claimItem(c)).tier());
-        wallet=s.wallet(u);s.sellEquipment(u,"sale",b.equipmentPrices,tiers);ok(s.wallet(u)==wallet+300000+1200000,"equipo paga T1 3000 + T3 12000");
-        s.sellEquipment(u,"sale",b.equipmentPrices,tiers);ok(s.wallet(u)==wallet+1500000,"doble confirmar no paga dos veces");
+        wallet=s.wallet(u);s.sellEquipment(u,"sale",b.equipmentPrices,tiers);ok(s.wallet(u)==wallet+1000000+5000000,"equipo paga T1 10000 + T3 50000");
+        s.sellEquipment(u,"sale",b.equipmentPrices,tiers);ok(s.wallet(u)==wallet+6000000,"doble confirmar no paga dos veces");
         a.getInventory().setItem(0,armor);b.equipmentScreen(a,"close-test");b.deposit(a,0,1,"equipo","close-test");a.closeInventory();
         ok(Arrays.stream(a.getInventory().getStorageContents()).filter(Objects::nonNull).anyMatch(it->it.isSimilar(armor)),"cerrar sin confirmar devuelve equipo");
         a.getInventory().clear();a.getInventory().setItem(0,armor);b.equipmentScreen(a,"full-test");b.deposit(a,0,1,"equipo","full-test");for(int i=0;i<36;i++)a.getInventory().setItem(i,new ItemStack(Material.STONE,64));a.closeInventory();

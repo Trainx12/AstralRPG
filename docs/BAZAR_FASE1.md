@@ -73,9 +73,11 @@ quedan fuera. Los materiales sin precio NPC usan referencias iniciales editables
 
 Equipo: únicamente armas y armaduras Astrales de la lista positiva. Incluye libros de
 Invocador, guantes y armas especiales. Se vende solo al servidor; nunca se compra ni
-se crean órdenes entre jugadores. Pago por pieza = `PLATA_MOB_TIER[tier] * 2`:
-3.000 / 6.000 / 12.000 / 24.000 / 50.000 / 100.000 / 200.000 / 400.000 / 800.000 /
-1.600.000. No varía por encantamientos, gema, reforja o mejora. La confirmación informa
+se crean órdenes entre jugadores. Pago por pieza T1–T10 (tabla editable
+`EQUIPO_POR_TIER` en `bazar.py`, pedido del dueño 02/12/2026):
+10.000 / 25.000 / 50.000 / 100.000 / 200.000 / 400.000 / 800.000 / 1.600.000 /
+3.200.000 / 6.400.000. Desde T4 se duplica por tier. No varía por encantamientos,
+gema, reforja o mejora. La confirmación informa
 el total y advierte sobre mejoras; recomienda Subastas. Excluye historia, mochilas,
 mascotas, cosméticos, taladros, motosierras y herramientas de oficio.
 
@@ -110,6 +112,10 @@ prueba del dueño en su sala y autorización posterior. JAR nuevo requiere reini
 
 Admin: `/bazar admin pausar|reanudar|ver <jugador>|cancelar <orden>|recargar`.
 Recargar toma la config operativa; catálogo y tabla de equipo requieren reinicio.
+Para aplicar solo estos precios, trasladar únicamente `equipo-precios` de
+`build/bazar/config.yml` a `plugins/AstralBazar/config.yml`, conservando las demás
+opciones del servidor. Esperar el reinicio diario o un reinicio autorizado; no alcanza
+con `/bazar admin recargar`. No hace falta actualizar el JAR ni `productos.yml`.
 No quitar IDs de productos con custodia u órdenes existentes.
 
 Verificación: `python tools/probar_bazar_paper.py --java <bin Java 25>` y
