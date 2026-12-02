@@ -49,9 +49,11 @@ def commands():
               '# SOLO con el Santuario vacio. Retirar controladores viejos y crear UNO por copia:',
               'mm mobs kill astral_santuario_control_sala1']
     for world in copias(WORLD):
-        lines += [f'execute in minecraft:{world} run forceload remove all',
-                  f'execute in minecraft:{world} run forceload add {BOUNDS[0]} {BOUNDS[1]} {BOUNDS[2]} {BOUNDS[3]}',
-                  f'mm mobs spawn astral_santuario_control_sala1 1 {bukkit(world)},{CENTER[0]},{CENTER[1]},{CENTER[2]}']
+        lines += [f'execute in minecraft:{world} run forceload add {BOUNDS[0]} {BOUNDS[1]} {BOUNDS[2]} {BOUNDS[3]}',
+                  f'mm mobs spawn astral_santuario_control_sala1 1 {bukkit(world)},{CENTER[0]},{CENTER[1]},{CENTER[2]}',
+                  '# Skript espera el RESET antes de retirar estos tickets con la copia vacia.']
+    lines += ['# Con todas las copias vacias, iniciar el ciclo de limpieza/carga bajo demanda:',
+              'skript reload astral_mazmorras_copias']
     lines.append(f'# Revision OP: execute in minecraft:{WORLD} run minecraft:tp <jugador> {ARRIVAL[0]} {ARRIVAL[1]} {ARRIVAL[2]} {ARRIVAL_YAW} 0')
     return '\n'.join(lines)+'\n'
 
@@ -81,7 +83,6 @@ def generate(files):
     for world in copias(WORLD):
         files[f'data/minecraft/dimension/{world}.json'] = json.dumps(dimension, indent=2)+'\n'
     files['data/astral/function/santuario/load.mcfunction'] = '\n'.join(line for world in copias(WORLD) for line in [
-        f'execute in minecraft:{world} run forceload add {BOUNDS[0]} {BOUNDS[1]} {BOUNDS[2]} {BOUNDS[3]}',
         *[f'execute in minecraft:{world} run gamerule minecraft:{rule} {value}' for rule,value in (
             ('keep_inventory','true'),('spawn_mobs','false'),('random_tick_speed','0'),
             ('mob_griefing','false'),('tnt_explodes','false'),('advance_weather','false'))]])+'\n'

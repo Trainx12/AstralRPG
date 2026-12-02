@@ -30,7 +30,58 @@ function maz_jugadores(w: world) :: number:
         add 1 to {_c}
     return {_c}
 
+# Tickets propios del Santuario; no descarga mundos.
+function maz_carga(d: text, cargar: boolean):
+    if {_d} is "santuario_azeroth":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth run forceload remove 224 224 288 288"
+    if {_d} is "santuario_azeroth_2":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth_2 run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth_2 run forceload remove 224 224 288 288"
+    if {_d} is "santuario_azeroth_3":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth_3 run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth_3 run forceload remove 224 224 288 288"
+    if {_d} is "santuario_azeroth_4":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth_4 run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth_4 run forceload remove 224 224 288 288"
+    if {_d} is "santuario_azeroth_5":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth_5 run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth_5 run forceload remove 224 224 288 288"
+    if {_d} is "santuario_azeroth_6":
+        if {_cargar} is true:
+            execute console command "execute in minecraft:santuario_azeroth_6 run forceload add 224 224 288 288"
+        else:
+            execute console command "execute in minecraft:santuario_azeroth_6 run forceload remove 224 224 288 288"
+
+on load:
+    delete {-maz.reserva::*}
+    delete {-maz.entrando::*}
+    delete {-maz.limpiando::*}
+    delete {-maz.vacia::*}
+
+function maz_soltar(d: text, w: world):
+    # RESET de Mythic: 200 ticks. Espera en ticks, tambien bajo lag.
+    set {-maz.limpiando::%name of {_w}%} to true
+    maz_carga({_d}, true)
+    wait 15 seconds
+    if maz_jugadores({_w}) is 0:
+        if {-maz.reserva::%name of {_w}%} is not set:
+            maz_carga({_d}, false)
+    delete {-maz.limpiando::%name of {_w}%}
+
 function maz_entrar(p: player, key: text):
+    if {-maz.entrando::%uuid of {_p}%} is set:
+        stop
     if {_key} is "bosque":
         set {_nombre} to "Bosque Sombrio"
         set {_tp} to "1468.5 101 1570.5 0 0"
@@ -203,6 +254,10 @@ function maz_entrar(p: player, key: text):
         loop 6 times:
             set {_w} to world({_mundo::%loop-number%})
             if {_w} is set:
+                if {-maz.reserva::%{_mundo::%loop-number%}%} is set:
+                    continue
+                if {-maz.limpiando::%{_mundo::%loop-number%}%} is set:
+                    continue
                 if maz_jugadores({_w}) is 0:
                     if {-maz.vacia::%{_mundo::%loop-number%}%} is set:
                         if difference between {-maz.vacia::%{_mundo::%loop-number%}%} and now >= 15 seconds:
@@ -218,6 +273,24 @@ function maz_entrar(p: player, key: text):
             else if name of world of loop-value is "lobby" or name of world of {_p}:
                 add loop-value to {_grupo::*}
     set {_d} to {_dim::%{_elegida}%}
+    set {_wn} to {_mundo::%{_elegida}%}
+    set {-maz.reserva::%{_wn}%} to true
+    loop {_grupo::*}:
+        set {_origen::%uuid of loop-value%} to world of loop-value
+        set {-maz.entrando::%uuid of loop-value%} to true
+    maz_carga({_d}, true)
+    if {_key} is "santuario":
+        wait 2 seconds
+    loop {_grupo::*}:
+        delete {-maz.entrando::%uuid of loop-value%}
+        if loop-value is not online:
+            set {_cancelar} to true
+        if world of loop-value is not {_origen::%uuid of loop-value%}:
+            set {_cancelar} to true
+    if {_cancelar} is true:
+        delete {-maz.reserva::%{_wn}%}
+        delete {-maz.vacia::%{_wn}%}
+        stop
     if {_nueva} is true:
         delete {-maz.fin::%{_mundo::%{_elegida}%}%}
         delete {-maz.aviso::%{_mundo::%{_elegida}%}%}
@@ -243,9 +316,12 @@ function maz_entrar(p: player, key: text):
     loop {_grupo::*}:
         send "&8[&7%{_nombre}%&8] &7Entrando a la copia &f%{_elegida}%&7... &8(Para salir: /spawn)" to loop-value
         execute console command "execute in minecraft:%{_d}% run minecraft:tp %uuid of loop-value% %{_tp}%"
+    delete {-maz.reserva::%{_wn}%}
     # Copia nueva para el grupo: se borra lo que quedo tirado cerca de la llegada (las salas se limpian al vaciarse).
     if {_grupo::*} is set:
         wait 2 seconds
+        loop {_grupo::*}:
+            execute console command "astralencuentro entrada %uuid of loop-value%"
         execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:item,distance=0..]"
         execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
         execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:spectral_arrow,distance=0..]"
@@ -578,6 +654,8 @@ every 1 minute:
 
 every 5 seconds:
     set {_w} to world("bosque")
+    if {-maz.reserva::bosque} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque} is not set:
@@ -608,6 +686,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("bosque_2")
+    if {-maz.reserva::bosque_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_2} is not set:
@@ -638,6 +718,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("bosque_3")
+    if {-maz.reserva::bosque_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_3} is not set:
@@ -668,6 +750,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("bosque_4")
+    if {-maz.reserva::bosque_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_4} is not set:
@@ -698,6 +782,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("bosque_5")
+    if {-maz.reserva::bosque_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_5} is not set:
@@ -728,6 +814,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("bosque_6")
+    if {-maz.reserva::bosque_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_6} is not set:
@@ -758,6 +846,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina")
+    if {-maz.reserva::mina} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina} is not set:
@@ -788,6 +878,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina_2")
+    if {-maz.reserva::mina_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_2} is not set:
@@ -818,6 +910,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina_3")
+    if {-maz.reserva::mina_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_3} is not set:
@@ -848,6 +942,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina_4")
+    if {-maz.reserva::mina_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_4} is not set:
@@ -878,6 +974,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina_5")
+    if {-maz.reserva::mina_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_5} is not set:
@@ -908,6 +1006,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("mina_6")
+    if {-maz.reserva::mina_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_6} is not set:
@@ -938,6 +1038,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba")
+    if {-maz.reserva::tumba} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba} is not set:
@@ -968,6 +1070,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba_2")
+    if {-maz.reserva::tumba_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_2} is not set:
@@ -998,6 +1102,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba_3")
+    if {-maz.reserva::tumba_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_3} is not set:
@@ -1028,6 +1134,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba_4")
+    if {-maz.reserva::tumba_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_4} is not set:
@@ -1058,6 +1166,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba_5")
+    if {-maz.reserva::tumba_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_5} is not set:
@@ -1088,6 +1198,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("tumba_6")
+    if {-maz.reserva::tumba_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_6} is not set:
@@ -1118,6 +1230,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo")
+    if {-maz.reserva::cumbre_hielo} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo} is not set:
@@ -1148,6 +1262,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo_2")
+    if {-maz.reserva::cumbre_hielo_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_2} is not set:
@@ -1178,6 +1294,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo_3")
+    if {-maz.reserva::cumbre_hielo_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_3} is not set:
@@ -1208,6 +1326,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo_4")
+    if {-maz.reserva::cumbre_hielo_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_4} is not set:
@@ -1238,6 +1358,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo_5")
+    if {-maz.reserva::cumbre_hielo_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_5} is not set:
@@ -1268,6 +1390,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("cumbre_hielo_6")
+    if {-maz.reserva::cumbre_hielo_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_6} is not set:
@@ -1298,6 +1422,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano")
+    if {-maz.reserva::forja_volcano} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano} is not set:
@@ -1328,6 +1454,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano_2")
+    if {-maz.reserva::forja_volcano_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_2} is not set:
@@ -1358,6 +1486,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano_3")
+    if {-maz.reserva::forja_volcano_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_3} is not set:
@@ -1388,6 +1518,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano_4")
+    if {-maz.reserva::forja_volcano_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_4} is not set:
@@ -1418,6 +1550,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano_5")
+    if {-maz.reserva::forja_volcano_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_5} is not set:
@@ -1448,6 +1582,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("forja_volcano_6")
+    if {-maz.reserva::forja_volcano_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_6} is not set:
@@ -1478,10 +1614,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth")
+    if {-maz.reserva::world_minecraft_santuario_azeroth} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth} to now
+                maz_soltar("santuario_azeroth", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1508,10 +1647,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth_2")
+    if {-maz.reserva::world_minecraft_santuario_azeroth_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_2} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_2} to now
+                maz_soltar("santuario_azeroth_2", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1538,10 +1680,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth_3")
+    if {-maz.reserva::world_minecraft_santuario_azeroth_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_3} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_3} to now
+                maz_soltar("santuario_azeroth_3", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1568,10 +1713,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth_4")
+    if {-maz.reserva::world_minecraft_santuario_azeroth_4} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_4} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_4} to now
+                maz_soltar("santuario_azeroth_4", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1598,10 +1746,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth_5")
+    if {-maz.reserva::world_minecraft_santuario_azeroth_5} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_5} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_5} to now
+                maz_soltar("santuario_azeroth_5", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1628,10 +1779,13 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("world_minecraft_santuario_azeroth_6")
+    if {-maz.reserva::world_minecraft_santuario_azeroth_6} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_6} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_6} to now
+                maz_soltar("santuario_azeroth_6", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1658,6 +1812,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("fosa")
+    if {-maz.reserva::fosa} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa} is not set:
@@ -1688,6 +1844,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("fosa_2")
+    if {-maz.reserva::fosa_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa_2} is not set:
@@ -1718,6 +1876,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("fosa_3")
+    if {-maz.reserva::fosa_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa_3} is not set:
@@ -1748,6 +1908,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("nave")
+    if {-maz.reserva::nave} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave} is not set:
@@ -1778,6 +1940,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("nave_2")
+    if {-maz.reserva::nave_2} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave_2} is not set:
@@ -1808,6 +1972,8 @@ every 5 seconds:
                             world of loop-player is {_w}
                             send "&eQueda 1 minuto: despues volves al spawn." to loop-player
     set {_w} to world("nave_3")
+    if {-maz.reserva::nave_3} is set:
+        delete {_w}
     if {_w} is set:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave_3} is not set:

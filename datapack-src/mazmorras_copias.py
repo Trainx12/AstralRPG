@@ -130,6 +130,34 @@ def limpiar(dim_expr, indent):
             for t in LIMPIAR]
 
 
+def carga_santuario():
+    from santuario_azeroth import WORLD, BOUNDS
+    area = ' '.join(map(str, BOUNDS))
+    L = ['# Tickets propios del Santuario; no descarga mundos.',
+         'function maz_carga(d: text, cargar: boolean):']
+    for dim in copias(WORLD):
+        L += [f'    if {{_d}} is "{dim}":',
+              '        if {_cargar} is true:',
+              f'            execute console command "execute in minecraft:{dim} run forceload add {area}"',
+              '        else:',
+              f'            execute console command "execute in minecraft:{dim} run forceload remove {area}"']
+    L += ['', 'on load:',
+          '    delete {-maz.reserva::*}',
+          '    delete {-maz.entrando::*}',
+          '    delete {-maz.limpiando::*}',
+          '    delete {-maz.vacia::*}',
+          '', 'function maz_soltar(d: text, w: world):',
+          '    # RESET de Mythic: 200 ticks. Espera en ticks, tambien bajo lag.',
+          '    set {-maz.limpiando::%name of {_w}%} to true',
+          '    maz_carga({_d}, true)',
+          '    wait 15 seconds',
+          '    if maz_jugadores({_w}) is 0:',
+          '        if {-maz.reserva::%name of {_w}%} is not set:',
+          '            maz_carga({_d}, false)',
+          '    delete {-maz.limpiando::%name of {_w}%}', '']
+    return L
+
+
 def script(minutos=MINUTOS_FIN):
     MINUTOS_FIN = minutos  # la prueba local usa 1 minuto
     L = [f'# Generado por mazmorras_copias.py: {COPIES} copias por mazmorra, parties y {MINUTOS_FIN} minutos tras el jefe.',
@@ -261,7 +289,10 @@ def script(minutos=MINUTOS_FIN):
          '        add 1 to {_c}',
          '    return {_c}',
          '',
-         'function maz_entrar(p: player, key: text):']
+         *carga_santuario(),
+         'function maz_entrar(p: player, key: text):',
+         '    if {-maz.entrando::%uuid of {_p}%} is set:',
+         '        stop']
     for d in dungeons():
         x, y, z, yaw = d['arrival']
         L += [f'    if {{_key}} is "{d["key"]}":',
@@ -293,6 +324,10 @@ def script(minutos=MINUTOS_FIN):
           f'        loop {COPIES} times:',
           '            set {_w} to world({_mundo::%loop-number%})',
           '            if {_w} is set:',
+          '                if {-maz.reserva::%{_mundo::%loop-number%}%} is set:',
+          '                    continue',
+          '                if {-maz.limpiando::%{_mundo::%loop-number%}%} is set:',
+          '                    continue',
           '                if maz_jugadores({_w}) is 0:',
           '                    if {-maz.vacia::%{_mundo::%loop-number%}%} is set:',
           f'                        if difference between {{-maz.vacia::%{{_mundo::%loop-number%}}%}} and now >= {LIBRE_TRAS} seconds:',
@@ -308,6 +343,24 @@ def script(minutos=MINUTOS_FIN):
           '            else if name of world of loop-value is "lobby" or name of world of {_p}:',
           '                add loop-value to {_grupo::*}',
           '    set {_d} to {_dim::%{_elegida}%}',
+          '    set {_wn} to {_mundo::%{_elegida}%}',
+          '    set {-maz.reserva::%{_wn}%} to true',
+          '    loop {_grupo::*}:',
+          '        set {_origen::%uuid of loop-value%} to world of loop-value',
+          '        set {-maz.entrando::%uuid of loop-value%} to true',
+          '    maz_carga({_d}, true)',
+          '    if {_key} is "santuario":',
+          '        wait 2 seconds',
+          '    loop {_grupo::*}:',
+          '        delete {-maz.entrando::%uuid of loop-value%}',
+          '        if loop-value is not online:',
+          '            set {_cancelar} to true',
+          '        if world of loop-value is not {_origen::%uuid of loop-value%}:',
+          '            set {_cancelar} to true',
+          '    if {_cancelar} is true:',
+          '        delete {-maz.reserva::%{_wn}%}',
+          '        delete {-maz.vacia::%{_wn}%}',
+          '        stop',
           '    if {_nueva} is true:',
           '        delete {-maz.fin::%{_mundo::%{_elegida}%}%}',
           '        delete {-maz.aviso::%{_mundo::%{_elegida}%}%}',
@@ -320,6 +373,7 @@ def script(minutos=MINUTOS_FIN):
           '    loop {_grupo::*}:',
           '        send "&8[&7%{_nombre}%&8] &7Entrando a la copia &f%{_elegida}%&7... &8(Para salir: /spawn)" to loop-value',
           '        execute console command "execute in minecraft:%{_d}% run minecraft:tp %uuid of loop-value% %{_tp}%"',
+          '    delete {-maz.reserva::%{_wn}%}',
           '    # Copia nueva para el grupo: se borra lo que quedo tirado cerca de la llegada (las salas se limpian al vaciarse).',
           '    if {_grupo::*} is set:',
           '        wait 2 seconds',
@@ -357,10 +411,14 @@ def script(minutos=MINUTOS_FIN):
     L += ['every 5 seconds:']
     for name in all_worlds():
         L += [f'    set {{_w}} to world("{name}")',
+              f'    if {{-maz.reserva::{name}}} is set:',
+              '        delete {_w}',
               '    if {_w} is set:',
               '        if maz_jugadores({_w}) is 0:',
               f'            if {{-maz.vacia::{name}}} is not set:',
               f'                set {{-maz.vacia::{name}}} to now',
+              *([f'                maz_soltar("{name.removeprefix("world_minecraft_")}", {{_w}})']
+                if name.startswith('world_minecraft_santuario_azeroth') else []),
               '                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea',
               *limpiar(name.removeprefix('world_minecraft_'), '                '),
               f'            delete {{-maz.fin::{name}}}',

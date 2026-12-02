@@ -1,0 +1,17 @@
+[
+  {
+    "local": "build/lag-parte2/zzzzz-AstralRPG-Copias.zip",
+    "destino": "world/datapacks/zzzzz-AstralRPG-Copias.zip",
+    "sha256": "1bc7150685e4134d03e22c8d9fb92d1c5b6996806e6d67d03c9d69d6fdfa5586"
+  },
+  {
+    "local": "build/runtime/AstralDecor.jar",
+    "destino": "plugins/AstralDecor.jar",
+    "sha256": "495867cf7d93b1e608bbcf99f82f732fa1556d730fde4d766976be57bae336bb"
+  },
+  {
+    "local": "build/mazmorras/astral_mazmorras_copias.sk",
+    "destino": "plugins/Skript/scripts/astral_mazmorras_copias.sk",
+    "sha256": "6bf40773aa35ca9140441a2b2fff79d7acff619c00c8aa5c76b53bcf5b8f764f"
+  }
+]

@@ -142,10 +142,36 @@ public final class AstralMounts implements Listener {
         text.setText(name);text.teleport(at);
     }
     @EventHandler public void unload(org.bukkit.event.world.EntitiesUnloadEvent event) {
-        for(Entity e:event.getEntities()) {mounts.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
+        for(Entity e:event.getEntities()) {mounts.remove(e.getUniqueId());abandonedSince.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
     }
     @EventHandler public void disable(org.bukkit.event.server.PluginDisableEvent event) {
         if(event.getPlugin()==plugin) {labels.values().forEach(Entity::remove);labels.clear();}
+    }
+    private final NamespacedKey naturalKey=new NamespacedKey("astral","mount_natural");
+    private final Map<UUID,Long> abandonedSince=new HashMap<>();
+    private boolean abandoned(Entity e) {
+        if(!isMount(e) || !e.getWorld().getName().equals("world") || riding(e))return false;
+        var data=e.getPersistentDataContainer();
+        if(data.getOrDefault(naturalKey,PersistentDataType.BYTE,(byte)1)!=1 || data.has(ownerKey) ||
+           data.has(modeKey) || data.has(nameKey) || e.getScoreboardTags().contains("astral.dueno"))return false;
+        if(e instanceof Tameable t && t.getOwner()!=null)return false;
+        var mob=MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId());
+        // UUID persistidos: tambien protege al dueno desconectado y a las invocaciones.
+        return mob.isPresent() && !mob.get().getOwnerUUID().isPresent() &&
+            !mob.get().getParentUUID().isPresent() && mob.get().getSpawner()==null;
+    }
+    private void cleanupAbandoned(long now) {
+        abandonedSince.keySet().retainAll(mounts);
+        for(UUID id:List.copyOf(mounts)) {
+            Entity e=Bukkit.getEntity(id);
+            if(e==null || !e.isValid() || !abandoned(e)) {abandonedSince.remove(id);continue;}
+            boolean near=e.getWorld().getPlayers().stream().anyMatch(p->p.getLocation().distanceSquared(e.getLocation())<=128*128);
+            if(near) {abandonedSince.remove(id);continue;}
+            long since=abandonedSince.computeIfAbsent(id,k->now);
+            if(now-since<300_000L)continue;
+            MythicBukkit.inst().getMobManager().getActiveMob(id).ifPresent(m->m.remove());
+            abandonedSince.remove(id);mounts.remove(id);horses.remove(id);
+        }
     }
     private UUID eggUser;
     private record EggUse(UUID owner,boolean refund) {}
@@ -197,6 +223,10 @@ public final class AstralMounts implements Listener {
         Entity entity=e.getEntity();String id=e.getMobType().getInternalName();
         if(!GROUND.contains(id) && !FLYING.contains(id))return;
         entity.addScoreboardTag(id);
+        // RandomSpawner crea un motivo con Bukkit NATURAL; otras rutas usan la constante Mythic (CUSTOM).
+        boolean natural=e.getSpawnReason()==io.lumine.mythic.api.mobs.entities.SpawnReason.NATURAL ||
+            e.getSpawnReason().getBukkitReason()==org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.NATURAL;
+        entity.getPersistentDataContainer().set(naturalKey,PersistentDataType.BYTE,(byte)(natural && eggUser==null?1:0));
         if(eggUser!=null) {
             entity.getPersistentDataContainer().set(ownerKey,PersistentDataType.STRING,eggUser.toString());
             if(entity instanceof Tameable tame)tame.setOwner(Bukkit.getOfflinePlayer(eggUser));
@@ -354,6 +384,7 @@ public final class AstralMounts implements Listener {
     }
     private void tick() {
         int now=Bukkit.getCurrentTick();
+        if(now%600==0)cleanupAbandoned(System.currentTimeMillis());
         if(now%10==0)follow();
         for(UUID id:List.copyOf(labels.keySet())) {Entity e=Bukkit.getEntity(id);if(e!=null && e.isValid())label(e);else {TextDisplay text=labels.remove(id);if(text!=null)text.remove();}}
         horses.removeIf(id->{

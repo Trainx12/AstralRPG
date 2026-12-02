@@ -76,6 +76,13 @@ Los originales requeridos deben existir en las rutas privadas indicadas en codig
 
 ## Caballos y chunks: solo investigacion
 
+Actualizacion de implementacion (parte 2, todavia sin desplegar):
+[entrega aislada de monturas y copias](../build/deploy/lag-parte2.md).
+AstralDecor 1.25.5 retira monturas naturales sin adoptar tras cinco minutos lejos
+de jugadores, con proteccion de propietarios y pasajeros. El Santuario conserva
+los tickets durante el uso y el reset, y libera sus seis copias vacias. El detalle
+que sigue documenta la consulta previa; no prueba que estos cambios esten en vivo.
+
 Consulta de consola 03:36 UTC: **45 skeleton_horse**, todos `astral_lagarto`,
 originados en `world`; `SkeletonTrap:0b`, sin Owner, sin propietario Astral y sin
 Passengers. Son Lagartos de Pantano de MythicMobs/BetterModel, no trampas de rayo

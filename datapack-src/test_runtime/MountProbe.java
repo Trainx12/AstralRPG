@@ -15,7 +15,7 @@ import net.minecraft.network.protocol.game.*;
 import com.mojang.authlib.GameProfile;
 
 /** Solo ensayo local: captura en el listener NMS, sin cliente visual. */
-public final class MountProbe extends JavaPlugin implements Listener {
+public class MountProbe extends JavaPlugin implements Listener {
     Player player; World expectedWorld; Location origin; int failures; boolean cancel; int charges,refunds;
     final List<Packet<?>> packets=new ArrayList<>();
     void check(boolean ok,String msg){if(!ok)failures++;getLogger().info("MOUNT "+(ok?"PASS ":"FAIL ")+msg);}

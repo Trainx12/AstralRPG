@@ -112,22 +112,24 @@ rg flag -w world_minecraft_santuario_azeroth_6 __global__ tnt deny
 lp group default permission set astral.santuario.cd false
 # SOLO con el Santuario vacio. Retirar controladores viejos y crear UNO por copia:
 mm mobs kill astral_santuario_control_sala1
-execute in minecraft:santuario_azeroth run forceload remove all
 execute in minecraft:santuario_azeroth run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth,256.5,64,256.5
-execute in minecraft:santuario_azeroth_2 run forceload remove all
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
 execute in minecraft:santuario_azeroth_2 run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth_2,256.5,64,256.5
-execute in minecraft:santuario_azeroth_3 run forceload remove all
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
 execute in minecraft:santuario_azeroth_3 run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth_3,256.5,64,256.5
-execute in minecraft:santuario_azeroth_4 run forceload remove all
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
 execute in minecraft:santuario_azeroth_4 run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth_4,256.5,64,256.5
-execute in minecraft:santuario_azeroth_5 run forceload remove all
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
 execute in minecraft:santuario_azeroth_5 run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth_5,256.5,64,256.5
-execute in minecraft:santuario_azeroth_6 run forceload remove all
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
 execute in minecraft:santuario_azeroth_6 run forceload add 224 224 288 288
 mm mobs spawn astral_santuario_control_sala1 1 world_minecraft_santuario_azeroth_6,256.5,64,256.5
+# Skript espera el RESET antes de retirar estos tickets con la copia vacia.
+# Con todas las copias vacias, iniciar el ciclo de limpieza/carga bajo demanda:
+skript reload astral_mazmorras_copias
 # Revision OP: execute in minecraft:santuario_azeroth run minecraft:tp <jugador> 256.5 64 281.5 180 0
