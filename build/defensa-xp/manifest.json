@@ -1,0 +1,12 @@
+[
+  {
+    "local": "build/defensa-xp/AstralDefensaXP.jar",
+    "destino": "plugins/AstralDefensaXP.jar",
+    "sha256": "596747215128c55071a3a32ca3c5fb8026afb9588f16e953bc85d54a6548fc36"
+  },
+  {
+    "local": "build/defensa-xp/zzz-AstralRPG-DefensaNivel.zip",
+    "destino": "world/datapacks/zzz-AstralRPG-DefensaNivel.zip",
+    "sha256": "5c54c2684a44f68f2062215efac02b4edd8b019c49937f11e5fdf9e4e1c10e08"
+  }
+]

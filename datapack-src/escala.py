@@ -19,6 +19,23 @@ CUCHILLO_VELOCIDAD = 3.0
 TIER_MAX = 10
 TIERS = range(1, TIER_MAX + 1)
 
+# Defensa por nivel de AuraSkills (02/12): solo circuito de AstralDefensaXP.
+DEFENSA_NIVEL_HASTA_14 = 1
+DEFENSA_NIVEL_DESDE_15 = 2
+DEFENSA_XP_ESCALA = 20
+DEFENSA_XP_TOPE = 20
+
+
+def defensa_por_nivel(nivel):
+    nivel = max(0, int(nivel))
+    return min(nivel, 14) * DEFENSA_NIVEL_HASTA_14 + max(0, nivel - 14) * DEFENSA_NIVEL_DESDE_15
+
+
+def defensa_xp(dano, vida_maxima, base=1):
+    if vida_maxima <= 0 or dano <= 0:
+        return 0.0
+    return base * min(DEFENSA_XP_TOPE, dano / vida_maxima * DEFENSA_XP_ESCALA)
+
 # Dano de la espada de referencia por tier.
 DANO = {1: 100, 2: 500, 3: 2500, 4: 12500, 5: 62500,
         6: 312500, 7: 1562500, 8: 7812500, 9: 39062500, 10: 195312500}  # T6-T10: 14/11/2026

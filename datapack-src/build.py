@@ -1757,6 +1757,9 @@ fn("player/def", [
     "scoreboard players operation #v astral.tmp -= #bar astral.tmp",
     # Opalo engarzado (gemas.py): % de la Defensa de cada pieza, despues del Talisman de Roca.
     GEMAS.DEFENSA_HOOK,
+    # AstralDefensaXP escribe 0 para quien sigue en el sistema anterior.
+    # Sumar DESPUES de porcentajes: bonus plano, una sola vez en barra y etiquetas.
+    "execute if score @s astral.dfn matches 1.. run scoreboard players operation #d astral.tmp += @s astral.dfn",
     "scoreboard players operation @s astraldef = #d astral.tmp",
     "scoreboard players operation @s astraldef += #v astral.tmp",
     "execute if score @s astral.defp = #d astral.tmp run return 0",

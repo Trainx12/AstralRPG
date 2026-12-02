@@ -1,0 +1,2 @@
+Los golpes fuertes dan mas XP de Defensa.
+Cada nivel de Defensa suma Defensa (+1, y +2 desde el 15).

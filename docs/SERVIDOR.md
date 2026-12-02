@@ -148,6 +148,19 @@ La entrega privada esta aislada para conservar los derivados previos sin publica
 Documento de referencia para administrar el servidor. Actualizado el 07/11/2026 (mudanza a Empower Servers).
 Para saber dónde está cada cosa en el repo y cómo agregar cosas nuevas, ver [GUIA.md](GUIA.md).
 
+## Defensa proporcional y por nivel (02/12/2026, pendiente)
+
+AstralDefensaXP 1.0.0, solo ByTrainx hasta `defensaxp publico si` (solo con OK del dueno).
+Un unico interruptor abre XP por fraccion de vida recibida y Defensa Astral por nivel:
++1 hasta el 14, +2 desde el 15 (nivel 50 = 86, nivel 100 = 186). Se suma una vez a
+barra y formula; compensa por jugador solo el toughness ganado por esa habilidad,
+conservando health y las recompensas de todos los que siguen fuera del circuito.
+No cambiar las fuentes/recompensas globales de AuraSkills. `defensaxp publico no` revierte
+al modo privado. Requiere AuraSkills 2.4.0 y reinicio con JAR nuevo y complemento de
+datapack cargado despues de Stellarity-Compat. Archivos, comandos, hashes, pruebas y
+limites de Aternos: [entrega Defensa](../build/deploy/defensa-xp-02-12.md).
+No desplegado ni anunciado en Discord mientras siga privado.
+
 ## Fichas de armas y barra de Defensa (08/11/2026)
 
 La barra sobre la hotbar es de **AuraSkills**, no de `hud_rpg.py` (apagado).
