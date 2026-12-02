@@ -1,0 +1,15 @@
+{
+  "tests": 56,
+  "failures": 0,
+  "errors": 0,
+  "suites": [
+    "test_renacer_mazmorras",
+    "test_mazmorras_copias",
+    "test_mazmorras_puntaje",
+    "test_economia",
+    "test_tanda5a",
+    "test_infinita"
+  ],
+  "inherited_failures": 69,
+  "baseline_identical": true
+}

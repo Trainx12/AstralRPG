@@ -91,17 +91,32 @@ on load:
     set {-eco.oleada::3} to 2000
     set {-eco.oleada::4} to 4500
     set {-eco.oleada::5} to 10000
+    set {-eco.oleada::6} to 20000
+    set {-eco.oleada::7} to 40000
+    set {-eco.oleada::8} to 80000
+    set {-eco.oleada::9} to 160000
+    set {-eco.oleada::10} to 320000
     delete {-eco.oleada2::*}
     set {-eco.oleada2::1} to 750
     set {-eco.oleada2::2} to 1500
     set {-eco.oleada2::3} to 3000
     set {-eco.oleada2::4} to 6000
     set {-eco.oleada2::5} to 12500
+    set {-eco.oleada2::6} to 25000
+    set {-eco.oleada2::7} to 50000
+    set {-eco.oleada2::8} to 100000
+    set {-eco.oleada2::9} to 200000
+    set {-eco.oleada2::10} to 400000
     set {-eco.jefe::1} to 100000
     set {-eco.jefe::2} to 300000
     set {-eco.jefe::3} to 800000
     set {-eco.jefe::4} to 2000000
     set {-eco.jefe::5} to 5000000
+    set {-eco.jefe::6} to 10000000
+    set {-eco.jefe::7} to 20000000
+    set {-eco.jefe::8} to 40000000
+    set {-eco.jefe::9} to 80000000
+    set {-eco.jefe::10} to 160000000
     set {-eco.santuario} to 3000000
     delete {-eco.partymundo::*}
     set {-eco.partymundo::bosque} to true
@@ -270,8 +285,14 @@ on load:
 
 
 # ================================================================== pagos
+# 01/12 (dueno): +50% por renacimiento; en grupo cuenta el renacimiento mas alto a 32 bloques (como AstralProgression).
 function astral_eco_mult(p: player) :: number:
-    return 1 + ({-renac::%uuid of {_p}%} ? 0)
+    set {_m} to {-renac::%uuid of {_p}%} ? 0
+    loop all players in radius 32 around {_p}:
+        set {_r} to {-renac::%uuid of loop-player%} ? 0
+        if {_r} > {_m}:
+            set {_m} to {_r}
+    return 1 + 0.5 * {_m}
 
 # Gemas de Topacio (gemas.py, 7d): el plugin AstralGemas deja el % extra en binario (etiquetas astral.gp0..gp5)
 # al revisar el equipo cada segundo. Aca solo se leen: ningun comando por baja.
@@ -373,9 +394,10 @@ command /astralplatamob <text> <text> [<text>]:
         set {_w} to name of world of {_p}
         set {_tm} to {-eco.tiermaz::%{_w}%}
         if {_tm} is set:
+            set {_tm} to renmaz_tier({_w}, {_tm})
             if {_c} is "ancestral":
                 if {_w} contains "santuario":
-                    astral_eco_participantes({_p}, {-eco.santuario})
+                    astral_eco_participantes({_p}, {-eco.santuario} * ({-eco.jefe::%{_tm}%} / {-eco.jefe::5}))
                     stop
                 set {_c} to "jefe"
             if {_c} is "jefe":
@@ -395,6 +417,7 @@ on death:
     victim has scoreboard tag "ad.vanilla"
     set {_tm} to {-eco.tiermaz::%name of world of victim%}
     {_tm} is set
+    set {_tm} to renmaz_tier(name of world of victim, {_tm})
     if victim has scoreboard tag "astral.split":
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
     else if victim has scoreboard tag "astral.elite":

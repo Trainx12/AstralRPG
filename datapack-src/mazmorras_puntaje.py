@@ -77,7 +77,7 @@ def datos():
               f'    set {{-pz.ruleta::{i}::max}} to {E.RULETA_MAX[n]}', f'    set {{-pz.ruleta::{i}::k}} to {E.RULETA_K[n]}',
               f'    set {{-pz.ruleta::{i}::tiradas}} to {E.ITEM_TIRADAS[n]}',
               f'    set {{-pz.ruleta::{i}::especial}} to {E.ESPECIAL_PROB.get(n, 0)}']
-    for t in sorted({t for _, _, t, _ in mazmorras()}):
+    for t in range(1, 11):
         for j, (iid, astral, cant, _, _) in enumerate(E.pool(t), 1):
             L += [f'    set {{-pz.pool::{t}::{j}::id}} to "{iid}"', f'    set {{-pz.pool::{t}::{j}::astral}} to {str(astral).lower()}',
                   f'    set {{-pz.pool::{t}::{j}::cant}} to {cant}', f'    set {{-pz.pool::{t}::{j}::nombre}} to "{nombre_item(iid, astral)}"']
@@ -86,7 +86,7 @@ def datos():
             w = E.pesos(t, n)
             L += [f'    set {{-pz.total::{t}::{_nota_idx(n)}}} to {sum(w)}']
             L += [f'    set {{-pz.peso::{t}::{_nota_idx(n)}::{j}}} to {x}' for j, x in enumerate(w, 1)]
-        eq = E.equipo(t + 1)
+        eq = E.equipo(min(10, t + 1))
         L += [f'    set {{-pz.eqn::{t}}} to {len(eq)}']
         for j, iid in enumerate(eq, 1):
             L += [f'    set {{-pz.eq::{t}::{j}::id}} to "{iid}"', f'    set {{-pz.eq::{t}::{j}::nombre}} to "{nombre_equipo(iid)}"']
@@ -94,6 +94,7 @@ def datos():
         frag = PREMIOS[key][0]
         L += [f'    set {{-pz.cofre::{key}::nombre}} to "{nombre}"', f'    set {{-pz.cofre::{key}::tier}} to {tier}',
               f'    set {{-pz.cofre::{key}::mult}} to {E.ruleta_mult(key, tier)}']
+        L += [f'    set {{-pz.mult::{key}::{t}}} to {E.ruleta_mult(key, t)}' for t in range(1, 11)]
         if frag:   # la Nave del Vacio no da fragmento
             L += [f'    set {{-pz.cofre::{key}::perm}} to "{permiso(frag)}"', f'    set {{-pz.cofre::{key}::frag}} to "{NOMBRE[frag]}"']
     return L
@@ -128,14 +129,15 @@ function pz_tirada(p: player, t: number, n: number, maz: text):
 
 function pz_cofre(p: player, key: text, n: number):
     set {_maz} to {-pz.cofre::%{_key}%::nombre}
-    set {_t} to {-pz.cofre::%{_key}%::tier}
+    set {_t} to {pz.pend.tier::%uuid of {_p}%} ? {-pz.cofre::%{_key}%::tier}
+    delete {pz.pend.tier::%uuid of {_p}%}
     set {_perm} to {-pz.cofre::%{_key}%::perm}
     if {_perm} is set:
         if {_p} does not have permission {_perm}:
             execute console command "lp user %name of {_p}% permission set %{_perm}% true"
             send "&b&lNuevo fragmento: &f%{-pz.cofre::%{_key}%::frag}%&7. Quedo guardado en &f/fragmentos&7." to {_p}
             play sound "ui.toast.challenge_complete" to {_p}
-    set {_mult} to {-pz.cofre::%{_key}%::mult}
+    set {_mult} to {-pz.mult::%{_key}%::%{_t}%}
     set {_lo} to {@min} * {_mult}
     set {_hi} to {-pz.ruleta::%{_n}%::max} * {_mult}
     set {_v} to floor({_lo} + ({_hi} - {_lo}) * ((random number between 0 and 1) ^ {-pz.ruleta::%{_n}%::k}))
@@ -161,6 +163,7 @@ def script():
          'options:', f'    min: {E.RULETA_MIN}', f'    cooldown: {COOLDOWN}', '',
          'on load:',
          '    execute console command "scoreboard objectives add astral.nota dummy"',
+         '    execute console command "scoreboard objectives add astral.ctier dummy"',
          '    delete {-pz.key::*}', '    delete {-pz.obj::*}']
     for key, _, tier, mundos in maz:
         for w in mundos:
@@ -272,6 +275,9 @@ def script():
           '        set {_u} to uuid of loop-player',
           '        set {pz.pend.key::%{_u}%} to {_key}',
           '        set {pz.pend.nota::%{_u}%} to {_n}',
+          '        set {_tier} to renmaz_tier({_w}, {-pz.cofre::%{_key}%::tier})',
+          '        set {pz.pend.tier::%{_u}%} to {_tier}',
+          '        execute console command "scoreboard players set %name of loop-player% astral.ctier %{_tier}%"',
           '        execute console command "scoreboard players set %name of loop-player% astral.nota %{_n}%"',
           '        if ({pz.mejor::%{_u}%::%{_key}%} ? 0) < {_n}:',
           '            set {pz.mejor::%{_u}%::%{_key}%} to {_n}']

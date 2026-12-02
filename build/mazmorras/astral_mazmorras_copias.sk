@@ -1,3 +1,216 @@
+# Renacidos: +5 una sola vez. Por defecto solo ByTrainx.
+on load:
+    execute console command "scoreboard objectives add astral.renmaz dummy"
+    set {_publico} to 0
+    if {renmaz.publico} is true:
+        set {_publico} to 1
+    execute console command "scoreboard players set #publico astral.renmaz %{_publico}%"
+    renmaz_marcar("bosque", {renmaz.activa::bosque} ? false)
+    renmaz_marcar("bosque_2", {renmaz.activa::bosque_2} ? false)
+    renmaz_marcar("bosque_3", {renmaz.activa::bosque_3} ? false)
+    renmaz_marcar("bosque_4", {renmaz.activa::bosque_4} ? false)
+    renmaz_marcar("bosque_5", {renmaz.activa::bosque_5} ? false)
+    renmaz_marcar("bosque_6", {renmaz.activa::bosque_6} ? false)
+    renmaz_marcar("mina", {renmaz.activa::mina} ? false)
+    renmaz_marcar("mina_2", {renmaz.activa::mina_2} ? false)
+    renmaz_marcar("mina_3", {renmaz.activa::mina_3} ? false)
+    renmaz_marcar("mina_4", {renmaz.activa::mina_4} ? false)
+    renmaz_marcar("mina_5", {renmaz.activa::mina_5} ? false)
+    renmaz_marcar("mina_6", {renmaz.activa::mina_6} ? false)
+    renmaz_marcar("tumba", {renmaz.activa::tumba} ? false)
+    renmaz_marcar("tumba_2", {renmaz.activa::tumba_2} ? false)
+    renmaz_marcar("tumba_3", {renmaz.activa::tumba_3} ? false)
+    renmaz_marcar("tumba_4", {renmaz.activa::tumba_4} ? false)
+    renmaz_marcar("tumba_5", {renmaz.activa::tumba_5} ? false)
+    renmaz_marcar("tumba_6", {renmaz.activa::tumba_6} ? false)
+    renmaz_marcar("cumbre", {renmaz.activa::cumbre} ? false)
+    renmaz_marcar("forja", {renmaz.activa::forja} ? false)
+    renmaz_marcar("santuario", {renmaz.activa::santuario} ? false)
+    renmaz_marcar("cumbre_hielo", {renmaz.activa::cumbre_hielo} ? false)
+    renmaz_marcar("cumbre_hielo_2", {renmaz.activa::cumbre_hielo_2} ? false)
+    renmaz_marcar("cumbre_hielo_3", {renmaz.activa::cumbre_hielo_3} ? false)
+    renmaz_marcar("cumbre_hielo_4", {renmaz.activa::cumbre_hielo_4} ? false)
+    renmaz_marcar("cumbre_hielo_5", {renmaz.activa::cumbre_hielo_5} ? false)
+    renmaz_marcar("cumbre_hielo_6", {renmaz.activa::cumbre_hielo_6} ? false)
+    renmaz_marcar("forja_volcano", {renmaz.activa::forja_volcano} ? false)
+    renmaz_marcar("forja_volcano_2", {renmaz.activa::forja_volcano_2} ? false)
+    renmaz_marcar("forja_volcano_3", {renmaz.activa::forja_volcano_3} ? false)
+    renmaz_marcar("forja_volcano_4", {renmaz.activa::forja_volcano_4} ? false)
+    renmaz_marcar("forja_volcano_5", {renmaz.activa::forja_volcano_5} ? false)
+    renmaz_marcar("forja_volcano_6", {renmaz.activa::forja_volcano_6} ? false)
+    renmaz_marcar("santuario_interstellar", {renmaz.activa::santuario_interstellar} ? false)
+    renmaz_marcar("santuario_azeroth", {renmaz.activa::world_minecraft_santuario_azeroth} ? false)
+    renmaz_marcar("santuario_azeroth_2", {renmaz.activa::world_minecraft_santuario_azeroth_2} ? false)
+    renmaz_marcar("santuario_azeroth_3", {renmaz.activa::world_minecraft_santuario_azeroth_3} ? false)
+    renmaz_marcar("santuario_azeroth_4", {renmaz.activa::world_minecraft_santuario_azeroth_4} ? false)
+    renmaz_marcar("santuario_azeroth_5", {renmaz.activa::world_minecraft_santuario_azeroth_5} ? false)
+    renmaz_marcar("santuario_azeroth_6", {renmaz.activa::world_minecraft_santuario_azeroth_6} ? false)
+    renmaz_marcar("nave", {renmaz.activa::nave} ? false)
+    renmaz_marcar("nave_2", {renmaz.activa::nave_2} ? false)
+    renmaz_marcar("nave_3", {renmaz.activa::nave_3} ? false)
+    renmaz_marcar("fosa", {renmaz.activa::fosa} ? false)
+    renmaz_marcar("fosa_2", {renmaz.activa::fosa_2} ? false)
+    renmaz_marcar("fosa_3", {renmaz.activa::fosa_3} ? false)
+    renmaz_marcar("infinita", {renmaz.activa::infinita} ? false)
+    renmaz_marcar("infinita_2", {renmaz.activa::infinita_2} ? false)
+    renmaz_marcar("infinita_3", {renmaz.activa::infinita_3} ? false)
+    renmaz_marcar("infinita_4", {renmaz.activa::infinita_4} ? false)
+    renmaz_marcar("infinita_5", {renmaz.activa::infinita_5} ? false)
+    renmaz_marcar("infinita_6", {renmaz.activa::infinita_6} ? false)
+
+function renmaz_habilita(p: player) :: boolean:
+    if astral_renac({_p}) < 1:
+        return false
+    if {renmaz.publico} is true:
+        return true
+    if name of {_p} is "ByTrainx":
+        return true
+    return false
+
+function renmaz_marcar(d: text, activa: boolean):
+    set {_w} to {_d}
+    if {_d} starts with "santuario_azeroth":
+        set {_w} to "world_minecraft_%{_d}%"
+    set {renmaz.activa::%{_w}%} to {_activa}
+    set {_v} to 0
+    if {_activa} is true:
+        set {_v} to 1
+    execute console command "scoreboard players set %{_d}% astral.renmaz %{_v}%"
+
+function renmaz_tier(w: text, base: number) :: number:
+    if {renmaz.activa::%{_w}%} is true:
+        return min(10, {_base} + 5)
+    return {_base}
+
+command /renmaz [<text>] [<text>]:
+    permission: op
+    trigger:
+        if arg-1 is "publico":
+            if arg-2 is "si":
+                set {renmaz.publico} to true
+                execute console command "scoreboard players set #publico astral.renmaz 1"
+                send "&5Mazmorras renacidas: publico, grupos con un renacido." to sender
+            else if arg-2 is "no":
+                set {renmaz.publico} to false
+                execute console command "scoreboard players set #publico astral.renmaz 0"
+                send "&5Mazmorras renacidas: solo grupos con ByTrainx renacido." to sender
+            else:
+                send "&7/renmaz publico si|no" to sender
+        else if arg-1 is "prueba":
+            set {_p} to "ByTrainx" parsed as player
+            set {_n} to arg-2 parsed as integer
+            {_p} is set
+            {_n} is set
+            {_n} >= 0
+            set {astral.renac::%uuid of {_p}%} to {_n}
+            set {-renac::%uuid of {_p}%} to {_n}
+            execute console command "scoreboard players set ByTrainx astral.renac %{_n}%"
+            send "&5Prueba ByTrainx: renacimientos %{_n}%. Restaurar al terminar." to sender
+        else if arg-1 is "ver":
+            send "&7Publico: &f%{renmaz.publico} ? false%" to sender
+            send "&7bosque: &f%{renmaz.activa::bosque}%" to sender
+            send "&7bosque_2: &f%{renmaz.activa::bosque_2}%" to sender
+            send "&7bosque_3: &f%{renmaz.activa::bosque_3}%" to sender
+            send "&7bosque_4: &f%{renmaz.activa::bosque_4}%" to sender
+            send "&7bosque_5: &f%{renmaz.activa::bosque_5}%" to sender
+            send "&7bosque_6: &f%{renmaz.activa::bosque_6}%" to sender
+            send "&7mina: &f%{renmaz.activa::mina}%" to sender
+            send "&7mina_2: &f%{renmaz.activa::mina_2}%" to sender
+            send "&7mina_3: &f%{renmaz.activa::mina_3}%" to sender
+            send "&7mina_4: &f%{renmaz.activa::mina_4}%" to sender
+            send "&7mina_5: &f%{renmaz.activa::mina_5}%" to sender
+            send "&7mina_6: &f%{renmaz.activa::mina_6}%" to sender
+            send "&7tumba: &f%{renmaz.activa::tumba}%" to sender
+            send "&7tumba_2: &f%{renmaz.activa::tumba_2}%" to sender
+            send "&7tumba_3: &f%{renmaz.activa::tumba_3}%" to sender
+            send "&7tumba_4: &f%{renmaz.activa::tumba_4}%" to sender
+            send "&7tumba_5: &f%{renmaz.activa::tumba_5}%" to sender
+            send "&7tumba_6: &f%{renmaz.activa::tumba_6}%" to sender
+            send "&7cumbre: &f%{renmaz.activa::cumbre}%" to sender
+            send "&7forja: &f%{renmaz.activa::forja}%" to sender
+            send "&7santuario: &f%{renmaz.activa::santuario}%" to sender
+            send "&7cumbre_hielo: &f%{renmaz.activa::cumbre_hielo}%" to sender
+            send "&7cumbre_hielo_2: &f%{renmaz.activa::cumbre_hielo_2}%" to sender
+            send "&7cumbre_hielo_3: &f%{renmaz.activa::cumbre_hielo_3}%" to sender
+            send "&7cumbre_hielo_4: &f%{renmaz.activa::cumbre_hielo_4}%" to sender
+            send "&7cumbre_hielo_5: &f%{renmaz.activa::cumbre_hielo_5}%" to sender
+            send "&7cumbre_hielo_6: &f%{renmaz.activa::cumbre_hielo_6}%" to sender
+            send "&7forja_volcano: &f%{renmaz.activa::forja_volcano}%" to sender
+            send "&7forja_volcano_2: &f%{renmaz.activa::forja_volcano_2}%" to sender
+            send "&7forja_volcano_3: &f%{renmaz.activa::forja_volcano_3}%" to sender
+            send "&7forja_volcano_4: &f%{renmaz.activa::forja_volcano_4}%" to sender
+            send "&7forja_volcano_5: &f%{renmaz.activa::forja_volcano_5}%" to sender
+            send "&7forja_volcano_6: &f%{renmaz.activa::forja_volcano_6}%" to sender
+            send "&7santuario_interstellar: &f%{renmaz.activa::santuario_interstellar}%" to sender
+            send "&7santuario_azeroth: &f%{renmaz.activa::world_minecraft_santuario_azeroth}%" to sender
+            send "&7santuario_azeroth_2: &f%{renmaz.activa::world_minecraft_santuario_azeroth_2}%" to sender
+            send "&7santuario_azeroth_3: &f%{renmaz.activa::world_minecraft_santuario_azeroth_3}%" to sender
+            send "&7santuario_azeroth_4: &f%{renmaz.activa::world_minecraft_santuario_azeroth_4}%" to sender
+            send "&7santuario_azeroth_5: &f%{renmaz.activa::world_minecraft_santuario_azeroth_5}%" to sender
+            send "&7santuario_azeroth_6: &f%{renmaz.activa::world_minecraft_santuario_azeroth_6}%" to sender
+            send "&7nave: &f%{renmaz.activa::nave}%" to sender
+            send "&7nave_2: &f%{renmaz.activa::nave_2}%" to sender
+            send "&7nave_3: &f%{renmaz.activa::nave_3}%" to sender
+            send "&7fosa: &f%{renmaz.activa::fosa}%" to sender
+            send "&7fosa_2: &f%{renmaz.activa::fosa_2}%" to sender
+            send "&7fosa_3: &f%{renmaz.activa::fosa_3}%" to sender
+            send "&7infinita: &f%{renmaz.activa::infinita}%" to sender
+            send "&7infinita_2: &f%{renmaz.activa::infinita_2}%" to sender
+            send "&7infinita_3: &f%{renmaz.activa::infinita_3}%" to sender
+            send "&7infinita_4: &f%{renmaz.activa::infinita_4}%" to sender
+            send "&7infinita_5: &f%{renmaz.activa::infinita_5}%" to sender
+            send "&7infinita_6: &f%{renmaz.activa::infinita_6}%" to sender
+        else:
+            send "&7/renmaz publico si|no | /renmaz ver" to sender
+
+on load:
+    set {-renmaz.base::bosque} to 1
+    set {-renmaz.base::bosque_2} to 1
+    set {-renmaz.base::bosque_3} to 1
+    set {-renmaz.base::bosque_4} to 1
+    set {-renmaz.base::bosque_5} to 1
+    set {-renmaz.base::bosque_6} to 1
+    set {-renmaz.base::mina} to 2
+    set {-renmaz.base::mina_2} to 2
+    set {-renmaz.base::mina_3} to 2
+    set {-renmaz.base::mina_4} to 2
+    set {-renmaz.base::mina_5} to 2
+    set {-renmaz.base::mina_6} to 2
+    set {-renmaz.base::tumba} to 3
+    set {-renmaz.base::tumba_2} to 3
+    set {-renmaz.base::tumba_3} to 3
+    set {-renmaz.base::tumba_4} to 3
+    set {-renmaz.base::tumba_5} to 3
+    set {-renmaz.base::tumba_6} to 3
+    set {-renmaz.base::cumbre} to 4
+    set {-renmaz.base::forja} to 5
+    set {-renmaz.base::santuario} to 5
+    set {-renmaz.base::cumbre_hielo} to 4
+    set {-renmaz.base::cumbre_hielo_2} to 4
+    set {-renmaz.base::cumbre_hielo_3} to 4
+    set {-renmaz.base::cumbre_hielo_4} to 4
+    set {-renmaz.base::cumbre_hielo_5} to 4
+    set {-renmaz.base::cumbre_hielo_6} to 4
+    set {-renmaz.base::forja_volcano} to 5
+    set {-renmaz.base::forja_volcano_2} to 5
+    set {-renmaz.base::forja_volcano_3} to 5
+    set {-renmaz.base::forja_volcano_4} to 5
+    set {-renmaz.base::forja_volcano_5} to 5
+    set {-renmaz.base::forja_volcano_6} to 5
+    set {-renmaz.base::santuario_interstellar} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth_2} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth_3} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth_4} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth_5} to 5
+    set {-renmaz.base::world_minecraft_santuario_azeroth_6} to 5
+    set {-renmaz.base::nave} to 5
+    set {-renmaz.base::nave_2} to 5
+    set {-renmaz.base::nave_3} to 5
+    set {-renmaz.base::fosa} to 3
+    set {-renmaz.base::fosa_2} to 3
+    set {-renmaz.base::fosa_3} to 3
+
 # Generado por mazmorras_copias.py: 6 copias por mazmorra, parties y 8 minutos tras el jefe.
 # Variables {-...}: solo memoria. Se borran al reiniciar (nadie queda adentro tras un reinicio).
 
@@ -292,6 +505,11 @@ function maz_entrar(p: player, key: text):
         delete {-maz.vacia::%{_wn}%}
         stop
     if {_nueva} is true:
+        renmaz_marcar({_d}, false)
+    loop {_grupo::*}:
+        if renmaz_habilita(loop-value) is true:
+            renmaz_marcar({_d}, true)
+    if {_nueva} is true:
         delete {-maz.fin::%{_mundo::%{_elegida}%}%}
         delete {-maz.aviso::%{_mundo::%{_elegida}%}%}
         # Puntaje (mazmorras_puntaje.py): el reloj y las muertes empiezan con la party nueva.
@@ -314,6 +532,8 @@ function maz_entrar(p: player, key: text):
         execute console command "execute in minecraft:%{_d}% run minecraft:kill @e[type=minecraft:experience_orb,distance=0..]"
     delete {-maz.vacia::%{_mundo::%{_elegida}%}%}
     loop {_grupo::*}:
+        if {renmaz.activa::%{_wn}%} is true:
+            send "&5Mazmorra renacida: &ftier %renmaz_tier({_wn}, {-renmaz.base::%{_wn}%})%" to loop-value
         send "&8[&7%{_nombre}%&8] &7Entrando a la copia &f%{_elegida}%&7... &8(Para salir: /spawn)" to loop-value
         execute console command "execute in minecraft:%{_d}% run minecraft:tp %uuid of loop-value% %{_tp}%"
     delete {-maz.reserva::%{_wn}%}
@@ -660,6 +880,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque} is not set:
                 set {-maz.vacia::bosque} to now
+                renmaz_marcar("bosque", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -692,6 +913,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_2} is not set:
                 set {-maz.vacia::bosque_2} to now
+                renmaz_marcar("bosque_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -724,6 +946,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_3} is not set:
                 set {-maz.vacia::bosque_3} to now
+                renmaz_marcar("bosque_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -756,6 +979,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_4} is not set:
                 set {-maz.vacia::bosque_4} to now
+                renmaz_marcar("bosque_4", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -788,6 +1012,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_5} is not set:
                 set {-maz.vacia::bosque_5} to now
+                renmaz_marcar("bosque_5", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -820,6 +1045,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::bosque_6} is not set:
                 set {-maz.vacia::bosque_6} to now
+                renmaz_marcar("bosque_6", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:bosque_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -852,6 +1078,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina} is not set:
                 set {-maz.vacia::mina} to now
+                renmaz_marcar("mina", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -884,6 +1111,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_2} is not set:
                 set {-maz.vacia::mina_2} to now
+                renmaz_marcar("mina_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -916,6 +1144,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_3} is not set:
                 set {-maz.vacia::mina_3} to now
+                renmaz_marcar("mina_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -948,6 +1177,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_4} is not set:
                 set {-maz.vacia::mina_4} to now
+                renmaz_marcar("mina_4", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -980,6 +1210,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_5} is not set:
                 set {-maz.vacia::mina_5} to now
+                renmaz_marcar("mina_5", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1012,6 +1243,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::mina_6} is not set:
                 set {-maz.vacia::mina_6} to now
+                renmaz_marcar("mina_6", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:mina_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1044,6 +1276,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba} is not set:
                 set {-maz.vacia::tumba} to now
+                renmaz_marcar("tumba", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1076,6 +1309,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_2} is not set:
                 set {-maz.vacia::tumba_2} to now
+                renmaz_marcar("tumba_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1108,6 +1342,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_3} is not set:
                 set {-maz.vacia::tumba_3} to now
+                renmaz_marcar("tumba_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1140,6 +1375,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_4} is not set:
                 set {-maz.vacia::tumba_4} to now
+                renmaz_marcar("tumba_4", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1172,6 +1408,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_5} is not set:
                 set {-maz.vacia::tumba_5} to now
+                renmaz_marcar("tumba_5", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1204,6 +1441,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::tumba_6} is not set:
                 set {-maz.vacia::tumba_6} to now
+                renmaz_marcar("tumba_6", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:tumba_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1236,6 +1474,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo} is not set:
                 set {-maz.vacia::cumbre_hielo} to now
+                renmaz_marcar("cumbre_hielo", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1268,6 +1507,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_2} is not set:
                 set {-maz.vacia::cumbre_hielo_2} to now
+                renmaz_marcar("cumbre_hielo_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1300,6 +1540,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_3} is not set:
                 set {-maz.vacia::cumbre_hielo_3} to now
+                renmaz_marcar("cumbre_hielo_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1332,6 +1573,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_4} is not set:
                 set {-maz.vacia::cumbre_hielo_4} to now
+                renmaz_marcar("cumbre_hielo_4", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1364,6 +1606,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_5} is not set:
                 set {-maz.vacia::cumbre_hielo_5} to now
+                renmaz_marcar("cumbre_hielo_5", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1396,6 +1639,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::cumbre_hielo_6} is not set:
                 set {-maz.vacia::cumbre_hielo_6} to now
+                renmaz_marcar("cumbre_hielo_6", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:cumbre_hielo_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1428,6 +1672,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano} is not set:
                 set {-maz.vacia::forja_volcano} to now
+                renmaz_marcar("forja_volcano", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1460,6 +1705,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_2} is not set:
                 set {-maz.vacia::forja_volcano_2} to now
+                renmaz_marcar("forja_volcano_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1492,6 +1738,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_3} is not set:
                 set {-maz.vacia::forja_volcano_3} to now
+                renmaz_marcar("forja_volcano_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1524,6 +1771,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_4} is not set:
                 set {-maz.vacia::forja_volcano_4} to now
+                renmaz_marcar("forja_volcano_4", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano_4 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1556,6 +1804,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_5} is not set:
                 set {-maz.vacia::forja_volcano_5} to now
+                renmaz_marcar("forja_volcano_5", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano_5 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1588,6 +1837,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::forja_volcano_6} is not set:
                 set {-maz.vacia::forja_volcano_6} to now
+                renmaz_marcar("forja_volcano_6", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:forja_volcano_6 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1620,6 +1870,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth} to now
+                renmaz_marcar("santuario_azeroth", false)
                 maz_soltar("santuario_azeroth", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1653,6 +1904,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_2} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_2} to now
+                renmaz_marcar("santuario_azeroth_2", false)
                 maz_soltar("santuario_azeroth_2", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1686,6 +1938,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_3} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_3} to now
+                renmaz_marcar("santuario_azeroth_3", false)
                 maz_soltar("santuario_azeroth_3", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1719,6 +1972,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_4} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_4} to now
+                renmaz_marcar("santuario_azeroth_4", false)
                 maz_soltar("santuario_azeroth_4", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_4 run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1752,6 +2006,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_5} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_5} to now
+                renmaz_marcar("santuario_azeroth_5", false)
                 maz_soltar("santuario_azeroth_5", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_5 run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1785,6 +2040,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::world_minecraft_santuario_azeroth_6} is not set:
                 set {-maz.vacia::world_minecraft_santuario_azeroth_6} to now
+                renmaz_marcar("santuario_azeroth_6", false)
                 maz_soltar("santuario_azeroth_6", {_w})
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:santuario_azeroth_6 run minecraft:kill @e[type=minecraft:item,distance=0..]"
@@ -1818,6 +2074,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa} is not set:
                 set {-maz.vacia::fosa} to now
+                renmaz_marcar("fosa", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:fosa run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1850,6 +2107,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa_2} is not set:
                 set {-maz.vacia::fosa_2} to now
+                renmaz_marcar("fosa_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:fosa_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1882,6 +2140,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::fosa_3} is not set:
                 set {-maz.vacia::fosa_3} to now
+                renmaz_marcar("fosa_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:fosa_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1914,6 +2173,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave} is not set:
                 set {-maz.vacia::nave} to now
+                renmaz_marcar("nave", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:nave run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1946,6 +2206,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave_2} is not set:
                 set {-maz.vacia::nave_2} to now
+                renmaz_marcar("nave_2", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:nave_2 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"
@@ -1978,6 +2239,7 @@ every 5 seconds:
         if maz_jugadores({_w}) is 0:
             if {-maz.vacia::nave_3} is not set:
                 set {-maz.vacia::nave_3} to now
+                renmaz_marcar("nave_3", false)
                 # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea
                 execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:item,distance=0..]"
                 execute console command "execute in minecraft:nave_3 run minecraft:kill @e[type=minecraft:arrow,distance=0..]"

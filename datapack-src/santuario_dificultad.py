@@ -17,7 +17,7 @@ SOLO_VIDA, SOLO_DANO, SOLO_OLEADA = 2.0, 1.4, 1.5
 DUO_VIDA, DUO_DANO = 1.2, 1.1
 SANTUARIO_DANO = 1.15
 TRAINX_DANO = {36: 40, 28: 31, 72: 79, 45: 50, 30: 33}
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 
 
 def damage_functions():

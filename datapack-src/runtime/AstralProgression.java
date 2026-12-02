@@ -94,6 +94,10 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     }
     public void onEnable() {
         saveDefaultConfig();
+        try(var reader=getTextResource("renmaz-worlds.properties")) {
+            if(reader==null) throw new IllegalStateException("Falta renmaz-worlds.properties");
+            renmazWorlds.load(reader);
+        } catch(java.io.IOException ex) {throw new IllegalStateException(ex);}
         try(var reader=getTextResource("world-boss-health.txt")) {
             if(reader==null) throw new IllegalStateException("Falta world-boss-health.txt");
             worldBossHealth.load(reader);
@@ -115,6 +119,10 @@ public final class AstralProgression extends JavaPlugin implements Listener {
             w.getLivingEntities().forEach(this::protectPet)), 1, 20);
         Bukkit.getWorlds().forEach(w -> w.getLivingEntities().forEach(this::trackSplit));
         Bukkit.getScheduler().runTaskTimer(this, this::tinySplitAttacks, 1, 10);
+        if(Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renac")==null)
+            Bukkit.getScoreboardManager().getMainScoreboard().registerNewObjective("astral.renac",org.bukkit.scoreboard.Criteria.DUMMY,
+                net.kyori.adventure.text.Component.text("Renacimiento"));
+        Bukkit.getScheduler().runTaskTimer(this, this::renacVida, 40, 100);
         getLogger().info("XP por tier, proteccion 2D y loot aditivo activos; survival="+survival);
     }
     private boolean scaledSplit(Slime mob) {
@@ -295,12 +303,51 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     }
     public int tier(LivingEntity mob) {
         if(mob instanceof Player || mob.getType()==EntityType.ARMOR_STAND || friendly(mob)) return 0;
+        for(int t=10;t>=1;t--) if(mob.getScoreboardTags().contains("astral.rmjt"+t)) return t;
         for(int t=10;t>=1;t--) if(mob.getScoreboardTags().contains("astral.mt"+t)) return t;
         for(int t=10;t>=1;t--) if(mob.getScoreboardTags().contains("astral.jm"+t)) return t;
         String mm=mythic(mob);
         if(!mm.isEmpty()) return getConfig().getInt("mythic."+mm+".tier",0);
         if(!(mob instanceof Monster)) return 0;
         return getConfig().getInt("dungeon-tiers."+mob.getWorld().getName(),0);
+    }
+
+    // Tabla inmutable en el JAR: no sobrescribe la config instalada del dueno.
+    private final Properties renmazWorlds = new Properties();
+    private final NamespacedKey renmazHealthKey=NamespacedKey.fromString("astral:renmaz");
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void renmazSpawn(io.lumine.mythic.bukkit.events.MythicMobSpawnEvent e) {
+        LivingEntity mob=e.getLivingEntity();
+        String row=renmazWorlds.getProperty(mob.getWorld().getName());
+        if(row==null || mob instanceof Player || mob instanceof ArmorStand || friendly(mob)) return;
+        String[] data=row.split(",");
+        var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renmaz");
+        if(objective==null || objective.getScore(data[0]).getScore()!=1) return;
+        int target=Integer.parseInt(data[2]);
+        double ratio=Double.parseDouble(data[3]);
+        // Mythic termina de restaurar HEALTH al insertar la entidad. Se aplica una vez,
+        // como modificador total independiente de astral:renac y de la escala visual.
+        Bukkit.getScheduler().runTaskLater(this,()->{
+            if(!mob.isValid() || mob.isDead() || mob.isInvulnerable() || friendly(mob) ||
+                mob.getScoreboardTags().contains("inf.mob")) return;
+            boolean boss=getConfig().getBoolean("mythic."+e.getMobType().getInternalName()+".boss",false);
+            boolean fixed=mob.getScoreboardTags().contains("astral.seen") &&
+                mob.getScoreboardTags().stream().noneMatch(t->t.matches("astral\\.mt(?:[1-9]|10)"));
+            if(!boss && !fixed) return; // las oleadas ya usan mob/roll
+            var health=mob.getAttribute(Attribute.MAX_HEALTH);
+            if(health==null || health.getModifier(renmazHealthKey)!=null) return;
+            double fraction=mob.getHealth()/health.getValue();
+            health.addModifier(new org.bukkit.attribute.AttributeModifier(renmazHealthKey,ratio-1,
+                org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1,EquipmentSlotGroup.ANY));
+            boolean tiered=false;
+            for(int t=1;t<=10;t++) tiered|=mob.removeScoreboardTag("astral.mt"+t);
+            if(tiered) {
+                mob.addScoreboardTag("astral.mt"+target);
+                Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.mt")
+                    .getScore(mob.getUniqueId().toString()).setScore(target);
+            } else mob.addScoreboardTag("astral.rmjt"+target);
+            mob.setHealth(Math.max(0.01,Math.min(health.getValue(),fraction*health.getValue())));
+        },2);
     }
     public String creditedSkill(LivingEntity mob, Player p) {
         return p==null?"":creditedSkill(mob,p.getUniqueId());
@@ -401,7 +448,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
             if(uuid!=null) p=Bukkit.getPlayer(UUID.fromString(uuid));
         }
         if(p==null || p.getWorld().getName().equals("lobby") || p.getGameMode()!=GameMode.SURVIVAL) return;
-        String skill=creditedSkill(mob,p); double xp=reward(mob);
+        String skill=creditedSkill(mob,p); double xp=reward(mob)*renacFactor(renacNear(mob.getLocation()));
         if(skill.isEmpty() || xp<=0) return;
         int mobTier=tier(mob);
         // 24/11 (dueno): en mazmorras de party la XP se reparte en partes iguales entre los companeros
@@ -414,6 +461,120 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         }
     }
     private final Map<UUID,String> lastSkill = new HashMap<>();
+
+    // ------------------------------------------------------------ Renacimiento (01/12, dueno)
+    // N = renacimiento mas alto entre los jugadores a 32 bloques (grupos: todos juegan y cobran con ese N).
+    // Tu dano a mobs x(1+0,5N), vida REAL de los mobs x(1+N), dano de los mobs x(1+0,5N),
+    // XP de skill x(1+0,5N), 10%N de que los drops Astral salgan dobles y +5% de vida maxima por renacimiento.
+    // El Skript de renacimiento.py deja N en el objetivo astral.renac (por nombre del jugador).
+    private static final double RENAC_DANO=0.5, RENAC_VIDA_MOB=1, RENAC_DROP=0.10, RENAC_VIDA_JUGADOR=0.05;
+    private static final double RENAC_RADIO=32;
+    private final NamespacedKey renacMobKey=NamespacedKey.fromString("astral:renac");
+    private final NamespacedKey renacVidaKey=NamespacedKey.fromString("astral:renac_vida");
+    public int renac(Player p) {
+        var obj=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renac");
+        if(obj==null) return 0;
+        var score=obj.getScore(p.getName());
+        return score.isScoreSet()?Math.max(0,score.getScore()):0;
+    }
+    public int renacNear(Location l) {
+        int max=0;
+        for(Player p:l.getWorld().getPlayers())
+            if(p.getLocation().distanceSquared(l)<=RENAC_RADIO*RENAC_RADIO) max=Math.max(max,renac(p));
+        return max;
+    }
+    public double renacFactor(int n) { return 1+RENAC_DANO*n; }
+    private Player attackerPlayer(Entity cause) {
+        if(cause instanceof Player p) return p;
+        // Invocaciones del Invocador: pegan con el bono de su dueno.
+        if(cause instanceof LivingEntity le && le.getScoreboardTags().contains("astral.invocacion")) {
+            var owner=MythicBukkit.inst().getMobManager().getActiveMob(le.getUniqueId()).map(m->m.getOwnerUUID());
+            if(owner.isPresent() && owner.get().isPresent()) return Bukkit.getPlayer(owner.get().get());
+        }
+        return null;
+    }
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void renacDamage(EntityDamageEvent e) {
+        if(!(e.getEntity() instanceof LivingEntity victim)) return;
+        Entity cause=e.getDamageSource().getCausingEntity();
+        if(cause==null || cause==victim) return;
+        if(victim instanceof Player) {
+            if(!(cause instanceof LivingEntity mob) || cause instanceof Player || friendly(mob) ||
+                mob.getScoreboardTags().contains("astral.invocacion")) return;
+            int n=renacNear(victim.getLocation());
+            if(n>0) e.setDamage(e.getDamage()*renacFactor(n));
+            return;
+        }
+        Player p=attackerPlayer(cause);
+        if(p==null || victim instanceof ArmorStand || victim.isInvulnerable() || friendly(victim)) return;
+        int n=renacNear(victim.getLocation());
+        if(n<=0) return;
+        renacHealth(victim,n);
+        e.setDamage(e.getDamage()*renacFactor(n));
+    }
+    // Sube la vida maxima del mob una sola vez por nivel (si llega alguien con mas renacimientos, sube de nuevo).
+    private void renacHealth(LivingEntity mob,int n) {
+        var attr=mob.getAttribute(Attribute.MAX_HEALTH);
+        if(attr==null) return;
+        var old=attr.getModifier(renacMobKey);
+        double want=RENAC_VIDA_MOB*n;
+        if(old!=null && old.getAmount()>=want) return;
+        double ratio=mob.getHealth()/attr.getValue();
+        if(old!=null) attr.removeModifier(renacMobKey);
+        attr.addModifier(new org.bukkit.attribute.AttributeModifier(renacMobKey,want,
+            org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1,EquipmentSlotGroup.ANY));
+        mob.setHealth(Math.max(0.01,Math.min(attr.getValue(),ratio*attr.getValue())));
+        if(mob.getScoreboardTags().contains("astral.hpname")) {
+            UUID id=mob.getUniqueId();
+            Bukkit.getScheduler().runTask(this,()->{
+                Entity again=Bukkit.getEntity(id);
+                if(again!=null && again.isValid())
+                    Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"execute as "+id+" run function astral:mob/vida");
+            });
+        }
+    }
+    private boolean renacDropRoll(Location l) {
+        int n=renacNear(l);
+        return n>0 && random.nextDouble()<Math.min(1,RENAC_DROP*n);
+    }
+    private boolean astralItem(ItemStack item) {
+        if(item==null || item.getMaxStackSize()<=1 || !item.hasItemMeta()) return false;
+        var model=item.getItemMeta().getItemModel();
+        return model!=null && model.getNamespace().equals("astral");
+    }
+    // Drops del datapack/vanilla: solo items Astral apilables (materiales, fragmentos, gemas), nunca equipo.
+    @EventHandler(priority=EventPriority.HIGH,ignoreCancelled=true) public void renacDrops(EntityDeathEvent e) {
+        LivingEntity mob=e.getEntity();
+        if(mob instanceof Player || friendly(mob) || !mythic(mob).isEmpty() || tier(mob)<=0) return;
+        if(!renacDropRoll(mob.getLocation())) return;
+        List<ItemStack> extra=new ArrayList<>();
+        for(ItemStack item:e.getDrops()) if(astralItem(item)) extra.add(item.clone());
+        e.getDrops().addAll(extra);
+    }
+    // Drops de MythicMobs (sin jefes: su botin sigue igual).
+    @EventHandler(priority=EventPriority.HIGH) public void renacMythicDrops(io.lumine.mythic.bukkit.events.MythicMobLootDropEvent e) {
+        if(!(e.getEntity() instanceof LivingEntity mob) || friendly(mob)) return;
+        String mm=e.getMobType().getInternalName();
+        if(getConfig().getBoolean("mythic."+mm+".boss",false) || !renacDropRoll(mob.getLocation())) return;
+        var bag=e.getDrops();
+        List<io.lumine.mythic.core.drops.Drop> table=new ArrayList<>(bag.getLootTable());
+        if(table.isEmpty()) return;
+        table.addAll(bag.getLootTable());
+        bag.setLootTable(table);
+    }
+    // +5% de vida maxima por renacimiento (propio, no del grupo). Se revisa cada 5 s: sobrevive a reapariciones.
+    private void renacVida() {
+        for(Player p:Bukkit.getOnlinePlayers()) {
+            var attr=p.getAttribute(Attribute.MAX_HEALTH);
+            if(attr==null) continue;
+            double want=RENAC_VIDA_JUGADOR*renac(p);
+            var old=attr.getModifier(renacVidaKey);
+            if(old!=null && Math.abs(old.getAmount()-want)<1e-6) continue;
+            if(old!=null) attr.removeModifier(renacVidaKey);
+            if(want>0) attr.addModifier(new org.bukkit.attribute.AttributeModifier(renacVidaKey,want,
+                org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1,EquipmentSlotGroup.ANY));
+            if(p.getHealth()>attr.getValue()) p.setHealth(attr.getValue());
+        }
+    }
     private void giveXp(Player p,String skill,double xp) {
         // Command XP no genera EntityXpGainEvent: el filtro anterior no cancela nuestro premio.
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"skills xp add "+p.getName()+" "+skill+" "+String.format(Locale.ROOT,"%.2f",xp));

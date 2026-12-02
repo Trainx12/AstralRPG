@@ -13,7 +13,10 @@ xp:
   '10': 313
 elite-bonus: 1.5
 boss-bonus: 8
-tier-bonus: 5
+ancestral-xp-t2: 10000
+tier-bonus-multipliers:
+  '1': 4
+  '2': 10
 tier-bonus-max: 2
 tier-bonus-permission: astral.xp.tierbonus
 tier-penalty-enabled: true
@@ -109,16 +112,39 @@ dungeon-tiers:
   forja_volcano_5: 5
   forja_volcano_6: 5
   santuario_interstellar: 5
-  santuario_azeroth: 5
-  santuario_azeroth_2: 5
-  santuario_azeroth_3: 5
-  santuario_azeroth_4: 5
-  santuario_azeroth_5: 5
-  santuario_azeroth_6: 5
+  world_minecraft_santuario_azeroth: 5
+  world_minecraft_santuario_azeroth_2: 5
+  world_minecraft_santuario_azeroth_3: 5
+  world_minecraft_santuario_azeroth_4: 5
+  world_minecraft_santuario_azeroth_5: 5
+  world_minecraft_santuario_azeroth_6: 5
   nave: 5
   nave_2: 5
   nave_3: 5
+  fosa: 3
+  fosa_2: 3
+  fosa_3: 3
 mythic:
+  astral_momia_mini:
+    tier: 1
+    boss: false
+    elite: false
+  astral_yeti_mini:
+    tier: 1
+    boss: false
+    elite: false
+  astral_golem_forja_mini:
+    tier: 5
+    boss: false
+    elite: false
+  astral_cangrejo_mini:
+    tier: 1
+    boss: false
+    elite: false
+  astral_chaman_mini:
+    tier: 1
+    boss: false
+    elite: false
   astral_mapache:
     tier: 1
     boss: false
@@ -354,6 +380,26 @@ mythic:
   astral_santuario_trainx:
     tier: 5
     boss: true
+    elite: false
+  astral_santuario_add_guardian:
+    tier: 5
+    boss: true
+    elite: false
+  astral_santuario_add_momia:
+    tier: 5
+    boss: false
+    elite: false
+  astral_santuario_add_arquero:
+    tier: 5
+    boss: false
+    elite: false
+  astral_santuario_add_rescoldo:
+    tier: 5
+    boss: false
+    elite: false
+  astral_santuario_add_nigromante:
+    tier: 5
+    boss: false
     elite: false
   astral_bosque_planta:
     tier: 1
@@ -913,8 +959,8 @@ loot:
     tier: 2
     chance: 0.03
   espada_sombras:
-    tier: 4
-    chance: 0.0004
+    tier: 5
+    chance: 3.0e-06
   espada_tormenta:
     tier: 3
     chance: 0.005
@@ -1113,6 +1159,9 @@ loot:
   nucleo_furia_pura:
     tier: 5
     chance: 3.0e-06
+  nucleo_vacio:
+    tier: 1
+    chance: 0.15
   palo_reforzado:
     tier: 2
     chance: 0.03
@@ -1232,4 +1281,3 @@ backpack-packages:
   name: Diamante
   slots: 45
   price: 17500000
-ancestral-xp-t2: 10000

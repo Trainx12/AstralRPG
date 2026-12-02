@@ -16,7 +16,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 6",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier6_1": {
       "material": "PAPER",
@@ -32,7 +33,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 6",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier6_2": {
       "material": "PAPER",
@@ -48,7 +50,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 6",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier6_3": {
       "material": "PAPER",
@@ -64,7 +67,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 6",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier7_0": {
       "material": "PAPER",
@@ -80,7 +84,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 7",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier7_1": {
       "material": "PAPER",
@@ -96,7 +101,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 7",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier7_2": {
       "material": "PAPER",
@@ -112,7 +118,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 7",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier7_3": {
       "material": "PAPER",
@@ -128,7 +135,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 7",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier8_0": {
       "material": "PAPER",
@@ -144,7 +152,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 8",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier8_1": {
       "material": "PAPER",
@@ -160,7 +169,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 8",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier8_2": {
       "material": "PAPER",
@@ -176,7 +186,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 8",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier8_3": {
       "material": "PAPER",
@@ -192,7 +203,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 8",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier9_0": {
       "material": "PAPER",
@@ -208,7 +220,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 9",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier9_1": {
       "material": "PAPER",
@@ -224,7 +237,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 9",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier9_2": {
       "material": "PAPER",
@@ -240,7 +254,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 9",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier9_3": {
       "material": "PAPER",
@@ -256,7 +271,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 9",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier10_0": {
       "material": "PAPER",
@@ -272,7 +288,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 10",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier10_1": {
       "material": "PAPER",
@@ -288,7 +305,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 10",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier10_2": {
       "material": "PAPER",
@@ -304,7 +322,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 10",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier10_3": {
       "material": "PAPER",
@@ -320,7 +339,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 10",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier11_0": {
       "material": "PAPER",
@@ -336,7 +356,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 11",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier11_1": {
       "material": "PAPER",
@@ -352,7 +373,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 11",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier11_2": {
       "material": "PAPER",
@@ -368,7 +390,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 11",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "tier11_3": {
       "material": "PAPER",
@@ -384,7 +407,8 @@
       "click_commands": [
         "[console] infelegir %player_name% tier 11",
         "[openguimenu] infinita_vel"
-      ]
+      ],
+      "priority": 2
     },
     "volver": {
       "material": "ARROW",
@@ -403,6 +427,630 @@
         "[close]"
       ],
       "item_model": "astral:menu/icon_close"
+    },
+    "tier6_0_renacida": {
+      "material": "PAPER",
+      "slot": 0,
+      "item_model": "astral:infinita/alto1_0",
+      "display_name": "&5&lTier X+ (+1 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+1 de X+)",
+        "&7Seleccion base: 6; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 6",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier6_1_renacida": {
+      "material": "PAPER",
+      "slot": 1,
+      "item_model": "astral:infinita/alto1_1",
+      "display_name": "&5&lTier X+ (+1 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+1 de X+)",
+        "&7Seleccion base: 6; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 6",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier6_2_renacida": {
+      "material": "PAPER",
+      "slot": 9,
+      "item_model": "astral:infinita/alto1_2",
+      "display_name": "&5&lTier X+ (+1 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+1 de X+)",
+        "&7Seleccion base: 6; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 6",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier6_3_renacida": {
+      "material": "PAPER",
+      "slot": 10,
+      "item_model": "astral:infinita/alto1_3",
+      "display_name": "&5&lTier X+ (+1 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+1 de X+)",
+        "&7Seleccion base: 6; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 6",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier7_0_renacida": {
+      "material": "PAPER",
+      "slot": 2,
+      "item_model": "astral:infinita/alto2_0",
+      "display_name": "&5&lTier X+ (+2 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+2 de X+)",
+        "&7Seleccion base: 7; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 7",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier7_1_renacida": {
+      "material": "PAPER",
+      "slot": 3,
+      "item_model": "astral:infinita/alto2_1",
+      "display_name": "&5&lTier X+ (+2 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+2 de X+)",
+        "&7Seleccion base: 7; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 7",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier7_2_renacida": {
+      "material": "PAPER",
+      "slot": 11,
+      "item_model": "astral:infinita/alto2_2",
+      "display_name": "&5&lTier X+ (+2 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+2 de X+)",
+        "&7Seleccion base: 7; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 7",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier7_3_renacida": {
+      "material": "PAPER",
+      "slot": 12,
+      "item_model": "astral:infinita/alto2_3",
+      "display_name": "&5&lTier X+ (+2 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+2 de X+)",
+        "&7Seleccion base: 7; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 7",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier8_0_renacida": {
+      "material": "PAPER",
+      "slot": 5,
+      "item_model": "astral:infinita/alto3_0",
+      "display_name": "&5&lTier X+ (+3 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+3 de X+)",
+        "&7Seleccion base: 8; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 8",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier8_1_renacida": {
+      "material": "PAPER",
+      "slot": 6,
+      "item_model": "astral:infinita/alto3_1",
+      "display_name": "&5&lTier X+ (+3 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+3 de X+)",
+        "&7Seleccion base: 8; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 8",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier8_2_renacida": {
+      "material": "PAPER",
+      "slot": 14,
+      "item_model": "astral:infinita/alto3_2",
+      "display_name": "&5&lTier X+ (+3 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+3 de X+)",
+        "&7Seleccion base: 8; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 8",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier8_3_renacida": {
+      "material": "PAPER",
+      "slot": 15,
+      "item_model": "astral:infinita/alto3_3",
+      "display_name": "&5&lTier X+ (+3 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+3 de X+)",
+        "&7Seleccion base: 8; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 8",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier9_0_renacida": {
+      "material": "PAPER",
+      "slot": 7,
+      "item_model": "astral:infinita/alto4_0",
+      "display_name": "&5&lTier X+ (+4 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+4 de X+)",
+        "&7Seleccion base: 9; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 9",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier9_1_renacida": {
+      "material": "PAPER",
+      "slot": 8,
+      "item_model": "astral:infinita/alto4_1",
+      "display_name": "&5&lTier X+ (+4 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+4 de X+)",
+        "&7Seleccion base: 9; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 9",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier9_2_renacida": {
+      "material": "PAPER",
+      "slot": 16,
+      "item_model": "astral:infinita/alto4_2",
+      "display_name": "&5&lTier X+ (+4 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+4 de X+)",
+        "&7Seleccion base: 9; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 9",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier9_3_renacida": {
+      "material": "PAPER",
+      "slot": 17,
+      "item_model": "astral:infinita/alto4_3",
+      "display_name": "&5&lTier X+ (+4 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+4 de X+)",
+        "&7Seleccion base: 9; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 9",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier10_0_renacida": {
+      "material": "PAPER",
+      "slot": 20,
+      "item_model": "astral:infinita/alto5_0",
+      "display_name": "&5&lTier X+ (+5 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+5 de X+)",
+        "&7Seleccion base: 10; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 10",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier10_1_renacida": {
+      "material": "PAPER",
+      "slot": 21,
+      "item_model": "astral:infinita/alto5_1",
+      "display_name": "&5&lTier X+ (+5 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+5 de X+)",
+        "&7Seleccion base: 10; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 10",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier10_2_renacida": {
+      "material": "PAPER",
+      "slot": 29,
+      "item_model": "astral:infinita/alto5_2",
+      "display_name": "&5&lTier X+ (+5 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+5 de X+)",
+        "&7Seleccion base: 10; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 10",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier10_3_renacida": {
+      "material": "PAPER",
+      "slot": 30,
+      "item_model": "astral:infinita/alto5_3",
+      "display_name": "&5&lTier X+ (+5 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+5 de X+)",
+        "&7Seleccion base: 10; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 10",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier11_0_renacida": {
+      "material": "PAPER",
+      "slot": 23,
+      "item_model": "astral:infinita/alto6_0",
+      "display_name": "&5&lTier X+ (+6 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+6 de X+)",
+        "&7Seleccion base: 11; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 11",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier11_1_renacida": {
+      "material": "PAPER",
+      "slot": 24,
+      "item_model": "astral:infinita/alto6_1",
+      "display_name": "&5&lTier X+ (+6 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+6 de X+)",
+        "&7Seleccion base: 11; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 11",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier11_2_renacida": {
+      "material": "PAPER",
+      "slot": 32,
+      "item_model": "astral:infinita/alto6_2",
+      "display_name": "&5&lTier X+ (+6 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+6 de X+)",
+        "&7Seleccion base: 11; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 11",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
+    },
+    "tier11_3_renacida": {
+      "material": "PAPER",
+      "slot": 33,
+      "item_model": "astral:infinita/alto6_3",
+      "display_name": "&5&lTier X+ (+6 de X+)",
+      "lore": [
+        "&5Mazmorra renacida: &fTier X+ (+6 de X+)",
+        "&7Seleccion base: 11; subida unica de +5.",
+        "&720 min; despues sube cada 10 min.",
+        "&eClic para elegir"
+      ],
+      "click_commands": [
+        "[console] infelegir %player_name% tier 11",
+        "[openguimenu] infinita_vel"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "renacida": {
+            "type": "==",
+            "input": "%objective_score_{astral.infprev}%",
+            "output": "1"
+          }
+        }
+      }
     }
   }
 }

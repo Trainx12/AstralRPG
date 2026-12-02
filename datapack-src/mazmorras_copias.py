@@ -362,6 +362,11 @@ def script(minutos=MINUTOS_FIN):
           '        delete {-maz.vacia::%{_wn}%}',
           '        stop',
           '    if {_nueva} is true:',
+          '        renmaz_marcar({_d}, false)',
+          '    loop {_grupo::*}:',
+          '        if renmaz_habilita(loop-value) is true:',
+          '            renmaz_marcar({_d}, true)',
+          '    if {_nueva} is true:',
           '        delete {-maz.fin::%{_mundo::%{_elegida}%}%}',
           '        delete {-maz.aviso::%{_mundo::%{_elegida}%}%}',
           '        # Puntaje (mazmorras_puntaje.py): el reloj y las muertes empiezan con la party nueva.',
@@ -371,6 +376,8 @@ def script(minutos=MINUTOS_FIN):
           *limpiar('%{_d}%', '        '),
           '    delete {-maz.vacia::%{_mundo::%{_elegida}%}%}',
           '    loop {_grupo::*}:',
+          '        if {renmaz.activa::%{_wn}%} is true:',
+          '            send "&5Mazmorra renacida: &ftier %renmaz_tier({_wn}, {-renmaz.base::%{_wn}%})%" to loop-value',
           '        send "&8[&7%{_nombre}%&8] &7Entrando a la copia &f%{_elegida}%&7... &8(Para salir: /spawn)" to loop-value',
           '        execute console command "execute in minecraft:%{_d}% run minecraft:tp %uuid of loop-value% %{_tp}%"',
           '    delete {-maz.reserva::%{_wn}%}',
@@ -417,6 +424,7 @@ def script(minutos=MINUTOS_FIN):
               '        if maz_jugadores({_w}) is 0:',
               f'            if {{-maz.vacia::{name}}} is not set:',
               f'                set {{-maz.vacia::{name}}} to now',
+              f'                renmaz_marcar("{name.removeprefix("world_minecraft_")}", false)',
               *([f'                maz_soltar("{name.removeprefix("world_minecraft_")}", {{_w}})']
                 if name.startswith('world_minecraft_santuario_azeroth') else []),
               '                # recien vacia: las salas siguen cargadas, se borra lo que quedo de la pelea',
@@ -441,7 +449,9 @@ def script(minutos=MINUTOS_FIN):
               '                            world of loop-player is {_w}',
               '                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player']
     from party import bridge
-    return bridge('\n'.join(L) + '\n')
+    from renacer_mazmorras import script as renmaz_script, WORLDS
+    bases = ['on load:'] + [f'    set {{-renmaz.base::{bukkit(w)}}} to {t}' for w, t in WORLDS.items()]
+    return renmaz_script() + '\n'.join(bases) + '\n\n' + bridge('\n'.join(L) + '\n')
 
 
 def generate():

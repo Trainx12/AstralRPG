@@ -24,10 +24,12 @@ public final class AstralEncuentros extends JavaPlugin {
     }
     static String normal(World w) { return w.getName().replaceFirst("^world_minecraft_", "").replaceFirst("^minecraft:", ""); }
     static int tier(World w) {
-        return switch(normal(w).replaceFirst("_[2-6]$", "")) {
+        int base=switch(normal(w).replaceFirst("_[2-6]$", "")) {
             case "bosque" -> 1; case "mina" -> 2; case "tumba" -> 3; case "cumbre_hielo" -> 4;
             case "forja_volcano", "santuario_azeroth" -> 5; default -> 0;
         };
+        var mark=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renmaz");
+        return base>0 && mark!=null && mark.getScore(normal(w)).getScore()==1 ? Math.min(10,base+5) : base;
     }
     boolean abierto(World w) {
         var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.solo");

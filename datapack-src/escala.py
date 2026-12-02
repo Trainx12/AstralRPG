@@ -17,6 +17,7 @@ sube un poco menos (5 golpes en T1 -> 4,2 en T5).
 CUCHILLO_DANO = 0.53  # 3.0 * .53 = 1.59 DPS frente a 1.60 de espada
 CUCHILLO_VELOCIDAD = 3.0
 TIER_MAX = 10
+RENAC_MAZ_TIER = 5  # una sola subida por copia, aunque haya varios renacimientos
 TIERS = range(1, TIER_MAX + 1)
 
 # Defensa por nivel de AuraSkills (02/12): solo circuito de AstralDefensaXP.

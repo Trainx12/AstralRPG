@@ -1900,6 +1900,8 @@ for w, t in TIER_FIJO.items():  # Oceano Astral: tier fijo, sin depender del inv
     mob_roll.append(f"execute if dimension minecraft:{w} run scoreboard players set #dg astral.tmp 2")
 mob_roll.append(CAVERNAS.mob_roll_corazon())   # Corazon de las Cavernas: tier 5
 mob_roll.extend(VACIO.mob_roll())                # Vacio Estelar: tier 7/8 lejos del centro
+from renacer_mazmorras import mob_roll as renmaz_roll
+mob_roll.extend(renmaz_roll())  # antes del azar; solo copias marcadas, nunca Oceano/Cavernas/Vacio
 mob_roll += [
     # Slimes naturales: grandes base 16; medianos 8; diminutos 4, antes del tier y elite.
     *[f'execute if entity @s[type=minecraft:{kind}] if data entity @s {{Size:{size}}} run attribute @s minecraft:max_health base set {hp}'

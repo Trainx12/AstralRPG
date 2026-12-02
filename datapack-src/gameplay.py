@@ -289,6 +289,12 @@ def vida():
     mundos = '\n'.join(f'    if {{_n}} is "{w}" or "minecraft:{w}" or "world_minecraft_{w}":\n        return {DANO_JEFE[t]}'
                        for w, t in TIER_MAZMORRA.items())
     mundos += f'\n    if {{_n}} is "{SANCTUARY_BUKKIT_WORLD}":\n        return {DANO_JEFE[5]}'
+    # Snapshot del jefe al aparecer: no volver a escalarlo al entrar un companero tarde.
+    tiers = '\n'.join(f'    if {{_e}} has scoreboard tag "astral.rmjt{t}":\n        return {DANO_JEFE[t]}'
+                      for t in range(10, 0, -1)) + '\n' + tiers
+    duros = '\n'.join(f'    if {{_e}} has scoreboard tag "astral.rmjt{t}":\n        return {FACTOR_JEFE_DURO[t]}'
+                      for t in range(10, 0, -1)) + '\n' + duros
+    mundos += f'\n    if {{_n}} is "fosa" or "fosa_2" or "fosa_3":\n        return {DANO_JEFE[3]}'
     from santuario_dificultad import damage_functions
     return damage_functions() + r'''
 # Escala de vida (escala.py, referencia Hypixel): el jugador tiene 100 de vida base y la armadura suma mucho.

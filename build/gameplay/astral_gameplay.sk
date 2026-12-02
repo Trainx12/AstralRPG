@@ -729,12 +729,42 @@ on damage of player with priority highest:
             set {_pct} to {_pct} * 0.7
     set damage to (max health of victim) * {_pct} / 100
 
+function astral_encuentro_factor(e: entity) :: number:
+    set {_k} to 1
+    if {_e} has scoreboard tag "astral.solo.d140":
+        set {_k} to 1.4
+    else if {_e} has scoreboard tag "astral.solo.d110":
+        set {_k} to 1.1
+    if {_e} has scoreboard tag "astral.san.damage":
+        set {_k} to {_k} * 1.15
+    return {_k}
+
 
 # Escala de vida (escala.py, referencia Hypixel): el jugador tiene 100 de vida base y la armadura suma mucho.
 # - Mob con tier (astral.mt#): su golpe, flecha o explosion x DANO_MOB del tier.
 # - Mob sin tier dentro de una mazmorra (jefes de MythicMobs): x DANO_MOB del tier de la mazmorra.
 # - Todo lo demas (caidas, lava, ahogo, mobs sin tier, PvP): x (vida maxima / 20), como en vanilla.
 function astral_dano_tier(e: entity) :: number:
+    if {_e} has scoreboard tag "astral.rmjt10":
+        return 16000.0
+    if {_e} has scoreboard tag "astral.rmjt9":
+        return 8800.0
+    if {_e} has scoreboard tag "astral.rmjt8":
+        return 4400.0
+    if {_e} has scoreboard tag "astral.rmjt7":
+        return 2240.0
+    if {_e} has scoreboard tag "astral.rmjt6":
+        return 1120.0
+    if {_e} has scoreboard tag "astral.rmjt5":
+        return 400.0
+    if {_e} has scoreboard tag "astral.rmjt4":
+        return 280.0
+    if {_e} has scoreboard tag "astral.rmjt3":
+        return 120.0
+    if {_e} has scoreboard tag "astral.rmjt2":
+        return 48.0
+    if {_e} has scoreboard tag "astral.rmjt1":
+        return 22.0
     if {_e} has scoreboard tag "astral.jm10":
         return 12500.0
     if {_e} has scoreboard tag "astral.jm9":
@@ -793,6 +823,26 @@ function astral_duro_factor(e: entity, w: world) :: number:
         if scoreboard tags of {_e} contains "astral.mt%loop-number%":
             return 1
     set {_n} to name of {_w}
+    if {_e} has scoreboard tag "astral.rmjt10":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt9":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt8":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt7":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt6":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt5":
+        return 2.2
+    if {_e} has scoreboard tag "astral.rmjt4":
+        return 1.2857
+    if {_e} has scoreboard tag "astral.rmjt3":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt2":
+        return 1.0
+    if {_e} has scoreboard tag "astral.rmjt1":
+        return 1.0
     if {_n} is "cumbre" or "minecraft:cumbre" or "world_minecraft_cumbre":
         return 1.2857
     if {_n} is "forja" or "minecraft:forja" or "world_minecraft_forja":
@@ -953,6 +1003,8 @@ function astral_dano_mundo(w: world) :: number:
         return 400.0
     if {_n} is "world_minecraft_santuario_azeroth":
         return 400.0
+    if {_n} is "fosa" or "fosa_2" or "fosa_3":
+        return 120.0
     return 0
 
 # Defensa Astral del jugador (etiquetas astral.db0..db11 del datapack, en binario).
@@ -974,9 +1026,10 @@ on damage of player with priority high:
             if {_m} is 0:
                 set {_m} to astral_dano_mundo(world of victim)
             if {_m} > 0:
+                set {_skill} to true
                 if astral_jefes_duros(victim) is true:
                     set {_m} to {_m} * astral_duro_factor(attacker, world of victim)
-                    set {_skill} to true
+                set {_m} to {_m} * astral_encuentro_factor(attacker)
                 set {_k} to {_m}
         # Defensa (Hypixel): golpes, flechas, explosiones y PvP x 100 / (defensa + 100).
         set {_d} to astral_defensa(victim)
@@ -993,11 +1046,13 @@ on damage of player with priority high:
 # 30/11 (dueno: "ni me hacian nada los ataques a distancia de ningun jefe"): MythicMobs (basedamage/damage de las
 # skills: disparo, golpe al piso, meteoro, embestida...) vuelve a poner SU dano despues de este handler, y quedaba
 # sin la escala del tier (medido en Paper: 520 calculado -> 9,7 aplicado). Al final (monitor) se repone lo calculado.
-# Con los jefes duros (solo ByTrainx hasta /jefesduros publico).
+# Correccion publica; el balance oculto ya se aplico una sola vez en high.
 on damage of player with priority monitor:
     set {_x} to {-astral.dmgx::%uuid of victim%}
     delete {-astral.dmgx::%uuid of victim%}
     {_x} is set
+    event is not cancelled
+    damage > 0
     if damage < {_x} / 2:
         set damage to {_x}
 

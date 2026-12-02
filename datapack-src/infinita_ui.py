@@ -207,6 +207,25 @@ def menus():
     items['volver'] = dict(material='ARROW', slot=BACK_SLOT, display_name='&fVolver al tier', click_commands=['[openguimenu] infinita_tier'])
     items['cerrar'] = dict(material='BARRIER', slot=CLOSE_SLOT, display_name='&cCerrar', click_commands=['[close]'])
     out['infinita_vel'] = decorate(dict(menu_title=title('vel'), size=54, items=items))
+    from copy import deepcopy
+    from renacer_mazmorras import infinita_tier
+    import re
+    for menu in ('infinita_tier', 'infinita_tier_alto'):
+        for iid, entry in list(out[menu]['items'].items()):
+            match = re.match(r'tier(\d+)', iid)
+            if not match or not any(' infelegir ' in cmd for cmd in entry.get('click_commands', [])):
+                continue
+            elegido = int(match[1])
+            tier, plus = infinita_tier(elegido, True)
+            actual = f'Tier {tier}' if not plus else f'Tier X+ (+{plus} de X+)'
+            entry['priority'] = 2
+            renacida = deepcopy(entry)
+            renacida.update(priority=1, display_name=f'&5&l{actual}',
+                lore=[f'&5Mazmorra renacida: &f{actual}', f'&7Seleccion base: {elegido}; subida unica de +5.',
+                      '&720 min; despues sube cada 10 min.', '&eClic para elegir'],
+                view_requirement={'requirements': {'renacida': {
+                    'type': '==', 'input': '%objective_score_{astral.infprev}%', 'output': '1'}}})
+            out[menu]['items'][iid + '_renacida'] = renacida
     return out
 
 

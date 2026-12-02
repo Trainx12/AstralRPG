@@ -1,0 +1,92 @@
+[
+  {
+    "local": "build/renacer-mazmorras/zzzzzz-AstralRPG-RenacerMazmorras.zip",
+    "destino": "world/datapacks/zzzzzz-AstralRPG-RenacerMazmorras.zip",
+    "sha256": "91338fecece6624791015b60188cbeac5d7cd300c805e39f42a8ab952473b84a"
+  },
+  {
+    "local": "build/runtime/AstralProgression.jar",
+    "destino": "plugins/update/AstralProgression.jar",
+    "sha256": "1a5d9a669bdfa5aba841913254649f71f95d2788521d0d055a8f153807a82fd3"
+  },
+  {
+    "local": "build/santuario-dificultad/AstralEncuentros.jar",
+    "destino": "plugins/update/AstralEncuentros.jar",
+    "sha256": "37bc31a43c661d7f2523c6176d3f5eb8fe6df4e9cac8fb952a4a2c692bdcd204"
+  },
+  {
+    "local": "build/mazmorras/astral_mazmorras_copias.sk",
+    "destino": "plugins/Skript/scripts/astral_mazmorras_copias.sk",
+    "sha256": "51821a063beb642abb6d271010c11a6aaa9c3b3f230dbc70ca13b478413270e2"
+  },
+  {
+    "local": "build/mazmorras/astral_puntaje.sk",
+    "destino": "plugins/Skript/scripts/astral_puntaje.sk",
+    "sha256": "5858e963bff41751d79af9949ccbbf762b8ef0b72df1bb98df228194d1ce9709"
+  },
+  {
+    "local": "build/economia/Skript/scripts/astral_economia.sk",
+    "destino": "plugins/Skript/scripts/astral_economia.sk",
+    "sha256": "8bdcfe44bef1ac3541361faac62c0cfe37e996d8d25228b9b66c513bc042f236"
+  },
+  {
+    "local": "build/gameplay/astral_gameplay.sk",
+    "destino": "plugins/Skript/scripts/astral_gameplay.sk",
+    "sha256": "5328c3e255aca982822b0df0958dd5e8c57a7cb415b4d385b8981d6939a6d7dd"
+  },
+  {
+    "local": "build/infinita/astral_infinita.sk",
+    "destino": "plugins/Skript/scripts/astral_infinita.sk",
+    "sha256": "1527c2025d72a8f8582f7c87c942d61a63e493e4fd8d677bf46adf7971a77e72"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_bosque.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_bosque.yml",
+    "sha256": "954d9d472629a3a206ec7b6e4375d0e96c111e1209db79eb7ccbbd75ea869929"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_mina.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_mina.yml",
+    "sha256": "306db7db90187b186fcc66197a63aed91dca3c19ac92bd23dd83008e08ad6912"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_tumba.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_tumba.yml",
+    "sha256": "d44f697b9176cecf9c2cabbe65ee138797a782396cfc1fb521051193a6e03a03"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_cumbre.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_cumbre.yml",
+    "sha256": "a08b33dfa953c9a77389eb0995e2cebc62216749bdc02941ef3b8e9b65a167f5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_forja.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_forja.yml",
+    "sha256": "f4f5b9e31a9e07850a7606eeda0ffbd7d71be4d2801e35106cc82a5dd60a4fa8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_santuario.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_santuario.yml",
+    "sha256": "db20a03e1871d87ee180836914b2ed1e222020d6d97f3f2771c1023b03f4ec34"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_nave.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_nave.yml",
+    "sha256": "64617d8bcef28c14130fa7fbcdb5d191b36af97fe32a7a35f55aa07298f82e69"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_fosa.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_fosa.yml",
+    "sha256": "dab4b98adad546c77d8dcabc4f8c63ed75f9f7a45929bd8f820c6fbdfd26b006"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/infinita_tier.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/infinita_tier.yml",
+    "sha256": "ec811528aee67dd336107b7a8cb719cfa6fc6e4b4eb9e3a910e47eab7b138c16"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/infinita_tier_alto.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/infinita_tier_alto.yml",
+    "sha256": "e78f680a62c70ba02a809a44bdf6a619abd523cefdb72956a4cdefbd64dcf0f8"
+  }
+]

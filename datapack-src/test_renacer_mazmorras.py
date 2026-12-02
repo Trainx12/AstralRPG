@@ -1,0 +1,103 @@
+import unittest
+from pathlib import Path
+import zipfile
+
+import renacer_mazmorras as R
+import economia as E
+import escala as S
+
+
+class RenacerMazmorrasTests(unittest.TestCase):
+    def test_privado_publico_y_repetidos(self):
+        for n in (1, 2, 3, 50):
+            self.assertTrue(R.habilita('ByTrainx', n))
+            self.assertFalse(R.habilita('Otro', n))
+            self.assertTrue(R.habilita('Otro', n, True))
+            for base in range(1, 6):
+                self.assertEqual(R.tier_efectivo(base, R.habilita('ByTrainx', n)), base + 5)
+        self.assertFalse(R.habilita('ByTrainx', 0, True))
+
+    def test_mundos_y_vida_extra(self):
+        self.assertEqual(R.tier_efectivo(10, True), 10)
+        for w, base in R.WORLDS.items():
+            self.assertEqual(R.tier_efectivo(base, False), base)
+            self.assertEqual(R.tier_efectivo(base, True), base + 5)
+        for w in ('oceano', 'cavernas_cristal', 'vacio_estelar', 'world'):
+            self.assertNotIn(w, R.WORLDS)
+        for w in ('santuario_azeroth', 'nave'):
+            # Nave tiene sus nombres propios; revisar todos los mundos con vida extra.
+            if w in R.WORLDS:
+                self.assertEqual(R.tier_efectivo(R.WORLDS[w], True), 10)
+        self.assertTrue(all(S.EXTRA_VIDA_MAZMORRA[w] == 1.5 for w in S.EXTRA_VIDA_MAZMORRA))
+        self.assertEqual(R.tier_efectivo(R.WORLDS['fosa_3'], True), 8)
+
+    def test_infinita_conversion_completa(self):
+        for t in range(1, 12):
+            for marcada in (False, True):
+                base, plus = R.infinita_tier(t, marcada)
+                self.assertLessEqual(base, 10)
+                self.assertEqual(base + plus, t + 5 * marcada)
+        self.assertEqual(R.infinita_tier(8, True), (10, 3))
+        self.assertEqual(R.infinita_tier(11, True), (10, 6))
+
+    def test_economia_y_premios_altos(self):
+        from items_t6_10 import MATERIAL_TIER
+        import items
+        for t in range(6, 11):
+            self.assertEqual(E.JEFE_MAZMORRA_TIER[t], E.JEFE_MAZMORRA_TIER[t-1] * 2)
+            self.assertEqual(E.ruleta_mult('santuario', t), E.ruleta_mult('forja', t) * 1.5)
+            pool = {i for i, *_ in E.pool(t)}
+            self.assertIn(MATERIAL_TIER[t], pool)
+            self.assertIn('barril_xp', pool)
+            self.assertTrue(E.equipo(min(10, t+1)))
+            self.assertTrue(all('_11' not in i for i in E.equipo(min(10, t+1))))
+
+    def test_entrada_antes_de_puntaje_y_reset(self):
+        import mazmorras_copias as M
+        sk = M.script()
+        start = sk.index('function maz_entrar(')
+        entry = sk[start:]
+        self.assertLess(entry.index('renmaz_marcar({_d}, true)'), entry.index('mazpuntaje inicio'))
+        self.assertIn('renmaz_habilita(loop-value)', entry)
+        self.assertIn('renmaz_marcar("bosque_6", false)', entry)
+
+    def test_cofre_snapshot_y_tope(self):
+        import mazmorras_puntaje as P
+        sk = P.script()
+        self.assertIn('set {pz.pend.tier::%{_u}%} to {_tier}', sk)
+        self.assertIn('set {_t} to {pz.pend.tier::', sk)
+        self.assertIn('{-pz.mult::%{_key}%::%{_t}%}', sk)
+        self.assertIn('set {-pz.eq::10::', sk)
+        self.assertNotIn('loot astral:item/espada_11', sk)
+
+    def test_sin_selectores_globales_nuevos(self):
+        for line in R.mob_roll():
+            self.assertNotIn('@e', line)
+
+    def test_menu_real_y_cofre(self):
+        from infinita_ui import menus
+        item = menus()['infinita_tier_alto']['items']['tier8_0_renacida']
+        self.assertIn('+3 de X+', item['display_name'])
+        from cofre_mazmorra import cofre_menu
+        from nave import dungeon
+        menu = cofre_menu(dungeon())
+        self.assertIn('tier &f10', str(menu['items']['materiales_renacida']['lore']))
+
+    def test_parches_conservan_arte_y_pvp_previos(self):
+        from deploy_renacer_mazmorras import menu_patch, gameplay_patch
+        original = {'items': {'plata': {'material': 'PAPER', 'item_model': 'privado:icono',
+            'click_commands': ['[player] comando_previo'], 'slot': 21, 'lore': ['previo']}}}
+        generated = {'items': {'plata_renacida': {'priority': 1, 'display_name': 'Tier6',
+            'lore': ['nuevo'], 'view_requirement': {'tier': 6}}}}
+        patched = menu_patch(original, generated)
+        self.assertEqual(patched['items']['plata_renacida']['item_model'], 'privado:icono')
+        self.assertEqual(patched['items']['plata_renacida']['click_commands'], ['[player] comando_previo'])
+        old = 'function astral_dano_tier(e: entity) :: number:\n    return 0\n\n# PvP previo\non damage:\n    stop\n'
+        new = gameplay_patch(old, {'astral_dano_tier': 'function astral_dano_tier(e: entity) :: number:\n    return 42\n\n'})
+        self.assertIn('# PvP previo\non damage:\n    stop\n', new)
+        self.assertIn('return 42', new)
+        self.assertIn('return 0', old)
+
+
+if __name__ == '__main__':
+    unittest.main()

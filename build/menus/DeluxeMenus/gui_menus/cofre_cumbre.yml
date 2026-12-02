@@ -60,6 +60,7 @@
         "&8Siempre puede tocar poco;",
         "&8con mejor nota es mas facil lo alto."
       ],
+      "priority": 2,
       "item_model": "astral:boton_plata"
     },
     "astral": {
@@ -75,7 +76,8 @@
       ],
       "item_flags": [
         "HIDE_ATTRIBUTES"
-      ]
+      ],
+      "priority": 2
     },
     "materiales": {
       "material": "PAPER",
@@ -89,7 +91,8 @@
       ],
       "item_flags": [
         "HIDE_ATTRIBUTES"
-      ]
+      ],
+      "priority": 2
     },
     "nota_F": {
       "material": "PAPER",
@@ -622,6 +625,81 @@
         "[close]"
       ],
       "item_model": "astral:menu/icon_close"
+    },
+    "plata_renacida": {
+      "material": "GOLD_INGOT",
+      "slot": 21,
+      "display_name": "&e&lRuleta de plata",
+      "lore": [
+        "&5Mazmorra renacida: &ftier 9",
+        "&7Nota &6&lS&7: &e384.000$ &7a &e96.000.000$",
+        "&7Nota &d&lA&7: &e384.000$ &7a &e48.000.000$",
+        "&7Nota &a&lB&7: &e384.000$ &7a &e28.800.000$",
+        "&7Nota &b&lC&7: &e384.000$ &7a &e15.360.000$",
+        "&7Nota &9&lD&7: &e384.000$ &7a &e5.760.000$",
+        "&7Nota &c&lF&7: &e384.000$ &7a &e960.000$"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "tier": {
+            "type": "==",
+            "input": "%objective_score_{astral.ctier}%",
+            "output": "9"
+          }
+        }
+      }
+    },
+    "astral_renacida": {
+      "material": "PAPER",
+      "item_model": "astral:gema_luminica",
+      "slot": 23,
+      "amount": 2,
+      "display_name": "&d&lPremios del cofre",
+      "lore": [
+        "&5Mazmorra renacida: &ftier 9",
+        "&7Tiradas segun la nota: &fS 3, A 3, B 2, C 2, D 1, F 1",
+        "&7Materiales Astral del tier, frascos,",
+        "&7y objetos valiosos. Mejor nota = mas raros."
+      ],
+      "item_flags": [
+        "HIDE_ATTRIBUTES"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "tier": {
+            "type": "==",
+            "input": "%objective_score_{astral.ctier}%",
+            "output": "9"
+          }
+        }
+      }
+    },
+    "materiales_renacida": {
+      "material": "PAPER",
+      "item_model": "astral:alma_corrupta",
+      "slot": 25,
+      "display_name": "&6&lPremio especial",
+      "lore": [
+        "&5Mazmorra renacida: &ftier 9",
+        "&7Solo con nota &a&lA&7 o &6&lS&7: muy rara vez,",
+        "&7una pieza de equipo de tier &f10&7.",
+        "&8(A 0.5% y S 1.5% por tirada)"
+      ],
+      "item_flags": [
+        "HIDE_ATTRIBUTES"
+      ],
+      "priority": 1,
+      "view_requirement": {
+        "requirements": {
+          "tier": {
+            "type": "==",
+            "input": "%objective_score_{astral.ctier}%",
+            "output": "9"
+          }
+        }
+      }
     }
   }
 }

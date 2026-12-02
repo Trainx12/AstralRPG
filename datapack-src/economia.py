@@ -68,6 +68,9 @@ MULT_MOB = {'hostil': 1, 'elite': 10, 'jefe': 50, 'ancestral': 100}
 # el jefe a cada participante vivo (no espectador) en la sala.
 OLEADA_TIER = {1: 300, 2: 800, 3: 2_000, 4: 4_500, 5: 10_000}
 JEFE_MAZMORRA_TIER = {1: 100_000, 2: 300_000, 3: 800_000, 4: 2_000_000, 5: 5_000_000}
+for _t in range(6, 11):
+    OLEADA_TIER[_t] = OLEADA_TIER[_t - 1] * 2
+    JEFE_MAZMORRA_TIER[_t] = JEFE_MAZMORRA_TIER[_t - 1] * 2
 # 24/11 (dueno): cada mob de oleada paga lo mismo que un mob Astral del Survival de ese tier, y la
 # Mazmorra Infinita paga como los mobs vanilla del Survival (segun su tier y vida). Primero solo para quien
 # tenga MAZMORRA_PLATA_PERMISO (ByTrainx); abrirlo con `lp group default permission set astral.eco.mazmorras true`.
@@ -113,11 +116,13 @@ RULETA_K = {'F': 3.0, 'D': 2.5, 'C': 2.0, 'B': 1.8, 'A': 1.6, 'S': 1.4}
 # 25/11 (recorte de las Minas): antes {1: 1, 2: 3, 3: 8, 4: 18, 5: 40} y Santuario 60 (una S en tier 5 daba ~8M
 # de promedio por partida, mas que una hora de Minas). Tier 1-2 igual.
 RULETA_MULT_TIER = {1: 1, 2: 3, 3: 5, 4: 8, 5: 12}
+for _t in range(6, 11):
+    RULETA_MULT_TIER[_t] = RULETA_MULT_TIER[_t - 1] * 2
 RULETA_MULT_SANTUARIO = 18
 
 
 def ruleta_mult(key, tier):
-    return RULETA_MULT_SANTUARIO if key == 'santuario' else RULETA_MULT_TIER[tier]
+    return RULETA_MULT_TIER[tier] * (RULETA_MULT_SANTUARIO / RULETA_MULT_TIER[5] if key == 'santuario' else 1)
 
 
 def ruleta_esperanza(n, mult=1):
@@ -153,12 +158,16 @@ def equipo(tier):
 def pool(tier):
     """[(id, astral?, cantidad, peso, rareza)] del cofre de una mazmorra de ese tier."""
     from tanda5a import MATERIAL_TIERS
+    from items_t6_10 import MATERIAL_TIER
     out = []
-    for mid, mt in sorted(MATERIAL_TIERS.items()):
+    materiales = dict(MATERIAL_TIERS)
+    if tier >= 6:
+        materiales.update({mid: t for t, mid in MATERIAL_TIER.items()})
+    for mid, mt in sorted(materiales.items()):
         if mt <= tier + 1:
             r = max(0, mt - tier + 1)
             out.append((mid, True, 2 if r == 0 else 1, 10 if r < 2 else 4, r))
-    out += [(i, a, n, w, r) for i, a, n, w, r, lo, hi in POOL_EXTRA if lo <= tier <= hi]
+    out += [(i, a, n, w, r) for i, a, n, w, r, lo, hi in POOL_EXTRA if lo <= min(tier, 5) <= hi]
     return out
 
 
@@ -414,8 +423,14 @@ def skript():
 
 SK_CUERPO = r'''
 # ================================================================== pagos
+# 01/12 (dueno): +50% por renacimiento; en grupo cuenta el renacimiento mas alto a 32 bloques (como AstralProgression).
 function astral_eco_mult(p: player) :: number:
-    return 1 + ({-renac::%uuid of {_p}%} ? 0)
+    set {_m} to {-renac::%uuid of {_p}%} ? 0
+    loop all players in radius 32 around {_p}:
+        set {_r} to {-renac::%uuid of loop-player%} ? 0
+        if {_r} > {_m}:
+            set {_m} to {_r}
+    return 1 + 0.5 * {_m}
 
 # Gemas de Topacio (gemas.py, 7d): el plugin AstralGemas deja el % extra en binario (etiquetas astral.gp0..gp5)
 # al revisar el equipo cada segundo. Aca solo se leen: ningun comando por baja.
@@ -517,9 +532,10 @@ command /astralplatamob <text> <text> [<text>]:
         set {_w} to name of world of {_p}
         set {_tm} to {-eco.tiermaz::%{_w}%}
         if {_tm} is set:
+            set {_tm} to renmaz_tier({_w}, {_tm})
             if {_c} is "ancestral":
                 if {_w} contains "santuario":
-                    astral_eco_participantes({_p}, {-eco.santuario})
+                    astral_eco_participantes({_p}, {-eco.santuario} * ({-eco.jefe::%{_tm}%} / {-eco.jefe::5}))
                     stop
                 set {_c} to "jefe"
             if {_c} is "jefe":
@@ -539,6 +555,7 @@ on death:
     victim has scoreboard tag "ad.vanilla"
     set {_tm} to {-eco.tiermaz::%name of world of victim%}
     {_tm} is set
+    set {_tm} to renmaz_tier(name of world of victim, {_tm})
     if victim has scoreboard tag "astral.split":
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
     else if victim has scoreboard tag "astral.elite":

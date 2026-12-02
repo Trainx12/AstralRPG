@@ -113,13 +113,15 @@ PARTY_SPLIT_WORLDS = _party_split_worlds()
 
 
 def generate():
+    from instancias import bukkit
+    from renacer_mazmorras import WORLDS as renmaz_worlds
     config = {'survival-world': 'world', 'xp': {str(t): v for t, v in XP_MOB.items()},
               'elite-bonus': XP_ELITE, 'boss-bonus': XP_JEFE, 'ancestral-xp-t2': XP_ANCESTRAL_T2, 'tier-bonus-multipliers': {str(t): v for t, v in XP_TIER_ARRIBA.items()}, 'tier-bonus-max': XP_TIER_ARRIBA_TOPE,
               'tier-bonus-permission': 'astral.xp.tierbonus',
               'tier-penalty-enabled': True, 'tier-penalty': {str(t): v for t, v in XP_TIER_ABAJO.items()},
               # 24/11: XP de mobs repartida en partes iguales con la party del mismo mundo (solo estos mundos).
               'party-split-permission': 'astral.xp.partysplit', 'party-split-worlds': PARTY_SPLIT_WORLDS,
-              'dungeon-tiers': TIER_MAZMORRA, 'mythic': mythic_catalog(),
+              'dungeon-tiers': {bukkit(w): t for w, t in renmaz_worlds.items()}, 'mythic': mythic_catalog(),
               'structure-namespaces': STRUCTURE_NAMESPACES,
               'loot': catalog(), 'claim-packages': [{'blocks': b, 'price': p} for b, p in PAQUETES],
               'backpack-packages': [{'tier': k, 'name': nombre, 'slots': n, 'price': p} for k, nombre, n, p in MOCHILAS]}
@@ -301,11 +303,13 @@ def build(java, server):
         for p in sorted((target/'astral').glob('AstralProgression*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(), (2026,11,11,0,0,0)), p.read_bytes())
         z.writestr(zipfile.ZipInfo('plugin.yml', (2026,11,11,0,0,0)),
-                   "name: AstralProgression\nversion: 1.6.6\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\npermissions:\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
+                   "name: AstralProgression\nversion: 1.8.0\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\npermissions:\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
         z.writestr(zipfile.ZipInfo('config.yml', (2026,11,11,0,0,0)), yaml.safe_dump(config, sort_keys=False))
         from minijuegos import parkour_worlds
         z.writestr('split-excluded-worlds.txt', '\n'.join(parkour_worlds())+'\n')
         from escala import VIDA_REF
+        from renacer_mazmorras import properties
+        z.writestr('renmaz-worlds.properties', properties())
         z.writestr('world-boss-health.txt', ''.join(f'{t}={25*hp}\n' for t,hp in VIDA_REF.items()))
     print(dest)
 

@@ -299,7 +299,7 @@ def cofre_menu(dungeon):
     items['materiales'] = {'material': 'PAPER', 'item_model': 'astral:alma_corrupta', 'slot': SLOTS_PREMIO[3],
                            'display_name': '&6&lPremio especial',
                            'lore': [f'&7Solo con nota &a&lA&7 o &6&lS&7: muy rara vez,',
-                                    f'&7una pieza de equipo de tier &f{tier + 1}&7.',
+                                    f'&7una pieza de equipo de tier &f{min(10, tier + 1)}&7.',
                                     f'&8(A {E.ESPECIAL_PROB["A"] * 100:g}% y S {E.ESPECIAL_PROB["S"] * 100:g}% por tirada)'],
                            'item_flags': ['HIDE_ATTRIBUTES']}
     nota_score = '%objective_score_{astral.nota}%'
@@ -332,6 +332,29 @@ def cofre_menu(dungeon):
                           'display_name': '&b&lFragmentos Astrales', 'lore': ['&7Mira los fragmentos que ya guardaste.'],
                           'click_commands': ['[openguimenu] fragmentos']}
     _pie(items)
+    # La victoria guarda el tier real: el lore y el cobro usan el mismo snapshot,
+    # incluso despues de salir o vaciarse la copia. Sin marca se conserva la ventana actual.
+    from copy import deepcopy
+    from renacer_mazmorras import tier_efectivo
+    alto = tier_efectivo(tier, True)
+    for key_item in ('plata', 'astral', 'materiales'):
+        base = items[key_item]
+        base['priority'] = 2
+        entry = deepcopy(base)
+        entry['priority'] = 1
+        entry['view_requirement'] = {'requirements': {'tier': {
+            'type': '==', 'input': '%objective_score_{astral.ctier}%', 'output': str(alto)}}}
+        if key_item == 'plata':
+            mult = E.ruleta_mult(key, alto)
+            entry['lore'] = [f'&5Mazmorra renacida: &ftier {alto}', *[
+                f'&7Nota {E.NOTA_COLOR[n]}&l{n}&7: &e{texto(E.RULETA_MIN * mult)} &7a &e{texto(E.RULETA_MAX[n] * mult)}'
+                for n in reversed(E.NOTAS)]]
+        elif key_item == 'materiales':
+            entry['lore'] = [line.replace(f'tier &f{min(10, tier + 1)}', f'tier &f{min(10, alto + 1)}') for line in entry['lore']]
+            entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
+        else:
+            entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
+        items[key_item + '_renacida'] = entry
     return {'menu_title': title('cofre'), 'size': 54, 'update_interval': 1, 'items': items}
 
 
