@@ -16,13 +16,14 @@ NOMBRE = 'zz-AstralRPG-JefesExternos.zip'
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    funcs = ['jext/jefe', 'jext/load', 'jext/loop', 'jext/publico', 'jext/privado', 'jext/apagar']
+    funcs = ['jext/jefe', 'jext/load', 'jext/loop', 'jext/cerca', 'jext/lejos', 'jext/candidato', 'jext/publico', 'jext/privado', 'jext/apagar']
     with zipfile.ZipFile(ROOT / 'build/AstralRPG-Items.zip') as src, \
             zipfile.ZipFile(OUT / NOMBRE, 'w', zipfile.ZIP_DEFLATED) as z:
         meta = json.loads(src.read('pack.mcmeta'))
         meta['pack']['description'] = 'AstralRPG: jefes de Incendium y Stellarity por tier (01/12)'
         z.writestr('pack.mcmeta', json.dumps(meta, ensure_ascii=False))
         z.writestr('data/minecraft/tags/function/load.json', json.dumps({'values': ['astral:jext/load']}))
+        z.writestr('data/astral/tags/entity_type/jext.json', src.read('data/astral/tags/entity_type/jext.json'))
         for f in funcs:
             path = f'data/astral/function/{f}.mcfunction'
             z.writestr(path, src.read(path))

@@ -7,6 +7,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 from stellarity_tiers import rows
+from lag_compat import stellarity_patches
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/stellarity'
@@ -60,10 +61,14 @@ def generate():
         original = z.read('data/astral/function/player/def.mcfunction').decode()
     with zipfile.ZipFile(STELLARITY_ZIP) as z:
         entity_main = z.read('data/stellarity/function/entity/main.mcfunction').decode()
+        patches = stellarity_patches(z)
+        entity_main = patches.pop('data/stellarity/function/entity/main.mcfunction', entity_main)
     with zipfile.ZipFile(OUT/'AstralStellarity-Compat.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo('pack.mcmeta',STAMP),json.dumps({'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Compatibilidad propia AstralStellarity: Defensa sin barra vanilla'}}))
         z.writestr(zipfile.ZipInfo('data/astral/function/player/def.mcfunction',STAMP),defense_patch(original))
         z.writestr(zipfile.ZipInfo('data/stellarity/function/entity/main.mcfunction',STAMP),animal_patch(entity_main))
+        for path, body in patches.items():
+            z.writestr(zipfile.ZipInfo(path, STAMP), body)
         z.writestr(zipfile.ZipInfo('data/astral/function/compat/animal_end.mcfunction',STAMP),
                    'execute if entity @s[nbt={variant:"stellarity:end"}] run function stellarity:entity/animal/convert\n'
                    'tag @s add astral.var_ok\n')

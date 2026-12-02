@@ -1,0 +1,20 @@
+{
+  "estado": "preparado, sin instalar",
+  "archivos": [
+    {
+      "local": "build/lag-02-12/zzzz-AstralRPG-Lag.zip",
+      "remoto": "/world/datapacks/zzzz-AstralRPG-Lag.zip",
+      "sha256": "f571267c8324bd959b1ceb21776ded5a50e418c4972c7bf59eec7554526624ca"
+    },
+    {
+      "local": "build/stellarity/AstralStellarity-Compat.zip",
+      "remoto": "/world/datapacks/AstralStellarity-Compat.zip",
+      "sha256": "06da7d891c6992f754dd585928cc047454bb5bb286033887c5088085bce151d4"
+    },
+    {
+      "local": ".local/incendium/AstralIncendium-Compat.zip",
+      "remoto": "/world/datapacks/AstralIncendium-Compat.zip",
+      "sha256": "1d03a2cb831342fa911e884dfb9000a4040f4d08aafe21133df3aab6c7341f1c"
+    }
+  ]
+}

@@ -2073,10 +2073,26 @@ fn("jext/load", [
     f"schedule function {NS}:jext/loop 20t replace",
 ])
 fn("jext/loop", [
-    f"execute as @e[type=minecraft:blaze,tag=in.hovering_inferno,tag=!astral.jx] at @s run function {NS}:jext/jefe",
-    f"execute as @e[type=minecraft:vindicator,tag=stellarity.empress_of_light,tag=!astral.jx] at @s run function {NS}:jext/jefe",
-    f"execute as @e[type=minecraft:shulker,tag=stellarity.shulking.body,tag=!astral.jx] at @s run function {NS}:jext/jefe",
     f"schedule function {NS}:jext/loop 20t replace",
+    "execute if score #pub astral.jext matches -1 run return 0",
+    # jext/jefe solo admite ByTrainx a 128 bloques en privado. Descubrir desde el
+    # jugador respeta ese radio y soporta altares transportables en cualquier mundo.
+    f"execute if score #pub astral.jext matches 0 as @a[name=ByTrainx,gamemode=!spectator] at @s run function {NS}:jext/cerca",
+    # En publico el original asigna T1 aun sin jugadores: conservar ese comportamiento.
+    f"execute if score #pub astral.jext matches 1 run function {NS}:jext/lejos",
+])
+fn('jext/cerca', [
+    f'execute as @e[{sel},tag=!astral.jx,distance=..128] at @s run function {NS}:jext/jefe'
+    for sel, _ in JEXT_NOMBRES
+])
+fn('jext/lejos', [
+    f'execute as @e[type=#{NS}:jext,tag=!astral.jx] at @s run function {NS}:jext/candidato',
+])
+put(f'data/{NS}/tags/entity_type/jext.json',
+    {'values': ['minecraft:blaze', 'minecraft:vindicator', 'minecraft:shulker']})
+fn('jext/candidato', [
+    f'execute if entity @s[{sel}] run return run function {NS}:jext/jefe'
+    for sel, _ in JEXT_NOMBRES
 ])
 fn("jext/publico", ["scoreboard players set #pub astral.jext 1",
                     'tellraw @s {"text":"Jefes de Incendium/Stellarity por tier: ABIERTO a todos","color":"green"}'])
@@ -3283,12 +3299,19 @@ fn("loop/t20", [
     f"execute as @e[scores={{astral.rem=1..}}] at @s run function {NS}:fx/remate_tick",
     f"execute as @a run function {NS}:player/lvl",
     f"execute as @e[type=#{NS}:escalable,tag=!astral.seen] at @s run function {NS}:mob/roll",
-    f"execute as @e[tag=astral.hpname] at @s if entity @a[distance=..32] run function {NS}:mob/vida",
+    # Marcar primero evita procesar dos veces al mob si hay varios jugadores cerca.
+    f"execute at @a as @e[tag=astral.hpname,distance=..32] run tag @s add astral.hp_tick",
+    f"execute at @a as @e[tag=astral.hp_tick,distance=..32] at @s run function {NS}:mob/vida_tick",
     f"function {NS}:elite/fx",
     # 28/11 (dueno): baston en la mano = los jefes le disparan mas (mobs/jefes_combate.py, etiqueta astral.mago).
     "tag @a remove astral.mago",
     f'execute as @a if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{type:"staff"}}}}] run tag @s add astral.mago',
     f"schedule function {NS}:loop/t20 20t replace",
+])
+fn('mob/vida_tick', [
+    'execute unless entity @s[tag=astral.hp_tick] run return 0',
+    'tag @s remove astral.hp_tick',
+    f'function {NS}:mob/vida',
 ])
 put("data/minecraft/tags/function/load.json", {"values": [f"{NS}:load", f"{NS}:jvan/load", f"{NS}:jext/load"]})
 put("data/minecraft/tags/function/tick.json", {"values": [f"{NS}:tick"]})
