@@ -35,31 +35,35 @@ def run(java):
     }
     for name, path in files.items():
         shutil.copy2(path, packs / name)
-    # Baseline de las funciones cambiadas, sin redistribuir ningun original.
+    # Parte 4: baseline parte 3, helpers incluidos, contra las mismas 78 dimensiones.
     with zipfile.ZipFile(packs / '07-probe.zip', 'w') as target:
         target.writestr('pack.mcmeta', json.dumps({'pack': {'min_format': [101, 1], 'max_format': [101, 1], 'description': 'Ensayo local'}}))
-        with zipfile.ZipFile(packs / '02-incendium.zip') as original:
-            target.writestr('data/lagprobe/function/before_incendium.mcfunction',
-                            original.read('data/incendium/function/clocks/main.mcfunction'))
         import io
-        previous = subprocess.check_output(['git', 'show', 'HEAD:build/lag-02-12/zzzz-AstralRPG-Lag.zip'], cwd=ROOT)
-        with zipfile.ZipFile(io.BytesIO(previous)) as original:
-            target.writestr('data/lagprobe/function/before_own.mcfunction', original.read('data/astral/function/loop/t20.mcfunction'))
+        baseline = {}
+        for artifact in ['build/lag-02-12/zzzz-AstralRPG-Lag.zip', 'build/stellarity/AstralStellarity-Compat.zip']:
+            previous = subprocess.check_output(['git', 'show', '688cf4c7:' + artifact], cwd=ROOT)
+            with zipfile.ZipFile(io.BytesIO(previous)) as original:
+                baseline.update({p: original.read(p).decode() for p in original.namelist() if '/function/' in p})
+        from lag_compat import incendium_patches
+        from lag_worlds import localize
         with zipfile.ZipFile(files['03-stellarity.zip']) as original:
-            names = ['kohara/main', 'stellarity/main', 'stellarity/item/main', 'stellarity/mechanic/main',
-                     'stellarity/entity/main', 'stellarity/sfx/main', 'stellarity/util/main', 'stellarity/block/main']
-            for name in names:
-                ns, path = name.split('/', 1)
-                body = original.read(f'data/{ns}/function/{path}.mcfunction').decode()
-                if name == 'stellarity/entity/main':
-                    body = animal_patch(body)
-                for entry in names:
-                    ens, epath = entry.split('/', 1)
-                    body = body.replace('function ' + ens + ':' + epath,
-                                        'function lagprobe:before_' + ens + '/' + epath)
-                target.writestr(f'data/lagprobe/function/before_{ns}/{path}.mcfunction', body)
-            target.writestr('data/lagprobe/function/before_stellarity.mcfunction', 'function lagprobe:before_stellarity/main\n')
-            target.writestr('data/lagprobe/function/before_kohara.mcfunction', 'function lagprobe:before_kohara/main\n')
+            path = 'data/stellarity/function/loop/item_loop.mcfunction'
+            baseline[path] = original.read(path).decode()
+        with zipfile.ZipFile(files['02-incendium.zip']) as original:
+            inc = incendium_patches(original)
+        localize(inc, ['data/incendium/function/clocks/main.mcfunction'], 'inc')
+        baseline.update({p: b for p, b in inc.items() if '/function/' in p})
+        ids = {p: p.split('/')[1] + ':' + p.split('/function/')[1].removesuffix('.mcfunction') for p in baseline}
+        import re
+        replacements = {n: 'lagprobe:before/' + n.replace(':', '/') for n in ids.values()}
+        for path, body in baseline.items():
+            # No crear otro reloj programado al llamar la baseline manualmente.
+            body = '\n'.join(s for s in body.splitlines() if not s.startswith('schedule function ')) + '\n'
+            body = re.sub(r'(?<=function )([\w./-]+:[\w./-]+)', lambda m: replacements.get(m[0], m[0]), body)
+            target.writestr('data/lagprobe/function/before/' + ids[path].replace(':', '/') + '.mcfunction', body)
+        for name, entry in [('incendium','incendium/clocks/main'), ('stellarity','stellarity/main'),
+                            ('kohara','kohara/main'), ('own','astral/loop/t20')]:
+            target.writestr('data/lagprobe/function/before_' + name + '.mcfunction', 'function lagprobe:before/' + entry + '\n')
     names = [*files, '07-probe.zip']
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text(

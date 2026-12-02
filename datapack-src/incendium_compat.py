@@ -5,6 +5,7 @@ import zipfile
 from pathlib import Path
 from lag_compat import incendium_patches
 from lag_worlds import localize
+from lag_cadence import incendium as apply_cadence
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL = ROOT / '.local/incendium/Incendium-5.4.12.zip'
@@ -17,7 +18,8 @@ def generate():
     with zipfile.ZipFile(ORIGINAL) as source:
         patches = incendium_patches(source)
         meta = json.loads(source.read('pack.mcmeta'))
-    localize(patches, ['data/incendium/function/clocks/main.mcfunction'], 'inc')
+    apply_cadence(patches)
+    localize(patches, [p for p in patches if '/cadence/' in p or p == 'data/incendium/function/clocks/main.mcfunction'], 'inc')
     meta['pack']['description'] = 'Astral: rendimiento compatible de Incendium'
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(OUT, 'w', zipfile.ZIP_DEFLATED) as target:

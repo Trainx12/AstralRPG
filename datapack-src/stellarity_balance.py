@@ -9,6 +9,7 @@ from pathlib import Path
 from stellarity_tiers import rows
 from lag_compat import stellarity_patches
 from lag_worlds import localize
+from lag_cadence import stellar as apply_cadence
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/stellarity'
@@ -71,6 +72,8 @@ def generate():
             path = f'data/{ns}/function/{path}.mcfunction'
             patches[path] = z.read(path).decode('utf8')
     patches['data/stellarity/function/entity/main.mcfunction'] = animal_patch(entity_main)
+    with zipfile.ZipFile(STELLARITY_ZIP) as source:
+        apply_cadence(patches, source)
     localize(patches, list(patches), 'stellar')
     with zipfile.ZipFile(OUT/'AstralStellarity-Compat.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo('pack.mcmeta',STAMP),json.dumps({'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Compatibilidad propia AstralStellarity: Defensa sin barra vanilla'}}))

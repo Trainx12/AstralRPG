@@ -61,21 +61,36 @@ public final class LagProbe extends JavaPlugin {
     private void verify() {
         try {
             item.removeScoreboardTag("kohara.ticked");
+            cmd("scoreboard players set #cad.kohara astral.tmp 0");
             function("kohara:main");
             check(item.getScoreboardTags().contains("kohara.ticked"), "item portatil en mundo extra sin jugadores");
             check(Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.tmp").getScore("#lag.ready").getScore()==1,"indice fresco utilizado");
             item.removeScoreboardTag("kohara.ticked");cmd("scoreboard players set #lag.epoch astral.tmp -100");
+            cmd("scoreboard players set #cad.kohara astral.tmp 0");
             function("kohara:main");check(item.getScoreboardTags().contains("kohara.ticked"),"respaldo sin indice fresco");
             cmd("scoreboard players set #lag.epoch astral.tmp "+(Bukkit.getWorlds().getFirst().getGameTime()%2147483647L));
             blaze.removeScoreboardTag("in.checked");
             cmd("scoreboard players set $toggle in.constants 0");
+            cmd("scoreboard players set #cad.inc astral.tmp 4");
             function("incendium:clocks/main");
             check(blaze.getScoreboardTags().contains("in.checked") && score(blaze,"in.eid")>0,"inicializacion Incendium en Nether");
             item.removeScoreboardTag("in.checked");cmd("scoreboard players set $toggle in.constants 1");
             function("incendium:clocks/main");
             check(!item.getScoreboardTags().contains("in.checked"),"descubrimiento Incendium alterna ticks");
             function("incendium:clocks/main");
-            check(item.getScoreboardTags().contains("in.checked"),"item Incendium se inicializa al tick siguiente fuera del Nether");
+            check(item.getScoreboardTags().contains("in.checked"),"item Incendium se inicializa en fase 2 fuera del Nether");
+            portable.removeScoreboardTag("in.checked");
+            cmd("scoreboard players set #cad.inc astral.tmp 0");
+            cmd("scoreboard players set "+portable.getUniqueId()+" in.frozen 20");
+            for(int tick=0;tick<10;tick++) function("incendium:clocks/main");
+            check(score(portable,"in.frozen")==10,"congelamiento conserva 10 ticks a traves de todas las fases");
+            check(portable.getScoreboardTags().contains("in.checked"),"mob portatil inicializado dentro de 5 ticks");
+            ItemDisplay particle=far.spawn(new Location(far,40,120,20),ItemDisplay.class);
+            particle.addScoreboardTag("kohara.particles");
+            cmd("scoreboard players set "+particle.getUniqueId()+" kohara.particles.despawn 100");
+            for(int tick=0;tick<10;tick++) function("kohara:main");
+            check(score(particle,"kohara.misc")==10,"particulas Kohara conservan edad cada tick");
+            particle.remove();
             cmd("scoreboard players set "+blaze.getUniqueId()+" in.frozen 10");
             function("incendium:clocks/main");
             check(score(blaze,"in.frozen")==9,"Incendium frozen Nether una vez por tick");
@@ -99,7 +114,15 @@ public final class LagProbe extends JavaPlugin {
             crystal.addScoreboardTag("stellarity.end_city.crystal");crystal.addScoreboardTag("stellarity.end_city.crystal_attacked");
             function("stellarity:main");
             check(score(crystal,"stellarity.misc")==1,"cristal de End City inicia animacion original");
+            for(int tick=0;tick<10;tick++) function("stellarity:main");
+            check(score(crystal,"stellarity.misc")==11,"cristal conserva 10 ticks de destruccion");
             crystal.remove();
+            EnderCrystal portal=far.spawn(new Location(far,0.5,61,0.5),EnderCrystal.class);
+            cmd("scoreboard players set #cad.stellar astral.tmp 4");
+            function("stellarity:main");
+            check(portal.isValid(),"portal espera su fase de descubrimiento");
+            for(int tick=0;tick<9;tick++) function("stellarity:main");
+            check(!portal.isValid(),"portal se reemplaza dentro de 10 ticks fuera del End");
             cmd("scoreboard players set "+portable.getUniqueId()+" astral.rem 2");
             cmd("scoreboard players set "+portable.getUniqueId()+" astral.remd 10");
             cmd("scoreboard players set "+portable.getUniqueId()+" astral.bleed 1");
@@ -121,24 +144,30 @@ public final class LagProbe extends JavaPlugin {
             function("astral:jext/loop");
             check(portable.getScoreboardTags().contains("astral.jx") && score(portable,"astral.mt")==1,"jext publico T1 sin jugadores mundo extra");
             portable.remove(); blaze.remove(); item.remove();
-            // Pares intercalados y salida suprimida: evitar que logging/JIT por bloques
-            // domine la comparacion de funciones de aproximadamente un milisegundo.
-            for (String ns:List.of("incendium","stellarity","kohara","own")) {
-                String after=ns.equals("incendium")?"incendium:clocks/main":ns.equals("own")?"astral:loop/t20":ns+":main";
-                String before="lagprobe:before_"+ns;
-                for(int i=0;i<100;i++){function(before);function(after);}
-                double[] old=new double[500], patched=new double[500];
-                for(int i=0;i<500;i++) {
-                    if(i%2==0){old[i]=measure(before);patched[i]=measure(after);}
-                    else{patched[i]=measure(after);old[i]=measure(before);}
-                }
-                Arrays.sort(old);Arrays.sort(patched);
-                getLogger().info(String.format(Locale.ROOT,"LAGPROBE BENCH %s worlds=%d before_ms=%.4f after_ms=%.4f samples=500",ns,Bukkit.getWorlds().size(),old[250],patched[250]));
-            }
-        } catch(Throwable e) { getLogger().severe("LAGPROBE FAIL "+e);e.printStackTrace(); }
-        finally { getLogger().info("LAGPROBE DONE"); }
+            // Ceder entre 25 pares evita los avisos del watchdog del ensayo.
+            benchmark(0,-100,new double[500],new double[500]);
+        } catch(Throwable e) { getLogger().severe("LAGPROBE FAIL "+e);e.printStackTrace();getLogger().info("LAGPROBE DONE"); }
     }
-    private double measure(String f) {long start=System.nanoTime();function(f);return (System.nanoTime()-start)/1000000.0;}
+    private void benchmark(int group,int sample,double[] old,double[] patched) {
+        try {
+            String ns=List.of("incendium","stellarity","kohara","own").get(group);
+            String after=ns.equals("incendium")?"incendium:clocks/main":ns.equals("own")?"astral:loop/t20":ns+":main";
+            String before="lagprobe:before_"+ns;
+            int end=Math.min(sample+25,500);
+            for(int i=sample;i<end;i++) {
+                double a,b;
+                if(i%2==0){a=measure(before);b=measure(after);}else{b=measure(after);a=measure(before);}
+                if(i>=0){old[i]=a;patched[i]=b;}
+            }
+            if(end<500) Bukkit.getScheduler().runTask(this,()->benchmark(group,end,old,patched));
+            else {
+                getLogger().info(String.format(Locale.ROOT,"LAGPROBE BENCH %s worlds=%d before_ms_per_tick=%.4f after_ms_per_tick=%.4f blocks=500 ticks_per_block=10",ns,Bukkit.getWorlds().size(),Arrays.stream(old).average().orElseThrow(),Arrays.stream(patched).average().orElseThrow()));
+                if(group<3) Bukkit.getScheduler().runTask(this,()->benchmark(group+1,-100,new double[500],new double[500]));
+                else getLogger().info("LAGPROBE DONE");
+            }
+        }catch(Throwable e){getLogger().severe("LAGPROBE FAIL "+e);getLogger().info("LAGPROBE DONE");}
+    }
+    private double measure(String f) {long start=System.nanoTime();for(int t=0;t<10;t++) function(f);return (System.nanoTime()-start)/10000000.0;}
     public static final class Empty extends ChunkGenerator {
         @Override public Location getFixedSpawnLocation(World world, Random random) {return new Location(world,0,80,0);}
         @Override public ChunkData generateChunkData(World world, Random random, int x, int z, BiomeGrid biome) {return createChunkData(world);}

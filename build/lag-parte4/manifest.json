@@ -1,0 +1,35 @@
+{
+  "estado": "preparado; sin desplegar",
+  "baseline": "688cf4c7",
+  "archivos": [
+    {
+      "local": "build/stellarity/AstralStellarity-Compat.zip",
+      "remoto": "/world/datapacks/AstralStellarity-Compat.zip",
+      "sha256": "35422156b5c4a1d2be5589f4a01c7c9a81cf58208125d6135399b6a3f4649c58"
+    },
+    {
+      "local": ".local/incendium/AstralIncendium-Compat.zip",
+      "remoto": "/world/datapacks/AstralIncendium-Compat.zip",
+      "sha256": "f50f571c5216cdb8594b8e5f597b86937d3db28711882c0e8c94f9f3ac3f847b"
+    }
+  ],
+  "medicion_local": {
+    "incendium": {
+      "antes_ms_tick": 0.3992,
+      "despues_ms_tick": 0.3495
+    },
+    "stellarity": {
+      "antes_ms_tick": 0.6306,
+      "despues_ms_tick": 0.5359
+    },
+    "kohara": {
+      "antes_ms_tick": 0.0553,
+      "despues_ms_tick": 0.0549
+    },
+    "own": {
+      "antes_ms_tick": 2.1957,
+      "despues_ms_tick": 2.1644
+    }
+  },
+  "pruebas_paper": 25
+}
