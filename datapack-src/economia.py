@@ -533,7 +533,7 @@ command /astralplatamob <text> <text> [<text>]:
         set {_tm} to {-eco.tiermaz::%{_w}%}
         if {_tm} is set:
             # 02/12 (dueno): el jefe de una copia renacida paga lo de su tier normal; el renacimiento ya lo
-            # multiplica en astral_eco_dar (astral_eco_mult: 5M x2 = 10M). Oleadas usan el tier renacido.
+            # multiplica en astral_eco_dar (astral_eco_mult: 5M x2 = 10M). Las oleadas igual (dueno 02/12).
             if {_c} is "ancestral":
                 if {_w} contains "santuario":
                     astral_eco_participantes({_p}, {-eco.santuario})
@@ -542,10 +542,7 @@ command /astralplatamob <text> <text> [<text>]:
             if {_c} is "jefe":
                 astral_eco_participantes({_p}, {-eco.jefe::%{_tm}%})
                 stop
-            set {_tm} to renmaz_tier({_w}, {_tm})
-            if {_c} is "jefe":
-                stop
-            else if {_c} is "elite":
+            if {_c} is "elite":
                 astral_eco_repartir({_p}, astral_eco_oleada({_p}, {_tm}) * {@eliteola})
             else:
                 astral_eco_repartir({_p}, astral_eco_oleada({_p}, {_tm}))
@@ -560,7 +557,6 @@ on death:
     victim has scoreboard tag "ad.vanilla"
     set {_tm} to {-eco.tiermaz::%name of world of victim%}
     {_tm} is set
-    set {_tm} to renmaz_tier(name of world of victim, {_tm})
     if victim has scoreboard tag "astral.split":
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
     else if victim has scoreboard tag "astral.elite":

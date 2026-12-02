@@ -52,12 +52,14 @@ class RenacerMazmorrasTests(unittest.TestCase):
             self.assertTrue(E.equipo(min(10, t+1)))
             self.assertTrue(all('_11' not in i for i in E.equipo(min(10, t+1))))
 
-    def test_jefe_paga_tier_normal(self):
+    def test_jefe_y_oleadas_pagan_tier_normal(self):
         # 02/12 (dueno): el jefe renacido paga lo de su tier normal; el renacimiento lo multiplica al cobrar.
         sk = (Path(E.__file__).resolve().parents[1] / 'build/economia/Skript/scripts/astral_economia.sk').read_text(encoding='utf-8')
         cmd = sk[sk.index('command /astralplatamob'):]
         cmd = cmd[:cmd.index('# Mobs vanilla de las oleadas')]
-        self.assertLess(cmd.index('{-eco.jefe::%{_tm}%})'), cmd.index('renmaz_tier('))
+        # Jefes y oleadas: tier normal (economia ya no consulta renmaz_tier).
+        self.assertIn('{-eco.jefe::%{_tm}%})', cmd)
+        self.assertNotIn('renmaz_tier(', sk)
         self.assertIn('astral_eco_participantes({_p}, {-eco.santuario})', cmd)
         self.assertIn('astral_eco_mult({_p})', sk)
 
