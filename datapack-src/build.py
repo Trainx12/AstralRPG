@@ -3414,6 +3414,9 @@ files[f"data/{NS}/function/upgrade/eco_estrella.mcfunction"] = "\n".join(
 files[f"data/{NS}/function/upgrade/check.mcfunction"] = (f"function {NS}:upgrade/eco_estrella\n"
                                                          + files[f"data/{NS}/function/upgrade/check.mcfunction"])
 
+from lag_worlds import localize as localize_lag_worlds
+localize_lag_worlds(files, ['data/astral/function/loop/t20.mcfunction'], 'own')
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 for path, content in files.items():

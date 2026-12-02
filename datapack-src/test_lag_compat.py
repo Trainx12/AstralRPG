@@ -33,6 +33,7 @@ class LagCompatTests(unittest.TestCase):
             self.assertEqual(changed.count('run effect clear @s'), 2)
             self.assertEqual(z.read(name).decode().count('predicate=incendium:holding/'), 4)
             self.assertNotIn('in minecraft:the_nether', changed)
+            self.assertEqual(changed.count('if score $toggle in.constants matches 1 as'), 3)
 
     def test_stellarity_portable_handlers_unchanged(self):
         path = ROOT / '.local/stellarity/Stellarity-5.4.2.zip'

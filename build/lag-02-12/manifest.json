@@ -4,17 +4,17 @@
     {
       "local": "build/lag-02-12/zzzz-AstralRPG-Lag.zip",
       "remoto": "/world/datapacks/zzzz-AstralRPG-Lag.zip",
-      "sha256": "f571267c8324bd959b1ceb21776ded5a50e418c4972c7bf59eec7554526624ca"
+      "sha256": "683ed885db363dc46b456007aa7a9590f7e0674edd7a92cdfbc4927672f072e3"
     },
     {
       "local": "build/stellarity/AstralStellarity-Compat.zip",
       "remoto": "/world/datapacks/AstralStellarity-Compat.zip",
-      "sha256": "06da7d891c6992f754dd585928cc047454bb5bb286033887c5088085bce151d4"
+      "sha256": "88da30207da53e6faf81ce632ad56849f72aa5ef64a3991d29867249c45bf3a9"
     },
     {
       "local": ".local/incendium/AstralIncendium-Compat.zip",
       "remoto": "/world/datapacks/AstralIncendium-Compat.zip",
-      "sha256": "1d03a2cb831342fa911e884dfb9000a4040f4d08aafe21133df3aab6c7341f1c"
+      "sha256": "f0592f4dddddc58c1b92c64d1633505c345a37670294fcb4ea3400e231c8aa84"
     }
   ]
 }

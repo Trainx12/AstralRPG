@@ -8,6 +8,7 @@ import zipfile
 from pathlib import Path
 from stellarity_tiers import rows
 from lag_compat import stellarity_patches
+from lag_worlds import localize
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/stellarity'
@@ -53,6 +54,7 @@ def animal_patch(text):
 
 
 def generate():
+    assert hashlib.sha256(STELLARITY_ZIP.read_bytes()).hexdigest() == '6c42ac245cecd3882ec3fc160d2fdf31a74d88b16a29a6332cd52d3bb8fa498c', 'Stellarity original cambio'
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT/'tiers.json').write_text(json.dumps(rows(),ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     # player/def sale del datapack ya armado (build.py ya aplica defense_patch). Con la copia de git HEAD el
@@ -63,10 +65,16 @@ def generate():
         entity_main = z.read('data/stellarity/function/entity/main.mcfunction').decode()
         patches = stellarity_patches(z)
         entity_main = patches.pop('data/stellarity/function/entity/main.mcfunction', entity_main)
+        for name in ('kohara/main', 'stellarity/main', 'stellarity/item/main',
+                     'stellarity/mechanic/main', 'stellarity/sfx/main', 'stellarity/util/main', 'stellarity/block/main'):
+            ns, path = name.split('/', 1)
+            path = f'data/{ns}/function/{path}.mcfunction'
+            patches[path] = z.read(path).decode('utf8')
+    patches['data/stellarity/function/entity/main.mcfunction'] = animal_patch(entity_main)
+    localize(patches, list(patches), 'stellar')
     with zipfile.ZipFile(OUT/'AstralStellarity-Compat.zip','w',zipfile.ZIP_DEFLATED) as z:
         z.writestr(zipfile.ZipInfo('pack.mcmeta',STAMP),json.dumps({'pack':{'min_format':[101,1],'max_format':[101,1],'description':'Compatibilidad propia AstralStellarity: Defensa sin barra vanilla'}}))
         z.writestr(zipfile.ZipInfo('data/astral/function/player/def.mcfunction',STAMP),defense_patch(original))
-        z.writestr(zipfile.ZipInfo('data/stellarity/function/entity/main.mcfunction',STAMP),animal_patch(entity_main))
         for path, body in patches.items():
             z.writestr(zipfile.ZipInfo(path, STAMP), body)
         z.writestr(zipfile.ZipInfo('data/astral/function/compat/animal_end.mcfunction',STAMP),

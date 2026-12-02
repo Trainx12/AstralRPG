@@ -38,16 +38,28 @@ def run(java):
     # Baseline de las funciones cambiadas, sin redistribuir ningun original.
     with zipfile.ZipFile(packs / '07-probe.zip', 'w') as target:
         target.writestr('pack.mcmeta', json.dumps({'pack': {'min_format': [101, 1], 'max_format': [101, 1], 'description': 'Ensayo local'}}))
-        for archive, name in [('02-incendium.zip', 'incendium/clocks/main'),
-                              ('03-stellarity.zip', 'stellarity/main')]:
-            ns, function = name.split('/', 1)
-            with zipfile.ZipFile(packs / archive) as original:
-                target.writestr('data/lagprobe/function/before_' + ns + '.mcfunction',
-                                original.read(f'data/{ns}/function/{function}.mcfunction').replace(
-                                    b'function stellarity:entity/main', b'function lagprobe:before_stellarity_entity'))
+        with zipfile.ZipFile(packs / '02-incendium.zip') as original:
+            target.writestr('data/lagprobe/function/before_incendium.mcfunction',
+                            original.read('data/incendium/function/clocks/main.mcfunction'))
+        import io
+        previous = subprocess.check_output(['git', 'show', 'HEAD:build/lag-02-12/zzzz-AstralRPG-Lag.zip'], cwd=ROOT)
+        with zipfile.ZipFile(io.BytesIO(previous)) as original:
+            target.writestr('data/lagprobe/function/before_own.mcfunction', original.read('data/astral/function/loop/t20.mcfunction'))
         with zipfile.ZipFile(files['03-stellarity.zip']) as original:
-            target.writestr('data/lagprobe/function/before_stellarity_entity.mcfunction',
-                            animal_patch(original.read('data/stellarity/function/entity/main.mcfunction').decode()))
+            names = ['kohara/main', 'stellarity/main', 'stellarity/item/main', 'stellarity/mechanic/main',
+                     'stellarity/entity/main', 'stellarity/sfx/main', 'stellarity/util/main', 'stellarity/block/main']
+            for name in names:
+                ns, path = name.split('/', 1)
+                body = original.read(f'data/{ns}/function/{path}.mcfunction').decode()
+                if name == 'stellarity/entity/main':
+                    body = animal_patch(body)
+                for entry in names:
+                    ens, epath = entry.split('/', 1)
+                    body = body.replace('function ' + ens + ':' + epath,
+                                        'function lagprobe:before_' + ens + '/' + epath)
+                target.writestr(f'data/lagprobe/function/before_{ns}/{path}.mcfunction', body)
+            target.writestr('data/lagprobe/function/before_stellarity.mcfunction', 'function lagprobe:before_stellarity/main\n')
+            target.writestr('data/lagprobe/function/before_kohara.mcfunction', 'function lagprobe:before_kohara/main\n')
     names = [*files, '07-probe.zip']
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text(
@@ -60,10 +72,15 @@ def run(java):
     src = ROOT / 'datapack-src/test_runtime/LagProbe.java'
     deps = [*server.joinpath('libraries').rglob('*.jar'), *server.joinpath('versions').rglob('*.jar')]
     subprocess.run([str(java), '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-encoding', 'UTF-8',
-                    '-classpath', os.pathsep.join(map(str, deps)), '-d', str(work), str(src)], check=True)
+                    '-classpath', os.pathsep.join(map(str, deps)), '-d', str(work), str(src),
+                    str(ROOT / 'datapack-src/runtime/AstralEntityWorlds.java')], check=True)
     with zipfile.ZipFile(plugins / 'LagProbe.jar', 'w') as z:
         for p in work.glob('LagProbe*.class'):
             z.write(p, p.name)
+        for p in (work / 'astral').glob('AstralEntityWorlds*.class'):
+            z.write(p, 'astral/' + p.name)
+        from build_runtime import lag_groups
+        z.writestr('astral-lag-groups.txt', lag_groups())
         z.writestr('plugin.yml', "name: LagProbe\nversion: 1\nmain: LagProbe\napi-version: '26.1.2'\ncommands:\n  lagprobe: {}\n")
     log = work / 'paper.log'
     with log.open('w', encoding='utf8') as out:

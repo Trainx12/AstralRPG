@@ -62,6 +62,13 @@ def incendium_patches(archive):
         path = f'data/incendium/function/clocks/{name}.mcfunction'
         text = checked_read(archive, path, digest)
         if name == 'main':
+            # Solo descubrimiento/reparacion inicial: como maximo un tick de espera.
+            # Los mobs ya inicializados, proyectiles, escudos y frozen siguen cada tick.
+            for selector in ('@e[type=#incendium:mobs_no_player, tag=!in.checked]',
+                             '@e[type=#incendium:mobs_no_player] unless score @s in.eid matches 0..32767',
+                             '@e[type=#incendium:other, tag=!in.checked]'):
+                text = replace_once(text, 'execute as ' + selector,
+                                    'execute if score $toggle in.constants matches 1 as ' + selector)
             # Un solo descubrimiento, luego @s: sin excepciones por selector vacio
             # y sin repetir la consulta cuando hay portadores. Incluye mobs con escudo.
             for shield, effect in [('radiation_shield', 'poison'), ('necrotic_shield', 'wither')]:

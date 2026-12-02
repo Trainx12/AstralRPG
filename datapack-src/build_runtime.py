@@ -9,19 +9,31 @@ import yaml
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def lag_groups():
+    groups=set()
+    for path in (ROOT/'build/lag-02-12/zzzz-AstralRPG-Lag.zip',
+                 ROOT/'build/stellarity/AstralStellarity-Compat.zip',
+                 ROOT/'.local/incendium/AstralIncendium-Compat.zip'):
+        with zipfile.ZipFile(path) as z:
+            groups.update(z.read('astral-lag-groups.txt').decode().splitlines())
+    return '\n'.join(sorted(groups))+'\n'
+
+
 def build_mounts(jdk, server):
     """Actualiza solo monturas sobre el JAR existente, sin integrar recursos de otras tareas."""
     target=ROOT/'.local/lag-parte2-classes'
     target.mkdir(parents=True,exist_ok=True)
     dest=ROOT/'build/runtime/AstralDecor.jar'
-    jars=list((server/'libraries').rglob('*.jar')) + [server/'plugins/bettermodel.jar',server/'plugins/mythicmobs.jar',dest]
+    jars=list((server/'libraries').rglob('*.jar')) + list((server/'versions').rglob('*.jar')) + [server/'plugins/bettermodel.jar',server/'plugins/mythicmobs.jar',dest]
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')), '-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-source','25','-target','25','-classpath',os.pathsep.join(map(str,jars)),
-        '-d',str(target),str(ROOT/'datapack-src/runtime/AstralMounts.java')],check=True)
+        '-d',str(target),str(ROOT/'datapack-src/runtime/AstralMounts.java'),str(ROOT/'datapack-src/runtime/AstralEntityWorlds.java')],check=True)
     with zipfile.ZipFile(dest) as z:
-        content={n:z.read(n) for n in z.namelist() if not n.startswith('astral/AstralMounts')}
-    content['plugin.yml']=content['plugin.yml'].replace(b'version: 1.25.4',b'version: 1.25.5')
-    for p in (target/'astral').glob('AstralMounts*.class'):
+        content={n:z.read(n) for n in z.namelist() if not n.startswith(('astral/AstralMounts','astral/AstralEntityWorlds'))}
+    import re
+    content['plugin.yml']=re.sub(rb'version: 1\.25\.[456]',b'version: 1.25.6',content['plugin.yml'])
+    content['astral-lag-groups.txt']=lag_groups().encode()
+    for p in [*(target/'astral').glob('AstralMounts*.class'),*(target/'astral').glob('AstralEntityWorlds*.class')]:
         content[p.relative_to(target).as_posix()]=p.read_bytes()
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for name,body in sorted(content.items()):
@@ -32,14 +44,15 @@ def build_mounts(jdk, server):
 def build(jdk,server):
     target=ROOT/'.local/tanda4b-classes'
     target.mkdir(parents=True,exist_ok=True)
-    jars=list((server/'libraries').rglob('*.jar')) + [server/'plugins/bettermodel.jar',server/'plugins/mythicmobs.jar']
+    jars=list((server/'libraries').rglob('*.jar')) + list((server/'versions').rglob('*.jar')) + [server/'plugins/bettermodel.jar',server/'plugins/mythicmobs.jar']
     if not jars:
         raise FileNotFoundError('Faltan dependencias Paper locales')
     compiler = [str(jdk/('java.exe' if os.name=='nt' else 'java')), '-m','jdk.compiler/com.sun.tools.javac.Main']
     subprocess.run([*compiler, '-encoding','UTF-8','-source','25','-target','25',
-        '-classpath',os.pathsep.join(str(p) for p in jars),'-d',str(target),str(ROOT/'datapack-src/runtime/AstralDecor.java'),str(ROOT/'datapack-src/runtime/AstralMerchant.java'),str(ROOT/'datapack-src/runtime/AstralMounts.java'),str(ROOT/'datapack-src/runtime/AstralGacha.java'),str(ROOT/'datapack-src/runtime/AstralSpell.java')],check=True)
+        '-classpath',os.pathsep.join(str(p) for p in jars),'-d',str(target),str(ROOT/'datapack-src/runtime/AstralDecor.java'),str(ROOT/'datapack-src/runtime/AstralMerchant.java'),str(ROOT/'datapack-src/runtime/AstralMounts.java'),str(ROOT/'datapack-src/runtime/AstralEntityWorlds.java'),str(ROOT/'datapack-src/runtime/AstralGacha.java'),str(ROOT/'datapack-src/runtime/AstralSpell.java')],check=True)
     dest=ROOT/'build/runtime/AstralDecor.jar'; dest.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
+        z.writestr('astral-lag-groups.txt',lag_groups())
         from minijuegos import arena_worlds
         z.writestr('spell-arenas.txt','\n'.join(arena_worlds()))
         from correcciones_goblin import MERCHANT, MERCHANT_SPECIAL
@@ -55,7 +68,7 @@ def build(jdk,server):
         for p in sorted((target/'astral').glob('Astral*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(),(2026,11,10,0,0,0)),p.read_bytes())
         z.writestr(zipfile.ZipInfo('mesa.json',(2026,11,10,0,0,0)), (ROOT/'build/runtime/mesa.json').read_bytes())
-        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.5\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
+        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.6\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
         from mobs.tanda3c import NPC_MODELOS, MAQUINAS, MAZMORRAS
         models={mid:'astral_npc_'+name for mid,name in NPC_MODELOS.items()}
         skills={mid:'AST_NPC_'+name for mid,name in NPC_MODELOS.items()}

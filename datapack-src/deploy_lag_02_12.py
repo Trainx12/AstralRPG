@@ -16,6 +16,9 @@ def generate():
               ('jefe', 'load', 'loop', 'cerca', 'lejos', 'candidato', 'publico', 'privado', 'apagar')]
     with zipfile.ZipFile(ROOT / 'build/AstralRPG-Items.zip') as src:
         content = {name: src.read(name) for name in names}
+        content.update({name: src.read(name) for name in src.namelist()
+                        if name.startswith('data/astral/function/lag/own/')})
+        content['astral-lag-groups.txt'] = src.read('astral-lag-groups.txt')
         meta = json.loads(src.read('pack.mcmeta'))
     meta['pack']['description'] = 'Astral: busquedas de jefes y nombres de vida (02/12)'
     content['pack.mcmeta'] = json.dumps(meta).encode()

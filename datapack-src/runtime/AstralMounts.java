@@ -142,15 +142,16 @@ public final class AstralMounts implements Listener {
         text.setText(name);text.teleport(at);
     }
     @EventHandler public void unload(org.bukkit.event.world.EntitiesUnloadEvent event) {
-        for(Entity e:event.getEntities()) {mounts.remove(e.getUniqueId());abandonedSince.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
+        for(Entity e:event.getEntities()) {mounts.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
     }
     @EventHandler public void disable(org.bukkit.event.server.PluginDisableEvent event) {
         if(event.getPlugin()==plugin) {labels.values().forEach(Entity::remove);labels.clear();}
     }
     private final NamespacedKey naturalKey=new NamespacedKey("astral","mount_natural");
-    private final Map<UUID,Long> abandonedSince=new HashMap<>();
+    private final NamespacedKey lastNearKey=new NamespacedKey("astral","mount_last_near");
     private boolean abandoned(Entity e) {
         if(!isMount(e) || !e.getWorld().getName().equals("world") || riding(e))return false;
+        if(e.getScoreboardTags().stream().anyMatch(t->t.equals("astral.pet") || t.startsWith("astral.pet.") || t.equals("astral.invocacion")))return false;
         var data=e.getPersistentDataContainer();
         if(data.getOrDefault(naturalKey,PersistentDataType.BYTE,(byte)1)!=1 || data.has(ownerKey) ||
            data.has(modeKey) || data.has(nameKey) || e.getScoreboardTags().contains("astral.dueno"))return false;
@@ -161,17 +162,42 @@ public final class AstralMounts implements Listener {
             !mob.get().getParentUUID().isPresent() && mob.get().getSpawner()==null;
     }
     private void cleanupAbandoned(long now) {
-        abandonedSince.keySet().retainAll(mounts);
         for(UUID id:List.copyOf(mounts)) {
             Entity e=Bukkit.getEntity(id);
-            if(e==null || !e.isValid() || !abandoned(e)) {abandonedSince.remove(id);continue;}
-            boolean near=e.getWorld().getPlayers().stream().anyMatch(p->p.getLocation().distanceSquared(e.getLocation())<=128*128);
-            if(near) {abandonedSince.remove(id);continue;}
-            long since=abandonedSince.computeIfAbsent(id,k->now);
-            if(now-since<300_000L)continue;
-            MythicBukkit.inst().getMobManager().getActiveMob(id).ifPresent(m->m.remove());
-            abandonedSince.remove(id);mounts.remove(id);horses.remove(id);
+            if(e!=null && e.isValid())cleanupOne(e,now);
         }
+    }
+    private boolean cleanupOne(Entity e,long now) {
+        return cleanupOne(e,now,false);
+    }
+    private boolean cleanupOne(Entity e,long now,boolean loading) {
+        var data=e.getPersistentDataContainer();
+        if(!abandoned(e)) {data.remove(lastNearKey);return false;}
+        boolean near=e.getWorld().getPlayers().stream().anyMatch(p->p.getLocation().distanceSquared(e.getLocation())<=128*128);
+        long since=data.getOrDefault(lastNearKey,PersistentDataType.LONG,now);
+        // Volver a cargar por la llegada de un jugador no revive un plazo ya vencido.
+        if(loading && data.has(lastNearKey) && now-since>=300_000L)return retire(e);
+        // Migracion conservadora: los ejemplares antiguos reciben cinco minutos completos.
+        if(near || since>now || !data.has(lastNearKey)) {data.set(lastNearKey,PersistentDataType.LONG,now);return false;}
+        if(now-since<300_000L)return false;
+        return retire(e);
+    }
+    private boolean retire(Entity e) {
+        MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId()).ifPresent(m->m.remove());
+        mounts.remove(e.getUniqueId());horses.remove(e.getUniqueId());
+        plugin.getLogger().info("Montura natural abandonada retirada: "+e.getUniqueId()+" "+e.getScoreboardTags());
+        return true;
+    }
+    private boolean crowded(Entity entity,String species) {
+        int count=0;
+        // Solo chunks ya cargados; no Bukkit.getNearbyEntities (puede cargar chunks).
+        for(UUID uuid:mounts) {
+            Entity other=Bukkit.getEntity(uuid);
+            if(other==null || other==entity || !other.isValid() || other.getWorld()!=entity.getWorld() ||
+               !other.getScoreboardTags().contains(species) || !abandoned(other))continue;
+            if(other.getLocation().distanceSquared(entity.getLocation())<=128*128 && ++count>=6)return true;
+        }
+        return false;
     }
     private UUID eggUser;
     private record EggUse(UUID owner,boolean refund) {}
@@ -226,6 +252,11 @@ public final class AstralMounts implements Listener {
         // RandomSpawner crea un motivo con Bukkit NATURAL; otras rutas usan la constante Mythic (CUSTOM).
         boolean natural=e.getSpawnReason()==io.lumine.mythic.api.mobs.entities.SpawnReason.NATURAL ||
             e.getSpawnReason().getBukkitReason()==org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.NATURAL;
+        if(natural && eggUser==null && !e.getMob().getOwnerUUID().isPresent() &&
+           !e.getMob().getParentUUID().isPresent() && e.getMob().getSpawner()==null &&
+           !entity.getPersistentDataContainer().has(ownerKey) &&
+           !(entity instanceof Tameable tame && tame.getOwner()!=null) && !riding(entity) &&
+           crowded(entity,id)) {e.setCancelled(true);return;}
         entity.getPersistentDataContainer().set(naturalKey,PersistentDataType.BYTE,(byte)(natural && eggUser==null?1:0));
         if(eggUser!=null) {
             entity.getPersistentDataContainer().set(ownerKey,PersistentDataType.STRING,eggUser.toString());
@@ -248,14 +279,22 @@ public final class AstralMounts implements Listener {
     }
     AstralMounts(JavaPlugin plugin) {
         this.plugin=plugin;
+        new AstralEntityWorlds(plugin);
         Bukkit.getPluginManager().registerEvents(this,plugin);
         if(Bukkit.getPluginManager().isPluginEnabled("BetterModel"))modelClicks();
         for(World w:Bukkit.getWorlds())for(Entity e:w.getEntities())prepare(e);
+        Bukkit.getScheduler().runTask(plugin,()->{
+            for(UUID id:List.copyOf(mounts)) {Entity entity=Bukkit.getEntity(id);
+                if(entity!=null && entity.isValid())cleanupOne(entity,System.currentTimeMillis(),true);}
+        });
         Bukkit.getScheduler().runTaskTimer(plugin,this::tick,1,1);
     }
     @EventHandler public void loaded(org.bukkit.event.world.EntitiesLoadEvent e) {
         e.getEntities().forEach(this::prepare);
-        Bukkit.getScheduler().runTask(plugin,()->e.getEntities().forEach(this::prepare));
+        // Mythic restaura su registro durante la carga. Revalidar despues antes de retirar.
+        Bukkit.getScheduler().runTask(plugin,()->e.getEntities().forEach(entity->{
+            prepare(entity);if(entity.isValid())cleanupOne(entity,System.currentTimeMillis(),true);
+        }));
     }
     static boolean isMount(Entity e) {
         return e!=null && e.getScoreboardTags().stream().anyMatch(t->GROUND.contains(t)||FLYING.contains(t));
