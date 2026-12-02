@@ -394,14 +394,19 @@ command /astralplatamob <text> <text> [<text>]:
         set {_w} to name of world of {_p}
         set {_tm} to {-eco.tiermaz::%{_w}%}
         if {_tm} is set:
-            set {_tm} to renmaz_tier({_w}, {_tm})
+            # 02/12 (dueno): el jefe de una copia renacida paga lo de su tier normal; el renacimiento ya lo
+            # multiplica en astral_eco_dar (astral_eco_mult: 5M x2 = 10M). Oleadas usan el tier renacido.
             if {_c} is "ancestral":
                 if {_w} contains "santuario":
-                    astral_eco_participantes({_p}, {-eco.santuario} * ({-eco.jefe::%{_tm}%} / {-eco.jefe::5}))
+                    astral_eco_participantes({_p}, {-eco.santuario})
                     stop
                 set {_c} to "jefe"
             if {_c} is "jefe":
                 astral_eco_participantes({_p}, {-eco.jefe::%{_tm}%})
+                stop
+            set {_tm} to renmaz_tier({_w}, {_tm})
+            if {_c} is "jefe":
+                stop
             else if {_c} is "elite":
                 astral_eco_repartir({_p}, astral_eco_oleada({_p}, {_tm}) * {@eliteola})
             else:
