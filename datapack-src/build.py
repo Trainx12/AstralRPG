@@ -3419,6 +3419,9 @@ files[f"data/{NS}/function/upgrade/check.mcfunction"] = (f"function {NS}:upgrade
 from lag_worlds import localize as localize_lag_worlds
 localize_lag_worlds(files, ['data/astral/function/loop/t20.mcfunction'], 'own')
 
+from own_performance import optimize as optimize_own_performance
+optimize_own_performance(files)
+
 if os.path.isdir(OUT):
     shutil.rmtree(OUT)
 for path, content in files.items():

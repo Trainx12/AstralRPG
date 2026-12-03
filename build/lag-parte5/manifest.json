@@ -1,0 +1,233 @@
+{
+  "estado": "probado localmente; despliegue pendiente",
+  "local": "build/lag-parte5/zzzzzz-AstralRPG-Rendimiento.zip",
+  "destino": "/world/datapacks/zzzzzz-AstralRPG-Rendimiento.zip",
+  "sha256": "08b92cf0ddf1ee71436629a491b2bd86497ce6ec400c045f690004c8234314bb",
+  "funciones": [
+    {
+      "funcion": "data/astral/function/loop/t5.mcfunction",
+      "origen": ".local/lag-02-12/antes-AstralRPG-Items.zip",
+      "antes_sha256": "0b1579d4f64863dfb75b72d5c6ba46ad1f3aa9a322577af35cfc189678f3faa5",
+      "despues_sha256": "b7c46a18a36e4a44b0e0f84222736b348ce67bcf37fc143abd94389f7671e4f7"
+    },
+    {
+      "funcion": "data/astral/function/performance/lvl/at.mcfunction",
+      "origen": null,
+      "antes_sha256": null,
+      "despues_sha256": "eb209063f5e04b94f6414e29b69e61c72f54568f28e3514b0752df45906f08ac"
+    },
+    {
+      "funcion": "data/astral/function/performance/lvl/ht.mcfunction",
+      "origen": null,
+      "antes_sha256": null,
+      "despues_sha256": "f53541f8c4f0a4e774ec6b0615f96fdffd3a0fef014b5df8e4e5d0e42bfdee0a"
+    },
+    {
+      "funcion": "data/astral/function/performance/lvl/lvl.mcfunction",
+      "origen": null,
+      "antes_sha256": null,
+      "despues_sha256": "b23698f401e16da40ae62506022f75e45fadb64922bfe7c0e281887a5481bebe"
+    },
+    {
+      "funcion": "data/astral/function/performance/lvl/wt.mcfunction",
+      "origen": null,
+      "antes_sha256": null,
+      "despues_sha256": "ab8d7f8a503e2b54d24e754d51e1a9424947b97899d791f346dee998b0c6bd47"
+    },
+    {
+      "funcion": "data/astral/function/player/lvl.mcfunction",
+      "origen": ".local/lag-02-12/srv/z-AstralRPG-TierSoporte-1796184814.zip",
+      "antes_sha256": "5bb761e1c7c342354d0795ee807287eafd1f527e1ad43c0d078d65c35c893373",
+      "despues_sha256": "a397f9dd0b985d119fec0b046bd9c13dee87112aac0e98b44dcd7c8cac9c110f"
+    },
+    {
+      "funcion": "data/astral/function/upgrade/check.mcfunction",
+      "origen": ".local/lag-02-12/srv/zz-AstralRPG-Desgaste-1796184805.zip",
+      "antes_sha256": "67ab3968df0287289ba71119a5fd2f542fc3443e3441ad85d0c40aec3fc9ecd5",
+      "despues_sha256": "d91327e1d052d67974f142c5ce7ef8b34b1f9f78fcf86e128c2aefb2d4468a8e"
+    },
+    {
+      "funcion": "data/astral/function/upgrade/versions_fast.mcfunction",
+      "origen": null,
+      "antes_sha256": null,
+      "despues_sha256": "da0de13f8b1fc4c240d8faf261eb19c151c16847ee2498975f6caf1cd92fba64"
+    }
+  ],
+  "mediciones_ms_llamada": {
+    "tick": {
+      "antes_ms_llamada": 0.04132,
+      "despues_ms_llamada": 0.0387
+    },
+    "loop/t5": {
+      "antes_ms_llamada": 1.6183,
+      "despues_ms_llamada": 1.62619
+    },
+    "loop/t10": {
+      "antes_ms_llamada": 1.52897,
+      "despues_ms_llamada": 1.53148
+    },
+    "loop/t20": {
+      "antes_ms_llamada": 5.21442,
+      "despues_ms_llamada": 4.567
+    },
+    "player/def": {
+      "antes_ms_llamada": 1.19101,
+      "despues_ms_llamada": 1.14553
+    },
+    "player/hp": {
+      "antes_ms_llamada": 0.56538,
+      "despues_ms_llamada": 0.5538
+    },
+    "upgrade/check": {
+      "antes_ms_llamada": 0.26139,
+      "despues_ms_llamada": 0.18805
+    },
+    "player/lvl": {
+      "antes_ms_llamada": 0.65876,
+      "despues_ms_llamada": 0.3484
+    },
+    "set/check": {
+      "antes_ms_llamada": 0.0431,
+      "despues_ms_llamada": 0.04064
+    },
+    "oficios/check": {
+      "antes_ms_llamada": 0.02542,
+      "despues_ms_llamada": 0.02328
+    },
+    "elite/fx": {
+      "antes_ms_llamada": 0.35058,
+      "despues_ms_llamada": 0.34476
+    },
+    "quest/tick": {
+      "antes_ms_llamada": 0.01301,
+      "despues_ms_llamada": 0.01142
+    },
+    "tanda2/tick": {
+      "antes_ms_llamada": 0.60676,
+      "despues_ms_llamada": 0.60556
+    },
+    "tanda2/ui_tick": {
+      "antes_ms_llamada": 0.5395,
+      "despues_ms_llamada": 0.49563
+    },
+    "mob/vida": {
+      "antes_ms_llamada": 0.00423,
+      "despues_ms_llamada": 0.00327
+    },
+    "jext/loop": {
+      "antes_ms_llamada": 0.00342,
+      "despues_ms_llamada": 0.00276
+    },
+    "tanda4b/asura/tick": {
+      "antes_ms_llamada": 0.00477,
+      "despues_ms_llamada": 0.00393
+    },
+    "mine/endstone": {
+      "antes_ms_llamada": 0.00761,
+      "despues_ms_llamada": 0.00637
+    },
+    "jext/load": {
+      "antes_ms_llamada": 0.00367,
+      "despues_ms_llamada": 0.003
+    },
+    "jvan/load": {
+      "antes_ms_llamada": 0.00462,
+      "despues_ms_llamada": 0.00384
+    },
+    "jvan/loop": {
+      "antes_ms_llamada": 0.11009,
+      "despues_ms_llamada": 0.10087
+    },
+    "load": {
+      "antes_ms_llamada": 0.36707,
+      "despues_ms_llamada": 0.35575
+    },
+    "cadence/vanilla_dragon": {
+      "antes_ms_llamada": 0.0327,
+      "despues_ms_llamada": 0.02813
+    },
+    "atlas/tick": {
+      "antes_ms_llamada": 0.00446,
+      "despues_ms_llamada": 0.00339
+    },
+    "total": {
+      "antes_ms_llamada": 7.83058,
+      "despues_ms_llamada": 7.69582
+    }
+  },
+  "total_ms_tick": {
+    "antes_ms_llamada": 0.391577,
+    "despues_ms_llamada": 0.38483
+  },
+  "ensayo_sha256": "43e47c34ef2e5a50d8d98af763a14bfdb8b7e696a0635a60439cb4379445dc49",
+  "fuentes": [
+    {
+      "archivo": "antes-AstralRPG-Items.zip",
+      "sha256": "0b2e7f67658314a02f3c69b6d445c8053bbbbbb580fbf375b5bad0b72a932040"
+    },
+    {
+      "archivo": "AstralRPG-Bosque-Bordes-1796184820.zip",
+      "sha256": "8852b4208dfe855e9cc95748344676c5f6feb4707feed2d907ef104798703242"
+    },
+    {
+      "archivo": "1796232119-AstralStellarity-Compat.zip",
+      "sha256": "35422156b5c4a1d2be5589f4a01c7c9a81cf58208125d6135399b6a3f4649c58"
+    },
+    {
+      "archivo": "AstralRPG-Autoventa-1796184816.zip",
+      "sha256": "a231816f33d725ec2bbc0308e516b23afeb40314dd0c1fa1f763fec36e1a5aab"
+    },
+    {
+      "archivo": "z-AstralRPG-TierSoporte-1796184814.zip",
+      "sha256": "c9c024bbdcff7fa5eae3f2f3030baed8e452c0a4d41bd4483ce3ffc6a93ea5f7"
+    },
+    {
+      "archivo": "zz-AstralRPG-BalanceMobs-1796184803.zip",
+      "sha256": "50f07c92324d5cb8d61df0549a7a16e6fbbf4aca34fa61b5df583ee875e9a753"
+    },
+    {
+      "archivo": "zz-AstralRPG-WitherWarden-1796184812.zip",
+      "sha256": "098a794f5b454907e23e4b8102a07da08ba138b277956bbed96ca3c60d428106"
+    },
+    {
+      "archivo": "AstralRPG-NavePremios-1796184818.zip",
+      "sha256": "f8e05ccba37db676457f2d63b1c7d4b106cfb0f379c2bb47451290a30c8bcd94"
+    },
+    {
+      "archivo": "AstralRPG-KitNovedades-1796184817.zip",
+      "sha256": "ac05e8e9ff029269a0ab3eaa08c46268d0435fb718183eef30de13e1754bf0a2"
+    },
+    {
+      "archivo": "zz-AstralRPG-Minis-1796184810.zip",
+      "sha256": "73f9901fde38395bea7de930aa96a8e7207857e4977ead197f1f513398216022"
+    },
+    {
+      "archivo": "zz-AstralRPG-Desgaste-1796184805.zip",
+      "sha256": "400fc0b611cd24b5070fd671e704efed9370b2f207ed8c5c2a870581f92ad9aa"
+    },
+    {
+      "archivo": "zz-AstralRPG-ForjarTodo-1796184809.zip",
+      "sha256": "6cec70290ad1e6a6e50aa645a396123e1499ab2b7a2fb535fcd68ed600dd1f27"
+    },
+    {
+      "archivo": "chk-1796096674.zip",
+      "sha256": "d44efdde28c028e0e0485d0d4414ab209b4b363c4564b73ae737388057344321"
+    },
+    {
+      "archivo": "zz-AstralRPG-Encuentros-1796184807.zip",
+      "sha256": "c42f7c858c21c217fc64f9ebb1bf1a7af2442dc5399e20976e71f948a5601805"
+    },
+    {
+      "archivo": "zzz-AstralRPG-DefensaNivel-1796184813.zip",
+      "sha256": "5c54c2684a44f68f2062215efac02b4edd8b019c49937f11e5fdf9e4e1c10e08"
+    },
+    {
+      "archivo": "1796227642-zzzz-AstralRPG-Lag.zip",
+      "sha256": "683ed885db363dc46b456007aa7a9590f7e0674edd7a92cdfbc4927672f072e3"
+    },
+    {
+      "archivo": "servidor-Copias.zip",
+      "sha256": "1bc7150685e4134d03e22c8d9fb92d1c5b6996806e6d67d03c9d69d6fdfa5586"
+    }
+  ]
+}
