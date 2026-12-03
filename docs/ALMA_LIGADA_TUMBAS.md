@@ -1,4 +1,147 @@
-# Alma Ligada y tumbas — 02/12/2026
+# Alma Ligada y tumbas — correccion vigente del 03/12/2026
+
+Arreglo local preparado. Despliegue y comprobacion remota pendientes de Claude.
+El servidor vigente es Empower; Aternos es una copia. No se modifico ninguno.
+
+## Causa exacta de las tumbas vacias
+
+Se leyeron el listado completo de plugins, los scripts de Skript, las configuraciones
+reales de AxGraves/ClearLag/GriefPrevention y el registro de arranque del servidor.
+Los originales y JAR de terceros permanecen privados en `.local/tumbas-03-12/`.
+
+- **ClearLag 2.0.1**, clase `com.fernsehheft.clearlag.ClearLag`, metodo
+  `onPlayerDeath(PlayerDeathEvent)`, prioridad **HIGH**. Su opcion real
+  `death-item-protection.enabled` estaba en `true` (duracion 600 segundos).
+- Ese listener copia los objetos de `getDrops()`, limpia la lista y programa
+  `World.dropItem(...)` para el tick siguiente. Les agrega la marca
+  `clearlag_death_drop_time`. Su proteccion evita la limpieza de ClearLag durante
+  ese plazo; no los guarda en una tumba.
+- **ExcellentEnchants 5.4.3**, `EnchantListener.onEntityDeath`, tambien usa **HIGH**.
+  `SoulboundEnchant.onDeath` conserva Alma Ligada mediante `getItemsToKeep()` y
+  retira esos objetos de los drops, respetando `keepInventory`.
+- **AxGraves 1.32.2**, `com.artillexstudios.axgraves.listeners.DeathListener`,
+  estaba efectivamente configurado en **HIGHEST**, con `store-items: true`.
+  Recibe la lista ya vacia por ClearLag: puede guardar XP pero no objetos.
+
+El cambio del 02/12 desde LOW a HIGHEST corrigio el duplicado de Alma Ligada,
+pero expuso este conflicto. El ensayo anterior no incluia ClearLag.
+El control local confirma que los objetos normales quedan **tirados en el piso**,
+fuera de la tumba y del inventario. Para medirlo se mantiene cargado el chunk de
+muerte con un ticket: el jugador NMS simulado no envia los tickets de un cliente.
+Se observaron las entidades Item de arma, diamantes, casco y antorchas diez ticks
+despues. No se garantiza recuperacion de muertes remotas pasadas: esos objetos
+pudieron recogerse, desaparecer naturalmente o perderse despues.
+
+## Arreglo y generacion
+
+Desactivar **solo** `death-item-protection.enabled` de ClearLag. AxGraves sigue
+en HIGHEST para copiar despues de ExcellentEnchants. Asi los objetos normales
+quedan protegidos dentro de la tumba, y Alma Ligada vuelve una sola vez al inventario.
+No se modifican JAR, Skript, permisos, mundos ni datos de tumbas existentes.
+
+```text
+python datapack-src/tumbas_compat.py --clearlag .local/tumbas-03-12/clearlag-real.yml --graves .local/tumbas-03-12/config-real.yml
+```
+
+Requiere PyYAML y Pillow, esta ultima por las dependencias del generador gameplay.
+`tumbas_compat.py` conserva los bytes y comentarios del config real de ClearLag,
+cambia una sola opcion y verifica que los demas valores YAML sean identicos.
+Rechaza publicar un webhook o token de dashboard configurado.
+Invoca el modo puntual de `gameplay.py` para regenerar AxGraves sobre el config
+real: el resultado es identico al archivo ya instalado y versionado.
+No se ejecuta la generacion general de gameplay ni se incluyen sus cambios previos.
+Al regenerar traducciones desde respaldos antiguos, aplicar este parche al final.
+
+## Pruebas del conflicto ClearLag
+
+Paper **26.1.2**, muertes y respawns reales de jugadores NMS sin cliente.
+`tools/probar_alma_tumba_paper.py` admite plugins adicionales, scripts reales,
+config de ClearLag y una segunda config para ensayar `clearlag reload`.
+La sonda registra que plugin altera los drops y verifica tambien entidades Item
+en el mundo diez ticks despues: una lista de drops vacia no prueba que no haya
+objetos tirados por una tarea diferida.
+
+Control inicial con ClearLag real y configuracion original: **8 fallos de 54**,
+incluyendo espada, baston, mesa y muerte normal con arma, diamantes, casco y
+antorchas. La traza identifica a ClearLag HIGH vaciando los objetos normales.
+El control final con chunk cargado y XP reproduce **12 fallos de 66**:
+ademas de faltar los objetos en las tumbas, aparecen las entidades Item en el piso;
+la XP sigue guardada. Los fallos son deliberados al usar el config defectuoso.
+Los controles con Essentials/GriefPrevention/AstralMinasLimite/gameplay
+y con AstralDecor/Clases/Nave/Progression/MythicMobs pasaron 44 comprobaciones cada uno.
+
+**Regresion ampliada con el arreglo: 78 comprobaciones, cero fallos.** Incluye
+verificacion de XP en las tumbas, todos los objetos normales (arma, diamantes,
+casco y mano secundaria), espada/baston Alma Ligada una sola vez en inventario,
+mesa con sus tres esmeraldas solo en tumba y party con keepInventory sin tumba.
+No aparecen objetos sueltos tras diez ticks. La prueba arranca con la opcion
+conflictiva activada, instala el config corregido local y ejecuta `clearlag reload`:
+el campo interno queda desactivado sin reiniciar y todas las muertes pasan.
+
+El script de gameplay real carga sus 57 estructuras sin errores. Hubo HTTP 403
+en chequeos externos de actualizaciones. AstralDecor aviso que falta la tabla
+`astral:item/gancho`, porque este ensayo no instala el datapack de recetas;
+el plugin y sus listeners permanecieron activos. No hubo errores de muerte.
+
+Para reproducir el conflicto (termina con error deliberadamente):
+
+```text
+python tools/probar_alma_tumba_paper.py --java <java25.exe> --base .local/testsrv --graves .local/alma-tumba-original/AxGraves-1.32.2.jar --papi .local/tumbas-03-12/jars/PlaceholderAPI-2.12.3.jar --axapi-cache .local/alma-tumba-original/axapi-cache --extra-plugin .local/tumbas-03-12/jars/ClearLag-2.0.1.jar --clearlag-config .local/tumbas-03-12/clearlag-real.yml --priorities HIGHEST
+```
+
+Para probar el arreglo y su recarga, agregar:
+
+```text
+--clearlag-reload-from build/gameplay/ClearLag/config.yml
+```
+
+En la regresion ampliada se agregan tambien con `--extra-plugin`: Essentials 2.22.0,
+GriefPrevention 16.18.7, AstralMinasLimite 1.0.0, AstralDecor 1.25.7,
+AstralClases 1.3.4, AstralNave 1.2.3, AstralProgression 1.8.0,
+MythicMobs 5.13.0-aad3f1c9, BetterModel 3.6.0 y Vault 1.7.3-b131.
+`--scripts .local/tumbas-03-12/test-scripts` carga el `astral_gameplay.sk` real
+descargado. Las dependencias base incluyen AuraSkills 2.4.0, Skript 2.17.1,
+PacketEvents 2.14.0, NightCore 2.16.7, AstralMesa 1.6.8 y AstralParty 1.5.1.
+Los JAR de Mesa y Party coinciden por SHA256 con los descargados del servidor.
+La sonda comprueba nombre, version y estado activo de cada plugin adicional.
+No se afirma haber clonado los 66 plugins y toda la configuracion del servidor.
+
+## Instalacion vigente pendiente para Claude
+
+**Subir un solo archivo** tras respaldar el config vigente:
+
+| Archivo local | Destino | SHA256 | Apagado/reinicio |
+|---|---|---|---|
+| `build/gameplay/ClearLag/config.yml` | `/plugins/ClearLag/config.yml` | `a01ea80185dc68cc0e00390302ae52691a5d5783613d00bb137338bd01e7f89c` | No: `clearlag reload` |
+
+Referencia regenerada sin diferencias, **no hace falta subirla**:
+`build/gameplay/AxGraves/config.yml`, destino `/plugins/AxGraves/config.yml`,
+SHA256 `53592be0fc5d1a1c486737d045bd2494e9f352f085aec34007b93026bdbc7f27`.
+Ya tiene HIGHEST en el servidor. Cambiar esa prioridad requiere reinicio completo;
+`axgraves reload` no vuelve a registrar su listener. Esta entrega no la cambia.
+
+1. Si ClearLag cambio desde la descarga, bajar otra copia y regenerar sobre ella;
+   actualizar el hash de entrega. No reemplazar otras opciones con un respaldo viejo.
+2. Subir el config de ClearLag y ejecutar **`clearlag reload`** desde consola.
+   Revisar confirmacion y ausencia de errores. No usar `/reload` ni PlugMan.
+3. Probar con objetos desechables: muerte normal en Survival, tumba con todos
+   los objetos y XP; espada Alma Ligada una vez en inventario y resto en tumba;
+   mesa abierta y mazmorra con party conservan su comportamiento.
+   Mirar tambien el piso despues de al menos diez ticks.
+4. No modificar `data.json`, reemplazar mundos ni usar Worlds > Upload.
+   El arreglo previene el problema futuro; no recupera automaticamente objetos
+   de muertes anteriores. No ejecutar limpieza de items durante la comprobacion.
+
+Aviso preparado para publicar solo despues de verificar el arreglo en vivo:
+«Se corrigio el error que dejaba objetos fuera de las tumbas al morir.
+Alma Ligada sigue conservando tus objetos ligados sin duplicarlos.»
+
+---
+
+# Historico del 02/12/2026 (instalacion sustituida por la entrega anterior)
+
+Se conserva como antecedente del arreglo del duplicado. Esta prueba no incluia
+ClearLag y por eso no detecto el conflicto de los objetos fuera de la tumba.
 
 Implementado y probado localmente. Instalacion y comprobacion remota pendientes de Claude.
 

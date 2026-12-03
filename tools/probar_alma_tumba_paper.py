@@ -1,7 +1,8 @@
 """Regresion local con Paper y los plugins reales; nunca conecta al servidor remoto.
 
---graves apunta al JAR 1.32.2 descargado. Ejecuta LOW (reproduce el duplicado)
-y HIGHEST (arreglo) en servidores temporales nuevos dentro de .local.
+--graves apunta al JAR 1.32.2 descargado. Por defecto ejecuta LOW (duplicado)
+y HIGHEST. --extra-plugin y --clearlag-config incorporan el conflicto real de
+ClearLag; --clearlag-reload-from prueba la correccion con recarga en caliente.
 Requiere PyYAML y un JDK 25, ademas de las dependencias locales indicadas.
 """
 import argparse
@@ -34,6 +35,13 @@ def run(args, priority):
     shutil.copy2(args.graves, plugins / 'AxGraves.jar')
     shutil.copy2(ROOT / 'build/runtime/AstralParty.jar', plugins / 'AstralParty.jar')
     shutil.copy2(ROOT / 'build/mesa/AstralMesa.jar', plugins / 'AstralMesa.jar')
+    for extra in args.extra_plugin:
+        shutil.copy2(extra, plugins / extra.name)
+    if args.scripts:
+        shutil.copytree(args.scripts, plugins / 'Skript/scripts', dirs_exist_ok=True)
+    if args.clearlag_config:
+        (plugins / 'ClearLag').mkdir(exist_ok=True)
+        shutil.copy2(args.clearlag_config, plugins / 'ClearLag/config.yml')
     cfg = yaml.safe_load((ROOT / 'build/gameplay/AxGraves/config.yml').read_text(encoding='utf8'))
     cfg['death-listener-priority'] = priority
     (plugins / 'AxGraves').mkdir()
@@ -55,6 +63,15 @@ def run(args, priority):
         z.writestr('plugin.yml', "name: AlmaTumbaProbe\nversion: 1\nmain: astraltest.AlmaTumbaProbe\n"
                    "api-version: '26.1.2'\ndepend: [ExcellentEnchants, AxGraves, AstralMesa, AstralParty]\n")
         z.writestr('priority.txt', priority)
+        if args.clearlag_reload_from:
+            z.writestr('clearlag-fixed.yml', args.clearlag_reload_from.read_bytes())
+        required = []
+        for extra in args.extra_plugin:
+            with zipfile.ZipFile(extra) as plugin:
+                descriptor = 'paper-plugin.yml' if 'paper-plugin.yml' in plugin.namelist() else 'plugin.yml'
+                meta = yaml.safe_load(plugin.read(descriptor))
+                required.append(meta['name'] + '=' + str(meta['version']))
+        z.writestr('required-plugins.txt', '\n'.join(required))
     log = work / 'paper.log'
     print(f'Paper {priority}: {log}', flush=True)
     with log.open('w', encoding='utf8') as out:
@@ -74,8 +91,13 @@ if __name__ == '__main__':
     p.add_argument('--graves', type=Path, required=True)
     p.add_argument('--papi', type=Path, required=True)
     p.add_argument('--axapi-cache', type=Path, help='cache opcional de bibliotecas AxAPI de AxGraves')
+    p.add_argument('--extra-plugin', type=Path, action='append', default=[], help='JAR real adicional (repetible)')
+    p.add_argument('--scripts', type=Path, help='directorio de scripts reales para la regresion')
+    p.add_argument('--clearlag-config', type=Path, help='config real o corregida de ClearLag')
+    p.add_argument('--clearlag-reload-from', type=Path, help='probar clearlag reload desde config real hacia este arreglo')
+    p.add_argument('--priorities', nargs='+', choices=['LOW', 'HIGHEST'], default=['LOW', 'HIGHEST'])
     a = p.parse_args()
     for key in ('java', 'base', 'graves', 'papi'):
         setattr(a, key, getattr(a, key).resolve())
-    run(a, 'LOW')
-    run(a, 'HIGHEST')
+    for priority in a.priorities:
+        run(a, priority)
