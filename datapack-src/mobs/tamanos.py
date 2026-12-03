@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[2]
 VANILLA={'SKELETON':(.6,1.99),'CREEPER':(.6,1.7),'FOX':(.6,.7),'CHICKEN':(.4,.7),'VEX':(.4,.8),'SPIDER':(1.4,.9),
-         'ZOMBIE':(.6,1.95),'PHANTOM':(.9,.5),'HUSK':(.6,1.95),'RAVAGER':(1.95,2.2),'IRON_GOLEM':(1.4,2.7),'EVOKER':(.6,1.95),
+         'ZOMBIE':(.6,1.95),'DROWNED':(.6,1.95),'PHANTOM':(.9,.5),'HUSK':(.6,1.95),'RAVAGER':(1.95,2.2),'IRON_GOLEM':(1.4,2.7),'EVOKER':(.6,1.95),
          # 23/11: aranas y cangrejo pasaron de SPIDER a ZOGLIN (la arana dibuja sus ojos rojos aunque este invisible).
          # Se deja el alto de la arana para que el modelo se vea igual; AstralTamanos ajusta la caja en el server.
          'ZOGLIN':(1.4,.9)}
@@ -27,8 +27,21 @@ def rotate(p, origin, angles):
 
 @lru_cache(maxsize=None)
 def bounds(model):
-    d=json.loads((ROOT/'build/models'/f'{model}.bbmodel').read_text(encoding='utf-8'))
+    d=json.loads(model_path(model).read_text(encoding='utf-8'))
     return bounds_data(d)
+
+
+def model_path(model):
+    path = ROOT/'build/models'/f'{model}.bbmodel'
+    if path.exists(): return path
+    # Estos golems se generan exclusivamente en la entrega privada; solo leemos
+    # sus medidas. Nunca copiar sus modelos/texturas al build publico.
+    from terceros import privado
+    private = privado()/'build'
+    if model in ('astral_golem_bosque','astral_golem_cristal','astral_golem_hielo'):
+        return private/'entregas/correcciones-goblin-golems/models'/f'{model}.bbmodel'
+    if model == 'astral_trainx': return private/'models'/f'{model}.bbmodel'
+    return path
 
 
 def bounds_data(d):
@@ -76,31 +89,43 @@ def skills(model,s,entity,protect_sanctuary=True):
 # plugin: escala = 0,9 x visible / alto real de la entidad y model{s} compensado para verse igual. El plugin mide <2% de
 # diferencia y no lo toca. Solo tipos que el plugin ajusta (Enemy/IronGolem); alto REAL de la caja (zoglin 1,4, no ,9).
 ALTO_REAL={'SKELETON':1.99,'CREEPER':1.7,'VEX':.8,'SPIDER':.9,'ZOMBIE':1.95,'PHANTOM':.5,'HUSK':1.95,'RAVAGER':2.2,
-           'IRON_GOLEM':2.7,'EVOKER':1.95,'ZOGLIN':1.4}
+           'IRON_GOLEM':2.7,'EVOKER':1.95,'ZOGLIN':1.4,'DROWNED':1.95}
 FACTOR_PLUGIN=.9   # tamanos_runtime.FACTOR
 EXCLUIR_PLUGIN=('astral_pet_','astral_npc_','astral_cofre_','astral_maquina_','astral_invocacion','astral_fx_',
                 'astral_vendedor','astral_poses')   # tamanos_runtime.EXCLUIR
 
-def preset(model,s,entity):
+def preset(model,s,entity,initial_scale=None,height=None):
     """(escala de la entidad, s del modelo) finales de AstralTamanos, o None si el plugin no toca este mob."""
     if entity not in ALTO_REAL or model.startswith(EXCLUIR_PLUGIN): return None
-    h=dimensions(model,1)[1]
-    visible=h*s*scale(model,s,entity)
+    h=dimensions(model,1)[1] if height is None else height
+    visible=h*s*(scale(model,s,entity) if initial_scale is None else initial_scale)
     n=max(.0625,min(16,FACTOR_PLUGIN*visible/ALTO_REAL[entity]))
     return round(n,6),round(visible/(h*n),6)
 
-def preset_skills(model,s,entity,mundos_santuario):
+def preset_skills(model,s,entity,mundos_santuario=None,initial_scale=None,sanctuary_scale=None,height=None):
     """Atributos + model{} con el tamano final. En el Santuario (sin escala, el plugin no actua) queda el s de siempre."""
-    p=preset(model,s,entity)
+    if mundos_santuario is None:
+        from mobs.mythic import MUNDOS_SANTUARIO
+        mundos_santuario = MUNDOS_SANTUARIO
+    p=preset(model,s,entity,initial_scale,height)
     if not p: return None
     n,s2=p
     guard='execute unless predicate astral:in_sanctuary run '
     w=','.join(dict.fromkeys(w for name in mundos_santuario
                for w in (name, 'world_minecraft_' + name.removeprefix('world_minecraft_'))))
-    return [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}"}} @self',
+    result = [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}"}} @self',
             f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,n*.6)):.6f}"}} @self',
             f'model{{m={model};s={s2}}} @self ?!world{{w={w}}}',
             f'model{{m={model};s={s:g}}} @self ?world{{w={w}}}']
+    if sanctuary_scale is not None:
+        result.insert(2, f'command{{c="attribute <caster.uuid> minecraft:scale base set {sanctuary_scale}"}} @self ?world{{w={w}}}')
+    return result
+
+
+def spawn_skills(model,s,entity,initial_scale=1):
+    """Misma secuencia en spawn/load, siempre atributos antes de crear el tracker."""
+    return [f'{row} ~{event}' for event in ('onSpawn','onLoad')
+            for row in preset_skills(model,s,entity,initial_scale=initial_scale)]
 
 def rows():
     from mobs.mythic import MOBS,ELITES,ANCESTRALES

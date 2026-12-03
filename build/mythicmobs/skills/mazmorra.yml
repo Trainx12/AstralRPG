@@ -2,8 +2,10 @@
 MINA_MODELO_astral_mina_guardian:
   Skills:
   - addtag{tag=astral.seen} @self
-  - model{m=astral_coloso_musgoso;s=2.0} @self
-  - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.918539"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.151123"} @self
+  - model{m=astral_coloso_musgoso;s=1.04246} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_coloso_musgoso;s=2} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
 MINA_ONDA_GOLEM:
   Skills:
   - particles{p=cloud;amount=60;hS=5;vS=0.2;speed=0} @self

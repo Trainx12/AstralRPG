@@ -177,7 +177,9 @@ def mythic_yaml():
         if barra:
             out += ['  BossBar:', '    Enabled: true', f"    Title: '{nombre}'", '    Range: 64', f'    Color: {barra}',
                     '    Style: SEGMENTED_10']
-        sk = [f'- model{{m={modelo};s={escala}}} @self ~onSpawn', f'- model{{m={modelo};s={escala}}} @self ~onLoad']
+        from mobs.tamanos import spawn_skills
+        initial = escala if tipo == 'VEX' else 1
+        sk = ['- '+x for x in spawn_skills(modelo,escala,tipo,initial)]
         if tinte:
             sk += [f'- tint{{c={tinte}}} @self ~onSpawn', f'- tint{{c={tinte}}} @self ~onLoad']
         sk += ['- state{s=attack} @self ~onAttack', '- skill{s=AST_MUERTE} @self ~onDeath',
@@ -188,8 +190,7 @@ def mythic_yaml():
     for mid, (nombre, tipo, modelo, escala, tinte, vida, dano, vel) in MOBS.items():
         out, sk = comun(mid, nombre, tipo, modelo, escala, tinte, vida, dano, vel)
         if tipo == 'VEX':
-            sk += [f'- command{{c="attribute <caster.uuid> minecraft:scale base set {escala}"}} @self ~onSpawn',
-                   '- skill{s=NAVE_OJO_RAYO} @PlayersInRadius{r=24;sort=NEAREST;limit=1} ~onTimer:70']
+            sk += ['- skill{s=NAVE_OJO_RAYO} @PlayersInRadius{r=24;sort=NEAREST;limit=1} ~onTimer:70']
         sk += ['- addtag{tag=vac.mob} @self ~onSpawn',
                '- command{c="execute as <caster.uuid> at @s run function astral:mob/roll"} @self ~onSpawn',
                '- skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer']

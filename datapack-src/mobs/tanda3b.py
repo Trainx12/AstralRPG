@@ -2,7 +2,7 @@
 from copy import deepcopy
 from pathlib import Path
 import yaml
-from mobs.tamanos import skills as size_skills
+from mobs.tamanos import preset_skills
 
 ROOT=Path(__file__).resolve().parents[2]
 WEIGHTS={'arquero':38,'escudero':25,'nigromante':18,'guardian':19}
@@ -34,8 +34,7 @@ def definitions():
                            PreventSunburn=True,PreventOtherDrops=True,PreventRandomEquipment=True,PreventItemPickup=True,
                            Silent=True,Despawn=False,FollowRange=64),
             'AIGoalSelectors':goals,'AITargetSelectors':['clear','players'],'Skills':sk}
-        skills['AST_ESQ_MODELO_'+kind]={'Skills':[f'model{{m={mid}}} @self',f'addtag{{tag=ad.esq.{kind}}} @self',
-            *size_skills(mid,1,'SKELETON',protect_sanctuary=False)]}
+        skills['AST_ESQ_MODELO_'+kind]={'Skills':[*preset_skills(mid,1,'SKELETON'),f'addtag{{tag=ad.esq.{kind}}} @self']}
         if kind=='nigromante':
             skills['AST_ESQ_MODELO_'+kind]['Skills'].append('brightness{pid=orb;b=15;s=15} @self')
     skills.update({
@@ -81,7 +80,7 @@ def definitions():
             'particles{p=dust;color=#6f8a2f;size=0.65;amount=3;hS=0.45;vS=0.7;speed=0} @self ~onTimer:12',
             'particles{p=dust;color=#ffd21f;size=0.5;amount=1;hS=0.3;vS=0.5;speed=0} @self ~onTimer:30',
             'skill{s=AST_NUCLEAR_HINCHAR} @self ~onPrime','skill{s=AST_MUERTE} @self ~onDeath']}
-    skills['AST_NUCLEAR_MODELO']={'Skills':['model{m=astral_creeper_nuclear} @self','brightness{pid=face;b=15;s=15} @self']}
+    skills['AST_NUCLEAR_MODELO']={'Skills':[*preset_skills('astral_creeper_nuclear',1,'CREEPER',initial_scale=1),'brightness{pid=face;b=15;s=15} @self']}
     skills['AST_NUCLEAR_HINCHAR']={'Skills':['state{s=swell} @self','brightness{b=15;s=15} @self','particles{p=dust;color=#ffd21f;size=0.7;amount=12;hS=0.4;vS=0.6} @self']}
     return mobs,skills
 

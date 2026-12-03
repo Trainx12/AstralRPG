@@ -1,29 +1,32 @@
-# Generado por mobs/tanda3b.py
 AST_ESQ_MODELO_arquero:
   Skills:
-  - model{m=astral_esq_arquero} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.153976"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.692386"} @self
+  - model{m=astral_esq_arquero;s=0.981252} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_esq_arquero;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
   - addtag{tag=ad.esq.arquero} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:scale base set 1.132341"} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:step_height base set 0.679405"} @self
 AST_ESQ_MODELO_escudero:
   Skills:
-  - model{m=astral_esq_escudero} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.952684"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_esq_escudero;s=1.079952} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_esq_escudero;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
   - addtag{tag=ad.esq.escudero} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:scale base set 1.028853"} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:step_height base set 0.617312"} @self
 AST_ESQ_MODELO_nigromante:
   Skills:
-  - model{m=astral_esq_nigromante} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.230076"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.738046"} @self
+  - model{m=astral_esq_nigromante;s=0.950414} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_esq_nigromante;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
   - addtag{tag=ad.esq.nigromante} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:scale base set 1.169081"} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:step_height base set 0.701449"} @self
   - brightness{pid=orb;b=15;s=15} @self
 AST_ESQ_MODELO_guardian:
   Skills:
-  - model{m=astral_esq_guardian} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.123011"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.673807"} @self
+  - model{m=astral_esq_guardian;s=0.994688} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_esq_guardian;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
   - addtag{tag=ad.esq.guardian} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:scale base set 1.117045"} @self
-  - command{c="execute at <caster.uuid> run attribute <caster.uuid> minecraft:step_height base set 0.670227"} @self
 AST_ESQ_HECHIZO:
   Conditions:
   - targetwithin{d=24} true
@@ -324,7 +327,10 @@ AST_ESQ_CONVIERTE_cumbre_sala2:
   - remove{sync=true}
 AST_NUCLEAR_MODELO:
   Skills:
-  - model{m=astral_creeper_nuclear} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.860294"} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self
+  - model{m=astral_creeper_nuclear;s=1.162393} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_creeper_nuclear;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
   - brightness{pid=face;b=15;s=15} @self
 AST_NUCLEAR_HINCHAR:
   Skills:

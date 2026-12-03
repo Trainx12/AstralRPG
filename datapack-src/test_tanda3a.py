@@ -9,7 +9,7 @@ from mobs.mazmorra import MINA, mob_yml, skill_yml
 from mobs.mazmorras_data import catalog
 from mobs.tanda2 import generate
 from mobs.tanda3a import plant, plant_skills, statues, PLANT_POINTS, PLANT_COUNTS
-from mobs.tamanos import dimensions, scale, VANILLA
+from mobs.tamanos import dimensions, scale, VANILLA, preset_skills
 from mobs.terreno import clear
 from test_oleadas_tanda2 import VM
 
@@ -24,7 +24,7 @@ class Tanda3aTests(unittest.TestCase):
         self.assertTrue(any('MINA_GUARDIAN_F2' in s for s in boss['Skills']))
         self.assertTrue(any('MINA_GUARDIAN_F3' in s for s in boss['Skills']))
         sk=yaml.safe_load(skill_yml(MINA))['MINA_MODELO_astral_mina_guardian']['Skills']
-        self.assertIn('model{m=astral_coloso_musgoso;s=2.0} @self',sk)
+        self.assertEqual(sk[1:],preset_skills('astral_coloso_musgoso',2,'IRON_GOLEM',initial_scale=1))
         self.assertFalse(any('tint{' in s or 'golem_forja' in s for s in sk))
         self.assertEqual(MINA['rooms'][-1]['companions'],('ZOMBIE',4))
 

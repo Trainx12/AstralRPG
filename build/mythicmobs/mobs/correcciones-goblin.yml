@@ -21,8 +21,14 @@ astral_golem_bosque:
   - clear
   - players
   Skills:
-  - model{m=astral_golem_bosque} @self ~onSpawn
-  - model{m=astral_golem_bosque} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -52,8 +58,14 @@ astral_golem_cristal:
   - clear
   - players
   Skills:
-  - model{m=astral_golem_cristal} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -83,8 +95,14 @@ astral_golem_hielo:
   - clear
   - players
   Skills:
-  - model{m=astral_golem_hielo} @self ~onSpawn
-  - model{m=astral_golem_hielo} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -117,8 +135,14 @@ astral_golem_bosque_infinita:
   - addtag{tag=inf.mob} @self ~onSpawn
   - addtag{tag=inf.nuevo} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
-  - model{m=astral_golem_bosque} @self ~onSpawn
-  - model{m=astral_golem_bosque} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
@@ -151,8 +175,14 @@ astral_golem_cristal_infinita:
   - addtag{tag=inf.mob} @self ~onSpawn
   - addtag{tag=inf.nuevo} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
@@ -185,8 +215,14 @@ astral_golem_hielo_infinita:
   - addtag{tag=inf.mob} @self ~onSpawn
   - addtag{tag=inf.nuevo} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
-  - model{m=astral_golem_hielo} @self ~onSpawn
-  - model{m=astral_golem_hielo} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged
@@ -217,8 +253,14 @@ astral_golem_cristal_mina_sala1:
   - players
   Skills:
   - skill{s=AST_GOLEM_INICIO_mina_sala1} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -249,8 +291,14 @@ astral_golem_cristal_mina_sala2:
   - players
   Skills:
   - skill{s=AST_GOLEM_INICIO_mina_sala2} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -281,8 +329,14 @@ astral_golem_cristal_mina_sala3:
   - players
   Skills:
   - skill{s=AST_GOLEM_INICIO_mina_sala3} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onSpawn
-  - model{m=astral_golem_cristal} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_cristal;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_cristal;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -313,8 +367,14 @@ astral_golem_bosque_bosque_sala1:
   - players
   Skills:
   - skill{s=AST_GOLEM_INICIO_bosque_sala1} @self ~onSpawn
-  - model{m=astral_golem_bosque} @self ~onSpawn
-  - model{m=astral_golem_bosque} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_bosque;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_bosque;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20
@@ -345,8 +405,14 @@ astral_golem_hielo_cumbre_sala1:
   - players
   Skills:
   - skill{s=AST_GOLEM_INICIO_cumbre_sala1} @self ~onSpawn
-  - model{m=astral_golem_hielo} @self ~onSpawn
-  - model{m=astral_golem_hielo} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onSpawn
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 0.931162"} @self ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.600000"} @self ~onLoad
+  - model{m=astral_golem_hielo;s=1.073927} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
+  - model{m=astral_golem_hielo;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad
   - state{s=attack} @self ~onAttack
   - skill{s=AST_MUERTE} @self ~onDeath
   - glowbone{g=true;c=FFFFFF} @self ~onTimer:20

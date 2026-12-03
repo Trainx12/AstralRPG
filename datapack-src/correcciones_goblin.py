@@ -20,6 +20,7 @@ MERCHANT_SPECIAL = {
 
 
 def definitions():
+    from mobs.tamanos import spawn_skills
     mobs={};skills={}
     for kind in GOLEM_DUNGEONS.values():
         mid='astral_golem_'+kind
@@ -27,7 +28,7 @@ def definitions():
             'Options':dict(Silent=True,Glowing=True,MovementSpeed=.25,PreventSunburn=True,PreventOtherDrops=True,
                 PreventRandomEquipment=True,PreventItemPickup=True,Despawn=False,FollowRange=64),
             'AIGoalSelectors':['clear','meleeattack','randomstroll'],'AITargetSelectors':['clear','players'],
-            'Skills':[f'model{{m={mid}}} @self ~onSpawn',f'model{{m={mid}}} @self ~onLoad',
+            'Skills':[*spawn_skills(mid,1,'ZOMBIE'),
                 'state{s=attack} @self ~onAttack','skill{s=AST_MUERTE} @self ~onDeath',
                 'glowbone{g=true;c=FFFFFF} @self ~onTimer:20',
                 'sound{s=entity.iron_golem.hurt;v=0.6} @self ~onDamaged',

@@ -5,8 +5,11 @@ NAVE_CAP_MODELO:
   - 'addtag{tag=astral.seen} @self'
   - 'addtag{tag=astral.mt5} @self'
   - 'addtag{tag=nave.jefe} @self'
-  - 'model{m=astral_capitan_vacio;s=0.321} @self'
-  - 'command{c="attribute <caster.uuid> minecraft:scale base set 2.3"} @self'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.076154"} @self'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.245692"} @self'
+  - 'command{c="attribute <caster.uuid> minecraft:scale base set 2.3"} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}'
+  - 'model{m=astral_capitan_vacio;s=0.355609} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}'
+  - 'model{m=astral_capitan_vacio;s=0.321} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}'
   - 'command{c="attribute <caster.uuid> minecraft:step_height base set 2"} @self'
 
 NAVE_CAP_APARECE:

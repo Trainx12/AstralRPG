@@ -2,7 +2,7 @@
 from pathlib import Path
 import re
 import yaml
-from mobs.tamanos import skills as size_skills
+from mobs.tamanos import preset_skills
 
 ROOT=Path(__file__).resolve().parents[2]
 PLANT_POINTS=((1447.5,102,1571.5),(1471.5,102,1550.5),(1425.5,102,1563.5))
@@ -68,8 +68,7 @@ def plant_skills():
           'skill{s=AST_PLANTA_MODELO} @self']
     # No reroll al cargar un chunk: conserva tier, vida y pertenencia a la sala.
     data={'AST_PLANTA_INICIO':{'Skills':init},
-          'AST_PLANTA_MODELO':{'Skills':['model{m=astral_bosque_planta} @self',
-              *size_skills('astral_bosque_planta',1,'HUSK',protect_sanctuary=False)]},
+          'AST_PLANTA_MODELO':{'Skills':preset_skills('astral_bosque_planta',1,'HUSK')},
           'AST_PLANTA_MORDIDA':{'Skills':['state{s=attack} @self',
               'damage{a=6;pkb=false} @PlayersInRadius{r=3}']},
           'AST_PLANTA_ESCUPIR':{'Skills':['state{s=spit} @self',

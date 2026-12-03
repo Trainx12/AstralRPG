@@ -39,7 +39,7 @@ import java.util.*;
 public final class AstralTamanos extends JavaPlugin {
     final Map<String, Double> altos = new HashMap<>();
     double factor; List<String> excluir; List<String> mundosExcluidos;
-    int ajustados, redibujados;
+    int ajustados, redibujados, reenviados;
     /** Identidad del tracker: un mismo UUID recibe trackers nuevos al cargar el chunk. */
     final Map<EntityTracker, Double> ultimaEscala = new IdentityHashMap<>();
     ModelEventListener creaciones;
@@ -173,7 +173,24 @@ public final class AstralTamanos extends JavaPlugin {
         if (antes != null && Math.abs(antes - total) < 1e-4) return;
         t.forceUpdate(true);
         Bukkit.getScheduler().runTaskLater(this, () -> { if (!t.isClosed()) t.forceUpdate(true); }, 2);
+        // 02/12 (dueno: "ellos lo ven mal y yo lo veo bien"): forceUpdate no alcanza para quien YA estaba mirando cuando
+        // cambio la escala (los jugadores que pelean); quien llega despues recibe el modelo nuevo entero y lo ve bien.
+        // Hacer lo mismo con los que miran: borrar el modelo de su pantalla y volver a mandarlo con el tamano final.
+        if (antes != null) volverAMandar(t);
         redibujados++;
+    }
+
+    void volverAMandar(EntityTracker t) {
+        List<kr.toxicity.model.api.platform.PlatformPlayer> vistos = new ArrayList<>();
+        for (Player p : Bukkit.getOnlinePlayers()) {
+            var pp = kr.toxicity.model.api.bukkit.platform.BukkitAdapter.adapt(p);
+            if (t.isSpawned(p.getUniqueId()) && !t.isHide(pp) && t.hide(pp)) vistos.add(pp);
+        }
+        if (vistos.isEmpty()) return;
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            for (var pp : vistos) if (!t.isClosed()) t.show(pp);
+        }, 3);
+        reenviados += vistos.size();
     }
 
     boolean ajustar(LivingEntity e, EntityTracker t) {
@@ -202,7 +219,7 @@ public final class AstralTamanos extends JavaPlugin {
     @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (a.length > 0 && a[0].equals("recargar")) { reloadConfig(); factor = getConfig().getDouble("factor", 0.9);
             excluir = getConfig().getStringList("excluir-modelos"); mundosExcluidos = getConfig().getStringList("mundos-excluidos"); leerModelos(); }
-        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados + ", redibujados " + redibujados);
+        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados + ", redibujados " + redibujados + ", reenviados " + reenviados);
         return true;
     }
 }

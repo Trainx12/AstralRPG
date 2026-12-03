@@ -374,12 +374,14 @@ def mob_block():
 
 
 def skills_yaml():
-    from mobs.tamanos import VANILLA
+    from mobs.tamanos import VANILLA, bounds_data, preset_skills
+    from terceros import privado
+    model = json.loads((privado() / 'build/models' / f'{MODEL_ID}.bbmodel').read_text(encoding='utf8'))
+    lo, hi = bounds_data(model)[1]
     scale = round(ALTO_BLOQUES / VANILLA['ZOMBIE'][1], 4)
     S = {
         'TRAINX_MODELO': ['addtag{tag=astral.seen} @self', 'addtag{tag=astral.vplus} @self', 'addtag{tag=astral.mt5} @self',
-                          f'model{{m={MODEL_ID};s=1}} @self',
-                          f'command{{c="attribute <caster.uuid> minecraft:scale base set {scale}"}} @self',
+                          *preset_skills(MODEL_ID,1,'ZOMBIE',initial_scale=scale,sanctuary_scale=scale,height=hi-lo),
                           'command{c="attribute <caster.uuid> minecraft:step_height base set 1.5"} @self',
                           'delay 2', 'command{c="execute as <caster.uuid> run function astral:mob/nombre_vplus"} @self'],
         'TRAINX_APARECE': ['state{s=aparece} @self', 'delay 11', __import__('efectos').mm_fx('golpe', '#d0306a', 7, 'vacio'),

@@ -67,10 +67,9 @@ def boss_block():
     block = re.sub(r'(?m)^  Type: \S+', '  Type: DROWNED', block, count=1)
     block = re.sub(r'(?m)^  AIGoalSelectors:\n(?:  - .*\n)+', '', block, count=1)
     block = block.replace('  - potion{type=WATER_BREATHING;duration=2147483647;level=0;hasParticles=false} @self ~onSpawn\n', '')
-    modelo = [f'  - model{{m=astral_cangrejo;s={JEFE_MODELO}}} @self ~onSpawn',
-              f'  - model{{m=astral_cangrejo;s={JEFE_MODELO}}} @self ~onLoad',
-              f'  - command{{c="attribute <caster.uuid> minecraft:scale base set {JEFE_ESCALA}"}} @self ~onSpawn',
-              '  - addtag{tag=astral.seen} @self ~onSpawn']
+    from mobs.tamanos import spawn_skills
+    modelo = ['  - '+x for x in spawn_skills('astral_cangrejo', JEFE_MODELO, 'DROWNED', JEFE_ESCALA)]
+    modelo += ['  - addtag{tag=astral.seen} @self ~onSpawn']
     block = block.replace('  - skill{s=AST_MODEL_astral_cangrejo} @self ~onSpawn\n  - skill{s=AST_MODEL_astral_cangrejo} @self ~onLoad\n',
                           '\n'.join(modelo) + '\n')
     assert 'AST_MODEL_astral_cangrejo' not in block

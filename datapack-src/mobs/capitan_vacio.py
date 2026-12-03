@@ -540,9 +540,9 @@ def mobs_yaml():
         'teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=48}',
         'skill{s=NAVE_CAP_MUERE} @self ~onDeath',
     ]
-    ojo = [f'model{{m={OJO_ID};s=2}} @self ~onSpawn', f'model{{m={OJO_ID};s=2}} @self ~onLoad',
+    from mobs.tamanos import spawn_skills
+    ojo = [*spawn_skills(OJO_ID,2,'VEX',2),
            'addtag{tag=astral.seen} @self ~onSpawn', 'addtag{tag=nave.ojo} @self ~onSpawn', 'addtag{tag=astral.mt5} @self ~onSpawn',
-           'command{c="attribute <caster.uuid> minecraft:scale base set 2"} @self ~onSpawn',
            'skill{s=NAVE_OJO_RAYO} @PlayersInRadius{r=32;sort=RANDOM;limit=1} ~onTimer:70',
            'skill{s=NAVE_OJO_MUERE} @self ~onDeath']
     L = [
@@ -588,11 +588,10 @@ def mobs_yaml():
 
 def skills_yaml():
     fx = __import__('efectos').mm_fx
-    from tamanos import VANILLA
+    from mobs.tamanos import preset_skills
     S = {
         'NAVE_CAP_MODELO': ['addtag{tag=astral.seen} @self', 'addtag{tag=astral.mt5} @self', 'addtag{tag=nave.jefe} @self',
-                            f'model{{m={MODEL_ID};s={modelo_s()}}} @self',
-                            f'command{{c="attribute <caster.uuid> minecraft:scale base set {ESCALA}"}} @self',
+                            *preset_skills(MODEL_ID,modelo_s(),'ZOMBIE',initial_scale=ESCALA,sanctuary_scale=ESCALA),
                             'command{c="attribute <caster.uuid> minecraft:step_height base set 2"} @self'],
         'NAVE_CAP_APARECE': ['state{s=aparece} @self', 'sound{s=entity.wither.spawn;v=2;p=0.6} @PlayersInRadius{r=64}',
                              'particles{p=reverse_portal;amount=300;hS=3;vS=6;y=4;speed=0.2} @self', 'delay 24',

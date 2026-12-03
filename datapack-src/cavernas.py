@@ -264,7 +264,9 @@ def mythic_yaml():
         if jefe:
             out += ['  BossBar:', '    Enabled: true', f"    Title: '{nombre}'", '    Range: 48', f'    Color: {jefe}',
                     '    Style: SEGMENTED_10']
-        sk = [f'- model{{m={modelo};s={escala}}} @self ~onSpawn', f'- model{{m={modelo};s={escala}}} @self ~onLoad']
+        from mobs.tamanos import spawn_skills
+        initial = escala if tipo == 'VEX' else 1
+        sk = ['- '+x for x in spawn_skills(modelo,escala,tipo,initial)]
         if tinte:
             sk += [f'- tint{{c={tinte}}} @self ~onSpawn', f'- tint{{c={tinte}}} @self ~onLoad']
         sk += ['- state{s=attack} @self ~onAttack', '- skill{s=AST_MUERTE} @self ~onDeath',

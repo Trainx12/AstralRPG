@@ -14,6 +14,7 @@ class RestoredSizeTests(unittest.TestCase):
         exec(compile(source,'historical_tamanos','exec'),old)
         rows=tamanos.rows()+[(f'astral_esq_{k}',f'astral_esq_{k}',1,'SKELETON') for k in ('arquero','escudero','guardian','nigromante')]
         for mid,model,s,entity in rows:
+            if entity == 'ZOGLIN': entity = 'SPIDER'  # cambio posterior de base, mismo alto historico
             self.assertEqual(tamanos.scale(model,s,entity),old['scale'](model,s,entity),mid)
 
     def test_skeleton_spawn_and_load_use_restored_skill(self):
@@ -24,13 +25,14 @@ class RestoredSizeTests(unittest.TestCase):
             name='AST_ESQ_MODELO_'+kind
             for event in ('onSpawn','onLoad'):
                 self.assertIn(f'skill{{s={name}}} @self ~{event}',mob['Skills'])
-            expected=tamanos.scale('astral_esq_'+kind,1,'SKELETON')
+            expected=tamanos.preset('astral_esq_'+kind,1,'SKELETON')[0]
             self.assertTrue(any(f'minecraft:scale base set {expected}' in v for v in skills[name]['Skills']))
 
-    def test_cumbre_and_ancestral_model_and_attributes_equal(self):
+    def test_cumbre_and_ancestral_keep_their_requested_sizes(self):
         sk=yaml.safe_load(metaskills())
         def size(key):return [v for v in sk[key]['Skills'] if v.startswith('model{') or 'minecraft:scale' in v or 'minecraft:step_height' in v]
-        self.assertEqual(size('AST_MODEL_astral_yeti_cumbre'),size('AST_MODEL_astral_yeti_ancestral'))
+        for key,s in [('astral_yeti_cumbre',tamanos.SPECIAL['astral_yeti_cumbre'][1]),('astral_yeti_ancestral',2)]:
+            self.assertEqual(size('AST_MODEL_'+key),tamanos.preset_skills('astral_yeti',s,'RAVAGER'))
 
 
 if __name__=='__main__':unittest.main()
