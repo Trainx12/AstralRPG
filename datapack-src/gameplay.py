@@ -213,6 +213,7 @@ PVP_PCT = {'espada': 9.0, 'hacha': 11.0, 'lanza': 9.5, 'flecha': 7.5, 'hechizo':
 PVP_PASO = 1.15
 PVP_MIN, PVP_MAX = 0.4, 2.5
 PVP_TOPE = 25.0      # % maximo de la vida por golpe
+PVP_SURVIVAL = ('world', 'world_nether', 'world_the_end')   # 02/12: PvP abierto en el Survival
 
 
 def pvp():
@@ -224,7 +225,8 @@ def pvp():
     perfora = '    if {_causa} contains "magic":\n' + '\n'.join(
         f'        if scoreboard tags of victim contains "astral.spell.hit{i}":\n            set {{_pct}} to {{_pct}} * {factor}'
         for i, factor in enumerate(HECHIZO_PERFORA, 1))
-    arenas = ' or '.join(f'"{w}"' for w in arena_worlds())
+    # 02/12 (dueno): PvP tambien en el Survival, con el mismo dano en % que las arenas (si no, un arma Astral mata de un golpe).
+    arenas = ' or '.join(f'"{w}"' for w in (*arena_worlds(), *PVP_SURVIVAL))
     p = PVP_PCT
     return f'''# Arena PvP: stats propias contra jugadores (gameplay.py PVP_PCT). Corre al final, despues de la defensa.
 function astral_pvp_tier(a: player) :: number:
@@ -482,16 +484,67 @@ on uncancelled damage of living entity with priority monitor:
     apply drop shadow to {_e}
     set color of {_e} to rgb(0, 0, 0, 0)
     add "astral.dmgv" to scoreboard tags of {_e}
-    set {_t} to "%{_color}%&l-%{_dano}%%nl%&r&c❤ %{_v}% / %{_max}%"
+    set {_t} to "%{_color}%&l-%{_dano}%"
     set text of {_e} to colored {_t}
+
+    # Un solo cartel de vida por UUID; cada golpe renueva su vencimiento en memoria.
+    set {_id} to uuid of victim
+    set {_hp} to {-astral_hpd::%{_id}%}
+    if {_hp} is set:
+        if {_hp} is not valid:
+            delete {-astral_hpd::%{_id}%}
+            delete {-astral_hpd_marca::%{_id}%}
+            delete {_hp}
+    if {_vida} <= 0:
+        if {_hp} is set:
+            kill {_hp}
+        delete {-astral_hpd::%{_id}%}
+        delete {-astral_hpd_marca::%{_id}%}
+    else:
+        set {_pos} to location of victim
+        add 2.7 to y-coordinate of {_pos}
+        if {_hp} is not set:
+            spawn a text display at {_pos}
+            set {_hp} to last spawned entity
+            prevent {_hp} from persisting
+            set billboard of {_hp} to center
+            make {_hp} visible through walls
+            apply drop shadow to {_hp}
+            set color of {_hp} to rgb(0, 0, 0, 0)
+            add "astral.dmgv" to scoreboard tags of {_hp}
+            set {-astral_hpd::%{_id}%} to {_hp}
+        teleport {_hp} to {_pos}
+        set text of {_hp} to colored "&c❤ %{_v}% / %{_max}%"
+        # Secuencia global: no reutilizar una marca al morir o recrear un cartel.
+        add 1 to {-astral_hpd_seq}
+        set {_marca} to {-astral_hpd_seq}
+        set {-astral_hpd_marca::%{_id}%} to {_marca}
     wait 25 ticks
     kill {_e}
+    if {_marca} is set:
+        wait 5 ticks
+        if {-astral_hpd_marca::%{_id}%} is {_marca}:
+            if {_hp} is valid:
+                kill {_hp}
+            delete {-astral_hpd::%{_id}%}
+            delete {-astral_hpd_marca::%{_id}%}
+
+on death of living entity:
+    set {_id} to uuid of victim
+    set {_hp} to {-astral_hpd::%{_id}%}
+    if {_hp} is set:
+        if {_hp} is valid:
+            kill {_hp}
+    delete {-astral_hpd::%{_id}%}
+    delete {-astral_hpd_marca::%{_id}%}
 
 # Carteles viejos (tag astral.dmg, de antes del 30/11) que quedaron guardados en chunks sin cargar.
 on load:
     execute console command "minecraft:kill @e[type=minecraft:text_display,tag=astral.dmg]"
     # Los nuevos que quedaron sin borrar al recargar el script.
     execute console command "minecraft:kill @e[type=minecraft:text_display,tag=astral.dmgv]"
+    delete {-astral_hpd::*}
+    delete {-astral_hpd_marca::*}
 
 every 30 seconds:
     execute console command "minecraft:execute if entity @e[type=minecraft:text_display,tag=astral.dmg] run kill @e[type=minecraft:text_display,tag=astral.dmg]"
