@@ -1,0 +1,73 @@
+# Generado por mundos_cargados.py. Solo tickets auditados; no remove all.
+on load:
+    delete {-mundos.presencia::*}
+
+function mundos_entrada(p: player):
+    if name of world of {_p} is "lobby":
+        execute console command "execute in minecraft:lobby run forceload add 128 256 223 335"
+        set {-mundos.presencia::lobby} to true
+    if name of world of {_p} is "parkour_paradise3":
+        execute console command "execute in minecraft:parkour_paradise3 run forceload add -34 766"
+        set {-mundos.presencia::parkour_paradise3} to true
+    if name of world of {_p} is "parkour_spiral2":
+        execute console command "execute in minecraft:parkour_spiral2 run forceload add 0 -96"
+        set {-mundos.presencia::parkour_spiral2} to true
+    if name of world of {_p} is "arena":
+        execute console command "execute in minecraft:arena run forceload add 0 0"
+        set {-mundos.presencia::arena} to true
+
+on world change:
+    mundos_entrada(player)
+
+on join:
+    mundos_entrada(player)
+
+every 5 seconds:
+    set {_w} to world("lobby")
+    if {_w} is set:
+        set {_hay} to false
+        loop all players in {_w}:
+            set {_hay} to true
+            exit loop
+        if {-mundos.presencia::lobby} is not {_hay}:
+            set {-mundos.presencia::lobby} to {_hay}
+            if {_hay} is true:
+                execute console command "execute in minecraft:lobby run forceload add 128 256 223 335"
+            else:
+                execute console command "execute in minecraft:lobby run forceload remove 128 256 223 335"
+    set {_w} to world("parkour_paradise3")
+    if {_w} is set:
+        set {_hay} to false
+        loop all players in {_w}:
+            set {_hay} to true
+            exit loop
+        if {-mundos.presencia::parkour_paradise3} is not {_hay}:
+            set {-mundos.presencia::parkour_paradise3} to {_hay}
+            if {_hay} is true:
+                execute console command "execute in minecraft:parkour_paradise3 run forceload add -34 766"
+            else:
+                execute console command "execute in minecraft:parkour_paradise3 run forceload remove -34 766"
+    set {_w} to world("parkour_spiral2")
+    if {_w} is set:
+        set {_hay} to false
+        loop all players in {_w}:
+            set {_hay} to true
+            exit loop
+        if {-mundos.presencia::parkour_spiral2} is not {_hay}:
+            set {-mundos.presencia::parkour_spiral2} to {_hay}
+            if {_hay} is true:
+                execute console command "execute in minecraft:parkour_spiral2 run forceload add 0 -96"
+            else:
+                execute console command "execute in minecraft:parkour_spiral2 run forceload remove 0 -96"
+    set {_w} to world("arena")
+    if {_w} is set:
+        set {_hay} to false
+        loop all players in {_w}:
+            set {_hay} to true
+            exit loop
+        if {-mundos.presencia::arena} is not {_hay}:
+            set {-mundos.presencia::arena} to {_hay}
+            if {_hay} is true:
+                execute console command "execute in minecraft:arena run forceload add 0 0"
+            else:
+                execute console command "execute in minecraft:arena run forceload remove 0 0"

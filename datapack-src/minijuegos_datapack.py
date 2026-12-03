@@ -28,7 +28,7 @@ from mapas import NBT
 ROOT = Path(__file__).resolve().parent.parent
 DATA_FORMAT = [101, 1]          # Paper 26.1.2 (igual que build.py)
 MAPS = {
-    # console: marcador que corre los temporizadores; su chunk tiene que estar siempre cargado.
+    # console: marcador remoto; su chunk se mantiene cargado mientras hay jugadores.
     'parkour_paradise3': dict(source='parkour_paradise3.zip', prefix='pp3', console=(-34, 766)),
     'parkour_spiral2': dict(source='parkour_spiral2.zip', prefix='sp2', console=(0, -96)),
     # Batalla naval de 2 jugadores (TMA): todo en un mundo; sus 202 command blocks son los botones.
@@ -45,6 +45,41 @@ UUID = re.compile(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12
 
 def text(raw):
     return raw.decode('utf-8-sig', 'replace').replace('\r\n', '\n')
+
+
+def scheduled_wrapper(namespace, world, key, target):
+    """Sin mapa ocupado solo consulta jugadores una vez/s; no pierde la cadena schedule.
+
+    Al volver alguien corre la funcion original, que conserva su propio intervalo.
+    Solo los dos mapas de consola auditados: los otros adaptadores siguen iguales.
+    """
+    if world not in ('minecraft:parkour_paradise3', 'minecraft:parkour_spiral2'):
+        return f'execute in {world} run function {target}'
+    return '\n'.join([
+        f'execute in {world} unless entity @a[distance=0..,limit=1] run return run schedule function {namespace}:astral/s/{key} 20t replace',
+        f'execute in {world} run function {target}']) + '\n'
+
+
+def lifecycle_files():
+    """Solo adaptadores nuestros; no requiere ni redistribuye mapas/funciones de terceros."""
+    files = {}
+    for world, prefix, main_ticks in [('parkour_paradise3', 'pp3', (10, 2, 3, 4, 5)),
+                                      ('parkour_spiral2', 'sp2', (2, 10))]:
+        main = prefix + '_main'
+        targets = [f'{main}:tick_{t}' for t in main_ticks]
+        calls = [*targets, f'{prefix}_more_maps:load', f'{prefix}_time:load',
+                 *[f'{prefix}_time:tick_{t}' for t in (2, 5, 7, 20)],
+                 f'{prefix}_trainingmode:load', f'{prefix}_trainingmode:tick_10']
+        files[f'data/{main}/function/astral/start.mcfunction'] = '\n'.join([
+            f'scoreboard players set #arranco {prefix}_astral 1',
+            '# El ticket de la consola lo administra astral_mundos_cargados.sk por presencia.',
+            *['function ' + call for call in calls]])
+        for target in calls:
+            if ':tick_' not in target:
+                continue
+            key = re.sub(r'[^a-z0-9_]', '_', target)
+            files[f'data/{main}/function/astral/s/{key}.mcfunction'] = scheduled_wrapper(main, 'minecraft:' + world, key, target)
+    return files
 
 
 class Adapter:
@@ -287,7 +322,7 @@ class Adapter:
         self.files[f'data/{m}/function/astral/load.mcfunction'] = '\n'.join(load)
         start = [f'scoreboard players set #arranco {flag} 1']
         if self.console:
-            start.append(f'forceload add {self.console[0]} {self.console[1]}')
+            start.append('# El ticket de la consola lo administra astral_mundos_cargados.sk por presencia.')
         start += [f'function {f}' for f in loads]
         self.files[f'data/{m}/function/astral/start.mcfunction'] = '\n'.join(start)
         if self.world == 'parkour_paradise3':
@@ -310,7 +345,7 @@ class Adapter:
                 '# Solo reprograma tareas; schedule replace evita duplicarlas. No cambia el mapa.',
                 f'execute in {world} run function {m}:astral/start'])
         for key, target in self.schedules.items():
-            self.files[f'data/{m}/function/astral/s/{key}.mcfunction'] = f'execute in {world} run function {target}'
+            self.files[f'data/{m}/function/astral/s/{key}.mcfunction'] = scheduled_wrapper(m, world, key, target)
         salir = [f'tag @s remove {t}' for t in sorted(self.tags)]
         salir += [f'scoreboard players reset @s {self.obj(o)}' for o in sorted(self.objectives)]
         if self.teams:

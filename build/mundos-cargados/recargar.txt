@@ -1,0 +1,3 @@
+skript reload astral_mazmorras_copias
+skript reload astral_infinita
+skript reload astral_mundos_cargados

@@ -18,13 +18,15 @@ class LagParte2Tests(unittest.TestCase):
         self.assertNotIn('forceload', load)
         self.assertEqual(load.count('keep_inventory true'), 6)
 
-    def test_only_sanctuary_tickets_and_load_before_teleport(self):
+    def test_managed_tickets_and_load_before_teleport(self):
         script = mc.script()
         for dim in copias(WORLD):
             for action in ('add', 'remove'):
                 self.assertIn(f'execute in minecraft:{dim} run forceload {action} ' + ' '.join(map(str, BOUNDS)), script)
-        self.assertEqual(script.count('run forceload add'), 6)
-        self.assertEqual(script.count('run forceload remove'), 6)
+        from mundos_cargados import areas_mazmorras
+        count = sum(map(len, areas_mazmorras().values()))
+        self.assertEqual(script.count('run forceload add'), count)
+        self.assertEqual(script.count('run forceload remove'), count)
         entry = script[script.index('function maz_entrar'):script.index('command /mazentrar')]
         self.assertLess(entry.index('maz_carga({_d}, true)'), entry.index('wait 2 seconds'))
         self.assertLess(entry.index('wait 2 seconds'), entry.index('run minecraft:tp'))

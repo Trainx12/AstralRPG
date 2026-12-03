@@ -2,12 +2,45 @@
 # Variables {-...}: solo memoria. Usa party_miembros() de astral_mazmorras_copias.sk.
 
 on load:
+    delete {-inf.entrando::*}
+    delete {-inf.cargando::*}
     execute console command "scoreboard objectives add inf.tier dummy"
     execute console command "scoreboard objectives add inf.plus dummy"
     execute console command "scoreboard objectives add inf.min dummy"
     execute console command "scoreboard objectives add inf.seg dummy"
     execute console command "scoreboard objectives add inf.kills dummy"
     execute console command "scoreboard objectives add astral.infprev dummy"
+    wait 5 seconds
+    set {_w} to world("infinita")
+    if {_w} is set:
+        if {-inf.cargando::infinita} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita")
+    set {_w} to world("infinita_2")
+    if {_w} is set:
+        if {-inf.cargando::infinita_2} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita_2")
+    set {_w} to world("infinita_3")
+    if {_w} is set:
+        if {-inf.cargando::infinita_3} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita_3")
+    set {_w} to world("infinita_4")
+    if {_w} is set:
+        if {-inf.cargando::infinita_4} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita_4")
+    set {_w} to world("infinita_5")
+    if {_w} is set:
+        if {-inf.cargando::infinita_5} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita_5")
+    set {_w} to world("infinita_6")
+    if {_w} is set:
+        if {-inf.cargando::infinita_6} is not set:
+            if size of all players in {_w} is 0:
+                inf_limpiar("infinita_6")
 
 function inf_mundo(w: world) :: boolean:
     if name of {_w} is "infinita" or "infinita_2" or "infinita_3" or "infinita_4" or "infinita_5" or "infinita_6":
@@ -80,6 +113,8 @@ command /infelegir <player> <text> <number>:
                 inf_entrar(arg-1, {-inf.elige.tier::%uuid of arg-1%}, arg-3)
 
 function inf_entrar(p: player, tier: number, vel: number):
+    if {-inf.entrando::%uuid of {_p}%} is set:
+        stop
     if {_tier} is not set:
         set {_tier} to 1
     set {_w::1} to "infinita"
@@ -133,6 +168,25 @@ function inf_entrar(p: player, tier: number, vel: number):
         set {-inf.cd::%{_n}%} to 0
         delete {-inf.avisado::%{_n}%}
     set {_n} to {_w::%{_elegida}%}
+    if {-inf.cargando::%{_n}%} is set:
+        stop
+    set {-inf.cargando::%{_n}%} to true
+    loop {_grupo::*}:
+        set {-inf.entrando::%uuid of loop-value%} to true
+        set {_origen::%uuid of loop-value%} to world of loop-value
+    maz_carga({_n}, true)
+    wait 2 seconds
+    loop {_grupo::*}:
+        delete {-inf.entrando::%uuid of loop-value%}
+        if loop-value is not online:
+            set {_cancelar} to true
+        else if world of loop-value is not {_origen::%uuid of loop-value%}:
+            set {_cancelar} to true
+    if {_cancelar} is true:
+        delete {-inf.cargando::%{_n}%}
+        if inf_jugadores(world({_n})) is 0:
+            inf_limpiar({_n})
+        stop
     if {renmaz.activa::%{_n}%} is not true:
         loop {_grupo::*}:
             if renmaz_habilita(loop-value) is true:
@@ -152,10 +206,13 @@ function inf_entrar(p: player, tier: number, vel: number):
         send "&5[Mazmorra Infinita] &fSala %{_elegida}% - %inf_tier_real({_n})%. &7Para salir: /spawn" to loop-value
         if {renmaz.activa::%{_n}%} is true:
             send "&5Mazmorra renacida: &f%inf_tier_real({_n})%" to loop-value
+    delete {-inf.cargando::%{_n}%}
 
 every 1 second:
     loop {-inf.on::*}:
         set {_n} to loop-index
+        if {-inf.cargando::%{_n}%} is set:
+            continue
         set {_mundo} to world({_n})
         if {_mundo} is not set:
             delete {-inf.on::%{_n}%}
@@ -187,6 +244,7 @@ function inf_limpiar(n: text):
     delete {-inf.golems::%{_n}%}
     delete {-inf.cd::%{_n}%}
     delete {-inf.avisado::%{_n}%}
+    maz_carga({_n}, false)
 
 function inf_tick(n: text, w: world, pj: number):
     add 1 to {-inf.seg::%{_n}%}
