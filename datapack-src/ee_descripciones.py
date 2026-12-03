@@ -24,7 +24,8 @@ C = '❤'
 # en todos los mundos (los objetos que ya lo tienen no hacen nada). 24/11: Tunel choca con los taladros.
 # 25/11: Mineria Explosiva (rompe en area como los taladros), Cortador (saca armadura en PvP),
 # Bombardero (TNT) y Ghast (bolas de fuego).
-BANEADOS = ['tunnel', 'blast_mining', 'cutter', 'bomber', 'ghast']
+# 03/12: Leñador fuera de hachas y motosierras, incluidos los objetos existentes.
+BANEADOS = ['tunnel', 'blast_mining', 'cutter', 'bomber', 'ghast', 'treefeller']
 # Apagados solo en algunos mundos. 25/11: en las Minas Astrales Minero de Vetas rompia demasiado;
 # ahi lo reemplaza minas.sk (2 bloques de veta extra, ver am_vein).
 POR_MUNDO = {'astral_minas': ['veinminer']}

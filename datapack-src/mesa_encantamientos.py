@@ -328,7 +328,7 @@ def config():
         # Baneados por el dueno (24/11): Tunel choca con los taladros. 25/11: Mineria Explosiva, Cortador,
         # Bombardero y Ghast (misma lista que ee_descripciones.BANEADOS).
         'excluir': ['excellentenchants:tunnel', 'excellentenchants:blast_mining', 'excellentenchants:cutter',
-                    'excellentenchants:bomber', 'excellentenchants:ghast'],
+                    'excellentenchants:bomber', 'excellentenchants:ghast', 'excellentenchants:treefeller'],
         'excluir-contiene': EXCLUIR_CONTIENE,
         # Niveles que cuesta el nivel maximo de cada uno (si no esta, niveles-maximo).
         'costos': costos(),

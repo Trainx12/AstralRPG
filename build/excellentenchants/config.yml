@@ -59,24 +59,28 @@ Disabled:
     - cutter
     - bomber
     - ghast
+    - treefeller
     arenas_tft:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     astral_bosque:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     astral_minas:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     - veinminer
     battleship:
     - tunnel
@@ -84,468 +88,546 @@ Disabled:
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     bosque_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cavernas:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cavernas_cristal:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     colorescape:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     cumbre_hielo_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     dropper_facil:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     dropper_h4rs:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     exp_desierto:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     exp_hielo:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     exp_nieve:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     exp_santuario:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     forja_volcano_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     fosa:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     fosa_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     fosa_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     infinita_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     lobby:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     magmarun:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     mina_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     nave:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     nave_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     nave_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     oceano:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     overworld:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     parkour_paradise3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     parkour_spiral:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     parkour_spiral2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     portales_astrales:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     sala_dueno:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_azeroth_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_freemap9:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     santuario_interstellar:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     the_end:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     the_nether:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba_2:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba_3:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba_4:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba_5:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     tumba_6:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     vacio_estelar:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     world:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     world_nether:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
     world_the_end:
     - tunnel
     - blast_mining
     - cutter
     - bomber
     - ghast
+    - treefeller
 Anvil:
   # Prevents item from being enchanted using anvil if it already contains specific amount of custom enchantments.
   # [Default is 5]
