@@ -21,18 +21,20 @@ def lag_groups():
 
 def build_mounts(jdk, server):
     """Actualiza solo monturas sobre el JAR existente, sin integrar recursos de otras tareas."""
-    target=ROOT/'.local/lag-parte2-classes'
-    target.mkdir(parents=True,exist_ok=True)
+    import tempfile
+    target=Path(tempfile.mkdtemp(prefix='monturas-moverse-',dir=ROOT/'.local'))
     dest=ROOT/'build/runtime/AstralDecor.jar'
     jars=list((server/'libraries').rglob('*.jar')) + list((server/'versions').rglob('*.jar')) + [server/'plugins/bettermodel.jar',server/'plugins/mythicmobs.jar',dest]
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')), '-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-source','25','-target','25','-classpath',os.pathsep.join(map(str,jars)),
-        '-d',str(target),str(ROOT/'datapack-src/runtime/AstralMounts.java'),str(ROOT/'datapack-src/runtime/AstralEntityWorlds.java')],check=True)
+        '-d',str(target),str(ROOT/'datapack-src/runtime/AstralMounts.java')],check=True)
     with zipfile.ZipFile(dest) as z:
-        content={n:z.read(n) for n in z.namelist() if not n.startswith(('astral/AstralMounts','astral/AstralEntityWorlds'))}
+        content={n:z.read(n) for n in z.namelist() if not n.startswith('astral/AstralMounts')}
     import re
-    content['plugin.yml']=re.sub(rb'version: 1\.25\.[4567]',b'version: 1.25.7',content['plugin.yml'])
-    for p in [*(target/'astral').glob('AstralMounts*.class'),*(target/'astral').glob('AstralEntityWorlds*.class')]:
+    if not re.search(rb'(?m)^version: 1\.25\.[78]\r?$',content['plugin.yml']):
+        raise ValueError('La actualizacion de monturas necesita AstralDecor 1.25.7 (o 1.25.8 para regenerar)')
+    content['plugin.yml']=re.sub(rb'(?m)^version: 1\.25\.[78]',b'version: 1.25.8',content['plugin.yml'])
+    for p in (target/'astral').glob('AstralMounts*.class'):
         content[p.relative_to(target).as_posix()]=p.read_bytes()
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for name,body in sorted(content.items()):
@@ -67,7 +69,7 @@ def build(jdk,server):
         for p in sorted((target/'astral').glob('Astral*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(),(2026,11,10,0,0,0)),p.read_bytes())
         z.writestr(zipfile.ZipInfo('mesa.json',(2026,11,10,0,0,0)), (ROOT/'build/runtime/mesa.json').read_bytes())
-        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.7\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
+        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.8\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
         from mobs.tanda3c import NPC_MODELOS, MAQUINAS, MAZMORRAS
         models={mid:'astral_npc_'+name for mid,name in NPC_MODELOS.items()}
         skills={mid:'AST_NPC_'+name for mid,name in NPC_MODELOS.items()}

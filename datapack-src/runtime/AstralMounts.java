@@ -31,6 +31,90 @@ public final class AstralMounts implements Listener {
     private final Set<UUID> mounts=new HashSet<>();
     private final Map<UUID,TextDisplay> labels=new HashMap<>();
     private final Set<UUID> controlledFlying=new HashSet<>();
+    // BetterModel 3.6.0 antepone sus item_display al jinete. El cliente del caballo
+    // solo conduce si getFirstPassenger() es un Player; el servidor ve otra lista.
+    private final Map<Integer,Integer> nativeRiders=new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<Integer,net.minecraft.world.item.ItemStack> clientSaddles=new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<UUID,io.netty.channel.Channel> riderChannels=new HashMap<>();
+    private static final String RIDER_HANDLER="astral_native_mount_rider";
+    private void watchRider(Player p) {
+        var channel=((org.bukkit.craftbukkit.entity.CraftPlayer)p).getHandle().connection.connection.channel;
+        channel.eventLoop().execute(()->{
+            var pipeline=channel.pipeline();
+            if(!plugin.isEnabled() || !channel.isOpen() || pipeline.get(RIDER_HANDLER)!=null ||
+               pipeline.get("bettermodel_channel_handler")==null)return;
+            // Salida Netty recorre la lista al reves: corregir DESPUES de BetterModel.
+            pipeline.addBefore("bettermodel_channel_handler",RIDER_HANDLER,new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                @Override public void write(io.netty.channel.ChannelHandlerContext ctx,Object msg,io.netty.channel.ChannelPromise promise) throws Exception {
+                    super.write(ctx,orderedPassengers(msg),promise);
+                }
+            });
+        });
+        riderChannels.put(p.getUniqueId(),channel);
+    }
+    private Object orderedPassengers(Object msg) {
+        if(msg instanceof net.minecraft.network.protocol.game.ClientboundBundlePacket bundle) {
+            var packets=new ArrayList<net.minecraft.network.protocol.Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>>();
+            boolean changed=false;
+            for(var packet:bundle.subPackets()) {
+                var ordered=(net.minecraft.network.protocol.Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>)orderedPassengers(packet);
+                changed|=ordered!=packet;packets.add(ordered);
+            }
+            return changed?new net.minecraft.network.protocol.game.ClientboundBundlePacket(packets):msg;
+        }
+        // La cache de ocultacion por espectador puede seguir en equipment=true tras
+        // recrear el modelo. Restaurar SOLO la silla sin dibujo, tambien al entrar en rango.
+        if(msg instanceof net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket equipment) {
+            var saddle=clientSaddles.get(equipment.getEntity());if(saddle==null)return msg;
+            var slots=new ArrayList<com.mojang.datafixers.util.Pair<net.minecraft.world.entity.EquipmentSlot,net.minecraft.world.item.ItemStack>>();
+            boolean changed=false;
+            for(var pair:equipment.getSlots()) {
+                if(pair.getFirst()==net.minecraft.world.entity.EquipmentSlot.SADDLE && pair.getSecond().isEmpty()) {
+                    slots.add(com.mojang.datafixers.util.Pair.of(pair.getFirst(),saddle.copy()));changed=true;
+                } else slots.add(pair);
+            }
+            return changed?new net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket(equipment.getEntity(),slots):msg;
+        }
+        if(!(msg instanceof net.minecraft.network.protocol.game.ClientboundSetPassengersPacket packet))return msg;
+        Integer rider=nativeRiders.get(packet.getVehicle());if(rider==null)return msg;
+        int[] passengers=packet.getPassengers();
+        for(int i=1;i<passengers.length;i++)if(passengers[i]==rider) {
+            int[] ordered=passengers.clone();
+            System.arraycopy(passengers,0,ordered,1,i);ordered[0]=rider;
+            var buf=new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            try {
+                buf.writeVarInt(packet.getVehicle());buf.writeVarIntArray(ordered);
+                return net.minecraft.network.protocol.game.ClientboundSetPassengersPacket.STREAM_CODEC.decode(buf);
+            } finally {buf.release();}
+        }
+        return msg;
+    }
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
+    public void nativeMount(org.bukkit.event.entity.EntityMountEvent event) {
+        if(event.getMount() instanceof AbstractHorse horse && isMount(horse) && event.getEntity() instanceof Player p) {
+            nativeRiders.put(horse.getEntityId(),p.getEntityId());watchRider(p);
+        }
+    }
+    @EventHandler public void riderJoin(PlayerJoinEvent event) {
+        Bukkit.getScheduler().runTask(plugin,()->watchRider(event.getPlayer()));
+    }
+    @EventHandler public void riderQuit(PlayerQuitEvent event) {unwatchRider(event.getPlayer().getUniqueId());}
+    @EventHandler public void riderTracks(io.papermc.paper.event.player.PlayerTrackEntityEvent event) {
+        if(event.getEntity() instanceof AbstractHorse horse && isMount(horse)) {
+            watchRider(event.getPlayer());
+            Bukkit.getScheduler().runTask(plugin,()->{
+                if(horse.isValid() && event.getPlayer().isOnline()) {
+                    fixSaddle(horse);
+                    var saddle=horse.getInventory().getSaddle();
+                    if(saddle!=null && !saddle.getType().isAir())event.getPlayer().sendEquipmentChange(horse,EquipmentSlot.SADDLE,saddle);
+                }
+            });
+        }
+    }
+    private void unwatchRider(UUID id) {
+        var channel=riderChannels.remove(id);if(channel==null)return;
+        channel.eventLoop().execute(()->{if(channel.pipeline().get(RIDER_HANDLER)!=null)channel.pipeline().remove(RIDER_HANDLER);});
+    }
     // Circuito privado: no se concede a otros OP ni a grupos con wildcard.
     private boolean enabled(Player p) {return p!=null;}
     private Player owner(Entity e) {
@@ -63,9 +147,13 @@ public final class AstralMounts implements Listener {
     private void fixSaddle(AbstractHorse horse) {
         ItemStack saddle=horse.getInventory().getSaddle();
         if(saddle!=null && saddle.getType()==Material.SADDLE && !isHiddenSaddle(saddle))horse.getInventory().setSaddle(hiddenSaddle());
+        saddle=horse.getInventory().getSaddle();
+        if(saddle==null || saddle.getType().isAir())clientSaddles.remove(horse.getEntityId());
+        else clientSaddles.put(horse.getEntityId(),org.bukkit.craftbukkit.inventory.CraftItemStack.asNMSCopy(saddle));
     }
     /** Deja pasar el equipo (solo la silla sin dibujo) para que el cliente sepa que esta ensillado. */
     private void showEquipment(Entity e) {
+        if(e instanceof AbstractHorse horse)fixSaddle(horse);
         if(!Bukkit.getPluginManager().isPluginEnabled("BetterModel"))return;
         var registry=BetterModel.registryOrNull(e.getUniqueId());if(registry==null)return;
         boolean changed=false;
@@ -142,10 +230,11 @@ public final class AstralMounts implements Listener {
         text.setText(name);text.teleport(at);
     }
     @EventHandler public void unload(org.bukkit.event.world.EntitiesUnloadEvent event) {
-        for(Entity e:event.getEntities()) {mounts.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
+        for(Entity e:event.getEntities()) {nativeRiders.remove(e.getEntityId());mounts.remove(e.getUniqueId());controlledFlying.remove(e.getUniqueId());TextDisplay text=labels.remove(e.getUniqueId());if(text!=null)text.remove();}
     }
     @EventHandler public void disable(org.bukkit.event.server.PluginDisableEvent event) {
-        if(event.getPlugin()==plugin) {labels.values().forEach(Entity::remove);labels.clear();}
+        if(event.getPlugin()==plugin) {labels.values().forEach(Entity::remove);labels.clear();
+            for(UUID id:List.copyOf(riderChannels.keySet()))unwatchRider(id);nativeRiders.clear();clientSaddles.clear();}
     }
     private final NamespacedKey naturalKey=new NamespacedKey("astral","mount_natural");
     private final NamespacedKey lastNearKey=new NamespacedKey("astral","mount_last_near");
@@ -440,6 +529,13 @@ public final class AstralMounts implements Listener {
         int now=Bukkit.getCurrentTick();
         if(now%600==0)cleanupAbandoned(System.currentTimeMillis());
         if(now%10==0)follow();
+        if(now%20==0) {
+            for(Player p:Bukkit.getOnlinePlayers())watchRider(p);
+            Set<Integer> alive=new HashSet<>();
+            for(UUID id:horses) {Entity e=Bukkit.getEntity(id);if(e!=null && e.isValid())alive.add(e.getEntityId());}
+            nativeRiders.keySet().retainAll(alive);
+            clientSaddles.keySet().retainAll(alive);
+        }
         for(UUID id:List.copyOf(labels.keySet())) {Entity e=Bukkit.getEntity(id);if(e!=null && e.isValid())label(e);else {TextDisplay text=labels.remove(id);if(text!=null)text.remove();}}
         horses.removeIf(id->{
             Entity e=Bukkit.getEntity(id);if(!(e instanceof AbstractHorse h) || !h.isValid())return true;

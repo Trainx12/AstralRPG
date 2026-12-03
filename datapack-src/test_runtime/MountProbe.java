@@ -18,6 +18,7 @@ import com.mojang.authlib.GameProfile;
 public class MountProbe extends JavaPlugin implements Listener {
     Player player; World expectedWorld; Location origin; int failures; boolean cancel; int charges,refunds;
     final List<Packet<?>> packets=new ArrayList<>();
+    final Map<UUID,io.netty.channel.embedded.EmbeddedChannel> channels=new HashMap<>();
     void check(boolean ok,String msg){if(!ok)failures++;getLogger().info("MOUNT "+(ok?"PASS ":"FAIL ")+msg);}
     Player fake(World w) throws Exception {return fake(w,"Mount"+UUID.randomUUID().toString().substring(0,8));}
     Player fake(World w,String name) throws Exception {
@@ -27,6 +28,7 @@ public class MountProbe extends JavaPlugin implements Listener {
         var fake=new ServerPlayer(server,world,profile,ClientInformation.createDefault());
         var connection=new Connection(PacketFlow.SERVERBOUND);
         connection.channel=new io.netty.channel.embedded.EmbeddedChannel();
+        channels.put(profile.id(),(io.netty.channel.embedded.EmbeddedChannel)connection.channel);
         connection.channel.pipeline().addLast("packet_handler",connection);
         connection.address=new java.net.InetSocketAddress("127.0.0.1",0);
         fake.connection=new ServerGamePacketListenerImpl(server,connection,fake,CommonListenerCookie.createInitial(profile,false)) {
@@ -61,20 +63,39 @@ public class MountProbe extends JavaPlugin implements Listener {
     }
     /** Pasa el paquete de equipo por el filtro real de BetterModel: el cliente tiene que recibir la silla. */
     kr.toxicity.model.api.nms.PlayerChannelHandler bmHandler;
+    void viewerPackets(org.bukkit.entity.AbstractHorse horse,Player viewer,String id) {
+        var nms=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
+        var channel=channels.get(viewer.getUniqueId());while(channel.readOutbound()!=null){}
+        channel.writeOutbound(new ClientboundSetPassengersPacket(nms));
+        var passengers=(ClientboundSetPassengersPacket)channel.readOutbound();
+        check(passengers.getPassengers()[0]==player.getEntityId(),id+" espectador recibe jinete primero");
+        var emptySaddle=new ClientboundSetEquipmentPacket(nms.getId(),List.of(com.mojang.datafixers.util.Pair.of(
+            net.minecraft.world.entity.EquipmentSlot.SADDLE,net.minecraft.world.item.ItemStack.EMPTY)));
+        channel.writeOutbound(new ClientboundBundlePacket(List.of(emptySaddle)));
+        var bundle=(ClientboundBundlePacket)channel.readOutbound();
+        var saddle=(ClientboundSetEquipmentPacket)bundle.subPackets().iterator().next();
+        check(!saddle.getSlots().getFirst().getSecond().isEmpty(),id+" espectador recibe silla restaurada incluso en bundle");
+        var data=nms.getEntityData().getNonDefaultValues();
+        channel.writeOutbound(new ClientboundSetEntityDataPacket(nms.getId(),data));
+        var received=(ClientboundSetEntityDataPacket)channel.readOutbound();
+        check(received.packedItems().stream().filter(v->v.id()!=0).toList().equals(data.stream().filter(v->v.id()!=0).toList()),id+" datos de doma/IA preservados");
+        var attributes=new ClientboundUpdateAttributesPacket(nms.getId(),nms.getAttributes().getSyncableAttributes());
+        channel.writeOutbound(attributes);
+        check(channel.readOutbound()==attributes,id+" atributos de velocidad/salto preservados");
+    }
     void clientSaddle(org.bukkit.entity.AbstractHorse horse,String id) {
         try {
             var registry=kr.toxicity.model.api.BetterModel.registryOrNull(horse.getUniqueId());
             check(registry!=null && registry.trackers().stream().noneMatch(t->t.hideOption().equipment()),id+" BetterModel no oculta el equipo");
             var bmPlayer=kr.toxicity.model.api.BetterModel.platform().adapter().player(player.getUniqueId());
             if(bmHandler==null)bmHandler=kr.toxicity.model.api.BetterModel.player(player.getUniqueId()).orElseGet(()->kr.toxicity.model.api.BetterModel.nms().inject(bmPlayer));
-            var handler=bmHandler;
             // El jugador falso no siempre queda registrado como espectador del modelo; si lo esta, su cache tambien.
-            if(registry.isSpawned(player.getUniqueId()))check(!registry.hideOption(player.getUniqueId()).equipment(),id+" cache del jugador muestra el equipo");
+            if(registry.isSpawned(player.getUniqueId()))getLogger().info("MOUNT WIRE "+id+" cache equipment="+registry.hideOption(player.getUniqueId()).equipment());
             var nms=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
             var packet=new ClientboundSetEquipmentPacket(nms.getId(),List.of(com.mojang.datafixers.util.Pair.of(
                 net.minecraft.world.entity.EquipmentSlot.SADDLE,nms.getItemBySlot(net.minecraft.world.entity.EquipmentSlot.SADDLE).copy())));
-            var m=handler.getClass().getDeclaredMethod("handle",Packet.class);m.setAccessible(true);
-            Object out=m.invoke(handler,packet);
+            var channel=channels.get(player.getUniqueId());while(channel.readOutbound()!=null){}
+            channel.writeOutbound(packet);Object out=channel.readOutbound();
             boolean saddled=out instanceof ClientboundSetEquipmentPacket eq && eq.getSlots().stream().anyMatch(pair->
                 pair.getFirst()==net.minecraft.world.entity.EquipmentSlot.SADDLE && !pair.getSecond().isEmpty());
             check(saddled,id+" el cliente recibe la silla (puede conducir)");
@@ -86,7 +107,78 @@ public class MountProbe extends JavaPlugin implements Listener {
     public boolean onCommand(org.bukkit.command.CommandSender sender,org.bukkit.command.Command command,String label,String[] args) {
       try {
         if(player==null){player=fake(Bukkit.getWorlds().getFirst());player.setGameMode(GameMode.SURVIVAL);}
-        if(args[0].equals("mounts")) {
+        if(args[0].equals("wire")) {
+          Bukkit.getPluginManager().callEvent(new PlayerJoinEvent(player,(String)null));
+          String[] ids={"astral_grillo","astral_chocobo","astral_escarabajo","astral_lagarto"};
+          for(int i=0;i<ids.length;i++) {final String id=ids[i];
+            later(1+i*22,()->{
+              var horse=(org.bukkit.entity.AbstractHorse)spawn(id,player.getLocation().clone().add(1,0,0));
+              later(5,()->{
+                var bmPlayer=kr.toxicity.model.api.BetterModel.platform().adapter().player(player.getUniqueId());
+                bmHandler=kr.toxicity.model.api.BetterModel.player(player.getUniqueId()).orElseThrow();
+                var registry=kr.toxicity.model.api.BetterModel.registryOrNull(horse.getUniqueId());
+                registry.spawn(bmPlayer);
+                player.getInventory().setItemInMainHand(new org.bukkit.inventory.ItemStack(Material.SADDLE));interact(horse);
+                later(1,()->{
+                  player.getInventory().setItemInMainHand(new org.bukkit.inventory.ItemStack(Material.AIR));interact(horse);
+                  later(2,()->{
+                    check(registry.isSpawned(player.getUniqueId()),id+" wire modelo visible para el espectador");
+                    var channel=channels.get(player.getUniqueId());
+                    while(channel.readOutbound()!=null){}
+                    var nms=((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle();
+                    // Paquete real pasa por write(), no por invocacion aislada de handle().
+                    channel.writeOutbound(new ClientboundSetPassengersPacket(nms));
+                    var packet=(ClientboundSetPassengersPacket)channel.readOutbound();
+                    getLogger().info("MOUNT WIRE "+id+" horse="+horse.getEntityId()+" rider="+player.getEntityId()+" passengers="+Arrays.toString(packet.getPassengers())+" pipeline="+channel.pipeline().names());
+                    check(packet.getPassengers().length>1,id+" wire conserva displays 3D");
+                    check(packet.getPassengers()[0]==player.getEntityId(),id+" wire jinete es primer pasajero (control nativo cliente)");
+                    channel.writeOutbound(new ClientboundBundlePacket(List.of(new ClientboundSetPassengersPacket(nms))));
+                    var bundle=(ClientboundBundlePacket)channel.readOutbound();
+                    var bundled=(ClientboundSetPassengersPacket)bundle.subPackets().iterator().next();
+                    check(bundled.getPassengers()[0]==player.getEntityId(),id+" wire bundle conserva control");
+                    clientSaddle(horse,id);
+                    player.leaveVehicle();horse.remove();
+                  });
+                });
+              });
+            });
+          }
+        } else if(args[0].equals("viewers")) {
+          Player observer=fake(player.getWorld());
+          Bukkit.getPluginManager().callEvent(new PlayerJoinEvent(observer,(String)null));
+          // En esta fase el jinete puede venir de otra fase o de una ejecucion nueva.
+          Bukkit.getPluginManager().callEvent(new PlayerJoinEvent(player,(String)null));
+          var horse=(org.bukkit.entity.AbstractHorse)spawn("astral_grillo",player.getLocation().clone().add(1,0,0));
+          later(5,()->{
+            player.getInventory().setItemInMainHand(new org.bukkit.inventory.ItemStack(Material.SADDLE));interact(horse);
+            later(1,()->{
+              player.getInventory().setItemInMainHand(new org.bukkit.inventory.ItemStack(Material.AIR));interact(horse);
+              var r=kr.toxicity.model.api.BetterModel.registryOrNull(horse.getUniqueId());
+              r.spawn(kr.toxicity.model.api.BetterModel.platform().adapter().player(observer.getUniqueId()));
+              later(3,()->{
+                check(r.isSpawned(observer.getUniqueId()),"nuevo espectador tiene modelo real");
+                viewerPackets(horse,observer,"nuevo espectador");
+                r.refresh();
+                later(3,()->{
+                  viewerPackets(horse,observer,"modelo refrescado");
+                  var channel=channels.get(observer.getUniqueId());
+                  var unrelated=new ClientboundSetEquipmentPacket(Integer.MAX_VALUE,List.of(com.mojang.datafixers.util.Pair.of(
+                      net.minecraft.world.entity.EquipmentSlot.SADDLE,net.minecraft.world.item.ItemStack.EMPTY)));
+                  channel.writeOutbound(unrelated);check(channel.readOutbound()==unrelated,"equipo ajeno no se modifica");
+                  player.leaveVehicle();
+                  channel.writeOutbound(new ClientboundSetPassengersPacket(((org.bukkit.craftbukkit.entity.CraftAbstractHorse)horse).getHandle()));
+                  var dismount=(ClientboundSetPassengersPacket)channel.readOutbound();
+                  check(Arrays.stream(dismount.getPassengers()).noneMatch(v->v==player.getEntityId()) && dismount.getPassengers().length>0,"desmontar conserva displays y retira jugador");
+                  horse.remove();
+                  Bukkit.getPluginManager().callEvent(new PlayerQuitEvent(observer,(String)null));
+                  channel.runPendingTasks(); // la salida se limpia en el event loop, como la conexion real
+                  check(channel.pipeline().get("astral_native_mount_rider")==null,"salir retira handler");
+                  ((org.bukkit.craftbukkit.entity.CraftPlayer)observer).getHandle().connection.disconnect(net.minecraft.network.chat.Component.literal("fin"));
+                });
+              });
+            });
+          });
+        } else if(args[0].equals("mounts")) {
           String[] ids={"astral_grillo","astral_chocobo","astral_escarabajo","astral_lagarto"};
           for(int i=0;i<ids.length;i++) {final String id=ids[i];
             later(1+i*15,()->{

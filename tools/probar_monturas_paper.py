@@ -1,4 +1,4 @@
-"""Paper local con MythicMobs/BetterModel: control nativo, hostiles y nado. Sin cliente visual."""
+"""Paper local: captura saliente Netty con BetterModel, control nativo y regresiones. Sin cliente visual."""
 import argparse
 import os
 from pathlib import Path
@@ -10,7 +10,7 @@ import zipfile
 ROOT=Path(__file__).resolve().parents[1]
 
 
-def run(java,base,runtime):
+def run(java,base,runtime,steps=None):
     import sys
     sys.path.insert(0,str(ROOT/'datapack-src'))
     from terceros import privado
@@ -29,7 +29,7 @@ def run(java,base,runtime):
     plugins=server/'plugins';plugins.mkdir(exist_ok=True)
     for name in ('bettermodel','mythicmobs','nightcore','excellentenchants','packetevents'):
         shutil.copy2(base/'plugins'/f'{name}.jar',plugins/f'{name}.jar')
-    shutil.copy2(ROOT/'.local/balance-probe/paper/plugins/skript.jar',plugins/'skript.jar')
+    shutil.copy2(base/'plugins/skript.jar',plugins/'skript.jar')
     shutil.copy2(runtime,plugins/'AstralDecor.jar')
     scripts=plugins/'Skript/scripts';scripts.mkdir(parents=True,exist_ok=True)
     shutil.copy2(ROOT/'build/gameplay/astral_gameplay.sk',scripts/'astral_gameplay.sk')
@@ -59,7 +59,7 @@ def run(java,base,runtime):
                 if p.poll() is not None:raise RuntimeError('Paper termino: '+str(log))
                 time.sleep(1)
             else:raise TimeoutError('Paper no arranco')
-            for step in ('mounts','clicks','legacy','flying','eggs','lobby','saddle','hostiles','swim','ice','statues','modes','follow','followall','persist','result'):
+            for step in (steps or ('wire','viewers','mounts','clicks','legacy','flying','eggs','lobby','saddle','hostiles','swim','ice','statues','modes','follow','followall','persist'))+('result',):
                 cmd('mountprobe '+step)
                 marker='MOUNT RESULT failures=' if step=='result' else f'MOUNT STEP {step} DONE'
                 for _ in range(120):
@@ -78,5 +78,6 @@ def run(java,base,runtime):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('--java',required=True,type=Path);p.add_argument('--base',required=True,type=Path)
-    p.add_argument('--runtime',type=Path,default=ROOT/'build/monturas/AstralDecor.jar')
-    a=p.parse_args();run(a.java.resolve(),a.base.resolve(),a.runtime.resolve())
+    p.add_argument('--runtime',type=Path,default=ROOT/'build/runtime/AstralDecor.jar')
+    p.add_argument('--steps',nargs='+',help='Fases puntuales; siempre verifica result al final')
+    a=p.parse_args();run(a.java.resolve(),a.base.resolve(),a.runtime.resolve(),tuple(a.steps) if a.steps else None)
