@@ -20,7 +20,7 @@ astral_cumbre_control_sala1:
   - skill{s=CUMBRE_SALA1_OLA3} @self ~onTimer:20 ?hastag{tag=cumbre.ola2} ?!hastag{tag=cumbre.ola3} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
   - skill{s=CUMBRE_SALA1_OLA4} @self ~onTimer:20 ?hastag{tag=cumbre.ola3} ?!hastag{tag=cumbre.ola4} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
   - skill{s=CUMBRE_SALA1_LIMPIA} @self ~onTimer:20 ?hastag{tag=cumbre.ola4} ?!hastag{tag=cumbre.fin} ?!hastag{tag=cumbre.espera} ?!hastag{tag=cumbre.sala1.busy} ?!hastag{tag=cumbre.sala1.pedida}
-  - skill{s=CUMBRE_SALA1_RESET} @self ~onTimer:200 ?hastag{tag=cumbre.on} ?!playerwithin{d=58}
+  - skill{s=CUMBRE_SALA1_RESET} @self ~onTimer:200 ?hastag{tag=cumbre.on} ?!playerwithin{d=58} ?!hastag{tag=cumbre.fin}
 astral_cumbre_control_sala2:
   Type: ARMOR_STAND
   Display: Control Trono del Yeti
@@ -171,7 +171,7 @@ astral_cumbre_yeti:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_yeti} @self ~onTimer:240
   - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=TANDA2_cumbre_AST_FASE_astral_yeti_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}

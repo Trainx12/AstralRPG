@@ -24,7 +24,9 @@ class SpamLogTests(unittest.TestCase):
                     self.assertTrue(any(suffix in s and '~onTimer:' in s for s in skills))
                 selector=f'@e[type=armor_stand,name={json.dumps("Control "+r["name"],ensure_ascii=False)},tag={d["key"]}.on]'
                 from instancias import copias
-                expected += [f'execute in minecraft:{w} as {selector} at @s run function astral:{path(d,r)}/tick' for w in copias(d['world'])]
+                expected.append(f'execute as {selector} at @s run function astral:{path(d,r)}/tick_copias')
+                calls=files[root+path(d,r)+'/tick_copias.mcfunction'].splitlines()
+                self.assertEqual(calls,[f'function astral:{path(d,r)}/tick']*(1 if d['key']=='forja' else len(copias(d['world']))))
         self.assertEqual(lines,expected)
         self.assertEqual(len(lines),len(set(lines)))
 

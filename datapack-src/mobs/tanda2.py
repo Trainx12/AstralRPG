@@ -155,6 +155,11 @@ def transform(text,d,kind):
                 if f'{S}_RESET}}' in line and reach:
                     # Nunca reiniciar con el jugador adentro del borde (esquinas y piso incluidos).
                     line=re.sub(r'playerwithin\{d=(\d+)\}',lambda m:f'playerwithin{{d={max(int(m.group(1)),reach)}}}',line)
+                if f'{S}_RESET}}' in line and key=='cumbre' and not room.get('boss_room'):
+                    # 02/12 (Kamikes): la plaza limpia conserva .on/.fin. Peleando con el Yeti quedaban a mas de 58
+                    # bloques, el RESET la volvia a armar (.ready) y al caminar hacia atras arrancaban las oleadas
+                    # otra vez. Limpia no se reinicia; la proxima entrada la arma `tanda2/cumbre/fresh`.
+                    line+=f' ?!hastag{{tag={key}.fin}}'
                 line=re.sub(r'\?mobsinradius\{[^}]+\}',f'?!hastag{{tag={busy}}}',line)
                 # Oleada pedida y todavia sin armar (bug 24/11: la 1 salia junto con la 2 y la sala
                 # se daba por limpia en el mismo instante en que arrancaba la 3).
@@ -212,6 +217,9 @@ def transform(text,d,kind):
             if key=='cumbre' and not room.get('boss_room'):
                 limpia=data[S+'_LIMPIA']['Skills']
                 limpia[:]=[s for s in limpia if not s.startswith('removetag{')]
+                # 02/12 (Kamikes): el paso al Yeti llevaba solo a los que estaban a 42 bloques del control; el que
+                # quedaba atras en la plaza grande se quedaba solo. La copia es de la party: va todo el mundo.
+                limpia[:]=[re.sub(r'@PlayersInRadius\{r=\d+\}','@PlayersInWorld',s) for s in limpia]
                 limpia.append('command{c="execute at <caster.uuid> run tag @e[type=armor_stand,name=\'Control Trono del Yeti\',distance=..200] add cumbre.unlocked"} @self')
             if room.get('boss_room'):
                 data[S+'_LIMPIA']['Conditions']=[f'hastag{{tag={key}.jefe.derrotado}} true',f'hastag{{tag={key}.fin}} false']
@@ -473,7 +481,19 @@ def generate(files):
                        'execute if score #st ad.i matches 0 run scoreboard players set @s ad.ped 0',
                        f'execute if score @s ad.ped matches {umbral}.. run tag @s remove {pedida}',
                        f'execute if score @s ad.ped matches {umbral}.. run scoreboard players set @s ad.ped 0']
-            fn(p+'/tick',[f'execute unless entity @s[tag={key}.on] run return 0', rescue, *stale,
+            # 02/12 (Kamikes): los golems de hielo/roca son ZOMBIE de MythicMobs y en dificil pueden llamar
+            # refuerzos (zombis sin etiqueta). No contaban, y la sala pasaba al jefe con 1-2 vivos. Ahora se suman.
+            adopt=[]
+            if not r.get('boss_room'):
+                boss_t=tag(d,d['rooms'][-1])
+                # Los refuerzos son ZOMBIE comunes. BukkitValues descarta entidades de plugins
+                # (MythicMobs/duenos); persistencia descarta mobs guardados del mapa. Las marcas
+                # explicitas protegen tambien aliados durante spawn, antes de recibir sus datos.
+                adopt=[f'execute unless entity @s[tag={key}.fin] as @e[type=minecraft:zombie,tag=!ad.vanilla,tag=!{t},'
+                       f'tag=!{boss_t},tag=!astral.pet,tag=!astral.invocacion,tag=!astral.dueno,'
+                       f'tag=!astral.mount_mode,tag=!santuario.adds,nbt=!{{BukkitValues:{{}}}},'
+                       f'nbt=!{{PersistenceRequired:1b}},nbt=!{{Invulnerable:1b}},distance=..{r["r"]}] run tag @s add {t}']
+            fn(p+'/tick',[f'execute unless entity @s[tag={key}.on] run return 0', rescue, *adopt, *stale,
                           'scoreboard players add @s ad.clock 20',
                           *[f'execute if score @s ad.clock matches {20 if key=="forja" else OLEADA_INTERVALO}.. run function astral:{p}/pop']*(1 if key=='forja' else OLEADA_TANDA_CUMBRE if key=='cumbre' else OLEADA_TANDA),
                           f'execute if score @s ad.clock matches {20 if key=="forja" else OLEADA_INTERVALO}.. run scoreboard players set @s ad.clock 0',

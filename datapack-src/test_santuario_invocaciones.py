@@ -109,6 +109,17 @@ class SantuarioInvocacionesTests(unittest.TestCase):
                 # La R2 cambia el disparador comun de embestida; todo lo demas permanece.
                 def without_dash(text):
                     data=yaml.safe_load(text)
+                    # Cumbre 02/12: normalizar solamente los dos cambios autorizados
+                    # desde aquella base. Las demas skills siguen comparandose completas.
+                    if dungeon['key']=='cumbre':
+                        control=data.get('astral_cumbre_control_sala1',{})
+                        control['Skills']=[s+' ?!hastag{tag=cumbre.fin}'
+                                           if 's=CUMBRE_SALA1_RESET}' in s and '?!hastag{tag=cumbre.fin}' not in s else s
+                                           for s in control.get('Skills',[])]
+                        limpia=data.get('CUMBRE_SALA1_LIMPIA')
+                        if limpia:
+                            limpia['Skills']=[s.replace('@PlayersInRadius{r=42}','@PlayersInWorld')
+                                              for s in limpia['Skills']]
                     for value in data.values():
                         if isinstance(value,dict) and 'Skills' in value:
                             value['Skills']=[s for s in value['Skills'] if 'AST_JEFE_DASH_' not in s]

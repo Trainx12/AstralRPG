@@ -33,10 +33,10 @@ CUMBRE_SALA1_OLA4:
 CUMBRE_SALA1_LIMPIA:
   Skills:
   - addtag{tag=cumbre.fin} @self
-  - 'message{m="&a&lSala limpia! &7En 5 segundos pasan a: &fTrono del Yeti"} @PlayersInRadius{r=42}'
-  - sound{s=ui.toast.challenge_complete} @PlayersInRadius{r=42}
+  - 'message{m="&a&lSala limpia! &7En 5 segundos pasan a: &fTrono del Yeti"} @PlayersInWorld'
+  - sound{s=ui.toast.challenge_complete} @PlayersInWorld
   - delay 100
-  - skill{s=CUMBRE_IR_SALA2} @PlayersInRadius{r=42}
+  - skill{s=CUMBRE_IR_SALA2} @PlayersInWorld
   - delay 20
   - command{c="execute at <caster.uuid> run tag @e[type=armor_stand,name='Control Trono del Yeti',distance=..200] add cumbre.unlocked"} @self
 CUMBRE_IR_SALA2:

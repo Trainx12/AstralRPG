@@ -431,6 +431,24 @@ Las interferencias y pequenos desplazamientos en el mapa se miden en la entrega;
 falta validar colisiones e IA en Paper antes de habilitar Cumbre al publico.
 
 Instalacion exacta y comandos de reemplazo de controladores: `build/deploy/tanda2.md`.
+
+Arreglo 02/12/2026 (Cumbre, reporte de Kamikes): (1) la plaza limpia ya no se reinicia mientras pelean con
+el Yeti (`?!hastag{tag=cumbre.fin}` en su RESET); antes, a mas de 58 bloques volvia a armarse y al caminar
+hacia atras arrancaban las oleadas de nuevo. (2) El paso al Yeti lleva a todos los jugadores de la copia
+(`@PlayersInWorld`), no solo a los que estaban a 42 bloques. (3) Los golems (ZOMBIE de MythicMobs) podian
+llamar refuerzos de dificil sin etiqueta de sala: la sala pasaba con 1-2 vivos. `mob/roll` les saca los
+refuerzos y el tick de cada sala de oleadas suma a la sala zombis comunes sin marcas de mascota/invocacion/dueno, datos Bukkit de plugins, persistencia ni invulnerabilidad dentro de su radio. Se excluyen las otras variantes de zombi y la sala del jefe; reset/cleanup elimina los adoptados por su etiqueta de sala.
+No hacen falta barreras en el mapa.
+Regenerar con `python build.py`, `python mobs/mazmorra.py` y `python deploy_cumbre.py`
+desde `datapack-src/`. El ultimo produce
+`build/cumbre-02-12/zzzzzzz-AstralRPG-Cumbre.zip`: instalar en `world/datapacks/`
+despues de todos los otros complementos (incluido RenacerMazmorras). Contiene solo `mob/roll`
+y los nueve ticks de salas de oleadas, sin ticks de jefe; evita que BalanceMobs,
+Encuentros o RenacerMazmorras pisen el arreglo. Conservar esos complementos anteriores.
+Subir tambien `build/AstralRPG-Items.zip` al mismo destino y ambos `cumbre.yml` a las carpetas
+`plugins/MythicMobs/mobs/` y `plugins/MythicMobs/skills/`; `mm reload` para MythicMobs.
+El datapack requiere apagado y reinicio autorizado (o el reinicio diario); no ejecutar `/reload`
+general ni reemplazar mundos. Despliegue y combate remoto pendientes de verificar.
 Los `comandos.txt` de esta tanda actualizan mundos existentes: no crear ni subir mundos.
 Vista previa obligatoria antes de instalar: `build/previews/tamanos-jefes.png`.
 Las pruebas locales interpretan la cola generada; faltan combate y consola reales de Paper.

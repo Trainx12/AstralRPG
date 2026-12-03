@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import unittest
 import yaml
+import zipfile
 from mobs.mazmorra import MINA, mob_yml, skill_yml, commands
 from mobs.mazmorras_data import catalog
 from mobs.tanda2 import generate, path, tag, expanded, WAVES
@@ -41,6 +42,26 @@ class VM:
             if self.line(line): break
     def line(self,line):
         if not line or line.startswith('#'): return False
+        m=re.fullmatch(r'execute store success score (\S+) (\S+) run (summon .+)',line)
+        if m:
+            self.line(m[3]); self.scores[m[1],m[2]]=1
+            return False
+        m=re.fullmatch(r'execute unless entity @s\[tag=([^]]+)\] as @e\[(.+)\] run tag @s add (\S+)',line)
+        if m:
+            if m[1] not in self.tags:
+                excluded=re.findall(r'tag=!([^,]+)',m[2])
+                radius=float(re.search(r'distance=\.\.([\d.]+)',m[2])[1])
+                for e in self.alive:
+                    if (e['type']=='ZOMBIE' and not set(excluded).intersection(e['tags'])
+                            and not any(e.get(k) for k in ('BukkitValues','PersistenceRequired','Invulnerable'))
+                            and e.get('distance',0)<=radius):
+                        e['tags'].append(m[3])
+            return False
+        # La VM no modela posiciones. Forja ya no tiene fallback lejano: representar
+        # un punto valido, igual que el guard de piso de las otras mazmorras.
+        m=re.fullmatch(r'execute positioned [-\d.]+ [-\d.]+ [-\d.]+ if entity @a\[distance=8\.\.18,.*run return run function astral:(\S+)',line)
+        if m:
+            self.function(m[1]); return True
         # Cumbre (28/11): primer intento cerca de un jugador. La VM no tiene posiciones: sigue al punto de siempre.
         if re.fullmatch(r'execute positioned [-\d.]+ [-\d.]+ [-\d.]+ if entity @a\[distance=.*run return run function astral:\S+',line):
             return False
@@ -116,7 +137,7 @@ class OleadasTests(unittest.TestCase):
 
     def test_quantities_caps_arrivals_queue_and_reset_from_commands(self):
         for d in self.ds:
-            cap=9 if d['key']=='forja' else 11 if d['key']=='cumbre' else 6
+            cap=12 if d['key']=='forja' else 11 if d['key']=='cumbre' else 6
             for r in d['rooms'][:-1]:
                 p=path(d,r); t=tag(d,r)
                 for n,wave in enumerate(r['oleadas'],1):
@@ -124,7 +145,7 @@ class OleadasTests(unittest.TestCase):
                         with self.subTest(d=d['key'],r=r['id'],n=n,players=players):
                             vm=VM(self.files,players); vm.tags.add(d['key']+'.on'); vm.function(p+f'/wave{n}')
                             arrival=[e for e in vm.alive if t+'.arrival' in e['tags']]
-                            self.assertEqual(len(arrival),4 if n==1 else 0)
+                            self.assertEqual(len(arrival),4 if n==1 and d['key']!='forja' else 0)
                             expected=Counter(expanded(wave,players))
                             self.assertEqual(len(expected) > 0,True)
                             # Dejar saturada la sala durante 15 s: nunca superar el tope.
@@ -133,13 +154,71 @@ class OleadasTests(unittest.TestCase):
                             for _ in range(100):
                                 vm.alive=[e for e in vm.alive if t+'.wave' not in e['tags']]
                                 for _ in range(5): vm.function(p+'/tick')
-                                self.assertLessEqual(sum(t+'.wave' in e['tags'] for e in vm.alive),3 if d['key']=='cumbre' else 2)
+                                self.assertLessEqual(sum(t+'.wave' in e['tags'] for e in vm.alive),5 if d['key']=='forja' else 3 if d['key']=='cumbre' else 2)
                                 if not vm.queue: break
                             else: self.fail('No se vacio la cola')
                             self.assertEqual(Counter(e['type'] for e in vm.spawned if t+'.wave' in e['tags']),expected)
                             if arrival: self.assertIn(d['key']+'.'+r['id']+'.busy',vm.tags)
                             vm.function(p+'/reset'); self.assertFalse(vm.queue)
                             self.assertNotIn(d['key']+'.'+r['id']+'.busy',vm.tags)
+
+    def test_reinforcements_count_and_reset_without_adopting_player_entities(self):
+        for d in self.ds:
+            for r in d['rooms']:
+                p=path(d,r); t=tag(d,r)
+                tick=self.files['data/astral/function/'+p+'/tick.mcfunction']
+                if r.get('boss_room'):
+                    self.assertNotIn('BukkitValues',tick)
+                    continue
+                self.assertIn('type=minecraft:zombie',tick)
+                for guard in ('tag=!astral.pet','tag=!astral.invocacion','tag=!astral.dueno',
+                              'tag=!astral.mount_mode','tag=!santuario.adds','nbt=!{BukkitValues:{}}',
+                              'nbt=!{PersistenceRequired:1b}','nbt=!{Invulnerable:1b}'):
+                    self.assertIn(guard,tick)
+                vm=VM(self.files,1); vm.tags.add(d['key']+'.on')
+                reinforcement={'type':'ZOMBIE','tags':[]}
+                protected=[{'type':kind,'tags':[]} for kind in ('HUSK','DROWNED','ZOMBIE_VILLAGER','ZOMBIFIED_PIGLIN')]
+                protected += [{'type':'ZOMBIE','tags':[mark]} for mark in
+                              ('ad.vanilla',tag(d,d['rooms'][-1]),'astral.pet','astral.invocacion',
+                               'astral.dueno','astral.mount_mode','santuario.adds')]
+                protected += [{'type':'ZOMBIE','tags':[],key:True} for key in
+                              ('BukkitValues','PersistenceRequired','Invulnerable')]
+                protected += [{'type':'ZOMBIE','tags':[],'distance':r['r']+1}]
+                vm.alive=[reinforcement]+protected
+                vm.function(p+'/tick')
+                self.assertIn(t,reinforcement['tags'])
+                self.assertIn(d['key']+'.'+r['id']+'.busy',vm.tags)
+                self.assertTrue(all(t not in e['tags'] for e in protected))
+                vm.function(p+'/reset')
+                self.assertEqual(vm.alive,protected)
+                vm.tags.add(d['key']+'.fin'); vm.tags.add(d['key']+'.on')
+                late={'type':'ZOMBIE','tags':[]}; vm.alive.append(late)
+                vm.function(p+'/tick'); self.assertNotIn(t,late['tags'])
+
+    def test_cumbre_completed_plaza_and_worldwide_transition(self):
+        d=next(d for d in self.ds if d['key']=='cumbre')
+        mobs=yaml.safe_load(mob_yml(d)); skills=yaml.safe_load(skill_yml(d))
+        reset=[s for s in mobs['astral_cumbre_control_sala1']['Skills'] if 's=CUMBRE_SALA1_RESET}' in s]
+        self.assertTrue(reset)
+        self.assertTrue(all(s.endswith('?!hastag{tag=cumbre.fin}') for s in reset))
+        limpia=skills['CUMBRE_SALA1_LIMPIA']['Skills']
+        for prefix in ('message{','sound{','skill{s=CUMBRE_IR_SALA2}'):
+            lines=[s for s in limpia if s.startswith(prefix)]
+            self.assertTrue(lines,prefix)
+            self.assertTrue(all('@PlayersInWorld' in s for s in lines))
+        roll=(Path(__file__).resolve().parents[1]/'build/AstralRPG-Items/data/astral/function/mob/roll.mcfunction').read_text()
+        for suffix in ('base set 0','modifier remove minecraft:random_spawn_bonus','modifier remove minecraft:leader_zombie_bonus'):
+            self.assertIn('minecraft:spawn_reinforcements '+suffix,roll)
+
+    def test_deployment_override_matches_generated_functions_and_has_no_boss_ticks(self):
+        from deploy_cumbre import OUT,ROOT
+        with zipfile.ZipFile(OUT) as overlay, zipfile.ZipFile(ROOT/'build/AstralRPG-Items.zip') as base:
+            self.assertEqual(len(overlay.namelist()),11)
+            for name in overlay.namelist():
+                self.assertEqual(overlay.read(name),base.read(name),name)
+            for d in self.ds:
+                boss='data/astral/function/'+path(d,d['rooms'][-1])+'/tick.mcfunction'
+                self.assertNotIn(boss,overlay.namelist())
 
     def test_exact_wave_specs_and_round_up_total(self):
         for d in self.ds:
@@ -217,14 +296,15 @@ class ModelSizeTests(unittest.TestCase):
         from mobs.entrega_tanda2 import collision,movement
         from mobs.tamanos import SPECIAL,scale
         model,s=SPECIAL['astral_yeti_cumbre']
-        self.assertEqual(s,2.0)
+        self.assertEqual(s,1.2)  # Tamano reducido por el dueno el 28/11.
         sc=scale(model,s,'RAVAGER'); point=(-101.8,30,56.9)
         self.assertEqual(collision('cumbre_hielo',point,'RAVAGER',sc)['bloques_no_aire'],0)
         for samples in movement('cumbre_hielo',point,'RAVAGER',sc).values():
             self.assertTrue(all(p['bloques_no_aire']==0 for p in samples[:2]))
 
     def test_models_scale_height_and_spawn_load(self):
-        from mobs.tamanos import rows,dimensions,scale,VANILLA
+        from mobs.tamanos import rows,dimensions,scale,VANILLA,preset
+        from mobs.mythic import MOBS,escala_mundo
         skills=yaml.safe_load(__import__('mobs.mythic',fromlist=['metaskills']).metaskills())
         from mobs.tanda3a import plant_skills
         skills['AST_MODEL_astral_bosque_planta']=plant_skills()['AST_PLANTA_MODELO']
@@ -232,7 +312,12 @@ class ModelSizeTests(unittest.TestCase):
             sc=scale(model,s,entity)
             self.assertGreater(sc,0); self.assertLessEqual(sc,16)
             self.assertAlmostEqual(sc,dimensions(model,s)[1]/VANILLA[entity][1],places=6)
-            if mid!='astral_mina_guardian': self.assertTrue(any('minecraft:scale base set '+str(sc) in v for v in skills['AST_MODEL_'+mid]['Skills']))
+            if mid!='astral_mina_guardian':
+                # Desde 01/12 la entidad aparece con la escala final de AstralTamanos.
+                visual_s=escala_mundo(mid) if mid==model and MOBS.get(mid,{}).get('kind')=='jefe' else s
+                final=preset(model,visual_s,entity)
+                expected=final[0] if final else scale(model,visual_s,entity)
+                self.assertTrue(any('minecraft:scale base set '+str(expected) in v for v in skills['AST_MODEL_'+mid]['Skills']),mid)
         self.assertEqual(dimensions('astral_yeti',8)[1],28)
         self.assertEqual(scale('astral_yeti',8,'RAVAGER'),12.727273)
 
