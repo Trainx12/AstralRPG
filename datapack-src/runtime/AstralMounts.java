@@ -149,13 +149,21 @@ public final class AstralMounts implements Listener {
     }
     private final NamespacedKey naturalKey=new NamespacedKey("astral","mount_natural");
     private final NamespacedKey lastNearKey=new NamespacedKey("astral","mount_last_near");
-    private boolean abandoned(Entity e) {
-        if(!isMount(e) || !e.getWorld().getName().equals("world") || riding(e))return false;
-        if(e.getScoreboardTags().stream().anyMatch(t->t.equals("astral.pet") || t.startsWith("astral.pet.") || t.equals("astral.invocacion")))return false;
+    private final NamespacedKey excessKey=new NamespacedKey("astral","mount_excess_since");
+    private boolean surface(Entity e) {
+        Location at=e.getLocation();
+        return at.getBlockY()>=e.getWorld().getHighestBlockYAt(at,HeightMap.MOTION_BLOCKING_NO_LEAVES);
+    }
+    private boolean protectedMount(Entity e) {
         var data=e.getPersistentDataContainer();
-        if(data.getOrDefault(naturalKey,PersistentDataType.BYTE,(byte)1)!=1 || data.has(ownerKey) ||
-           data.has(modeKey) || data.has(nameKey) || e.getScoreboardTags().contains("astral.dueno"))return false;
-        if(e instanceof Tameable t && t.getOwner()!=null)return false;
+        return riding(e) || data.has(ownerKey) || data.has(modeKey) || data.has(nameKey) ||
+            e.getScoreboardTags().stream().anyMatch(t->t.equals("astral.pet") || t.startsWith("astral.pet.") ||
+                t.equals("astral.invocacion") || t.equals("astral.dueno")) ||
+            (e instanceof Tameable t && t.getOwner()!=null);
+    }
+    private boolean abandoned(Entity e) {
+        if(!isMount(e) || !e.getWorld().getName().equals("world") || protectedMount(e))return false;
+        if(e.getPersistentDataContainer().getOrDefault(naturalKey,PersistentDataType.BYTE,(byte)1)!=1)return false;
         var mob=MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId());
         // UUID persistidos: tambien protege al dueno desconectado y a las invocaciones.
         return mob.isPresent() && !mob.get().getOwnerUUID().isPresent() &&
@@ -172,7 +180,15 @@ public final class AstralMounts implements Listener {
     }
     private boolean cleanupOne(Entity e,long now,boolean loading) {
         var data=e.getPersistentDataContainer();
-        if(!abandoned(e)) {data.remove(lastNearKey);return false;}
+        if(!abandoned(e)) {data.remove(lastNearKey);data.remove(excessKey);return false;}
+        // El tope de nacimiento no arregla poblaciones anteriores. Dar cinco minutos
+        // completos al excedente (o a una natural en cueva), incluso con jugadores cerca.
+        String species=e.getScoreboardTags().stream().filter(t->GROUND.contains(t)||FLYING.contains(t)).findFirst().orElseThrow();
+        if(!surface(e) || crowded(e,species)) {
+            long excess=data.getOrDefault(excessKey,PersistentDataType.LONG,now);
+            if(!data.has(excessKey) || excess>now)data.set(excessKey,PersistentDataType.LONG,now);
+            else if(now-excess>=300_000L)return retire(e);
+        } else data.remove(excessKey);
         boolean near=e.getWorld().getPlayers().stream().anyMatch(p->p.getLocation().distanceSquared(e.getLocation())<=128*128);
         long since=data.getOrDefault(lastNearKey,PersistentDataType.LONG,now);
         // Volver a cargar por la llegada de un jugador no revive un plazo ya vencido.
@@ -249,14 +265,13 @@ public final class AstralMounts implements Listener {
         Entity entity=e.getEntity();String id=e.getMobType().getInternalName();
         if(!GROUND.contains(id) && !FLYING.contains(id))return;
         entity.addScoreboardTag(id);
-        // RandomSpawner crea un motivo con Bukkit NATURAL; otras rutas usan la constante Mythic (CUSTOM).
+        // Verificado con REPLACE real: conserva Bukkit NATURAL, no un CUSTOM generico.
         boolean natural=e.getSpawnReason()==io.lumine.mythic.api.mobs.entities.SpawnReason.NATURAL ||
             e.getSpawnReason().getBukkitReason()==org.bukkit.event.entity.CreatureSpawnEvent.SpawnReason.NATURAL;
         if(natural && eggUser==null && !e.getMob().getOwnerUUID().isPresent() &&
            !e.getMob().getParentUUID().isPresent() && e.getMob().getSpawner()==null &&
-           !entity.getPersistentDataContainer().has(ownerKey) &&
-           !(entity instanceof Tameable tame && tame.getOwner()!=null) && !riding(entity) &&
-           crowded(entity,id)) {e.setCancelled(true);return;}
+           !protectedMount(entity) &&
+           (!surface(entity) || crowded(entity,id))) {e.setCancelled(true);return;}
         entity.getPersistentDataContainer().set(naturalKey,PersistentDataType.BYTE,(byte)(natural && eggUser==null?1:0));
         if(eggUser!=null) {
             entity.getPersistentDataContainer().set(ownerKey,PersistentDataType.STRING,eggUser.toString());
