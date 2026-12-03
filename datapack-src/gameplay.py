@@ -978,6 +978,11 @@ on world change:
     delete {-astral.jump.released::%uuid of player%}
 '''
 
+# EE 5.4.3 conserva Alma Ligada en HIGH: la tumba debe copiar los drops despues.
+# AxGraves 1.32.2 registra esta prioridad al iniciar; reload no la cambia.
+GRAVES_DEATH_PRIORITY='HIGHEST'
+
+
 def patch_graves(config):
     """Conservar objetos en la tumba hasta recogerlos; respetar keep_inventory."""
     config=dict(config)
@@ -985,13 +990,23 @@ def patch_graves(config):
     config['store-items']=True
     config['override-keep-inventory']=False
     config['override-keep-level']=False
-    config['death-listener-priority']='LOW'
+    config['death-listener-priority']=GRAVES_DEATH_PRIORITY
     config['instant-pickup-only-own']=True
     config['interact-only-own']=True   # 23/11: con el server publico, solo el dueno abre su tumba
     # 24/11: la tumba ponia la armadura sin pasar por los requisitos de AuraSkills: todo vuelve al inventario.
     config['auto-equip-armor']=False
     config['disabled-worlds']=list(dict.fromkeys(config.get('disabled-worlds',[])+list(PROTECTED)+list(CONSERVAR)))
     return config
+
+def prepare_graves_config(source):
+    """Parche puntual de prioridad sobre el config actual; conserva todos sus otros valores."""
+    import yaml
+    config=yaml.safe_load(Path(source).read_text(encoding='utf-8'))
+    config['death-listener-priority']=GRAVES_DEATH_PRIORITY
+    path=ROOT/'build/gameplay/AxGraves/config.yml'
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(yaml.safe_dump(config,allow_unicode=True,sort_keys=False),encoding='utf-8')
+
 
 def prepare_plugin_configs():
     import yaml
@@ -1014,6 +1029,14 @@ def prepare_plugin_configs():
         path.write_text(yaml.safe_dump(data,allow_unicode=True,sort_keys=False),encoding='utf-8')
 
 if __name__=='__main__':
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--graves-only',type=Path,metavar='CONFIG_ACTUAL',
+                        help='regenerar solo AxGraves desde el config.yml real descargado del servidor')
+    args=parser.parse_args()
+    if args.graves_only:
+        prepare_graves_config(args.graves_only)
+        raise SystemExit(0)
     prepare_plugin_configs()
     (ROOT/'build/gameplay/astral_gameplay.sk').write_text(script(),encoding='utf-8')
     selector='@e[type=minecraft:armor_stand,tag=astral.balance_test,limit=1]'

@@ -1,4 +1,4 @@
-prefix: '<gradient:#FF00FF:#DD00FF><b>AxGraves</b></gradient> &7» '
+prefix: '<gradient:#FF00FF:#DD00FF><b>Tumbas</b></gradient> &7» '
 despawn-time-seconds: -1
 drop-items: true
 dropped-item-velocity: true
@@ -45,53 +45,54 @@ command-aliases:
 - graves
 - grave
 world-name:
-  world: Overworld
-  world_nether: The Nether
-  world_the_end: The End
+  world: Mundo normal
+  world_nether: Nether
+  world_the_end: El End
 disabled-worlds:
 - blacklisted_world
 - lobby
 - bosque
-- bosque_2
-- bosque_3
-- bosque_4
-- bosque_5
-- bosque_6
 - tumba
-- tumba_2
-- tumba_3
-- tumba_4
-- tumba_5
-- tumba_6
 - mina
+- cumbre
+- forja
+- santuario
+- santuario_azeroth
+- world_minecraft_santuario_azeroth
+- cumbre_hielo
+- forja_volcano
+- santuario_interstellar
+- cavernas
+- reino
+- exp_desierto
+- exp_hielo
+- exp_santuario
+- world_the_end
 - mina_2
 - mina_3
 - mina_4
 - mina_5
 - mina_6
-- cumbre
-- forja
-- santuario
-- cumbre_hielo
+- bosque_2
+- bosque_3
+- bosque_4
+- bosque_5
+- bosque_6
+- tumba_2
+- tumba_3
+- tumba_4
+- tumba_5
+- tumba_6
 - cumbre_hielo_2
 - cumbre_hielo_3
 - cumbre_hielo_4
 - cumbre_hielo_5
 - cumbre_hielo_6
-- forja_volcano
 - forja_volcano_2
 - forja_volcano_3
 - forja_volcano_4
 - forja_volcano_5
 - forja_volcano_6
-- santuario_interstellar
-- santuario_azeroth
-- santuario_azeroth_2
-- santuario_azeroth_3
-- santuario_azeroth_4
-- santuario_azeroth_5
-- santuario_azeroth_6
-- world_minecraft_santuario_azeroth
 - world_minecraft_santuario_azeroth_2
 - world_minecraft_santuario_azeroth_3
 - world_minecraft_santuario_azeroth_4
@@ -103,19 +104,13 @@ disabled-worlds:
 - infinita_4
 - infinita_5
 - infinita_6
-- cavernas
-- reino
-- exp_desierto
-- exp_hielo
-- exp_santuario
-- world_the_end
 blacklisted-death-causes:
 - EXAMPLE_DEATH_CAUSE
 blacklisted-items:
   '1':
     material: barrier
     name-contains: Banned item's name
-death-listener-priority: LOW
+death-listener-priority: HIGHEST
 holograms:
   background-color: 0
   alignment: center
