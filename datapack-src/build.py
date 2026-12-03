@@ -1906,6 +1906,10 @@ mob_roll += [
     # Slimes naturales: grandes base 16; medianos 8; diminutos 4, antes del tier y elite.
     *[f'execute if entity @s[type=minecraft:{kind}] if data entity @s {{Size:{size}}} run attribute @s minecraft:max_health base set {hp}'
       for kind in ('slime', 'magma_cube') for size, hp in ((1, 8), (0, 4))],
+    # 03/12: zombis de mazmorra (golems MythicMobs incluidos) sin refuerzos de dificil: salian sin etiqueta de sala.
+    "execute if entity @s[tag=ad.vanilla,type=#minecraft:zombies] run attribute @s minecraft:spawn_reinforcements base set 0",
+    *[f"execute if entity @s[tag=ad.vanilla,type=#minecraft:zombies] run attribute @s minecraft:spawn_reinforcements modifier remove minecraft:{m}"
+      for m in ('random_spawn_bonus', 'leader_zombie_bonus')],
     f"execute if entity @s[tag=ad.vanilla] run function {NS}:mob/tier_mazmorra",
     f"execute if score #dg astral.tmp matches 0 if entity @a[distance=..128,gamemode=!spectator] run function {NS}:mob/tier_mundo",
     # 23/11 (dueno): minimo tier 1 en todas las dimensiones (estructuras de datapacks, spawners, jugadores sin arma Astral).

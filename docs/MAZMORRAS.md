@@ -431,6 +431,14 @@ Las interferencias y pequenos desplazamientos en el mapa se miden en la entrega;
 falta validar colisiones e IA en Paper antes de habilitar Cumbre al publico.
 
 Instalacion exacta y comandos de reemplazo de controladores: `build/deploy/tanda2.md`.
+
+Arreglo 03/12/2026 (Cumbre, reporte de Kamikes): (1) la plaza limpia ya no se reinicia mientras pelean con
+el Yeti (`?!hastag{tag=cumbre.fin}` en su RESET); antes, a mas de 58 bloques volvia a armarse y al caminar
+hacia atras arrancaban las oleadas de nuevo. (2) El paso al Yeti lleva a todos los jugadores de la copia
+(`@PlayersInWorld`), no solo a los que estaban a 42 bloques. (3) Los golems (ZOMBIE de MythicMobs) podian
+llamar refuerzos de dificil sin etiqueta de sala: la sala pasaba con 1-2 vivos. `mob/roll` les saca los
+refuerzos y el tick de cada sala de oleadas suma a la sala cualquier zombi sin etiqueta dentro de su radio.
+No hacen falta barreras en el mapa.
 Los `comandos.txt` de esta tanda actualizan mundos existentes: no crear ni subir mundos.
 Vista previa obligatoria antes de instalar: `build/previews/tamanos-jefes.png`.
 Las pruebas locales interpretan la cola generada; faltan combate y consola reales de Paper.
