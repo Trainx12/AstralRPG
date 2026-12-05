@@ -1,9 +1,9 @@
 {
-  "checks": 38,
+  "checks": 52,
   "failures": 0,
   "skript_sin_errores": true,
   "paper": "26.1.2",
-  "progression": "1.8.0",
+  "progression": "1.9.0",
   "encuentros": "1.0.1",
   "jugadores": "NMS simulados; sin cliente real",
   "registros": "Datapack real, sin load/tick de otros sistemas; sin tickets de mapas privados"

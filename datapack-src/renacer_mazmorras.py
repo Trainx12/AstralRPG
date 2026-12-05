@@ -6,7 +6,14 @@ una entrada tardia solo afecta a las apariciones siguientes.
 from escala import TIER_MAZMORRA, TIER_FIJO, TIER_MAX, VIDA_REF, RENAC_MAZ_TIER
 from instancias import bukkit
 
-WORLDS = {**TIER_MAZMORRA, **{w: t for w, t in TIER_FIJO.items() if w.startswith('fosa')}}
+# +5 solo en mazmorras tradicionales. Nave/Fosa usan la skill del renacido.
+WORLDS = {w: t for w, t in TIER_MAZMORRA.items() if not w.startswith('nave')}
+SKILL_WORLDS = {**{w: t for w, t in TIER_MAZMORRA.items() if w.startswith('nave')}, **TIER_FIJO}
+COPY_SKILL_WORLDS = {w: t for w, t in SKILL_WORLDS.items() if w.startswith(('nave', 'fosa'))}
+
+
+def tier_skill(base, *tiers):
+    return min(TIER_MAX, max((base, *tiers)))
 
 
 def tier_efectivo(base, marcada):
@@ -23,21 +30,32 @@ def infinita_tier(elegido, marcada):
 
 
 def mob_roll():
-    return [f'execute if dimension minecraft:{w} if score {w} astral.renmaz matches 1 run scoreboard players set #mt astral.tmp {tier_efectivo(t, True)}'
-            for w, t in WORLDS.items()]
+    lines = [f'execute if dimension minecraft:{w} if score {w} astral.renmaz matches 1 run scoreboard players set #mt astral.tmp {tier_efectivo(t, True)}'
+             for w, t in WORLDS.items()]
+    for w in SKILL_WORLDS:
+        if w in COPY_SKILL_WORLDS:
+            lines.append(f'execute if dimension minecraft:{w} if score {w} astral.rmt matches 1.. run scoreboard players operation #mt astral.tmp = #rbase astral.tmp')
+            action = f'if score {w} astral.rmt > #mt astral.tmp run scoreboard players operation #mt astral.tmp = {w} astral.rmt'
+        else:
+            action = 'as @a[distance=..128,gamemode=!spectator,scores={astral.rskill=1..},sort=nearest,limit=1] if score @s astral.rskill > #mt astral.tmp run scoreboard players operation #mt astral.tmp = @s astral.rskill'
+        lines.append(f'execute if dimension minecraft:{w} {action}')
+    return lines
 
 
 def properties():
-    return '\n'.join(f'{bukkit(w)}={w},{t},{tier_efectivo(t, True)},{VIDA_REF[tier_efectivo(t, True)] / VIDA_REF[t]}'
-                     for w, t in WORLDS.items()) + '\n'
+    rows = [f'{bukkit(w)}={w},{t},{tier_efectivo(t, True)},{VIDA_REF[tier_efectivo(t, True)] / VIDA_REF[t]}'
+            for w, t in WORLDS.items()]
+    rows += [f'{bukkit(w)}={w},{t},skill,{"copy" if w in COPY_SKILL_WORLDS else "near"}' for w, t in SKILL_WORLDS.items()]
+    return '\n'.join(rows) + '\n'
 
 
 def script():
     from infinita import WORLDS as INF
-    worlds = list(WORLDS) + INF
+    worlds = list(WORLDS) + list(COPY_SKILL_WORLDS) + INF
     lines = ['# Renacidos: +5 una sola vez. Por defecto solo ByTrainx.',
              'on load:',
              '    execute console command "scoreboard objectives add astral.renmaz dummy"',
+             '    execute console command "scoreboard objectives add astral.rmt dummy"',
              '    set {_publico} to 0',
              '    if {renmaz.publico} is true:', '        set {_publico} to 1',
              '    execute console command "scoreboard players set #publico astral.renmaz %{_publico}%"']
@@ -52,12 +70,26 @@ def script():
               '    if {_d} starts with "santuario_azeroth":',
               '        set {_w} to "world_minecraft_%{_d}%"',
               '    set {renmaz.activa::%{_w}%} to {_activa}',
+              '    if {_activa} is false:', '        delete {renmaz.skill::%{_w}%}',
+              '        execute console command "scoreboard players set %{_d}% astral.rmt 0"',
               '    set {_v} to 0', '    if {_activa} is true:', '        set {_v} to 1',
               '    execute console command "scoreboard players set %{_d}% astral.renmaz %{_v}%"', '',
               'function renmaz_tier(w: text, base: number) :: number:',
+              '    if {_w} starts with "nave" or "fosa":',
+              '        set {_skill} to {renmaz.skill::%{_w}%} ? 0',
+              '        return min(10, max({_base}, {_skill}))',
               '    if {renmaz.activa::%{_w}%} is true:',
               f'        return min(10, {{_base}} + {RENAC_MAZ_TIER})',
               '    return {_base}', '',
+              'function renmaz_capturar(d: text, p: player):',
+              '    if {_d} does not start with "nave" or "fosa":', '        stop',
+              '    execute console command "renmazskill %name of {_p}%"',
+              '    loop 10 times:',
+              '        if {_p} has scoreboard tag "astral.rskill%loop-number%":',
+              '            set {_prev} to {renmaz.skill::%{_d}%} ? 0',
+              '            set {renmaz.skill::%{_d}%} to max({_prev}, loop-number)',
+              '    set {_t} to {renmaz.skill::%{_d}%} ? 0',
+              '    execute console command "scoreboard players set %{_d}% astral.rmt %{_t}%"', '',
               'command /renmaz [<text>] [<text>]:', '    permission: op', '    trigger:',
               '        if arg-1 is "publico":',
               '            if arg-2 is "si":',

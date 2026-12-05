@@ -360,6 +360,7 @@ def script(minutos=MINUTOS_FIN):
           '    loop {_grupo::*}:',
           '        if renmaz_habilita(loop-value) is true:',
           '            renmaz_marcar({_d}, true)',
+          '            renmaz_capturar({_d}, loop-value)',
           '    if {_nueva} is true:',
           '        delete {-maz.fin::%{_mundo::%{_elegida}%}%}',
           '        delete {-maz.aviso::%{_mundo::%{_elegida}%}%}',
@@ -444,8 +445,8 @@ def script(minutos=MINUTOS_FIN):
               '                            world of loop-player is {_w}',
               '                            send "&eQueda 1 minuto: despues volves al spawn." to loop-player']
     from party import bridge
-    from renacer_mazmorras import script as renmaz_script, WORLDS
-    bases = ['on load:'] + [f'    set {{-renmaz.base::{bukkit(w)}}} to {t}' for w, t in WORLDS.items()]
+    from renacer_mazmorras import script as renmaz_script, WORLDS, COPY_SKILL_WORLDS
+    bases = ['on load:'] + [f'    set {{-renmaz.base::{bukkit(w)}}} to {t}' for w, t in {**WORLDS, **COPY_SKILL_WORLDS}.items()]
     return renmaz_script() + '\n'.join(bases) + '\n\n' + bridge('\n'.join(L) + '\n')
 
 

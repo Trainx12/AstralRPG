@@ -32,12 +32,22 @@ def run(java, base, work):
     libs = base / 'plugins/MythicMobs/.libs'
     if libs.exists():
         shutil.copytree(libs, plugins / 'MythicMobs/.libs')
+    # El preset real incluye Sorcery; el default de AuraSkills no la trae.
+    with zipfile.ZipFile(base / 'plugins/AuraSkills/presets/legacy.zip') as z:
+        for name in z.namelist():
+            if name.startswith('files/') and name.endswith('.yml'):
+                path = plugins / 'AuraSkills' / name[len('files/'):]
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(z.read(name))
     # Config de AuraSkills local sin overlays que requieren canal de cliente real.
     import yaml
     aura = plugins / 'AuraSkills'
-    aura.mkdir()
-    (aura / 'config.yml').write_text(yaml.safe_dump({'hooks': {'packetevents': {'enabled': False}},
-        'action_bar': {'enabled': False}}), encoding='utf8')
+    aura.mkdir(exist_ok=True)
+    config_path = aura / 'config.yml'
+    config = yaml.safe_load(config_path.read_text(encoding='utf8')) if config_path.exists() else {}
+    config.setdefault('hooks', {})['packetevents'] = {'enabled': False}
+    config.setdefault('action_bar', {})['enabled'] = False
+    config_path.write_text(yaml.safe_dump(config), encoding='utf8')
     scripts = plugins / 'Skript/scripts'
     scripts.mkdir(parents=True)
     import mazmorras_copias as M
@@ -53,6 +63,13 @@ def run(java, base, work):
         (scripts / f'{name}.sk').write_text(text, encoding='utf8')
     (scripts / 'probe.sk').write_text('''function astral_renac(p: player) :: number:
     return {astral.renac::%uuid of {_p}%} ? 0
+
+command /rmcapture <player> <text>:
+    executable by: console
+    trigger:
+        renmaz_marcar(arg-2, true)
+        renmaz_capturar(arg-2, arg-1)
+        set metadata value "rm.capture.tier" of arg-1 to renmaz_tier(arg-2, 5)
 
 command /rmtest <player> <text>:
     executable by: console
@@ -73,6 +90,7 @@ command /rmtest <player> <text>:
     mm.mkdir(parents=True, exist_ok=True)
     (mm / 'probe.yml').write_text('''astral_renmaz_probe:
   Type: ZOMBIE
+  Display: "[T4] Probe"
   Health: 12500
   Damage: 5
   BossBar:
@@ -129,9 +147,9 @@ command /rmtest <player> <text>:
             text = log.read_text(encoding='utf8', errors='replace')
             if 'All scripts loaded without errors' not in text:
                 raise RuntimeError('Skript no cargo: ' + str(log))
-            for cmd, delay in [('setup', 40), ('private', 2), ('normal', 2), ('reborn', 2), ('boss', 2),
-                               ('bosscheck', 2), ('late', 2), ('infinite', 2), ('reward', 2), ('leave', 7),
-                               ('empty', 1), ('extras', 2), ('claim', 2)]:
+            for cmd, delay in [('setup', 40), ('private', 2), ('normal', 5), ('reborn', 5), ('boss', 2),
+                               ('bosscheck', 2), ('late', 7), ('infinite', 5), ('reward', 2), ('leave', 7),
+                               ('empty', 1), ('extras', 10), ('claim', 2)]:
                 command('renmazprobe ' + cmd)
                 time.sleep(delay)
             command('renmazprobe result')
@@ -145,7 +163,7 @@ command /rmtest <player> <text>:
     if 'RENMAZ RESULT failures=0' not in text or 'RENMAZ FAIL' in text or 'RENMAZ EXCEPTION' in text:
         raise AssertionError(str(log))
     report = {'checks': text.count('RENMAZ PASS '), 'failures': 0, 'skript_sin_errores': True,
-              'paper': '26.1.2', 'progression': '1.8.0', 'encuentros': '1.0.1', 'jugadores': 'NMS simulados; sin cliente real',
+              'paper': '26.1.2', 'progression': '1.9.0', 'encuentros': '1.0.1', 'jugadores': 'NMS simulados; sin cliente real',
               'registros': 'Datapack real, sin load/tick de otros sistemas; sin tickets de mapas privados'}
     (ROOT / 'build/renacer-mazmorras/verificacion-paper.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
 

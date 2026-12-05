@@ -1900,8 +1900,9 @@ for w, t in TIER_FIJO.items():  # Oceano Astral: tier fijo, sin depender del inv
     mob_roll.append(f"execute if dimension minecraft:{w} run scoreboard players set #dg astral.tmp 2")
 mob_roll.append(CAVERNAS.mob_roll_corazon())   # Corazon de las Cavernas: tier 5
 mob_roll.extend(VACIO.mob_roll())                # Vacio Estelar: tier 7/8 lejos del centro
-from renacer_mazmorras import mob_roll as renmaz_roll
-mob_roll.extend(renmaz_roll())  # antes del azar; solo copias marcadas, nunca Oceano/Cavernas/Vacio
+from renacer_mazmorras import mob_roll as renmaz_roll, WORLDS as RENMAZ_WORLDS
+mob_roll.extend(line for line in renmaz_roll() if any(f"dimension minecraft:{w} " in line for w in RENMAZ_WORLDS))
+mob_roll.append("scoreboard players operation #rbase astral.tmp = #mt astral.tmp")
 mob_roll += [
     # Slimes naturales: grandes base 16; medianos 8; diminutos 4, antes del tier y elite.
     *[f'execute if entity @s[type=minecraft:{kind}] if data entity @s {{Size:{size}}} run attribute @s minecraft:max_health base set {hp}'
@@ -1914,7 +1915,7 @@ mob_roll += [
     f"execute if score #dg astral.tmp matches 0 if entity @a[distance=..128,gamemode=!spectator] run function {NS}:mob/tier_mundo",
     # 23/11 (dueno): minimo tier 1 en todas las dimensiones (estructuras de datapacks, spawners, jugadores sin arma Astral).
     "execute if score #mt astral.tmp matches ..0 run scoreboard players set #mt astral.tmp 1",
-] + [f"execute if score #mt astral.tmp matches {t} run function {NS}:mob/t{t}" for t in range(1, TIER_MAX + 1)] + [
+] + [line for line in renmaz_roll() if "astral.rmt" in line or "astral.rskill" in line] + [f"execute if score #mt astral.tmp matches {t} run function {NS}:mob/t{t}" for t in range(1, TIER_MAX + 1)] + [
     f"execute if score #dg astral.tmp matches 1 run function {NS}:mob/extra_mazmorra",
     *__import__("manzanas").mob_roll_tag(None),  # astral.maz: caen Manzanas de Mazmorra
     "scoreboard players operation @s astral.mt = #mt astral.tmp",

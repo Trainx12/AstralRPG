@@ -24,12 +24,19 @@ class RenacerMazmorrasTests(unittest.TestCase):
             self.assertEqual(R.tier_efectivo(base, True), base + 5)
         for w in ('oceano', 'cavernas_cristal', 'vacio_estelar', 'world'):
             self.assertNotIn(w, R.WORLDS)
-        for w in ('santuario_azeroth', 'nave'):
+        for w in ('santuario_azeroth',):
             # Nave tiene sus nombres propios; revisar todos los mundos con vida extra.
             if w in R.WORLDS:
                 self.assertEqual(R.tier_efectivo(R.WORLDS[w], True), 10)
         self.assertTrue(all(S.EXTRA_VIDA_MAZMORRA[w] == 1.5 for w in S.EXTRA_VIDA_MAZMORRA))
-        self.assertEqual(R.tier_efectivo(R.WORLDS['fosa_3'], True), 8)
+        for w in ('nave', 'nave_2', 'nave_3', 'fosa', 'fosa_2', 'fosa_3'):
+            self.assertNotIn(w, R.WORLDS)
+            self.assertIn(w, R.COPY_SKILL_WORLDS)
+        self.assertEqual(R.tier_skill(4), 4)
+        self.assertEqual(R.tier_skill(4, 7), 7)
+        self.assertEqual(R.tier_skill(4, 3), 4)
+        self.assertEqual(R.tier_skill(4, 6, 9), 9)
+        self.assertEqual(R.tier_skill(4, 15), 10)
 
     def test_infinita_conversion_completa(self):
         for t in range(1, 12):
@@ -84,6 +91,9 @@ class RenacerMazmorrasTests(unittest.TestCase):
     def test_sin_selectores_globales_nuevos(self):
         for line in R.mob_roll():
             self.assertNotIn('@e', line)
+            if '@a' in line:
+                self.assertIn('distance=..128', line)
+                self.assertIn('sort=nearest,limit=1', line)
 
     def test_menu_real_y_cofre(self):
         from infinita_ui import menus
@@ -93,6 +103,14 @@ class RenacerMazmorrasTests(unittest.TestCase):
         from nave import dungeon
         menu = cofre_menu(dungeon())
         self.assertIn('tier &f10', str(menu['items']['materiales_renacida']['lore']))
+        from oceano_fosa import dungeon as fosa
+        for lugar in (dungeon(), fosa()):
+            menu = cofre_menu(lugar)
+            from mazmorras_puntaje import mazmorras
+            base = {k: t for k, _, t, _ in mazmorras()}[lugar['key']]
+            for t in range(base + 1, 11):
+                key = 'plata_renacida' if t == 10 else f'plata_renacida_t{t}'
+                self.assertEqual(menu['items'][key]['view_requirement']['requirements']['tier']['output'], str(t))
 
     def test_parches_conservan_arte_y_pvp_previos(self):
         from deploy_renacer_mazmorras import menu_patch, gameplay_patch

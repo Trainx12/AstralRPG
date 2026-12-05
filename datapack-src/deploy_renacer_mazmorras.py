@@ -22,10 +22,11 @@ MENUS = [f'cofre_{k}' for k in ('bosque', 'mina', 'tumba', 'cumbre', 'forja', 's
 def menu_patch(original, generated):
     """Conserva modelos, comandos y diseno remoto; solo agrega variantes de tier y sus prioridades."""
     result = deepcopy(original)
+    result['items'] = {k: v for k, v in result['items'].items() if '_renacida' not in k}
     for iid, entry in generated['items'].items():
-        if not iid.endswith('_renacida'):
+        if '_renacida' not in iid:
             continue
-        base = iid.removesuffix('_renacida')
+        base = iid.split('_renacida')[0]
         if base not in result['items']:
             raise ValueError('Falta item remoto: ' + base)
         result['items'][base]['priority'] = 2

@@ -336,25 +336,26 @@ def cofre_menu(dungeon):
     # incluso despues de salir o vaciarse la copia. Sin marca se conserva la ventana actual.
     from copy import deepcopy
     from renacer_mazmorras import tier_efectivo
-    alto = tier_efectivo(tier, True)
-    for key_item in ('plata', 'astral', 'materiales'):
-        base = items[key_item]
-        base['priority'] = 2
-        entry = deepcopy(base)
-        entry['priority'] = 1
-        entry['view_requirement'] = {'requirements': {'tier': {
-            'type': '==', 'input': '%objective_score_{astral.ctier}%', 'output': str(alto)}}}
-        if key_item == 'plata':
-            mult = E.ruleta_mult(key, alto)
-            entry['lore'] = [f'&5Mazmorra renacida: &ftier {alto}', *[
-                f'&7Nota {E.NOTA_COLOR[n]}&l{n}&7: &e{texto(E.RULETA_MIN * mult)} &7a &e{texto(E.RULETA_MAX[n] * mult)}'
-                for n in reversed(E.NOTAS)]]
-        elif key_item == 'materiales':
-            entry['lore'] = [line.replace(f'tier &f{min(10, tier + 1)}', f'tier &f{min(10, alto + 1)}') for line in entry['lore']]
-            entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
-        else:
-            entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
-        items[key_item + '_renacida'] = entry
+    altos = list(range(tier + 1, 11)) if key in ('nave', 'fosa') else [tier_efectivo(tier, True)]
+    for alto in altos:
+        for key_item in ('plata', 'astral', 'materiales'):
+            base = items[key_item]
+            base['priority'] = 2
+            entry = deepcopy(base)
+            entry['priority'] = 1
+            entry['view_requirement'] = {'requirements': {'tier': {
+                'type': '==', 'input': '%objective_score_{astral.ctier}%', 'output': str(alto)}}}
+            if key_item == 'plata':
+                mult = E.ruleta_mult(key, alto)
+                entry['lore'] = [f'&5Mazmorra renacida: &ftier {alto}', *[
+                    f'&7Nota {E.NOTA_COLOR[n]}&l{n}&7: &e{texto(E.RULETA_MIN * mult)} &7a &e{texto(E.RULETA_MAX[n] * mult)}'
+                    for n in reversed(E.NOTAS)]]
+            elif key_item == 'materiales':
+                entry['lore'] = [line.replace(f'tier &f{min(10, tier + 1)}', f'tier &f{min(10, alto + 1)}') for line in entry['lore']]
+                entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
+            else:
+                entry['lore'].insert(0, f'&5Mazmorra renacida: &ftier {alto}')
+            items[key_item + ('_renacida' if alto == altos[-1] else f'_renacida_t{alto}')] = entry
     return {'menu_title': title('cofre'), 'size': 54, 'update_interval': 1, 'items': items}
 
 

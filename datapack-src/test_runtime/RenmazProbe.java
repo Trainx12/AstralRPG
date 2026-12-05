@@ -29,16 +29,24 @@ public final class RenmazProbe extends JavaPlugin {
     void move(Player player,String w) { player.teleport(new Location(world(w),0.5,100,0.5)); }
     LivingEntity mob;
     interface Action { void run() throws Exception; }
-    void later(Action action) {
+    void later(Action action) { after(4,action); }
+    void entryLater(Action action) { after(50,action); }
+    void after(long ticks, Action action) {
         Bukkit.getScheduler().runTaskLater(this,()->{try {action.run();} catch(Throwable ex) {
             failures++;getLogger().severe("RENMAZ EXCEPTION "+ex);ex.printStackTrace();
-        }},4);
+        }},ticks);
     }
     LivingEntity roll(String w) {
-        var z=world(w).spawn(new Location(world(w),0.5,100,0.5),Zombie.class);
+        double pos=w.equals("cavernas_cristal")?200.5:0.5;
+        var z=world(w).spawn(new Location(world(w),pos,100,pos),Zombie.class);
         z.setAI(false);z.setSilent(true);
         cmd("execute as "+z.getUniqueId()+" at @s run function astral:mob/roll");
         return z;
+    }
+    void steps(Action... actions) { next(new ArrayDeque<>(List.of(actions))); }
+    void next(Deque<Action> actions) {
+        if(actions.isEmpty()) return;
+        later(()->{actions.removeFirst().run();next(actions);});
     }
     void bossHealth(double want) {
         var a=mob.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
@@ -83,7 +91,7 @@ public final class RenmazProbe extends JavaPlugin {
         }
         case "normal" -> {
             cmd("mazentrar OtroJugador bosque");
-            later(()->{
+            entryLater(()->{
             check(p.get("other").getWorld().getName().equals("bosque"),"entrada comun no renacida en privado");
             check(score("bosque","astral.renmaz")==0,"copia normal sigue 0");
             check(encounterTier(world("bosque"))==1,"balance de grupo normal sigue T1");
@@ -93,7 +101,7 @@ public final class RenmazProbe extends JavaPlugin {
         }
         case "reborn" -> {
             cmd("mazentrar ByTrainx bosque");
-            later(()->{
+            entryLater(()->{
             check(p.get("owner").getWorld().getName().equals("bosque_2"),"entrada dueno en segunda copia");
             check(score("bosque_2","astral.renmaz")==1,"marca antes de apariciones");
             check(encounterTier(world("bosque_2"))==6,"balance de grupo usa T6 real");
@@ -125,12 +133,12 @@ public final class RenmazProbe extends JavaPlugin {
             variable("-party.lider::"+p.get("owner").getUniqueId(),"test");
             variable("-party.miembros::test::1",p.get("other"));variable("-party.miembros::test::2",p.get("owner"));
             cmd("mazentrar ByTrainx bosque");
-            later(()->{
+            entryLater(()->{
             check(p.get("owner").getWorld().getName().equals("bosque"),"companero tardio entra a copia existente");
             check(score("bosque","astral.renmaz")==1,"entrada tardia activa marca");
             cmd("scoreboard players set ByTrainx astral.renac 3");cmd("mazentrar ByTrainx bosque");
             variable("astral.renac::"+p.get("owner").getUniqueId(),3L);
-            later(()->{
+            entryLater(()->{
             check(score("bosque","astral.renmaz")==1,"N3 no acumula otro +5");
             cmd("rmtest ByTrainx tier");later(()->{check(p.get("owner").getMetadata("rm.tier").getFirst().asDouble()==6,"tier efectivo sigue 6");
             variable("-party.lider::"+p.get("owner").getUniqueId(),null);
@@ -139,7 +147,7 @@ public final class RenmazProbe extends JavaPlugin {
         case "infinite" -> {
             move(p.get("owner"),"lobby");
             cmd("infelegir ByTrainx tier 8");cmd("infelegir ByTrainx vel 1");
-            later(()->{
+            entryLater(()->{
             check(((Number)variable("-inf.tier::infinita")).intValue()==11,"Infinita VIII+5 usa X+");
             check(((Number)variable("-inf.plus::infinita")).intValue()==2,"X+ base1 mas2 = tres niveles");
             check(((Number)variable("-inf.t0::infinita")).intValue()==13,"ranking arranque real13");
@@ -159,17 +167,75 @@ public final class RenmazProbe extends JavaPlugin {
             check(score("infinita","astral.renmaz")==0,"Infinita vacia limpia marca");
         }
         case "extras" -> {
-            cmd("scoreboard players set fosa astral.renmaz 1");
-            cmd("scoreboard players set nave astral.renmaz 1");
-            cmd("scoreboard players set santuario_azeroth astral.renmaz 1");
-            later(()->{
-                var f=roll("fosa");var n=roll("nave");var s=roll("world_minecraft_santuario_azeroth");
-                later(()->{
-                    check(f.getScoreboardTags().contains("astral.mt8"),"Fosa T8");
-                    check(n.getScoreboardTags().contains("astral.mt10"),"Nave T10");
-                    check(s.getScoreboardTags().contains("astral.mt10"),"Santuario T10");
-                    for(var entity:List.of(n,s)) check(Math.abs(entity.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()/937500000-1)<0.0001,"T10 conserva x1.5 de vida");
-                });
+            var owner=p.get("owner");var other=p.get("other");
+            var u=dev.aurelium.auraskills.api.AuraSkillsApi.get().getUser(owner.getUniqueId());
+            var v=dev.aurelium.auraskills.api.AuraSkillsApi.get().getUser(other.getUniqueId());
+            LivingEntity[] snapshots=new LivingEntity[2];
+            steps(
+            ()->{
+                for(var skill:List.of(dev.aurelium.auraskills.api.skill.Skills.FIGHTING,
+                        dev.aurelium.auraskills.api.skill.Skills.SORCERY,dev.aurelium.auraskills.api.skill.Skills.ARCHERY)) {
+                    u.setSkillLevel(skill,1);v.setSkillLevel(skill,1);
+                }
+                u.setSkillLevel(dev.aurelium.auraskills.api.skill.Skills.SORCERY,42);
+                cmd("renmaz publico si");move(owner,"cavernas_cristal");
+                owner.teleport(new Location(owner.getWorld(),200.5,100,200.5));
+            },
+            ()->{
+                check(runtime.renmazSkill(owner)==7,"mayor skill: magia T7 sin arma");
+                check(runtime.renmazTarget("cavernas_cristal",owner.getLocation(),4)==7,"Cavernas T7");
+                snapshots[0]=roll("cavernas_cristal");
+                check(runtime.tier(snapshots[0])==7,"datapack Cavernas T7");
+                u.setSkillLevel(dev.aurelium.auraskills.api.skill.Skills.SORCERY,20);
+            },
+            ()->{
+                check(runtime.tier(roll("cavernas_cristal"))==4,"Cavernas piso T4");
+                owner.teleport(new Location(owner.getWorld(),500,100,200.5));
+            },
+            ()->{
+                check(runtime.tier(roll("cavernas_cristal"))==4,"fuera de128 no escala");move(owner,"lobby");
+                cmd("scoreboard players set fosa astral.renmaz 1");cmd("scoreboard players set nave astral.renmaz 1");
+                check(runtime.tier(roll("fosa"))==3,"Fosa sin skill conserva T3, no +5");
+                check(runtime.tier(roll("nave"))==5,"Nave sin skill conserva T5, no +5");
+                u.setSkillLevel(dev.aurelium.auraskills.api.skill.Skills.FIGHTING,40);
+                v.setSkillLevel(dev.aurelium.auraskills.api.skill.Skills.ARCHERY,50);
+            },
+            ()->{cmd("rmcapture ByTrainx nave");cmd("rmcapture OtroJugador nave");},
+            ()->{
+                getLogger().info("RENMAZ diagnostico grupo own="+runtime.renmazSkill(owner)+" other="+runtime.renmazSkill(other)+" snapshot="+score("nave","astral.rmt"));
+                check(score("nave","astral.rmt")==9,"grupo T6/T9 captura T9");
+                check(other.getMetadata("rm.capture.tier").getFirst().asInt()==9,"cofre Nave consulta snapshot T9");
+                check(runtime.tier(roll("nave"))==9,"Nave usa T9 del grupo");
+                u.setSkillLevel(dev.aurelium.auraskills.api.skill.Skills.FIGHTING,200);
+            },
+            ()->{cmd("rmcapture ByTrainx nave");},
+            ()->{
+                var n=roll("nave");check(runtime.tier(n)==10,"Nave tope T10");
+                check(Math.abs(n.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()/937500000-1)<0.0001,"Nave conserva x1.5");
+                cmd("rmcapture ByTrainx fosa");
+            },
+            ()->{
+                check(runtime.tier(roll("fosa"))==10,"Fosa usa skill T10");
+                check(runtime.tier(snapshots[0])==7,"mob anterior conserva snapshot T7");
+                cmd("renmaz publico no");
+            },
+            ()->{
+                check(runtime.renmazSkill(other)==0,"modo privado excluye otro renacido");cmd("renmaz publico si");
+                move(owner,"cavernas_cristal");owner.teleport(new Location(owner.getWorld(),200.5,100,200.5));
+                owner.getLocation().getChunk().load();owner.getWorld().addPluginChunkTicket(12,12,this);
+                runtime.getConfig().set("mythic.astral_renmaz_probe.tier",4);
+            },
+            ()->{snapshots[1]=(LivingEntity)io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper()
+                .spawnMythicMob("astral_renmaz_probe",new Location(world("cavernas_cristal"),200.5,100,200.5));},
+            ()->{
+                var boss=snapshots[1];
+                check(runtime.tier(boss)==10,"jefe abierto snapshot T10 para XP/dano");
+                double want=12500.0*625000000/55000;
+                check(Math.abs(boss.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()/want-1)<0.0001,"jefe cociente VIDA_REF exacto");
+                check(boss.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getModifiers().stream()
+                    .filter(m->m.getKey().toString().equals("astral:renmaz")).count()==1,"un solo modificador de tier");
+                check(boss.customName()!=null && net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(boss.customName()).contains("[T10]"),"cartel del jefe T10");
+                move(owner,"lobby");
             });
         }
         case "claim" -> {
@@ -203,6 +269,9 @@ public final class RenmazProbe extends JavaPlugin {
         }
         var ch = (io.netty.channel.embedded.EmbeddedChannel) connection.channel;
         Bukkit.getScheduler().runTaskTimer(this, () -> ch.releaseOutbound(), 1, 1);
-        var player = fake.getBukkitEntity(); player.setGameMode(GameMode.SURVIVAL); return player;
+        var player = fake.getBukkitEntity(); player.setGameMode(GameMode.SURVIVAL);
+        player.setGravity(false);
+        Bukkit.getPluginManager().callEvent(new org.bukkit.event.player.PlayerJoinEvent(player,net.kyori.adventure.text.Component.empty()));
+        return player;
     }
 }

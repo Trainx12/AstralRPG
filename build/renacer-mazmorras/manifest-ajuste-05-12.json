@@ -1,0 +1,32 @@
+[
+  {
+    "local": "build/renacer-mazmorras/zzzzzz-AstralRPG-RenacerMazmorras.zip",
+    "destino": "world/datapacks/zzzzzz-AstralRPG-RenacerMazmorras.zip",
+    "sha256": "fd69ececf78c22422a929eeb875c3aeb9fbae6d616d04fe06ec8fee9d32e2cd1"
+  },
+  {
+    "local": "build/runtime/AstralProgression.jar",
+    "destino": "plugins/update/AstralProgression.jar",
+    "sha256": "fce2e093ba5dd93cf47f8a6ca7a3f7eb2db59a872245df076615782132ae9948"
+  },
+  {
+    "local": "build/vacio/AstralVacio.jar",
+    "destino": "plugins/update/AstralVacio.jar",
+    "sha256": "67cc6abfe29f8ec51874e3dbddcca20f122b8812cfbdf103d3d50cdf8e52f3d6"
+  },
+  {
+    "local": "build/mazmorras/astral_mazmorras_copias.sk",
+    "destino": "plugins/Skript/scripts/astral_mazmorras_copias.sk",
+    "sha256": "d1ed05b6f8ae0ad4bfb9bc204d4adf22c63d4d0efbe9865bcde5db0115612058"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_nave.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_nave.yml",
+    "sha256": "7101449314adeac70103ad17f5796a37337107ab7d535f6067b5dfb1e9774916"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/cofre_fosa.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/cofre_fosa.yml",
+    "sha256": "9b5f53352695dd4b5b0c8048e26def21427789f2758a94a32117116034a02f0c"
+  }
+]

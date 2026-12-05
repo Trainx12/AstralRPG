@@ -345,7 +345,7 @@ public final class AstralVacio extends JavaPlugin implements Listener {
                 if (!j.getScoreboardTags().contains("vac.jefe") || j.getScoreboardTags().contains("vac.vida")) continue;
                 var mh = j.getAttribute(Attribute.MAX_HEALTH);
                 if (mh == null) continue;
-                mh.setBaseValue(vida); j.setHealth(vida); j.addScoreboardTag("vac.vida");
+                mh.setBaseValue(vida); j.setHealth(mh.getValue()); j.addScoreboardTag("vac.vida");
             }
         }, ticks);
     }

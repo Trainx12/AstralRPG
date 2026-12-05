@@ -1,6 +1,7 @@
 # Renacidos: +5 una sola vez. Por defecto solo ByTrainx.
 on load:
     execute console command "scoreboard objectives add astral.renmaz dummy"
+    execute console command "scoreboard objectives add astral.rmt dummy"
     set {_publico} to 0
     if {renmaz.publico} is true:
         set {_publico} to 1
@@ -72,15 +73,32 @@ function renmaz_marcar(d: text, activa: boolean):
     if {_d} starts with "santuario_azeroth":
         set {_w} to "world_minecraft_%{_d}%"
     set {renmaz.activa::%{_w}%} to {_activa}
+    if {_activa} is false:
+        delete {renmaz.skill::%{_w}%}
+        execute console command "scoreboard players set %{_d}% astral.rmt 0"
     set {_v} to 0
     if {_activa} is true:
         set {_v} to 1
     execute console command "scoreboard players set %{_d}% astral.renmaz %{_v}%"
 
 function renmaz_tier(w: text, base: number) :: number:
+    if {_w} starts with "nave" or "fosa":
+        set {_skill} to {renmaz.skill::%{_w}%} ? 0
+        return min(10, max({_base}, {_skill}))
     if {renmaz.activa::%{_w}%} is true:
         return min(10, {_base} + 5)
     return {_base}
+
+function renmaz_capturar(d: text, p: player):
+    if {_d} does not start with "nave" or "fosa":
+        stop
+    execute console command "renmazskill %name of {_p}%"
+    loop 10 times:
+        if {_p} has scoreboard tag "astral.rskill%loop-number%":
+            set {_prev} to {renmaz.skill::%{_d}%} ? 0
+            set {renmaz.skill::%{_d}%} to max({_prev}, loop-number)
+    set {_t} to {renmaz.skill::%{_d}%} ? 0
+    execute console command "scoreboard players set %{_d}% astral.rmt %{_t}%"
 
 command /renmaz [<text>] [<text>]:
     permission: op
@@ -824,6 +842,7 @@ function maz_entrar(p: player, key: text):
     loop {_grupo::*}:
         if renmaz_habilita(loop-value) is true:
             renmaz_marcar({_d}, true)
+            renmaz_capturar({_d}, loop-value)
     if {_nueva} is true:
         delete {-maz.fin::%{_mundo::%{_elegida}%}%}
         delete {-maz.aviso::%{_mundo::%{_elegida}%}%}

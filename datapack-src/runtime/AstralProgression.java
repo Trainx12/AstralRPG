@@ -123,6 +123,14 @@ public final class AstralProgression extends JavaPlugin implements Listener {
             Bukkit.getScoreboardManager().getMainScoreboard().registerNewObjective("astral.renac",org.bukkit.scoreboard.Criteria.DUMMY,
                 net.kyori.adventure.text.Component.text("Renacimiento"));
         Bukkit.getScheduler().runTaskTimer(this, this::renacVida, 40, 100);
+        var board=Bukkit.getScoreboardManager().getMainScoreboard();
+        for(String name:List.of("astral.rskill","astral.rmt")) if(board.getObjective(name)==null)
+            board.registerNewObjective(name,org.bukkit.scoreboard.Criteria.DUMMY,net.kyori.adventure.text.Component.text(name));
+        getCommand("renmazskill").setExecutor((sender,command,label,args)->{
+            if(!(sender instanceof org.bukkit.command.ConsoleCommandSender) || args.length!=1) return true;
+            Player p=Bukkit.getPlayerExact(args[0]); if(p!=null) syncRenmazSkill(p); return true;
+        });
+        Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::syncRenmazSkill),1,1);
         getLogger().info("XP por tier, proteccion 2D y loot aditivo activos; survival="+survival);
     }
     private boolean scaledSplit(Slime mob) {
@@ -312,6 +320,42 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         return getConfig().getInt("dungeon-tiers."+mob.getWorld().getName(),0);
     }
 
+    public int renmazSkill(Player p) {
+        var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renmaz");
+        if(renac(p)<1 || p.isDead() || p.getGameMode()==GameMode.SPECTATOR ||
+            !(p.getName().equalsIgnoreCase("ByTrainx") || objective!=null && objective.getScore("#publico").getScore()==1)) return 0;
+        return Math.min(10,Math.max(playerTier(p,"fighting"),Math.max(playerTier(p,"sorcery"),playerTier(p,"archery"))));
+    }
+    public void syncRenmazSkill(Player p) {
+        int tier=renmazSkill(p);
+        var score=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.rskill").getScore(p.getName());
+        if(score.isScoreSet() && score.getScore()==tier) return;
+        for(int t=1;t<=10;t++) p.removeScoreboardTag("astral.rskill"+t);
+        if(tier>0) p.addScoreboardTag("astral.rskill"+tier);
+        score.setScore(tier);
+    }
+    public int renmazTarget(String world, Location location, int base) {
+        String row=renmazWorlds.getProperty(world);
+        if(row==null) return base;
+        String[] data=row.split(",");
+        var board=Bukkit.getScoreboardManager().getMainScoreboard();
+        if(!data[2].equals("skill")) {
+            var o=board.getObjective("astral.renmaz");
+            return o!=null && o.getScore(data[0]).getScore()==1 ? Integer.parseInt(data[2]) : base;
+        }
+        int skill=0;
+        if(data[3].equals("copy")) {
+            var o=board.getObjective("astral.rmt");
+            if(o!=null) skill=o.getScore(data[0]).getScore();
+        } else {
+            double nearest=128*128;
+            for(Player p:location.getWorld().getPlayers()) {
+                int t=renmazSkill(p); double d=p.getLocation().distanceSquared(location);
+                if(t>0 && d<=nearest) {nearest=d;skill=t;}
+            }
+        }
+        return Math.min(10,Math.max(base,skill));
+    }
     // Tabla inmutable en el JAR: no sobrescribe la config instalada del dueno.
     private final Properties renmazWorlds = new Properties();
     private final NamespacedKey renmazHealthKey=NamespacedKey.fromString("astral:renmaz");
@@ -321,10 +365,9 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         String row=renmazWorlds.getProperty(mob.getWorld().getName());
         if(row==null || mob instanceof Player || mob instanceof ArmorStand || friendly(mob)) return;
         String[] data=row.split(",");
-        var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renmaz");
-        if(objective==null || objective.getScore(data[0]).getScore()!=1) return;
-        int target=Integer.parseInt(data[2]);
-        double ratio=Double.parseDouble(data[3]);
+        boolean skill=data[2].equals("skill");
+        int captured=renmazTarget(mob.getWorld().getName(),mob.getLocation(),Integer.parseInt(data[1]));
+        if(!skill && captured==Integer.parseInt(data[1])) return;
         // Mythic termina de restaurar HEALTH al insertar la entidad. Se aplica una vez,
         // como modificador total independiente de astral:renac y de la escala visual.
         Bukkit.getScheduler().runTaskLater(this,()->{
@@ -333,7 +376,12 @@ public final class AstralProgression extends JavaPlugin implements Listener {
             boolean boss=getConfig().getBoolean("mythic."+e.getMobType().getInternalName()+".boss",false);
             boolean fixed=mob.getScoreboardTags().contains("astral.seen") &&
                 mob.getScoreboardTags().stream().noneMatch(t->t.matches("astral\\.mt(?:[1-9]|10)"));
-            if(!boss && !fixed) return; // las oleadas ya usan mob/roll
+            if(!boss && !fixed && !(skill && mob.getScoreboardTags().contains("ad.boss.scaled"))) return; // oleadas ya usan mob/roll
+            int base=skill ? Math.max(Integer.parseInt(data[1]),tier(mob)) : Integer.parseInt(data[1]);
+            int target=skill ? Math.max(base,captured) : captured;
+            if(target<=base) return;
+            // Cociente exacto VIDA_REF: conserva vida propia del jefe, x1,5 y modificadores independientes.
+            double ratio=skill ? Double.parseDouble(worldBossHealth.getProperty(""+target))/Double.parseDouble(worldBossHealth.getProperty(""+base)) : Double.parseDouble(data[3]);
             var health=mob.getAttribute(Attribute.MAX_HEALTH);
             if(health==null || health.getModifier(renmazHealthKey)!=null) return;
             double fraction=mob.getHealth()/health.getValue();
@@ -346,6 +394,12 @@ public final class AstralProgression extends JavaPlugin implements Listener {
                 Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.mt")
                     .getScore(mob.getUniqueId().toString()).setScore(target);
             } else mob.addScoreboardTag("astral.rmjt"+target);
+            for(int t=1;t<=10;t++) mob.removeScoreboardTag("astral.jm"+t);
+            if(mob.customName()!=null) {
+                var name=mob.customName().replaceText(net.kyori.adventure.text.TextReplacementConfig.builder()
+                    .match("\\[T(?:10|[1-9])\\]|Tier (?:VIII|VII|VI|IV|IX|III|II|X|V|I)").replacement("").build());
+                mob.customName(net.kyori.adventure.text.Component.text("[T"+target+"] ").append(name));
+            }
             mob.setHealth(Math.max(0.01,Math.min(health.getValue(),fraction*health.getValue())));
         },2);
     }
