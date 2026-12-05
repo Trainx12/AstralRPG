@@ -20,7 +20,9 @@
   de cofres; se reinicia la historia del Cronista (no las diarias), las Minas Astrales vuelven a la primera,
   plata a 0. Se conservan skills, cosmeticos, monturas, mascotas y equipo. Sufijo `✦N` y meta
   `astral_renacimiento` de LuckPerms.
-- Dificultad personal: mobs x(N+2) de vida y dano (se usa el renacimiento mas alto a 32 bloques).
+- Renacimiento N (01/12, se usa el mas alto a 32 bloques): tu dano a mobs x(1+0,5N), vida real de los mobs x(1+N),
+  dano de los mobs x(1+0,5N), XP de skill y plata de mobs x(1+0,5N), 10%N de drops Astral dobles (sin jefes) y
+  +5% de vida maxima propia por renacimiento. Lo aplica AstralProgression 1.7.0 con el objetivo `astral.renac`.
 - Tiers VI a X: todavia no existen ("se estan forjando").
 - Plata de los mobs: +100 % por renacimiento de quien lo mata (renacimiento 1 = x2, 2 = x3...).
   MythicMobs llama `astralplatamob <jugador> <plata>` (astral_renacimiento.sk). Los cofres de mazmorra no cambian.
@@ -39,7 +41,7 @@
 | Ranking | Mide | Cartel |
 |---|---|---|
 | Parkour Spiral / Spiral 2 / Paradise 3 | menor tiempo (largada al salir 3 bloques de la llegada) | atras de la llegada |
-| Mazmorra Infinita | nivel mas alto aguantado 2 min | lobby |
+| Mazmorra Infinita | nivel mas alto aguantado 2 min (solo cuenta jugando solo, 02/12) | lobby |
 | Santuario vs Trainx | menor tiempo del grupo | lobby y llegada del Santuario |
 | Minas Astrales | bloques picados en la semana | junto al NPC de Minas |
 | Bosque | troncos en la semana | llegada del Bosque |

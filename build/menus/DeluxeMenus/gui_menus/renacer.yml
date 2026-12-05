@@ -10,7 +10,6 @@
         "&7- Las mazmorras (y sus fragmentos:",
         "&7  se vuelven a conseguir).",
         "&7- La historia del Cronista.",
-        "&7- Las Minas Astrales.",
         "&7- Tu plata (y el Banco) vuelven a &e0$&7."
       ],
       "item_model": "astral:boton_pierdes"
@@ -20,7 +19,7 @@
       "slot": 15,
       "display_name": "&a&lTe quedas con",
       "lore": [
-        "&7- Tus skills.",
+        "&7- Tus skills y tus Minas Astrales.",
         "&7- Cosmeticos, monturas y mascotas.",
         "&7- Tu equipo, tambien el tier V."
       ],
@@ -31,11 +30,14 @@
       "slot": 22,
       "display_name": "&d&lRenacer",
       "lore": [
-        "&7El mundo se vuelve mas fiero para vos:",
-        "&7los mobs tienen x3 de vida y dano",
-        "&7(y +1 por cada renacimiento mas).",
-        "&7Despues llegan forjas nuevas:",
-        "&7tiers VI a X, que se estan forjando.",
+        "&7Cada renacimiento te hace mas fuerte",
+        "&7y al mundo mas fiero:",
+        "&a+50% &7de tu dano a mobs",
+        "&c+100% &7de vida de mobs, &c+50% &7de su dano",
+        "&a+50% &7de XP de skill y plata de mobs",
+        "&a+10% &7de chance de drops dobles",
+        "&a+5% &7de vida maxima",
+        "&8(se suma cada vez; en grupo cuenta el mas alto)",
         "",
         "&dY la estrella te concede un deseo."
       ],

@@ -382,6 +382,15 @@ function inf_rk_arriba(p: player, t0: number) :: boolean:
         return true
     return false
 
+# 02/12 (dueno): el ranking de la Infinita solo cuenta jugando solo. Cada copia es su propio mundo:
+# se cuentan los jugadores en supervivencia/aventura (admins en creativo/espectador no cuentan).
+function inf_rk_jugadores(w: world) :: number:
+    set {_c} to 0
+    loop all players in {_w}:
+        if gamemode of loop-player is survival or adventure:
+            add 1 to {_c}
+    return {_c}
+
 every 5 seconds:
     loop all players:
         set {_n} to name of world of loop-player
@@ -398,13 +407,19 @@ every 5 seconds:
             if "%{-rk.inf.run::%{_id}%}%" is not {_run}:
                 set {-rk.inf.run::%{_id}%} to {_run}
                 delete {-rk.inf.nulo::%{_id}%}
-                if inf_rk_arriba(loop-player, {_t0}) is true:
+                if inf_rk_jugadores(world of loop-player) > 1:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida no cuenta para el ranking: &7el ranking de la Infinita solo cuenta si jugas solo." to loop-player
+                else if inf_rk_arriba(loop-player, {_t0}) is true:
                     set {-rk.inf.nulo::%{_id}%} to true
                     send "&7[Ranking] &cEsta partida no cuenta para el ranking: &7tu equipo es de un tier mas alto que la sala. Para entrar al ranking elegi tu tier o uno mas alto." to loop-player
                 else:
                     send "&6[Ranking] &aEsta partida cuenta para el ranking. &7Velocidad %inf_rk_vel({_vel})%: puntos x%inf_rk_mult({_vel})%. &8(aguanta 2 minutos)" to loop-player
             else if {-rk.inf.nulo::%{_id}%} is not set:
-                if inf_rk_arriba(loop-player, {_t0}) is true:
+                if inf_rk_jugadores(world of loop-player) > 1:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida dejo de contar para el ranking: &7entro otro jugador (solo cuenta jugando solo)." to loop-player
+                else if inf_rk_arriba(loop-player, {_t0}) is true:
                     set {-rk.inf.nulo::%{_id}%} to true
                     send "&7[Ranking] &cEsta partida dejo de contar para el ranking: &7agarraste equipo de un tier mas alto que la sala." to loop-player
             {-rk.inf.nulo::%{_id}%} is not set

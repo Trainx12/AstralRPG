@@ -200,6 +200,17 @@ public final class BazarStore implements AutoCloseable {
             return oid;
         });
     }
+    /** 01/12 (dueno): oferta de venta del Mercader del server, sin consumir objetos ni tope de 14 ordenes.
+     *  Precio = maximo del rango vigente. La plata que cobra queda en order_credit (nadie la retira: sale de la economia). */
+    public synchronized long seed(String owner,String id,int qty)throws Exception {
+        return tx(()->{
+            if(!products.containsKey(id))throw new IllegalArgumentException("Producto desconocido: "+id);
+            if(qty<1||qty>71680)throw new IllegalArgumentException("Cantidad: 1 a 71.680.");
+            long price=range(id).max;
+            long oid=insert("INSERT INTO orders(owner,product,buy,quantity,remaining,price) VALUES(?,?,?,?,?,?)",owner,id,false,qty,qty,price);
+            match(oid);audit(owner,"seed",oid+" "+id+" "+qty+" @ "+price);return oid;
+        });
+    }
     Order find(long id)throws SQLException {
         try(var q=db.prepareStatement("SELECT * FROM orders WHERE id=?")){bind(q,id);try(var r=q.executeQuery()){if(!r.next())throw new IllegalArgumentException("Orden inexistente.");return order(r);}}
     }

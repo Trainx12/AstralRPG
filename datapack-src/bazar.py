@@ -234,7 +234,7 @@ def recategorizar():
 
 
 PLUGIN = """name: AstralBazar
-version: 1.5.1
+version: 1.5.2
 main: astral.AstralBazar
 api-version: '26.1.2'
 depend: [Vault]

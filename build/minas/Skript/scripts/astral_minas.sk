@@ -463,7 +463,7 @@ on load:
     set {-am.cost::20} to 250000000
     set {-am.costv::20} to 2500000000
     set {-am.value::20} to 4500.0
-    set {-am.mult::20} to 0.3344
+    set {-am.mult::20} to 0.3858
     set {-am.valuev::20} to 15000.0
     delete {-am.price::*}
     delete {-am.pricev::*}

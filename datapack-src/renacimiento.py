@@ -9,8 +9,9 @@ Salida:
 Como funciona (docs/DESEOS_Y_RANKINGS.md):
 - Trainx muere -> cada participante (supervivencia/aventura) recibe astral.trainx.vencido y un mensaje poetico.
 - /fragmentos -> boton RENACER (con los 7 fragmentos + Trainx vencido) -> confirmar -> se reinicia el progreso
-  y se abre la ventana del deseo. Dificultad personal: mobs x(N+2) para quien renacio N veces (se usa el mas alto
-  entre los jugadores cercanos).
+  y se abre la ventana del deseo. Desde 01/12 cada renacimiento N (el mas alto a 32 bloques) da: tu dano x(1+0,5N),
+  vida real de los mobs x(1+N), dano de los mobs x(1+0,5N), XP de skill y plata x(1+0,5N), 10%N de drops dobles y
+  +5% de vida maxima propia. Lo aplica AstralProgression (tanda5a.py) leyendo el objetivo astral.renac.
 - Epilogo de la historia del Cronista (misiones.py pone la etiqueta aq.deseo_lite) -> deseo lite.
 - /deseos (admin): pendientes con [Aprobar] [Rechazar]. Aprobar NO entrega nada: lo cumple el Admin a mano.
 """
@@ -83,13 +84,15 @@ def renacer_menu():
     items = {
         'pierdes': {'material': 'BARRIER', 'slot': SLOTS_RENACER[0], 'display_name': '&c&lSe reinicia',
                     'lore': ['&7- Las mazmorras (y sus fragmentos:', '&7  se vuelven a conseguir).', '&7- La historia del Cronista.',
-                             '&7- Las Minas Astrales.', '&7- Tu plata (y el Banco) vuelven a &e0$&7.']},
+                             '&7- Tu plata (y el Banco) vuelven a &e0$&7.']},
         'conservas': {'material': 'TOTEM_OF_UNDYING', 'slot': SLOTS_RENACER[1], 'display_name': '&a&lTe quedas con',
-                      'lore': ['&7- Tus skills.', '&7- Cosmeticos, monturas y mascotas.', '&7- Tu equipo, tambien el tier V.']},
+                      'lore': ['&7- Tus skills y tus Minas Astrales.', '&7- Cosmeticos, monturas y mascotas.', '&7- Tu equipo, tambien el tier V.']},
         'info': {'material': 'NETHER_STAR', 'slot': 22, 'display_name': '&d&lRenacer',
-                 'lore': ['&7El mundo se vuelve mas fiero para vos:', '&7los mobs tienen x3 de vida y dano',
-                          '&7(y +1 por cada renacimiento mas).', '&7Despues llegan forjas nuevas:',
-                          '&7tiers VI a X, que se estan forjando.', '', '&dY la estrella te concede un deseo.']},
+                 'lore': ['&7Cada renacimiento te hace mas fuerte', '&7y al mundo mas fiero:',
+                          '&a+50% &7de tu dano a mobs', '&c+100% &7de vida de mobs, &c+50% &7de su dano',
+                          '&a+50% &7de XP de skill y plata de mobs', '&a+10% &7de chance de drops dobles',
+                          '&a+5% &7de vida maxima', '&8(se suma cada vez; en grupo cuenta el mas alto)',
+                          '', '&dY la estrella te concede un deseo.']},
         'volver': {'material': 'ARROW', 'slot': 45, 'display_name': '&fVolver a los fragmentos',
                    'click_commands': ['[openguimenu] fragmentos']},
         'cerrar': {'material': 'BARRIER', 'slot': 53, 'display_name': '&cCerrar', 'click_commands': ['[close]']},
@@ -252,6 +255,7 @@ function astral_renacer(p: player):
     add 1 to {{astral.renac::%{{_id}}%}}
     set {{_r}} to {{astral.renac::%{{_id}}%}}
     set {{-renac::%{{_id}}%}} to {{_r}}
+    execute console command "scoreboard players set %{{_n}}% astral.renac %{{_r}}%"
     # Fragmentos, Trainx y cooldowns de las mazmorras: todo se vuelve a conseguir.
 {frag_reset}
     execute console command "lp user %{{_n}}% permission unset {VENCIDO}"
@@ -259,11 +263,7 @@ function astral_renacer(p: player):
     # Historia del Cronista (las diarias no se tocan).
 {hist_reset}
     execute console command "tag %{{_n}}% remove aq.title"
-    # Minas Astrales: vuelve a la primera.
-    delete {{am.rank::%{{_id}}%}}
-    delete {{am.blocks::%{{_id}}%}}
-    delete {{am.minutes::%{{_id}}%}}
-    delete {{-am.b::%{{_id}}%}}
+    # Minas Astrales: NO se reinician (01/12, dueno). Tienen su propio renacer en /minas.
     # Plata a 0, insignia y contador para PlaceholderAPI.
     execute console command "eco set %{{_n}}% 0"
     # El Banco Astral (economia.py) tambien vuelve a 0: si no, renacer no costaria nada.
@@ -271,7 +271,7 @@ function astral_renacer(p: player):
     execute console command "lp user %{{_n}}% meta set astral_renacimiento %{{_r}}%"
     execute console command "lp user %{{_n}}% meta setsuffix 50 "" &d✦%{{_r}}%"""
     set {{astral.deseo.tiene::%{{_id}}%}} to "completo"
-    send title "&d&lRenaciste" with subtitle "&7Renacimiento &f%{{_r}}%&7: el mundo ahora es mas fiero" to {{_p}} for 5 seconds
+    send title "&d&lRenaciste" with subtitle "&7Renacimiento &f%{{_r}}%&7: mas fuerte, y el mundo mas fiero" to {{_p}} for 5 seconds
     play sound "entity.wither.death" with volume 0.6 to {{_p}}
     play sound "ui.toast.challenge_complete" to {{_p}}
     execute console command "execute at %{{_n}}% run particle minecraft:end_rod ~ ~1 ~ 1 2 1 0.1 300 force"
@@ -280,7 +280,14 @@ function astral_renacer(p: player):
     send "&d«Volviste a empezar, pero no sos el mismo. Pedi tu deseo.»" to {{_p}}
     astral_deseo_abrir({{_p}})
 
-# Dificultad personal: mobs x(N+2) de vida y dano. Se usa el renacimiento mas alto cerca (grupos).
+# Renacimiento (01/12): dano, vida de mobs, XP, drops y vida propia los aplica AstralProgression con el objetivo
+# astral.renac. Aca solo se mantiene ese numero (y {{-renac::}} para la plata, economia.py).
+on script load:
+    execute console command "scoreboard objectives add astral.renac dummy"
+    loop all players:
+        set {{-renac::%uuid of loop-player%}} to {{astral.renac::%uuid of loop-player%}} ? 0
+        execute console command "scoreboard players set %name of loop-player% astral.renac %{{-renac::%uuid of loop-player%}}%"
+
 function astral_renac_cerca(l: location) :: number:
     set {{_m}} to 0
     loop all players in radius 32 around {{_l}}:
@@ -291,20 +298,7 @@ function astral_renac_cerca(l: location) :: number:
 
 on join:
     set {{-renac::%uuid of player%}} to {{astral.renac::%uuid of player%}} ? 0
-
-on damage of player with priority highest:
-    attacker is set
-    attacker is not a player
-    set {{_r}} to astral_renac_cerca(location of victim)
-    {{_r}} > 0
-    set damage to damage * ({{_r}} + 2)
-
-on damage with priority highest:
-    victim is not a player
-    attacker is a player
-    set {{_r}} to astral_renac_cerca(location of victim)
-    {{_r}} > 0
-    set damage to damage / ({{_r}} + 2)
+    execute console command "scoreboard players set %name of player% astral.renac %{{-renac::%uuid of player%}}%"
 
 # Plata de los mobs: astralplatamob vive en astral_economia.sk (economia.py).
 

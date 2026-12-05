@@ -193,7 +193,7 @@ astral_forja_golem_forja:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @self ~onTimer:240
   - skill{s=TANDA2_forja_AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=TANDA2_forja_AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
   - skill{s=TANDA2_forja_AST_FASE_astral_golem_forja_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}

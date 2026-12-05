@@ -66,6 +66,7 @@ public final class AstralBazar extends JavaPlugin implements Listener {
             Bukkit.getScheduler().runTaskTimer(this,this::clock,1200,1200);
             Bukkit.getScheduler().runTaskTimer(this,()->{if(!paused&&healthy)try{store.drain();deliverNotices();}catch(Exception e){failure(e);}},20,20);
             getLogger().info("Bazar privado listo: "+products.size()+" productos. publico="+getConfig().getBoolean("publico"));
+            Bukkit.getScheduler().runTaskLater(this,()->{try{String r=sembrar(false);if(r!=null)getLogger().info(r);}catch(Exception e){failure(e);}},100);
         } catch(Exception e){getLogger().log(java.util.logging.Level.SEVERE,"No se pudo iniciar Bazar; deshabilitado",e);getServer().getPluginManager().disablePlugin(this);}
     }
     void saveResourceIfMissing(String name){if(!getDataFolder().toPath().resolve(name).toFile().exists())saveResource(name,false);}
@@ -195,7 +196,8 @@ public final class AstralBazar extends JavaPlugin implements Listener {
                     case "recargar"->{reloadConfig();store.dynamicEnabled=getConfig().getBoolean("limites-dinamicos.activo",true);loadTitles();paused=getConfig().getBoolean("pausado")||!healthy;say(sender,"Config recargada. Cambios de catálogo requieren reinicio para preservar órdenes.");}
                     case "ver"->{if(args.length<3)throw new IllegalArgumentException("/bazar admin ver <jugador>");var op=Bukkit.getOfflinePlayer(args[2]);String id=op.getUniqueId().toString();say(sender,"UUID "+id+" saldo "+money(store.wallet(id))+"; órdenes "+store.orders(id)+"; retiros "+store.claims(id).size());}
                     case "cancelar"->{if(args.length<3)throw new IllegalArgumentException("/bazar admin cancelar <orden>");long id=Long.parseLong(args[2]);store.cancel(store.find(id).owner(),id);say(sender,"Cancelada; devolución para retirar.");}
-                    default->say(sender,"/bazar admin pausar|reanudar|ver <jugador>|cancelar <orden>|recargar");
+                    case "sembrar"->say(sender,Objects.requireNonNullElse(sembrar(true),"Sin sembrar.yml."));
+                    default->say(sender,"/bazar admin pausar|reanudar|ver <jugador>|cancelar <orden>|recargar|sembrar");
                 }
             }catch(Exception e){say(sender,e.getMessage());}return true;
         }
@@ -205,6 +207,21 @@ public final class AstralBazar extends JavaPlugin implements Listener {
             String text=String.join(" ",Arrays.copyOfRange(args,1,args.length));acceptInput(p,text);return true;
         }
         inputs.remove(p.getUniqueId());inputDeadlines.remove(p.getUniqueId());act(p,()->home(p));return true;
+    }
+    /** 01/12 (dueno): "fomentar el bazar". sembrar.yml (carpeta del plugin): dueno (UUID del Mercader del server),
+     *  hecho (true = ya sembrado) y productos {id: cantidad}. Al arrancar siembra una sola vez; /bazar admin sembrar fuerza. */
+    String sembrar(boolean force)throws Exception {
+        var f=getDataFolder().toPath().resolve("sembrar.yml").toFile();if(!f.exists())return null;
+        var y=YamlConfiguration.loadConfiguration(f);
+        if(y.getBoolean("hecho")&&!force)return null;
+        String owner=y.getString("dueno","00000000-0000-0000-0000-00000000a57a");
+        var sec=y.getConfigurationSection("productos");if(sec==null)return "sembrar.yml sin productos.";
+        int ok=0,bad=0;
+        for(String id:sec.getKeys(false)){
+            try{store.seed(owner,id,sec.getInt(id));ok++;}catch(Exception e){bad++;getLogger().warning("Sembrar "+id+": "+e.getMessage());}
+        }
+        y.set("hecho",true);y.save(f);
+        return "Bazar sembrado: "+ok+" ofertas del Mercader"+(bad>0?" ("+bad+" con error)":"")+".";
     }
     // Ventanas con el diseno del dueno (ventanas_bazar.py): el titulo es el dibujo (glifos del pack) y los
     // botones dibujados se atrapan con items invisibles. Con "diseno: false" vuelven las ventanas simples.

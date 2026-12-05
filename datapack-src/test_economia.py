@@ -54,8 +54,8 @@ class Cobertura(unittest.TestCase):
         paga = [round(vf[r - 1] * minas.mult(r)) for r in range(1, len(vf) + 1)]
         self.assertEqual(paga, sorted(paga))
         self.assertTrue(all(minas.mult(r) == 1 for r in range(1, 7)))
-        self.assertEqual(paga[-1], 1505)   # 01/12 (dueno): el doble que Diamante III
-        self.assertEqual(round(1505 * 27 * 64, -5), 2_600_000)
+        self.assertEqual(paga[-1], 1736)   # 02/12 (dueno): 3M por inventario
+        self.assertEqual(round(1736 * 27 * 64, -5), 3_000_000)
         self.assertEqual(minas.MINES[4][-1], minas.COSTS_VIEJOS[4])   # Esmeralda I: mismo costo
         sk = minas.script()
         self.assertIn('set {-am.mult::13} to', sk)

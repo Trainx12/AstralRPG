@@ -143,9 +143,9 @@ MINAS_VALOR = _VF[:6] + [round(_VF[5] * MINAS_SUBA ** ((n - 6) / (len(MIXES) - 6
 
 
 # 01/12 (dueno): Netherita III no convenia (790 contra 752 de Diamante III, y cuesta muchisimo llegar).
-# Ahora paga el doble que Diamante III: 1.505 por bloque = 2.600.000 por inventario sin hotbar (27 x 64).
+# Ahora paga el doble que Diamante III. 02/12 (dueno): 3.000.000 por inventario sin hotbar (27 x 64) = 1.736 por bloque.
 # Solo cambia la venta rapida de quien tiene Netherita III abierta; MINAS_VALOR (Cavernas/Vacio) queda igual.
-NETHERITA_III_VALOR = round(2_600_000 / (27 * 64))
+NETHERITA_III_VALOR = round(3_000_000 / (27 * 64))
 
 
 def mult(rank):
