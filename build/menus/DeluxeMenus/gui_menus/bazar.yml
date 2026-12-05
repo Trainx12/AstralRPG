@@ -371,142 +371,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] astralmenu_subastas<delay=3>'
-  'intercambio_0':
-    material: PAPER
-    slot: 32
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_0'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_1':
-    material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_1'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_2'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_3':
-    material: PAPER
-    slot: 35
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_3'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_4':
-    material: PAPER
-    slot: 41
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_4'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_5':
-    material: PAPER
-    slot: 42
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_5'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_6':
-    material: PAPER
-    slot: 43
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_6'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
-  'intercambio_7':
-    material: PAPER
-    slot: 44
-    amount: 1
-    display_name: '&b&lIntercambio'
-    lore:
-    - '&7Cambia objetos y oro cara a cara'
-    - '&7con otro jugador: &f/trade <jugador>'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    item_model: 'astral:servicios/bazar_intercambio_7'
-    priority: 2
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[close]'
-    - '[message] &bIntercambio: &fescribe &e/trade <jugador> &fcerca de el.'
-    - '[message] &7Los dos ponen sus objetos u oro y confirman. Nadie pierde nada si se cancela.'
   'bazar_0':
     material: PAPER
     slot: 32
@@ -518,12 +382,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_0'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -539,12 +397,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_1'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -560,12 +412,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_2'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -581,12 +427,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_3'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -602,12 +442,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_4'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -623,12 +457,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_5'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -644,12 +472,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_6'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
@@ -665,12 +487,6 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:servicios/bazar_bazar_7'
-    priority: 1
-    view_requirement:
-      requirements:
-        permiso:
-          type: has permission
-          permission: astral.bazar.usar
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'

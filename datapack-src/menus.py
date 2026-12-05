@@ -20,8 +20,8 @@ from misiones import CHAPTERS, DAILIES
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "..", "build", "menus", "DeluxeMenus")
 RULETA_TICKS = 140
-# Abrir solo despues de la prueba del dueno; coordinar publico en AstralBazar.
-BAZAR_PUBLICO = False
+# 05/12/2026: apertura autorizada; el acceso del plugin se abre por separado.
+BAZAR_PUBLICO = True
 # Puntaje del jugador (expansion 'ScoreboardObjectives' de PlaceholderAPI).
 SCORE = "%objective_score_{{{}}}%"   # con llaves: los nombres llevan guion bajo
 

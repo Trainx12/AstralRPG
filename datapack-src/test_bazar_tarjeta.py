@@ -40,7 +40,9 @@ class BazarCardTests(unittest.TestCase):
         base = root / 'build/abrir-todo-27-11/gui_menus/bazar.yml'
         old = yaml.safe_load(base.read_text(encoding='utf8') if base.exists() else subprocess.check_output(
             ['git', 'show', 'f32b7d1~1:build/menus/DeluxeMenus/gui_menus/bazar.yml'], cwd=root))
-        new = yaml.safe_load(menus.bazar_menu())
+        # Comparar la variante privada historica; el valor por defecto ya es publico.
+        with patch.object(menus, 'BAZAR_PUBLICO', False):
+            new = yaml.safe_load(menus.bazar_menu())
         for key in list(new['items']):
             if key.startswith('bazar_'):
                 del new['items'][key]
