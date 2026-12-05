@@ -419,7 +419,7 @@ mythic:
     elite: false
   astral_esq_guardian:
     tier: 1
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_mina_sala1:
     tier: 2
@@ -435,7 +435,7 @@ mythic:
     elite: false
   astral_esq_guardian_mina_sala1:
     tier: 2
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_mina_sala2:
     tier: 2
@@ -451,7 +451,7 @@ mythic:
     elite: false
   astral_esq_guardian_mina_sala2:
     tier: 2
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_mina_sala3:
     tier: 2
@@ -467,7 +467,7 @@ mythic:
     elite: false
   astral_esq_guardian_mina_sala3:
     tier: 2
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_mina_sala4:
     tier: 2
@@ -483,7 +483,7 @@ mythic:
     elite: false
   astral_esq_guardian_mina_sala4:
     tier: 2
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_bosque_sala1:
     tier: 1
@@ -499,7 +499,7 @@ mythic:
     elite: false
   astral_esq_guardian_bosque_sala1:
     tier: 1
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_bosque_sala2:
     tier: 1
@@ -515,7 +515,7 @@ mythic:
     elite: false
   astral_esq_guardian_bosque_sala2:
     tier: 1
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_tumba_sala1:
     tier: 3
@@ -531,7 +531,7 @@ mythic:
     elite: false
   astral_esq_guardian_tumba_sala1:
     tier: 3
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_tumba_sala2:
     tier: 3
@@ -547,7 +547,7 @@ mythic:
     elite: false
   astral_esq_guardian_tumba_sala2:
     tier: 3
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_tumba_sala3:
     tier: 3
@@ -563,7 +563,7 @@ mythic:
     elite: false
   astral_esq_guardian_tumba_sala3:
     tier: 3
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_cumbre_sala1:
     tier: 4
@@ -579,7 +579,7 @@ mythic:
     elite: false
   astral_esq_guardian_cumbre_sala1:
     tier: 4
-    boss: true
+    boss: false
     elite: false
   astral_esq_arquero_cumbre_sala2:
     tier: 4
@@ -595,7 +595,7 @@ mythic:
     elite: false
   astral_esq_guardian_cumbre_sala2:
     tier: 4
-    boss: true
+    boss: false
     elite: false
   astral_planta_salvaje:
     tier: 1

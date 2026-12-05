@@ -8,6 +8,20 @@ import escala as S
 
 
 class RenacerMazmorrasTests(unittest.TestCase):
+    def test_guardian_oleada_no_es_jefe(self):
+        from tanda5a import mythic_catalog
+        from mobs.tanda3b import definitions
+        catalog = mythic_catalog()
+        mobs, _ = definitions()
+        for mid in mobs:
+            if mid.startswith('astral_esq_'):
+                self.assertFalse(catalog[mid]['boss'], mid)
+        self.assertTrue(catalog['astral_mina_guardian']['boss'])
+        self.assertTrue(catalog['astral_bosque_chaman']['boss'])
+        self.assertEqual(26 * S.VIDA_MOB[6], 1625000)
+        self.assertEqual(26 * S.VIDA_MOB[6] * 2, 3250000)
+        self.assertEqual(26 * S.VIDA_MOB[6] * 2 * S.VIDA_REF[6] / S.VIDA_REF[1], 8125000000)
+
     def test_privado_publico_y_repetidos(self):
         for n in (1, 2, 3, 50):
             self.assertTrue(R.habilita('ByTrainx', n))

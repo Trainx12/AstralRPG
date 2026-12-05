@@ -118,6 +118,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskTimer(this, () -> Bukkit.getWorlds().forEach(w ->
             w.getLivingEntities().forEach(this::protectPet)), 1, 20);
         Bukkit.getWorlds().forEach(w -> w.getLivingEntities().forEach(this::trackSplit));
+        Bukkit.getWorlds().forEach(w -> w.getLivingEntities().forEach(this::repairRenmazHealth));
         Bukkit.getScheduler().runTaskTimer(this, this::tinySplitAttacks, 1, 10);
         if(Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renac")==null)
             Bukkit.getScoreboardManager().getMainScoreboard().registerNewObjective("astral.renac",org.bukkit.scoreboard.Criteria.DUMMY,
@@ -359,6 +360,39 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     // Tabla inmutable en el JAR: no sobrescribe la config instalada del dueno.
     private final Properties renmazWorlds = new Properties();
     private final NamespacedKey renmazHealthKey=NamespacedKey.fromString("astral:renmaz");
+    private final NamespacedKey tierHealthKey=NamespacedKey.fromString("astral:tier");
+    // Old configs classified Guardian Musgoso as a boss because its ID contains guardian.
+    // The attribute is authoritative: mob/tN already supplies the complete tier scale.
+    private void repairRenmazHealth(Entity entity) {
+        if(!(entity instanceof LivingEntity mob) || mob instanceof Player) return;
+        var health=mob.getAttribute(Attribute.MAX_HEALTH);
+        if(health==null || health.getModifier(tierHealthKey)==null) return;
+        var duplicate=health.getModifier(renmazHealthKey);
+        if(duplicate==null) return;
+        double fraction=mob.getHealth()/health.getValue();
+        health.removeModifier(duplicate);
+        // renmazSpawn also overwrote the displayed tier; recover the original roll,
+        // including the +/-1 variant, from the surviving tier modifier.
+        double scale=health.getModifier(tierHealthKey).getAmount()+1;
+        for(int t=1;t<=10;t++) {
+            double expected=Double.parseDouble(worldBossHealth.getProperty(""+t))/500;
+            if(Math.abs(scale/expected-1)>0.000001) continue;
+            for(int old=1;old<=10;old++) mob.removeScoreboardTag("astral.mt"+old);
+            mob.addScoreboardTag("astral.mt"+t);
+            var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.mt");
+            if(objective!=null) objective.getScore(mob.getUniqueId().toString()).setScore(t);
+            if(mob.customName()!=null) mob.customName(mob.customName().replaceText(
+                net.kyori.adventure.text.TextReplacementConfig.builder().match("\\[T(?:10|[1-9])\\]")
+                    .replacement("[T"+t+"]").build()));
+            break;
+        }
+        mob.setHealth(Math.max(0.01,Math.min(health.getValue(),fraction*health.getValue())));
+        if(mob.getScoreboardTags().contains("astral.hpname"))
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"execute as "+mob.getUniqueId()+" run function astral:mob/vida");
+    }
+    @EventHandler public void repairRenmazLoad(EntitiesLoadEvent e) {
+        e.getEntities().forEach(this::repairRenmazHealth);
+    }
     @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true)
     public void renmazSpawn(io.lumine.mythic.bukkit.events.MythicMobSpawnEvent e) {
         LivingEntity mob=e.getLivingEntity();
@@ -373,6 +407,8 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskLater(this,()->{
             if(!mob.isValid() || mob.isDead() || mob.isInvulnerable() || friendly(mob) ||
                 mob.getScoreboardTags().contains("inf.mob")) return;
+            var health=mob.getAttribute(Attribute.MAX_HEALTH);
+            if(health==null || health.getModifier(tierHealthKey)!=null) return;
             boolean boss=getConfig().getBoolean("mythic."+e.getMobType().getInternalName()+".boss",false);
             boolean fixed=mob.getScoreboardTags().contains("astral.seen") &&
                 mob.getScoreboardTags().stream().noneMatch(t->t.matches("astral\\.mt(?:[1-9]|10)"));
@@ -382,8 +418,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
             if(target<=base) return;
             // Cociente exacto VIDA_REF: conserva vida propia del jefe, x1,5 y modificadores independientes.
             double ratio=skill ? Double.parseDouble(worldBossHealth.getProperty(""+target))/Double.parseDouble(worldBossHealth.getProperty(""+base)) : Double.parseDouble(data[3]);
-            var health=mob.getAttribute(Attribute.MAX_HEALTH);
-            if(health==null || health.getModifier(renmazHealthKey)!=null) return;
+            if(health.getModifier(renmazHealthKey)!=null) return;
             double fraction=mob.getHealth()/health.getValue();
             health.addModifier(new org.bukkit.attribute.AttributeModifier(renmazHealthKey,ratio-1,
                 org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1,EquipmentSlotGroup.ANY));

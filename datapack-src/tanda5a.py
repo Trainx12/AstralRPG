@@ -97,7 +97,7 @@ def mythic_catalog():
             fixed = next((t for w, t in TIER_MAZMORRA.items() if w in iid), 0)
             # Mundo abierto: la etiqueta del datapack manda; fallback T1 hasta su primer tick.
             result[iid] = {'tier': int(next(g for g in tier.groups() if g)) if tier else fixed or 1,
-                           'boss': bool(mob.get('BossBar', {}).get('Enabled')) or any(s in iid for s in ('guardian', 'ancestral', 'jefe')),
+                           'boss': not iid.startswith('astral_esq_') and (bool(mob.get('BossBar', {}).get('Enabled')) or any(s in iid for s in ('guardian', 'ancestral', 'jefe'))),
                            'elite': 'elite' in iid}
     return result
 
@@ -304,7 +304,7 @@ def build(java, server):
         for p in sorted((target/'astral').glob('AstralProgression*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(), (2026,11,11,0,0,0)), p.read_bytes())
         z.writestr(zipfile.ZipInfo('plugin.yml', (2026,11,11,0,0,0)),
-                   "name: AstralProgression\nversion: 1.9.0\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\ncommands:\n  renmazskill:\n    permission: astral.renmaz.internal\npermissions:\n  astral.renmaz.internal:\n    default: op\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
+                   "name: AstralProgression\nversion: 1.9.1\nmain: astral.AstralProgression\napi-version: '26.1.2'\ndepend: [AuraSkills, MythicMobs, GriefPrevention]\nsoftdepend: [Vault, LuckPerms, EconomyShopGUI, ExpendableBackpacks, AxGraves, AstralParty]\ncommands:\n  renmazskill:\n    permission: astral.renmaz.internal\npermissions:\n  astral.renmaz.internal:\n    default: op\n  astral.xp.tierbonus:\n    default: false\n  astral.xp.partysplit:\n    default: false\n")
         z.writestr(zipfile.ZipInfo('config.yml', (2026,11,11,0,0,0)), yaml.safe_dump(config, sort_keys=False))
         from minijuegos import parkour_worlds
         z.writestr('split-excluded-worlds.txt', '\n'.join(parkour_worlds())+'\n')

@@ -107,6 +107,18 @@ command /rmtest <player> <text>:
   - addtag{tag=astral.seen} @self ~onSpawn
   - addtag{tag=probe.boss} @self ~onSpawn
 ''', encoding='utf8')
+    # Real guardian definition and room initializer, without the private visual model.
+    from mobs.tanda3b import definitions
+    mobs, skills = definitions()
+    guardian = next(k for k in mobs if k.startswith('astral_esq_guardian_bosque_'))
+    wave = mobs[guardian].copy()
+    wave['Options'] = dict(wave['Options'], NoAI=True)
+    wave['Skills'] = wave['Skills'][:1]
+    (mm / 'guardian.yml').write_text(yaml.safe_dump({guardian: wave}), encoding='utf8')
+    init = wave['Skills'][0].split('s=')[1].split('}')[0]
+    skill_dir = plugins / 'MythicMobs/skills'
+    skill_dir.mkdir(exist_ok=True)
+    (skill_dir / 'guardian.yml').write_text(yaml.safe_dump({init: skills[init]}), encoding='utf8')
     (server / 'eula.txt').write_text('eula=true\n')
     (server / 'server.properties').write_text('server-ip=127.0.0.1\nserver-port=0\nonline-mode=false\nlevel-name=world\n'
         'level-type=minecraft:flat\ngenerate-structures=false\nmanagement-server-enabled=false\nview-distance=2\nsimulation-distance=2\n')
@@ -149,9 +161,11 @@ command /rmtest <player> <text>:
                 raise RuntimeError('Skript no cargo: ' + str(log))
             for cmd, delay in [('setup', 40), ('private', 2), ('normal', 5), ('reborn', 5), ('boss', 2),
                                ('bosscheck', 2), ('late', 7), ('infinite', 5), ('reward', 2), ('leave', 7),
-                               ('empty', 1), ('extras', 10), ('claim', 2)]:
+                               ('empty', 1), ('extras', 10), ('claim', 2), ('guardian', 12)]:
                 command('renmazprobe ' + cmd)
                 time.sleep(delay)
+                if cmd == 'guardian':
+                    until('RENMAZ guardian terminado')
             command('renmazprobe result')
             until('RENMAZ RESULT')
         finally:
@@ -163,9 +177,11 @@ command /rmtest <player> <text>:
     if 'RENMAZ RESULT failures=0' not in text or 'RENMAZ FAIL' in text or 'RENMAZ EXCEPTION' in text:
         raise AssertionError(str(log))
     report = {'checks': text.count('RENMAZ PASS '), 'failures': 0, 'skript_sin_errores': True,
-              'paper': '26.1.2', 'progression': '1.9.0', 'encuentros': '1.0.1', 'jugadores': 'NMS simulados; sin cliente real',
+              'guardian_matriz_terminada': 'RENMAZ guardian terminado' in text,
+              'guardian_mundos': 11, 'guardian_casos_normal_renacido': 22,
+              'paper': '26.1.2', 'progression': '1.9.1', 'encuentros': '1.0.1', 'jugadores': 'NMS simulados; sin cliente real',
               'registros': 'Datapack real, sin load/tick de otros sistemas; sin tickets de mapas privados'}
-    (ROOT / 'build/renacer-mazmorras/verificacion-paper.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
+    (work / 'verificacion-paper.json').write_text(json.dumps(report, indent=2) + '\n', encoding='utf8')
 
 
 if __name__ == '__main__':

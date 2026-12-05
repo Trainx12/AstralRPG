@@ -17,6 +17,7 @@ public final class RenmazProbe extends JavaPlugin {
     static final String FLAT = "{\"layers\":[{\"block\":\"minecraft:air\",\"height\":1}],\"biome\":\"minecraft:the_void\"}";
     World world(String name) {
         var w = Bukkit.getWorld(name);
+        if(w==null) w=Bukkit.getWorld(NamespacedKey.minecraft(name));
         return w != null ? w : Bukkit.createWorld(new WorldCreator(name).type(WorldType.FLAT).generatorSettings(FLAT).generateStructures(false));
     }
     void cmd(String c) {
@@ -237,6 +238,74 @@ public final class RenmazProbe extends JavaPlugin {
                 check(boss.customName()!=null && net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(boss.customName()).contains("[T10]"),"cartel del jefe T10");
                 move(owner,"lobby");
             });
+        }
+        case "guardian" -> {
+            move(p.get("other"),"lobby");
+            var owner=p.get("owner");
+            var user=dev.aurelium.auraskills.api.AuraSkillsApi.get().getUser(owner.getUniqueId());
+            for(var skill:List.of(dev.aurelium.auraskills.api.skill.Skills.FIGHTING,
+                dev.aurelium.auraskills.api.skill.Skills.SORCERY,dev.aurelium.auraskills.api.skill.Skills.ARCHERY))
+                user.setSkillLevel(skill,42);
+            move(owner,"bosque_2");
+            cmd("scoreboard players set ByTrainx astral.renac 1");
+            cmd("scoreboard players set bosque_2 astral.renmaz 1");
+            var mm=io.lumine.mythic.bukkit.MythicBukkit.inst();
+            String id=mm.getMobManager().getMobNames().stream()
+                .filter(n->n.startsWith("astral_esq_guardian_bosque_")).findFirst().orElseThrow();
+            // Installed config from 1.9.0 remains wrong: the runtime must still be safe.
+            runtime.getConfig().set("mythic."+id+".boss",true);
+            List<String> worlds=List.of("bosque_2","mina","tumba","cumbre_hielo","forja_volcano",
+                "santuario_azeroth","nave","fosa","oceano","cavernas_cristal","vacio_estelar");
+            Deque<Action> tests=new ArrayDeque<>();
+            for(String w:worlds) for(boolean reborn:List.of(false,true)) {
+                LivingEntity[] sample=new LivingEntity[1];
+                tests.add(()->{
+                    move(owner,w);owner.getLocation().getChunk().load();
+                    owner.getWorld().addPluginChunkTicket(0,0,this);
+                    cmd("scoreboard players set "+w+" astral.renmaz "+(reborn?1:0));
+                    cmd("scoreboard players set "+w+" astral.rmt "+(reborn?7:0));
+                    cmd("scoreboard players set ByTrainx astral.renac "+(reborn?1:0));
+                    cmd("renmazskill ByTrainx"); // sync before spawning in this same tick
+                    sample[0]=(LivingEntity)mm.getAPIHelper().spawnMythicMob(id,owner.getLocation().clone().add(2,0,0));
+                });
+                tests.add(()->{
+                    var g=sample[0];var h=g.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH);
+                    var key=NamespacedKey.fromString("astral:renmaz");
+                    check(h.getModifier(key)==null,"guardian sin doble tier "+w+" renac="+reborn+" vida="+h.getValue());
+                    int tier=runtime.tier(g);
+                    int base=switch(w) {
+                        case "bosque_2"->1; case "mina","oceano"->2; case "tumba","fosa"->3;
+                        case "cumbre_hielo","cavernas_cristal"->4; case "vacio_estelar"->6; default->5;
+                    };
+                    if(!reborn) check(Math.abs(tier-base)<=1,"sin renacer conserva tier local "+w);
+                    else if(List.of("nave","fosa","oceano","cavernas_cristal","vacio_estelar").contains(w))
+                        check(tier==7,"renacido skill T7 sincronizada "+w);
+                    double[] ref={20,500,2400,11500,55000,262500,1250000,5937500,28125000,132812500,625000000};
+                    double expected=26*ref[tier]/20;
+                    if(w.startsWith("santuario") || w.equals("nave")) expected*=1.5;
+                    var elite=h.getModifier(NamespacedKey.fromString("astral:elite"));
+                    if(elite!=null) expected*=1+elite.getAmount();
+                    check(Math.abs(h.getValue()/expected-1)<0.0001,"guardian escala T"+tier+" "+w+" esperada="+expected);
+                    if(reborn) {
+                        // Exercise the health method used by the damage listener twice (x2).
+                        var method=runtime.getClass().getDeclaredMethod("renacHealth",LivingEntity.class,int.class);
+                        method.setAccessible(true);method.invoke(runtime,g,1);method.invoke(runtime,g,1);
+                        check(Math.abs(h.getValue()/(expected*2)-1)<0.0001,"guardian renacimiento x2 estable "+w);
+                        // Simulate a persisted old mob at 40% HP and load its chunk.
+                        h.addModifier(new org.bukkit.attribute.AttributeModifier(key,2499,
+                            org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1));
+                        g.setHealth(h.getValue()*0.4);
+                        Bukkit.getPluginManager().callEvent(new org.bukkit.event.world.EntitiesLoadEvent(g.getChunk(),List.of(g)));
+                        check(h.getModifier(key)==null && Math.abs(g.getHealth()/(expected*2)-0.4)<0.0001,
+                            "repara viejo conserva porcentaje "+w);
+                        Bukkit.getPluginManager().callEvent(new org.bukkit.event.world.EntitiesLoadEvent(g.getChunk(),List.of(g)));
+                        check(Math.abs(g.getHealth()/(expected*2)-0.4)<0.0001,"recarga idempotente "+w);
+                    }
+                    g.remove();
+                });
+            }
+            tests.add(()->getLogger().info("RENMAZ guardian terminado"));
+            next(tests);
         }
         case "claim" -> {
             var economy=Bukkit.getServicesManager().getRegistration(net.milkbowl.vault.economy.Economy.class).getProvider();

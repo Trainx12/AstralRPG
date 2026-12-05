@@ -1,0 +1,19 @@
+{
+  "checks": 145,
+  "failures": 0,
+  "skript_sin_errores": true,
+  "guardian_matriz_terminada": true,
+  "guardian_mundos": 11,
+  "guardian_casos_normal_renacido": 22,
+  "paper": "26.1.2",
+  "progression": "1.9.1",
+  "encuentros": "1.0.1",
+  "jugadores": "NMS simulados; sin cliente real",
+  "registros": "Datapack real, sin load/tick de otros sistemas; sin tickets de mapas privados",
+  "jar_sha256": "c822c152e504b65f265163b2ad0388a567d297ad1d678070e2cfa7d56a20085f",
+  "baseline_1_9_0": {
+    "reproducido": true,
+    "vida_guardian_antes_de_renacimiento": 4062500000,
+    "vida_guardian_correcta": 1625000
+  }
+}

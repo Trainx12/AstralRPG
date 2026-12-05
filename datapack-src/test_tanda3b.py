@@ -5,7 +5,7 @@ from pathlib import Path
 import re
 import unittest
 import yaml
-from mobs.tanda3b import definitions, script, WEIGHTS
+from mobs.tanda3b import definitions, script, WEIGHTS, NUCLEAR_CHANCE
 from mobs.tanda2 import generate, path, expanded
 from mobs.mazmorra import MINA, mob_yml
 from mobs.mazmorras_data import catalog
@@ -123,7 +123,8 @@ class Tanda3bTests(unittest.TestCase):
         self.assertNotIn('astral_creeper_fantasma',self.mobs)
         sk=script(); self.assertIn('spawn reason is natural',sk)
         self.assertIn('name of world of event-entity is "world"',sk)
-        self.assertIn('chance of 30%',sk); self.assertIn('damage * 2',sk)
+        self.assertEqual(NUCLEAR_CHANCE, 10)
+        self.assertIn('chance of 10%',sk); self.assertIn('damage * 2',sk)
         self.assertIn('brightness{pid=face;b=15;s=15} @self',self.skills['AST_NUCLEAR_MODELO']['Skills'])
         self.assertIn('brightness{b=15;s=15} @self',self.skills['AST_NUCLEAR_HINCHAR']['Skills'])
         self.assertTrue(any('particles{p=dust;color=#6f8a2f;' in s for s in nuclear['Skills']))
