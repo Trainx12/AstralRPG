@@ -170,14 +170,29 @@ c.on('end',r=>console.log('BOT END',r));
             check('REQ_CAST yes' not in result, 'mana insuficiente no lanza')
             result = cmd('reqprobe ReqProbe missing')
             check('REQ_CHECK false' in result, 'lectura de habilidad ausente bloquea')
-            for iid, req in (('agua_espada', 20), ('espada_heroe_errante', 16)):
+            for iid, req in (('agua_espada', 22), ('espada_heroe_errante', 16)):
                 equip(iid)
                 cmd(f'auraskills:skills skill setlevel ReqProbe fighting {req-1}')
                 check('REQ_CHECK false' in cmd('reqprobe ReqProbe check'), iid+' debajo del requisito bloquea')
                 cmd(f'auraskills:skills skill setlevel ReqProbe fighting {req}')
                 check('REQ_CHECK true' in cmd('reqprobe ReqProbe check'), iid+' al requisito permite')
             equip('espada_destello')
-            check('REQ_CHECK true' in cmd('reqprobe ReqProbe missing'), 'especial sin requisito sigue permitido')
+            cmd('auraskills:skills skill setlevel ReqProbe fighting 16')
+            check('REQ_CHECK true' in cmd('reqprobe ReqProbe check'), 'espada_destello al requisito permite')
+            # 05/12 lag: con un item comun asw_identify no manda el comando; al cambiar desde un especial limpia las marcas.
+            equip('baston_5')
+            cmd('reqprobe ReqProbe check')
+            check('ReqProbe has the following entity data' in cmd('minecraft:data get entity ReqProbe Tags') and
+                  'astral.staff' in cmd('minecraft:data get entity ReqProbe Tags'), 'baston marca astral.staff')
+            equip('espada_1')
+            result = cmd('reqprobe ReqProbe check')
+            check('special/identify' in result, 'cambio a item comun limpia una vez')
+            check('astral.staff' not in cmd('minecraft:data get entity ReqProbe Tags'), 'marcas del baston limpias')
+            result = cmd('reqprobe ReqProbe check')
+            check('special/identify' not in result, 'item comun no corre identify')
+            cmd('minecraft:clear ReqProbe')
+            result = cmd('reqprobe ReqProbe check')
+            check('special/identify' not in result, 'mano vacia no corre identify')
             check(not any(s in content() for s in ('Failed to load', 'Error loading', "Couldn't parse data file")), 'datapack sin errores de carga')
             print(f'REQ RESULT checks={checks} failures=0', flush=True)
         finally:

@@ -54,4 +54,15 @@ class SpecialWeaponTests(unittest.TestCase):
                 self.assertAlmostEqual(damage['amount']+1,w['damage_total'],places=2)
 
 
+    def test_identify_filter_covers_every_special_base_item(self):
+        # special_weapons.sk (asw_identify) solo manda el comando con estos items base en la mano.
+        filtro={'minecraft:netherite_sword','minecraft:netherite_axe','minecraft:diamond_sword','minecraft:stick','minecraft:carrot_on_a_stick'}
+        sk=(ROOT/'datapack-src/special_weapons.sk').read_text(encoding='utf-8')
+        self.assertIn('netherite sword or netherite axe or diamond sword or stick or carrot on a stick',sk)
+        with zipfile.ZipFile(ROOT/'build/AstralRPG-Items.zip') as z:
+            for iid in (*WEAPONS,'espada_heroe_errante','agua_espada',*[f'baston_{t}' for t in range(1,11)]):
+                loot=json.loads(z.read(f'data/astral/loot_table/item/{iid}.json'))
+                self.assertIn(loot['pools'][0]['entries'][0]['name'],filtro,iid)
+
+
 if __name__=='__main__':unittest.main()

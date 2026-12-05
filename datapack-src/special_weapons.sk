@@ -28,6 +28,14 @@ options:
     __REQUISITOS_OPCIONES__
 
 function asw_identify(p: player):
+    # 05/12 lag: solo estos items base pueden ser armas especiales, bastones o Espada de Agua.
+    # Con cualquier otro item no se manda el comando (antes corria en cada golpe y clic).
+    # Si quedaron marcas de un arma anterior, se corre igual una vez para limpiarlas.
+    if tool of {_p} is not netherite sword or netherite axe or diamond sword or stick or carrot on a stick:
+        if scoreboard tags of {_p} does not contain "astral.special":
+            if scoreboard tags of {_p} does not contain "astral.staff":
+                if scoreboard tags of {_p} does not contain "astral.water_sword":
+                    stop
     execute console command "execute as %name of {_p}% run function astral:special/identify"
 
 function asw_holds(p: player, id: text) :: boolean:
