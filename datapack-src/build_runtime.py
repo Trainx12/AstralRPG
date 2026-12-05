@@ -31,9 +31,13 @@ def build_mounts(jdk, server):
     with zipfile.ZipFile(dest) as z:
         content={n:z.read(n) for n in z.namelist() if not n.startswith('astral/AstralMounts')}
     import re
-    if not re.search(rb'(?m)^version: 1\.25\.[78]\r?$',content['plugin.yml']):
-        raise ValueError('La actualizacion de monturas necesita AstralDecor 1.25.7 (o 1.25.8 para regenerar)')
-    content['plugin.yml']=re.sub(rb'(?m)^version: 1\.25\.[78]',b'version: 1.25.8',content['plugin.yml'])
+    if not re.search(rb'(?m)^version: 1\.25\.[789]\r?$',content['plugin.yml']):
+        raise ValueError('La actualizacion de monturas necesita AstralDecor 1.25.7 (o 1.25.8/1.25.9 para regenerar)')
+    # 1.25.9 (05/12): hechizos de bastones tambien contra jugadores en el PvP del Survival.
+    content['plugin.yml']=re.sub(rb'(?m)^version: 1\.25\.[789]',b'version: 1.25.9',content['plugin.yml'])
+    from minijuegos import arena_worlds
+    from gameplay import PVP_SURVIVAL
+    content['spell-arenas.txt']='\n'.join((*arena_worlds(), *PVP_SURVIVAL)).encode()
     for p in (target/'astral').glob('AstralMounts*.class'):
         content[p.relative_to(target).as_posix()]=p.read_bytes()
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
@@ -55,7 +59,9 @@ def build(jdk,server):
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         z.writestr('astral-lag-groups.txt',lag_groups())
         from minijuegos import arena_worlds
-        z.writestr('spell-arenas.txt','\n'.join(arena_worlds()))
+        # 05/12 (dueno): hechizos de bastones tambien contra jugadores en el PvP del Survival.
+        from gameplay import PVP_SURVIVAL
+        z.writestr('spell-arenas.txt','\n'.join((*arena_worlds(), *PVP_SURVIVAL)))
         from correcciones_goblin import MERCHANT, MERCHANT_SPECIAL
         z.writestr('mercader.json',__import__('json').dumps({iid:{'price':p,'stock':s,**MERCHANT_SPECIAL.get(iid,{})} for iid,p,s in MERCHANT}))
         from tanda_xp import XP, SUERTE_SEGUNDOS
@@ -69,7 +75,7 @@ def build(jdk,server):
         for p in sorted((target/'astral').glob('Astral*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(),(2026,11,10,0,0,0)),p.read_bytes())
         z.writestr(zipfile.ZipInfo('mesa.json',(2026,11,10,0,0,0)), (ROOT/'build/runtime/mesa.json').read_bytes())
-        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.8\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
+        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.9\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
         from mobs.tanda3c import NPC_MODELOS, MAQUINAS, MAZMORRAS
         models={mid:'astral_npc_'+name for mid,name in NPC_MODELOS.items()}
         skills={mid:'AST_NPC_'+name for mid,name in NPC_MODELOS.items()}

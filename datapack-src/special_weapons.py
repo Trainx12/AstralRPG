@@ -117,7 +117,8 @@ def script_options(text, requirements):
                        '            return false']
     text = text.replace('    __REQUISITOS_CHECKS__', '\n'.join(checks))
     from minijuegos import arena_worlds
-    arenas=' or '.join(f'"{w}" or "minecraft:{w}"' for w in arena_worlds())
+    from gameplay import PVP_SURVIVAL   # 05/12 (dueno): las varitas tambien pegan a jugadores en el PvP del Survival
+    arenas=' or '.join(f'"{w}" or "minecraft:{w}"' for w in (*arena_worlds(), *PVP_SURVIVAL))
     assert text.count('__ARENAS__')==1
     text=text.replace('__ARENAS__',arenas)
     from items import MEJORA_DANO
