@@ -8,6 +8,9 @@ items:
     display_name: '&6&lMateriales Tier 6 a 10'
     item_model: 'astral:menu/icon_guia'
     lore:
+    - '&7Forjar equipo y herramientas T6+'
+    - '&7requiere renacer al menos una vez y'
+    - '&7vencer el Santuario.'
     - '&7Cada arma y armadura de tier 6 en'
     - '&7adelante se forja con la del tier'
     - '&7anterior + 4 del material de su tier'

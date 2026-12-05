@@ -34,7 +34,9 @@ class GuiaCofreTest(unittest.TestCase):
                 keys = menu['items']
                 self.assertIn('resultado', keys, name)
                 self.assertTrue(any(k.startswith('material') for k in keys), name)
-                self.assertTrue(any('astral.forja set' in c for c in keys['forjar0']['click_commands']), name)
+                forge = keys.get('forjar0_nuevo', keys.get('forjar0'))
+                commands = forge.get('left_click_commands', forge.get('click_commands', []))
+                self.assertTrue(any('astral.forja set' in c for c in commands), name)
 
     def test_font_covers_backgrounds(self):
         files, providers = assets(self.source)

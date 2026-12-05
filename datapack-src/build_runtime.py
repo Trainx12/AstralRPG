@@ -31,10 +31,10 @@ def build_mounts(jdk, server):
     with zipfile.ZipFile(dest) as z:
         content={n:z.read(n) for n in z.namelist() if not n.startswith('astral/AstralMounts')}
     import re
-    if not re.search(rb'(?m)^version: 1\.25\.[789]\r?$',content['plugin.yml']):
-        raise ValueError('La actualizacion de monturas necesita AstralDecor 1.25.7 (o 1.25.8/1.25.9 para regenerar)')
-    # 1.25.9 (05/12): hechizos de bastones tambien contra jugadores en el PvP del Survival.
-    content['plugin.yml']=re.sub(rb'(?m)^version: 1\.25\.[789]',b'version: 1.25.9',content['plugin.yml'])
+    if not re.search(rb'(?m)^version: 1\.25\.(?:[789]|10)\r?$',content['plugin.yml']):
+        raise ValueError('La actualizacion de monturas necesita AstralDecor 1.25.7 a 1.25.10')
+    # 1.25.10 (05/12): conserva PvP y agrega requisitos de fabricacion T6+.
+    content['plugin.yml']=re.sub(rb'(?m)^version: 1\.25\.(?:[789]|10)',b'version: 1.25.10',content['plugin.yml'])
     from minijuegos import arena_worlds
     from gameplay import PVP_SURVIVAL
     content['spell-arenas.txt']='\n'.join((*arena_worlds(), *PVP_SURVIVAL)).encode()
@@ -75,7 +75,7 @@ def build(jdk,server):
         for p in sorted((target/'astral').glob('Astral*.class')):
             z.writestr(zipfile.ZipInfo(p.relative_to(target).as_posix(),(2026,11,10,0,0,0)),p.read_bytes())
         z.writestr(zipfile.ZipInfo('mesa.json',(2026,11,10,0,0,0)), (ROOT/'build/runtime/mesa.json').read_bytes())
-        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.9\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
+        z.writestr(zipfile.ZipInfo('plugin.yml',(2026,11,10,0,0,0)), 'name: AstralDecor\nversion: 1.25.10\nmain: astral.AstralDecor\napi-version: \'26.1.2\'\nsoftdepend: [CrazyCrates, WorldGuard, MythicMobs, BetterModel, Vault, EconomyShopGUI, AuthMe, SkinsRestorer, AuraSkills]\ncommands:\n  astralmount:\n    description: Interaccion interna de monturas\n  astralchill:\n    description: Golpe helado interno\n  astralblink:\n    description: Teletransporte interno en el mismo mundo (solo consola)\n  astralmercader:\n    description: Visitas OP y compra interna del Goblin Mercader\n  astralgacha:\n    description: Tirada interna de consola\n  astralcosmetic:\n    usage: /astralcosmetic <sombrero> <clave|quitar>\n')
         from mobs.tanda3c import NPC_MODELOS, MAQUINAS, MAZMORRAS
         models={mid:'astral_npc_'+name for mid,name in NPC_MODELOS.items()}
         skills={mid:'AST_NPC_'+name for mid,name in NPC_MODELOS.items()}

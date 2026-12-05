@@ -21,7 +21,8 @@
     ],
     "group": "Especiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "netherita_reforzada",
@@ -40,7 +41,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "shadowsteel",
@@ -59,7 +61,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "cuero_tratado",
@@ -78,7 +81,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "palo_reforzado",
@@ -97,7 +101,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "cristal_arcano",
@@ -111,7 +116,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "cristal_refinado",
@@ -125,7 +131,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "gema_umbria_fragmentada",
@@ -144,7 +151,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "gema_umbria",
@@ -163,7 +171,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "nucleo_furia_pura",
@@ -187,7 +196,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "polvo_astral",
@@ -201,7 +211,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "nucleo_astral",
@@ -225,7 +236,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "nucleo_eolico",
@@ -249,7 +261,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "gema_luminica_perfecta",
@@ -268,7 +281,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "gema_umbria_perfecta",
@@ -287,7 +301,8 @@
     ],
     "group": "Materiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "berserker_1_helmet",
@@ -318,7 +333,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_1_chestplate",
@@ -349,7 +365,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_1_leggings",
@@ -380,7 +397,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_1_boots",
@@ -411,7 +429,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_2_helmet",
@@ -442,7 +461,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_2_chestplate",
@@ -473,7 +493,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_2_leggings",
@@ -504,7 +525,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_2_boots",
@@ -535,7 +557,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_3_helmet",
@@ -566,7 +589,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_3_chestplate",
@@ -597,7 +621,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_3_leggings",
@@ -628,7 +653,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_3_boots",
@@ -659,7 +685,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_4_helmet",
@@ -690,7 +717,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_4_chestplate",
@@ -721,7 +749,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_4_leggings",
@@ -752,7 +781,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_4_boots",
@@ -783,7 +813,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_5_helmet",
@@ -814,7 +845,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_5_chestplate",
@@ -845,7 +877,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_5_leggings",
@@ -876,7 +909,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_5_boots",
@@ -907,7 +941,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "berserker_6_helmet",
@@ -933,7 +968,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_6_chestplate",
@@ -959,7 +995,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_6_leggings",
@@ -985,7 +1022,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_6_boots",
@@ -1011,7 +1049,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_7_helmet",
@@ -1037,7 +1076,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_7_chestplate",
@@ -1063,7 +1103,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_7_leggings",
@@ -1089,7 +1130,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_7_boots",
@@ -1115,7 +1157,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_8_helmet",
@@ -1146,7 +1189,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_8_chestplate",
@@ -1177,7 +1221,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_8_leggings",
@@ -1208,7 +1253,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_8_boots",
@@ -1239,7 +1285,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_9_helmet",
@@ -1270,7 +1317,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_9_chestplate",
@@ -1301,7 +1349,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_9_leggings",
@@ -1332,7 +1381,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_9_boots",
@@ -1363,7 +1413,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_10_helmet",
@@ -1394,7 +1445,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_10_chestplate",
@@ -1425,7 +1477,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_10_leggings",
@@ -1456,7 +1509,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "berserker_10_boots",
@@ -1487,7 +1541,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_1_helmet",
@@ -1513,7 +1568,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_1_chestplate",
@@ -1539,7 +1595,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_1_leggings",
@@ -1565,7 +1622,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_1_boots",
@@ -1591,7 +1649,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_2_helmet",
@@ -1617,7 +1676,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_2_chestplate",
@@ -1643,7 +1703,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_2_leggings",
@@ -1669,7 +1730,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_2_boots",
@@ -1695,7 +1757,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_3_helmet",
@@ -1721,7 +1784,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_3_chestplate",
@@ -1747,7 +1811,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_3_leggings",
@@ -1773,7 +1838,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_3_boots",
@@ -1799,7 +1865,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_4_helmet",
@@ -1825,7 +1892,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_4_chestplate",
@@ -1851,7 +1919,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_4_leggings",
@@ -1877,7 +1946,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_4_boots",
@@ -1903,7 +1973,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_5_helmet",
@@ -1929,7 +2000,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_5_chestplate",
@@ -1955,7 +2027,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_5_leggings",
@@ -1981,7 +2054,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_5_boots",
@@ -2007,7 +2081,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "mago_6_helmet",
@@ -2033,7 +2108,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 37
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_6_chestplate",
@@ -2059,7 +2135,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 37
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_6_leggings",
@@ -2085,7 +2162,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 37
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_6_boots",
@@ -2111,7 +2189,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 37
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_7_helmet",
@@ -2137,7 +2216,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_7_chestplate",
@@ -2163,7 +2243,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_7_leggings",
@@ -2189,7 +2270,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_7_boots",
@@ -2215,7 +2297,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_8_helmet",
@@ -2246,7 +2329,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_8_chestplate",
@@ -2277,7 +2361,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_8_leggings",
@@ -2308,7 +2393,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_8_boots",
@@ -2339,7 +2425,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_9_helmet",
@@ -2370,7 +2457,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_9_chestplate",
@@ -2401,7 +2489,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_9_leggings",
@@ -2432,7 +2521,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_9_boots",
@@ -2463,7 +2553,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_10_helmet",
@@ -2494,7 +2585,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_10_chestplate",
@@ -2525,7 +2617,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_10_leggings",
@@ -2556,7 +2649,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "mago_10_boots",
@@ -2587,7 +2681,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_1_helmet",
@@ -2613,7 +2708,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_1_chestplate",
@@ -2639,7 +2735,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_1_leggings",
@@ -2665,7 +2762,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_1_boots",
@@ -2691,7 +2789,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_2_helmet",
@@ -2717,7 +2816,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_2_chestplate",
@@ -2743,7 +2843,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_2_leggings",
@@ -2769,7 +2870,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_2_boots",
@@ -2795,7 +2897,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_3_helmet",
@@ -2821,7 +2924,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_3_chestplate",
@@ -2847,7 +2951,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_3_leggings",
@@ -2873,7 +2978,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_3_boots",
@@ -2899,7 +3005,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_4_helmet",
@@ -2925,7 +3032,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_4_chestplate",
@@ -2951,7 +3059,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_4_leggings",
@@ -2977,7 +3086,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_4_boots",
@@ -3003,7 +3113,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_5_helmet",
@@ -3029,7 +3140,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_5_chestplate",
@@ -3055,7 +3167,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_5_leggings",
@@ -3081,7 +3194,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_5_boots",
@@ -3107,7 +3221,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "arquero_6_helmet",
@@ -3133,7 +3248,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_6_chestplate",
@@ -3159,7 +3275,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_6_leggings",
@@ -3185,7 +3302,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_6_boots",
@@ -3211,7 +3329,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_7_helmet",
@@ -3237,7 +3356,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_7_chestplate",
@@ -3263,7 +3383,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_7_leggings",
@@ -3289,7 +3410,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_7_boots",
@@ -3315,7 +3437,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_8_helmet",
@@ -3346,7 +3469,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 45
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_8_chestplate",
@@ -3377,7 +3501,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 45
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_8_leggings",
@@ -3408,7 +3533,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 45
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_8_boots",
@@ -3439,7 +3565,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 45
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_9_helmet",
@@ -3470,7 +3597,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 50
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_9_chestplate",
@@ -3501,7 +3629,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 50
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_9_leggings",
@@ -3532,7 +3661,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 50
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_9_boots",
@@ -3563,7 +3693,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 50
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_10_helmet",
@@ -3594,7 +3725,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 55
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_10_chestplate",
@@ -3625,7 +3757,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 55
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_10_leggings",
@@ -3656,7 +3789,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 55
-    }
+    },
+    "progression": true
   },
   {
     "output": "arquero_10_boots",
@@ -3687,7 +3821,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 55
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_1",
@@ -3708,7 +3843,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_2",
@@ -3734,7 +3870,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_3",
@@ -3760,7 +3897,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_4",
@@ -3786,7 +3924,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_5",
@@ -3812,7 +3951,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_6",
@@ -3838,7 +3978,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_7",
@@ -3864,7 +4005,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_8",
@@ -3895,7 +4037,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_9",
@@ -3926,7 +4069,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_10",
@@ -3957,7 +4101,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "espada_heroe_errante",
@@ -3983,7 +4128,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_1",
@@ -4004,7 +4150,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_2",
@@ -4030,7 +4177,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_3",
@@ -4056,7 +4204,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_4",
@@ -4082,7 +4231,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_5",
@@ -4108,7 +4258,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "cuchillo_6",
@@ -4134,7 +4285,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "cuchillo_7",
@@ -4160,7 +4312,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "cuchillo_8",
@@ -4191,7 +4344,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "cuchillo_9",
@@ -4222,7 +4376,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "cuchillo_10",
@@ -4253,7 +4408,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "hacha_1",
@@ -4274,7 +4430,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_2",
@@ -4305,7 +4462,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_3",
@@ -4336,7 +4494,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_4",
@@ -4367,7 +4526,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_5",
@@ -4398,7 +4558,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_6",
@@ -4429,7 +4590,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "hacha_7",
@@ -4460,7 +4622,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "hacha_8",
@@ -4496,7 +4659,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "hacha_9",
@@ -4532,7 +4696,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "hacha_10",
@@ -4568,7 +4733,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "baston_1",
@@ -4589,7 +4755,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "baston_2",
@@ -4615,7 +4782,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "baston_3",
@@ -4641,7 +4809,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "baston_4",
@@ -4667,7 +4836,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "baston_5",
@@ -4693,7 +4863,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "baston_6",
@@ -4719,7 +4890,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 37
-    }
+    },
+    "progression": true
   },
   {
     "output": "baston_7",
@@ -4745,7 +4917,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "baston_8",
@@ -4776,7 +4949,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "baston_9",
@@ -4807,7 +4981,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "baston_10",
@@ -4838,7 +5013,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "guadana_1",
@@ -4864,7 +5040,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_2",
@@ -4890,7 +5067,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_3",
@@ -4916,7 +5094,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_4",
@@ -4947,7 +5126,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_5",
@@ -4973,7 +5153,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_6",
@@ -4999,7 +5180,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "guadana_7",
@@ -5025,7 +5207,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "guadana_8",
@@ -5056,7 +5239,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "guadana_9",
@@ -5087,7 +5271,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "guadana_10",
@@ -5118,7 +5303,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "arco_1",
@@ -5139,7 +5325,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "arco_2",
@@ -5165,7 +5352,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 14
-    }
+    },
+    "progression": false
   },
   {
     "output": "arco_3",
@@ -5186,7 +5374,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "arco_4",
@@ -5207,7 +5396,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "arco_5",
@@ -5233,7 +5423,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "arco_6",
@@ -5259,7 +5450,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "arco_7",
@@ -5285,7 +5477,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "arco_8",
@@ -5316,7 +5509,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 45
-    }
+    },
+    "progression": true
   },
   {
     "output": "arco_9",
@@ -5347,7 +5541,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 50
-    }
+    },
+    "progression": true
   },
   {
     "output": "arco_10",
@@ -5378,7 +5573,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 55
-    }
+    },
+    "progression": true
   },
   {
     "output": "ballesta_3",
@@ -5404,7 +5600,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "ballesta_4",
@@ -5425,7 +5622,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 25
-    }
+    },
+    "progression": false
   },
   {
     "output": "ballesta_5",
@@ -5451,7 +5649,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 30
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_tormenta",
@@ -5477,7 +5676,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_sombras",
@@ -5503,7 +5703,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "espada_destello",
@@ -5529,7 +5730,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "hacha_terremoto",
@@ -5555,7 +5757,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "varita_curacion",
@@ -5579,7 +5782,8 @@
     ],
     "group": "Especiales",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "varita_estallido",
@@ -5605,7 +5809,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 26
-    }
+    },
+    "progression": false
   },
   {
     "output": "guadana_umbria",
@@ -5631,7 +5836,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "guantes_meteoro",
@@ -5657,7 +5863,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_diamante",
@@ -5688,7 +5895,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_mitril",
@@ -5719,7 +5927,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 8
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_amatista",
@@ -5750,7 +5959,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 12
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_rubi",
@@ -5781,7 +5991,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_topacio",
@@ -5812,7 +6023,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "taladro_titanio",
@@ -5843,7 +6055,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 25
-    }
+    },
+    "progression": true
   },
   {
     "output": "taladro_jaspe",
@@ -5874,7 +6087,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 30
-    }
+    },
+    "progression": true
   },
   {
     "output": "taladro_gemas",
@@ -5905,7 +6119,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 35
-    }
+    },
+    "progression": true
   },
   {
     "output": "taladro_divan",
@@ -5936,7 +6151,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "motosierra_basica",
@@ -5967,7 +6183,8 @@
     "table": false,
     "requirements": {
       "auraskills:foraging": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "motosierra_avanzada",
@@ -5998,7 +6215,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 10
-    }
+    },
+    "progression": false
   },
   {
     "output": "motosierra_industrial",
@@ -6029,7 +6247,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "motosierra_infernal",
@@ -6060,7 +6279,8 @@
     "table": false,
     "requirements": {
       "auraskills:foraging": 24
-    }
+    },
+    "progression": false
   },
   {
     "output": "motosierra_astral",
@@ -6091,7 +6311,8 @@
     "table": false,
     "requirements": {
       "auraskills:foraging": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "talisman_vida_1",
@@ -6115,7 +6336,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_vida_2",
@@ -6139,7 +6361,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_vida_3",
@@ -6163,7 +6386,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_furia_1",
@@ -6187,7 +6411,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_furia_2",
@@ -6211,7 +6436,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_furia_3",
@@ -6235,7 +6461,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_viento_1",
@@ -6259,7 +6486,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_viento_2",
@@ -6283,7 +6511,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_viento_3",
@@ -6307,7 +6536,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_roca_1",
@@ -6331,7 +6561,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_roca_2",
@@ -6355,7 +6586,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "talisman_roca_3",
@@ -6379,7 +6611,8 @@
     ],
     "group": "Talismanes",
     "table": true,
-    "requirements": {}
+    "requirements": {},
+    "progression": false
   },
   {
     "output": "lanza_1",
@@ -6405,7 +6638,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "lanza_2",
@@ -6431,7 +6665,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 15
-    }
+    },
+    "progression": false
   },
   {
     "output": "lanza_3",
@@ -6457,7 +6692,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "lanza_4",
@@ -6483,7 +6719,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "lanza_5",
@@ -6509,7 +6746,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "lanza_6",
@@ -6535,7 +6773,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "lanza_7",
@@ -6561,7 +6800,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "lanza_8",
@@ -6592,7 +6832,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "lanza_9",
@@ -6623,7 +6864,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "lanza_10",
@@ -6654,7 +6896,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "carnivora_espada",
@@ -6680,7 +6923,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_hacha",
@@ -6706,7 +6950,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_guadana",
@@ -6732,7 +6977,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_baston",
@@ -6758,7 +7004,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_arco",
@@ -6784,7 +7031,8 @@
     "table": false,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_lanza",
@@ -6810,7 +7058,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_martillo",
@@ -6836,7 +7085,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_helmet",
@@ -6862,7 +7112,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_chestplate",
@@ -6888,7 +7139,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_leggings",
@@ -6914,7 +7166,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_boots",
@@ -6940,7 +7193,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_pico",
@@ -6966,7 +7220,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 12
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_pala",
@@ -6992,7 +7247,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 12
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_azada",
@@ -7018,7 +7274,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_cana",
@@ -7044,7 +7301,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "carnivora_escudo",
@@ -7070,7 +7328,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "asura_espada",
@@ -7116,7 +7375,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_espada",
@@ -7142,7 +7402,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_hacha",
@@ -7168,7 +7429,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_arco",
@@ -7194,7 +7456,8 @@
     "table": true,
     "requirements": {
       "auraskills:archery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_helmet",
@@ -7220,7 +7483,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_chestplate",
@@ -7246,7 +7510,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_leggings",
@@ -7272,7 +7537,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_boots",
@@ -7298,7 +7564,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "agua_pico",
@@ -7324,7 +7591,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 12
-    }
+    },
+    "progression": false
   },
   {
     "output": "minero_helmet",
@@ -7350,7 +7618,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "minero_chestplate",
@@ -7376,7 +7645,8 @@
     "table": false,
     "requirements": {
       "auraskills:mining": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "minero_leggings",
@@ -7397,7 +7667,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "minero_boots",
@@ -7418,7 +7689,8 @@
     "table": true,
     "requirements": {
       "auraskills:mining": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "talador_helmet",
@@ -7439,7 +7711,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "talador_chestplate",
@@ -7465,7 +7738,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "talador_leggings",
@@ -7486,7 +7760,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "talador_boots",
@@ -7507,7 +7782,8 @@
     "table": true,
     "requirements": {
       "auraskills:foraging": 5
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_1_helmet",
@@ -7538,7 +7814,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_1_chestplate",
@@ -7569,7 +7846,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_1_leggings",
@@ -7600,7 +7878,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_1_boots",
@@ -7631,7 +7910,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_3_helmet",
@@ -7672,7 +7952,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_3_chestplate",
@@ -7713,7 +7994,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_3_leggings",
@@ -7754,7 +8036,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_3_boots",
@@ -7795,7 +8078,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_5_helmet",
@@ -7836,7 +8120,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_5_chestplate",
@@ -7877,7 +8162,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_5_leggings",
@@ -7918,7 +8204,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_5_boots",
@@ -7959,7 +8246,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "segador_7_helmet",
@@ -7990,7 +8278,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_7_chestplate",
@@ -8021,7 +8310,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_7_leggings",
@@ -8052,7 +8342,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_7_boots",
@@ -8083,7 +8374,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_10_helmet",
@@ -8124,7 +8416,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_10_chestplate",
@@ -8165,7 +8458,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_10_leggings",
@@ -8206,7 +8500,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "segador_10_boots",
@@ -8247,7 +8542,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_1_helmet",
@@ -8273,7 +8569,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_1_chestplate",
@@ -8299,7 +8596,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_1_leggings",
@@ -8325,7 +8623,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_1_boots",
@@ -8351,7 +8650,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_3_helmet",
@@ -8382,7 +8682,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_3_chestplate",
@@ -8413,7 +8714,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_3_leggings",
@@ -8444,7 +8746,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_3_boots",
@@ -8475,7 +8778,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_5_helmet",
@@ -8511,7 +8815,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_5_chestplate",
@@ -8547,7 +8852,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_5_leggings",
@@ -8583,7 +8889,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_5_boots",
@@ -8619,7 +8926,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "invocador_7_helmet",
@@ -8650,7 +8958,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_7_chestplate",
@@ -8681,7 +8990,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_7_leggings",
@@ -8712,7 +9022,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_7_boots",
@@ -8743,7 +9054,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_9_helmet",
@@ -8779,7 +9091,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_9_chestplate",
@@ -8815,7 +9128,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_9_leggings",
@@ -8851,7 +9165,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_9_boots",
@@ -8887,7 +9202,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_10_helmet",
@@ -8918,7 +9234,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_10_chestplate",
@@ -8949,7 +9266,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_10_leggings",
@@ -8980,7 +9298,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "invocador_10_boots",
@@ -9011,7 +9330,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_1_helmet",
@@ -9037,7 +9357,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_1_chestplate",
@@ -9063,7 +9384,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_1_leggings",
@@ -9089,7 +9411,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_1_boots",
@@ -9115,7 +9438,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 4
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_2_helmet",
@@ -9141,7 +9465,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_2_chestplate",
@@ -9167,7 +9492,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_2_leggings",
@@ -9193,7 +9519,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_2_boots",
@@ -9219,7 +9546,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 16
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_3_helmet",
@@ -9245,7 +9573,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_3_chestplate",
@@ -9271,7 +9600,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_3_leggings",
@@ -9297,7 +9627,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_3_boots",
@@ -9323,7 +9654,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 22
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_4_helmet",
@@ -9349,7 +9681,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_4_chestplate",
@@ -9375,7 +9708,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_4_leggings",
@@ -9401,7 +9735,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_4_boots",
@@ -9427,7 +9762,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 28
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_5_helmet",
@@ -9453,7 +9789,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_5_chestplate",
@@ -9479,7 +9816,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_5_leggings",
@@ -9505,7 +9843,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_5_boots",
@@ -9531,7 +9870,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 34
-    }
+    },
+    "progression": false
   },
   {
     "output": "asesino_6_helmet",
@@ -9557,7 +9897,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_6_chestplate",
@@ -9583,7 +9924,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_6_leggings",
@@ -9609,7 +9951,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_6_boots",
@@ -9635,7 +9978,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 40
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_7_helmet",
@@ -9661,7 +10005,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_7_chestplate",
@@ -9687,7 +10032,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_7_leggings",
@@ -9713,7 +10059,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_7_boots",
@@ -9739,7 +10086,8 @@
     "table": true,
     "requirements": {
       "auraskills:fighting": 47
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_8_helmet",
@@ -9770,7 +10118,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_8_chestplate",
@@ -9801,7 +10150,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_8_leggings",
@@ -9832,7 +10182,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_8_boots",
@@ -9863,7 +10214,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 54
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_9_helmet",
@@ -9894,7 +10246,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_9_chestplate",
@@ -9925,7 +10278,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_9_leggings",
@@ -9956,7 +10310,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_9_boots",
@@ -9987,7 +10342,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 61
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_10_helmet",
@@ -10018,7 +10374,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_10_chestplate",
@@ -10049,7 +10406,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_10_leggings",
@@ -10080,7 +10438,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "asesino_10_boots",
@@ -10111,7 +10470,8 @@
     "table": false,
     "requirements": {
       "auraskills:fighting": 70
-    }
+    },
+    "progression": true
   },
   {
     "output": "libro_invocador_1",
@@ -10137,7 +10497,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 0
-    }
+    },
+    "progression": false
   },
   {
     "output": "libro_invocador_3",
@@ -10163,7 +10524,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 20
-    }
+    },
+    "progression": false
   },
   {
     "output": "libro_invocador_5",
@@ -10199,7 +10561,8 @@
     "table": true,
     "requirements": {
       "auraskills:sorcery": 32
-    }
+    },
+    "progression": false
   },
   {
     "output": "libro_invocador_7",
@@ -10230,7 +10593,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 42
-    }
+    },
+    "progression": false
   },
   {
     "output": "libro_invocador_9",
@@ -10266,7 +10630,8 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 52
-    }
+    },
+    "progression": false
   },
   {
     "output": "libro_invocador_10",
@@ -10297,6 +10662,7 @@
     "table": false,
     "requirements": {
       "auraskills:sorcery": 57
-    }
+    },
+    "progression": false
   }
 ]

@@ -5,7 +5,7 @@ Este script copia el permiso `astral.completada.santuario` (lo da MythicMobs al 
 mobs/mazmorra.py) a la marca `astral.santuario = 1`, que si lee la Forja.
 
 Los OP no se marcan solos (tienen todos los permisos): `/reqsant dar <jugador>`.
-Regla del dueno: el requisito solo frena a ByTrainx hasta `/reqsant publico`.
+05/12: la Forja exige Santuario y renacimiento a todos; no hay modo privado.
 
     python requisito_santuario.py  ->  build/gameplay/astral_req_santuario.sk  (plugins/Skript/scripts/)
 """
@@ -44,16 +44,14 @@ command /reqsant [<text>] [<offline player>]:
     permission: op
     trigger:
         if arg-1 is "publico":
-            execute console command "scoreboard players set #pub astral.reqsant 1"
-            send "&aSantuario para forjar tier 6: ahora vale para todos." to sender
+            send "&aEquipo T6+: Santuario y renacimiento son obligatorios para todos." to sender
         else if arg-1 is "privado":
-            execute console command "scoreboard players set #pub astral.reqsant 0"
-            send "&eSantuario para forjar tier 6: solo ByTrainx." to sender
+            send "&eNo hay modo privado: equipo T6+ pide Santuario y renacimiento a todos." to sender
         else if arg-1 is "dar":
             arg-2 is set
             set {{astral.reqsant.ok::%uuid of arg-2%}} to true
             execute console command "scoreboard players set %name of arg-2% astral.santuario 1"
-            send "&a%name of arg-2% ya puede forjar tier 6." to sender
+            send "&aSantuario marcado para %name of arg-2%. Para forjar T6+ tambien necesita renacer." to sender
         else if arg-1 is "quitar":
             arg-2 is set
             # Queda anotado para que no se vuelva a marcar solo.

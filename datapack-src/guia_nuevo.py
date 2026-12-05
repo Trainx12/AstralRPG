@@ -393,7 +393,8 @@ def novedades(data):
 
 def materiales_altos():
     content = [card('Materiales Tier 6 a 10', [
-        'Cada arma y armadura de tier 6 en adelante se forja con la del tier anterior + 4 del material de su tier '
+          'Forjar equipo y herramientas T6+ requiere renacer al menos una vez y vencer el Santuario.',
+          'Cada arma y armadura de tier 6 en adelante se forja con la del tier anterior + 4 del material de su tier '
         '(desde tier 8 tambien 2 del material anterior) + un material de clase.',
         f'Caen de mobs de ese tier o mas: comun {G.fmt(T.DROP_MATERIAL["comun"] * 100)}%, elite '
         f'{G.fmt(T.DROP_MATERIAL["elite"] * 100)}%, jefe del mundo seguro.',

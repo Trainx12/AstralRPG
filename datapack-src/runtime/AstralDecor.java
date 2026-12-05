@@ -379,6 +379,7 @@ public final class AstralDecor extends JavaPlugin implements Listener {
     }
     private static final class TableRecipe {
         NamespacedKey key;
+        boolean progression;
         final List<ItemStack> ingredients = new ArrayList<>();
         final Map<String,Integer> requirements = new HashMap<>();
         final List<Integer> questTiers = new ArrayList<>();
@@ -406,6 +407,7 @@ public final class AstralDecor extends JavaPlugin implements Listener {
                 var row=element.getAsJsonObject();if(!row.get("table").getAsBoolean())continue;
                 String output=row.get("output").getAsString();
                 TableRecipe data=new TableRecipe();data.key=new NamespacedKey("astral","mesa/"+output);
+                data.progression=row.has("progression") && row.get("progression").getAsBoolean();
                 var result=recipeItem(output);result.setAmount(row.get("count").getAsInt());
                 var recipe=new ShapelessRecipe(data.key,result);
                 // Un grupo por resultado: compartir grupo ocultaria alternativas tras una sola tarjeta.
@@ -529,6 +531,22 @@ public final class AstralDecor extends JavaPlugin implements Listener {
     private boolean allowedTable(Player p,CraftingInventory inventory,Recipe recipe) {
         TableRecipe data=tableRecipe(recipe);
         if(data!=null) {
+            if(data.progression) {
+                var board=Bukkit.getScoreboardManager().getMainScoreboard();
+                var renac=board.getObjective("astral.renac");
+                var sant=board.getObjective("astral.santuario");
+                String denied=renac==null || renac.getScore(p.getName()).getScore()<1
+                    ? "Necesitas renacer al menos una vez para forjar equipo de tier 6 o mas."
+                    : sant==null || sant.getScore(p.getName()).getScore()!=1
+                    ? "Para forjar equipo tier 6 tenes que vencer el Santuario Celestial." : null;
+                if(denied!=null) {
+                    long now=System.currentTimeMillis();
+                    if(now-craftWarnings.getOrDefault(p.getUniqueId(),0L)>2000) {
+                        craftWarnings.put(p.getUniqueId(),now);p.sendMessage(denied);
+                    }
+                    return false;
+                }
+            }
             if(tableLevel(p,data))return true;
             long now=System.currentTimeMillis();
             if(now-craftWarnings.getOrDefault(p.getUniqueId(),0L)>2000) {

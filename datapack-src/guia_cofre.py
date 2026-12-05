@@ -906,6 +906,7 @@ def forge_items(rid):
     import yaml
     from guia_ampliacion import requirements
     tip = ['&7Sacas los materiales de tu inventario.', '&7Tenes que estar al lado de una', '&7Mesa de Herreria.']
+    tip += ['&6Equipo T6+: renacer al menos una vez', '&6y vencer el Santuario.']
     nuevo = dict(name='&6&lForjar', model='astral:viajes/blank',
                  lore=tip + ['', '&eClic izquierdo: &fforjar 1', '&eClic derecho: &fforjar todo lo que alcance',
                              '&7La Guia queda abierta.'])

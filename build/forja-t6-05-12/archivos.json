@@ -1,0 +1,2442 @@
+[
+  {
+    "local": "build/forja-t6-05-12/zzzzz-AstralRPG-ForjaRenacer.zip",
+    "destino": "world/datapacks/zzzzz-AstralRPG-ForjaRenacer.zip",
+    "sha256": "65b3d2472be9f2f92e6b1984f237f31c835f63a7bf2b27293dedc24192b967c5"
+  },
+  {
+    "local": "build/runtime/AstralDecor.jar",
+    "destino": "plugins/AstralDecor.jar",
+    "sha256": "ff23681f57c8bc34682f23079bd8b134296b1220a59f87f674d06270901b992d"
+  },
+  {
+    "local": "build/gameplay/astral_req_santuario.sk",
+    "destino": "plugins/Skript/scripts/astral_req_santuario.sk",
+    "sha256": "d3d4a309cb22abd38532c53b5fd36fac8a3f28c6b74742fad255abd93d42bf91"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_10_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_10_1.yml",
+    "sha256": "03a34fdd22130d0cd136c624b2d2fed74e252a729b58da701c886cf878d8c38e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_6_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_6_1.yml",
+    "sha256": "7f5c7bb21bfe14f7dd9e206e0387f484ee6a799707ad1237d6299da4fc610cff"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_7_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_7_1.yml",
+    "sha256": "db324043955491b5aad49f29f6bc980acc7c5927f3a18829f527ef954d5158db"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_8_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_8_1.yml",
+    "sha256": "fefd36038cd30def6638c90b4f338f25f685a071b9eb5637f7d1ecd9cc46328b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_9_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_armadura_9_1.yml",
+    "sha256": "5a976d85ae876f83ff5da23441623678e7c8bc4dcfe95dd4888b638025bf0b95"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_cuchillo_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_cuchillo_1.yml",
+    "sha256": "1317f99ae80b13848f38f46607b9511823a74d5aa595f5618cefe3db486d9a8d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_cuchillo_2.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_cuchillo_2.yml",
+    "sha256": "f48a82c9b73a389fd947a43250bc27a27f024bd32e6f0faa3f31e56499bf90a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_espada_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_espada_1.yml",
+    "sha256": "493855c8fae051257b362faa9fc8aafec037c5dd82fae3a0cbcb9594234ba91d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_espada_2.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_espada_2.yml",
+    "sha256": "49d657a59d1d5fdd5962b0dc1f49b9fda40c25f163b92ff5e167b092e6bc7f80"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_hacha_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_hacha_1.yml",
+    "sha256": "17553cf7795b82323b5a605e5419d76de8e0b18e05028b30d0a2e2400e28f6f5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_catalogo_hacha_2.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_catalogo_hacha_2.yml",
+    "sha256": "0755c15344f479e5f0b84a490718b48e0d1d502d514fae2409b544191a436c0a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_136.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_136.yml",
+    "sha256": "f6d09ebd4799625b0dd3f59f7a10f9ede8941bfa61211d175a7cd26957f23e9d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_137.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_137.yml",
+    "sha256": "89f71bd8406c86f85b24d10c533e045d4642856a0997c85ccf8fb5d69d0ee7e3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_138.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_138.yml",
+    "sha256": "d4b4bef56b24da0ab4e0d94f5ab06f44e17e7a667529d7f4f5cb04b29624919c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_139.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_139.yml",
+    "sha256": "02e8644d764af46cc6af647f8337f5142c8e144038c74b37d2a448345b98ada9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_140.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_140.yml",
+    "sha256": "5dee237732f691436db38b3a004a039f703833f0059011f3d0af0973a9026fe4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_141.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_141.yml",
+    "sha256": "46e66fd18ff0c0b1b4042ac36d57cf755ae96fd513c1a8363e2c2396f65e8ec5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_142.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_142.yml",
+    "sha256": "c769dadf2ef5f77b0a769b57acf520740d2d3dfbeff74e1c955b9a25f790cbb7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_143.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_143.yml",
+    "sha256": "dd39ed6ffb39cf040206740243d5a25ce8271431bce4b43fd652e3884d9a7d84"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_144.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_144.yml",
+    "sha256": "7749e7158e7da23bb9f0ea4b4177cf9c73af7f13a5b744e6d1a0a6f145988025"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_145.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_145.yml",
+    "sha256": "0f69b17b68a80d5dd03734fd4bd912d56d616ecb38627aba37b4d76f993d588a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_147.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_147.yml",
+    "sha256": "2fc6520d60227e3c5a92f7d2583418438210cabc5e8e87f6adc3f9ace10e052b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_148.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_148.yml",
+    "sha256": "1f9546581e0c037d2a1c7f0995cab3052e2b6339351c27a54baa15cf794f1528"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_149.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_149.yml",
+    "sha256": "af45fbf8479f2d57886d023af560a8f004f2e82f76cb5caf5c2feffc3cd1bb3e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_150.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_150.yml",
+    "sha256": "b1b5197465c7e69ac32ba3ddb91f1f004ba756c67329102e53d96767b0c5c34b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_151.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_151.yml",
+    "sha256": "5f4eb5b526828d4510c2754c0c3c2d2b147b24d6705f5e964340303bbc2b57d7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_152.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_152.yml",
+    "sha256": "41c87210252e2cd13ec4c12204274f1daf1e03a35b4463aa3157fa53296fcbe0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_153.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_153.yml",
+    "sha256": "c8d42baefbf720c4b158deb08b993072b71ab313278f506c18f2e937809ba38d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_154.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_154.yml",
+    "sha256": "a16a65f75e74310656e75721a19dbc100c25c7d9cc4bf7a36069b99b37e3bd32"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_155.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_155.yml",
+    "sha256": "b28757ff969b2d0c5f4d327d58c23fb67b3b12f48761aa9afec0cf8f6102be82"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_156.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_156.yml",
+    "sha256": "8f1747f6f152cc60135386f2b9b60733890ad995da5b60857c25be3c10638df3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_157.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_157.yml",
+    "sha256": "893df126fbda3554c74d0cccc3db7b1346dcbd57c1d32bc4f8c7d950e3af4efb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_158.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_158.yml",
+    "sha256": "5dc41663eeb766bfd7512f166629201735328caa8f3e089f502af23dfffdf79a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_159.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_159.yml",
+    "sha256": "da805363c1dbd135e5cb5109ca5805c6399bc3e893e72a8529a797de37c335c0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_16.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_16.yml",
+    "sha256": "ddff02856e50caefe76d4bb40bede9229201296170f137d1b6c116917d240bae"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_160.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_160.yml",
+    "sha256": "5df8411d303a6250cb9a8874f5aa78ae348fa2db8abe575434de8a36433ac518"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_161.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_161.yml",
+    "sha256": "97bc2d8bed81f98d4aa017fe9184ea9df8123ce7e180b878b48d285b7d0e8f1f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_162.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_162.yml",
+    "sha256": "966d20bc3d21ee466ec50585c5b7b77416dd6c215469fb20e614990db2bd5dcf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_163.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_163.yml",
+    "sha256": "d4fbff1e8b7817eeab793bad44f2e9111ccf2b549fc540cbe609e67a6ab5a11e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_164.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_164.yml",
+    "sha256": "e224aebd69c8e4f0eac86ef5726c89978af828e060be9f6097186588e654094e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_165.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_165.yml",
+    "sha256": "934a43c35ae8a0ce78f19a05cbf8ea56b312e1344d9ca286cc26494e653aa06d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_166.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_166.yml",
+    "sha256": "03a3461b12163f59c884e9c55edd2c9b36df58353dab7729bb4c26a1777dba97"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_17.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_17.yml",
+    "sha256": "bf45254642c78596a068cf9166b75fe5dc6b4fde8578d86be0e8c773d6608398"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_18.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_18.yml",
+    "sha256": "d308a2f44e43c26f82283ad89991bf78df9e248af2193629f0a604d2429cb903"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_19.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_19.yml",
+    "sha256": "d7de0b2264245d7a410710fb8b110b11674b3bd2ca064e2df235b16f7097d908"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_20.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_20.yml",
+    "sha256": "1820203195246d78b3f9dfb523ae31fa64e4e7d0530b14cea2e02fe6cf486f2f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_21.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_21.yml",
+    "sha256": "6384b1540078ada08b5ebfd3c0ff67bf17813e995b47d19dc94a088fb8fefce4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_22.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_22.yml",
+    "sha256": "afc50bcb4491ec92160e527de1836742803585e51c77a45c25bd7ebe44e5e5bd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_23.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_23.yml",
+    "sha256": "1fd079a93abe5066da9f982c0860b642f00dc8d953c14eec7679b2e648a06e7b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_24.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_24.yml",
+    "sha256": "bd5bab6d5023fcc68d729015eaf9e9e3dffa9cc2f71cc6ab4c96087317a7b7d7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_25.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_25.yml",
+    "sha256": "689aeadd6203b2f7300510d7cf1f97bf9698e80b98a24a65f31217d583b7f935"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_26.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_26.yml",
+    "sha256": "07a69faf97e26e77b9c417c7165dc39276500fa97347e47e63abba2cb8ca69dd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_27.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_27.yml",
+    "sha256": "a38c97d26aef063844a50222c8603e493f7063d1bcc61802c4834b3c6b8e939a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_28.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_28.yml",
+    "sha256": "abf2d352de8aecc836c39b0e6ccb0e18d5190a7f950dd316944362f90a10c03e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_29.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_29.yml",
+    "sha256": "25caf617196e380bbe5dd90bfa5d94a7a48e4245a06f29509aa963037fa49bd6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_30.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_30.yml",
+    "sha256": "fb1f72cd4cb702d874455ebab082028db7770081af6a849295394e47ad266d20"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_31.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_31.yml",
+    "sha256": "1383692941c003df2b1f5dd542e6d50c8f5acbaf4eba68fff998058158b8df9c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_32.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_32.yml",
+    "sha256": "b4662e1ecc3fdd6f9514b07da045288f9367c078f71a9c78ac50d608cfa29c34"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_33.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_33.yml",
+    "sha256": "ec6e2ba45708e822b91089c9601eb2e4ceee1b9591408e1817f35f2a34955038"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_34.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_34.yml",
+    "sha256": "9772a8a794ae4b25d16aa6dc03da58470a19ba2b5b0cbedf64b6792ff467b1cd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_35.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_35.yml",
+    "sha256": "5a6b0936aed15e6f8bcc768557de0095c8610cf5bfb6cd954bb7e69db583c32c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_36.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_36.yml",
+    "sha256": "e45b354d4ecf9c3dac5e74e90b48e28e1fd2c277123b2be2de5ba6a36784b6d7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_37.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_37.yml",
+    "sha256": "eee674734ecec7ac0548f3e87efa9334e4069397a511a2d3508dac34db546f47"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_38.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_38.yml",
+    "sha256": "f9c53ef17db31f018b01367372c595a0c3eb660e4bddc39e45e68550f501b549"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_39.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_39.yml",
+    "sha256": "cfac3832e9bddbe88fa11cac2440f3f96c351d448d28ea9e87c9c81b92c539d3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_40.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_40.yml",
+    "sha256": "9837e9cee1d678bb746fd98dec471b15f0f0250a3eb1085ce3fc1442da969c22"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_41.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_41.yml",
+    "sha256": "bdabde73ef63bb4fcdab9c11ef20abf0dcf630cf88d6eb64e71ba97f74ca73cb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_42.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_42.yml",
+    "sha256": "5ad63fd97e880cbacd15807f7d48347dd1963329e91c7ed8d4a18204962e3371"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_43.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_43.yml",
+    "sha256": "79c09007ebeac15ce7e16ea14c6aedfbb16375b6a9f49cd3d3c9d4b3eea39295"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_44.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_44.yml",
+    "sha256": "ef433a0ce867f8eeee42164faf010db0100abd06b3e692190b5e5e65c5fcb782"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_45.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_45.yml",
+    "sha256": "10f79cbabcc87e09ab7483c5f0bcddea8c86ab294187204064d177f0cfd94b5c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_46.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_46.yml",
+    "sha256": "21375c347b5ebf4b091ed877b479dc73a6267d578c8db025f29067c088d16f93"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_47.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_47.yml",
+    "sha256": "bc401d173f4d62ce2770af55041b215141949870eba9360d169444dc24579e8f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_48.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_48.yml",
+    "sha256": "45c9ba7b8792fecd32e271c9850b788460391fd1b624db3a57dfdc15d3e5d4f9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_49.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_49.yml",
+    "sha256": "75aa81df078f47e5dded734ff7c998a71fc4501a7186cead01ae2dab67e76712"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_50.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_50.yml",
+    "sha256": "f046bbf2171889a8fb9551c73cea33bfb168bb8666d94319d9d2af2aa23679e9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_51.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_51.yml",
+    "sha256": "d0e24bbeef5044bcd5161061a0aaba9a7900f1a724871ba2429b0ed7c2b93218"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_52.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_52.yml",
+    "sha256": "9bcce81d9b337a06a920e88f5b8a31e490287e4f2293f39581c9d5700698e6cc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_53.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_53.yml",
+    "sha256": "bcd912612e74025948ac6e6b88d385bc2076b576df1da32a98ad9aef11404476"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_54.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_54.yml",
+    "sha256": "2e81be76fa26ad31b58656f2fc6acb3338d1af47781b51de9167ccf05764aa0c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_receta_55.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_receta_55.yml",
+    "sha256": "f6997d4d1ed01af6084e9004392b9bc2beca9b3531c6e013845630b3eb031f4c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_seccion_lanzas.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_seccion_lanzas.yml",
+    "sha256": "f136d66822e47ec96f7b2cbb12389aabb999afc1bb0a61d33bf5b25d26500485"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_atlas_seccion_taladros.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_atlas_seccion_taladros.yml",
+    "sha256": "ac20fb91f801aab14ca8493f9ab5abe13e7ee79951d02cf3d8bc6aa8b99d9c75"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_10.yml",
+    "sha256": "cea9a367e392e059db7ab1c86e734fc100df118edc8b30cfec828a32e0e267f2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_6.yml",
+    "sha256": "a13de79cc1561a32262497c3b13b80b09163dac84b2efec0692e5d71f47375d8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_7.yml",
+    "sha256": "c61bc246c166a93c43ba101391b7c50725f900fa31980e8f2e4f1461a337fbc3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_8.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_8.yml",
+    "sha256": "f045159cbfa637a665eb0e44eca459f37321ac401addc4b17f6b9c5dd5f5c44e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_9.yml",
+    "sha256": "b49d420f83ffdb355aabf1ef21432e71f2c0bcb0f8da88caeb43b36515dee1c5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_arquero_arco.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_arquero_arco.yml",
+    "sha256": "083e3174200f405b12e44b179e85b9d12619eadeb6f0386e08965b81ba49b846"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_10.yml",
+    "sha256": "00c547448439e4d883b218c865b681a13ee4462f7d2e678b8215e600c92d761b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_6.yml",
+    "sha256": "86088c17c5d0add1ca657cdd26ecb94bc5af9cc43c081ffa28808a92adf188fe"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_7.yml",
+    "sha256": "01a8906b612d7cd6ece2e481e83ef432bfc45d3aa4507d247c3c4b3d60180ca6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_8.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_8.yml",
+    "sha256": "fa6250e34c85366d9c94097bd17f18a2488c3f763f69f397e2295cf8f6d184b4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_9.yml",
+    "sha256": "120cd4cf82d4750d39c064fde3f0055018f3762357ef4e3f1e1b68473ff3f181"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_asesino_arma.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_asesino_arma.yml",
+    "sha256": "1f368ad712f3aa5d843a226e239cc5b0b6c70c1c488bae3c2666c78a0e14a42d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_10.yml",
+    "sha256": "53fe739162a67715a5c96301a307f5f808d144b46018b6bfffb87dc111056209"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_6.yml",
+    "sha256": "92687414871ae3460899742d01df2a5a4807525c603c0b98be2d2354782f083b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_7.yml",
+    "sha256": "f54f8a4311178dbf783357b5a61f5032901b1da54a91263dc0bf0e557c3e0335"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_8.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_8.yml",
+    "sha256": "591c543a00b84d0b4ec6e5a9ef111ca9566953264f0e7e1a3e053a19ec50d83a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_9.yml",
+    "sha256": "8c070c10f89b2ebe2d1af38f61b3c8f3babc76c86081af4ac86bf37e07ec3521"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_espada.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_espada.yml",
+    "sha256": "3b0667c68ae3cc7ed4692e51895703209493603f7278cbc9768317c0a9667a5f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_berserker_hacha.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_berserker_hacha.yml",
+    "sha256": "735ac72158e9e89f2c01c80dda9fd831f3e0ccb46955362bd8c95bcfe0721353"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_invocador_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_invocador_10.yml",
+    "sha256": "dd53820060f8cf67fa879f057fffb10c7a0f28f6c04f9db66630cd22255641a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_invocador_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_invocador_7.yml",
+    "sha256": "e04619f1f7fb884da37c6ccaa2de4a49cc35a1231c9f40b4824e58aad0eb0d30"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_invocador_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_invocador_9.yml",
+    "sha256": "f38be0a126431e723c9e41e0b54d6673c2f03723e180b60a658ff68679b1e08e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_lanzas.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_lanzas.yml",
+    "sha256": "70bd319e3afa19947b8a32a9a6d3b8b2c4230581cb3e69c053e1465a8e2025f9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_10.yml",
+    "sha256": "2e7c76aa74f560e678c91143b13687245be87b99f7c39ab40e16782b70176bc6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_6.yml",
+    "sha256": "4bd72c2703316b9c55b2e14944716d7e0e9945b23b33bb2710361a203b08d05f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_7.yml",
+    "sha256": "0376114685352f2190d67bd28aea220997a677dc45748dadace39aa11260e5db"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_8.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_8.yml",
+    "sha256": "6d5c18931cd368760043cc6113cc7f241a536441e6371afe312b2fc502ff5934"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_9.yml",
+    "sha256": "d6f04562111a3a5cd15483c8bde69052d096b0410c7dbdc4992a5b3b0fa8bca4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_mago_baston.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_mago_baston.yml",
+    "sha256": "0e8fc3481f0161f852dc96d6999b91c850f056f1dbba2c453c9e253a538d7fdc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_materiales_t6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_materiales_t6.yml",
+    "sha256": "36b8d7a97a7a9f1e0b50ba5a68f5c1f84a0c0e7f181fe43d17e5d39189ffd25c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_novedad_alas.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_novedad_alas.yml",
+    "sha256": "5f1a00713497a36777745d8d23de10eb17e58083170dabe6c5cdb0cba80c38b4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_novedad_autoventa.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_novedad_autoventa.yml",
+    "sha256": "2b048e9b1ae40b73c202036fb8cfd947ce63b4195b30185b8ae232247beca56b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_segador_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_segador_10.yml",
+    "sha256": "988242892fe78dec746887c7ba86509fed5e376c455405a621c337e6b05fc0db"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_segador_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_segador_7.yml",
+    "sha256": "d792131d406d376f625ee0db55da8822bcb883430aae7ab98db053cc48feaa04"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_segador_arma.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_segador_arma.yml",
+    "sha256": "97f32c4e5c9ef956ef195bcbf2c63142fc3f7f87e4572314cf9fb163985359d1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_guia_taladros.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_guia_taladros.yml",
+    "sha256": "1b59bef61795a992209b87245347312ac417cec93da63788f77c01182938c43c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_1.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_1.yml",
+    "sha256": "a5882305a5d5c0a6d462c6f84371267e3816b782e34ce52a94ef912cd675c36f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_10.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_10.yml",
+    "sha256": "ffe09e5f49960c216555fd5680efbdc5a11bf6821fb77a028fc17f0a5852381c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_100.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_100.yml",
+    "sha256": "b8d1ca5b518dc50e3e967de73c93a6bff4ce4090201162979de13501c49e4d93"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_101.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_101.yml",
+    "sha256": "81a78d72dfe8578439b6b290ad206034a99c36c4e20af48b3719da7e1e21663c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_102.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_102.yml",
+    "sha256": "62bdceb551b3026a108c31b5e1f8fa47e8bcc18961f9fc1a82b061994bf53a77"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_103.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_103.yml",
+    "sha256": "459e2dc9563a7bca8af923559eacb2c5e0591d4a5df454d7247889754626bf99"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_104.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_104.yml",
+    "sha256": "8992027e0fea4fb674c410080aad05ce95b6f919b0fe6be8edd2520ee406637c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_105.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_105.yml",
+    "sha256": "e797673df60652b745c25dc4547abfe4ba21b6b9ebd2ba9b9ab02b278ddba442"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_106.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_106.yml",
+    "sha256": "6681045fdcb6bf06d356155f1643926a2cff34722e66c859a5a09a040ecc5ea6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_107.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_107.yml",
+    "sha256": "f298a839667aabc06c02418bb3fddfa43cb8a7bdca3eba77135fab14666a3a97"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_108.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_108.yml",
+    "sha256": "b2f769dc54da9ee947adb5b78e546c28f1ddc85fbaaa2e7006537191d7a30155"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_109.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_109.yml",
+    "sha256": "edfed115ed86bb151ec8bbf0f74409c59e5a62fae8db36a566d9e428425887c4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_11.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_11.yml",
+    "sha256": "90ae1bf605a7a2823fc774368ae13a09be51bf3b9d790db546166416b6273856"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_110.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_110.yml",
+    "sha256": "772493427fad263c94c2d219dc4b6bef4bc433c376c131c5480007b647068e4c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_111.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_111.yml",
+    "sha256": "3e11a4a82cf5d86da3d612b8611960579aff2f8892b64c953bef86ebb6542d29"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_112.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_112.yml",
+    "sha256": "51dd391495c86cf5af9a6692f1a41c2db25f2b9f072262e42141327b6c762526"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_113.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_113.yml",
+    "sha256": "88f21c8ef165e5f54e3189965a05eaf381a37cd25a7d08e4fcadabaf215f41ed"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_114.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_114.yml",
+    "sha256": "c19000f0df81d000b3dfb864e290cceeb3646d7646f89ebe237dfde66be725a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_115.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_115.yml",
+    "sha256": "581d63704b051ea536d898c49353b11e7256663e9e7c9f491070eacc6385c347"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_116.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_116.yml",
+    "sha256": "ae7ec80987aa628065579966aa2627b749f83ec11713ceba9c840e81ab651645"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_117.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_117.yml",
+    "sha256": "b91b4c19796e6bb8a2f3839da3dba54d44a8cd233015a8f502544f104dcd6a01"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_118.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_118.yml",
+    "sha256": "1d2231958b9c360ebf56c0b0c6ade7e255d682e0a0a9f8c92a863c1654255a65"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_119.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_119.yml",
+    "sha256": "63e3bbc55e7ad0b63f0e9fa7269f9ea7decf691954f2adaeb6214dc5a3bc1ef7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_12.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_12.yml",
+    "sha256": "5eafbe7414ef6fdac7cd4619378ef690339bdd648d6d1b797d62efe9f624335f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_120.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_120.yml",
+    "sha256": "cb14c0f6de4a3d5d3faf6c2a310732184f7cf688d4a49bf741cdf5e8f4790e9a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_121.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_121.yml",
+    "sha256": "59bf412358e56446d16bbb491e6279b7739463fbe95d6887991a650679d6e354"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_122.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_122.yml",
+    "sha256": "b2382bb933a9248a30eaff065759bc0136f3bf1dcad795f026a635e84f054ba2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_123.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_123.yml",
+    "sha256": "f2577ebebdc450cada55c613c02f7bce487e2abae02cb154561faf58f432be69"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_124.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_124.yml",
+    "sha256": "5153d6a01210a9a30d5872cdbaa24af21519cc0c7d57f3d0e5963a233da7f926"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_125.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_125.yml",
+    "sha256": "a066e12b2a60df476d6c5b3f9001e953935d0575ebe78e1b5e4e909b3e02046e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_126.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_126.yml",
+    "sha256": "c058d2ec1d1f1487b489292bb40d67d2b96ebadfe2a4919a2d552b79baf4faf1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_127.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_127.yml",
+    "sha256": "f9dd0c9ea29d921b8e04263baca657284b315ad10b674d75e799db0229739c6a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_128.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_128.yml",
+    "sha256": "5cf1ade96e5da23cfe00a09ece843f3add35e1ec64168b0582739383022790f6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_129.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_129.yml",
+    "sha256": "45cd08049f7567cd688a895c3056967a6ea06daba89579ebca60b08746d404ad"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_13.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_13.yml",
+    "sha256": "892f1d17b9c25850999f44c1b05ffd09f8f1b9fc9227f7d4275e5b9f01c59155"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_130.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_130.yml",
+    "sha256": "ab787fa69fdf8fddc2cbaccc8c63ff22c625f6e6f5b564ac36e44bccc233af15"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_131.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_131.yml",
+    "sha256": "bda34e8aa8d09a4fd8af5a314934fd73009cf77ebecb8d1ef022caa11e0ccaee"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_132.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_132.yml",
+    "sha256": "79c30ae2e53db26615d695830759777312e915254962921fef43c15b984456a0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_133.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_133.yml",
+    "sha256": "c86dd389b4fcc44f46fe1405441649a55912fd7b27fe30d721c870e58452141a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_134.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_134.yml",
+    "sha256": "b199180aa5704ed36d59ae2e31783ad2b8d735101a6f023d490c6faaf05bc954"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_135.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_135.yml",
+    "sha256": "0d7019f66b52824aaec4833954749b003f28b74c55244a7899efc085c7cbde17"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_136.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_136.yml",
+    "sha256": "b2bcff58c37cbc5d2635fe640ae652680265b75e5e764878f1ba04de5222e96d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_137.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_137.yml",
+    "sha256": "5757b6443e4eaed8a0207c9710b0bd438c21fa4e124ce4ab508089d16ca2a176"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_138.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_138.yml",
+    "sha256": "442c1c62910b7e6e9930450a49a00009d7242fe4cc6e3ffb8dbabac9b00b9a70"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_139.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_139.yml",
+    "sha256": "c26ad712620aa5bd0338303fa9eb78a5e5428378e969e8d52e351bc2b4bdd4bf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_14.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_14.yml",
+    "sha256": "bcf92d1839c9d7360311dba986efd418aeaef3c14230d1c2e98b1dac9f5a84d9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_140.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_140.yml",
+    "sha256": "1adca75371bf8504e84d5697e45c07f2f09dd72219e4f51688bd0b1bf1de58c8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_141.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_141.yml",
+    "sha256": "2acb87cf4d6719385297e6a2c831d11e7cdd773f6b8a8aa63c5a1b43644bb2c3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_142.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_142.yml",
+    "sha256": "3e7106905d8ea234e6dc32d8c46d80c3fbfe23a0b32000cb738ce265b476d143"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_143.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_143.yml",
+    "sha256": "5c6ddfd2b1e372736b1df583e9a5d27296395a7d4be3f416d264b9ffed26b302"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_144.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_144.yml",
+    "sha256": "c1414601fde13bf2c65142d922fe53a7cb547a2cc91eea34413b9369f53d286b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_145.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_145.yml",
+    "sha256": "0dd58d4b92218c819afa12e26c1bcb6c8dfd2431ef772c74187dac1a83a4eac9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_146.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_146.yml",
+    "sha256": "f066b7da5cfa1044410a6b1e06faeb4e016b8aceb82b1efb050e6a407697efff"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_147.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_147.yml",
+    "sha256": "e641dff4fd6ed6b156b5e747e7a17fd9b4b646c2e687422db88f8aa0fc7ca2eb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_148.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_148.yml",
+    "sha256": "c15b2cdb5b934d2244db5a4253571bb6723af9dd9e62a9225dc2c24202212791"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_149.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_149.yml",
+    "sha256": "94deb06c30d12178346c735361982a96c2cceefdd065135ddfb436cae0252129"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_15.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_15.yml",
+    "sha256": "3e509d69a6e5635ad56f09d534ba5faf5115544bdcd203cc8697ef404a550336"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_150.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_150.yml",
+    "sha256": "8e17825296d82b93bc9c472bc37000957fe59ad4756973b9dcfe60b838b49385"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_151.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_151.yml",
+    "sha256": "3772c64f99ef549e652c6e1e3fdcc2c11061f93756fdfd70e28e16c1236caa73"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_152.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_152.yml",
+    "sha256": "91e1c7ea02a32104f0449f35f03dd3e4269b29af9bac6e39c0d1b82a247f0021"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_153.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_153.yml",
+    "sha256": "2a9cc9fca30fd0f690dc2fca7c3469229299f4d2b2871e7afa156e28adfd40b6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_154.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_154.yml",
+    "sha256": "a8e103150b4c320b1c50e7b832ac3f79587d2d363981f4a36d2a8b96784fa84e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_155.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_155.yml",
+    "sha256": "43841ef091adb6047ae68fb112f1945e177d9b8aade37010f93c4d2089a460c8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_156.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_156.yml",
+    "sha256": "95dd613d9c1033a3c2adea73e90c7ded34d307fcfcd0d15bfbe405bbe983bde1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_157.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_157.yml",
+    "sha256": "bab5bf0610ffa545651b818c9e8cbd85adc4d80523a5d64a28723021a663d657"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_158.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_158.yml",
+    "sha256": "828c15d6be33f93b645234af1fbb3e64fd456ad7da0fcae3525c2f61b0a23cb3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_159.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_159.yml",
+    "sha256": "fab446834c7b105e3f33400a81a0488ccfb1ceda0e8b709d62ce4701ee78fa1e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_16.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_16.yml",
+    "sha256": "9b22059f0e66444c304527f786e91093f24648ba76b4e55ad3841221dcd64779"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_160.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_160.yml",
+    "sha256": "57ec5c562e2e3b5f41517ade7791a8f2caa48c4958d42387f10862f1e81cd6b4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_161.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_161.yml",
+    "sha256": "2c13fca67d41dfd6fcd33b2fe1781cedd77ca33e3513b6d4c88238db2a3fea7e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_162.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_162.yml",
+    "sha256": "0eb1f01823283ed214c0f4cef21a35929bd0618c66151e5d8981b22032b263b3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_163.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_163.yml",
+    "sha256": "82a63d5f30e5c482b8468ae4e06b50a930df3aa99d6626d94d8bcebff9d4bb11"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_164.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_164.yml",
+    "sha256": "ec7dbbdb11483528bd28b5cf9604c9a4149c51d8ad3ac94ccbfef0a20b3f4bed"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_165.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_165.yml",
+    "sha256": "fcbc06c564e00cc296494157f83016fb05650f11c5cec278da44d486a5980554"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_166.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_166.yml",
+    "sha256": "3810bfccacb8b0cd634ceb869d1f4f0dedd9e772ff2343b419a30e8fb7962aaa"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_167.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_167.yml",
+    "sha256": "b4ede86541734db02a7eb477e6042a5786f98203634abd1660ad74eb99a81904"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_168.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_168.yml",
+    "sha256": "55c74a9e11f90af49d9573ac41b3e426bcc8fe339f940486ef6fe776786d7bdd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_169.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_169.yml",
+    "sha256": "ea256db07c048aeba8a3b8b0c2fa95edc625824109b994e4f25cddd047ce4720"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_17.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_17.yml",
+    "sha256": "83557440ea0d09c461bafaee3c593ead930d7a07c90731860c7d883a5b3fd781"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_170.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_170.yml",
+    "sha256": "f80e17480430cab77b1cfeee0b57b380120a30ee9e6d657b8167f93cd1400988"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_171.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_171.yml",
+    "sha256": "3183b4245790e6265a33c707a74c289566487a64a3416d2f38435aacc6e343bf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_172.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_172.yml",
+    "sha256": "daa1bc9fc181091bd2096db82b5271759a40a67d0d6ef4b740f8bd5b480ec81d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_173.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_173.yml",
+    "sha256": "832fb7399122559ef546476771dbb34a2924ffb52c14d9e17fd62e3b910b0872"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_174.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_174.yml",
+    "sha256": "5ca43cbf295ad9836d0b6a7c9c79836db9662e739117a90c144ca8c3ed86d5a3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_175.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_175.yml",
+    "sha256": "c311ff0fe1f9f7311047ed0fb5de2354660ef978f09978cb638e44dd995abcb5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_176.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_176.yml",
+    "sha256": "af5a4d390e6ab9619bb8d04bcda9e7877673517c48b2c3e98cfb52dcf122efd4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_177.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_177.yml",
+    "sha256": "56b69c42a0ab551c78417ef7007500974bb38c5de153f00de0f73beaf035723a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_178.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_178.yml",
+    "sha256": "25c86d82f797c237314ddff3d719289164e78ab2784aa0b2ded36d729b9907a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_179.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_179.yml",
+    "sha256": "8fde8fa882c59b79409bf6e4a9a6e7f0491579a197d37c6d31f48a5f6c9f4994"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_18.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_18.yml",
+    "sha256": "59389d6d23eed9435db5b55657ce65cf0fd19e718ff91a643c6c4934826cf539"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_180.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_180.yml",
+    "sha256": "92091efe300844cf59cc0a27a8ebd6830ef774e1970705365ba40c9a8aa3ce45"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_181.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_181.yml",
+    "sha256": "0aea6838fa5e9fc1aeaf215d03fe15ff394019b034f28569ca19a37b88dd4c95"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_182.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_182.yml",
+    "sha256": "ae72aba5018d0857e1925b8030e7619e441aedbb2207d7de4f09ab4ecb895204"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_183.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_183.yml",
+    "sha256": "d4d8eddf21d667e370dbe78767decdc48a96a91b8df0898090a6d8c1fb1bef40"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_184.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_184.yml",
+    "sha256": "64bb21fa7ed185a461543fdc7bc994db128a334dcd881763cd7133934893abb1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_185.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_185.yml",
+    "sha256": "7680244942d4635b8ce744269fef8bb7cadebf5963feb0be54fb297245a6d5c6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_186.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_186.yml",
+    "sha256": "5bdef2b05868c968b4a00f73df1d2873f2d7fd7b567c27d9c953eea74141975b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_187.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_187.yml",
+    "sha256": "f5a992bd076be777d8289897bf7b62e1fa96ed9b4e8f94a9fe184494e0148a66"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_188.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_188.yml",
+    "sha256": "25e6b04f7f2e5a549a40e8201d1c616709adfca15c830a7e976ff660bd4d71a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_189.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_189.yml",
+    "sha256": "c5e855c1a4378f7d27a33c97b4dbadae893db7873518fbe983af3954bd064731"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_19.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_19.yml",
+    "sha256": "f578c602b7d1a22098fe2534411947ba2ad62281194c72fff9ac517efeb21051"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_190.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_190.yml",
+    "sha256": "14a219cb947622ec4b53c98d4f10d30d39e2177e6bca4cf5821fb1cab2d588ee"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_191.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_191.yml",
+    "sha256": "b4aa7cc1e924ab63264a69e1ef67ed8285059d111c87542469fd56a94fec08c0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_192.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_192.yml",
+    "sha256": "da20b431ade0c939facb22ff29f247d913c782516f59f17d519382745d95a31d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_193.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_193.yml",
+    "sha256": "387a898c02b687c57465bb3aea1714b53decbdf824d35a0cdd3401961526d819"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_194.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_194.yml",
+    "sha256": "0836fe31c1aec4a997f22d3f753607adfe2dae6fe64e2f069ce723750abd224a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_195.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_195.yml",
+    "sha256": "c96f466c9f7121f0d57427560d5c95a58b63d4aa7ed9ce372b6a2cb6e4f45e5b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_196.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_196.yml",
+    "sha256": "f512e9f3d6c18080251b8d7871b5dce687a412055ce92d94744af67e0b4b12a0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_197.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_197.yml",
+    "sha256": "9b9699900c4b890d814642e7e63e25cf51792ea93ad496340f46baf994ad9255"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_198.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_198.yml",
+    "sha256": "44a091e40f13b2bb977de0898ac14c94dc60d9cd3451a60ff345f055530ff7ca"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_199.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_199.yml",
+    "sha256": "09cbd14eb1281637d18a79df29002c1640dbedeb33d61f5b9edfaf62a16b2d8d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_2.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_2.yml",
+    "sha256": "6c0d369a7fa6f041ab319f865d070bfc78e547a88e596db9a9001d8d55d7593d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_20.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_20.yml",
+    "sha256": "c56830feb1a236098aab2159bd782da1c74d63d6560befe0a8505d5dff0b579f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_200.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_200.yml",
+    "sha256": "97acaa3bad17cda898cbf379a1c2d1b341ba7af325b61994e3a25ff420d88c61"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_201.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_201.yml",
+    "sha256": "78712fb96bddd3238ad3cd140aeccd567f2f1b71ea1940c8338a8ef7e5dd65ce"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_202.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_202.yml",
+    "sha256": "0d11fd2e934f781a64858346fdf708f25ff127468e730a1b35f61c14caeedf1f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_203.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_203.yml",
+    "sha256": "dff30329a0ba06343663f3b9c520cd81f884508b8dbcd5e16df1d63277943de8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_204.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_204.yml",
+    "sha256": "c892a6e7b62da8771edd9564a4e78b8f8f77637ca863cd56ede750921316468c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_205.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_205.yml",
+    "sha256": "0673abc67291f63682966f9d00615c8a3b0e61dab9a5dfbdfd3c7300822065a6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_206.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_206.yml",
+    "sha256": "95498cd968efe39cb00c66f84a1547ca437cceb16a9f5dc5189427c2507251ca"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_207.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_207.yml",
+    "sha256": "7b71986738a6ac9c03f6db2b909a8f6d8324c1fd651b1e2e74213fd4f1c909a7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_208.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_208.yml",
+    "sha256": "1ac64c2cc6bbd0d53f841d2bcd492650f14eea33d7a38a4020c985abfdce575e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_209.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_209.yml",
+    "sha256": "0405fb6ffb70fdf420910665c83b51b9217902923f78e53a04258e33181b87ef"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_21.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_21.yml",
+    "sha256": "62a8349c793b8d10123a3208153b5b0963b7d21ff6cab7cbd2190d8c331d3ac8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_210.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_210.yml",
+    "sha256": "94b8be6151c62c02f30da6e0370e9d083a92996064b526da1a95658325d2d50d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_211.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_211.yml",
+    "sha256": "3f3d3fc53277f059e86c68b0a455af473aff999ef69c2ab8173b0ffaea758dc2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_212.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_212.yml",
+    "sha256": "8136bfd0338ea54c001488bb1c123977859c9e5809fcfdf8f2589854a935a501"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_213.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_213.yml",
+    "sha256": "4a5d8726131ade3453aa74127b6455911644fdcb010e02af47a30617e04f1126"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_214.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_214.yml",
+    "sha256": "bbf9cc619e04c4dcc132ebeaf64ce7b1764b32405ad060ef7ad11ddfcb370e8f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_215.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_215.yml",
+    "sha256": "1a5dbc16efe3b647fa2d37370778019030ef5fe4408a15b9e875b95c6adde63a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_216.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_216.yml",
+    "sha256": "1526e1015658c5e99bf412f32fce8be70cf69b405844532a003a8b6406903d2b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_217.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_217.yml",
+    "sha256": "7e098dfe20beb96a534602b6f3874007ac5fb09fd76fd26afe6c3d7900097b29"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_218.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_218.yml",
+    "sha256": "f49033b77e861d12db43b4fdef6c2e82ff15d39b4edd253bb0f1184bd1674744"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_219.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_219.yml",
+    "sha256": "14cd9e36ae93e45ee13ba51ddd67e7f13ddb191f6ff619bc374c0467b6a06fa4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_22.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_22.yml",
+    "sha256": "ad988566e6eea383b0bf313c18107772ec43994a368ba4957a379c7b691431a8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_220.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_220.yml",
+    "sha256": "50315cbe4dcecac7da1639e4c66b15a9d5b34b03991b90ce0bf8fd05ce90d0f8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_221.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_221.yml",
+    "sha256": "bf4187ba6ba5bbf65f4fd578873bdd1699fd69354b9695cb4a5f0c13b3769c3a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_222.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_222.yml",
+    "sha256": "270338f4e37f612f3674fc381f65174d4f0dcfb2201ea35a89a9e419e65b844e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_223.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_223.yml",
+    "sha256": "224ed200da0bd1e57b02d6a44f7ab4557eb12d4a5a3168f795bb7582c19d119a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_224.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_224.yml",
+    "sha256": "c0fefd9dcb11fbcfe27ffc5195253638fe930030e112f868126534553aa6cf4e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_225.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_225.yml",
+    "sha256": "f2c584700d878739a385df55bdf8fd87872d879557287dfbffeaabdd7e086992"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_226.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_226.yml",
+    "sha256": "b14eab47457b9d72a4e6412caf1c460d403ef7b162932caac713f8d56a66a541"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_227.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_227.yml",
+    "sha256": "30ecda159d9fa299e4e468d0a8084909ac15f36c0e7e9ad0809a2bff2123a12a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_228.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_228.yml",
+    "sha256": "a2f62209fbbfe2bad93e9fe2eaf66bf3bf4347b144782874a6c438d38c350b1d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_229.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_229.yml",
+    "sha256": "7bfd4d00acb355f8db61370a1b459d0fbd638642f909a2d2476f0da1a8d2378e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_23.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_23.yml",
+    "sha256": "f611d63936d21dd03144ce2c0792131569cd6f303451500284116b7ee3daee3d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_230.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_230.yml",
+    "sha256": "75f8ffd394e59646ad8870b044254b9b8a86dc8b0459bfc8235adde0f535410d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_231.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_231.yml",
+    "sha256": "d1d85c8b6f6168e8c3cfe033374a420ae376118ffd1765fe97408ad21252bdd1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_232.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_232.yml",
+    "sha256": "86473f87af8eb55a4e1e448eb92987a3768cc5118ac138107a13ff79ac3ec312"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_233.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_233.yml",
+    "sha256": "5548e20b11b6fcdd769ac9d1ab6056012eeb76187a456c9ae321d6ae48d87bba"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_234.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_234.yml",
+    "sha256": "e9d18b9f8fa18210174c044be9606fb3022b4af9e538541d482f7bac9c7c7e5a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_235.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_235.yml",
+    "sha256": "9baa81b8112632ab4c15b65ec3c9d740d9225ff445b5f0dccb24e98f75e34fc0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_236.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_236.yml",
+    "sha256": "3465ec5bde41d13d7de4baf1d5ee35c41f649c2a646bfaf4aeef6f7628d4f384"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_237.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_237.yml",
+    "sha256": "0245c816df88fd0f3d629d29919fa6cdcd8bb83f88df2a4a5290c68ad1b4d9ec"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_238.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_238.yml",
+    "sha256": "b7b33dfcf885be7e2e2231842060c6b2e20c9202d5e70cd6965f2aea8c1f1307"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_239.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_239.yml",
+    "sha256": "6cf95947e62998c8a93873515b3e0bda391f70a0daa254f5b370d341a75980ad"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_24.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_24.yml",
+    "sha256": "bafc39397376527ae8f7d2e064a02ac6a65171e69dbf40976421f8f1a6f4cb83"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_240.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_240.yml",
+    "sha256": "88b7388765e96f2d595bec9271753a0fe231ab08198c4273ed143b20ecc6f4d8"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_241.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_241.yml",
+    "sha256": "02bb3cfd614dca572cce5084bdf919ddabf321cdbcd8968f72634dbd01539c1c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_242.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_242.yml",
+    "sha256": "368eafbae53912a17869a6497569d084d886fb454dbe12ebdddd0d27ddf8d89b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_243.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_243.yml",
+    "sha256": "42e322e81597fc0168c6a7aeb8761adb06189481fbad7b281164ddb324e92afc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_244.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_244.yml",
+    "sha256": "4d3b21b85641846d51d7478c6f21d4293be1018e507d2e23940731baf664da11"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_245.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_245.yml",
+    "sha256": "96c9ab855ba0d69f5b5200565cd2694645e423390a9b4dd602e17deff8190c61"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_246.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_246.yml",
+    "sha256": "bdceb512b2dc9d06b7e6af1afebcc8553392b48e1ad74cbe4ffe603e58e54bd7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_247.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_247.yml",
+    "sha256": "44ec5e8c6f2b01e295a05c8a57dbedf630a8b19a0defe402977bb45e15aa58bc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_248.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_248.yml",
+    "sha256": "9050165dacf42aa44b70343694667c952536c0ea49f7c27eaea7f25fb2ccceeb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_249.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_249.yml",
+    "sha256": "b728c7d38eb9e9059bf64a6d40924fe23b369b4a66f42b0babaacfbb882b27dd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_25.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_25.yml",
+    "sha256": "6ca714c2cf05083387a60d784fda4735e10490df7d160db9eff18d7f61dccc6d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_250.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_250.yml",
+    "sha256": "0cab972e36a5e35b8844e4d33fe17cc3dfd7adf0996adb8d7fabfed4a104b864"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_251.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_251.yml",
+    "sha256": "0af8150fbb41ad92ae6edff6152bf16b881c1450c7fae1d0c22800297896adcc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_252.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_252.yml",
+    "sha256": "d701e6d9fdae05e4c6ad93e4c2ebb3abcb7cdf86fd05527db2ac069d65d0745f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_253.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_253.yml",
+    "sha256": "9276c14ff68d95cf8c2fe49802a56cf74a1f7b574b96d4f965922386751f7e40"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_254.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_254.yml",
+    "sha256": "dca5d8c733aed0f511aa7c14eb2ef0844e6091fb408bddb930d0bf72eb80cffe"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_255.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_255.yml",
+    "sha256": "87c73dc40515537558fb0e27e32a4cf9bee7b595d2d1f68a57a37909b2bbaa93"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_256.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_256.yml",
+    "sha256": "4e0a3bc3fb96c81773ac89c271ba1a578348d32f6e31c5000d6eb0dd32fcac31"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_257.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_257.yml",
+    "sha256": "45e7c02a78ecde8ae7e47eeee6a566c30694ca384fe9bdd675402623b643b765"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_258.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_258.yml",
+    "sha256": "63765863473e28b826078db2b7344a3fee0c02820c05bf580f67e627b17b3848"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_259.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_259.yml",
+    "sha256": "bf702052c66c51701f59531560aba81fc86cb69008852c2ac93a07330ee77185"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_26.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_26.yml",
+    "sha256": "9fad0a9c3776e724ec35e47b6486d7ff2ce1c52a4ec9bf4a63895d7d93339506"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_260.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_260.yml",
+    "sha256": "3dd605e39ce2f189f98e029dbfc4f4549cf7266527e3d795af42c76317bacc27"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_261.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_261.yml",
+    "sha256": "53b59a3f0af03ae55074bf1c733b80c4d20c88c711574001a7ce7420c01ebef9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_262.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_262.yml",
+    "sha256": "3570b6f7b43c3a47a568462d8eb96a091ffd6c5f72f5d62f2c581fe92511020a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_263.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_263.yml",
+    "sha256": "7a15d48ee26f0ce768bb114cf0a466ce069c606cde1428229ae22e103dbdc26c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_264.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_264.yml",
+    "sha256": "26e2bc50591b376328a170660c08526c9aed87d9aad87509346f5089e43350b4"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_265.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_265.yml",
+    "sha256": "b8e5d250debd6de0ee0d7356921f17b84142ad6a43e29eeb1e34526f36708eeb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_266.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_266.yml",
+    "sha256": "f95bf6c9106a311d479b2d4a7bb061fff56a7c267d6e74676ff3c5330a2c112e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_267.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_267.yml",
+    "sha256": "7eb3c5a093fe56cfe07cab965e8c58460b8440e7dba29aefd38f4510e0358dc6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_268.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_268.yml",
+    "sha256": "84ad56d73c2f95e8a873d41afbd9d05ff805f6dd06d7eafd965b1bf3b541d1ce"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_269.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_269.yml",
+    "sha256": "0949fe19eed31a8adee230d9137f8966e7cfd63db2eeb02f0f153f26ec1deba1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_27.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_27.yml",
+    "sha256": "c566fb84af5ea7e5dfa15eb34b8ea881b6f1ee857585a4808515c7166028e5a2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_270.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_270.yml",
+    "sha256": "84b88b86c60f9a8693fbab108bc2f8c8f2b6019f6697377f3f8626457617cc6b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_271.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_271.yml",
+    "sha256": "33716c6c73d927fd6d4d60f44c8f0504785e2083ceb588ccbd7b925101bc17ad"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_272.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_272.yml",
+    "sha256": "f914c448a322321cb00fd96302c96bdafc3a4ee81b73b6fd26341d946ff7daed"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_273.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_273.yml",
+    "sha256": "c70bc91838e820acc3789c97264ee2d7bc21c18445f99d336ce3106ab2c9fadf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_274.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_274.yml",
+    "sha256": "bbaa00f2c28195489d0b69d4cfbe4b136d796f427dfb822af121a25acf45b015"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_275.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_275.yml",
+    "sha256": "1bced4bf9611160035441e1604494d9c9d82b6cbfe4bb6ff98983243f23c20ae"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_276.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_276.yml",
+    "sha256": "5a98e077a0877fe82e37647f2de46d7e26ccb8698a6177828dc05e147664272b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_277.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_277.yml",
+    "sha256": "8d37a27fa656136a267fe1c02fbc8f14673772be491538658d26cc42b2ce59d6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_278.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_278.yml",
+    "sha256": "cce0fe3cc071c7311f96fbcbdea922679b15b0bd8bff9b9b2962672097bcfd1d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_279.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_279.yml",
+    "sha256": "783cad37b557eb9de5aa14e57d5f18538afc19364174c873a7f5636e96261fa6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_28.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_28.yml",
+    "sha256": "53c5c0ece4df94bb66932327b430395962858c964f2e948c893532f612b7acd0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_280.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_280.yml",
+    "sha256": "446346ed10d99238678ed3c3e77af36e965e07b3296624d86dc8038f18de1633"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_281.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_281.yml",
+    "sha256": "a6c000ad79eb449871a067efc9b9acd14c3811413048b9608093180d318e8f65"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_282.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_282.yml",
+    "sha256": "015e621daf665473223cc3fa329bc79893493dd5f70c802b0171baf6eacac484"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_283.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_283.yml",
+    "sha256": "75e08b09557c7d1c3c2025c57b9b2965c208c0cd2c776e1c85db157301f8636a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_284.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_284.yml",
+    "sha256": "c5be3cc9272403b606dab30e3d9af5ccf7d993027634083bb1baf6d43a81b992"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_285.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_285.yml",
+    "sha256": "43a15ca0c2cf52fa03c7ddb646763163e2e7ea157a08112461ab51fd38fc9d4d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_286.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_286.yml",
+    "sha256": "dc58e5ded77f7be8de6485275ababe35e170a99c8f625c4c1a8a284755159633"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_287.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_287.yml",
+    "sha256": "99a6b5030da5c04c570cf3d749dc412108e6723bf4ab207b5282501ba878c10e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_288.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_288.yml",
+    "sha256": "eb39737faadbfaf4f9e29f666ba97bdfb33cf4ccfed519f7cb59f4e99653bfe0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_289.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_289.yml",
+    "sha256": "2f1dce7d0a3c7369af6ff3b417cacac6c915e4118ed925ea48adc59ad6cd2129"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_29.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_29.yml",
+    "sha256": "b6532e47ef343bd95010478b66a1da7b0d522c8b7ae5ce8fb5be78992d0494c1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_290.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_290.yml",
+    "sha256": "800181b9b7ad48beb0fc903d9d174f8b0be03faff9d533726635e85df062a303"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_291.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_291.yml",
+    "sha256": "1c5eaf74d666461bf66ff4a5b925325e0c196cb452b6fb24b8fab1e5425329fb"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_292.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_292.yml",
+    "sha256": "1f53fee0b501d1584ab429aef31e7ad79ea4815f8aeddeaab62dfdaf54fd8ed5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_293.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_293.yml",
+    "sha256": "28c8cebe538be37bada6bd41051347aab26455298efa36321fb1165e1febb78f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_294.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_294.yml",
+    "sha256": "af264daadbf2c28a7676c543c936937aaebecd8a2ca234fbc0585e9217d0fca6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_295.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_295.yml",
+    "sha256": "387ff8f80944d69a4cfdf652d433d2f0e0ac6a00df0bf307f7450dc489b8ff9a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_296.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_296.yml",
+    "sha256": "e82acd4be20a278caac03d0f879ff28b7078caea2f307829366da524e3e71c6d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_297.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_297.yml",
+    "sha256": "9678170261bb2a3104d0ef2815f5c2baa1eae5bef06a346fd91863f2b14033c3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_298.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_298.yml",
+    "sha256": "664840951f30a70119d6255d89444f728439244da39d6a69c81cf811b9feeb92"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_299.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_299.yml",
+    "sha256": "787b5a22470a11f2633dde034cb14d0524540a32264a4a375565d9772e2b157c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_3.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_3.yml",
+    "sha256": "74396ff4197c784e97946ed7d2ad24f47c005e1d33e1b79a3d3fed80331e0c70"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_30.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_30.yml",
+    "sha256": "bb43d7e4bf9adbfddfd7b1e3bdc7d6237276a3d7d42690f48641415592c3f50f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_300.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_300.yml",
+    "sha256": "401d298f9bd9de77a8770679d23e8308959afd6e4ef0a8d00ca3c25af773640f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_301.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_301.yml",
+    "sha256": "d0529c682e215fb59eb7ccb74221499a14effb120bc4078af7077f4400da8540"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_302.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_302.yml",
+    "sha256": "e07a264ab4a2bb9b9fac7ec5cd0859e41c4c6cd9b208d1fd0a30e88914442f67"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_303.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_303.yml",
+    "sha256": "8eb693f499b291a3f5c7a94e6e77ce002e8128c8088da122b79dcfe8a45dfb0a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_304.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_304.yml",
+    "sha256": "5dca2631c4882681b76caed1d2689e934a1455d4e4b117a5cc412595e66135e5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_305.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_305.yml",
+    "sha256": "cc722d7a3eeb37ebd944228e3b4125eb58f43a6df4417d71ce676e46e476f5ae"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_306.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_306.yml",
+    "sha256": "43847f67f038577d7d2c26ddcb9a8b84da96c815f0ff01a25cbe9cbb9e17e781"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_307.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_307.yml",
+    "sha256": "e9c4bc2414e2b7022ba2201ebd9fba4cdc8471b7abcbd4ffa3f0b5a17412777f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_308.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_308.yml",
+    "sha256": "7b6f3f5fa5602a8ec97f329e09c56cf215f8ba825bf876ddda1e7ed61126e056"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_309.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_309.yml",
+    "sha256": "b75eb3121134ea74c9cd6fa1560d7f9fd70dd4389d6b3648dbf95cbb25141405"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_31.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_31.yml",
+    "sha256": "4da04f201e9f32a3bb0d56efe6033d8afb12e35c8a424f262f044288e7231c59"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_310.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_310.yml",
+    "sha256": "f5cfcad29938a809acccf5a38865338a6594b223dc744f0fcd848a1b8eec123e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_311.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_311.yml",
+    "sha256": "8bd2ed0b86f7d135e37588c13a80c33d628be9d2fa1506f7cb515414a0749ffa"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_312.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_312.yml",
+    "sha256": "adb840b1bc4fb01fd66fe5d584dc21105d75b394b0548f426ddc3fdfe7150a0c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_313.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_313.yml",
+    "sha256": "84b15c35193b8ba914e548f3fcab037f0854e281418860a04d5702ffc945b7a1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_314.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_314.yml",
+    "sha256": "67c18c92516ba84836c25f62ff24c9739a6fb2a838efe14e97f9864863c72a31"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_315.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_315.yml",
+    "sha256": "25ba971e3248256f8b44c86cece2a3b1e8d3753947f91966b1658af18f000409"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_316.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_316.yml",
+    "sha256": "fe34328a21cc3fa915b181256a676090556a7d88fc8424ce598474ab0aa888c9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_317.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_317.yml",
+    "sha256": "ca412bd4e021b2910312418ba75b5f690e62461cac3bdae767bedccde7d6fb5b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_318.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_318.yml",
+    "sha256": "2c71f5a90c34e27036814f77cf5823c6f1f34ea15a41237fb39106882178b79b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_319.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_319.yml",
+    "sha256": "b4239a12d4110148da46ae2b018a2a1dad81c21a0860704911c8a365a490b728"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_32.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_32.yml",
+    "sha256": "a5c5a38f577feb708bfa402775b440ea6517932dea8c834118af0fc95e200806"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_320.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_320.yml",
+    "sha256": "3f186158c1bbe2ec068aecd5c0529221ab551f933a69704fd2f1062fdde2e30c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_321.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_321.yml",
+    "sha256": "92b760ad3fc7667477714870929f1313b36b664d1c01fc062baa8dabd1c24a07"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_322.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_322.yml",
+    "sha256": "592003bcc67483f789ca6867b7e5396de910a15a98292770b721a79d12ac6dab"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_323.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_323.yml",
+    "sha256": "6eeb9af02bf30e76b680e108404c4911922fcf9f12b4314870df7458390b973a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_324.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_324.yml",
+    "sha256": "ac2ca969f195dc6f6e85f372dc1fcec63a52bf1975b75e50ba5714097ebae842"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_325.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_325.yml",
+    "sha256": "fa1e6921c1974590e84a4074a8a3c7cbeede5c8650b81f702c3957b412bb3970"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_326.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_326.yml",
+    "sha256": "f0fda3a105d48eb4bc7a9607c3ba6655cf718241f3ca937cf36976b90b4f0a83"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_327.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_327.yml",
+    "sha256": "01b3cac6ce9535ad85099e9ecb0bfde910c53e2302cd2e7799c4554359c7a721"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_328.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_328.yml",
+    "sha256": "305213899fccc93bbbb906300d7e31cf07170d2a93fbcf42a0ab7d576f4c27e5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_329.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_329.yml",
+    "sha256": "48e955ef05e837170bb5340770da4b4fa78ce68c4156f7f8419e1549dafa18cc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_33.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_33.yml",
+    "sha256": "db688df7b01fdc7ebeb90db354217786b0acd2267fbb662e4556330ef83b6fd9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_330.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_330.yml",
+    "sha256": "40a5b012f66511cf9dfedf10be8e07e98a2a07b66e7099a7757c8263364ee4a2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_331.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_331.yml",
+    "sha256": "1e0f2a90752f65247120fa793e7c5ea8086b129d4a04441ccebd250c134534d1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_332.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_332.yml",
+    "sha256": "3ffb0f1f9f3e860bb4e7440b421cebf5c5001cd33512c2fb790dd9299cf72bde"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_333.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_333.yml",
+    "sha256": "aa97ef6ed0bc9f62a4504fbfa8602eccde10c9748f5894491a0b724e2287d6da"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_334.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_334.yml",
+    "sha256": "fdd9661a1ce1c546e376499875073c30cd90511383257a82a21a63bac45c7981"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_335.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_335.yml",
+    "sha256": "95c3400f28b5ae3a8b032c61746ca7192b33e19f5ac76d90c73fe6e330cefe54"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_336.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_336.yml",
+    "sha256": "cf70ef945ead81fd683e7e38b38ec743c074414918509482c513f841ed8ae21e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_337.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_337.yml",
+    "sha256": "5839c70bd04642651f359a42b10c9d065593d05c0cafb14244c30dfeb2baf064"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_338.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_338.yml",
+    "sha256": "7741667f0d77582c719236b3f6978250bef0cf211e72db26aa762ae854a2ad4b"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_339.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_339.yml",
+    "sha256": "4f95402d799167fa591ff3dc148e21dc5d6f9fa75941439d3942b6bb15a6c42e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_34.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_34.yml",
+    "sha256": "d5527d75117806269a62618246c8d1d08e2dd3b615532950fa70a6d03960a304"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_340.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_340.yml",
+    "sha256": "594be6b2a07b14ea3d624234e448dc48a847522e6818af8a206da43867a1f103"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_341.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_341.yml",
+    "sha256": "88f4e742db84837444263388ffe014b6ab812de134bde9178d24b28f39122216"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_342.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_342.yml",
+    "sha256": "4561ec1452259b2be16d813cd07b5daa3824f186c7fe2abe33aefbe736f3c337"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_343.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_343.yml",
+    "sha256": "4659329e187fd8118bbe08772879c30c20aaf5d59c7384ae6df21982d75a6c89"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_344.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_344.yml",
+    "sha256": "8b9d742765977b65254b668a7f5b6d0967e6c652123b329d7f5434dcd1f98d1d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_345.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_345.yml",
+    "sha256": "91d95d70bcf3955228ad905969d9b5d503b549d3ba1dfcd6ce13527f7b6f6979"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_346.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_346.yml",
+    "sha256": "e7151861a48ffd598e0e35ac6e5c461f827796a218c7ff0033c082b0b8973fd7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_347.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_347.yml",
+    "sha256": "c932cd49edca5c1f998bdd4dfc83ceb87d26662cf83466722c4341b4a464bcdf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_348.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_348.yml",
+    "sha256": "3aec0e584a5571931540962111797118d12f831c77da098beb53222838373496"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_349.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_349.yml",
+    "sha256": "731a3663934b5d2043fcf769fefcce66d523b8e041338ea2f44d2f357debc190"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_35.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_35.yml",
+    "sha256": "877e3bb013ccde9b6799173f4ff049aa43432ba168f6cefaccaf353271b1e2ba"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_350.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_350.yml",
+    "sha256": "a393c25d7c1b3a4552b66c6dd14a2e1479bfea79d3564cb1ac119d65f8008278"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_351.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_351.yml",
+    "sha256": "aea31b8bec51e760acf02219e45106a3c0555a1d2b5e5e0a5728b3644afb38cc"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_352.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_352.yml",
+    "sha256": "61d094bacf958d7e23af20d61334f885b359fd9c86d77c49b0b7908e238a61ef"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_353.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_353.yml",
+    "sha256": "a3eaab9524cbd48c139f948998454496f21b3cf4d63a7ef706ce0c61544420f9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_354.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_354.yml",
+    "sha256": "b475f2b4ea9e3fbbf78b032daa448bbfef79fd485de147d78d25daf0cf238e86"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_355.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_355.yml",
+    "sha256": "f5fa53e77a67e469897f2fee07aeebcdfa4b603996887a996db5862d443bf3a7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_356.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_356.yml",
+    "sha256": "cbae53fd93ed0948c43fa6a7f49671a3eb71cfd806eab7c50edcc41219632170"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_357.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_357.yml",
+    "sha256": "5a93615afcb0061ef929dff981a8c83844f83af9700cdcdd99dd4ef043efd0ed"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_358.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_358.yml",
+    "sha256": "710034074a7bbd5848c8e3ece95a8ba9a6157ac3507debea2ef6a845534a6cf1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_359.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_359.yml",
+    "sha256": "ed9a5e1e82818a42571e9139cc5861df986777b6e89bb08f1a546c086610d469"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_36.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_36.yml",
+    "sha256": "f7c822c04295aa5ce851371528dc6a090bdb58077cf9246fc711cc4440b36c24"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_360.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_360.yml",
+    "sha256": "9888318bb3ef1e1fa81eeb13f7c49995681ee7561e703f024d35fd0ab9cd7548"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_361.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_361.yml",
+    "sha256": "2eb34dce7df83ec6f526b5ebc1e1d36888ee76da3140b9520b11134793c1a275"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_362.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_362.yml",
+    "sha256": "b96077177b926bd4b2c421fab057e398212f2c57994db61cef6c0da153f8e7f1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_363.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_363.yml",
+    "sha256": "4ab9bfb0b4493396e999fd56bfda8127b4dcb0b40e17397eda764c6468b0b4a7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_364.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_364.yml",
+    "sha256": "0192e65f8333fe42e07d80783ad78365cee8302dcc7c1ac60fadde848403cba3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_365.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_365.yml",
+    "sha256": "d92efe9e8f612bbda435d762c1437685c1273d4d8d2daeb2195474fc01c27aa3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_366.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_366.yml",
+    "sha256": "c8cd5d956f8d73e82a650703b72a61bb8474c5971ec32bf92077bcb3c47f683e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_37.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_37.yml",
+    "sha256": "9cfa626f3efcbdeaf0965d960cd2b05d8c10ba4270c53a956f7d9e27e59cb635"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_38.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_38.yml",
+    "sha256": "989004df7b8626939fbf0164e6989acf5f3617d4db982f87368e50688dd05605"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_39.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_39.yml",
+    "sha256": "3d0f2efd09c63203c155dcf2a79a787d2ebf72cfd00c3734195a5b9448a5b86f"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_4.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_4.yml",
+    "sha256": "a85fa515625ab8a6b66ea5f452de6de1ddc857ef8eaf8979665642efc21f076c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_40.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_40.yml",
+    "sha256": "29ba1d022619aee14e070ecc3e33a8bd69c53826463a9126c6a223044c841f77"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_41.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_41.yml",
+    "sha256": "0a0062f57ecbb16977785876789e9dbecd6e0f879971f7097b3ddb8f67a01b82"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_42.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_42.yml",
+    "sha256": "b0fa6df74190674d875176ef3f160ef207533c45c9259d723d27874885e3348d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_43.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_43.yml",
+    "sha256": "07cefc5801c24eb480deca691100f9475ad3da72bfef2ffba9c4be0af613f4ba"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_44.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_44.yml",
+    "sha256": "8ae89893adce0a675cdf98601161f6077c2d1f46408e21e76abccca25eb1feb2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_45.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_45.yml",
+    "sha256": "2901dd828bb282fbb0e01728701fad9a32c2298c942ceea07c7f7eb1c4db8118"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_46.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_46.yml",
+    "sha256": "807d40df150effc6a559ae56a4e0b3dcb0f11066261f32565c494711fc247c26"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_47.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_47.yml",
+    "sha256": "48951d89cb4486e74430c5b1f79715366f7ffa83e20b2728118c5343d7863f4e"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_48.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_48.yml",
+    "sha256": "52a27281d81f879b99492d08e9dadd86fbf4f0d5c7d18a0963ddb2bf66e30199"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_49.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_49.yml",
+    "sha256": "724906c411ad6c191c124339c405ceabe8d347e8d78392039c15a5f8831a7ddf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_5.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_5.yml",
+    "sha256": "0f9b1eaac726a66b8e699d2ca38faeb9133c97d9b46c13802f634be9d1507290"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_50.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_50.yml",
+    "sha256": "9b826c62bda34da1f30f73760be8f58a94cd79f97387c005ad3acbd311c0c6c9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_51.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_51.yml",
+    "sha256": "e4b03ce6c684cb946ab3411c461944a30e154dede7eff345f98bf9dec1a059b1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_52.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_52.yml",
+    "sha256": "538e7c681c5030183641eef3f24c274a8b6d8d47319953acba61d1f3b615c406"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_53.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_53.yml",
+    "sha256": "e1912668362931cd13771b8f5fd0cf94a3bd472e7fd70d7541809e3a8055b756"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_54.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_54.yml",
+    "sha256": "9dc0a69af3224303f44a0d15dc2fc670eb27fe029b3dbb8666701f13c4f9f57c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_55.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_55.yml",
+    "sha256": "1384f9f00d1aa8c050d3c2abc574c19c5963579ebda8aeafe4f9d0eac45b1e69"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_56.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_56.yml",
+    "sha256": "0002ff9f8039b446d84cd1665abf15e092f075b3ba1fb61dc8c0b7ac90e7c41c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_57.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_57.yml",
+    "sha256": "4992b9df4c3ca9064a8594eb48182dc90101b03f7ae27250a97d22f3c46b37b3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_58.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_58.yml",
+    "sha256": "76c426a2e8d23826a754766cb820936778ad0ddd201342e6b8e45349bdb20aba"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_59.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_59.yml",
+    "sha256": "9a81f3096f59bea016bdd0227deeda58b77879453413c6961bfedb1c546c2333"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_6.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_6.yml",
+    "sha256": "def1a94c835683fbc78c5f4eef114e72f1cf61311cafe27d71176f8588e0dfb5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_60.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_60.yml",
+    "sha256": "6abe17c1d3cf8784f9a7e06c49680ba49777ef2363da8ebb84c10ed7c157a80c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_61.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_61.yml",
+    "sha256": "0038f5c7c01ef98946bab297effa5d82727b9938d208da5eb28aa819ad842baf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_62.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_62.yml",
+    "sha256": "b5ad45704c0b50829f582d48f7268905da7e9d0407f55a404f60f92dcc5e3abd"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_63.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_63.yml",
+    "sha256": "f458dc980f1cad68551474a640f906679321e6186795cd11e6ea69d51148e467"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_64.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_64.yml",
+    "sha256": "bdfb38ed1e6473f6b8e6d86d1f07b3ffada5decde6abebb7921b729c07cfbc00"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_65.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_65.yml",
+    "sha256": "b08c686b8395428bead9274ea244b2b0f2066e8c4bb0bec961c522cdb9938e13"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_66.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_66.yml",
+    "sha256": "89420f05d04fddea36ad2208e7f0fa42ddcda21c13262efcb0eef6b244f7fa4a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_67.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_67.yml",
+    "sha256": "3df6d807c8563c5388268d0443198326b622d62de77413d5b3b71d736240549c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_68.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_68.yml",
+    "sha256": "2ce854eb8e3bcf7c7fe1ac9674bb40dd12847827e8e74dde6fc923f0bd03d8c1"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_69.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_69.yml",
+    "sha256": "fd06832b59d8b78f91fb743d36bbef9ddcc8d5307e8f8682ff35ebdf8bc30f84"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_7.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_7.yml",
+    "sha256": "eeda25ed6708f6586032797de3262e29e394b6dbeea7bfa67a62f703259e0c49"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_70.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_70.yml",
+    "sha256": "3841f9d68a70e82ef4747ee3d0a391526d4d6a0bbe47216c496b40f0d6d92512"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_71.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_71.yml",
+    "sha256": "aadaedf8c0ffee1e563802f2279e7960e4ab691100af684b0a81441d39100903"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_72.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_72.yml",
+    "sha256": "173f5e4f03d35c1243e9b5052b5adce6c007ff0bd8964e8655cdc7371c465e05"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_73.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_73.yml",
+    "sha256": "691b636e6d0f52c017cc398bdb0a59f9f0c6ea88af52b34c50b274d5f8329cf6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_74.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_74.yml",
+    "sha256": "f3c47c2963a616e05c4bf48282b624d20d01bdcdd00163e0a8f3f8917e9c0671"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_75.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_75.yml",
+    "sha256": "a6c73b23ca9a76fcef7b20b4d74aaebc75e447bbd453155eb3633ef871fbc5e9"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_76.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_76.yml",
+    "sha256": "043aae7e3d033bc1b645f63c635f674dfea42e1d3b9c253e31502e4157b42a57"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_77.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_77.yml",
+    "sha256": "0c6f756d9d1f5a008b56d8a646004d1e870b738357c4a8f7a12a7ce0c73b915a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_78.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_78.yml",
+    "sha256": "a6cf9a25aae15d6c054d8abe1f3241095c8f66797dc5e0373ac9c7c29fa4f3ef"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_79.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_79.yml",
+    "sha256": "ce1752dd82cfab6b176726156c0e81c23e305d21101feeb2afdb4164fb3e20ab"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_8.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_8.yml",
+    "sha256": "71d9b882efd6f5d7111be51c551d186c424ec2b22e7f9abaf133e78b5dc455b0"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_80.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_80.yml",
+    "sha256": "c02378ee9af82ec4391aaf86d52e38d48077fffa0afce46255eeaeba0e024484"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_81.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_81.yml",
+    "sha256": "b47dc2eed22abfed55044813f9711d3ff5dea32db087d954d7f66977ba61a8ba"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_82.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_82.yml",
+    "sha256": "ba897e330321c7677487024c0c838ca7952a4348747b9e109ba8fc0392039473"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_83.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_83.yml",
+    "sha256": "a28ea965d0ccef8c83b01e375d6a38142e49eafd9c203472504d64ceca4c5db2"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_84.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_84.yml",
+    "sha256": "6afae2cc01db4a075301536a7847862a7ef5820c991954096462b21cc5c460fe"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_85.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_85.yml",
+    "sha256": "6536a36546603a7b3db47bbfd72802f1ebee22519fa4413859ef7b0660b81a8d"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_86.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_86.yml",
+    "sha256": "d2bb4ff9899d5bd3d2adf5bdcd24ea2364e3875a3cc618986bdde4e24fb4eb55"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_87.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_87.yml",
+    "sha256": "c98642b31a29192a96d3daf0ce556e3bbe46662b59b740b45526d1de0bf9e7c7"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_88.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_88.yml",
+    "sha256": "39a74de272c8376da3029a8cd33f13cdefad830a20ce9b06cb0a55830828dccf"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_89.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_89.yml",
+    "sha256": "fcf28c9a288f607dcae69ecbf473800f5c37d3cbd41b88abae44d5b04d4b08c3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_9.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_9.yml",
+    "sha256": "ba29ed536ac6c9e5ae00da8aea09b2f411ec0af32e7a42068e2df3368c7132ec"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_90.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_90.yml",
+    "sha256": "e9ff163edd51c0cab8184c79636e6c12b5f833aa2fc7bd29a177286d40bccdc6"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_91.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_91.yml",
+    "sha256": "87f890e43082f383fe4de573a34c769a882ea46aa97f3a4a53046bc9a4ac669c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_92.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_92.yml",
+    "sha256": "aca54f7f2a4ce2dfbbdc6f4b68d7d7c0ca8ae44fa42332c82d9344850cff7297"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_93.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_93.yml",
+    "sha256": "105706463aa6257bfb4f0eadc685041cacf822038f367a046884dec576c0c697"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_94.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_94.yml",
+    "sha256": "5f5754fb99332ff83622e3bbfe394d299dd8ea1c443805df753df7ce821a921a"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_95.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_95.yml",
+    "sha256": "3ae0a694766280673afc85096abe03dbe9204372436eb79f3aef497dc23b27b3"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_96.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_96.yml",
+    "sha256": "0d8672558bc0627c03e1a726f087688ccf60dddc6edcd8aa627b0aab2ecb595c"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_97.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_97.yml",
+    "sha256": "179bb6f78ef9bfed61efbc00c2d781eb49558d8902f991acb29e290297d08928"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_98.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_98.yml",
+    "sha256": "cf14181c847e0ba3aa94103197f66594fe733c9dbbcd28aaae37fe745c788bd5"
+  },
+  {
+    "local": "build/menus/DeluxeMenus/gui_menus/g_receta_99.yml",
+    "destino": "plugins/DeluxeMenus/gui_menus/g_receta_99.yml",
+    "sha256": "86fbcd0b2ac4b8f0567f6a699736265aa3b42f42edde9adbbc34f1686080df84"
+  }
+]
