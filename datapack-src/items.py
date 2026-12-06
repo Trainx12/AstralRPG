@@ -275,7 +275,7 @@ SCYTHES = [
 ]
 # Arcos: bonus de dano, reduccion del tiempo de carga (%)
 BOWS = [
-    {"name": "Arco del Rastreador", "bonus": 0, "draw": 10, "lvl": 8,
+    {"name": "Arco del Rastreador", "bonus": 0, "draw": 10, "lvl": 0,
      "cost": [("c", "madera_estelar", 3), ("v", "minecraft:string", 3)], "desc": []},
     {"name": "Arco del Explorador", "bonus": 10, "draw": 25, "lvl": 14,
      "cost": [("c", "gema_luminica", 3), ("c", "cristal_refinado", 1)], "desc": []},

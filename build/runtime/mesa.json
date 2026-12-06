@@ -2707,7 +2707,7 @@
     "group": "Armaduras Arquero",
     "table": true,
     "requirements": {
-      "auraskills:archery": 8
+      "auraskills:archery": 0
     },
     "progression": false
   },
@@ -2734,7 +2734,7 @@
     "group": "Armaduras Arquero",
     "table": true,
     "requirements": {
-      "auraskills:archery": 8
+      "auraskills:archery": 0
     },
     "progression": false
   },
@@ -2761,7 +2761,7 @@
     "group": "Armaduras Arquero",
     "table": true,
     "requirements": {
-      "auraskills:archery": 8
+      "auraskills:archery": 0
     },
     "progression": false
   },
@@ -2788,7 +2788,7 @@
     "group": "Armaduras Arquero",
     "table": true,
     "requirements": {
-      "auraskills:archery": 8
+      "auraskills:archery": 0
     },
     "progression": false
   },
@@ -5324,7 +5324,7 @@
     "group": "Arcos",
     "table": true,
     "requirements": {
-      "auraskills:archery": 8
+      "auraskills:archery": 0
     },
     "progression": false
   },

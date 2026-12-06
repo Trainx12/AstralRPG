@@ -496,7 +496,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     private static final Map<String,int[]> SKILL_TIER_LEVELS = Map.of(
         "fighting", new int[]{4, 16, 22, 28, 34, 40, 47, 54, 61, 70},
         "sorcery", new int[]{0, 14, 20, 26, 32, 37, 42, 47, 52, 57},
-        "archery", new int[]{8, 14, 20, 25, 30, 35, 40, 45, 50, 55}
+        "archery", new int[]{0, 14, 20, 25, 30, 35, 40, 45, 50, 55}
     );
     // END GENERATED SKILL TIERS
     public int playerTier(Player p, String skill) {
