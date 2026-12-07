@@ -1,0 +1,15 @@
+# Generado por colecciones.py. El total semanal es un mínimo histórico, no un total de toda la vida.
+on join:
+    wait 5 seconds
+    player has permission "astral.colecciones.ver"
+    loop "minas" and "bosque":
+        set {_r} to loop-value
+        set {_n} to {astral.rk.sem::%{_r}%::%uuid of player%}
+        if {_n} is not set:
+            set {_n} to 0
+        execute console command "colecciones ranking %name of player% %{_r}% semilla %{_n}%"
+
+command /e2titulolimpiar <player>:
+    executable by: console
+    trigger:
+        delete {astral.rk.equipado::%uuid of arg-1%}

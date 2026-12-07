@@ -1058,6 +1058,10 @@ def menus(data=None):
     out.update(N.novedades(data))
     out.update(N.materiales_altos())
     N.agregar_botones(out)
+    from colecciones import guide_access
+    for name in ('guia_astral', 'guia_astral_n'):
+        if name in out:
+            out[name] = guide_access(out[name])
     return out
 
 

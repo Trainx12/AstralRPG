@@ -1,0 +1,1616 @@
+publico: false
+collections:
+  coal:
+    name: Carbón
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - COAL_ORE
+    - DEEPSLATE_COAL_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  copper:
+    name: Cobre
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - COPPER_ORE
+    - DEEPSLATE_COPPER_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  iron:
+    name: Hierro
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - IRON_ORE
+    - DEEPSLATE_IRON_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  gold:
+    name: Oro
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - GOLD_ORE
+    - DEEPSLATE_GOLD_ORE
+    - NETHER_GOLD_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  redstone:
+    name: Redstone
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - REDSTONE_ORE
+    - DEEPSLATE_REDSTONE_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  lapis:
+    name: Lapislázuli
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - LAPIS_ORE
+    - DEEPSLATE_LAPIS_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  diamond:
+    name: Diamante
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - DIAMOND_ORE
+    - DEEPSLATE_DIAMOND_ORE
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  emerald:
+    name: Esmeralda
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - EMERALD_ORE
+    - DEEPSLATE_EMERALD_ORE
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  quartz:
+    name: Cuarzo
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - NETHER_QUARTZ_ORE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  netherite:
+    name: Escombros ancestrales
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - ANCIENT_DEBRIS
+    thresholds:
+    - 1
+    - 2
+    - 5
+    - 20
+    - 50
+    - 100
+    - 200
+    - 500
+    - 1000
+    - 2000
+  amethyst:
+    name: Amatista
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - AMETHYST_CLUSTER
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  obsidian:
+    name: Obsidiana
+    category: mineria
+    statistic: MINE_BLOCK
+    materials:
+    - OBSIDIAN
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  minas_astrales:
+    name: Minas Astrales
+    category: mineria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  oak:
+    name: Roble
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - OAK_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  spruce:
+    name: Abeto
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - SPRUCE_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  birch:
+    name: Abedul
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - BIRCH_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  jungle:
+    name: Jungla
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - JUNGLE_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  acacia:
+    name: Acacia
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - ACACIA_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  dark_oak:
+    name: Roble oscuro
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - DARK_OAK_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  mangrove:
+    name: Mangle
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - MANGROVE_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  cherry:
+    name: Cerezo
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - CHERRY_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  pale_oak:
+    name: Roble pálido
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - PALE_OAK_LOG
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  crimson:
+    name: Carmesí
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - CRIMSON_STEM
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  warped:
+    name: Distorsionada
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - WARPED_STEM
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  bamboo:
+    name: Bambú
+    category: bosque
+    statistic: MINE_BLOCK
+    materials:
+    - BAMBOO_BLOCK
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  bosque_astral:
+    name: Bosque Astral
+    category: bosque
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  cod:
+    name: Bacalao
+    category: pesca
+    statistic: PICKUP
+    materials:
+    - COD
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  salmon:
+    name: Salmón
+    category: pesca
+    statistic: PICKUP
+    materials:
+    - SALMON
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  tropical_fish:
+    name: Pez tropical
+    category: pesca
+    statistic: PICKUP
+    materials:
+    - TROPICAL_FISH
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  pufferfish:
+    name: Pez globo
+    category: pesca
+    statistic: PICKUP
+    materials:
+    - PUFFERFISH
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  capturas:
+    name: Capturas con caña
+    category: pesca
+    statistic: FISH_CAUGHT
+    materials: []
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  rotten_flesh:
+    name: Carne podrida
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - ROTTEN_FLESH
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  bone:
+    name: Huesos
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - BONE
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  string:
+    name: Hilo
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - STRING
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  gunpowder:
+    name: Pólvora
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - GUNPOWDER
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  ender_pearl:
+    name: Perlas de Ender
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - ENDER_PEARL
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  blaze_rod:
+    name: Varas de blaze
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - BLAZE_ROD
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  slime_ball:
+    name: Slime
+    category: caceria
+    statistic: PICKUP
+    materials:
+    - SLIME_BALL
+    thresholds:
+    - 10
+    - 20
+    - 50
+    - 200
+    - 500
+    - 1000
+    - 2000
+    - 5000
+    - 10000
+    - 20000
+  wheat:
+    name: Trigo
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - WHEAT
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  carrot:
+    name: Zanahoria
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - CARROT
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  potato:
+    name: Papa
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - POTATO
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  pumpkin:
+    name: Calabaza
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - PUMPKIN
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  melon_slice:
+    name: Melón
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - MELON_SLICE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  sugar_cane:
+    name: Caña
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - SUGAR_CANE
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  nether_wart:
+    name: Verrugas
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - NETHER_WART
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  cocoa_beans:
+    name: Cacao
+    category: cultivos
+    statistic: PICKUP
+    materials:
+    - COCOA_BEANS
+    thresholds:
+    - 50
+    - 100
+    - 250
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+    - 25000
+    - 50000
+    - 100000
+  astral_nucleo_vacio:
+    name: Nucleo vacio
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_esencia_nether:
+    name: Esencia nether
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_cristal:
+    name: Fragmento cristal
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_umbrio:
+    name: Fragmento umbrio
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_astral:
+    name: Fragmento astral
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_astral:
+    name: Nucleo astral
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_furia:
+    name: Nucleo furia
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_furia_pura:
+    name: Nucleo furia pura
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_eolico:
+    name: Nucleo eolico
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_esencia_elite:
+    name: Esencia elite
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_ocaso:
+    name: Fragmento ocaso
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_supernova:
+    name: Nucleo supernova
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_esencia_vacio:
+    name: Esencia vacio
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_estelar:
+    name: Fragmento estelar
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_nucleo_meteorito:
+    name: Nucleo meteorito
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_marea:
+    name: Fragmento marea
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_pantano:
+    name: Fragmento pantano
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_arena:
+    name: Fragmento arena
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_hielo:
+    name: Fragmento hielo
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+  astral_fragmento_fuego:
+    name: Fragmento fuego
+    category: caceria
+    statistic: CUSTOM
+    materials: []
+    thresholds:
+    - 5
+    - 10
+    - 25
+    - 100
+    - 250
+    - 500
+    - 1000
+    - 2500
+    - 5000
+    - 10000
+bestiary:
+  mythic_astral_momia_mini:
+    name: Momia mini
+    internal: astral_momia_mini
+  mythic_astral_yeti_mini:
+    name: Yeti mini
+    internal: astral_yeti_mini
+  mythic_astral_golem_forja_mini:
+    name: Golem forja mini
+    internal: astral_golem_forja_mini
+  mythic_astral_cangrejo_mini:
+    name: Cangrejo mini
+    internal: astral_cangrejo_mini
+  mythic_astral_chaman_mini:
+    name: Chaman mini
+    internal: astral_chaman_mini
+  mythic_astral_mapache:
+    name: Mapache
+    internal: astral_mapache
+  mythic_astral_pinguino:
+    name: Pinguino
+    internal: astral_pinguino
+  mythic_astral_espantapajaros:
+    name: Espantapajaros
+    internal: astral_espantapajaros
+  mythic_astral_goblin:
+    name: Goblin
+    internal: astral_goblin
+  mythic_astral_abejorro:
+    name: Abejorro
+    internal: astral_abejorro
+  mythic_astral_arana:
+    name: Arana
+    internal: astral_arana
+  mythic_astral_cara:
+    name: Cara
+    internal: astral_cara
+  mythic_astral_grillo:
+    name: Grillo
+    internal: astral_grillo
+  mythic_astral_chocobo:
+    name: Chocobo
+    internal: astral_chocobo
+  mythic_astral_escarabajo:
+    name: Escarabajo
+    internal: astral_escarabajo
+  mythic_astral_lagarto:
+    name: Lagarto
+    internal: astral_lagarto
+  mythic_astral_ave:
+    name: Ave
+    internal: astral_ave
+  mythic_astral_pterodactilo:
+    name: Pterodactilo
+    internal: astral_pterodactilo
+  mythic_astral_momia:
+    name: Momia
+    internal: astral_momia
+  mythic_astral_yeti:
+    name: Yeti
+    internal: astral_yeti
+  mythic_astral_golem_forja:
+    name: Golem forja
+    internal: astral_golem_forja
+  mythic_astral_cangrejo:
+    name: Cangrejo
+    internal: astral_cangrejo
+  mythic_astral_chaman:
+    name: Chaman
+    internal: astral_chaman
+  mythic_astral_espantapajaros_elite:
+    name: Espantapajaros elite
+    internal: astral_espantapajaros_elite
+  mythic_astral_abejorro_elite:
+    name: Abejorro elite
+    internal: astral_abejorro_elite
+  mythic_astral_arana_elite:
+    name: Arana elite
+    internal: astral_arana_elite
+  mythic_astral_cara_elite:
+    name: Cara elite
+    internal: astral_cara_elite
+  mythic_astral_cangrejo_elite:
+    name: Cangrejo elite
+    internal: astral_cangrejo_elite
+  mythic_astral_momia_ancestral:
+    name: Momia ancestral
+    internal: astral_momia_ancestral
+  mythic_astral_yeti_ancestral:
+    name: Yeti ancestral
+    internal: astral_yeti_ancestral
+  mythic_astral_golem_forja_ancestral:
+    name: Golem forja ancestral
+    internal: astral_golem_forja_ancestral
+  mythic_astral_cangrejo_ancestral:
+    name: Cangrejo ancestral
+    internal: astral_cangrejo_ancestral
+  mythic_astral_chaman_ancestral:
+    name: Chaman ancestral
+    internal: astral_chaman_ancestral
+  mythic_astral_bosque_chaman:
+    name: Bosque chaman
+    internal: astral_bosque_chaman
+  mythic_astral_cav_golem_amatista:
+    name: Cav golem amatista
+    internal: astral_cav_golem_amatista
+  mythic_astral_cav_golem_jade:
+    name: Cav golem jade
+    internal: astral_cav_golem_jade
+  mythic_astral_cav_golem_rubi:
+    name: Cav golem rubi
+    internal: astral_cav_golem_rubi
+  mythic_astral_cav_golem_zafiro:
+    name: Cav golem zafiro
+    internal: astral_cav_golem_zafiro
+  mythic_astral_cav_golem_onix:
+    name: Cav golem onix
+    internal: astral_cav_golem_onix
+  mythic_astral_cav_arana:
+    name: Cav arana
+    internal: astral_cav_arana
+  mythic_astral_cav_jefe_amatista:
+    name: Cav jefe amatista
+    internal: astral_cav_jefe_amatista
+  mythic_astral_cav_jefe_jade:
+    name: Cav jefe jade
+    internal: astral_cav_jefe_jade
+  mythic_astral_cav_jefe_rubi:
+    name: Cav jefe rubi
+    internal: astral_cav_jefe_rubi
+  mythic_astral_cav_jefe_zafiro:
+    name: Cav jefe zafiro
+    internal: astral_cav_jefe_zafiro
+  mythic_astral_cav_jefe_corazon:
+    name: Cav jefe corazon
+    internal: astral_cav_jefe_corazon
+  mythic_astral_golem_bosque:
+    name: Golem bosque
+    internal: astral_golem_bosque
+  mythic_astral_golem_cristal:
+    name: Golem cristal
+    internal: astral_golem_cristal
+  mythic_astral_golem_hielo:
+    name: Golem hielo
+    internal: astral_golem_hielo
+  mythic_astral_golem_bosque_infinita:
+    name: Golem bosque infinita
+    internal: astral_golem_bosque_infinita
+  mythic_astral_golem_cristal_infinita:
+    name: Golem cristal infinita
+    internal: astral_golem_cristal_infinita
+  mythic_astral_golem_hielo_infinita:
+    name: Golem hielo infinita
+    internal: astral_golem_hielo_infinita
+  mythic_astral_golem_cristal_mina_sala1:
+    name: Golem cristal mina sala1
+    internal: astral_golem_cristal_mina_sala1
+  mythic_astral_golem_cristal_mina_sala2:
+    name: Golem cristal mina sala2
+    internal: astral_golem_cristal_mina_sala2
+  mythic_astral_golem_cristal_mina_sala3:
+    name: Golem cristal mina sala3
+    internal: astral_golem_cristal_mina_sala3
+  mythic_astral_golem_bosque_bosque_sala1:
+    name: Golem bosque bosque sala1
+    internal: astral_golem_bosque_bosque_sala1
+  mythic_astral_golem_hielo_cumbre_sala1:
+    name: Golem hielo cumbre sala1
+    internal: astral_golem_hielo_cumbre_sala1
+  mythic_astral_cumbre_yeti:
+    name: Cumbre yeti
+    internal: astral_cumbre_yeti
+  mythic_astral_forja_golem_forja:
+    name: Forja golem forja
+    internal: astral_forja_golem_forja
+  mythic_astral_fosa_cangrejo:
+    name: Fosa cangrejo
+    internal: astral_fosa_cangrejo
+  mythic_astral_mina_guardian:
+    name: Mina guardian
+    internal: astral_mina_guardian
+  mythic_astral_nave_capitan:
+    name: Nave capitan
+    internal: astral_nave_capitan
+  mythic_astral_nave_ojo:
+    name: Nave ojo
+    internal: astral_nave_ojo
+  mythic_astral_nave_cria:
+    name: Nave cria
+    internal: astral_nave_cria
+  mythic_astral_nave_timonel:
+    name: Nave timonel
+    internal: astral_nave_timonel
+  mythic_astral_santuario_coloso_musgoso_eco:
+    name: Santuario coloso musgoso eco
+    internal: astral_santuario_coloso_musgoso_eco
+  mythic_astral_santuario_chaman_eco:
+    name: Santuario chaman eco
+    internal: astral_santuario_chaman_eco
+  mythic_astral_santuario_momia_eco:
+    name: Santuario momia eco
+    internal: astral_santuario_momia_eco
+  mythic_astral_santuario_yeti_eco:
+    name: Santuario yeti eco
+    internal: astral_santuario_yeti_eco
+  mythic_astral_santuario_golem_forja_eco:
+    name: Santuario golem forja eco
+    internal: astral_santuario_golem_forja_eco
+  mythic_astral_santuario_trainx:
+    name: Santuario trainx
+    internal: astral_santuario_trainx
+  mythic_astral_santuario_add_guardian:
+    name: Santuario add guardian
+    internal: astral_santuario_add_guardian
+  mythic_astral_santuario_add_momia:
+    name: Santuario add momia
+    internal: astral_santuario_add_momia
+  mythic_astral_santuario_add_arquero:
+    name: Santuario add arquero
+    internal: astral_santuario_add_arquero
+  mythic_astral_santuario_add_rescoldo:
+    name: Santuario add rescoldo
+    internal: astral_santuario_add_rescoldo
+  mythic_astral_santuario_add_nigromante:
+    name: Santuario add nigromante
+    internal: astral_santuario_add_nigromante
+  mythic_astral_bosque_planta:
+    name: Bosque planta
+    internal: astral_bosque_planta
+  mythic_astral_esq_arquero:
+    name: Esq arquero
+    internal: astral_esq_arquero
+  mythic_astral_esq_escudero:
+    name: Esq escudero
+    internal: astral_esq_escudero
+  mythic_astral_esq_nigromante:
+    name: Esq nigromante
+    internal: astral_esq_nigromante
+  mythic_astral_esq_guardian:
+    name: Esq guardian
+    internal: astral_esq_guardian
+  mythic_astral_esq_arquero_mina_sala1:
+    name: Esq arquero mina sala1
+    internal: astral_esq_arquero_mina_sala1
+  mythic_astral_esq_escudero_mina_sala1:
+    name: Esq escudero mina sala1
+    internal: astral_esq_escudero_mina_sala1
+  mythic_astral_esq_nigromante_mina_sala1:
+    name: Esq nigromante mina sala1
+    internal: astral_esq_nigromante_mina_sala1
+  mythic_astral_esq_guardian_mina_sala1:
+    name: Esq guardian mina sala1
+    internal: astral_esq_guardian_mina_sala1
+  mythic_astral_esq_arquero_mina_sala2:
+    name: Esq arquero mina sala2
+    internal: astral_esq_arquero_mina_sala2
+  mythic_astral_esq_escudero_mina_sala2:
+    name: Esq escudero mina sala2
+    internal: astral_esq_escudero_mina_sala2
+  mythic_astral_esq_nigromante_mina_sala2:
+    name: Esq nigromante mina sala2
+    internal: astral_esq_nigromante_mina_sala2
+  mythic_astral_esq_guardian_mina_sala2:
+    name: Esq guardian mina sala2
+    internal: astral_esq_guardian_mina_sala2
+  mythic_astral_esq_arquero_mina_sala3:
+    name: Esq arquero mina sala3
+    internal: astral_esq_arquero_mina_sala3
+  mythic_astral_esq_escudero_mina_sala3:
+    name: Esq escudero mina sala3
+    internal: astral_esq_escudero_mina_sala3
+  mythic_astral_esq_nigromante_mina_sala3:
+    name: Esq nigromante mina sala3
+    internal: astral_esq_nigromante_mina_sala3
+  mythic_astral_esq_guardian_mina_sala3:
+    name: Esq guardian mina sala3
+    internal: astral_esq_guardian_mina_sala3
+  mythic_astral_esq_arquero_mina_sala4:
+    name: Esq arquero mina sala4
+    internal: astral_esq_arquero_mina_sala4
+  mythic_astral_esq_escudero_mina_sala4:
+    name: Esq escudero mina sala4
+    internal: astral_esq_escudero_mina_sala4
+  mythic_astral_esq_nigromante_mina_sala4:
+    name: Esq nigromante mina sala4
+    internal: astral_esq_nigromante_mina_sala4
+  mythic_astral_esq_guardian_mina_sala4:
+    name: Esq guardian mina sala4
+    internal: astral_esq_guardian_mina_sala4
+  mythic_astral_esq_arquero_bosque_sala1:
+    name: Esq arquero bosque sala1
+    internal: astral_esq_arquero_bosque_sala1
+  mythic_astral_esq_escudero_bosque_sala1:
+    name: Esq escudero bosque sala1
+    internal: astral_esq_escudero_bosque_sala1
+  mythic_astral_esq_nigromante_bosque_sala1:
+    name: Esq nigromante bosque sala1
+    internal: astral_esq_nigromante_bosque_sala1
+  mythic_astral_esq_guardian_bosque_sala1:
+    name: Esq guardian bosque sala1
+    internal: astral_esq_guardian_bosque_sala1
+  mythic_astral_esq_arquero_bosque_sala2:
+    name: Esq arquero bosque sala2
+    internal: astral_esq_arquero_bosque_sala2
+  mythic_astral_esq_escudero_bosque_sala2:
+    name: Esq escudero bosque sala2
+    internal: astral_esq_escudero_bosque_sala2
+  mythic_astral_esq_nigromante_bosque_sala2:
+    name: Esq nigromante bosque sala2
+    internal: astral_esq_nigromante_bosque_sala2
+  mythic_astral_esq_guardian_bosque_sala2:
+    name: Esq guardian bosque sala2
+    internal: astral_esq_guardian_bosque_sala2
+  mythic_astral_esq_arquero_tumba_sala1:
+    name: Esq arquero tumba sala1
+    internal: astral_esq_arquero_tumba_sala1
+  mythic_astral_esq_escudero_tumba_sala1:
+    name: Esq escudero tumba sala1
+    internal: astral_esq_escudero_tumba_sala1
+  mythic_astral_esq_nigromante_tumba_sala1:
+    name: Esq nigromante tumba sala1
+    internal: astral_esq_nigromante_tumba_sala1
+  mythic_astral_esq_guardian_tumba_sala1:
+    name: Esq guardian tumba sala1
+    internal: astral_esq_guardian_tumba_sala1
+  mythic_astral_esq_arquero_tumba_sala2:
+    name: Esq arquero tumba sala2
+    internal: astral_esq_arquero_tumba_sala2
+  mythic_astral_esq_escudero_tumba_sala2:
+    name: Esq escudero tumba sala2
+    internal: astral_esq_escudero_tumba_sala2
+  mythic_astral_esq_nigromante_tumba_sala2:
+    name: Esq nigromante tumba sala2
+    internal: astral_esq_nigromante_tumba_sala2
+  mythic_astral_esq_guardian_tumba_sala2:
+    name: Esq guardian tumba sala2
+    internal: astral_esq_guardian_tumba_sala2
+  mythic_astral_esq_arquero_tumba_sala3:
+    name: Esq arquero tumba sala3
+    internal: astral_esq_arquero_tumba_sala3
+  mythic_astral_esq_escudero_tumba_sala3:
+    name: Esq escudero tumba sala3
+    internal: astral_esq_escudero_tumba_sala3
+  mythic_astral_esq_nigromante_tumba_sala3:
+    name: Esq nigromante tumba sala3
+    internal: astral_esq_nigromante_tumba_sala3
+  mythic_astral_esq_guardian_tumba_sala3:
+    name: Esq guardian tumba sala3
+    internal: astral_esq_guardian_tumba_sala3
+  mythic_astral_esq_arquero_cumbre_sala1:
+    name: Esq arquero cumbre sala1
+    internal: astral_esq_arquero_cumbre_sala1
+  mythic_astral_esq_escudero_cumbre_sala1:
+    name: Esq escudero cumbre sala1
+    internal: astral_esq_escudero_cumbre_sala1
+  mythic_astral_esq_nigromante_cumbre_sala1:
+    name: Esq nigromante cumbre sala1
+    internal: astral_esq_nigromante_cumbre_sala1
+  mythic_astral_esq_guardian_cumbre_sala1:
+    name: Esq guardian cumbre sala1
+    internal: astral_esq_guardian_cumbre_sala1
+  mythic_astral_esq_arquero_cumbre_sala2:
+    name: Esq arquero cumbre sala2
+    internal: astral_esq_arquero_cumbre_sala2
+  mythic_astral_esq_escudero_cumbre_sala2:
+    name: Esq escudero cumbre sala2
+    internal: astral_esq_escudero_cumbre_sala2
+  mythic_astral_esq_nigromante_cumbre_sala2:
+    name: Esq nigromante cumbre sala2
+    internal: astral_esq_nigromante_cumbre_sala2
+  mythic_astral_esq_guardian_cumbre_sala2:
+    name: Esq guardian cumbre sala2
+    internal: astral_esq_guardian_cumbre_sala2
+  mythic_astral_creeper_nuclear:
+    name: Creeper nuclear
+    internal: astral_creeper_nuclear
+  mythic_astral_planta_salvaje:
+    name: Planta salvaje
+    internal: astral_planta_salvaje
+  mythic_astral_tumba_momia:
+    name: Tumba momia
+    internal: astral_tumba_momia
+  mythic_astral_vac_golem:
+    name: Vac golem
+    internal: astral_vac_golem
+  mythic_astral_vac_acechador:
+    name: Vac acechador
+    internal: astral_vac_acechador
+  mythic_astral_vac_ojo:
+    name: Vac ojo
+    internal: astral_vac_ojo
+  mythic_astral_vac_coloso:
+    name: Vac coloso
+    internal: astral_vac_coloso
+best_thresholds:
+- 1
+- 10
+- 50
+- 100
+- 250
+- 500
+- 1000
+- 2500
+- 5000
+- 10000
+- 15000
+- 25000
+- 50000
+- 75000
+- 100000
+vanilla_names:
+  ALLAY: Allay
+  ARMADILLO: Armadillo
+  AXOLOTL: Ajolote
+  BAT: Murciélago
+  BEE: Abeja
+  BLAZE: Blaze
+  BOGGED: Esqueleto pantanoso
+  BREEZE: Breeze
+  CAMEL: Camello
+  CAT: Gato
+  CAVE_SPIDER: Araña de cueva
+  CHICKEN: Gallina
+  COD: Bacalao
+  COPPER_GOLEM: Gólem de cobre
+  COW: Vaca
+  CREAKING: Crujidor
+  CREEPER: Creeper
+  DOLPHIN: Delfín
+  DONKEY: Burro
+  DROWNED: Ahogado
+  ELDER_GUARDIAN: Guardián anciano
+  ENDER_DRAGON: Dragón del End
+  ENDERMAN: Enderman
+  ENDERMITE: Endermite
+  EVOKER: Evocador
+  FOX: Zorro
+  FROG: Rana
+  GHAST: Ghast
+  GLOW_SQUID: Calamar brillante
+  GOAT: Cabra
+  GUARDIAN: Guardián
+  HAPPY_GHAST: Ghast feliz
+  HOGLIN: Hoglin
+  HORSE: Caballo
+  HUSK: Zombi momificado
+  ILLUSIONER: Ilusionista
+  IRON_GOLEM: Gólem de hierro
+  LLAMA: Llama
+  MAGMA_CUBE: Cubo de magma
+  MOOSHROOM: Vaca hongo
+  MULE: Mula
+  OCELOT: Ocelote
+  PANDA: Panda
+  PARROT: Loro
+  PHANTOM: Fantasma
+  PIG: Cerdo
+  PIGLIN: Piglin
+  PIGLIN_BRUTE: Piglin bruto
+  PILLAGER: Saqueador
+  POLAR_BEAR: Oso polar
+  PUFFERFISH: Pez globo
+  RABBIT: Conejo
+  RAVAGER: Devastador
+  SALMON: Salmón
+  SHEEP: Oveja
+  SHULKER: Shulker
+  SILVERFISH: Lepisma
+  SKELETON: Esqueleto
+  SKELETON_HORSE: Caballo esqueleto
+  SLIME: Slime
+  SNIFFER: Rastreador
+  SNOW_GOLEM: Gólem de nieve
+  SPIDER: Araña
+  SQUID: Calamar
+  STRAY: Esqueleto glacial
+  STRIDER: Lavagante
+  TADPOLE: Renacuajo
+  TRADER_LLAMA: Llama de mercader
+  TROPICAL_FISH: Pez tropical
+  TURTLE: Tortuga
+  VEX: Ánima
+  VILLAGER: Aldeano
+  VINDICATOR: Vindicador
+  WANDERING_TRADER: Mercader ambulante
+  WARDEN: Warden
+  WITCH: Bruja
+  WITHER: Wither
+  WITHER_SKELETON: Esqueleto Wither
+  WOLF: Lobo
+  ZOGLIN: Zoglin
+  ZOMBIE: Zombi
+  ZOMBIE_HORSE: Caballo zombi
+  ZOMBIE_VILLAGER: Aldeano zombi
+  ZOMBIFIED_PIGLIN: Piglin zombificado
+excluded_worlds:
+- arena
+- arenas_tft
+- parkour_spiral
+- parkour_spiral2
+- parkour_paradise3
+- colorescape
+- magmarun
+- battleship
+- dropper_facil
+- dropper_h4rs

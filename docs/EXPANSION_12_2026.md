@@ -18,6 +18,16 @@ pendientes. Se preservan requisitos actuales de habilidad de clase; no se reintr
 Defensa antigua. E1 específico da bonus también a comunes, aclarando el resumen anterior.
 Las clases con tiers salteados conservan las recetas históricas para esos saltos.
 
+## Estado E2 (07/12/2026)
+
+Preparado AstralColecciones: categorías, diez niveles, siembra vanilla idempotente,
+ranking disponible como mínimo retroactivo de Minas/Bosque, bestiario por ID,
+Defensa Hypixel y daño hasta +15%, plata/títulos, API para E3–E7 y menús ilustrados.
+Privado por defecto; `/colecciones publico si|no` solo admin. No desplegado ni anunciado.
+Fórmulas y límites históricos: [COLECCIONES.md](COLECCIONES.md).
+Entrega y prueba en sala: [e2-colecciones](../build/deploy/e2-colecciones.md).
+Pack FINAL pendiente de verificar el SHA-1 remoto y aplicar el delta propio sobre esa base.
+
 ## Idea central
 
 Cada actividad tiene que dar **algo que solo se consigue ahí**, no solo plata y XP:

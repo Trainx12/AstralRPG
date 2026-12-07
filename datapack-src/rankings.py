@@ -328,6 +328,13 @@ function rk_record(r: text, v: number, quien: text):
 function rk_sumar(p: player, r: text, n: number):
     set {{_id}} to uuid of {{_p}}
     set {{astral.rk.nom::%{{_id}}%}} to name of {{_p}}
+    # E2: recuperar el mínimo histórico antes de sumar este bloque (sin duplicarlo).
+    if {{_p}} has permission "astral.colecciones.ver":
+        set {{_prev}} to {{astral.rk.sem::%{{_r}}%::%{{_id}}%}}
+        if {{_prev}} is not set:
+            set {{_prev}} to 0
+        execute console command "colecciones ranking %name of {{_p}}% %{{_r}}% semilla %{{_prev}}%"
+        execute console command "colecciones ranking %name of {{_p}}% %{{_r}}% sumar %{{_n}}%"
     add {{_n}} to {{astral.rk.sem::%{{_r}}%::%{{_id}}%}}
 
 # Lo llama astral_renacimiento.sk cuando muere Trainx: el grupo entero comparte el tiempo.
