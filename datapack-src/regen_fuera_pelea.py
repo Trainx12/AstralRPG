@@ -62,7 +62,14 @@ every 1 second:
         health of loop-player < max health of loop-player
         astral_regen_puede(loop-player) is true
         astral_en_pelea(loop-player) is false
-        heal loop-player by (max health of loop-player) * {POR_SEGUNDO}
+        set {{_petRegen}} to 0
+        set {{_petBit}} to 1
+        loop 12 times:
+            set {{_petTag}} to "astral.pr%loop-number - 1%"
+            if loop-player has scoreboard tag {{_petTag}}:
+                add {{_petBit}} to {{_petRegen}}
+            set {{_petBit}} to {{_petBit}} * 2
+        heal loop-player by (max health of loop-player) * {POR_SEGUNDO} * (1 + {{_petRegen}} / 10000)
 
 # Fuera de pelea la comida no cura ni se gasta: se cancela su curacion y se devuelve lo que la comida pierda.
 on heal of player with priority lowest:

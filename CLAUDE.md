@@ -31,6 +31,7 @@ python mobs/build_models.py        # modelos 3D de criaturas (.bbmodel)
 python mobs/mythic.py              # MythicMobs: criaturas, monturas, jefes, vendedores
 python mobs/mazmorra.py           # Mazmorra Minas Olvidadas (salas, mobs, jefe, cofre)
 python mobs/mascotas.py           # Mascotas 3D (/mascotas, bonus, niveles)
+python mascotas_hypixel.py --jdk <java25>  # mascotas comerciables Nv1-100: AstralMascotas; privado ByTrainx hasta /mascotasnuevas publico; deploy_mascotas_hypixel.py y tools/probar_mascotas_hypixel_paper.py
 python lobby.py                    # gachas (CrazyCrates), cobro, TAB (tabulador + panel de minas), comandos del lobby
 python betterhud.py                # BetterHud apagado por defecto y /sb para TAB; conservar pack-source/betterhud
 python mazmorras_copias.py         # 6 copias por mazmorra: entrada (mazentrar), /party y 8 min tras el jefe

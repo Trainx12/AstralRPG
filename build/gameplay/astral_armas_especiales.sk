@@ -214,6 +214,15 @@ function asw_pay(p: player, amount: number) :: boolean:
             set {_lv} to 0
         set {_lv} to min(5, {_lv})
         set {_amount} to {_amount} * (1 - 0.04 * {_lv})
+    # AstralMascotas escribe el descuento activo en centesimas porcentuales.
+    set {_petDiscount} to 0
+    set {_petBit} to 1
+    loop 12 times:
+        set {_petTag} to "astral.pm%loop-number - 1%"
+        if {_p} has scoreboard tag {_petTag}:
+            add {_petBit} to {_petDiscount}
+        set {_petBit} to {_petBit} * 2
+    set {_amount} to {_amount} * (1 - {_petDiscount} / 10000)
     set {_mana} to {-asw.mana::%uuid of {_p}%}
     delete {-asw.mana::%uuid of {_p}%}
     if {_mana} is not set:

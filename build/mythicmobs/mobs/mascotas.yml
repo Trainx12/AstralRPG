@@ -31,6 +31,7 @@ astral_pet_fenix:
   - 'skill{s=PET_fenix_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_fenix_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_fenix_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_fenix_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
   - 'skill{s=PET_fenix_RESCATE1} @owner ~onTimer:10 ?!hastag{tag=pet.rescate}'
   - 'skill{s=PET_fenix_RESCATE2} @owner ~onTimer:10 ?!hastag{tag=pet.rescate}'
@@ -67,6 +68,7 @@ astral_pet_ghastito:
   - 'skill{s=PET_ghastito_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_ghastito_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_ghastito_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_ghastito_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_bombardero:
@@ -100,6 +102,7 @@ astral_pet_bombardero:
   - 'skill{s=PET_bombardero_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_bombardero_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_bombardero_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_bombardero_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_canonero:
@@ -133,6 +136,7 @@ astral_pet_canonero:
   - 'skill{s=PET_canonero_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_canonero_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_canonero_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_canonero_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_encapuchado:
@@ -166,6 +170,7 @@ astral_pet_encapuchado:
   - 'skill{s=PET_encapuchado_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_encapuchado_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_encapuchado_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_encapuchado_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_llamita:
@@ -199,6 +204,7 @@ astral_pet_llamita:
   - 'skill{s=PET_llamita_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_llamita_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_llamita_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_llamita_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_hondero:
@@ -232,6 +238,7 @@ astral_pet_hondero:
   - 'skill{s=PET_hondero_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_hondero_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_hondero_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_hondero_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_saqueador:
@@ -265,6 +272,7 @@ astral_pet_saqueador:
   - 'skill{s=PET_saqueador_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_saqueador_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_saqueador_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_saqueador_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_brujita:
@@ -298,6 +306,7 @@ astral_pet_brujita:
   - 'skill{s=PET_brujita_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_brujita_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_brujita_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_brujita_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_desierto:
@@ -331,6 +340,7 @@ astral_pet_desierto:
   - 'skill{s=PET_desierto_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_desierto_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_desierto_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_desierto_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_jungla:
@@ -364,6 +374,7 @@ astral_pet_jungla:
   - 'skill{s=PET_jungla_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_jungla_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_jungla_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_jungla_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_frondoso:
@@ -397,6 +408,7 @@ astral_pet_frondoso:
   - 'skill{s=PET_frondoso_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_frondoso_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_frondoso_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_frondoso_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_micelio:
@@ -430,6 +442,7 @@ astral_pet_micelio:
   - 'skill{s=PET_micelio_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_micelio_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_micelio_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_micelio_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_pradera:
@@ -463,6 +476,7 @@ astral_pet_pradera:
   - 'skill{s=PET_pradera_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_pradera_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_pradera_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_pradera_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_sabana:
@@ -496,6 +510,7 @@ astral_pet_sabana:
   - 'skill{s=PET_sabana_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_sabana_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_sabana_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_sabana_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_nieve:
@@ -529,6 +544,7 @@ astral_pet_nieve:
   - 'skill{s=PET_nieve_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_nieve_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_nieve_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_nieve_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_pantano:
@@ -562,6 +578,7 @@ astral_pet_pantano:
   - 'skill{s=PET_pantano_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_pantano_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_pantano_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_pantano_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_pet_honguito:
@@ -595,6 +612,7 @@ astral_pet_honguito:
   - 'skill{s=PET_honguito_BONUS2} @owner ~onTimer:40'
   - 'skill{s=PET_honguito_BONUS3} @owner ~onTimer:40'
   - 'skill{s=PET_honguito_EVOLUCION} @owner ~onTimer:100'
+  - 'skill{s=PET_honguito_EVOLUCION_NUEVA} @owner ~onTimer:100'
   - 'skill{s=PET_LEJOS} @owner ~onTimer:20'
 
 astral_mascotas_control:

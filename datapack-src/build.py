@@ -1770,6 +1770,7 @@ fn("player/def", [
     # AstralDefensaXP escribe 0 para quien sigue en el sistema anterior.
     # Sumar DESPUES de porcentajes: bonus plano, una sola vez en barra y etiquetas.
     "execute if score @s astral.dfn matches 1.. run scoreboard players operation #d astral.tmp += @s astral.dfn",
+    "execute if score @s pet.def matches 1.. run scoreboard players operation #d astral.tmp += @s pet.def",
     "scoreboard players operation @s astraldef = #d astral.tmp",
     "scoreboard players operation @s astraldef += #v astral.tmp",
     "execute if score @s astral.defp = #d astral.tmp run return 0",

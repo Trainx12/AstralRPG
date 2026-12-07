@@ -126,7 +126,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 3.4091
       Commands:
-        - "lp user %player% permission set astral.mascota.brujita true"
+        - "mascotaadmin premio brujita %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
@@ -183,7 +183,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 3.4091
       Commands:
-        - "lp user %player% permission set astral.mascota.fenix true"
+        - "mascotaadmin premio fenix %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
@@ -212,7 +212,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "lp user %player% permission set astral.mascota.bombardero true"
+        - "mascotaadmin premio bombardero %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
@@ -241,7 +241,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "lp user %player% permission set astral.mascota.encapuchado true"
+        - "mascotaadmin premio encapuchado %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
@@ -270,7 +270,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "lp user %player% permission set astral.mascota.micelio true"
+        - "mascotaadmin premio micelio %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
@@ -299,7 +299,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "lp user %player% permission set astral.mascota.honguito true"
+        - "mascotaadmin premio honguito %player%"
         - "eco give %player% 100000"
         - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"

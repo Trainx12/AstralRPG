@@ -20,12 +20,14 @@ PET_fenix_CHEQUEO:
 
 PET_fenix_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'delay 1'
 
 PET_fenix_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_fenix;v=10to30} true
   Skills:
@@ -33,6 +35,7 @@ PET_fenix_BONUS2:
 
 PET_fenix_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_fenix;v=20to30} true
   Skills:
@@ -40,6 +43,7 @@ PET_fenix_BONUS3:
 
 PET_fenix_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_fenix;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -47,8 +51,18 @@ PET_fenix_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_fenix_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_fenix;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 PET_fenix_RESCATE1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - healthpercent{p=<0.3} true
   - score{o=plv_fenix;v=1to9} true
@@ -65,6 +79,7 @@ PET_fenix_RESCATE1:
 
 PET_fenix_RESCATE2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - healthpercent{p=<0.3} true
   - score{o=plv_fenix;v=10to19} true
@@ -81,6 +96,7 @@ PET_fenix_RESCATE2:
 
 PET_fenix_RESCATE3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - healthpercent{p=<0.3} true
   - score{o=plv_fenix;v=20to30} true
@@ -97,6 +113,7 @@ PET_fenix_RESCATE3:
 
 MASC_INVOCAR_fenix:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=6} true
   - haspermission{p=astral.mascota.fenix} true
   Skills:
@@ -122,6 +139,7 @@ MASC_APARECER_fenix:
 
 MASC_NOTIENE_fenix:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=6} true
   - haspermission{p=astral.mascota.fenix} false
   Skills:
@@ -133,7 +151,7 @@ PET_GANAR_FENIX:
   - isplayer true
   - haspermission{p=astral.mascota.fenix} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.fenix true"}'
+  - 'command{c="mascotaadmin premio fenix <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Fenix'',color:''#FF7A2A'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -158,12 +176,14 @@ PET_ghastito_CHEQUEO:
 
 PET_ghastito_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=slow_falling;duration=70;level=0;hasParticles=false}'
 
 PET_ghastito_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_ghastito;v=10to30} true
   Skills:
@@ -171,6 +191,7 @@ PET_ghastito_BONUS2:
 
 PET_ghastito_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_ghastito;v=20to30} true
   Skills:
@@ -178,6 +199,7 @@ PET_ghastito_BONUS3:
 
 PET_ghastito_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_ghastito;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -185,8 +207,18 @@ PET_ghastito_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_ghastito_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_ghastito;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_ghastito:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=7} true
   - haspermission{p=astral.mascota.ghastito} true
   Skills:
@@ -212,6 +244,7 @@ MASC_APARECER_ghastito:
 
 MASC_NOTIENE_ghastito:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=7} true
   - haspermission{p=astral.mascota.ghastito} false
   Skills:
@@ -223,7 +256,7 @@ PET_GANAR_GHASTITO:
   - isplayer true
   - haspermission{p=astral.mascota.ghastito} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.ghastito true"}'
+  - 'command{c="mascotaadmin premio ghastito <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Ghastito de Nube'',color:''#EEF3F8'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -248,12 +281,14 @@ PET_bombardero_CHEQUEO:
 
 PET_bombardero_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=resistance;duration=70;level=0;hasParticles=false}'
 
 PET_bombardero_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_bombardero;v=10to30} true
   Skills:
@@ -261,6 +296,7 @@ PET_bombardero_BONUS2:
 
 PET_bombardero_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_bombardero;v=20to30} true
   Skills:
@@ -268,6 +304,7 @@ PET_bombardero_BONUS3:
 
 PET_bombardero_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_bombardero;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -275,8 +312,18 @@ PET_bombardero_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_bombardero_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_bombardero;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_bombardero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=8} true
   - haspermission{p=astral.mascota.bombardero} true
   Skills:
@@ -302,6 +349,7 @@ MASC_APARECER_bombardero:
 
 MASC_NOTIENE_bombardero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=8} true
   - haspermission{p=astral.mascota.bombardero} false
   Skills:
@@ -313,7 +361,7 @@ PET_GANAR_BOMBARDERO:
   - isplayer true
   - haspermission{p=astral.mascota.bombardero} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.bombardero true"}'
+  - 'command{c="mascotaadmin premio bombardero <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Bombardero Musgoso'',color:''#71AE45'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -338,12 +386,14 @@ PET_canonero_CHEQUEO:
 
 PET_canonero_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=strength;duration=70;level=0;hasParticles=false}'
 
 PET_canonero_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_canonero;v=10to30} true
   Skills:
@@ -351,6 +401,7 @@ PET_canonero_BONUS2:
 
 PET_canonero_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_canonero;v=20to30} true
   Skills:
@@ -358,6 +409,7 @@ PET_canonero_BONUS3:
 
 PET_canonero_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_canonero;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -365,8 +417,18 @@ PET_canonero_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_canonero_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_canonero;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_canonero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=9} true
   - haspermission{p=astral.mascota.canonero} true
   Skills:
@@ -392,6 +454,7 @@ MASC_APARECER_canonero:
 
 MASC_NOTIENE_canonero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=9} true
   - haspermission{p=astral.mascota.canonero} false
   Skills:
@@ -403,7 +466,7 @@ PET_GANAR_CANONERO:
   - isplayer true
   - haspermission{p=astral.mascota.canonero} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.canonero true"}'
+  - 'command{c="mascotaadmin premio canonero <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Canonero de Bolsillo'',color:''#7A8A99'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -428,12 +491,14 @@ PET_encapuchado_CHEQUEO:
 
 PET_encapuchado_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=speed;duration=70;level=0;hasParticles=false}'
 
 PET_encapuchado_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_encapuchado;v=10to30} true
   Skills:
@@ -441,6 +506,7 @@ PET_encapuchado_BONUS2:
 
 PET_encapuchado_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_encapuchado;v=20to30} true
   Skills:
@@ -448,6 +514,7 @@ PET_encapuchado_BONUS3:
 
 PET_encapuchado_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_encapuchado;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -455,8 +522,18 @@ PET_encapuchado_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_encapuchado_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_encapuchado;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_encapuchado:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=10} true
   - haspermission{p=astral.mascota.encapuchado} true
   Skills:
@@ -482,6 +559,7 @@ MASC_APARECER_encapuchado:
 
 MASC_NOTIENE_encapuchado:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=10} true
   - haspermission{p=astral.mascota.encapuchado} false
   Skills:
@@ -493,7 +571,7 @@ PET_GANAR_ENCAPUCHADO:
   - isplayer true
   - haspermission{p=astral.mascota.encapuchado} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.encapuchado true"}'
+  - 'command{c="mascotaadmin premio encapuchado <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Zorro Encapuchado'',color:''#ED994C'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -518,12 +596,14 @@ PET_llamita_CHEQUEO:
 
 PET_llamita_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=jump_boost;duration=70;level=0;hasParticles=false}'
 
 PET_llamita_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_llamita;v=10to30} true
   Skills:
@@ -531,6 +611,7 @@ PET_llamita_BONUS2:
 
 PET_llamita_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_llamita;v=20to30} true
   Skills:
@@ -538,6 +619,7 @@ PET_llamita_BONUS3:
 
 PET_llamita_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_llamita;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -545,8 +627,18 @@ PET_llamita_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_llamita_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_llamita;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_llamita:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=11} true
   - haspermission{p=astral.mascota.llamita} true
   Skills:
@@ -572,6 +664,7 @@ MASC_APARECER_llamita:
 
 MASC_NOTIENE_llamita:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=11} true
   - haspermission{p=astral.mascota.llamita} false
   Skills:
@@ -583,7 +676,7 @@ PET_GANAR_LLAMITA:
   - isplayer true
   - haspermission{p=astral.mascota.llamita} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.llamita true"}'
+  - 'command{c="mascotaadmin premio llamita <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Llamita Viajera'',color:''#EACF9A'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -608,12 +701,14 @@ PET_hondero_CHEQUEO:
 
 PET_hondero_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=haste;duration=70;level=0;hasParticles=false}'
 
 PET_hondero_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_hondero;v=10to30} true
   Skills:
@@ -621,6 +716,7 @@ PET_hondero_BONUS2:
 
 PET_hondero_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_hondero;v=20to30} true
   Skills:
@@ -628,6 +724,7 @@ PET_hondero_BONUS3:
 
 PET_hondero_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_hondero;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -635,8 +732,18 @@ PET_hondero_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_hondero_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_hondero;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_hondero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=12} true
   - haspermission{p=astral.mascota.hondero} true
   Skills:
@@ -662,6 +769,7 @@ MASC_APARECER_hondero:
 
 MASC_NOTIENE_hondero:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=12} true
   - haspermission{p=astral.mascota.hondero} false
   Skills:
@@ -673,7 +781,7 @@ PET_GANAR_HONDERO:
   - isplayer true
   - haspermission{p=astral.mascota.hondero} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.hondero true"}'
+  - 'command{c="mascotaadmin premio hondero <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Pequeno Hondero'',color:''#CFA272'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -698,12 +806,14 @@ PET_saqueador_CHEQUEO:
 
 PET_saqueador_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=luck;duration=70;level=0;hasParticles=false}'
 
 PET_saqueador_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_saqueador;v=10to30} true
   Skills:
@@ -711,6 +821,7 @@ PET_saqueador_BONUS2:
 
 PET_saqueador_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_saqueador;v=20to30} true
   Skills:
@@ -718,6 +829,7 @@ PET_saqueador_BONUS3:
 
 PET_saqueador_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_saqueador;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -725,8 +837,18 @@ PET_saqueador_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_saqueador_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_saqueador;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_saqueador:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=13} true
   - haspermission{p=astral.mascota.saqueador} true
   Skills:
@@ -752,6 +874,7 @@ MASC_APARECER_saqueador:
 
 MASC_NOTIENE_saqueador:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=13} true
   - haspermission{p=astral.mascota.saqueador} false
   Skills:
@@ -763,7 +886,7 @@ PET_GANAR_SAQUEADOR:
   - isplayer true
   - haspermission{p=astral.mascota.saqueador} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.saqueador true"}'
+  - 'command{c="mascotaadmin premio saqueador <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Saqueador Elegante'',color:''#9EA882'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -788,12 +911,14 @@ PET_brujita_CHEQUEO:
 
 PET_brujita_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=regeneration;duration=70;level=0;hasParticles=false}'
 
 PET_brujita_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_brujita;v=10to30} true
   Skills:
@@ -801,6 +926,7 @@ PET_brujita_BONUS2:
 
 PET_brujita_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_brujita;v=20to30} true
   Skills:
@@ -808,6 +934,7 @@ PET_brujita_BONUS3:
 
 PET_brujita_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_brujita;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -815,8 +942,18 @@ PET_brujita_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_brujita_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_brujita;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_brujita:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=14} true
   - haspermission{p=astral.mascota.brujita} true
   Skills:
@@ -842,6 +979,7 @@ MASC_APARECER_brujita:
 
 MASC_NOTIENE_brujita:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=14} true
   - haspermission{p=astral.mascota.brujita} false
   Skills:
@@ -853,7 +991,7 @@ PET_GANAR_BRUJITA:
   - isplayer true
   - haspermission{p=astral.mascota.brujita} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.brujita true"}'
+  - 'command{c="mascotaadmin premio brujita <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Brujita Estelar'',color:''#CC86F1'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -878,12 +1016,14 @@ PET_desierto_CHEQUEO:
 
 PET_desierto_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=fire_resistance;duration=70;level=0;hasParticles=false}'
 
 PET_desierto_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_desierto;v=10to30} true
   Skills:
@@ -891,6 +1031,7 @@ PET_desierto_BONUS2:
 
 PET_desierto_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_desierto;v=20to30} true
   Skills:
@@ -898,6 +1039,7 @@ PET_desierto_BONUS3:
 
 PET_desierto_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_desierto;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -905,8 +1047,18 @@ PET_desierto_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_desierto_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_desierto;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_desierto:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=15} true
   - haspermission{p=astral.mascota.desierto} true
   Skills:
@@ -932,6 +1084,7 @@ MASC_APARECER_desierto:
 
 MASC_NOTIENE_desierto:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=15} true
   - haspermission{p=astral.mascota.desierto} false
   Skills:
@@ -943,7 +1096,7 @@ PET_GANAR_DESIERTO:
   - isplayer true
   - haspermission{p=astral.mascota.desierto} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.desierto true"}'
+  - 'command{c="mascotaadmin premio desierto <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito del Desierto'',color:''#E6C076'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -968,12 +1121,14 @@ PET_jungla_CHEQUEO:
 
 PET_jungla_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=jump_boost;duration=70;level=0;hasParticles=false}'
 
 PET_jungla_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_jungla;v=10to30} true
   Skills:
@@ -981,6 +1136,7 @@ PET_jungla_BONUS2:
 
 PET_jungla_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_jungla;v=20to30} true
   Skills:
@@ -988,6 +1144,7 @@ PET_jungla_BONUS3:
 
 PET_jungla_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_jungla;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -995,8 +1152,18 @@ PET_jungla_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_jungla_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_jungla;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_jungla:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=16} true
   - haspermission{p=astral.mascota.jungla} true
   Skills:
@@ -1022,6 +1189,7 @@ MASC_APARECER_jungla:
 
 MASC_NOTIENE_jungla:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=16} true
   - haspermission{p=astral.mascota.jungla} false
   Skills:
@@ -1033,7 +1201,7 @@ PET_GANAR_JUNGLA:
   - isplayer true
   - haspermission{p=astral.mascota.jungla} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.jungla true"}'
+  - 'command{c="mascotaadmin premio jungla <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de la Jungla'',color:''#65AD57'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1058,12 +1226,14 @@ PET_frondoso_CHEQUEO:
 
 PET_frondoso_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=regeneration;duration=70;level=0;hasParticles=false}'
 
 PET_frondoso_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_frondoso;v=10to30} true
   Skills:
@@ -1071,6 +1241,7 @@ PET_frondoso_BONUS2:
 
 PET_frondoso_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_frondoso;v=20to30} true
   Skills:
@@ -1078,6 +1249,7 @@ PET_frondoso_BONUS3:
 
 PET_frondoso_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_frondoso;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1085,8 +1257,18 @@ PET_frondoso_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_frondoso_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_frondoso;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_frondoso:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=17} true
   - haspermission{p=astral.mascota.frondoso} true
   Skills:
@@ -1112,6 +1294,7 @@ MASC_APARECER_frondoso:
 
 MASC_NOTIENE_frondoso:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=17} true
   - haspermission{p=astral.mascota.frondoso} false
   Skills:
@@ -1123,7 +1306,7 @@ PET_GANAR_FRONDOSO:
   - isplayer true
   - haspermission{p=astral.mascota.frondoso} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.frondoso true"}'
+  - 'command{c="mascotaadmin premio frondoso <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito Frondoso'',color:''#91D677'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1148,12 +1331,14 @@ PET_micelio_CHEQUEO:
 
 PET_micelio_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=regeneration;duration=70;level=0;hasParticles=false}'
 
 PET_micelio_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_micelio;v=10to30} true
   Skills:
@@ -1161,6 +1346,7 @@ PET_micelio_BONUS2:
 
 PET_micelio_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_micelio;v=20to30} true
   Skills:
@@ -1168,6 +1354,7 @@ PET_micelio_BONUS3:
 
 PET_micelio_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_micelio;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1175,8 +1362,18 @@ PET_micelio_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_micelio_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_micelio;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_micelio:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=18} true
   - haspermission{p=astral.mascota.micelio} true
   Skills:
@@ -1202,6 +1399,7 @@ MASC_APARECER_micelio:
 
 MASC_NOTIENE_micelio:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=18} true
   - haspermission{p=astral.mascota.micelio} false
   Skills:
@@ -1213,7 +1411,7 @@ PET_GANAR_MICELIO:
   - isplayer true
   - haspermission{p=astral.mascota.micelio} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.micelio true"}'
+  - 'command{c="mascotaadmin premio micelio <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de Micelio'',color:''#BB8DAF'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1238,12 +1436,14 @@ PET_pradera_CHEQUEO:
 
 PET_pradera_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=speed;duration=70;level=0;hasParticles=false}'
 
 PET_pradera_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_pradera;v=10to30} true
   Skills:
@@ -1251,6 +1451,7 @@ PET_pradera_BONUS2:
 
 PET_pradera_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_pradera;v=20to30} true
   Skills:
@@ -1258,6 +1459,7 @@ PET_pradera_BONUS3:
 
 PET_pradera_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_pradera;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1265,8 +1467,18 @@ PET_pradera_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_pradera_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_pradera;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_pradera:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=19} true
   - haspermission{p=astral.mascota.pradera} true
   Skills:
@@ -1292,6 +1504,7 @@ MASC_APARECER_pradera:
 
 MASC_NOTIENE_pradera:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=19} true
   - haspermission{p=astral.mascota.pradera} false
   Skills:
@@ -1303,7 +1516,7 @@ PET_GANAR_PRADERA:
   - isplayer true
   - haspermission{p=astral.mascota.pradera} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.pradera true"}'
+  - 'command{c="mascotaadmin premio pradera <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de Pradera'',color:''#9ACD61'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1328,12 +1541,14 @@ PET_sabana_CHEQUEO:
 
 PET_sabana_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=haste;duration=70;level=0;hasParticles=false}'
 
 PET_sabana_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_sabana;v=10to30} true
   Skills:
@@ -1341,6 +1556,7 @@ PET_sabana_BONUS2:
 
 PET_sabana_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_sabana;v=20to30} true
   Skills:
@@ -1348,6 +1564,7 @@ PET_sabana_BONUS3:
 
 PET_sabana_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_sabana;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1355,8 +1572,18 @@ PET_sabana_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_sabana_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_sabana;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_sabana:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=20} true
   - haspermission{p=astral.mascota.sabana} true
   Skills:
@@ -1382,6 +1609,7 @@ MASC_APARECER_sabana:
 
 MASC_NOTIENE_sabana:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=20} true
   - haspermission{p=astral.mascota.sabana} false
   Skills:
@@ -1393,7 +1621,7 @@ PET_GANAR_SABANA:
   - isplayer true
   - haspermission{p=astral.mascota.sabana} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.sabana true"}'
+  - 'command{c="mascotaadmin premio sabana <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de Sabana'',color:''#DCAB61'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1418,12 +1646,14 @@ PET_nieve_CHEQUEO:
 
 PET_nieve_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=speed;duration=70;level=0;hasParticles=false}'
 
 PET_nieve_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_nieve;v=10to30} true
   Skills:
@@ -1431,6 +1661,7 @@ PET_nieve_BONUS2:
 
 PET_nieve_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_nieve;v=20to30} true
   Skills:
@@ -1438,6 +1669,7 @@ PET_nieve_BONUS3:
 
 PET_nieve_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_nieve;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1445,8 +1677,18 @@ PET_nieve_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_nieve_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_nieve;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_nieve:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=21} true
   - haspermission{p=astral.mascota.nieve} true
   Skills:
@@ -1472,6 +1714,7 @@ MASC_APARECER_nieve:
 
 MASC_NOTIENE_nieve:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=21} true
   - haspermission{p=astral.mascota.nieve} false
   Skills:
@@ -1483,7 +1726,7 @@ PET_GANAR_NIEVE:
   - isplayer true
   - haspermission{p=astral.mascota.nieve} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.nieve true"}'
+  - 'command{c="mascotaadmin premio nieve <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de Nieve'',color:''#C4E7F7'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1508,12 +1751,14 @@ PET_pantano_CHEQUEO:
 
 PET_pantano_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=water_breathing;duration=70;level=0;hasParticles=false}'
 
 PET_pantano_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_pantano;v=10to30} true
   Skills:
@@ -1521,6 +1766,7 @@ PET_pantano_BONUS2:
 
 PET_pantano_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_pantano;v=20to30} true
   Skills:
@@ -1528,6 +1774,7 @@ PET_pantano_BONUS3:
 
 PET_pantano_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_pantano;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1535,8 +1782,18 @@ PET_pantano_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_pantano_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_pantano;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_pantano:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=22} true
   - haspermission{p=astral.mascota.pantano} true
   Skills:
@@ -1562,6 +1819,7 @@ MASC_APARECER_pantano:
 
 MASC_NOTIENE_pantano:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=22} true
   - haspermission{p=astral.mascota.pantano} false
   Skills:
@@ -1573,7 +1831,7 @@ PET_GANAR_PANTANO:
   - isplayer true
   - haspermission{p=astral.mascota.pantano} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.pantano true"}'
+  - 'command{c="mascotaadmin premio pantano <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Cubito de Pantano'',color:''#78975B'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1598,12 +1856,14 @@ PET_honguito_CHEQUEO:
 
 PET_honguito_BONUS1:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   Skills:
   - 'potion{type=regeneration;duration=70;level=0;hasParticles=false}'
 
 PET_honguito_BONUS2:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_honguito;v=10to30} true
   Skills:
@@ -1611,6 +1871,7 @@ PET_honguito_BONUS2:
 
 PET_honguito_BONUS3:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - world{w=mina,mina_2,mina_3,mina_4,mina_5,mina_6,bosque,bosque_2,bosque_3,bosque_4,bosque_5,bosque_6,tumba,tumba_2,tumba_3,tumba_4,tumba_5,tumba_6,cumbre_hielo,cumbre_hielo_2,cumbre_hielo_3,cumbre_hielo_4,cumbre_hielo_5,cumbre_hielo_6,forja_volcano,forja_volcano_2,forja_volcano_3,forja_volcano_4,forja_volcano_5,forja_volcano_6,santuario_interstellar,santuario_azeroth,santuario_azeroth_2,santuario_azeroth_3,santuario_azeroth_4,santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth,world_minecraft_santuario_azeroth_2,world_minecraft_santuario_azeroth_3,world_minecraft_santuario_azeroth_4,world_minecraft_santuario_azeroth_5,world_minecraft_santuario_azeroth_6} true
   - score{o=plv_honguito;v=20to30} true
   Skills:
@@ -1618,6 +1879,7 @@ PET_honguito_BONUS3:
 
 PET_honguito_EVOLUCION:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=plv_honguito;v=30to30} true
   Skills:
   - 'command{c="minecraft:attribute <caster.uuid> minecraft:scale base set 0.0625"} @self'
@@ -1625,8 +1887,18 @@ PET_honguito_EVOLUCION:
   - 'addtag{tag=astral.pet.evo} @self'
   - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
 
+PET_honguito_EVOLUCION_NUEVA:
+  TargetConditions:
+  - hastag{tag=astral.pet.new} true
+  - score{o=pet.newlv;v=100} true
+  Skills:
+  - 'model{m=astral_pet_honguito;s=21.6} @self'
+  - 'addtag{tag=astral.pet.evo} @self'
+  - 'particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self'
+
 MASC_INVOCAR_honguito:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=23} true
   - haspermission{p=astral.mascota.honguito} true
   Skills:
@@ -1652,6 +1924,7 @@ MASC_APARECER_honguito:
 
 MASC_NOTIENE_honguito:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=23} true
   - haspermission{p=astral.mascota.honguito} false
   Skills:
@@ -1663,7 +1936,7 @@ PET_GANAR_HONGUITO:
   - isplayer true
   - haspermission{p=astral.mascota.honguito} false
   Skills:
-  - 'command{c="lp user <target.name> permission set astral.mascota.honguito true"}'
+  - 'command{c="mascotaadmin premio honguito <target.name>"}'
   - 'sound{s=ui.toast.challenge_complete}'
   - 'command{c="tellraw @a ['''',{text:''(!) '',color:''gold'',bold:true},{text:''<target.name>'',color:''yellow''},{text:'' consiguio la mascota '',color:''gray''},{text:''Honguito Errante'',color:''#E6AD79'',bold:true}]"}'
   - 'message{m="&7Escribi &f/mascotas &7para invocarla."}'
@@ -1828,6 +2101,7 @@ MASC_MENU_honguito:
 
 MASC_GUARDAR:
   TargetConditions:
+  - hastag{tag=astral.pet.new} false
   - score{o=mascota;v=98} true
   Skills:
   - 'command{c="scoreboard players set <target.name> mascota 0"}'
@@ -1844,132 +2118,132 @@ MASC_ARENA:
 
 MASC_NIVELES:
   Skills:
-  - 'command{c="execute as @a[scores={petsel=6,petkills=1..}] run scoreboard players operation @s pxp_fenix += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=6}] run scoreboard players operation @s plv_fenix = @s pxp_fenix"} @self'
-  - 'command{c="execute as @a[scores={petsel=6}] run scoreboard players operation @s plv_fenix /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=6}] run scoreboard players add @s plv_fenix 1"} @self'
-  - 'command{c="execute as @a[scores={plv_fenix=31..}] run scoreboard players set @s plv_fenix 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=6}] run scoreboard players operation @s pmod_fenix = @s pxp_fenix"} @self'
-  - 'command{c="execute as @a[scores={petsel=6}] run scoreboard players operation @s pmod_fenix %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=7,petkills=1..}] run scoreboard players operation @s pxp_ghastito += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=7}] run scoreboard players operation @s plv_ghastito = @s pxp_ghastito"} @self'
-  - 'command{c="execute as @a[scores={petsel=7}] run scoreboard players operation @s plv_ghastito /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=7}] run scoreboard players add @s plv_ghastito 1"} @self'
-  - 'command{c="execute as @a[scores={plv_ghastito=31..}] run scoreboard players set @s plv_ghastito 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=7}] run scoreboard players operation @s pmod_ghastito = @s pxp_ghastito"} @self'
-  - 'command{c="execute as @a[scores={petsel=7}] run scoreboard players operation @s pmod_ghastito %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=8,petkills=1..}] run scoreboard players operation @s pxp_bombardero += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=8}] run scoreboard players operation @s plv_bombardero = @s pxp_bombardero"} @self'
-  - 'command{c="execute as @a[scores={petsel=8}] run scoreboard players operation @s plv_bombardero /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=8}] run scoreboard players add @s plv_bombardero 1"} @self'
-  - 'command{c="execute as @a[scores={plv_bombardero=31..}] run scoreboard players set @s plv_bombardero 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=8}] run scoreboard players operation @s pmod_bombardero = @s pxp_bombardero"} @self'
-  - 'command{c="execute as @a[scores={petsel=8}] run scoreboard players operation @s pmod_bombardero %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=9,petkills=1..}] run scoreboard players operation @s pxp_canonero += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=9}] run scoreboard players operation @s plv_canonero = @s pxp_canonero"} @self'
-  - 'command{c="execute as @a[scores={petsel=9}] run scoreboard players operation @s plv_canonero /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=9}] run scoreboard players add @s plv_canonero 1"} @self'
-  - 'command{c="execute as @a[scores={plv_canonero=31..}] run scoreboard players set @s plv_canonero 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=9}] run scoreboard players operation @s pmod_canonero = @s pxp_canonero"} @self'
-  - 'command{c="execute as @a[scores={petsel=9}] run scoreboard players operation @s pmod_canonero %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=10,petkills=1..}] run scoreboard players operation @s pxp_encapuchado += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=10}] run scoreboard players operation @s plv_encapuchado = @s pxp_encapuchado"} @self'
-  - 'command{c="execute as @a[scores={petsel=10}] run scoreboard players operation @s plv_encapuchado /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=10}] run scoreboard players add @s plv_encapuchado 1"} @self'
-  - 'command{c="execute as @a[scores={plv_encapuchado=31..}] run scoreboard players set @s plv_encapuchado 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=10}] run scoreboard players operation @s pmod_encapuchado = @s pxp_encapuchado"} @self'
-  - 'command{c="execute as @a[scores={petsel=10}] run scoreboard players operation @s pmod_encapuchado %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=11,petkills=1..}] run scoreboard players operation @s pxp_llamita += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=11}] run scoreboard players operation @s plv_llamita = @s pxp_llamita"} @self'
-  - 'command{c="execute as @a[scores={petsel=11}] run scoreboard players operation @s plv_llamita /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=11}] run scoreboard players add @s plv_llamita 1"} @self'
-  - 'command{c="execute as @a[scores={plv_llamita=31..}] run scoreboard players set @s plv_llamita 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=11}] run scoreboard players operation @s pmod_llamita = @s pxp_llamita"} @self'
-  - 'command{c="execute as @a[scores={petsel=11}] run scoreboard players operation @s pmod_llamita %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=12,petkills=1..}] run scoreboard players operation @s pxp_hondero += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=12}] run scoreboard players operation @s plv_hondero = @s pxp_hondero"} @self'
-  - 'command{c="execute as @a[scores={petsel=12}] run scoreboard players operation @s plv_hondero /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=12}] run scoreboard players add @s plv_hondero 1"} @self'
-  - 'command{c="execute as @a[scores={plv_hondero=31..}] run scoreboard players set @s plv_hondero 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=12}] run scoreboard players operation @s pmod_hondero = @s pxp_hondero"} @self'
-  - 'command{c="execute as @a[scores={petsel=12}] run scoreboard players operation @s pmod_hondero %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=13,petkills=1..}] run scoreboard players operation @s pxp_saqueador += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=13}] run scoreboard players operation @s plv_saqueador = @s pxp_saqueador"} @self'
-  - 'command{c="execute as @a[scores={petsel=13}] run scoreboard players operation @s plv_saqueador /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=13}] run scoreboard players add @s plv_saqueador 1"} @self'
-  - 'command{c="execute as @a[scores={plv_saqueador=31..}] run scoreboard players set @s plv_saqueador 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=13}] run scoreboard players operation @s pmod_saqueador = @s pxp_saqueador"} @self'
-  - 'command{c="execute as @a[scores={petsel=13}] run scoreboard players operation @s pmod_saqueador %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=14,petkills=1..}] run scoreboard players operation @s pxp_brujita += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=14}] run scoreboard players operation @s plv_brujita = @s pxp_brujita"} @self'
-  - 'command{c="execute as @a[scores={petsel=14}] run scoreboard players operation @s plv_brujita /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=14}] run scoreboard players add @s plv_brujita 1"} @self'
-  - 'command{c="execute as @a[scores={plv_brujita=31..}] run scoreboard players set @s plv_brujita 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=14}] run scoreboard players operation @s pmod_brujita = @s pxp_brujita"} @self'
-  - 'command{c="execute as @a[scores={petsel=14}] run scoreboard players operation @s pmod_brujita %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=15,petkills=1..}] run scoreboard players operation @s pxp_desierto += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=15}] run scoreboard players operation @s plv_desierto = @s pxp_desierto"} @self'
-  - 'command{c="execute as @a[scores={petsel=15}] run scoreboard players operation @s plv_desierto /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=15}] run scoreboard players add @s plv_desierto 1"} @self'
-  - 'command{c="execute as @a[scores={plv_desierto=31..}] run scoreboard players set @s plv_desierto 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=15}] run scoreboard players operation @s pmod_desierto = @s pxp_desierto"} @self'
-  - 'command{c="execute as @a[scores={petsel=15}] run scoreboard players operation @s pmod_desierto %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=16,petkills=1..}] run scoreboard players operation @s pxp_jungla += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=16}] run scoreboard players operation @s plv_jungla = @s pxp_jungla"} @self'
-  - 'command{c="execute as @a[scores={petsel=16}] run scoreboard players operation @s plv_jungla /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=16}] run scoreboard players add @s plv_jungla 1"} @self'
-  - 'command{c="execute as @a[scores={plv_jungla=31..}] run scoreboard players set @s plv_jungla 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=16}] run scoreboard players operation @s pmod_jungla = @s pxp_jungla"} @self'
-  - 'command{c="execute as @a[scores={petsel=16}] run scoreboard players operation @s pmod_jungla %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=17,petkills=1..}] run scoreboard players operation @s pxp_frondoso += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=17}] run scoreboard players operation @s plv_frondoso = @s pxp_frondoso"} @self'
-  - 'command{c="execute as @a[scores={petsel=17}] run scoreboard players operation @s plv_frondoso /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=17}] run scoreboard players add @s plv_frondoso 1"} @self'
-  - 'command{c="execute as @a[scores={plv_frondoso=31..}] run scoreboard players set @s plv_frondoso 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=17}] run scoreboard players operation @s pmod_frondoso = @s pxp_frondoso"} @self'
-  - 'command{c="execute as @a[scores={petsel=17}] run scoreboard players operation @s pmod_frondoso %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=18,petkills=1..}] run scoreboard players operation @s pxp_micelio += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=18}] run scoreboard players operation @s plv_micelio = @s pxp_micelio"} @self'
-  - 'command{c="execute as @a[scores={petsel=18}] run scoreboard players operation @s plv_micelio /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=18}] run scoreboard players add @s plv_micelio 1"} @self'
-  - 'command{c="execute as @a[scores={plv_micelio=31..}] run scoreboard players set @s plv_micelio 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=18}] run scoreboard players operation @s pmod_micelio = @s pxp_micelio"} @self'
-  - 'command{c="execute as @a[scores={petsel=18}] run scoreboard players operation @s pmod_micelio %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=19,petkills=1..}] run scoreboard players operation @s pxp_pradera += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=19}] run scoreboard players operation @s plv_pradera = @s pxp_pradera"} @self'
-  - 'command{c="execute as @a[scores={petsel=19}] run scoreboard players operation @s plv_pradera /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=19}] run scoreboard players add @s plv_pradera 1"} @self'
-  - 'command{c="execute as @a[scores={plv_pradera=31..}] run scoreboard players set @s plv_pradera 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=19}] run scoreboard players operation @s pmod_pradera = @s pxp_pradera"} @self'
-  - 'command{c="execute as @a[scores={petsel=19}] run scoreboard players operation @s pmod_pradera %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=20,petkills=1..}] run scoreboard players operation @s pxp_sabana += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=20}] run scoreboard players operation @s plv_sabana = @s pxp_sabana"} @self'
-  - 'command{c="execute as @a[scores={petsel=20}] run scoreboard players operation @s plv_sabana /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=20}] run scoreboard players add @s plv_sabana 1"} @self'
-  - 'command{c="execute as @a[scores={plv_sabana=31..}] run scoreboard players set @s plv_sabana 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=20}] run scoreboard players operation @s pmod_sabana = @s pxp_sabana"} @self'
-  - 'command{c="execute as @a[scores={petsel=20}] run scoreboard players operation @s pmod_sabana %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=21,petkills=1..}] run scoreboard players operation @s pxp_nieve += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=21}] run scoreboard players operation @s plv_nieve = @s pxp_nieve"} @self'
-  - 'command{c="execute as @a[scores={petsel=21}] run scoreboard players operation @s plv_nieve /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=21}] run scoreboard players add @s plv_nieve 1"} @self'
-  - 'command{c="execute as @a[scores={plv_nieve=31..}] run scoreboard players set @s plv_nieve 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=21}] run scoreboard players operation @s pmod_nieve = @s pxp_nieve"} @self'
-  - 'command{c="execute as @a[scores={petsel=21}] run scoreboard players operation @s pmod_nieve %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=22,petkills=1..}] run scoreboard players operation @s pxp_pantano += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=22}] run scoreboard players operation @s plv_pantano = @s pxp_pantano"} @self'
-  - 'command{c="execute as @a[scores={petsel=22}] run scoreboard players operation @s plv_pantano /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=22}] run scoreboard players add @s plv_pantano 1"} @self'
-  - 'command{c="execute as @a[scores={plv_pantano=31..}] run scoreboard players set @s plv_pantano 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=22}] run scoreboard players operation @s pmod_pantano = @s pxp_pantano"} @self'
-  - 'command{c="execute as @a[scores={petsel=22}] run scoreboard players operation @s pmod_pantano %= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=23,petkills=1..}] run scoreboard players operation @s pxp_honguito += @s petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players operation @s plv_honguito = @s pxp_honguito"} @self'
-  - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players operation @s plv_honguito /= #nivel petkills"} @self'
-  - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players add @s plv_honguito 1"} @self'
-  - 'command{c="execute as @a[scores={plv_honguito=31..}] run scoreboard players set @s plv_honguito 30"} @self'
-  - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players operation @s pmod_honguito = @s pxp_honguito"} @self'
-  - 'command{c="execute as @a[scores={petsel=23}] run scoreboard players operation @s pmod_honguito %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6,petkills=1..}] run scoreboard players operation @s pxp_fenix += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6}] run scoreboard players operation @s plv_fenix = @s pxp_fenix"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6}] run scoreboard players operation @s plv_fenix /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6}] run scoreboard players add @s plv_fenix 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_fenix=31..}] run scoreboard players set @s plv_fenix 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6}] run scoreboard players operation @s pmod_fenix = @s pxp_fenix"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=6}] run scoreboard players operation @s pmod_fenix %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7,petkills=1..}] run scoreboard players operation @s pxp_ghastito += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7}] run scoreboard players operation @s plv_ghastito = @s pxp_ghastito"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7}] run scoreboard players operation @s plv_ghastito /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7}] run scoreboard players add @s plv_ghastito 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_ghastito=31..}] run scoreboard players set @s plv_ghastito 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7}] run scoreboard players operation @s pmod_ghastito = @s pxp_ghastito"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=7}] run scoreboard players operation @s pmod_ghastito %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8,petkills=1..}] run scoreboard players operation @s pxp_bombardero += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8}] run scoreboard players operation @s plv_bombardero = @s pxp_bombardero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8}] run scoreboard players operation @s plv_bombardero /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8}] run scoreboard players add @s plv_bombardero 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_bombardero=31..}] run scoreboard players set @s plv_bombardero 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8}] run scoreboard players operation @s pmod_bombardero = @s pxp_bombardero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=8}] run scoreboard players operation @s pmod_bombardero %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9,petkills=1..}] run scoreboard players operation @s pxp_canonero += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9}] run scoreboard players operation @s plv_canonero = @s pxp_canonero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9}] run scoreboard players operation @s plv_canonero /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9}] run scoreboard players add @s plv_canonero 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_canonero=31..}] run scoreboard players set @s plv_canonero 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9}] run scoreboard players operation @s pmod_canonero = @s pxp_canonero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=9}] run scoreboard players operation @s pmod_canonero %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10,petkills=1..}] run scoreboard players operation @s pxp_encapuchado += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10}] run scoreboard players operation @s plv_encapuchado = @s pxp_encapuchado"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10}] run scoreboard players operation @s plv_encapuchado /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10}] run scoreboard players add @s plv_encapuchado 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_encapuchado=31..}] run scoreboard players set @s plv_encapuchado 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10}] run scoreboard players operation @s pmod_encapuchado = @s pxp_encapuchado"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=10}] run scoreboard players operation @s pmod_encapuchado %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11,petkills=1..}] run scoreboard players operation @s pxp_llamita += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11}] run scoreboard players operation @s plv_llamita = @s pxp_llamita"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11}] run scoreboard players operation @s plv_llamita /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11}] run scoreboard players add @s plv_llamita 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_llamita=31..}] run scoreboard players set @s plv_llamita 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11}] run scoreboard players operation @s pmod_llamita = @s pxp_llamita"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=11}] run scoreboard players operation @s pmod_llamita %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12,petkills=1..}] run scoreboard players operation @s pxp_hondero += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12}] run scoreboard players operation @s plv_hondero = @s pxp_hondero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12}] run scoreboard players operation @s plv_hondero /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12}] run scoreboard players add @s plv_hondero 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_hondero=31..}] run scoreboard players set @s plv_hondero 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12}] run scoreboard players operation @s pmod_hondero = @s pxp_hondero"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=12}] run scoreboard players operation @s pmod_hondero %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13,petkills=1..}] run scoreboard players operation @s pxp_saqueador += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13}] run scoreboard players operation @s plv_saqueador = @s pxp_saqueador"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13}] run scoreboard players operation @s plv_saqueador /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13}] run scoreboard players add @s plv_saqueador 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_saqueador=31..}] run scoreboard players set @s plv_saqueador 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13}] run scoreboard players operation @s pmod_saqueador = @s pxp_saqueador"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=13}] run scoreboard players operation @s pmod_saqueador %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14,petkills=1..}] run scoreboard players operation @s pxp_brujita += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14}] run scoreboard players operation @s plv_brujita = @s pxp_brujita"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14}] run scoreboard players operation @s plv_brujita /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14}] run scoreboard players add @s plv_brujita 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_brujita=31..}] run scoreboard players set @s plv_brujita 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14}] run scoreboard players operation @s pmod_brujita = @s pxp_brujita"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=14}] run scoreboard players operation @s pmod_brujita %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15,petkills=1..}] run scoreboard players operation @s pxp_desierto += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15}] run scoreboard players operation @s plv_desierto = @s pxp_desierto"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15}] run scoreboard players operation @s plv_desierto /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15}] run scoreboard players add @s plv_desierto 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_desierto=31..}] run scoreboard players set @s plv_desierto 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15}] run scoreboard players operation @s pmod_desierto = @s pxp_desierto"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=15}] run scoreboard players operation @s pmod_desierto %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16,petkills=1..}] run scoreboard players operation @s pxp_jungla += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16}] run scoreboard players operation @s plv_jungla = @s pxp_jungla"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16}] run scoreboard players operation @s plv_jungla /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16}] run scoreboard players add @s plv_jungla 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_jungla=31..}] run scoreboard players set @s plv_jungla 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16}] run scoreboard players operation @s pmod_jungla = @s pxp_jungla"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=16}] run scoreboard players operation @s pmod_jungla %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17,petkills=1..}] run scoreboard players operation @s pxp_frondoso += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17}] run scoreboard players operation @s plv_frondoso = @s pxp_frondoso"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17}] run scoreboard players operation @s plv_frondoso /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17}] run scoreboard players add @s plv_frondoso 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_frondoso=31..}] run scoreboard players set @s plv_frondoso 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17}] run scoreboard players operation @s pmod_frondoso = @s pxp_frondoso"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=17}] run scoreboard players operation @s pmod_frondoso %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18,petkills=1..}] run scoreboard players operation @s pxp_micelio += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18}] run scoreboard players operation @s plv_micelio = @s pxp_micelio"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18}] run scoreboard players operation @s plv_micelio /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18}] run scoreboard players add @s plv_micelio 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_micelio=31..}] run scoreboard players set @s plv_micelio 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18}] run scoreboard players operation @s pmod_micelio = @s pxp_micelio"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=18}] run scoreboard players operation @s pmod_micelio %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19,petkills=1..}] run scoreboard players operation @s pxp_pradera += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19}] run scoreboard players operation @s plv_pradera = @s pxp_pradera"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19}] run scoreboard players operation @s plv_pradera /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19}] run scoreboard players add @s plv_pradera 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_pradera=31..}] run scoreboard players set @s plv_pradera 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19}] run scoreboard players operation @s pmod_pradera = @s pxp_pradera"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=19}] run scoreboard players operation @s pmod_pradera %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20,petkills=1..}] run scoreboard players operation @s pxp_sabana += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20}] run scoreboard players operation @s plv_sabana = @s pxp_sabana"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20}] run scoreboard players operation @s plv_sabana /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20}] run scoreboard players add @s plv_sabana 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_sabana=31..}] run scoreboard players set @s plv_sabana 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20}] run scoreboard players operation @s pmod_sabana = @s pxp_sabana"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=20}] run scoreboard players operation @s pmod_sabana %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21,petkills=1..}] run scoreboard players operation @s pxp_nieve += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21}] run scoreboard players operation @s plv_nieve = @s pxp_nieve"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21}] run scoreboard players operation @s plv_nieve /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21}] run scoreboard players add @s plv_nieve 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_nieve=31..}] run scoreboard players set @s plv_nieve 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21}] run scoreboard players operation @s pmod_nieve = @s pxp_nieve"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=21}] run scoreboard players operation @s pmod_nieve %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22,petkills=1..}] run scoreboard players operation @s pxp_pantano += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22}] run scoreboard players operation @s plv_pantano = @s pxp_pantano"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22}] run scoreboard players operation @s plv_pantano /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22}] run scoreboard players add @s plv_pantano 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_pantano=31..}] run scoreboard players set @s plv_pantano 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22}] run scoreboard players operation @s pmod_pantano = @s pxp_pantano"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=22}] run scoreboard players operation @s pmod_pantano %= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23,petkills=1..}] run scoreboard players operation @s pxp_honguito += @s petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23}] run scoreboard players operation @s plv_honguito = @s pxp_honguito"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23}] run scoreboard players operation @s plv_honguito /= #nivel petkills"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23}] run scoreboard players add @s plv_honguito 1"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={plv_honguito=31..}] run scoreboard players set @s plv_honguito 30"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23}] run scoreboard players operation @s pmod_honguito = @s pxp_honguito"} @self'
+  - 'command{c="execute as @a[tag=!astral.pet.new,scores={petsel=23}] run scoreboard players operation @s pmod_honguito %= #nivel petkills"} @self'
   - 'command{c="execute as @a[scores={petkills=1..}] run scoreboard players set @s petkills 0"} @self'
   - 'command{c="execute if entity @a run scoreboard players enable @a mascota"} @self'
 

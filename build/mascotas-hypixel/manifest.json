@@ -1,0 +1,67 @@
+[
+  {
+    "local": "build/mascotas-hypixel/AstralMascotas.jar",
+    "destino": "plugins/update/AstralMascotas.jar",
+    "sha256": "34fa20a5f74e778be36eeac5bd49fff0da27ad0ac8b600122374417a5b190174"
+  },
+  {
+    "local": "build/mascotas-hypixel/config.yml",
+    "destino": "plugins/AstralMascotas/config.yml",
+    "sha256": "5e52cb8ce09dd9c73c137b7aac24f850802d402493171933ea99703db46de1fe"
+  },
+  {
+    "local": "build/mascotas-hypixel/zzzz-AstralRPG-Mascotas.zip",
+    "destino": "world/datapacks/zzzz-AstralRPG-Mascotas.zip",
+    "sha256": "6e7c46f9915fa9f89609b642e5774644a8966812113bf25b3594d17476bb4745"
+  },
+  {
+    "local": "build/mascotas-hypixel/astral_economia.sk",
+    "destino": "plugins/Skript/scripts/astral_economia.sk",
+    "sha256": "79c1d15626c8ff4aab1422a53fd738550720095cda70f79370e23fd5130318b3"
+  },
+  {
+    "local": "build/mythicmobs/mobs/mascotas.yml",
+    "destino": "plugins/MythicMobs/mobs/mascotas.yml",
+    "sha256": "4aee75cb9590e87323dc4f9f6755fa3ea86c97efe7fea5e17b1ece49c197209f"
+  },
+  {
+    "local": "build/mythicmobs/skills/mascotas.yml",
+    "destino": "plugins/MythicMobs/skills/mascotas.yml",
+    "sha256": "ac3b91f52429981d972b6808efa18780c0366ae822bee172950a5d37c29aa3d3"
+  },
+  {
+    "local": "build/lobby/CrazyCrates/crates/gacha_monturas.yml",
+    "destino": "plugins/CrazyCrates/crates/gacha_monturas.yml",
+    "sha256": "f924229116d03885950d0033fac84650129f94d05018278f3c877cccd2f26db2"
+  },
+  {
+    "local": "build/lobby/CrazyCrates/crates/gacha_monturas_suerte.yml",
+    "destino": "plugins/CrazyCrates/crates/gacha_monturas_suerte.yml",
+    "sha256": "a24aad9c95593b5e78f86a3090e99d013a22de1787a349aec36ac5600db5bab7"
+  },
+  {
+    "local": "build/lobby/CrazyCrates/crates/gacha_monturas_garantia.yml",
+    "destino": "plugins/CrazyCrates/crates/gacha_monturas_garantia.yml",
+    "sha256": "abe9aafa8a089bc1138c535e5643012b422be5f053e42dcc84d6ade6ea93199f"
+  },
+  {
+    "local": "build/lobby/CrazyCrates/crates/gacha_monturas_garantia_suerte.yml",
+    "destino": "plugins/CrazyCrates/crates/gacha_monturas_garantia_suerte.yml",
+    "sha256": "abe9aafa8a089bc1138c535e5643012b422be5f053e42dcc84d6ade6ea93199f"
+  },
+  {
+    "local": "build/mascotas/astral_mascotas_retiro.sk",
+    "destino": "plugins/Skript/scripts/astral_mascotas_retiro.sk",
+    "sha256": "8967ad0cc5dd87cf4e670f375a13467eaf1970eabc85030c906aac8697e5344a"
+  },
+  {
+    "local": "build/gameplay/astral_armas_especiales.sk",
+    "destino": "plugins/Skript/scripts/astral_armas_especiales.sk",
+    "sha256": "0dbdba2dc65e9e5ad7c46ee5f9fbbdf8441c4b1703c2c57436ee4712b870e6dd"
+  },
+  {
+    "local": "build/gameplay/astral_regen.sk",
+    "destino": "plugins/Skript/scripts/astral_regen.sk",
+    "sha256": "27592907caf2ddc9d4ff520679ea436338789a6e2cefe78ce9a71e54c9ad8626"
+  }
+]

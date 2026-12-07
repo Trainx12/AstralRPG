@@ -37,6 +37,8 @@ on join:
             send "&6Tu mascota retirada (dragon) fue compensada con 1 llave virtual de la Gacha de Monturas. &eUsala con /crates mass-open gacha_monturas virtual 1." to player
     wait 3 seconds
     player is online
+    if player has scoreboard tag "astral.pet.new":
+        stop
     if {astral.mascotavuelve.publico} is not true:
         name of player is not "ByTrainx"
         stop

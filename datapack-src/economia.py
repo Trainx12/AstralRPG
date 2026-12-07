@@ -441,6 +441,9 @@ function astral_eco_gema(p: player) :: number:
         set {_tag} to "astral.gp%loop-number - 1%"
         if {_p} has the scoreboard tag {_tag}:
             add {_b} to {_g}
+        set {_tagpet} to "astral.pp%loop-number - 1%"
+        if {_p} has the scoreboard tag {_tagpet}:
+            add {_b} to {_g}
         set {_b} to {_b} * 2
     return {_g}
 

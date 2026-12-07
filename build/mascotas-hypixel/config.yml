@@ -1,0 +1,426 @@
+publico: false
+xp-multiplicador: 62.49761111111111
+xp-referencia-por-segundo: 1.0
+curva:
+- 100
+- 110
+- 120
+- 130
+- 145
+- 160
+- 175
+- 190
+- 210
+- 230
+- 250
+- 275
+- 300
+- 330
+- 360
+- 400
+- 440
+- 490
+- 540
+- 600
+- 660
+- 730
+- 800
+- 880
+- 960
+- 1050
+- 1150
+- 1260
+- 1380
+- 1510
+- 1650
+- 1800
+- 1960
+- 2130
+- 2310
+- 2500
+- 2700
+- 2920
+- 3160
+- 3420
+- 3700
+- 4000
+- 4350
+- 4750
+- 5200
+- 5700
+- 6300
+- 7000
+- 7800
+- 8700
+- 9700
+- 10800
+- 12000
+- 13300
+- 14700
+- 16200
+- 17800
+- 19500
+- 21300
+- 23200
+- 25200
+- 27400
+- 29800
+- 32400
+- 35200
+- 38200
+- 41400
+- 44800
+- 48400
+- 52200
+- 56200
+- 60400
+- 64800
+- 69400
+- 74200
+- 79200
+- 84700
+- 90700
+- 97200
+- 104200
+- 111700
+- 119700
+- 128200
+- 137200
+- 146700
+- 156700
+- 167700
+- 179700
+- 192700
+- 206700
+- 221700
+- 237700
+- 254700
+- 272700
+- 291700
+- 311700
+- 333700
+- 357700
+- 383700
+rareza-xp:
+  common: 1
+  rare: 1.6
+  epic: 2.7
+  legendary: 4.5
+rareza-bonus:
+  common: 1
+  rare: 1.5
+  epic: 2
+  legendary: 3
+titulo: '&8Mascotas Astrales'
+mascotas:
+  ghastito:
+    nombre: Ghastito de Nube
+    rareza: rare
+    tipo: magia
+    atributos:
+      mana: 0.06666666666666667
+      regen_mana: 0.03333333333333333
+    habilidades:
+      nube:
+        nombre: Nube
+        por-nivel: 0.6666666666666666
+        unidad: '% menos dano de caida'
+        desde: 1
+      lagrima:
+        nombre: Lagrima
+        por-nivel: 0.06666666666666667
+        unidad: '% curacion bajo 30% vida (120 s)'
+        desde: 25
+  bombardero:
+    nombre: Bombardero Musgoso
+    rareza: epic
+    tipo: combate
+    atributos:
+      dano: 0.04
+      defensa: 0.125
+    habilidades:
+      detonacion:
+        nombre: Detonacion
+        por-nivel: 0.1
+        unidad: '% vida del vencido en explosion'
+        desde: 1
+      musgo:
+        nombre: Musgo
+        por-nivel: 0.04
+        unidad: '% menos dano de mobs'
+        desde: 25
+  canonero:
+    nombre: Canonero de Bolsillo
+    rareza: rare
+    tipo: combate
+    atributos:
+      dano: 0.04
+      defensa: 0.1
+    habilidades:
+      polvora:
+        nombre: Polvora
+        por-nivel: 0.06666666666666667
+        unidad: '% explosion de 30% del golpe'
+        desde: 1
+      jefes:
+        nombre: Municion
+        por-nivel: 0.03333333333333333
+        unidad: '% dano a jefes'
+        desde: 25
+  encapuchado:
+    nombre: Zorro Encapuchado
+    rareza: epic
+    tipo: combate
+    atributos:
+      velocidad: 0.06
+      dano: 0.04
+    habilidades:
+      sigilo:
+        nombre: Sigilo
+        por-nivel: 0.1
+        unidad: '% critico por espalda'
+        desde: 1
+      astucia:
+        nombre: Astucia
+        por-nivel: 0.05
+        unidad: '% esquivar mobs'
+        desde: 25
+  llamita:
+    nombre: Llamita Viajera
+    rareza: common
+    tipo: todo
+    atributos:
+      velocidad: 0.1
+      vida: 0.04
+    habilidades:
+      caida:
+        nombre: Paso firme
+        por-nivel: 0.3
+        unidad: '% menos dano de caida'
+        desde: 1
+  hondero:
+    nombre: Pequeno Hondero
+    rareza: common
+    tipo: combate
+    atributos:
+      flechas: 0.05
+      velocidad: 0.05
+    habilidades:
+      lejano:
+        nombre: Tiro certero
+        por-nivel: 0.1
+        unidad: '% dano a mas de 10 bloques'
+        desde: 1
+  saqueador:
+    nombre: Saqueador Elegante
+    rareza: rare
+    tipo: combate
+    atributos:
+      suerte: 0.04
+      plata: 0.03333333333333333
+    habilidades:
+      botin:
+        nombre: Botin
+        por-nivel: 0.05333333333333334
+        unidad: '% plata de mobs'
+        desde: 1
+      raro:
+        nombre: Ojo de saqueador
+        por-nivel: 0.03333333333333333
+        unidad: '% duplicar drop Astral'
+        desde: 25
+  brujita:
+    nombre: Brujita Estelar
+    rareza: legendary
+    tipo: magia
+    atributos:
+      mana: 0.06666666666666667
+      magia: 0.04
+      regen_mana: 0.03333333333333333
+    habilidades:
+      estelar:
+        nombre: Pocion estelar
+        por-nivel: 0.13333333333333333
+        unidad: '% proxima magia (60 s)'
+        desde: 1
+      escoba:
+        nombre: Escoba
+        por-nivel: 0.06666666666666667
+        unidad: '% ahorro mana'
+        desde: 25
+      constelacion:
+        nombre: Constelacion
+        por-nivel: 0.03333333333333333
+        unidad: '% maximo; 1% / 10 Hechiceria'
+        desde: 50
+  desierto:
+    nombre: Cubito del Desierto
+    rareza: common
+    tipo: mineria
+    atributos:
+      minado: 0.08
+      defensa: 0.1
+    habilidades:
+      fuego:
+        nombre: Arena caliente
+        por-nivel: 0.4
+        unidad: '% menos fuego/lava'
+        desde: 1
+  jungla:
+    nombre: Cubito de la Jungla
+    rareza: rare
+    tipo: combate
+    atributos:
+      velocidad: 0.05333333333333334
+      dano: 0.03333333333333333
+    habilidades:
+      salto:
+        nombre: Salto de liana
+        por-nivel: 0.2
+        unidad: '% altura de salto'
+        desde: 1
+      emboscada:
+        nombre: Emboscada
+        por-nivel: 0.1
+        unidad: '% primer golpe a un mob'
+        desde: 25
+  frondoso:
+    nombre: Cubito Frondoso
+    rareza: rare
+    tipo: agricultura
+    atributos:
+      vida: 0.04
+      regen_vida: 0.13333333333333333
+    habilidades:
+      fotosintesis:
+        nombre: Fotosintesis
+        por-nivel: 0.006666666666666667
+        unidad: '% vida / 5 s de dia'
+        desde: 1
+      raices:
+        nombre: Raices
+        por-nivel: 0.06666666666666667
+        unidad: '% resistencia al empuje'
+        desde: 25
+  micelio:
+    nombre: Cubito de Micelio
+    rareza: epic
+    tipo: magia
+    atributos:
+      mana: 0.075
+      magia: 0.04
+    habilidades:
+      esporas:
+        nombre: Esporas
+        por-nivel: 0.015
+        unidad: s veneno magico (sin jefes)
+        desde: 1
+      simbiosis:
+        nombre: Simbiosis
+        por-nivel: 0.05
+        unidad: '% regen mana'
+        desde: 25
+  pradera:
+    nombre: Cubito de Pradera
+    rareza: common
+    tipo: agricultura
+    atributos:
+      suerte: 0.05
+      vida: 0.04
+    habilidades:
+      cosecha:
+        nombre: Cosecha
+        por-nivel: 0.1
+        unidad: '% cosecha doble'
+        desde: 1
+  sabana:
+    nombre: Cubito de Sabana
+    rareza: common
+    tipo: todo
+    atributos:
+      velocidad: 0.08
+      plata: 0.03
+    habilidades:
+      diaxp:
+        nombre: Sol de la sabana
+        por-nivel: 0.05
+        unidad: '% XP de dia'
+        desde: 1
+  nieve:
+    nombre: Cubito de Nieve
+    rareza: rare
+    tipo: mineria
+    atributos:
+      defensa: 0.13333333333333333
+      minado: 0.04
+    habilidades:
+      frio:
+        nombre: Frio
+        por-nivel: 0.006666666666666667
+        unidad: s lentitud (sin jefes)
+        desde: 1
+      escarcha:
+        nombre: Escarcha
+        por-nivel: 0.03333333333333333
+        unidad: '% mineral doble en minas'
+        desde: 25
+  pantano:
+    nombre: Cubito de Pantano
+    rareza: rare
+    tipo: pesca
+    atributos:
+      vida: 0.04
+      suerte: 0.03333333333333333
+    habilidades:
+      branquias:
+        nombre: Branquias
+        por-nivel: 0.6666666666666666
+        unidad: '% ahorro de aire'
+        desde: 1
+      agua:
+        nombre: Pantano
+        por-nivel: 0.06666666666666667
+        unidad: '% dano en agua/oceano'
+        desde: 25
+  honguito:
+    nombre: Honguito Errante
+    rareza: epic
+    tipo: mineria
+    atributos:
+      minado: 0.05
+      suerte: 0.04
+    habilidades:
+      mineral:
+        nombre: Hongo minero
+        por-nivel: 0.04
+        unidad: '% mineral doble'
+        desde: 1
+      cura_mina:
+        nombre: Esporas curativas
+        por-nivel: 0.005
+        unidad: '% chance de curar 5% al minar'
+        desde: 25
+  fenix:
+    nombre: Fenix
+    rareza: legendary
+    tipo: todo
+    atributos:
+      vida: 0.04
+      dano: 0.02
+      defensa: 0.1
+    habilidades:
+      renacer:
+        nombre: Renacer
+        por-nivel: 0.013333333333333334
+        unidad: min recarga al 100 (10 min al 1)
+        desde: 1
+      llama:
+        nombre: Llama
+        por-nivel: 0.006666666666666667
+        unidad: s fuego (sin jefes)
+        desde: 25
+      cenizas:
+        nombre: Cenizas
+        por-nivel: 0.06666666666666667
+        unidad: '% dano por 10 s tras rescate'
+        desde: 50

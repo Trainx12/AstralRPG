@@ -90,6 +90,7 @@ def mob_yml():
                   f"skill{{s=PET_{pid}_BONUS2}} @owner ~onTimer:40",
                   f"skill{{s=PET_{pid}_BONUS3}} @owner ~onTimer:40",
                   f"skill{{s=PET_{pid}_EVOLUCION}} @owner ~onTimer:100",
+                  f"skill{{s=PET_{pid}_EVOLUCION_NUEVA}} @owner ~onTimer:100",
                   # 26/11: antes '?!playerwithin{d=20}' miraba a CUALQUIER jugador: con companeros cerca no
                   # volvia nunca al dueno y se quedaba con ellos. Ahora mide la distancia al dueno.
                   "skill{s=PET_LEJOS} @owner ~onTimer:20"]
@@ -142,7 +143,7 @@ def skill_yml():
               sk("particles{p=poof;amount=12;hS=0.4;vS=0.4} @self"), sk("remove @self"), ""]
         # efectos por nivel (duran 3 s y se renuevan cada 2 s: si la mascota se va, se terminan solos)
         for t, (efs, desde) in enumerate(zip(d["efectos"], (1, 10, 20))):
-            cond = ["  TargetConditions:", condicion_mazmorra()]
+            cond = ["  TargetConditions:", "  - hastag{tag=astral.pet.new} false", condicion_mazmorra()]
             if desde > 1:
                 cond.append(f"  - score{{o={lv};v={desde}to{NIVEL_MAX}}} true")
             lines = [sk(f"potion{{type={e};duration=70;level={a};hasParticles=false}}") for e, a in efs]
@@ -150,21 +151,26 @@ def skill_yml():
                 lines = [sk("delay 1")]
             L += [f"PET_{pid}_BONUS{t + 1}:"] + cond + ["  Skills:"] + lines + [""]
         # nivel 30: mas grande y con particulas
-        L += [f"PET_{pid}_EVOLUCION:", "  TargetConditions:", f"  - score{{o={lv};v={NIVEL_MAX}to{NIVEL_MAX}}} true", "  Skills:",
+        L += [f"PET_{pid}_EVOLUCION:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", f"  - score{{o={lv};v={NIVEL_MAX}to{NIVEL_MAX}}} true", "  Skills:",
               # tambien aca: una mascota que ya estaba afuera antes del cambio se veria x16 hasta volver a invocarla
               sk(f'command{{c="minecraft:attribute <caster.uuid> minecraft:scale base set {PET_ESCALA}"}} @self'),
               sk(f"model{{m={model};s={1.35 * PET_MODELO_S:g}}} @self"),
               # rastro de su color en efectos Alto (plugin AstralEfectos)
               sk("addtag{tag=astral.pet.evo} @self"),
               sk("particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self"), ""]
+        L += [f"PET_{pid}_EVOLUCION_NUEVA:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} true",
+              "  - score{o=pet.newlv;v=100} true", "  Skills:",
+              sk(f"model{{m={model};s={1.35 * PET_MODELO_S:g}}} @self"),
+              sk("addtag{tag=astral.pet.evo} @self"),
+              sk("particles{p=end_rod;amount=6;hS=0.4;vS=0.6;speed=0.01} @self"), ""]
         if d.get("brillo"):
-            L += [f"PET_{pid}_MARCA:", "  TargetConditions:", condicion_mazmorra(), "  Skills:", sk(f"skill{{s=PET_{pid}_MARCA_UNO}} @LivingInRadius{{r=14}}"), "",
+            L += [f"PET_{pid}_MARCA:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", condicion_mazmorra(), "  Skills:", sk(f"skill{{s=PET_{pid}_MARCA_UNO}} @LivingInRadius{{r=14}}"), "",
                   f"PET_{pid}_MARCA_UNO:", "  TargetConditions:", "  - isplayer false", "  Skills:",
                   sk("potion{type=GLOWING;duration=60;level=0;hasParticles=false}"), ""]
         if d.get("rescate"):
             for t, cd in enumerate(d["rescate"]):
                 desde, hasta = (1, 9) if t == 0 else ((10, 19) if t == 1 else (20, NIVEL_MAX))
-                L += [f"PET_{pid}_RESCATE{t + 1}:", "  TargetConditions:", condicion_mazmorra(), "  - healthpercent{p=<0.3} true",
+                L += [f"PET_{pid}_RESCATE{t + 1}:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", condicion_mazmorra(), "  - healthpercent{p=<0.3} true",
                       f"  - score{{o={lv};v={desde}to{hasta}}} true", "  Skills:",
                       sk("addtag{tag=pet.rescate} @self"),
                       sk("potion{type=REGENERATION;duration=100;level=2}"), sk("potion{type=ABSORPTION;duration=400;level=1}"),
@@ -173,7 +179,7 @@ def skill_yml():
                       sk(f'message{{m="&6&lEl Fenix te salvo! &7(otra vez en {cd // 60} minutos)"}}'),
                       sk(f"delay {cd * 20}"), sk("removetag{tag=pet.rescate} @self"), ""]
         # controlador: invocar / no la tenes
-        L += [f"MASC_INVOCAR_{pid}:", "  TargetConditions:", f"  - score{{o=mascota;v={n}}} true",
+        L += [f"MASC_INVOCAR_{pid}:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", f"  - score{{o=mascota;v={n}}} true",
               f"  - haspermission{{p=astral.mascota.{pid}}} true", "  Skills:",
               sk(f'command{{c="scoreboard players set {p} mascota 0"}}'),
               # petsel en 0 primero: PET_*_CHEQUEO (cada 20 ticks) borra la mascota que ya estaba,
@@ -193,14 +199,14 @@ def skill_yml():
               f"MASC_APARECER_{pid}:", "  Conditions:", "  - isplayer true",
               f"  - score{{o=petsel;v={n}}} true", "  Skills:",
               sk(f"summon{{type=astral_pet_{pid};amount=1;radius=0;onSurface=false;summonerIsOwner=true;summonerIsParent=false;sync=true}} @self"), ""]
-        L += [f"MASC_NOTIENE_{pid}:", "  TargetConditions:", f"  - score{{o=mascota;v={n}}} true",
+        L += [f"MASC_NOTIENE_{pid}:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", f"  - score{{o=mascota;v={n}}} true",
               f"  - haspermission{{p=astral.mascota.{pid}}} false", "  Skills:",
               sk(f'command{{c="scoreboard players set {p} mascota 0"}}'),
               sk(f'message{{m="&cTodavia no tenes al {d["nombre"]}. &7Se consigue en: {d["fuente"]}."}}'), ""]
         # ganarla
         L += [f"PET_GANAR_{pid.upper()}:", "  TargetConditions:", "  - isplayer true",
               f"  - haspermission{{p=astral.mascota.{pid}}} false", "  Skills:",
-              sk(f'command{{c="lp user {p} permission set astral.mascota.{pid} true"}}'),
+              sk(f'command{{c="mascotaadmin premio {pid} {p}"}}'),
               sk("sound{s=ui.toast.challenge_complete}"),
               sk(f"command{{c=\"tellraw @a ['',{{text:'(!) ',color:'gold',bold:true}},{{text:'{p}',color:'yellow'}},"
                  f"{{text:' consiguio la mascota ',color:'gray'}},{{text:'{d['nombre']}',color:'{d['color']}',bold:true}}]\"}}"),
@@ -222,7 +228,7 @@ def skill_yml():
                  f"{{text:'nivel ',color:'gray'}},{{score:{{name:'{p}',objective:'plv_{pid}'}},color:'yellow'}},{{text:'  ',color:'gray'}},"
                  f"{{text:'[Invocar]',color:'green',click_event:{{action:'run_command',command:'/trigger mascota set {n}'}},"
                  f"hover_event:{{action:'show_text',value:'{' / '.join(d['texto'])} (nivel 1 / 10 / 20)'}}}}]\"}}"), ""]
-    L += ["MASC_GUARDAR:", "  TargetConditions:", "  - score{o=mascota;v=98} true", "  Skills:",
+    L += ["MASC_GUARDAR:", "  TargetConditions:", "  - hastag{tag=astral.pet.new} false", "  - score{o=mascota;v=98} true", "  Skills:",
           sk(f'command{{c="scoreboard players set {p} mascota 0"}}'), sk(f'command{{c="scoreboard players set {p} petsel 0"}}'),
           sk('message{m="&7Guardaste tu mascota."}'), "",
           # Compatibilidad con controladores cargados antes de /mm reload.
@@ -232,14 +238,14 @@ def skill_yml():
     niv = []
     for pid, d in MASCOTAS.items():
         n = d["n"]
-        niv += [f'command{{c="execute as @a[scores={{petsel={n},petkills=1..}}] run scoreboard players operation @s pxp_{pid} += @s petkills"}} @self',
-                f'command{{c="execute as @a[scores={{petsel={n}}}] run scoreboard players operation @s plv_{pid} = @s pxp_{pid}"}} @self',
-                f'command{{c="execute as @a[scores={{petsel={n}}}] run scoreboard players operation @s plv_{pid} /= #nivel petkills"}} @self',
-                f'command{{c="execute as @a[scores={{petsel={n}}}] run scoreboard players add @s plv_{pid} 1"}} @self',
-                f'command{{c="execute as @a[scores={{plv_{pid}={NIVEL_MAX + 1}..}}] run scoreboard players set @s plv_{pid} {NIVEL_MAX}"}} @self',
+        niv += [f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n},petkills=1..}}] run scoreboard players operation @s pxp_{pid} += @s petkills"}} @self',
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n}}}] run scoreboard players operation @s plv_{pid} = @s pxp_{pid}"}} @self',
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n}}}] run scoreboard players operation @s plv_{pid} /= #nivel petkills"}} @self',
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n}}}] run scoreboard players add @s plv_{pid} 1"}} @self',
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{plv_{pid}={NIVEL_MAX + 1}..}}] run scoreboard players set @s plv_{pid} {NIVEL_MAX}"}} @self',
                 # Progreso dentro del nivel (0-24): lo usa la barra de "Mi companero".
-                f'command{{c="execute as @a[scores={{petsel={n}}}] run scoreboard players operation @s pmod_{pid} = @s pxp_{pid}"}} @self',
-                f'command{{c="execute as @a[scores={{petsel={n}}}] run scoreboard players operation @s pmod_{pid} %= #nivel petkills"}} @self']
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n}}}] run scoreboard players operation @s pmod_{pid} = @s pxp_{pid}"}} @self',
+                f'command{{c="execute as @a[tag=!astral.pet.new,scores={{petsel={n}}}] run scoreboard players operation @s pmod_{pid} %= #nivel petkills"}} @self']
     # 'execute if entity @a' evita el aviso 'No entity was found' en la consola cuando no hay nadie conectado
     # solo se resetea a quien mato algo, y con 'execute as' (si no, a los OP les llega "Se ha cambiado la puntuacion" cada vez)
     niv += ['command{c="execute as @a[scores={petkills=1..}] run scoreboard players set @s petkills 0"} @self',
@@ -294,7 +300,7 @@ def migration_skript():
                   f'            send "&6Tu mascota retirada ({pid}) fue compensada con 1 llave virtual de la Gacha de Monturas. &eUsala con /crates mass-open gacha_monturas virtual 1." to player']
     # 26/11: al volver a entrar aparece la misma mascota que tenia afuera (petsel queda guardado al salir;
     # MASC_INVOCAR la invoca de nuevo). Regla del dueno: solo ByTrainx hasta `/mascotavuelve publico`.
-    lines += ['    wait 3 seconds', '    player is online',
+    lines += ['    wait 3 seconds', '    player is online', '    if player has scoreboard tag "astral.pet.new":', '        stop',
               '    if {astral.mascotavuelve.publico} is not true:', '        name of player is not "ByTrainx"', '        stop',
               '    execute console command "execute as %name of player% if score @s petsel matches 6.. run scoreboard players operation @s mascota = @s petsel"',
               '',

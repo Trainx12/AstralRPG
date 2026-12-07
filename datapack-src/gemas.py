@@ -304,9 +304,12 @@ def register(put, fn, add_item, txt, items_kind='gema'):
             for _, _, val in _con_stat(v, stat):
                 assert val == int(val), f'{stat} tiene que ser entero (lo suma un puntaje)'
     fn('gemas/suerte', [
-        f'execute unless {_has("armor.*", "#" + NS + ":gema_suerte_armadura")} unless {_has("weapon.mainhand", "#" + NS + ":gema_suerte_arma")} run return 0',
+        f'execute unless {_has("armor.*", "#" + NS + ":gema_suerte_armadura")} unless {_has("weapon.mainhand", "#" + NS + ":gema_suerte_arma")} unless score @s pet.luck matches 1.. run return 0',
         *suma('suerte', '#gs'),
-        'execute store result score #r astral.tmp run random value 1..100',
+        'scoreboard players set #pet.cien astral.tmp 100',
+        'scoreboard players operation #gs astral.tmp *= #pet.cien astral.tmp',
+        'execute if score @s pet.luck matches 1.. run scoreboard players operation #gs astral.tmp += @s pet.luck',
+        'execute store result score #r astral.tmp run random value 1..10000',
         'execute if score #r astral.tmp > #gs astral.tmp run return 0',
         f'$loot give @s loot {NS}:item/$(id)',
         '$title @s actionbar ' + json.dumps([_txt('◆ Suerte de Topacio: ', '#f2b632'), _txt('$(name) x2', 'light_purple')], ensure_ascii=False),

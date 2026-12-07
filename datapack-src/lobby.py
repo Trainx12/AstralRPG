@@ -101,7 +101,7 @@ def rpg_rewards():
 # ------------------------------------------------------------------ gacha de monturas y mascotas
 def mascota(pid):
     from economia import plata, texto
-    return [f"lp user %player% permission set astral.mascota.{pid} true", f"eco give %player% {plata(1000)}",
+    return [f"mascotaadmin premio {pid} %player%", f"eco give %player% {plata(1000)}",
             "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan " + texto(plata(1000)) + "',color:'gold'}"]
 
 
@@ -219,9 +219,9 @@ def icon(cmds):
         for kind,key,name,rarity,model in catalog():
             if f'astral.cosmetico.{kind}.{key} true' in c0:
                 return 'paper', model, 1
-    if c0.startswith('lp user %player% permission set astral.mascota.'):
+    if c0.startswith('lp user %player% permission set astral.mascota.') or c0.startswith('mascotaadmin premio '):
         from mobs.mascotas import MASCOTAS
-        pid = c0.split('astral.mascota.', 1)[1].split()[0]
+        pid = c0.split()[2] if c0.startswith('mascotaadmin premio ') else c0.split('astral.mascota.', 1)[1].split()[0]
         return MASCOTAS[pid].get('icono', 'PAPER').lower(), 'mascotas/catalogo_' + pid, 1
     if "loot astral:item/" in c0:
         return "paper", c0.split("astral:item/")[1], len(cmds)

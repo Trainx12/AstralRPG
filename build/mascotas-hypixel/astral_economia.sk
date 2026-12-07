@@ -1,0 +1,846 @@
+# Generado por datapack-src/economia.py (plan E1 18/11/2026). No editar a mano.
+# Pagos de mobs, perdida de plata al morir, Banco Astral y rebase x100 de saldos.
+
+options:
+    radio: 64
+    perdida: 0.5
+    espera: 10
+    eliteola: 10
+    permmaz: astral.eco.mazmorras
+    interes: 0.02
+    interesmax: 2000000
+    horas: 24
+    escala: 100
+    titulo: &8Banco Astral
+    pagolim: 100000
+    pagoseg: 3600
+    pagolibre: astral.eco.paylibre
+
+on load:
+    delete {-eco.tiermaz::*}
+    delete {-eco.mob::*}
+    delete {-eco.mult::*}
+    delete {-eco.oleada::*}
+    delete {-eco.jefe::*}
+    delete {-eco.perdida::*}
+    delete {-eco.banco.nombre::*}
+    delete {-eco.banco.lim::*}
+    delete {-eco.banco.costo::*}
+    set {-eco.tiermaz::bosque} to 1
+    set {-eco.tiermaz::bosque_2} to 1
+    set {-eco.tiermaz::bosque_3} to 1
+    set {-eco.tiermaz::bosque_4} to 1
+    set {-eco.tiermaz::bosque_5} to 1
+    set {-eco.tiermaz::bosque_6} to 1
+    set {-eco.tiermaz::mina} to 2
+    set {-eco.tiermaz::mina_2} to 2
+    set {-eco.tiermaz::mina_3} to 2
+    set {-eco.tiermaz::mina_4} to 2
+    set {-eco.tiermaz::mina_5} to 2
+    set {-eco.tiermaz::mina_6} to 2
+    set {-eco.tiermaz::tumba} to 3
+    set {-eco.tiermaz::tumba_2} to 3
+    set {-eco.tiermaz::tumba_3} to 3
+    set {-eco.tiermaz::tumba_4} to 3
+    set {-eco.tiermaz::tumba_5} to 3
+    set {-eco.tiermaz::tumba_6} to 3
+    set {-eco.tiermaz::cumbre} to 4
+    set {-eco.tiermaz::forja} to 5
+    set {-eco.tiermaz::santuario} to 5
+    set {-eco.tiermaz::cumbre_hielo} to 4
+    set {-eco.tiermaz::cumbre_hielo_2} to 4
+    set {-eco.tiermaz::cumbre_hielo_3} to 4
+    set {-eco.tiermaz::cumbre_hielo_4} to 4
+    set {-eco.tiermaz::cumbre_hielo_5} to 4
+    set {-eco.tiermaz::cumbre_hielo_6} to 4
+    set {-eco.tiermaz::forja_volcano} to 5
+    set {-eco.tiermaz::forja_volcano_2} to 5
+    set {-eco.tiermaz::forja_volcano_3} to 5
+    set {-eco.tiermaz::forja_volcano_4} to 5
+    set {-eco.tiermaz::forja_volcano_5} to 5
+    set {-eco.tiermaz::forja_volcano_6} to 5
+    set {-eco.tiermaz::santuario_interstellar} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth_2} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth_3} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth_4} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth_5} to 5
+    set {-eco.tiermaz::world_minecraft_santuario_azeroth_6} to 5
+    set {-eco.tiermaz::nave} to 5
+    set {-eco.tiermaz::nave_2} to 5
+    set {-eco.tiermaz::nave_3} to 5
+    set {-eco.tiermaz::fosa} to 3
+    set {-eco.tiermaz::fosa_2} to 3
+    set {-eco.tiermaz::fosa_3} to 3
+    set {-eco.mob::1} to 1500
+    set {-eco.mob::2} to 3000
+    set {-eco.mob::3} to 6000
+    set {-eco.mob::4} to 12000
+    set {-eco.mob::5} to 25000
+    set {-eco.mob::6} to 50000
+    set {-eco.mob::7} to 100000
+    set {-eco.mob::8} to 200000
+    set {-eco.mob::9} to 400000
+    set {-eco.mob::10} to 800000
+    set {-eco.mult::hostil} to 1
+    set {-eco.mult::elite} to 10
+    set {-eco.mult::jefe} to 50
+    set {-eco.mult::ancestral} to 100
+    set {-eco.oleada::1} to 300
+    set {-eco.oleada::2} to 800
+    set {-eco.oleada::3} to 2000
+    set {-eco.oleada::4} to 4500
+    set {-eco.oleada::5} to 10000
+    set {-eco.oleada::6} to 20000
+    set {-eco.oleada::7} to 40000
+    set {-eco.oleada::8} to 80000
+    set {-eco.oleada::9} to 160000
+    set {-eco.oleada::10} to 320000
+    delete {-eco.oleada2::*}
+    set {-eco.oleada2::1} to 750
+    set {-eco.oleada2::2} to 1500
+    set {-eco.oleada2::3} to 3000
+    set {-eco.oleada2::4} to 6000
+    set {-eco.oleada2::5} to 12500
+    set {-eco.oleada2::6} to 25000
+    set {-eco.oleada2::7} to 50000
+    set {-eco.oleada2::8} to 100000
+    set {-eco.oleada2::9} to 200000
+    set {-eco.oleada2::10} to 400000
+    set {-eco.jefe::1} to 100000
+    set {-eco.jefe::2} to 300000
+    set {-eco.jefe::3} to 800000
+    set {-eco.jefe::4} to 2000000
+    set {-eco.jefe::5} to 5000000
+    set {-eco.jefe::6} to 10000000
+    set {-eco.jefe::7} to 20000000
+    set {-eco.jefe::8} to 40000000
+    set {-eco.jefe::9} to 80000000
+    set {-eco.jefe::10} to 160000000
+    set {-eco.santuario} to 3000000
+    delete {-eco.partymundo::*}
+    set {-eco.partymundo::bosque} to true
+    set {-eco.partymundo::bosque_2} to true
+    set {-eco.partymundo::bosque_3} to true
+    set {-eco.partymundo::bosque_4} to true
+    set {-eco.partymundo::bosque_5} to true
+    set {-eco.partymundo::bosque_6} to true
+    set {-eco.partymundo::mina} to true
+    set {-eco.partymundo::mina_2} to true
+    set {-eco.partymundo::mina_3} to true
+    set {-eco.partymundo::mina_4} to true
+    set {-eco.partymundo::mina_5} to true
+    set {-eco.partymundo::mina_6} to true
+    set {-eco.partymundo::tumba} to true
+    set {-eco.partymundo::tumba_2} to true
+    set {-eco.partymundo::tumba_3} to true
+    set {-eco.partymundo::tumba_4} to true
+    set {-eco.partymundo::tumba_5} to true
+    set {-eco.partymundo::tumba_6} to true
+    set {-eco.partymundo::cumbre} to true
+    set {-eco.partymundo::forja} to true
+    set {-eco.partymundo::santuario} to true
+    set {-eco.partymundo::cumbre_hielo} to true
+    set {-eco.partymundo::cumbre_hielo_2} to true
+    set {-eco.partymundo::cumbre_hielo_3} to true
+    set {-eco.partymundo::cumbre_hielo_4} to true
+    set {-eco.partymundo::cumbre_hielo_5} to true
+    set {-eco.partymundo::cumbre_hielo_6} to true
+    set {-eco.partymundo::forja_volcano} to true
+    set {-eco.partymundo::forja_volcano_2} to true
+    set {-eco.partymundo::forja_volcano_3} to true
+    set {-eco.partymundo::forja_volcano_4} to true
+    set {-eco.partymundo::forja_volcano_5} to true
+    set {-eco.partymundo::forja_volcano_6} to true
+    set {-eco.partymundo::santuario_interstellar} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth_2} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth_3} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth_4} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth_5} to true
+    set {-eco.partymundo::world_minecraft_santuario_azeroth_6} to true
+    set {-eco.partymundo::nave} to true
+    set {-eco.partymundo::nave_2} to true
+    set {-eco.partymundo::nave_3} to true
+    set {-eco.partymundo::infinita} to true
+    set {-eco.partymundo::infinita_2} to true
+    set {-eco.partymundo::infinita_3} to true
+    set {-eco.partymundo::infinita_4} to true
+    set {-eco.partymundo::infinita_5} to true
+    set {-eco.partymundo::infinita_6} to true
+    set {-eco.partymundo::fosa} to true
+    set {-eco.partymundo::fosa_2} to true
+    set {-eco.partymundo::fosa_3} to true
+    delete {-eco.vanilla::*}
+    delete {-eco.vidamob::*}
+    set {-eco.vanilla::1} to 500
+    set {-eco.vanilla::2} to 1000
+    set {-eco.vanilla::3} to 2000
+    set {-eco.vanilla::4} to 4000
+    set {-eco.vanilla::5} to 8300
+    set {-eco.vanilla::6} to 16600
+    set {-eco.vanilla::7} to 33300
+    set {-eco.vanilla::8} to 66600
+    set {-eco.vanilla::9} to 133300
+    set {-eco.vanilla::10} to 266600
+    set {-eco.vidamob::1} to 25.0
+    set {-eco.vidamob::2} to 120.0
+    set {-eco.vidamob::3} to 575.0
+    set {-eco.vidamob::4} to 2750.0
+    set {-eco.vidamob::5} to 13125.0
+    set {-eco.vidamob::6} to 62500.0
+    set {-eco.vidamob::7} to 296875.0
+    set {-eco.vidamob::8} to 1406250.0
+    set {-eco.vidamob::9} to 6640625.0
+    set {-eco.vidamob::10} to 31250000.0
+    set {-eco.perdida::astral_bosque} to true
+    set {-eco.perdida::astral_minas} to true
+    set {-eco.perdida::bosque} to true
+    set {-eco.perdida::bosque_2} to true
+    set {-eco.perdida::bosque_3} to true
+    set {-eco.perdida::bosque_4} to true
+    set {-eco.perdida::bosque_5} to true
+    set {-eco.perdida::bosque_6} to true
+    set {-eco.perdida::cavernas_cristal} to true
+    set {-eco.perdida::cumbre} to true
+    set {-eco.perdida::cumbre_hielo} to true
+    set {-eco.perdida::cumbre_hielo_2} to true
+    set {-eco.perdida::cumbre_hielo_3} to true
+    set {-eco.perdida::cumbre_hielo_4} to true
+    set {-eco.perdida::cumbre_hielo_5} to true
+    set {-eco.perdida::cumbre_hielo_6} to true
+    set {-eco.perdida::forja} to true
+    set {-eco.perdida::forja_volcano} to true
+    set {-eco.perdida::forja_volcano_2} to true
+    set {-eco.perdida::forja_volcano_3} to true
+    set {-eco.perdida::forja_volcano_4} to true
+    set {-eco.perdida::forja_volcano_5} to true
+    set {-eco.perdida::forja_volcano_6} to true
+    set {-eco.perdida::fosa} to true
+    set {-eco.perdida::fosa_2} to true
+    set {-eco.perdida::fosa_3} to true
+    set {-eco.perdida::infinita} to true
+    set {-eco.perdida::infinita_2} to true
+    set {-eco.perdida::infinita_3} to true
+    set {-eco.perdida::infinita_4} to true
+    set {-eco.perdida::infinita_5} to true
+    set {-eco.perdida::infinita_6} to true
+    set {-eco.perdida::mina} to true
+    set {-eco.perdida::mina_2} to true
+    set {-eco.perdida::mina_3} to true
+    set {-eco.perdida::mina_4} to true
+    set {-eco.perdida::mina_5} to true
+    set {-eco.perdida::mina_6} to true
+    set {-eco.perdida::nave} to true
+    set {-eco.perdida::nave_2} to true
+    set {-eco.perdida::nave_3} to true
+    set {-eco.perdida::oceano} to true
+    set {-eco.perdida::santuario} to true
+    set {-eco.perdida::santuario_interstellar} to true
+    set {-eco.perdida::tumba} to true
+    set {-eco.perdida::tumba_2} to true
+    set {-eco.perdida::tumba_3} to true
+    set {-eco.perdida::tumba_4} to true
+    set {-eco.perdida::tumba_5} to true
+    set {-eco.perdida::tumba_6} to true
+    set {-eco.perdida::vacio_estelar} to true
+    set {-eco.perdida::world} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth_2} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth_3} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth_4} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth_5} to true
+    set {-eco.perdida::world_minecraft_santuario_azeroth_6} to true
+    set {-eco.perdida::world_nether} to true
+    set {-eco.perdida::world_the_end} to true
+    set {-eco.banco.nombre::1} to "Inicial"
+    set {-eco.banco.lim::1} to 50000000
+    set {-eco.banco.costo::1} to 0
+    set {-eco.banco.nombre::2} to "Oro"
+    set {-eco.banco.lim::2} to 100000000
+    set {-eco.banco.costo::2} to 5000000
+    set {-eco.banco.nombre::3} to "Diamante"
+    set {-eco.banco.lim::3} to 250000000
+    set {-eco.banco.costo::3} to 20000000
+    set {-eco.banco.nombre::4} to "Esmeralda"
+    set {-eco.banco.lim::4} to 500000000
+    set {-eco.banco.costo::4} to 60000000
+    set {-eco.banco.nombre::5} to "Astral"
+    set {-eco.banco.lim::5} to 1000000000
+    set {-eco.banco.costo::5} to 200000000
+    delete {-banco.titulo::*}
+    set {-banco.titulo::banco} to "&f"
+    set {-banco.titulo::depositar} to "&f"
+    set {-banco.titulo::retirar} to "&f"
+    set {-banco.titulo::mejorar} to "&f"
+    set {-banco.titulo::movimiento} to "&f"
+    set {-banco.titulo::cuenta} to "&f"
+    set {-banco.titulo::mejorar1} to "&f"
+    set {-banco.titulo::mejorar2} to "&f"
+    set {-banco.titulo::mejorar3} to "&f"
+    set {-banco.titulo::mejorar4} to "&f"
+    set {-eco.banco.max} to 5
+    if {astral.banco.proximo} is not set:
+        set {astral.banco.proximo} to {@horas} hours after now
+
+
+# ================================================================== pagos
+# 01/12 (dueno): +50% por renacimiento; en grupo cuenta el renacimiento mas alto a 32 bloques (como AstralProgression).
+function astral_eco_mult(p: player) :: number:
+    set {_m} to {-renac::%uuid of {_p}%} ? 0
+    loop all players in radius 32 around {_p}:
+        set {_r} to {-renac::%uuid of loop-player%} ? 0
+        if {_r} > {_m}:
+            set {_m} to {_r}
+    return 1 + 0.5 * {_m}
+
+# Gemas de Topacio (gemas.py, 7d): el plugin AstralGemas deja el % extra en binario (etiquetas astral.gp0..gp5)
+# al revisar el equipo cada segundo. Aca solo se leen: ningun comando por baja.
+function astral_eco_gema(p: player) :: number:
+    set {_g} to 0
+    set {_b} to 1
+    loop 6 times:
+        set {_tag} to "astral.gp%loop-number - 1%"
+        if {_p} has the scoreboard tag {_tag}:
+            add {_b} to {_g}
+        set {_tagpet} to "astral.pp%loop-number - 1%"
+        if {_p} has the scoreboard tag {_tagpet}:
+            add {_b} to {_g}
+        set {_b} to {_b} * 2
+    return {_g}
+
+function astral_eco_valor(p: player, n: number) :: number:
+    return floor({_n} * astral_eco_mult({_p}) * (1 + astral_eco_gema({_p}) / 100))
+
+function astral_eco_saqueo(p: player, n: number) :: number:
+    if {_p} has scoreboard tag "astral.encnuevos":
+        set {_nivel} to level of astral:saqueo_astral of {_p}'s tool
+        # Nudillos de secundaria: cuenta el mayor nivel entre las armas, nunca se suman.
+        loop 3 times:
+            set {_tag} to "astral.saqueosec%loop-number%"
+            if {_p} has scoreboard tag {_tag}:
+                set {_nivel} to max({_nivel}, loop-number)
+        return {_n} * (1 + min({_nivel}, 3) * 0.03)
+    return {_n}
+
+function astral_eco_dar(p: player, n: number):
+    set {_v} to astral_eco_valor({_p}, {_n})
+    set {-eco.ultimo::%uuid of {_p}%} to {_v}
+    {_v} > 0
+    add {_v} to balance of {_p}
+    send action bar "&6+%{_v}%$" to {_p}
+
+# 24/11 (dueno): en mazmorras de party la plata de cada mob se reparte en partes iguales con los companeros
+# del mismo mundo (como la XP de AstralProgression). Mismo permiso: astral.xp.partysplit.
+function astral_eco_repartir(p: player, n: number):
+    set {_n} to astral_eco_saqueo({_p}, {_n})
+    set {_l} to {-party.lider::%uuid of {_p}%}
+    set {_solo} to true
+    if {_l} is set:
+        if {-eco.partymundo::%name of world of {_p}%} is set:
+            if {_p} has permission "astral.xp.partysplit":
+                set {_solo} to false
+    if {_solo} is true:
+        astral_eco_dar({_p}, {_n})
+        stop
+    # 25/11: lista por uuid, cada jugador cuenta una sola vez (Matute solo cobraba la mitad).
+    set {_r::%uuid of {_p}%} to {_p}
+    loop all players in world of {_p}:
+        {-party.lider::%uuid of loop-player%} is {_l}
+        gamemode of loop-player is survival or adventure
+        set {_r::%uuid of loop-player%} to loop-player
+    set {_c} to size of {_r::*}
+    loop {_r::*}:
+        astral_eco_dar(loop-value, {_n} / {_c})
+
+function astral_eco_participantes(p: player, n: number):
+    # 25/11: lista por uuid: un mismo jugador no puede contar dos veces (Matute, solo, cobro 50.000 de 100.000).
+    loop all players in radius {@radio} around {_p}:
+        world of loop-player is world of {_p}
+        gamemode of loop-player is survival or adventure
+        set {_r::%uuid of loop-player%} to loop-player
+    # 24/11 (dueno): con el reparto prendido el premio del jefe se divide entre los que estan en la pelea.
+    set {_c} to 1
+    if {-eco.partymundo::%name of world of {_p}%} is set:
+        if {_p} has permission "astral.xp.partysplit":
+            # 25/11: antes max(size of {_r::*}, 1): Skript lo lee como el tamano de la lista "{_r::*}, 1"
+            # (uno de mas): solo cobraba la mitad y 3 jugadores un cuarto cada uno.
+            set {_c} to size of {_r::*}
+            if {_c} < 1:
+                set {_c} to 1
+    log "jefe %{_n}% en %name of world of {_p}%: %{_c}% partes entre %{_r::*}%" to "astral_pagos_jefe"
+    loop {_r::*}:
+        astral_eco_dar(loop-value, {_n} / {_c})
+        send "&6Recompensa del jefe: &e+%{-eco.ultimo::%uuid of loop-value%}%$" to loop-value
+
+# Lo que paga un mob de oleada: el valor nuevo (24/11) solo con el permiso, hasta que el dueno lo abra.
+function astral_eco_oleada(p: player, t: number) :: number:
+    if {_p} has permission "{@permmaz}":
+        return {-eco.oleada2::%{_t}%} ? {-eco.oleada::%{_t}%}
+    return {-eco.oleada::%{_t}%}
+
+# Lo llaman los mobs de MythicMobs (mythic.py, mazmorra.py): astralplatamob <jugador> <categoria> [tier]
+# categoria: hostil, elite, jefe, ancestral (o un numero fijo, ya en la escala nueva).
+command /astralplatamob <text> <text> [<text>]:
+    executable by: console
+    trigger:
+        set {_p} to arg-1 parsed as player
+        {_p} is set
+        set {_n} to arg-2 parsed as number
+        if {_n} is set:
+            astral_eco_dar({_p}, {_n})
+            stop
+        set {_c} to arg-2
+        set {_t} to (arg-3 parsed as integer) ? 1
+        if {_t} < 1:
+            set {_t} to 1
+        set {_w} to name of world of {_p}
+        set {_tm} to {-eco.tiermaz::%{_w}%}
+        if {_tm} is set:
+            # 02/12 (dueno): el jefe de una copia renacida paga lo de su tier normal; el renacimiento ya lo
+            # multiplica en astral_eco_dar (astral_eco_mult: 5M x2 = 10M). Las oleadas igual (dueno 02/12).
+            if {_c} is "ancestral":
+                if {_w} contains "santuario":
+                    astral_eco_participantes({_p}, {-eco.santuario})
+                    stop
+                set {_c} to "jefe"
+            if {_c} is "jefe":
+                astral_eco_participantes({_p}, {-eco.jefe::%{_tm}%})
+                stop
+            if {_c} is "elite":
+                astral_eco_repartir({_p}, astral_eco_oleada({_p}, {_tm}) * {@eliteola})
+            else:
+                astral_eco_repartir({_p}, astral_eco_oleada({_p}, {_tm}))
+            stop
+        set {_b} to {-eco.mob::%{_t}%} ? {-eco.mob::1}
+        astral_eco_repartir({_p}, {_b} * ({-eco.mult::%{_c}%} ? 1))
+
+# Mobs vanilla de las oleadas (tag ad.vanilla): antes pagaban 0.
+on death:
+    victim is not a player
+    attacker is a player
+    victim has scoreboard tag "ad.vanilla"
+    set {_tm} to {-eco.tiermaz::%name of world of victim%}
+    {_tm} is set
+    if victim has scoreboard tag "astral.split":
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
+    else if victim has scoreboard tag "astral.elite":
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}) * {@eliteola})
+    else:
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
+
+# Mobs vanilla del survival (24/11): pagan segun su vida (economia.PLATA_VANILLA_TIER). Solo los que aparecen
+# solos: la marca astral.vpaga se pone al aparecer (sin spawners, crias, comandos ni MythicMobs).
+on spawn of living entity:
+    event-entity is not a player
+    set {_r} to "%spawn reason%"
+    loop "natural", "jockey", "reinforce", "patrol", "raid", "trial", "split", "drowned" and "chunk":
+        if {_r} contains loop-value:
+            add "astral.vpaga" to scoreboard tags of event-entity
+            stop
+
+on death:
+    victim is not a player
+    attacker is a player
+    victim has scoreboard tag "astral.vpaga"
+    victim does not have scoreboard tag "ad.vanilla"
+    victim does not have scoreboard tag "inf.mob"
+    {-eco.tiermaz::%name of world of victim%} is not set
+    astral_eco_dar(attacker, astral_eco_saqueo(attacker, astral_eco_vanilla(victim)))
+
+# Mazmorra Infinita (24/11): sus mobs salen por comando (tag inf.mob) y pagan la mitad que los vanilla del Survival (26/11)
+# segun el tier elegido; el +25% de vida de cada subida en X+ tambien suma (con el mismo tope). Con party
+# se reparte como en las demas mazmorras.
+on death:
+    victim is not a player
+    attacker is a player
+    victim has scoreboard tag "inf.mob"
+    attacker has permission "{@permmaz}"
+    astral_eco_repartir(attacker, astral_eco_vanilla(victim) * 0.5)
+
+function astral_eco_vanilla(e: entity) :: number:
+    set {_t} to 1
+    loop 10 times:
+        set {_tag} to "astral.mt%loop-number%"
+        if {_e} has scoreboard tag {_tag}:
+            set {_t} to loop-number
+    # max health de Skript va en corazones: x2 = vida real; / multiplicador del tier = vida base vanilla.
+    set {_x} to (max health of {_e}) * 2 / ({-eco.vidamob::%{_t}%} ? 1) / 20
+    set {_x} to min({_x}, 10)
+    # Hijos de slime: vida heredada, premio de como maximo un mob normal del tier.
+    if {_e} has scoreboard tag "astral.split":
+        set {_x} to min({_x}, 1)
+    return {-eco.vanilla::%{_t}%} * {_x}
+
+# ================================================================== perdida al morir
+function astral_eco_perder(p: player):
+    set {_u} to uuid of {_p}
+    if {-eco.perdio::%{_u}%} is set:
+        if difference between {-eco.perdio::%{_u}%} and now is less than {@espera} seconds:
+            stop
+    set {-eco.perdio::%{_u}%} to now
+    set {_b} to balance of {_p}
+    {_b} > 0
+    set {_l} to floor({_b} * {@perdida})
+    {_l} > 0
+    remove {_l} from balance of {_p}
+    send "&c☠ Perdiste &e%{_l}%$ &c(la mitad de la plata que llevabas)." to {_p}
+    send "&7Lo que guardes en el &6Banco Astral &7del lobby no se pierde." to {_p}
+
+on death of player:
+    {-eco.perdida::%name of world of victim%} is set
+    astral_eco_perder(victim)
+
+# Caida con party (AstralParty pasa al jugador a espectador sin evento de muerte).
+on gamemode change to spectator:
+    scoreboard tags of player contain "astral.party.fallen"
+    {-eco.perdida::%name of world of player%} is set
+    astral_eco_perder(player)
+
+# ================================================================== Banco Astral
+function astral_banco_nivel(p: offline player) :: number:
+    return {astral.banco.nivel::%uuid of {_p}%} ? 1
+
+function astral_banco_lim(p: offline player) :: number:
+    return {-eco.banco.lim::%astral_banco_nivel({_p})%}
+
+function astral_banco_saldo(p: offline player) :: number:
+    return {astral.banco.saldo::%uuid of {_p}%} ? 0
+
+# Ventanas con el diseno del dueno (19/11, ventanas_19_11.py): banco, depositar, retirar, mejorar, movimiento y cuenta.
+# Los importes van en vivo en las piezas (pasar el mouse); los botones ocupan varias casillas (modelo _0.._n).
+function astral_banco_pieza(model: text, label: text, lore: texts) :: item:
+    set {_i} to paper named colored {_label}
+    set item model of {_i} to "astral:ventanas1911/%{_model}%"
+    set lore of {_i} to {_lore::*}
+    return {_i}
+
+function astral_banco_tiles(inv: inventory, inicio: number, cols: number, filas: number, model: text, label: text, lore: texts):
+    set {_r} to 0
+    while {_r} < {_filas}:
+        set {_c} to 0
+        while {_c} < {_cols}:
+            set {_k} to {_r} * {_cols} + {_c}
+            set slot ({_inicio} + {_r} * 9 + {_c}) of {_inv} to astral_banco_pieza("%{_model}%_%{_k}%", {_label}, ({_lore::*}))
+            add 1 to {_c}
+        add 1 to {_r}
+
+function astral_banco_menu(p: player, vista: text = "banco"):
+    set {_s} to astral_banco_saldo({_p})
+    set {_n} to astral_banco_nivel({_p})
+    set {_lim} to astral_banco_lim({_p})
+    set {_i} to floor(min({_s} * {@interes}, {@interesmax}, {_lim} - {_s}))
+    set {_falta} to difference between now and {astral.banco.proximo}
+    if {_vista} is "mejorar":
+        if {_n} >= {-eco.banco.max}:
+            set {_vista} to "cuenta"
+    set {_tit} to {-banco.titulo::%{_vista}%}
+    if {_vista} is "mejorar":
+        set {_tit} to {-banco.titulo::mejorar%{_n}%} ? {_tit}
+    set {_inv} to chest inventory with 6 rows named {_tit}
+    set {_cuenta} to "&7Cuenta: &f%{-eco.banco.nombre::%{_n}%}% &7(limite &e%{_lim}%$&7)"
+    set {_int} to "&7Proximo interes: &a+%{_i}%$ &7en &f%{_falta}%"
+    if {_vista} is "banco":
+        set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6&lSaldo del Banco: &e%{_s}%$", ({_cuenta}, {_int} and "&8No se pierde al morir."))
+        set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&8Se pierde la mitad al morir."))
+        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_lim}%$"))
+        astral_banco_tiles({_inv}, 27, 3, 2, "b_depositar", "&a&lDepositar", ("&7Guarda plata en el banco." and "&7Tu plata encima: &e%balance of {_p}%$"))
+        astral_banco_tiles({_inv}, 30, 3, 2, "b_retirar", "&6&lRetirar", ("&7Saca plata del banco." and "&7Saldo: &e%{_s}%$"))
+        astral_banco_tiles({_inv}, 33, 3, 2, "b_mejorar_cuenta", "&b&lMejorar cuenta", ("&7Mas limite para guardar."))
+    else if {_vista} is "depositar" or "retirar":
+        if {_vista} is "depositar":
+            set slot 5 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&7Es lo que podes depositar."))
+            set slot 14 of {_inv} to astral_banco_pieza("i_limite", "&6Capacidad: &e%{_lim} - {_s}%$", ({_cuenta}))
+        else:
+            set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6Saldo del Banco: &e%{_s}%$", ({_int}))
+            set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&8Se pierde la mitad al morir."))
+        set {_sel} to {-banco.sel::%uuid of {_p}%} ? "todo"
+        astral_banco_tiles({_inv}, 27, 3, 1, "b_todo", "&eTodo", ("&7Elegir todo." and "&8(despues CONFIRMAR)"))
+        astral_banco_tiles({_inv}, 30, 3, 1, "b_mitad", "&eMitad", ("&7Elegir la mitad." and "&8(despues CONFIRMAR)"))
+        astral_banco_tiles({_inv}, 33, 3, 1, "b_otra", "&eOtra cantidad", ("&7La escribis en el chat."))
+        set {_m} to "b_confirmar_dep"
+        if {_vista} is "retirar":
+            set {_m} to "b_confirmar_ret"
+        astral_banco_tiles({_inv}, 38, 5, 1, {_m}, "&a&lConfirmar: %{_sel}%", ("&7%{_vista}% %{_sel}% de tu plata." and "&7Elegido: &f%{_sel}%"))
+    else if {_vista} is "mejorar":
+        set {_sig} to {_n} + 1
+        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&bNuevo limite: &e%{-eco.banco.lim::%{_sig}%}%$", ("&7Cuenta %{-eco.banco.nombre::%{_sig}%}%"))
+        set slot 14 of {_inv} to astral_banco_pieza("i_saldo", "&6Costo: &e%{-eco.banco.costo::%{_sig}%}%$", ("&7Se paga con tu plata encima."))
+        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta actual: %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_lim}%$"))
+        astral_banco_tiles({_inv}, 40, 5, 1, "b_mejorar", "&b&lMejorar a %{-eco.banco.nombre::%{_sig}%}%", ("&7Costo: &e%{-eco.banco.costo::%{_sig}%}%$"))
+    else if {_vista} is "cuenta":
+        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&dLimite: &e%{_lim}%$", ("&7Nivel maximo."))
+        set slot 14 of {_inv} to astral_banco_pieza("i_saldo", "&6Interes: &e2%% cada 24 h", ({_int}))
+        set slot 23 of {_inv} to astral_banco_pieza("i_encima", "&aTope de interes: &e{@interesmax}$", ("&8Ahorros protegidos en la Banca Astral."))
+    else if {_vista} is "movimiento":
+        set {_u} to {-banco.ultimo::%uuid of {_p}%} ? "Sin movimientos"
+        set {_k} to 0
+        while {_k} < 15:
+            set slot (floor({_k} / 5) * 9 + 2 + mod({_k}, 5)) of {_inv} to astral_banco_pieza("blank", "&a&l%{_u}%", ("&7Nuevo saldo: &e%{_s}%$"))
+            add 1 to {_k}
+        astral_banco_tiles({_inv}, 38, 5, 1, "b_volver_banco", "&eVolver al banco", ("&7Saldo: &e%{_s}%$"))
+    if {_vista} is not "movimiento":
+        set slot 45 of {_inv} to astral_banco_pieza("b_atras_0", "&fVolver", ("&7Atras."))
+    set slot 53 of {_inv} to astral_banco_pieza("b_cerrar_0", "&cCerrar", (""))
+    open {_inv} to {_p}
+    set {-banco.gui::%uuid of {_p}%} to {_vista}
+
+function astral_banco_mover(p: player, modo: text, v: number):
+    set {_u} to uuid of {_p}
+    set {_s} to astral_banco_saldo({_p})
+    if {_modo} is "depositar":
+        set {_v} to floor(min({_v}, balance of {_p}, astral_banco_lim({_p}) - {_s}))
+        if {_v} < 1:
+            send "&cNo hay plata para depositar, o tu cuenta llego al limite." to {_p}
+            stop
+        remove {_v} from balance of {_p}
+        set {astral.banco.saldo::%{_u}%} to {_s} + {_v}
+        send "&aDepositaste &e%{_v}%$&a. Saldo del banco: &e%{_s} + {_v}%$" to {_p}
+        set {-banco.ultimo::%{_u}%} to "Depositaste %{_v}%$"
+    else:
+        set {_v} to floor(min({_v}, {_s}))
+        if {_v} < 1:
+            send "&cNo tenes plata en el banco." to {_p}
+            stop
+        set {astral.banco.saldo::%{_u}%} to {_s} - {_v}
+        add {_v} to balance of {_p}
+        send "&aRetiraste &e%{_v}%$&a. Saldo del banco: &e%{_s} - {_v}%$" to {_p}
+        set {-banco.ultimo::%{_u}%} to "Retiraste %{_v}%$"
+    log "%now% %name of {_p}% %{_u}% %{_modo}% %{_v}% saldo_antes=%{_s}%" to "astral-banco"
+    play sound "block.chain.place" to {_p}
+
+function astral_banco_mejorar(p: player):
+    set {_n} to astral_banco_nivel({_p})
+    if {_n} >= {-eco.banco.max}:
+        stop
+    set {_c} to {-eco.banco.costo::%{_n} + 1%}
+    if balance of {_p} < {_c}:
+        send "&cNecesitas &e%{_c}%$ &cencima para mejorar la cuenta." to {_p}
+        stop
+    remove {_c} from balance of {_p}
+    set {astral.banco.nivel::%uuid of {_p}%} to {_n} + 1
+    send "&b&lCuenta mejorada: &f%{-eco.banco.nombre::%{_n} + 1%}%&b. Nuevo limite: &e%{-eco.banco.lim::%{_n} + 1%}%$" to {_p}
+    log "%now% %name of {_p}% %uuid of {_p}% mejora nivel=%{_n} + 1% costo=%{_c}%" to "astral-banco"
+    play sound "entity.player.levelup" to {_p}
+
+command /banco:
+    executable by: players
+    trigger:
+        astral_banco_menu(player)
+
+command /astralbanco <text> [<text>]:
+    trigger:
+        if sender is a player:
+            if arg-1 is "abrir":
+                astral_banco_menu(player)
+            stop
+        if arg-1 is "abrir":
+            set {_p} to arg-2 parsed as player
+            {_p} is set
+            astral_banco_menu({_p})
+            stop
+        if arg-1 is "info":
+            set {_o} to arg-2 parsed as offline player
+            send "[Banco] %arg-2%: saldo %astral_banco_saldo({_o})%$, cuenta %{-eco.banco.nombre::%astral_banco_nivel({_o})%}%, limite %astral_banco_lim({_o})%$. Proximo interes: %{astral.banco.proximo}%" to sender
+            stop
+        send "Uso: astralbanco info <jugador> | astralbanco abrir <jugador>" to sender
+
+on inventory click:
+    {-banco.gui::%uuid of player%} is set
+    cancel event
+    clicked inventory is not player's inventory
+    set {_slot} to index of event-slot
+    set {_v} to {-banco.gui::%uuid of player%}
+    set {_id} to uuid of player
+    if {_slot} is 53:
+        close inventory of player
+        stop
+    if {_slot} is 45:
+        if {_v} is "banco":
+            close inventory of player
+            execute console command "dm open subastas_inicio %name of player%"
+        else:
+            astral_banco_menu(player, "banco")
+        stop
+    if {_v} is "banco":
+        set {_c} to mod({_slot}, 9)
+        if {_slot} >= 27:
+            if {_slot} <= 44:
+                delete {-banco.sel::%{_id}%}
+                if {_c} <= 2:
+                    astral_banco_menu(player, "depositar")
+                else if {_c} <= 5:
+                    astral_banco_menu(player, "retirar")
+                else:
+                    astral_banco_menu(player, "mejorar")
+        stop
+    if {_v} is "depositar" or "retirar":
+        if {_slot} is between 27 and 29:
+            set {-banco.sel::%{_id}%} to "todo"
+            astral_banco_menu(player, {_v})
+        else if {_slot} is between 30 and 32:
+            set {-banco.sel::%{_id}%} to "mitad"
+            astral_banco_menu(player, {_v})
+        else if {_slot} is between 33 and 35:
+            close inventory of player
+            set {-banco.espera::%{_id}%} to {_v}
+            send "&6Escribi en el chat cuanto queres %{_v}% &7(solo el numero, o &fcancelar&7)." to player
+        else if {_slot} is between 38 and 42:
+            set {_base} to balance of player
+            if {_v} is "retirar":
+                set {_base} to astral_banco_saldo(player)
+            set {_m} to {_base}
+            if {-banco.sel::%{_id}%} is "mitad":
+                set {_m} to {_base} / 2
+            delete {-banco.sel::%{_id}%}
+            astral_banco_mover(player, {_v}, {_m})
+            astral_banco_menu(player, "movimiento")
+        stop
+    if {_v} is "mejorar":
+        if {_slot} is between 40 and 44:
+            astral_banco_mejorar(player)
+            astral_banco_menu(player, "mejorar")
+        stop
+    if {_v} is "movimiento":
+        if {_slot} is between 38 and 42:
+            astral_banco_menu(player, "banco")
+
+on inventory close:
+    delete {-banco.gui::%uuid of player%}
+
+on chat:
+    set {_m} to {-banco.espera::%uuid of player%}
+    {_m} is set
+    cancel event
+    delete {-banco.espera::%uuid of player%}
+    set {_s} to message
+    wait 1 tick
+    if {_s} is "cancelar":
+        astral_banco_menu(player)
+        stop
+    replace all "." and "," and "$" and " " with "" in {_s}
+    set {_v} to {_s} parsed as number
+    if {_v} is not set:
+        send "&cEso no es un numero. Abri el banco de nuevo con &f/banco&c." to player
+        stop
+    astral_banco_mover(player, {_m}, {_v})
+    astral_banco_menu(player, "movimiento")
+
+on quit:
+    delete {-banco.espera::%uuid of player%}
+    delete {-banco.gui::%uuid of player%}
+
+# Interes: cada 24 h reales de server (aunque el jugador no este conectado).
+every 1 minute:
+    {astral.banco.proximo} is set
+    now > {astral.banco.proximo}
+    set {astral.banco.proximo} to {@horas} hours after now
+    loop {astral.banco.saldo::*}:
+        set {_u} to loop-index
+        set {_s} to loop-value
+        set {_lim} to {-eco.banco.lim::%{astral.banco.nivel::%{_u}%} ? 1%}
+        set {_i} to floor(min({_s} * {@interes}, {@interesmax}, {_lim} - {_s}))
+        if {_i} > 0:
+            set {astral.banco.saldo::%{_u}%} to {_s} + {_i}
+            log "%now% %{_u}% interes %{_i}% saldo_antes=%{_s}%" to "astral-banco"
+    loop all players:
+        astral_banco_saldo(loop-player) > 0
+        send "&6✦ El Banco Astral pago los intereses del dia. &7(/banco)" to loop-player
+
+# ================================================================== rebase x100 (UNA sola vez)
+# Correrlo desde la consola con el server recien iniciado y el dueno presente: astraleconomia rebase
+# Multiplica x{@escala} la plata de TODOS los jugadores (Vault/Essentials) y el saldo del Banco.
+command /astraleconomia <text>:
+    executable by: console
+    trigger:
+        if arg-1 is not "rebase":
+            send "Uso: astraleconomia rebase (una sola vez)" to console
+            stop
+        if {astral.eco.rebase} is set:
+            send "[Economia] El rebase ya se hizo el %{astral.eco.rebase}%. No se repite." to console
+            stop
+        set {astral.eco.rebase} to now
+        set {_n} to 0
+        loop all offline players:
+            set {_a} to balance of loop-offlineplayer
+            if {_a} is set:
+                if {_a} > 0:
+                    set {_b} to {_a} * {@escala}
+                    set balance of loop-offlineplayer to {_b}
+                    log "%uuid of loop-offlineplayer% %name of loop-offlineplayer% saldo %{_a}% -> %{_b}%" to "astral-rebase"
+                    add 1 to {_n}
+        loop {astral.banco.saldo::*}:
+            set {astral.banco.saldo::%loop-index%} to loop-value * {@escala}
+            log "%loop-index% banco %loop-value% -> %loop-value * {@escala}%" to "astral-rebase"
+        send "[Economia] Rebase x{@escala} listo: %{_n}% jugadores. Log: plugins/Skript/logs/astral-rebase.log" to console
+# ------------------------------------------------------------------ /pay con limite (25/11/2026, dueno)
+# Si el que paga tiene una mina astral mas alta abierta ({am.rank}) que el que recibe, al que recibe le pueden
+# pasar como mucho {@pagolim}$ cada hora, sumando todos los que le pasen.
+# Misma mina o hacia arriba: libre. {eco.pago.modo}: "publico" = todos; "privado" (al empezar) = solo cuando paga
+# ByTrainx (lo prueba el dueno); "apagado". Los que tienen {@pagolibre} no tienen limite en modo publico.
+function astral_pago_aplica(p: player) :: boolean:
+    set {_m} to {eco.pago.modo} ? "privado"
+    if {_m} is "publico":
+        if {_p} has permission "{@pagolibre}":
+            return false
+        return true
+    if {_m} is "privado":
+        if name of {_p} is "ByTrainx":
+            return true
+    return false
+
+on command:
+    sender is a player
+    command is "pay" or "epay" or "essentials:pay" or "essentials:epay"
+    astral_pago_aplica(player) is true
+    set {_args} to "%arguments%"
+    set {_a::*} to {_args} split at " "
+    if {_a::1} is "*" or "**":
+        cancel event
+        send "&cNo se puede pagar a todos a la vez." to player
+        stop
+    set {_o} to {_a::1} parsed as offline player
+    {_o} is set
+    set {_rd} to {am.rank::%uuid of player%} ? 1
+    set {_rr} to {am.rank::%uuid of {_o}%} ? 1
+    {_rd} > {_rr}
+    set {_t} to {_a::2} ? ""
+    replace all "," with "" in {_t}
+    replace all "$" with "" in {_t}
+    set {_n} to {_t} parsed as number
+    if {_n} is not set:
+        cancel event
+        send "&cEscribi la cantidad solo con numeros (sin k ni M). Ej: &f/pay %{_a::1}% 50000" to player
+        stop
+    {_n} > 0
+    set {_id} to uuid of {_o}
+    set {_ahora} to unix timestamp of now
+    if ({eco.pago.desde::%{_id}%} ? 0) + {@pagoseg} <= {_ahora}:
+        set {eco.pago.desde::%{_id}%} to {_ahora}
+        set {eco.pago.monto::%{_id}%} to 0
+    set {_queda} to {@pagolim} - ({eco.pago.monto::%{_id}%} ? 0)
+    if {_n} > {_queda}:
+        cancel event
+        set {_min} to ceil(({eco.pago.desde::%{_id}%} + {@pagoseg} - {_ahora}) / 60)
+        send "&cTenes una mina astral mas alta que &f%{_a::1}%&c: le podes pasar hasta &e{@pagolim}$ &cpor hora entre todos." to player
+        if {_queda} > 0:
+            send "&7En esta hora todavia puede recibir &e%{_queda}%$&7." to player
+        else:
+            send "&7Ya recibio el maximo. Proba de nuevo en &f%{_min}% min&7." to player
+        stop
+    balance of player >= {_n}
+    add {_n} to {eco.pago.monto::%{_id}%}
+    log "%now% %name of player% (mina %{_rd}%) -> %{_a::1}% (mina %{_rr}%) %{_n}%$" to "astral-pagos"
+
+command /astralpago [<text>] [<text>]:
+    permission: astral.eco.admin
+    trigger:
+        if arg-1 is "publico" or "privado" or "apagado":
+            set {eco.pago.modo} to arg-1
+        if arg-1 is "ver":
+            set {_o} to arg-2 parsed as offline player
+            if {_o} is set:
+                send "[Pagos] %arg-2%: recibio %{eco.pago.monto::%uuid of {_o}%} ? 0%$ desde %{eco.pago.desde::%uuid of {_o}%} ? 0% (unix)" to sender
+            stop
+        set {_m} to {eco.pago.modo} ? "privado"
+        send "&eLimite de /pay hacia minas mas bajas: &f%{_m}% &7(/astralpago publico|privado|apagado, /astralpago ver <jugador>)" to sender

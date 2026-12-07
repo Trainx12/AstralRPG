@@ -856,3 +856,26 @@ Para rehacerlo: bajar las configs del servidor a `.local/traduccion/orig/<Plugin
 `.local/traduccion/subir` (esta última fuera del repo porque las configs pueden tener claves). Reiniciar.
 Si se actualiza un plugin y trae textos nuevos, aparecen en inglés hasta sumarlos al archivo traducido.
 Respaldo de los originales del 20/11: `.local/traduccion/orig/`.
+
+
+## Mascotas comerciables ? 07/12/2026 (privado, sin desplegar)
+
+AstralMascotas 1.0.0: objetos con UUID, rareza, nivel 1..100 y XP en PDC; menu `/mascotas`
+con hasta 54 mascotas, una activa. Izquierdo invoca/guarda; derecho o Shift devuelve
+el objeto para `/ah sell`. Atributos en todos los mundos; XP de AuraSkills (tipo 100%,
+otros 33%), habilidades al 1/25/50 y evolucion visual al 100. Conserva modelos y seguimiento.
+
+Privado por defecto, solo ByTrainx. OP: `/mascotasnuevas privado|publico`,
+`/mascotaadmin dar <id> <nivel> [jugador]`, `/mascotaadmin xp <cantidad>`.
+Abrir solo con OK del dueno. La migracion por permiso ocurre una vez al habilitarse
+para cada jugador y conserva su numero anterior de nivel (maximo 30), con XP 0.
+Los demas siguen con el sistema anterior durante el piloto.
+
+Generar `mascotas_hypixel.py --jdk <bin Java25>`, `build.py`, `mobs/mascotas.py`,
+`lobby.py`, `regen_fuera_pelea.py` y `deploy_mascotas_hypixel.py`.
+Ensayo: `tools/probar_mascotas_hypixel_paper.py` (Paper local, dos clientes y subastas
+con `--auctions <CrazyAuctions.jar>`). Las horas 25/112.5 usan una referencia de
+1 XP Aura/s: calibracion de ritmo real y revision visual/remota pendientes.
+Entrega, hashes, diferencias de balance y pasos: [mascotas-hypixel-07-12](../build/deploy/mascotas-hypixel-07-12.md).
+Requiere reinicio y complemento de Defensa/suerte con prioridad final. No cambia
+pack de texturas ni mundos. No desplegado ni anunciado en Discord.
