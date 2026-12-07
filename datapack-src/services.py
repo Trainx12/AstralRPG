@@ -24,7 +24,7 @@ def _material_nombre(mid):
 OUT=ROOT.parent/'build/services'
 
 
-def generate(files,items):
+def generate(files,items,write_output=True):
     def fn(name,lines):files[f'data/astral/function/mejora/gui/{name}.mcfunction']='\n'.join(lines)+'\n'
     mats=sorted({m for _,_,recipe in MEJORAS.values() for m,_ in recipe})
     inspect=['tag @s remove asgui.valid','tag @s remove asgui.max','tag @s remove asgui.ready',
@@ -74,8 +74,9 @@ def generate(files,items):
         'tag @s add asgui.attempted']+
         [f'execute if entity @s[tag=asgui.next{n}] run function astral:mejora/n/{n}' for n in MEJORAS]+
         ['execute if score @s astralmejok matches 1.. run tag @s add asgui.success'])
-    OUT.mkdir(parents=True,exist_ok=True)
-    (OUT/'astral_servicios.sk').write_text(script(),encoding='utf-8')
+    if write_output:
+        OUT.mkdir(parents=True,exist_ok=True)
+        (OUT/'astral_servicios.sk').write_text(script(),encoding='utf-8')
 
 
 def script():

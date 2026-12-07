@@ -63,6 +63,7 @@ python regen_fuera_pelea.py        # curacion fuera de pelea (20 s sin dano, 4%/
 python jefes_inmunes.py --jdk <java25>  # jefes sin veneno/fuego/congelamiento/efectos malos: AstralJefesInmunes (abierto a todos; tambien saca hielo y el veneno del Asesino (etiqueta astral.sinestados))
 python minusculas.py --jdk <java25>  # comandos en mayuscula (/MENU = /menu, solo el nombre; args intactos): AstralMinusculas; oculto (solo ByTrainx) hasta /minusculas publico si
 python estadisticas_mazmorra.py --jdk <java25>  # resumen al ganar mazmorra (dano al jefe, mobs, caidas, curacion): AstralEstadisticas; oculto (solo ByTrainx) hasta /mazstats publico si; prueba: tools/probar_estadisticas_paper.py
+python sets_armadura.py --jdk <java25>  # E1: AstralSets, especiales adaptables y ascender; privado ByTrainx; build/deploy/e1-armaduras.md; tools/probar_sets_armadura_paper.py
 python jefes_externos.py          # jefes de Incendium/Stellarity con tier (vida original, golpe achicado) -> build/gameplay/astral_jefes_externos.sk; datapack jext/* en build.py, entrega deploy_jefes_externos_01_12.py; oculto hasta function astral:jext/publico
 python mesa_encantamientos.py --jdk <java25>  # mesa de encantamientos AstralMesa (reemplaza LynExp): todos los encantamientos menos las mejoras del Herrero
 python bosque_talar.py             # Bosque Astral 300x300: script (443 arboles de bosque_arboles.json); mapa con tools/bosque_mapa.py, bosque_armar.py, bosque_arboles.py

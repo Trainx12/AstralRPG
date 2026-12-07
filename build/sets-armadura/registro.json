@@ -1,0 +1,5289 @@
+{
+  "publico": false,
+  "ascender-publico": false,
+  "probadores": [
+    "ByTrainx"
+  ],
+  "sets": {
+    "berserker": {
+      "name": "Berserker",
+      "two": "2p: +5% de daño cuerpo a cuerpo.",
+      "four": "4p: cada 8 golpes, onda de 20% de espada del tier, inmoviliza 1 s; +20% daño por 3 s."
+    },
+    "mago": {
+      "name": "Mago",
+      "two": "2p: hechizos +5% de daño.",
+      "four": "4p: matar con hechizo devuelve 30% del costo del bastón del tier (máximo una vez por segundo)."
+    },
+    "arquero": {
+      "name": "Arquero",
+      "two": "2p: flechas +5% de daño.",
+      "four": "4p: cada quinta flecha perfora hasta 3 enemigos y detona al primer impacto: 20% de espada del tier, radio 3."
+    },
+    "segador": {
+      "name": "Segador",
+      "two": "2p: al matar un enemigo recuperás 1% de vida.",
+      "four": "4p: cada 5 golpes, cosecha de 25% de espada del tier, radio 3."
+    },
+    "invocador": {
+      "name": "Invocador",
+      "two": "2p: tus invocaciones hacen +10% de daño.",
+      "four": "4p: al matar tu invocación, recuperás 2% de vida y 5% de maná máximo (recarga 1 s)."
+    },
+    "asesino": {
+      "name": "Asesino",
+      "two": "2p: ataques por la espalda +10% de daño.",
+      "four": "4p: matar por la espalda te da una carga: próximo ataque +25% y velocidad por 3 s (recarga 5 s)."
+    },
+    "agua": {
+      "name": "Mareas",
+      "two": "2p: bajo agua o lluvia, +10% de daño.",
+      "four": "4p: bajo agua o lluvia, +25% de daño total y recuperás aire al atacar o recibir un golpe."
+    },
+    "carnivora": {
+      "name": "Carnívora",
+      "two": "2p: +10% de daño contra enemigos con menos de 35% de vida.",
+      "four": "4p: al matar un enemigo recuperás 2% de vida."
+    },
+    "minero": {
+      "name": "Minero",
+      "two": "2p: al romper una mena, 10% de recuperar 1% de vida (recarga 2 s).",
+      "four": "4p: romper una mena te da Prisa I por 5 s."
+    },
+    "talador": {
+      "name": "Talador",
+      "two": "2p: al cortar un tronco, 10% de recuperar 1% de vida (recarga 2 s).",
+      "four": "4p: cortar un tronco te da Velocidad I por 5 s."
+    }
+  },
+  "rules": {
+    "berserker": {
+      "damage": 0.05,
+      "hits": 8,
+      "wave": 0.2,
+      "stun_ticks": 20,
+      "fury": 0.2,
+      "fury_ms": 3000
+    },
+    "mago": {
+      "damage": 0.05,
+      "refund": 0.3,
+      "cooldown_ms": 1000
+    },
+    "arquero": {
+      "damage": 0.05,
+      "shots": 5,
+      "pierce": 3,
+      "wave": 0.2
+    },
+    "segador": {
+      "heal": 0.01,
+      "hits": 5,
+      "wave": 0.25
+    },
+    "invocador": {
+      "damage": 0.1,
+      "heal": 0.02,
+      "refund": 0.05,
+      "cooldown_ms": 1000
+    },
+    "asesino": {
+      "back": 0.1,
+      "charge": 0.25,
+      "speed_ticks": 60,
+      "cooldown_ms": 5000
+    },
+    "agua": {
+      "damage_two": 0.1,
+      "damage_four": 0.25
+    },
+    "carnivora": {
+      "damage": 0.1,
+      "below": 0.35,
+      "heal": 0.02
+    },
+    "recoleccion": {
+      "chance": 0.1,
+      "heal": 0.01,
+      "cooldown_ms": 2000,
+      "effect_ticks": 100
+    },
+    "onda": {
+      "radius": 3,
+      "targets": 6
+    },
+    "velocidad": {
+      "amount": 0.2
+    }
+  },
+  "armor": {
+    "berserker_1_helmet": {
+      "set": "berserker",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:chainmail_helmet",
+      "slot": "head"
+    },
+    "berserker_1_chestplate": {
+      "set": "berserker",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 19,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:chainmail_chestplate",
+      "slot": "chest"
+    },
+    "berserker_1_leggings": {
+      "set": "berserker",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 14,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:chainmail_leggings",
+      "slot": "legs"
+    },
+    "berserker_1_boots": {
+      "set": "berserker",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:chainmail_boots",
+      "slot": "feet"
+    },
+    "berserker_2_helmet": {
+      "set": "berserker",
+      "tier": 2,
+      "piece": "helmet",
+      "defense": 14,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "berserker_2_chestplate": {
+      "set": "berserker",
+      "tier": 2,
+      "piece": "chestplate",
+      "defense": 37,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "berserker_2_leggings": {
+      "set": "berserker",
+      "tier": 2,
+      "piece": "leggings",
+      "defense": 28,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "berserker_2_boots": {
+      "set": "berserker",
+      "tier": 2,
+      "piece": "boots",
+      "defense": 14,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "berserker_3_helmet": {
+      "set": "berserker",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "berserker_3_chestplate": {
+      "set": "berserker",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 72,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "berserker_3_leggings": {
+      "set": "berserker",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 54,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "berserker_3_boots": {
+      "set": "berserker",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "berserker_4_helmet": {
+      "set": "berserker",
+      "tier": 4,
+      "piece": "helmet",
+      "defense": 46,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:diamond_helmet",
+      "slot": "head"
+    },
+    "berserker_4_chestplate": {
+      "set": "berserker",
+      "tier": 4,
+      "piece": "chestplate",
+      "defense": 123,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:diamond_chestplate",
+      "slot": "chest"
+    },
+    "berserker_4_leggings": {
+      "set": "berserker",
+      "tier": 4,
+      "piece": "leggings",
+      "defense": 92,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:diamond_leggings",
+      "slot": "legs"
+    },
+    "berserker_4_boots": {
+      "set": "berserker",
+      "tier": 4,
+      "piece": "boots",
+      "defense": 46,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:diamond_boots",
+      "slot": "feet"
+    },
+    "berserker_5_helmet": {
+      "set": "berserker",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 64,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_5_chestplate": {
+      "set": "berserker",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 170,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_5_leggings": {
+      "set": "berserker",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 128,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_5_boots": {
+      "set": "berserker",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 64,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "berserker_6_helmet": {
+      "set": "berserker",
+      "tier": 6,
+      "piece": "helmet",
+      "defense": 83,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_6_chestplate": {
+      "set": "berserker",
+      "tier": 6,
+      "piece": "chestplate",
+      "defense": 221,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_6_leggings": {
+      "set": "berserker",
+      "tier": 6,
+      "piece": "leggings",
+      "defense": 166,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_6_boots": {
+      "set": "berserker",
+      "tier": 6,
+      "piece": "boots",
+      "defense": 83,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "berserker_7_helmet": {
+      "set": "berserker",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 102,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_7_chestplate": {
+      "set": "berserker",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 272,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_7_leggings": {
+      "set": "berserker",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 204,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_7_boots": {
+      "set": "berserker",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 102,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "berserker_8_helmet": {
+      "set": "berserker",
+      "tier": 8,
+      "piece": "helmet",
+      "defense": 128,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_8_chestplate": {
+      "set": "berserker",
+      "tier": 8,
+      "piece": "chestplate",
+      "defense": 340,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_8_leggings": {
+      "set": "berserker",
+      "tier": 8,
+      "piece": "leggings",
+      "defense": 255,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_8_boots": {
+      "set": "berserker",
+      "tier": 8,
+      "piece": "boots",
+      "defense": 128,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "berserker_9_helmet": {
+      "set": "berserker",
+      "tier": 9,
+      "piece": "helmet",
+      "defense": 159,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_9_chestplate": {
+      "set": "berserker",
+      "tier": 9,
+      "piece": "chestplate",
+      "defense": 425,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_9_leggings": {
+      "set": "berserker",
+      "tier": 9,
+      "piece": "leggings",
+      "defense": 319,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_9_boots": {
+      "set": "berserker",
+      "tier": 9,
+      "piece": "boots",
+      "defense": 159,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "berserker_10_helmet": {
+      "set": "berserker",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 191,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:netherite_helmet",
+      "slot": "head"
+    },
+    "berserker_10_chestplate": {
+      "set": "berserker",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 510,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:netherite_chestplate",
+      "slot": "chest"
+    },
+    "berserker_10_leggings": {
+      "set": "berserker",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 382,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:netherite_leggings",
+      "slot": "legs"
+    },
+    "berserker_10_boots": {
+      "set": "berserker",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 191,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:netherite_boots",
+      "slot": "feet"
+    },
+    "mago_1_helmet": {
+      "set": "mago",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_1_chestplate": {
+      "set": "mago",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 18,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_1_leggings": {
+      "set": "mago",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 14,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_1_boots": {
+      "set": "mago",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_2_helmet": {
+      "set": "mago",
+      "tier": 2,
+      "piece": "helmet",
+      "defense": 15,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_2_chestplate": {
+      "set": "mago",
+      "tier": 2,
+      "piece": "chestplate",
+      "defense": 40,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_2_leggings": {
+      "set": "mago",
+      "tier": 2,
+      "piece": "leggings",
+      "defense": 30,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_2_boots": {
+      "set": "mago",
+      "tier": 2,
+      "piece": "boots",
+      "defense": 15,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_3_helmet": {
+      "set": "mago",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 30,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_3_chestplate": {
+      "set": "mago",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 80,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_3_leggings": {
+      "set": "mago",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 60,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_3_boots": {
+      "set": "mago",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 30,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_4_helmet": {
+      "set": "mago",
+      "tier": 4,
+      "piece": "helmet",
+      "defense": 52,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_4_chestplate": {
+      "set": "mago",
+      "tier": 4,
+      "piece": "chestplate",
+      "defense": 140,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_4_leggings": {
+      "set": "mago",
+      "tier": 4,
+      "piece": "leggings",
+      "defense": 105,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_4_boots": {
+      "set": "mago",
+      "tier": 4,
+      "piece": "boots",
+      "defense": 52,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_5_helmet": {
+      "set": "mago",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 60,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_5_chestplate": {
+      "set": "mago",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 160,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_5_leggings": {
+      "set": "mago",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 120,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_5_boots": {
+      "set": "mago",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 60,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_6_helmet": {
+      "set": "mago",
+      "tier": 6,
+      "piece": "helmet",
+      "defense": 78,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_6_chestplate": {
+      "set": "mago",
+      "tier": 6,
+      "piece": "chestplate",
+      "defense": 208,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_6_leggings": {
+      "set": "mago",
+      "tier": 6,
+      "piece": "leggings",
+      "defense": 156,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_6_boots": {
+      "set": "mago",
+      "tier": 6,
+      "piece": "boots",
+      "defense": 78,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_7_helmet": {
+      "set": "mago",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 96,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_7_chestplate": {
+      "set": "mago",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 256,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_7_leggings": {
+      "set": "mago",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 192,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_7_boots": {
+      "set": "mago",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 96,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_8_helmet": {
+      "set": "mago",
+      "tier": 8,
+      "piece": "helmet",
+      "defense": 120,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_8_chestplate": {
+      "set": "mago",
+      "tier": 8,
+      "piece": "chestplate",
+      "defense": 320,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_8_leggings": {
+      "set": "mago",
+      "tier": 8,
+      "piece": "leggings",
+      "defense": 240,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_8_boots": {
+      "set": "mago",
+      "tier": 8,
+      "piece": "boots",
+      "defense": 120,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_9_helmet": {
+      "set": "mago",
+      "tier": 9,
+      "piece": "helmet",
+      "defense": 150,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_9_chestplate": {
+      "set": "mago",
+      "tier": 9,
+      "piece": "chestplate",
+      "defense": 400,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_9_leggings": {
+      "set": "mago",
+      "tier": 9,
+      "piece": "leggings",
+      "defense": 300,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_9_boots": {
+      "set": "mago",
+      "tier": 9,
+      "piece": "boots",
+      "defense": 150,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "mago_10_helmet": {
+      "set": "mago",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 180,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "mago_10_chestplate": {
+      "set": "mago",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 480,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "mago_10_leggings": {
+      "set": "mago",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 360,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "mago_10_boots": {
+      "set": "mago",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 180,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_1_helmet": {
+      "set": "arquero",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 8,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_1_chestplate": {
+      "set": "arquero",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 20,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_1_leggings": {
+      "set": "arquero",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 15,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_1_boots": {
+      "set": "arquero",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 8,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_2_helmet": {
+      "set": "arquero",
+      "tier": 2,
+      "piece": "helmet",
+      "defense": 15,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_2_chestplate": {
+      "set": "arquero",
+      "tier": 2,
+      "piece": "chestplate",
+      "defense": 40,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_2_leggings": {
+      "set": "arquero",
+      "tier": 2,
+      "piece": "leggings",
+      "defense": 30,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_2_boots": {
+      "set": "arquero",
+      "tier": 2,
+      "piece": "boots",
+      "defense": 15,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_3_helmet": {
+      "set": "arquero",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 35,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_3_chestplate": {
+      "set": "arquero",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 85,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_3_leggings": {
+      "set": "arquero",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 65,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_3_boots": {
+      "set": "arquero",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 35,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_4_helmet": {
+      "set": "arquero",
+      "tier": 4,
+      "piece": "helmet",
+      "defense": 58,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_4_chestplate": {
+      "set": "arquero",
+      "tier": 4,
+      "piece": "chestplate",
+      "defense": 145,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_4_leggings": {
+      "set": "arquero",
+      "tier": 4,
+      "piece": "leggings",
+      "defense": 110,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_4_boots": {
+      "set": "arquero",
+      "tier": 4,
+      "piece": "boots",
+      "defense": 58,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_5_helmet": {
+      "set": "arquero",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 85,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_5_chestplate": {
+      "set": "arquero",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 210,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_5_leggings": {
+      "set": "arquero",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 160,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_5_boots": {
+      "set": "arquero",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 85,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_6_helmet": {
+      "set": "arquero",
+      "tier": 6,
+      "piece": "helmet",
+      "defense": 108,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_6_chestplate": {
+      "set": "arquero",
+      "tier": 6,
+      "piece": "chestplate",
+      "defense": 270,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_6_leggings": {
+      "set": "arquero",
+      "tier": 6,
+      "piece": "leggings",
+      "defense": 205,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_6_boots": {
+      "set": "arquero",
+      "tier": 6,
+      "piece": "boots",
+      "defense": 108,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_7_helmet": {
+      "set": "arquero",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 130,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_7_chestplate": {
+      "set": "arquero",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 330,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_7_leggings": {
+      "set": "arquero",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 250,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_7_boots": {
+      "set": "arquero",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 130,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_8_helmet": {
+      "set": "arquero",
+      "tier": 8,
+      "piece": "helmet",
+      "defense": 165,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_8_chestplate": {
+      "set": "arquero",
+      "tier": 8,
+      "piece": "chestplate",
+      "defense": 415,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_8_leggings": {
+      "set": "arquero",
+      "tier": 8,
+      "piece": "leggings",
+      "defense": 315,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_8_boots": {
+      "set": "arquero",
+      "tier": 8,
+      "piece": "boots",
+      "defense": 165,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_9_helmet": {
+      "set": "arquero",
+      "tier": 9,
+      "piece": "helmet",
+      "defense": 202,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_9_chestplate": {
+      "set": "arquero",
+      "tier": 9,
+      "piece": "chestplate",
+      "defense": 515,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_9_leggings": {
+      "set": "arquero",
+      "tier": 9,
+      "piece": "leggings",
+      "defense": 390,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_9_boots": {
+      "set": "arquero",
+      "tier": 9,
+      "piece": "boots",
+      "defense": 202,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "arquero_10_helmet": {
+      "set": "arquero",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 240,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_helmet",
+      "slot": "head"
+    },
+    "arquero_10_chestplate": {
+      "set": "arquero",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 615,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_chestplate",
+      "slot": "chest"
+    },
+    "arquero_10_leggings": {
+      "set": "arquero",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 465,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_leggings",
+      "slot": "legs"
+    },
+    "arquero_10_boots": {
+      "set": "arquero",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 240,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:leather_boots",
+      "slot": "feet"
+    },
+    "carnivora_helmet": {
+      "set": "carnivora",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 32,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_helmet",
+      "slot": "head"
+    },
+    "carnivora_chestplate": {
+      "set": "carnivora",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 84,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_chestplate",
+      "slot": "chest"
+    },
+    "carnivora_leggings": {
+      "set": "carnivora",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 63,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_leggings",
+      "slot": "legs"
+    },
+    "carnivora_boots": {
+      "set": "carnivora",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 32,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_boots",
+      "slot": "feet"
+    },
+    "agua_helmet": {
+      "set": "agua",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 30,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_helmet",
+      "slot": "head"
+    },
+    "agua_chestplate": {
+      "set": "agua",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 80,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_chestplate",
+      "slot": "chest"
+    },
+    "agua_leggings": {
+      "set": "agua",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 60,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_leggings",
+      "slot": "legs"
+    },
+    "agua_boots": {
+      "set": "agua",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 30,
+      "health": 225.0,
+      "special": true,
+      "base": "minecraft:diamond_boots",
+      "slot": "feet"
+    },
+    "minero_helmet": {
+      "set": "minero",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 8,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "minero_chestplate": {
+      "set": "minero",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 20,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "minero_leggings": {
+      "set": "minero",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 15,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "minero_boots": {
+      "set": "minero",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 8,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "talador_helmet": {
+      "set": "talador",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 8,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "talador_chestplate": {
+      "set": "talador",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 20,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "talador_leggings": {
+      "set": "talador",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 15,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "talador_boots": {
+      "set": "talador",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 8,
+      "health": 50.0,
+      "special": true,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "segador_1_helmet": {
+      "set": "segador",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 8,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "segador_1_chestplate": {
+      "set": "segador",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 20,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "segador_1_leggings": {
+      "set": "segador",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 15,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "segador_1_boots": {
+      "set": "segador",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 8,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "segador_3_helmet": {
+      "set": "segador",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 30,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "segador_3_chestplate": {
+      "set": "segador",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 80,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "segador_3_leggings": {
+      "set": "segador",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 60,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "segador_3_boots": {
+      "set": "segador",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 30,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "segador_5_helmet": {
+      "set": "segador",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 75,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "segador_5_chestplate": {
+      "set": "segador",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 200,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "segador_5_leggings": {
+      "set": "segador",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 150,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "segador_5_boots": {
+      "set": "segador",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 75,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "segador_7_helmet": {
+      "set": "segador",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 120,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "segador_7_chestplate": {
+      "set": "segador",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 320,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "segador_7_leggings": {
+      "set": "segador",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 240,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "segador_7_boots": {
+      "set": "segador",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 120,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "segador_10_helmet": {
+      "set": "segador",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 225,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "segador_10_chestplate": {
+      "set": "segador",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 600,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "segador_10_leggings": {
+      "set": "segador",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 450,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "segador_10_boots": {
+      "set": "segador",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 225,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_1_helmet": {
+      "set": "invocador",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_1_chestplate": {
+      "set": "invocador",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 18,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_1_leggings": {
+      "set": "invocador",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 14,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_1_boots": {
+      "set": "invocador",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_3_helmet": {
+      "set": "invocador",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_3_chestplate": {
+      "set": "invocador",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 72,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_3_leggings": {
+      "set": "invocador",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 54,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_3_boots": {
+      "set": "invocador",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_5_helmet": {
+      "set": "invocador",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 68,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_5_chestplate": {
+      "set": "invocador",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 180,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_5_leggings": {
+      "set": "invocador",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 135,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_5_boots": {
+      "set": "invocador",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 68,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_7_helmet": {
+      "set": "invocador",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 108,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_7_chestplate": {
+      "set": "invocador",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 288,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_7_leggings": {
+      "set": "invocador",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 216,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_7_boots": {
+      "set": "invocador",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 108,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_9_helmet": {
+      "set": "invocador",
+      "tier": 9,
+      "piece": "helmet",
+      "defense": 169,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_9_chestplate": {
+      "set": "invocador",
+      "tier": 9,
+      "piece": "chestplate",
+      "defense": 450,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_9_leggings": {
+      "set": "invocador",
+      "tier": 9,
+      "piece": "leggings",
+      "defense": 338,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_9_boots": {
+      "set": "invocador",
+      "tier": 9,
+      "piece": "boots",
+      "defense": 169,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "invocador_10_helmet": {
+      "set": "invocador",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 202,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "invocador_10_chestplate": {
+      "set": "invocador",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 540,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "invocador_10_leggings": {
+      "set": "invocador",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 405,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "invocador_10_boots": {
+      "set": "invocador",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 202,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_1_helmet": {
+      "set": "asesino",
+      "tier": 1,
+      "piece": "helmet",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_1_chestplate": {
+      "set": "asesino",
+      "tier": 1,
+      "piece": "chestplate",
+      "defense": 18,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_1_leggings": {
+      "set": "asesino",
+      "tier": 1,
+      "piece": "leggings",
+      "defense": 14,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_1_boots": {
+      "set": "asesino",
+      "tier": 1,
+      "piece": "boots",
+      "defense": 7,
+      "health": 50.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_2_helmet": {
+      "set": "asesino",
+      "tier": 2,
+      "piece": "helmet",
+      "defense": 14,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_2_chestplate": {
+      "set": "asesino",
+      "tier": 2,
+      "piece": "chestplate",
+      "defense": 36,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_2_leggings": {
+      "set": "asesino",
+      "tier": 2,
+      "piece": "leggings",
+      "defense": 27,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_2_boots": {
+      "set": "asesino",
+      "tier": 2,
+      "piece": "boots",
+      "defense": 14,
+      "health": 112.5,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_3_helmet": {
+      "set": "asesino",
+      "tier": 3,
+      "piece": "helmet",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_3_chestplate": {
+      "set": "asesino",
+      "tier": 3,
+      "piece": "chestplate",
+      "defense": 72,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_3_leggings": {
+      "set": "asesino",
+      "tier": 3,
+      "piece": "leggings",
+      "defense": 54,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_3_boots": {
+      "set": "asesino",
+      "tier": 3,
+      "piece": "boots",
+      "defense": 27,
+      "health": 225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_4_helmet": {
+      "set": "asesino",
+      "tier": 4,
+      "piece": "helmet",
+      "defense": 47,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_4_chestplate": {
+      "set": "asesino",
+      "tier": 4,
+      "piece": "chestplate",
+      "defense": 126,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_4_leggings": {
+      "set": "asesino",
+      "tier": 4,
+      "piece": "leggings",
+      "defense": 94,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_4_boots": {
+      "set": "asesino",
+      "tier": 4,
+      "piece": "boots",
+      "defense": 47,
+      "health": 725.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_5_helmet": {
+      "set": "asesino",
+      "tier": 5,
+      "piece": "helmet",
+      "defense": 68,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_5_chestplate": {
+      "set": "asesino",
+      "tier": 5,
+      "piece": "chestplate",
+      "defense": 180,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_5_leggings": {
+      "set": "asesino",
+      "tier": 5,
+      "piece": "leggings",
+      "defense": 135,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_5_boots": {
+      "set": "asesino",
+      "tier": 5,
+      "piece": "boots",
+      "defense": 68,
+      "health": 1975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_6_helmet": {
+      "set": "asesino",
+      "tier": 6,
+      "piece": "helmet",
+      "defense": 88,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_6_chestplate": {
+      "set": "asesino",
+      "tier": 6,
+      "piece": "chestplate",
+      "defense": 234,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_6_leggings": {
+      "set": "asesino",
+      "tier": 6,
+      "piece": "leggings",
+      "defense": 176,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_6_boots": {
+      "set": "asesino",
+      "tier": 6,
+      "piece": "boots",
+      "defense": 88,
+      "health": 3725.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_7_helmet": {
+      "set": "asesino",
+      "tier": 7,
+      "piece": "helmet",
+      "defense": 108,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_7_chestplate": {
+      "set": "asesino",
+      "tier": 7,
+      "piece": "chestplate",
+      "defense": 288,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_7_leggings": {
+      "set": "asesino",
+      "tier": 7,
+      "piece": "leggings",
+      "defense": 216,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_7_boots": {
+      "set": "asesino",
+      "tier": 7,
+      "piece": "boots",
+      "defense": 108,
+      "health": 6225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_8_helmet": {
+      "set": "asesino",
+      "tier": 8,
+      "piece": "helmet",
+      "defense": 135,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_8_chestplate": {
+      "set": "asesino",
+      "tier": 8,
+      "piece": "chestplate",
+      "defense": 360,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_8_leggings": {
+      "set": "asesino",
+      "tier": 8,
+      "piece": "leggings",
+      "defense": 270,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_8_boots": {
+      "set": "asesino",
+      "tier": 8,
+      "piece": "boots",
+      "defense": 135,
+      "health": 9975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_9_helmet": {
+      "set": "asesino",
+      "tier": 9,
+      "piece": "helmet",
+      "defense": 169,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_9_chestplate": {
+      "set": "asesino",
+      "tier": 9,
+      "piece": "chestplate",
+      "defense": 450,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_9_leggings": {
+      "set": "asesino",
+      "tier": 9,
+      "piece": "leggings",
+      "defense": 338,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_9_boots": {
+      "set": "asesino",
+      "tier": 9,
+      "piece": "boots",
+      "defense": 169,
+      "health": 16225.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    },
+    "asesino_10_helmet": {
+      "set": "asesino",
+      "tier": 10,
+      "piece": "helmet",
+      "defense": 202,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_helmet",
+      "slot": "head"
+    },
+    "asesino_10_chestplate": {
+      "set": "asesino",
+      "tier": 10,
+      "piece": "chestplate",
+      "defense": 540,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_chestplate",
+      "slot": "chest"
+    },
+    "asesino_10_leggings": {
+      "set": "asesino",
+      "tier": 10,
+      "piece": "leggings",
+      "defense": 405,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_leggings",
+      "slot": "legs"
+    },
+    "asesino_10_boots": {
+      "set": "asesino",
+      "tier": 10,
+      "piece": "boots",
+      "defense": 202,
+      "health": 24975.0,
+      "special": false,
+      "base": "minecraft:iron_boots",
+      "slot": "feet"
+    }
+  },
+  "ascensions": {
+    "berserker_1_helmet": {
+      "target": "berserker_2_helmet",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_fundida",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "esencia_nether",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_1_chestplate": {
+      "target": "berserker_2_chestplate",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_fundida",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "esencia_nether",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_1_leggings": {
+      "target": "berserker_2_leggings",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_fundida",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "esencia_nether",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_1_boots": {
+      "target": "berserker_2_boots",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_fundida",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "esencia_nether",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_2_helmet": {
+      "target": "berserker_3_helmet",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_2_chestplate": {
+      "target": "berserker_3_chestplate",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_2_leggings": {
+      "target": "berserker_3_leggings",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_2_boots": {
+      "target": "berserker_3_boots",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "shadowsteel",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_3_helmet": {
+      "target": "berserker_4_helmet",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_3_chestplate": {
+      "target": "berserker_4_chestplate",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_3_leggings": {
+      "target": "berserker_4_leggings",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_3_boots": {
+      "target": "berserker_4_boots",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_4_helmet": {
+      "target": "berserker_5_helmet",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_4_chestplate": {
+      "target": "berserker_5_chestplate",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_4_leggings": {
+      "target": "berserker_5_leggings",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_4_boots": {
+      "target": "berserker_5_boots",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "netherita_reforzada",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_umbria_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_5_helmet": {
+      "target": "berserker_6_helmet",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_5_chestplate": {
+      "target": "berserker_6_chestplate",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_5_leggings": {
+      "target": "berserker_6_leggings",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_5_boots": {
+      "target": "berserker_6_boots",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_6_helmet": {
+      "target": "berserker_7_helmet",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_6_chestplate": {
+      "target": "berserker_7_chestplate",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_6_leggings": {
+      "target": "berserker_7_leggings",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_6_boots": {
+      "target": "berserker_7_boots",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_7_helmet": {
+      "target": "berserker_8_helmet",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_7_chestplate": {
+      "target": "berserker_8_chestplate",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_7_leggings": {
+      "target": "berserker_8_leggings",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_7_boots": {
+      "target": "berserker_8_boots",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_8_helmet": {
+      "target": "berserker_9_helmet",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_8_chestplate": {
+      "target": "berserker_9_chestplate",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_8_leggings": {
+      "target": "berserker_9_leggings",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_8_boots": {
+      "target": "berserker_9_boots",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 1
+        }
+      ]
+    },
+    "berserker_9_helmet": {
+      "target": "berserker_10_helmet",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 2
+        }
+      ]
+    },
+    "berserker_9_chestplate": {
+      "target": "berserker_10_chestplate",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 2
+        }
+      ]
+    },
+    "berserker_9_leggings": {
+      "target": "berserker_10_leggings",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 2
+        }
+      ]
+    },
+    "berserker_9_boots": {
+      "target": "berserker_10_boots",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_furia_pura",
+          "count": 2
+        }
+      ]
+    },
+    "mago_1_helmet": {
+      "target": "mago_2_helmet",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "mago_1_chestplate": {
+      "target": "mago_2_chestplate",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "mago_1_leggings": {
+      "target": "mago_2_leggings",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "mago_1_boots": {
+      "target": "mago_2_boots",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "mago_2_helmet": {
+      "target": "mago_3_helmet",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        }
+      ]
+    },
+    "mago_2_chestplate": {
+      "target": "mago_3_chestplate",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        }
+      ]
+    },
+    "mago_2_leggings": {
+      "target": "mago_3_leggings",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        }
+      ]
+    },
+    "mago_2_boots": {
+      "target": "mago_3_boots",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        }
+      ]
+    },
+    "mago_3_helmet": {
+      "target": "mago_4_helmet",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "corazon_shulker",
+          "count": 1
+        }
+      ]
+    },
+    "mago_3_chestplate": {
+      "target": "mago_4_chestplate",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "corazon_shulker",
+          "count": 1
+        }
+      ]
+    },
+    "mago_3_leggings": {
+      "target": "mago_4_leggings",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "corazon_shulker",
+          "count": 1
+        }
+      ]
+    },
+    "mago_3_boots": {
+      "target": "mago_4_boots",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "corazon_shulker",
+          "count": 1
+        }
+      ]
+    },
+    "mago_4_helmet": {
+      "target": "mago_5_helmet",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_4_chestplate": {
+      "target": "mago_5_chestplate",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_4_leggings": {
+      "target": "mago_5_leggings",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_4_boots": {
+      "target": "mago_5_boots",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_5_helmet": {
+      "target": "mago_6_helmet",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_5_chestplate": {
+      "target": "mago_6_chestplate",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_5_leggings": {
+      "target": "mago_6_leggings",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_5_boots": {
+      "target": "mago_6_boots",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_6_helmet": {
+      "target": "mago_7_helmet",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_6_chestplate": {
+      "target": "mago_7_chestplate",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_6_leggings": {
+      "target": "mago_7_leggings",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_6_boots": {
+      "target": "mago_7_boots",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_7_helmet": {
+      "target": "mago_8_helmet",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_7_chestplate": {
+      "target": "mago_8_chestplate",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_7_leggings": {
+      "target": "mago_8_leggings",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_7_boots": {
+      "target": "mago_8_boots",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_8_helmet": {
+      "target": "mago_9_helmet",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_8_chestplate": {
+      "target": "mago_9_chestplate",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_8_leggings": {
+      "target": "mago_9_leggings",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_8_boots": {
+      "target": "mago_9_boots",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "mago_9_helmet": {
+      "target": "mago_10_helmet",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "mago_9_chestplate": {
+      "target": "mago_10_chestplate",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "mago_9_leggings": {
+      "target": "mago_10_leggings",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "mago_9_boots": {
+      "target": "mago_10_boots",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_1_helmet": {
+      "target": "arquero_2_helmet",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_1_chestplate": {
+      "target": "arquero_2_chestplate",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_1_leggings": {
+      "target": "arquero_2_leggings",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_1_boots": {
+      "target": "arquero_2_boots",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_2_helmet": {
+      "target": "arquero_3_helmet",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_2_chestplate": {
+      "target": "arquero_3_chestplate",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_2_leggings": {
+      "target": "arquero_3_leggings",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_2_boots": {
+      "target": "arquero_3_boots",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_3_helmet": {
+      "target": "arquero_4_helmet",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_3_chestplate": {
+      "target": "arquero_4_chestplate",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_3_leggings": {
+      "target": "arquero_4_leggings",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_3_boots": {
+      "target": "arquero_4_boots",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_4_helmet": {
+      "target": "arquero_5_helmet",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_4_chestplate": {
+      "target": "arquero_5_chestplate",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_4_leggings": {
+      "target": "arquero_5_leggings",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_4_boots": {
+      "target": "arquero_5_boots",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_5_helmet": {
+      "target": "arquero_6_helmet",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_5_chestplate": {
+      "target": "arquero_6_chestplate",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_5_leggings": {
+      "target": "arquero_6_leggings",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_5_boots": {
+      "target": "arquero_6_boots",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_6_helmet": {
+      "target": "arquero_7_helmet",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_6_chestplate": {
+      "target": "arquero_7_chestplate",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_6_leggings": {
+      "target": "arquero_7_leggings",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_6_boots": {
+      "target": "arquero_7_boots",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "arquero_7_helmet": {
+      "target": "arquero_8_helmet",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_7_chestplate": {
+      "target": "arquero_8_chestplate",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_7_leggings": {
+      "target": "arquero_8_leggings",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_7_boots": {
+      "target": "arquero_8_boots",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_8_helmet": {
+      "target": "arquero_9_helmet",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_8_chestplate": {
+      "target": "arquero_9_chestplate",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_8_leggings": {
+      "target": "arquero_9_leggings",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_8_boots": {
+      "target": "arquero_9_boots",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_9_helmet": {
+      "target": "arquero_10_helmet",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_9_chestplate": {
+      "target": "arquero_10_chestplate",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_9_leggings": {
+      "target": "arquero_10_leggings",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "arquero_9_boots": {
+      "target": "arquero_10_boots",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "invocador_9_helmet": {
+      "target": "invocador_10_helmet",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "invocador_9_chestplate": {
+      "target": "invocador_10_chestplate",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "invocador_9_leggings": {
+      "target": "invocador_10_leggings",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "invocador_9_boots": {
+      "target": "invocador_10_boots",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_1_helmet": {
+      "target": "asesino_2_helmet",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_1_chestplate": {
+      "target": "asesino_2_chestplate",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_1_leggings": {
+      "target": "asesino_2_leggings",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_1_boots": {
+      "target": "asesino_2_boots",
+      "tier": 2,
+      "price": 2500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_2_helmet": {
+      "target": "asesino_3_helmet",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_2_chestplate": {
+      "target": "asesino_3_chestplate",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_2_leggings": {
+      "target": "asesino_3_leggings",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_2_boots": {
+      "target": "asesino_3_boots",
+      "tier": 3,
+      "price": 7500,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "madera_estelar",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "cristal_refinado",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_3_helmet": {
+      "target": "asesino_4_helmet",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_3_chestplate": {
+      "target": "asesino_4_chestplate",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_3_leggings": {
+      "target": "asesino_4_leggings",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_3_boots": {
+      "target": "asesino_4_boots",
+      "tier": 4,
+      "price": 20000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_4_helmet": {
+      "target": "asesino_5_helmet",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_4_chestplate": {
+      "target": "asesino_5_chestplate",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_4_leggings": {
+      "target": "asesino_5_leggings",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_4_boots": {
+      "target": "asesino_5_boots",
+      "tier": 5,
+      "price": 50000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_astral",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "gema_luminica_perfecta",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_5_helmet": {
+      "target": "asesino_6_helmet",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_5_chestplate": {
+      "target": "asesino_6_chestplate",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_5_leggings": {
+      "target": "asesino_6_leggings",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_5_boots": {
+      "target": "asesino_6_boots",
+      "tier": 6,
+      "price": 125000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "fragmento_ocaso",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_6_helmet": {
+      "target": "asesino_7_helmet",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_6_chestplate": {
+      "target": "asesino_7_chestplate",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_6_leggings": {
+      "target": "asesino_7_leggings",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_6_boots": {
+      "target": "asesino_7_boots",
+      "tier": 7,
+      "price": 300000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 1
+        }
+      ]
+    },
+    "asesino_7_helmet": {
+      "target": "asesino_8_helmet",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_7_chestplate": {
+      "target": "asesino_8_chestplate",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_7_leggings": {
+      "target": "asesino_8_leggings",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_7_boots": {
+      "target": "asesino_8_boots",
+      "tier": 8,
+      "price": 750000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esquirla_eclipse",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_8_helmet": {
+      "target": "asesino_9_helmet",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_8_chestplate": {
+      "target": "asesino_9_chestplate",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_8_leggings": {
+      "target": "asesino_9_leggings",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_8_boots": {
+      "target": "asesino_9_boots",
+      "tier": 9,
+      "price": 1800000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_supernova",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_9_helmet": {
+      "target": "asesino_10_helmet",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_9_chestplate": {
+      "target": "asesino_10_chestplate",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_9_leggings": {
+      "target": "asesino_10_leggings",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    },
+    "asesino_9_boots": {
+      "target": "asesino_10_boots",
+      "tier": 10,
+      "price": 4500000,
+      "ingredients": [
+        {
+          "kind": "c",
+          "id": "corazon_fin",
+          "count": 2
+        },
+        {
+          "kind": "c",
+          "id": "esencia_vacio",
+          "count": 1
+        },
+        {
+          "kind": "c",
+          "id": "nucleo_eolico",
+          "count": 2
+        }
+      ]
+    }
+  },
+  "damage": {
+    "1": 100,
+    "2": 500,
+    "3": 2500,
+    "4": 12500,
+    "5": 62500,
+    "6": 312500,
+    "7": 1562500,
+    "8": 7812500,
+    "9": 39062500,
+    "10": 195312500
+  },
+  "health": {
+    "1": 50.0,
+    "2": 112.5,
+    "3": 225.0,
+    "4": 725.0,
+    "5": 1975.0,
+    "6": 3725.0,
+    "7": 6225.0,
+    "8": 9975.0,
+    "9": 16225.0,
+    "10": 24975.0
+  },
+  "defense": {
+    "1": {
+      "helmet": 7,
+      "chestplate": 18,
+      "leggings": 14,
+      "boots": 7
+    },
+    "2": {
+      "helmet": 14,
+      "chestplate": 36,
+      "leggings": 27,
+      "boots": 14
+    },
+    "3": {
+      "helmet": 27,
+      "chestplate": 72,
+      "leggings": 54,
+      "boots": 27
+    },
+    "4": {
+      "helmet": 47,
+      "chestplate": 126,
+      "leggings": 94,
+      "boots": 47
+    },
+    "5": {
+      "helmet": 68,
+      "chestplate": 180,
+      "leggings": 135,
+      "boots": 68
+    },
+    "6": {
+      "helmet": 88,
+      "chestplate": 234,
+      "leggings": 176,
+      "boots": 88
+    },
+    "7": {
+      "helmet": 108,
+      "chestplate": 288,
+      "leggings": 216,
+      "boots": 108
+    },
+    "8": {
+      "helmet": 135,
+      "chestplate": 360,
+      "leggings": 270,
+      "boots": 135
+    },
+    "9": {
+      "helmet": 169,
+      "chestplate": 450,
+      "leggings": 338,
+      "boots": 169
+    },
+    "10": {
+      "helmet": 202,
+      "chestplate": 540,
+      "leggings": 405,
+      "boots": 202
+    }
+  },
+  "spell_cost": {
+    "1": 30,
+    "2": 50,
+    "3": 90,
+    "4": 150,
+    "5": 200,
+    "6": 250,
+    "7": 300,
+    "8": 360,
+    "9": 430,
+    "10": 500
+  },
+  "excluded_worlds": [
+    "arena",
+    "arenas_tft",
+    "parkour_spiral",
+    "parkour_spiral2",
+    "parkour_paradise3",
+    "colorescape",
+    "magmarun",
+    "battleship",
+    "dropper_facil",
+    "dropper_h4rs"
+  ]
+}

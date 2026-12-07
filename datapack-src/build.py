@@ -700,8 +700,9 @@ for _iid, _it in ITEMS.items():
     _vers[_iid] = {"v": _v, "h": _h}
     _c["minecraft:custom_data"] = _cd.replace(_cur, _vtag(_v).format(_iid))
 _vers = {k: v for k, v in _vers.items() if k in ITEMS}
-with open(_VER_FILE, "w", encoding="utf-8") as _f:
-    json.dump(dict(sorted(_vers.items())), _f, indent=1)
+if __name__ == '__main__':
+    with open(_VER_FILE, "w", encoding="utf-8") as _f:
+        json.dump(dict(sorted(_vers.items())), _f, indent=1)
 ITEM_VERSIONS = {_iid: (_vers[_iid]["v"] if _iid in _vers else ITEM_VERSION) for _iid in ITEMS}
 _ASTRAL = "minecraft:custom_data~{astral:{}}"
 _UNO = "minecraft:max_stack_size=1"
@@ -3350,7 +3351,7 @@ generate_quests(files, ITEMS)
 from ambiente import generate as generate_ambience
 generate_ambience(files)
 from services import generate as generate_services
-generate_services(files, ITEMS)
+generate_services(files, ITEMS, write_output=__name__ == '__main__')
 from gameplay import apply as apply_gameplay
 apply_gameplay(files, ITEMS, ITEM_VERSIONS, OLD_PREDS)
 from ficha import modifier as ficha_modifier, render as render_ficha
@@ -3442,15 +3443,16 @@ localize_lag_worlds(files, ['data/astral/function/loop/t20.mcfunction'], 'own')
 from own_performance import optimize as optimize_own_performance
 optimize_own_performance(files)
 
-if os.path.isdir(OUT):
-    shutil.rmtree(OUT)
-for path, content in files.items():
-    full = os.path.join(OUT, path)
-    os.makedirs(os.path.dirname(full), exist_ok=True)
-    with open(full, "w", encoding="utf-8", newline="\n") as f:
-        f.write(content)
-zpath = OUT + ".zip"
-with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-    for path, content in sorted(files.items()):
-        z.writestr(path, content)
-print(f"{len(ITEMS)} items, {len(RECIPES)} recetas, {len(files)} archivos -> {zpath}")
+if __name__ == '__main__':
+    if os.path.isdir(OUT):
+        shutil.rmtree(OUT)
+    for path, content in files.items():
+        full = os.path.join(OUT, path)
+        os.makedirs(os.path.dirname(full), exist_ok=True)
+        with open(full, "w", encoding="utf-8", newline="\n") as f:
+            f.write(content)
+    zpath = OUT + ".zip"
+    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+        for path, content in sorted(files.items()):
+            z.writestr(path, content)
+    print(f"{len(ITEMS)} items, {len(RECIPES)} recetas, {len(files)} archivos -> {zpath}")

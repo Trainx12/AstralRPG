@@ -1,3 +1,13 @@
+# E1 — sets y ascender (07/12/2026, oculto, sin desplegar)
+
+`datapack-src/sets_armadura.py --jdk <bin Java25>` genera AstralSets, el complemento
+final de Defensa/ascenso y accesos privados sobre las interfaces ilustradas existentes.
+Tabla completa y costos: [SETS_ARMADURA.md](SETS_ARMADURA.md).
+Entrega exacta y pruebas pendientes en sala: [e1-armaduras](../build/deploy/e1-armaduras.md).
+Mantener ambos interruptores privados; no requiere pack, R2 ni reemplazar mundos.
+Al cambiar Defensa/Forja en el generador base, regenerar este complemento **al final**.
+Importar `build` obtiene el registro sin escribir sus salidas ni versiones.
+
 # Vacio Estelar (7f) y ajustes del 23/11/2026
 
 - Vacio Estelar: fuente `datapack-src/vacio.py`, plugin `runtime/AstralVacio.java` (`/vacio entrar|vender|estado`; admin
