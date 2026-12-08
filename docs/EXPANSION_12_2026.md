@@ -291,3 +291,21 @@ con SHA-1 obligatorio; pendiente R2, servidor, consola remota y prueba visual.
 Panel E8 reutilizado: panel propio pendiente de Antigravity. Fuentes, límites y
 arte pendiente: [ARMADURAS_NUEVAS.md](ARMADURAS_NUEVAS.md).
 Entrega: [e13-armaduras-nuevas](../build/deploy/e13-armaduras-nuevas.md).
+
+## Estado E14 (08/12/2026)
+
+Conectados Eco del Primer Guardián y Tentáculo Errante, seis iconos de Clanes y
+panel propio Armaduras especiales (astral:e13) de la tercera vuelta de Antigravity.
+Se reutiliza todo el arte sin dibujar/modelar. BetterModel compilado para los
+17 modelos de E4/E5/E10, incluidos Maestra, Coloso, Lobo y Ahogado retocados.
+E7 muestra los siete nombres aprobados, conserva IDs/UUID y migra sólo nombres
+antiguos originales; respeta nombres personalizados. Todo privado por defecto.
+Menús y versiones compatibles acumulados, todos los deltas y candidato FINAL
+privado sobre la base del respaldo 2/12 (vigencia remota sin confirmar). El
+combinador corrige rutas de atlas E2/E3 conservando los PNG byte a byte.
+Pruebas Paper E4/E5/E9/E10/E13/E7 y comprobaciones de combinación en sus reportes.
+Lista única: [expansion-entrega-final](../build/deploy/expansion-entrega-final.md).
+No desplegado, sin R2 ni Discord; pendientes confirmación de base/hosting, formatos
+TAB/nonchat actuales, ubicaciones, consola remota y revisión visual del dueño.
+E11/E12 son las tandas del puente E4/E5, sin otros plugins. Se conservan los
+pendientes de diseño anteriores del Atlas/puzzles E10 y clip de trepar E4.

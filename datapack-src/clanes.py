@@ -42,7 +42,7 @@ def economy_hook(body):
 
 def existing_art():
     with zipfile.ZipFile(ROOT/'build/AstralRPG-Textures.zip') as z:
-        ids=['clan_estandarte','clan_cofre','clan_banco']
+        ids=['clan_estandarte','clan_cofre','clan_banco','clan_misiones','clan_nivel','clan_ranking','clan_anterior','clan_siguiente','clan_cerrar']
         delta={n:z.read(n) for n in z.namelist() if '/clanes_' in n or any(n.endswith('/'+i+ext) for i in ids for ext in ('.json','.png'))}
         providers=[]
         for p in json.loads(z.read('assets/minecraft/font/default.json'))['providers']:
@@ -154,9 +154,8 @@ propios: si se continúa allí, esta instalación queda bloqueada por el hosting
 ## Arte faltante para Antigravity
 
 No se dibujó arte. Se usan `clan_estandarte`, `clan_cofre`, `clan_banco` y el panel E9.
-Misiones, nivel y navegación usan provisionalmente `clan_estandarte` en slots
-27/29..31/40/45/48/50/53. Faltan iconos específicos `clan_misiones`, `clan_nivel`,
-`clan_ranking`, `clan_anterior`, `clan_siguiente`, `clan_cerrar` si el dueño quiere diferenciarlos.
+E14 conecta los seis iconos específicos `clan_misiones`, `clan_nivel`, `clan_ranking`,
+`clan_anterior`, `clan_siguiente`, `clan_cerrar` de Antigravity (slots 27/29..31/40/45/48/50/53).
 
 ## Verificaciones locales
 

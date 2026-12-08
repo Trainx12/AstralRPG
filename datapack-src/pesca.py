@@ -33,8 +33,8 @@ def config():
     for id,row in rods.items():items[id]['lore']=[f"§7Velocidad de Pesca: +{row['speed']}%",f"§7Criatura marina: +{row['chance']*100:g}%",f"§7Requiere tier {row['tier']}"]
     names=['Calamar Abisal','Anguila Eléctrica','Cangrejo Acorazado','Serpiente Marina','Medusa Tormenta','Ahogado Ancestral','Tiburón Astral','Salamandra de Magma','Gólem de Magma Marino','Leviatán Astral']
     drops=['tinta_abisal','bateria_anguila','caparazon_cangrejo','escama_serpiente','aguijon_medusa','coral_ahogado','diente_tiburon','escama_salamandra','nucleo_magma_marino','perla_leviatan']
-    creatures={r['id']:dict(name=names[i],drop=drops[i],model=r['id'],base='MAGMA_CUBE' if i in (7,8) else 'DROWNED',health=20 if i==9 else 4 if i in (6,8) else 1,damage=2 if i==9 else 1.2 if i in (6,8) else .8,rarity='Legendaria' if i==9 else 'Rara' if i in (6,8) else 'Normal') for i,r in enumerate(marine['criaturas_marinas'])}
-    creatures['astral_tentaculo_errante']=dict(name='Tentáculo Errante',drop='tentaculo_abisal',model=None,base='DROWNED',health=1,damage=.8,rarity='Normal')
+    creatures={r['id']:dict(name=names[i],drop=drops[i],model=r['id'],base='MAGMA_CUBE' if i in (7,8) else 'DROWNED',health=20 if i==9 else 4 if i in (6,8) else 1,damage=2 if i==9 else 1.2 if i in (6,8) else .8,rarity='Legendaria' if i==9 else 'Rara' if i in (6,8) else 'Normal') for i,r in enumerate(marine['criaturas_marinas'][:10])}
+    creatures['astral_tentaculo_errante']=dict(name='Tentáculo Errante',drop='tentaculo_abisal',model='astral_tentaculo_errante',base='DROWNED',health=1,damage=.8,rarity='Normal')
     normal=['astral_'+s for s in ('calamar_abisal','anguila_electrica','cangrejo_acorazado','serpiente_marina','medusa_tormenta','ahogado_ancestral','tentaculo_errante')]
     # Pesos explícitos: raros 1/20 cada uno dentro del encuentro, no 1/3000 condicional para Leviatán.
     tables=dict(survival=normal[:3]*10+normal[4:5]*10+normal[-1:]*10+['astral_tiburon_astral'],oceano=normal*10+['astral_tiburon_astral']*4+['astral_golem_magma_marino']*4,lava=['astral_salamandra_magma']*19+['astral_golem_magma_marino'])

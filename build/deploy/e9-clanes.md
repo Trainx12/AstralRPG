@@ -7,12 +7,12 @@ propios: si se continúa allí, esta instalación queda bloqueada por el hosting
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/clanes/astral_economia.sk` | `plugins/Skript/scripts/astral_economia.sk` | `a18c63125b815163ed318a16057b4bc53d63796d0bd5666be9063fef31042ddd` |
-| `build/clanes/AstralClanes.jar` | `plugins/AstralClanes.jar` | `cafb390e89117e66ca08e83d9ff1e37f432fd56bc777e529275bfcb6ccc11739` |
-| `build/clanes/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `cb56103d545b54e0a387db3e2f739907a279d944069d4e43d722fe6e97726fd6` |
+| `build/clanes/AstralClanes.jar` | `plugins/AstralClanes.jar` | `e0858fdba4ae79ea58466c8af5bc2b49f849e6fb310aae78aaec57a2f84e7f41` |
+| `build/clanes/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
 | `build/clanes/AstralEstadisticas.jar` | `plugins/AstralEstadisticas.jar` | `999ec959418cbb28e652b870f6e42c3019bc5fe30366764e34d67aebdf5de986` |
 | `build/clanes/config.yml` | `plugins/AstralClanes/config.yml (sólo primera instalación)` | `465d9707f128c6ef3f40c0197b3ae5831f1a1e3edf10fe7764d8853af377a7d4` |
 | `build/clanes/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `6b15c65b94b77f2971e7b71023f95af2dcc0c041469e5a7b1a92f647f2a0e02c` |
-| `build/clanes/pack-delta.zip` | `SOLO combinar sobre FINAL verificado; no instalar solo` | `692996081a90125bb6f4bc365000b0f3cfdea9d735a578a68a65d6e7349e0ee0` |
+| `build/clanes/pack-delta.zip` | `SOLO combinar sobre FINAL verificado; no instalar solo` | `fdd7e49dc3f3a0a708038b83bf6d80fc1e69934b9f937dafbd49d68649eb8792` |
 | `build/clanes/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `0a61c480afa27fe64ffda89c89593246e444544794c41478ddd4b4965555eb42` |
 
 ## Instalación por Claude
@@ -56,9 +56,8 @@ propios: si se continúa allí, esta instalación queda bloqueada por el hosting
 ## Arte faltante para Antigravity
 
 No se dibujó arte. Se usan `clan_estandarte`, `clan_cofre`, `clan_banco` y el panel E9.
-Misiones, nivel y navegación usan provisionalmente `clan_estandarte` en slots
-27/29..31/40/45/48/50/53. Faltan iconos específicos `clan_misiones`, `clan_nivel`,
-`clan_ranking`, `clan_anterior`, `clan_siguiente`, `clan_cerrar` si el dueño quiere diferenciarlos.
+E14 conecta los seis iconos específicos `clan_misiones`, `clan_nivel`, `clan_ranking`,
+`clan_anterior`, `clan_siguiente`, `clan_cerrar` de Antigravity (slots 27/29..31/40/45/48/50/53).
 
 ## Verificaciones locales
 

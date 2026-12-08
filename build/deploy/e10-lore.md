@@ -7,18 +7,21 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `21717804dd4bd2a9afa6d06caa6e3bc1c7bfd2018999ddf07840e194c9a41054` |
+| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `12b994dbb54b944ba3084db5df54c35ccb9c17dd7868167143cccd09937b127d` |
 | `build/lore/config.yml` | `plugins/AstralLore/config.yml (sólo primera instalación)` | `d50cb4f89303ce85e923e1fc131104b92744ccb46c3682e6417d01f3e6fecd31` |
 | `build/lore/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `ec725c4e6ce3a4ace01b4958696350615e941254bd05531a3c4d3ef09bd984dd` |
+| `build/lore/lore-skills.yml` | `plugins/MythicMobs/Skills/lore-skills.yml` | `bdd795c7aa0d25c8da6d5bfff1e94aaf81e1e1a0564e4f22275a4a10b701dd8c` |
 | `build/lore/misiones.yml` | `plugins/DeluxeMenus/gui_menus/misiones.yml` | `13ee27fa17d9b2d859efae386f3a8260a14b65272439bb2d6af703294bf2bea6` |
-| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `e5c6351e15cdd4da209fdfeacec7d771f475d8b2370aae45d5b24ae9922dc869` |
+| `build/lore/model-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `845618ea137bdfed8795680793ea221b473661f9f6b738e045cc4afbe7610572` |
+| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `af5d4a76daadccb7d8f6652838d5954c700bfce221d5f81fda813ea5cf52ce4e` |
 | `build/lore/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `1aac70f9ecc3207d594ab8d8de6d3f86cfbc1c34e5f082929c8eaf8dc3d8d058` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem` | `plugins/WorldEdit/schematics/observatorio.schem` | `e49a5a6e7c585679be432f7778c41c46b9855e4f422bdcfef783ac539138ad6a` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem` | `plugins/WorldEdit/schematics/cripta.schem` | `62e635c331946fcef4a9a9fd9d45667c521128eb0399ebb3df28644e82ab3a80` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem` | `plugins/WorldEdit/schematics/pozo_mareas.schem` | `75d8fbad710792592cd57d6e867c2a967b9b53e25ed5802aadd69ab10107c84b` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.schem` | `plugins/WorldEdit/schematics/santuario_brasas.schem` | `77b7678cba20d2aea8a4af51e984ab9cc3b60631e0c6387a963a28eb0b7073ef` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.schem` | `plugins/WorldEdit/schematics/jardin_eco.schem` | `1d69bd69bec0dcb74f73222776b4be4301318e668824467e6e1a20f5f5552169` |
-| `datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem` | `plugins/WorldEdit/schematics/umbral_vacio.schem` | `bae2651326c00d9b6c81eca8b9bfbfff6b2eaad926f22aae45ef2f69ceb604ec` |
+| `build/models/astral_eco_primer_guardian.bbmodel` | `plugins/BetterModel/models/astral_eco_primer_guardian.bbmodel` | `d4c2c21b1dd8eebf10fa65047dbb790de14e4236d9a0f32e331733f39d6a3a3b` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem` | `plugins/WorldEdit/schematics/observatorio.schem` | `3d22415fcad3c0a476ee58e08c5ddea0c0e8fbed62fdd0473bf5a5ba3ad63241` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem` | `plugins/WorldEdit/schematics/cripta.schem` | `68b24758bf3aca7bb0cb0203c6af0220a8ccbfcf422fefb8ee49a54a60f155d7` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem` | `plugins/WorldEdit/schematics/pozo_mareas.schem` | `fbb80a4ff241f440ce61eda59f60a131d28c2ea60fbdaeda777dd495dff59c55` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.schem` | `plugins/WorldEdit/schematics/santuario_brasas.schem` | `66235952b135aff30a8eb1125a748b29930e7270cdf27858b5964e41b17e2fa0` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.schem` | `plugins/WorldEdit/schematics/jardin_eco.schem` | `20c73ff0753ba87f650e0905ef8dcb39bf91eaa385089f5a429b8ece4f65749c` |
+| `datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem` | `plugins/WorldEdit/schematics/umbral_vacio.schem` | `7c6e8cdb27de9c1939005440fcdb75c4c34568252d8ad5989d367b7f62b17349` |
 
 ## Instalación por Claude
 
@@ -70,8 +73,8 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 ## Arte faltante para Antigravity
 
 Se reutilizan las seis construcciones, panel libro_cronista y cuatro items E10.
-No se dibujó ni modeló. Falta `astral_eco_primer_guardian` (BetterModel, pelea de memoria):
-placeholder mínimo zombie vanilla, sin nuevo modelo/textura. Navegación/Atlas/hitos usan
+E14 conecta `astral_eco_primer_guardian` de Antigravity sobre zombie silencioso,
+con `lore-skills.yml` y animación `eco_astral`. Navegación/Atlas/hitos usan
 libro_cronista/pagina_cronista como placeholders en slots 5..8/41..43/45/46/49/53.
 Los acertijos muestran estado por chat/sonido por jugador: no rotan bloques compartidos
 ni prenden fuego/agua global. Animación individual de pedestales/canales/brasas/cristales
@@ -83,6 +86,6 @@ Sin acceso ni cambios al servidor. Ubicar 40 páginas, seis ruinas, dos NPC y ar
 base FINAL instalada y SHA-1 sin verificar, R2, consola remota, cliente y OK del dueño.
 El Océano regenera cada 72 h: no dejar marcadores allí sin plantilla persistente de E5/Océano;
 elegir Fosa u otra estructura estable para sus páginas. No copiar mundos ni Worlds > Upload.
-Verificado localmente: 72 controles de runtime, 15 de entrega y siete accesos de
+Verificado localmente en E14: 76 controles de runtime, 15 de entrega y siete accesos de
 generadores correctos. Dos clientes, E7 real, reinicios y bloqueo sin borrar datos
 corruptos. No certifica cliente visual, timeout de tres minutos ni consola remota.

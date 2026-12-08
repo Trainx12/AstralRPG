@@ -172,6 +172,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         if(p.getGameMode()!=GameMode.SURVIVAL||!bosses.isEmpty()){message(p,"La memoria necesita un viajero en supervivencia y una sala libre.");return;}
         int t=Math.min(10,Math.max(1,score(p,"astral.wt",1)));
         Zombie z=arena.getWorld().spawn(arena.clone().add(.5,1,.5),Zombie.class,b->{b.setPersistent(false);b.setRemoveWhenFarAway(true);b.setShouldBurnInDay(false);b.customName(Component.text("Eco del primer Guardián"));b.setCustomNameVisible(true);b.getEquipment().clear();});
+        z.setSilent(true);
         z.getPersistentDataContainer().set(bossKey(),PersistentDataType.STRING,p.getUniqueId().toString());
         z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).setBaseValue(getConfig().getDouble("health."+t));
         // Misma clave y operación que AstralProgression: no duplica el renacimiento.
@@ -182,7 +183,15 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         z.setHealth(z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue());
         z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).setBaseValue(getConfig().getDouble("damage."+t));z.setTarget(p);bosses.put(p.getUniqueId(),z.getUniqueId());
         for(Player other:Bukkit.getOnlinePlayers())if(!other.getUniqueId().equals(p.getUniqueId()))other.hideEntity(this,z);
+        io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(z,"e10_eco_modelo");
+        kr.toxicity.model.api.BetterModel.registry(z.getUniqueId()).ifPresent(registry->{
+            for(var tracker:registry.trackers())tracker.spawnCondition(viewer->viewer.uuid().equals(p.getUniqueId()));
+        });
         UUID duelId=z.getUniqueId();Bukkit.getScheduler().runTaskLater(this,()->{if(duelId.equals(bosses.get(p.getUniqueId())))clearBoss(p.getUniqueId());},20*180);
+        Bukkit.getScheduler().runTaskTimer(this,task->{
+            if(!duelId.equals(bosses.get(p.getUniqueId()))||z.isDead()){task.cancel();return;}
+            io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(z,"e10_eco_memoria");
+        },100,160);
         message(p,"El eco despierta. Tenés tres minutos. Salir o morir lo desvanece.");
     }
     void clearBoss(UUID owner){UUID u=bosses.remove(owner);if(u!=null){Entity e=Bukkit.getEntity(u);if(e!=null)e.remove();}}

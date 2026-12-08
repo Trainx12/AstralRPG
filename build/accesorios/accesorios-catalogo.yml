@@ -394,31 +394,31 @@ damage:
   10: 195312500
 weapons:
   aguijon_colmena:
-    name: Aguijón de la Colmena
+    name: Colmillo de la Colmena
     material: DIAMOND_SWORD
     source: caza:colmena
     ability: 'Picadura: veneno 3 s'
     factor: 1.05
   colmillo_eclipse:
-    name: Colmillo Eclipse
+    name: Garra del Eclipse
     material: DIAMOND_AXE
     source: caza:eclipse
     ability: 'Cacería: cura 2% de vida al acertar'
     factor: 1.15
   martillo_brasas:
-    name: Martillo de las Brasas
+    name: Brasa Eterna
     material: DIAMOND_AXE
     source: caza:brasas
     ability: 'Ascua: golpe x1,5 y fuego 3 s'
     factor: 1.2
   daga_vacio:
-    name: Daga del Vacío
+    name: Fragmento del Vacío
     material: DIAMOND_SWORD
     source: caza:vacio
     ability: 'Corte vacío: golpe x1,8 a distancia'
     factor: 0.9
   arpon_abisal:
-    name: Arpón Abisal
+    name: Arpón Astral
     material: TRIDENT
     source: pesca:criaturas
     ability: 'Ancla: golpe y lentitud 3 s'

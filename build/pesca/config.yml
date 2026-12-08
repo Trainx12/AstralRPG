@@ -288,7 +288,7 @@ creatures:
   astral_tentaculo_errante:
     name: Tentáculo Errante
     drop: tentaculo_abisal
-    model: null
+    model: astral_tentaculo_errante
     base: DROWNED
     health: 1
     damage: 0.8

@@ -34,6 +34,7 @@ public final class E4Probe implements CommandExecutor {
  void result(String mark){host.getLogger().info("E4 "+mark+" checks="+checks+" failures=0");}
  public boolean onCommand(CommandSender sender,Command c,String label,String[] args){try{
   Player p=Bukkit.getPlayerExact("ByTrainx"),o=Bukkit.getPlayerExact("Otro");check(p!=null&&o!=null,"dos clientes reales");p.setOp(true);o.setOp(true);
+  if(args[0].equals("wait")){Bukkit.getScheduler().runTaskLater(host,()->result("WAIT "+args[1]),60);return true;}
   if(args[0].equals("blocked")){check(!m.healthy&&!m.enabled(p),"datos corruptos bloquean sin borrar");check(!m.accept(p,"colmena",1),"corrupción impide pagar");result("BLOCKED");return true;}
   if(args[0].equals("restart")){
    check(m.healthy&&!m.publico&&m.enabled(p)&&!m.enabled(o),"privacidad persiste");
@@ -44,7 +45,7 @@ public final class E4Probe implements CommandExecutor {
    check(!m.ready(p,"fenix",300000),"recarga Fénix persiste");m.open(p,5);check(p.getOpenInventory().getTopInventory().getSize()==54,"menú tras reinicio");p.closeInventory();result("RESTART");return true;
   }
   if(args[0].equals("delayed")){
-   var h=m.hunts.get(p.getUniqueId());check(h!=null&&h.shield==3,"escudo se activa después del aviso");
+   var h=m.hunts.get(p.getUniqueId());host.getLogger().info("E14 shield="+(h==null?-1:h.shield)+" kind="+(h==null?"null":h.kind)+" boss="+(h==null?"null":m.boss(h))+" eligible="+m.eligible(p)+" loc="+p.getLocation());check(h!=null&&h.shield==3,"escudo se activa después del aviso");
    m.cancel(p);check(m.accept(p,"vacio",1),"contrato real para clones");h=m.hunts.get(p.getUniqueId());h.kills=m.goal(h);m.summon(p,h);var v=m.boss(h);v.setAI(false);h.step=1;m.ability(h,p,v);result("DELAYED");return true;
   }
   if(args[0].equals("clones")){
@@ -126,6 +127,7 @@ def run(a):
     for path in ('cazas/AstralCazas.jar','cazas/AstralSets.jar','cazas/AstralColecciones.jar','accesorios/AstralAccesorios.jar','runtime/AstralParty.jar'):shutil.copyfile(ROOT/'build'/path,plugins/Path(path).name)
     mm=plugins/'MythicMobs';(mm/'Mobs').mkdir(parents=True);(mm/'Skills').mkdir();shutil.copyfile(ROOT/'build/cazas/cazas.yml',mm/'Mobs/cazas.yml');shutil.copyfile(ROOT/'build/cazas/cazas-skills.yml',mm/'Skills/cazas-skills.yml')
     models=plugins/'BetterModel/models';models.mkdir(parents=True)
+    (models.parent/'config.yml').write_text('pack:\n  use-obfuscation: false\nnamespace: bettermodel\npack-type: zip\nversion-check: false\nmetrics: false\n',encoding='utf8')
     for id in ['astral_rey_colmena','astral_lobo_eclipse','astral_senor_brasas','astral_coloso_vacio','astral_npc_maestra_gremio']:shutil.copyfile(ROOT/f'build/models/{id}.bbmodel',models/(id+'.bbmodel'))
     shutil.copyfile(ROOT/'.local/baston-requisito-probe/paper/plugins/placeholderapi.jar',plugins/'placeholderapi.jar')
     aura=plugins/'AuraSkills';aura.mkdir()
@@ -164,8 +166,8 @@ def run(a):
                 until('Otro joined the game',60);until('ByTrainx joined the game',60);time.sleep(3)
                 cmd('e4probe '+phase);until('E4 '+marker,60)
                 if phase=='seed':
-                    time.sleep(2);cmd('e4probe delayed');until('E4 DELAYED',60)
-                    time.sleep(2);cmd('e4probe clones');until('E4 CLONES',60)
+                    cmd('e4probe wait shield');until('E4 WAIT shield',60);cmd('e4probe delayed');until('E4 DELAYED',60)
+                    cmd('e4probe wait clones');until('E4 WAIT clones',60);cmd('e4probe clones');until('E4 CLONES',60)
                 t=content()
                 assert not re.search('Could not pass event.*AstralCazas|Error occurred while enabling AstralCazas|Task .*AstralCazas.*generated an exception',t)
                 total+=len(re.findall(r'\[E4Probe\] PASS ',t));print(phase,'aprobada',flush=True)

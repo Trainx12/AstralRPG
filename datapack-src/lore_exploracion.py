@@ -72,16 +72,22 @@ def write_zip(path, files):
 def build(jdk, server):
     OUT.mkdir(parents=True,exist_ok=True)
     work=Path(tempfile.mkdtemp(prefix='e10-build-',dir=ROOT/'.local'));classes=work/'classes';classes.mkdir()
-    deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar')]
+    deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar'),server/'plugins/mythicmobs.jar',server/'plugins/bettermodel.jar']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),
         str(ROOT/'datapack-src/runtime/AstralLore.java')],check=True)
     cfg=yaml.safe_dump(config(),allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralLore*.class')}
-    files['plugin.yml']="name: AstralLore\nversion: 1.0.0\nmain: astral.AstralLore\napi-version: '26.1.2'\nsoftdepend: [AstralAccesorios]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralLore\nversion: 1.0.0\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [AstralAccesorios, BetterModel]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
     files['config.yml']=cfg;write_zip(OUT/'AstralLore.jar',files)
     (OUT/'config.yml').write_text(cfg,encoding='utf8')
-    write_zip(OUT/'pack-delta.zip',existing_art())
+    files=existing_art()
+    if (OUT/'model-delta.zip').exists():
+        with zipfile.ZipFile(OUT/'model-delta.zip') as z:files.update({n:z.read(n) for n in z.namelist()})
+    write_zip(OUT/'pack-delta.zip',files)
+    skills={'e10_eco_modelo':{'Skills':['model{m=astral_eco_primer_guardian;s=1.0} @self']},
+            'e10_eco_memoria':{'Skills':['state{s=eco_astral} @self']}}
+    (OUT/'lore-skills.yml').write_text(yaml.safe_dump(skills,sort_keys=False),encoding='utf8')
     # Los menús parten de HEAD, nunca del build sucio de otra tarea.
     for name in ('principal','guia_astral'):
         src='build/clanes/'+name+'.yml'
@@ -96,8 +102,10 @@ def delivery():
     rows=[]
     for p in sorted(OUT.iterdir()):
         if p.suffix not in ('.jar','.yml','.zip'):continue
-        dest='plugins/'+p.name if p.suffix=='.jar' else 'plugins/AstralLore/config.yml (sólo primera instalación)' if p.name=='config.yml' else 'DELTA, combinar sobre FINAL verificado' if p.suffix=='.zip' else 'plugins/DeluxeMenus/gui_menus/'+p.name
+        dest='plugins/'+p.name if p.suffix=='.jar' else 'plugins/AstralLore/config.yml (sólo primera instalación)' if p.name=='config.yml' else 'DELTA, combinar sobre FINAL verificado' if p.suffix=='.zip' else 'plugins/MythicMobs/Skills/lore-skills.yml' if p.name=='lore-skills.yml' else 'plugins/DeluxeMenus/gui_menus/'+p.name
         rows.append(f'| `build/lore/{p.name}` | `{dest}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |')
+    p=ROOT/'build/models/astral_eco_primer_guardian.bbmodel'
+    rows.append(f'| `{p.relative_to(ROOT).as_posix()}` | `plugins/BetterModel/models/{p.name}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |')
     for id in config()['ruins']:
         p=ROOT/f'datapack-src/pack-source/arte_sistemas/ruinas/{id}.schem'
         rows.append(f'| `{p.relative_to(ROOT).as_posix()}` | `plugins/WorldEdit/schematics/{id}.schem` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |')
@@ -162,8 +170,8 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 ## Arte faltante para Antigravity
 
 Se reutilizan las seis construcciones, panel libro_cronista y cuatro items E10.
-No se dibujó ni modeló. Falta `astral_eco_primer_guardian` (BetterModel, pelea de memoria):
-placeholder mínimo zombie vanilla, sin nuevo modelo/textura. Navegación/Atlas/hitos usan
+E14 conecta `astral_eco_primer_guardian` de Antigravity sobre zombie silencioso,
+con `lore-skills.yml` y animación `eco_astral`. Navegación/Atlas/hitos usan
 libro_cronista/pagina_cronista como placeholders en slots 5..8/41..43/45/46/49/53.
 Los acertijos muestran estado por chat/sonido por jugador: no rotan bloques compartidos
 ni prenden fuego/agua global. Animación individual de pedestales/canales/brasas/cristales
@@ -175,7 +183,7 @@ Sin acceso ni cambios al servidor. Ubicar 40 páginas, seis ruinas, dos NPC y ar
 base FINAL instalada y SHA-1 sin verificar, R2, consola remota, cliente y OK del dueño.
 El Océano regenera cada 72 h: no dejar marcadores allí sin plantilla persistente de E5/Océano;
 elegir Fosa u otra estructura estable para sus páginas. No copiar mundos ni Worlds > Upload.
-Verificado localmente: 72 controles de runtime, 15 de entrega y siete accesos de
+Verificado localmente en E14: 76 controles de runtime, 15 de entrega y siete accesos de
 generadores correctos. Dos clientes, E7 real, reinicios y bloqueo sin borrar datos
 corruptos. No certifica cliente visual, timeout de tres minutos ni consola remota.
 '''

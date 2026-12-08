@@ -1,0 +1,70 @@
+{
+  "cazas": {
+    "runtime_checks": 130,
+    "output_checks": 13,
+    "failures": 0,
+    "sha256": "3e69a1bcd0406b72d11e543b73c57ccc64e8d970c5ad79c964ea431a449dade5"
+  },
+  "pesca": {
+    "runtime_checks": 147,
+    "output_checks": 12,
+    "failures": 0,
+    "sha256": "6aca6626de1faa4ae22f5549446138fc70eadd50189329bd198dae4c7a0b53b0"
+  },
+  "clanes": {
+    "runtime_checks": 85,
+    "output_checks": 12,
+    "skript_checks": 1,
+    "failures": 0,
+    "artifact_copy_verified": true,
+    "sha256": {
+      "AstralClanes.jar": "e0858fdba4ae79ea58466c8af5bc2b49f849e6fb310aae78aaec57a2f84e7f41",
+      "AstralColecciones.jar": "a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d",
+      "AstralEstadisticas.jar": "999ec959418cbb28e652b870f6e42c3019bc5fe30366764e34d67aebdf5de986"
+    }
+  },
+  "lore": {
+    "runtime_checks": 76,
+    "output_checks": 15,
+    "failures": 0,
+    "artifact_copy_verified": true,
+    "sha256": "12b994dbb54b944ba3084db5df54c35ccb9c17dd7868167143cccd09937b127d"
+  },
+  "armaduras-nuevas": {
+    "runtime_checks": 149,
+    "output_checks": 9,
+    "failures": 0,
+    "sha256": {
+      "AstralArmadurasNuevas.jar": "131144d91c73852f763fffaec70982088bd2b03c8f7dc3fb3aeaafa39b2987f8",
+      "AstralColecciones.jar": "a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d",
+      "AstralLore.jar": "12b994dbb54b944ba3084db5df54c35ccb9c17dd7868167143cccd09937b127d",
+      "AstralRaros.jar": "8d6dc5cd527f53daf88c4682156b533e3ace13a7de1547d9c7bf9dbb84dda59a",
+      "AstralSets.jar": "a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62",
+      "config.yml": "bca912bd3e63d3cae4c956ec4a5bceb22702b9b7290c30e2ecca9c9aecf217c7",
+      "guia_astral.yml": "9b2d77d1292501c8c11f83a3ba2cfa636acae0d6cb29e6223c1ff0b212b4fc9e",
+      "pack-delta.zip": "7427e43bf6da59d8ace1ad8eda59901d4fb781732c8733a721c0fa172fdba888",
+      "principal.yml": "37e5d9246f2adaacde655e8876b67d0d28459a7e1c4ef81210f75de0edf7e8a0"
+    }
+  },
+  "accesorios": {
+    "paper": "26.1.2",
+    "java": 25,
+    "runtime_checks": 144,
+    "output_checks": 12,
+    "skript_checks": 1,
+    "failures": 0,
+    "reconnect": true,
+    "restart": true,
+    "death": true,
+    "economy": "Vault simulado",
+    "limits": [
+      "Sin cliente visual ni servidor remoto",
+      "Subasta real pendiente",
+      "Integración conjunta E4/E5/E10 cubierta en sus ensayos separados"
+    ],
+    "sha256": {
+      "AstralAccesorios.jar": "33a47874c17a1858aedea641aeb7fb33f357404009a89b308bd1af4bf47c592e",
+      "AstralRaros.jar": "bff4fbcd4bac6eaffa1b0df65303287cc345cfe2f93d44e0f38a991c8493973b"
+    }
+  }
+}

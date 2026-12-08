@@ -44,9 +44,9 @@ cinco JAR y genera configuración, delta y variantes de menús desde las salidas
 E5 publicadas. No incluye los cambios ajenos pendientes de menus.py/guia_cofre.py.
 `/menu` → Armaduras especiales nuevas (slot 40); Guía → Cerrar,
 **Shift + clic izquierdo**. Conserva
-los clics de pesca/E3 y accesos previos. Catálogo de cofre con panel E8 existente,
+los clics de pesca/E3 y accesos previos. Catálogo de cofre con panel propio de Antigravity,
 fuente separada `astral:e13`, piezas reales; no hay ítems pintados en el fondo.
-El tema del panel reutilizado dice Mazmorras: ver arte pendiente.
+E14 copia los seis tiles originales “Armaduras especiales” y `astral:e13`, sin cambiar el título ni los slots.
 
 El aliento conserva su recarga al quitar equipo, cambiar de mundo, reconectar y
 reiniciar. Los esqueletos reutilizan la vida canónica de las invocaciones de clase,
@@ -94,9 +94,7 @@ no usar APIs privadas ni eludir restricciones. Nunca Worlds > Upload ni mundo en
 
 ## Arte faltante para Antigravity
 
-Panel propio “Armaduras especiales”, ID de fuente `astral:e13`, para catálogo de
-54 slots. Mientras tanto se usa sin modificar el panel E8 de Antigravity. Posiciones
-actuales: cada set ocupa dos columnas y dos filas; 10–17/19–26 y 37–44/46–53.
+Panel propio “Armaduras especiales” conectado en E14, fuente `astral:e13`.
 Efectos usan partículas vanilla mínimas; esqueleto aliado vanilla existente, sin
 modelo nuevo. Los ocho sets/32 iconos E3e están completos.
 
@@ -119,5 +117,5 @@ en `build/armaduras-nuevas/pruebas.json`; logs/servidor de prueba sólo en `.loc
 No certifica render con cliente gráfico, el conjunto de plugins remoto completo,
 protecciones WorldGuard remotas ni distribución estadística de drops. El reflejo
 usa probabilidad 20% de producción: su balance aleatorio queda para la prueba del
-dueño. Revisión visual del panel reutilizado y del aspecto puesto, instalación,
+dueño. Revisión visual del panel E13 y del aspecto puesto, instalación,
 consola remota y OK del dueño pendientes. Sin despliegue, R2 ni anuncio público.

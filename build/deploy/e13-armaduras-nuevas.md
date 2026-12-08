@@ -6,12 +6,12 @@ Preparado OCULTO, sin desplegar ni R2. Paper 26.1.2 / Java 25.
 |---|---|---|
 | `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `131144d91c73852f763fffaec70982088bd2b03c8f7dc3fb3aeaafa39b2987f8` |
 | `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
-| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `435c53190d490d743322f56c569de46e95084ea74f6d8ce8701b15c9ddb104c8` |
+| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `12b994dbb54b944ba3084db5df54c35ccb9c17dd7868167143cccd09937b127d` |
 | `build/armaduras-nuevas/AstralRaros.jar` | `plugins/AstralRaros.jar` | `8d6dc5cd527f53daf88c4682156b533e3ace13a7de1547d9c7bf9dbb84dda59a` |
 | `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62` |
 | `build/armaduras-nuevas/config.yml` | `plugins/AstralArmadurasNuevas/config.yml (sólo primera instalación)` | `bca912bd3e63d3cae4c956ec4a5bceb22702b9b7290c30e2ecca9c9aecf217c7` |
 | `build/armaduras-nuevas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `9b2d77d1292501c8c11f83a3ba2cfa636acae0d6cb29e6223c1ff0b212b4fc9e` |
-| `build/armaduras-nuevas/pack-delta.zip` | `DELTA: combinar con FINAL verificado; nunca instalar solo` | `e8505914b8563ad1749c59ded07421c48be97b862a0fc3a515e3661dfd78dab2` |
+| `build/armaduras-nuevas/pack-delta.zip` | `DELTA: combinar con FINAL verificado; nunca instalar solo` | `7427e43bf6da59d8ace1ad8eda59901d4fb781732c8733a721c0fa172fdba888` |
 | `build/armaduras-nuevas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `37e5d9246f2adaacde655e8876b67d0d28459a7e1c4ef81210f75de0edf7e8a0` |
 
 Pruebas: `build/armaduras-nuevas/pruebas.json` (comparar hashes).
@@ -62,9 +62,9 @@ cinco JAR y genera configuración, delta y variantes de menús desde las salidas
 E5 publicadas. No incluye los cambios ajenos pendientes de menus.py/guia_cofre.py.
 `/menu` → Armaduras especiales nuevas (slot 40); Guía → Cerrar,
 **Shift + clic izquierdo**. Conserva
-los clics de pesca/E3 y accesos previos. Catálogo de cofre con panel E8 existente,
+los clics de pesca/E3 y accesos previos. Catálogo de cofre con panel propio de Antigravity,
 fuente separada `astral:e13`, piezas reales; no hay ítems pintados en el fondo.
-El tema del panel reutilizado dice Mazmorras: ver arte pendiente.
+E14 copia los seis tiles originales “Armaduras especiales” y `astral:e13`, sin cambiar el título ni los slots.
 
 El aliento conserva su recarga al quitar equipo, cambiar de mundo, reconectar y
 reiniciar. Los esqueletos reutilizan la vida canónica de las invocaciones de clase,
@@ -112,9 +112,7 @@ no usar APIs privadas ni eludir restricciones. Nunca Worlds > Upload ni mundo en
 
 ## Arte faltante para Antigravity
 
-Panel propio “Armaduras especiales”, ID de fuente `astral:e13`, para catálogo de
-54 slots. Mientras tanto se usa sin modificar el panel E8 de Antigravity. Posiciones
-actuales: cada set ocupa dos columnas y dos filas; 10–17/19–26 y 37–44/46–53.
+Panel propio “Armaduras especiales” conectado en E14, fuente `astral:e13`.
 Efectos usan partículas vanilla mínimas; esqueleto aliado vanilla existente, sin
 modelo nuevo. Los ocho sets/32 iconos E3e están completos.
 
@@ -137,5 +135,5 @@ en `build/armaduras-nuevas/pruebas.json`; logs/servidor de prueba sólo en `.loc
 No certifica render con cliente gráfico, el conjunto de plugins remoto completo,
 protecciones WorldGuard remotas ni distribución estadística de drops. El reflejo
 usa probabilidad 20% de producción: su balance aleatorio queda para la prueba del
-dueño. Revisión visual del panel reutilizado y del aspecto puesto, instalación,
+dueño. Revisión visual del panel E13 y del aspecto puesto, instalación,
 consola remota y OK del dueño pendientes. Sin despliegue, R2 ni anuncio público.

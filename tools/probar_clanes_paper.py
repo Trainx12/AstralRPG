@@ -134,7 +134,7 @@ def verify_outputs():
         assert v['view_requirement']['requirements']['e9']['permission']=='astral.clanes.ver'
         assert all(v['slot']!=other.get('slot') and v['slot'] not in other.get('slots',[]) for key,other in data['items'].items() if key!='e9_clanes')
         assert menu_access(menu_access(yaml.safe_dump(data)))==menu_access(yaml.safe_dump(data))
-    delta=existing_art();assert len([n for n in delta if n.endswith('.png')])==9
+    delta=existing_art();assert len([n for n in delta if n.endswith('.png')])==15
     base=ROOT/'build/AstralRPG-Textures.zip';sha=hashlib.sha1(base.read_bytes()).hexdigest()
     merged=merge(base,sha,ROOT/'build/clanes/pack-delta.zip')
     with zipfile.ZipFile(base) as z:assert all(merged[n]==z.read(n) for n in z.namelist() if n!='assets/minecraft/font/default.json')
@@ -200,6 +200,10 @@ def run(a):
                 if proc.poll() is None:cmd('stop');proc.wait(timeout=60)
                 for b in bots:b.wait(timeout=10)
                 for f in handles:f.close()
+    report=dict(runtime_checks=total,output_checks=outputs,skript_checks=1,failures=0,
+                sha256={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in (ROOT/'build/clanes').glob('*.jar')})
+    (ROOT/'build/clanes/pruebas.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(f'E9 RESULT runtime={total} outputs={outputs} skript=1 failures=0',flush=True)
 
 

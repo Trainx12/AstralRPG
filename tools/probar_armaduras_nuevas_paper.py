@@ -119,7 +119,7 @@ def run(a):
     tested=outputs();work=Path(tempfile.mkdtemp(prefix='e13-paper-',dir=ROOT/'.local'));server=work/'paper';server.mkdir();print('Paper aislado:',work,flush=True)
     for n in ('libraries','versions','cache'):shutil.copytree(a.base/n,server/n,copy_function=shutil.copyfile)
     shutil.copyfile(a.base/'paper.jar',server/'paper.jar');plugins=server/'plugins';plugins.mkdir()
-    for n in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar'):shutil.copyfile(a.base/'plugins'/n,plugins/n)
+    for n in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar','bettermodel.jar'):shutil.copyfile(a.base/'plugins'/n,plugins/n)
     for path in ('armaduras-nuevas/AstralArmadurasNuevas.jar','armaduras-nuevas/AstralSets.jar','armaduras-nuevas/AstralColecciones.jar','armaduras-nuevas/AstralRaros.jar','accesorios/AstralAccesorios.jar','armaduras-nuevas/AstralLore.jar','runtime/AstralParty.jar'):
         shutil.copyfile(ROOT/'build'/path,plugins/Path(path).name)
     shutil.copyfile(ROOT/'.local/baston-requisito-probe/paper/plugins/placeholderapi.jar',plugins/'placeholderapi.jar')

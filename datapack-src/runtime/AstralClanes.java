@@ -224,16 +224,16 @@ public final class AstralClanes extends JavaPlugin implements Listener {
         if(c!=null){
             button(v,9,"clan_banco","Banco","banco","Saldo: "+state.getLong(path(c,"bank")),"/clan banco depositar|retirar <cantidad>");
             button(v,18,"clan_estandarte","Miembros","miembros",section(c,"members").size()+"/"+capacity(c));
-            button(v,27,"clan_estandarte","Misiones semanales","misiones","Cambian el lunes a las 05:00");
+            button(v,27,"clan_misiones","Misiones semanales","misiones","Cambian el lunes a las 05:00");
             button(v,38,"clan_cofre","Cofre compartido","cofre",slots(c)+" espacios · un miembro a la vez");
-            button(v,40,"clan_estandarte","Nivel "+level(c),"nivel","Siguiente: "+(level(c)==20?"máximo":threshold(level(c)+1)+" XP"),"+"+silver(p)+"% plata · colores: /clan color");
+            button(v,40,"clan_nivel","Nivel "+level(c),"nivel","Siguiente: "+(level(c)==20?"máximo":threshold(level(c)+1)+" XP"),"+"+silver(p)+"% plata · colores: /clan color");
             button(v,42,"clan_estandarte","Chat del clan","chat","/cc <mensaje>");
             List<String> users=new ArrayList<>(section(c,"members"));for(int j=0;j<7&&page*7+j<users.size();j++){String u=users.get(page*7+j);button(v,20+j,"clan_estandarte",state.getString(path(c,"members."+u+".name")),"info",List.of("Miembro","Oficial","Líder").get(role(c,UUID.fromString(u))));}
-            int j=0;for(String k:missions(c)){int i=List.of(ACTIVITIES).indexOf(k);button(v,29+j++,"clan_estandarte",k,"misiones",state.getLong(path(c,"weeks."+week()+"."+k))+"/"+TARGETS[i],"Premio al banco: "+getConfig().getLong("mission-prize",2000));}
+            int j=0;for(String k:missions(c)){int i=List.of(ACTIVITIES).indexOf(k);button(v,29+j++,"clan_misiones",k,"misiones",state.getLong(path(c,"weeks."+week()+"."+k))+"/"+TARGETS[i],"Premio al banco: "+getConfig().getLong("mission-prize",2000));}
             button(v,11,"clan_banco","Registro de movimientos","registro","Últimos 200 movimientos");
-            if(page>0)button(v,48,"clan_estandarte","Anterior","prev");if((page+1)*7<users.size())button(v,50,"clan_estandarte","Siguiente","next");
+            if(page>0)button(v,48,"clan_anterior","Anterior","prev");if((page+1)*7<users.size())button(v,50,"clan_siguiente","Siguiente","next");
         }
-        button(v,45,"clan_estandarte","Ranking semanal","ranking");button(v,53,"clan_estandarte","Cerrar","close");p.openInventory(v.inv);
+        button(v,45,"clan_ranking","Ranking semanal","ranking");button(v,53,"clan_cerrar","Cerrar","close");p.openInventory(v.inv);
     }
     // Cofre de transferencia: click en un stack lo pasa completo, derecho pasa una unidad.
     // Cursor/hotbar/doble click/drag se cancelan. Nunca hay dos copias editables del inventario.

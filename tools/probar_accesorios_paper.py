@@ -41,6 +41,11 @@ public final class E7Probe implements org.bukkit.command.CommandExecutor {
    other.setOp(true);p.setGameMode(GameMode.SURVIVAL);p.getInventory().clear();
    check(c.enabled(p)&&r.enabled(p)&&!c.enabled(other)&&!r.enabled(other),"privado incluso OP");
    check(c.catalog.size()==42,"42 accesorios");
+   for(var entry:AstralAccesoriosWeapons.NAMES.entrySet())check(c.item(entry.getKey()).getItemMeta().displayName().equals(c.text("§d"+entry.getValue())),"nombre nuevo "+entry.getKey());
+   ItemStack oldWeapon=c.item("aguijon_colmena");var meta=oldWeapon.getItemMeta();meta.displayName(c.text("§dAguijón de la Colmena"));oldWeapon.setItemMeta(meta);var beforeMeta=oldWeapon.getItemMeta();c.weapons.rename(oldWeapon);
+   check(oldWeapon.getItemMeta().displayName().equals(c.text("§dColmillo de la Colmena"))&&beforeMeta.getPersistentDataContainer().equals(oldWeapon.getItemMeta().getPersistentDataContainer()),"migración conserva PDC y UUID");
+   meta=oldWeapon.getItemMeta();meta.displayName(c.text("Mi arma"));oldWeapon.setItemMeta(meta);c.weapons.rename(oldWeapon);check(oldWeapon.getItemMeta().displayName().equals(c.text("Mi arma")),"nombre personalizado intacto");
+
    for(String id:c.catalog.keySet()){ItemStack i=c.item(id);check(id.equals(c.identify(i))&&i.getMaxStackSize()==1&&!i.isSimilar(c.item(id)),"objeto singular "+id);}
    check(!c.claim(p,"hierro_1"),"sin colección no reclama");
    for(String id:List.of("oak","iron","amethyst","wheat","cod","vanilla_zombie"))AstralColecciones.add(p,id,100000000);
@@ -156,7 +161,7 @@ def run(a):
                     if b.poll() is None:b.terminate()
                 if proc.poll() is None:cmd('stop');proc.wait(timeout=60)
                 for f in handles:f.close()
-    report=dict(paper='26.1.2',java=25,runtime_checks=total,output_checks=outputs,skript_checks=1,failures=0,reconnect=True,restart=True,death=True,economy='Vault simulado',limits=['Sin cliente visual ni servidor remoto','Subasta real pendiente','E4/E5/E10 aún sin fuente implementada'],sha256={n:hashlib.sha256((ROOT/'build/accesorios'/n).read_bytes()).hexdigest() for n in ('AstralAccesorios.jar','AstralRaros.jar')})
+    report=dict(paper='26.1.2',java=25,runtime_checks=total,output_checks=outputs,skript_checks=1,failures=0,reconnect=True,restart=True,death=True,economy='Vault simulado',limits=['Sin cliente visual ni servidor remoto','Subasta real pendiente','Integración conjunta E4/E5/E10 cubierta en sus ensayos separados'],sha256={n:hashlib.sha256((ROOT/'build/accesorios'/n).read_bytes()).hexdigest() for n in ('AstralAccesorios.jar','AstralRaros.jar')})
     (ROOT/'build/accesorios/pruebas.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(report),flush=True)
 
 

@@ -15,7 +15,8 @@ def merge(base,sha1,delta):
     with zipfile.ZipFile(base) as z:files={n:z.read(n) for n in z.namelist()}
     if 'pack.mcmeta' not in files:raise ValueError('La base debe ser un FINAL completo')
     with zipfile.ZipFile(delta) as z:changes={n:z.read(n) for n in z.namelist()}
-    if any(not n.startswith('assets/astral/') or '..' in n.split('/') for n in changes):raise ValueError('Delta fuera de Astral')
+    models=['astral_rey_colmena', 'astral_lobo_eclipse', 'astral_senor_brasas', 'astral_coloso_vacio', 'astral_npc_maestra_gremio']
+    if any('..' in n.split('/') or not (n.startswith('assets/astral/') or n.startswith('assets/bettermodel/') and any('/'+id+'_' in n or '/'+id+'.' in n for id in models)) for n in changes):raise ValueError('Delta fuera de Astral')
     font=json.loads(files['assets/minecraft/font/default.json']);ref=dict(type='reference',id='astral:e4')
     if ref not in font['providers']:font['providers'].append(ref)
     files.update(changes);files['assets/minecraft/font/default.json']=(json.dumps(font,ensure_ascii=False,indent=2)+'\n').encode('utf8');return files

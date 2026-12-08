@@ -226,3 +226,6 @@ astral_tentaculo_errante:
   - addtag{tag=astral.marino} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
+  - model{m=astral_tentaculo_errante;s=1.0} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - state{s=death} @self ~onDeath

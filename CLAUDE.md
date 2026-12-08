@@ -110,3 +110,5 @@ Leer `docs/TERCEROS.md`. `ASTRAL_PRIVADO` (por defecto `.local/terceros/AstralRP
 `python pesca.py --jdk <bin Java25>`  # E5: AstralPesca, cañas nativas y trofeos; privado; build/deploy/e5-pesca.md; tools/probar_pesca_paper.py
 
 `python armaduras_nuevas_runtime.py --jdk <bin Java25>`  # E13: ocho sets especiales, E1/E2/E7/E10; oculto; build/deploy/e13-armaduras-nuevas.md; tools/probar_armaduras_nuevas_paper.py
+
+`python tools/preparar_expansion_final.py --base <FINAL> --sha1 <SHA1-panel> --out <.local/FINAL-nuevo.zip>`  # E14: unir todos los deltas y modelos compilados sin dibujar; `python datapack-src/expansion_entrega.py` genera build/deploy/expansion-entrega-final.md; oculto, sin desplegar.

@@ -4,8 +4,8 @@ Preparado local. Privado, sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `a051b9b4d0086185fb391ec8b8fec30ed71aab328fb676e6f52868ad3bbc6b15` |
-| build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `1ffc8f9595f75ed5d819c329d8b50871e1c121f0893232e06d7ceca7a7f8bf3c` |
+| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `33a47874c17a1858aedea641aeb7fb33f357404009a89b308bd1af4bf47c592e` |
+| build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `bff4fbcd4bac6eaffa1b0df65303287cc345cfe2f93d44e0f38a991c8493973b` |
 | build/accesorios/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `d0e67c666952bab5d761baefc0782bb4bce1c08154d97a883091b49764c02c70` |
 | build/accesorios/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `25b8a7984dcfa9436598791350258b1411810987fcb752f29121b83480631a33` |
 | build/accesorios/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `6a8b9434226c8246cd29dd95c6b2c359c8c51ac614f2174b8760307ed3e2e262` |
@@ -77,4 +77,4 @@ No anunciar Discord ni abrir al público durante el piloto.
 Revisión visual con cliente real, subasta real y conjunto remoto pendientes.
 Catálogo/balance/API: `docs/ACCESORIOS.md`. Pruebas: `build/accesorios/pruebas.json`.
 
-Verificado localmente con estos JAR: 135 controles de runtime, 12 de entrega y 1 de Skript; sin fallas. Dos clientes, muerte, reconexión y reinicio completos. Economía Vault simulada. Revisión visual, Subasta real y conjunto remoto pendientes.
+Verificado localmente con estos JAR: 144 controles de runtime, 12 de entrega y 1 de Skript; sin fallas. Dos clientes, muerte, reconexión y reinicio completos. Economía Vault simulada. Revisión visual, Subasta real y conjunto remoto pendientes.

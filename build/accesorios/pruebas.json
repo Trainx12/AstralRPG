@@ -1,7 +1,7 @@
 {
   "paper": "26.1.2",
   "java": 25,
-  "runtime_checks": 135,
+  "runtime_checks": 144,
   "output_checks": 12,
   "skript_checks": 1,
   "failures": 0,
@@ -12,10 +12,10 @@
   "limits": [
     "Sin cliente visual ni servidor remoto",
     "Subasta real pendiente",
-    "E4/E5/E10 aún sin fuente implementada"
+    "Integración conjunta E4/E5/E10 cubierta en sus ensayos separados"
   ],
   "sha256": {
-    "AstralAccesorios.jar": "a051b9b4d0086185fb391ec8b8fec30ed71aab328fb676e6f52868ad3bbc6b15",
-    "AstralRaros.jar": "1ffc8f9595f75ed5d819c329d8b50871e1c121f0893232e06d7ceca7a7f8bf3c"
+    "AstralAccesorios.jar": "33a47874c17a1858aedea641aeb7fb33f357404009a89b308bd1af4bf47c592e",
+    "AstralRaros.jar": "bff4fbcd4bac6eaffa1b0df65303287cc345cfe2f93d44e0f38a991c8493973b"
   }
 }

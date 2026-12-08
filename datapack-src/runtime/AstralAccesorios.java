@@ -55,7 +55,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
             catalog.put(id,new Accessory(id,c.getString("name"),c.getString("line"),c.getInt("stage"),c.getInt("power"),c.getString("rarity"),c.getString("source"),b));
         }
         Skript.registerExpression(Value.class,Number.class,ExpressionType.COMBINED,"astral accesorios %string% of %player%");
-        Bukkit.getPluginManager().registerEvents(this,this);weapons=new AstralAccesoriosWeapons(this);Bukkit.getPluginManager().registerEvents(weapons,this);Bukkit.getOnlinePlayers().forEach(this::load);
+        Bukkit.getPluginManager().registerEvents(this,this);weapons=new AstralAccesoriosWeapons(this);Bukkit.getPluginManager().registerEvents(weapons,this);Bukkit.getOnlinePlayers().forEach(this::load);Bukkit.getOnlinePlayers().forEach(weapons::renameInventory);
         // Aura puede terminar de cargar después del evento Join. Sin recorridas por tick.
         Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::attributes),100,100);
         Bukkit.getScheduler().runTaskLater(this,()->Bukkit.getPluginManager().registerEvents(new Listener(){

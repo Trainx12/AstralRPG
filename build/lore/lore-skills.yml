@@ -1,0 +1,6 @@
+e10_eco_modelo:
+  Skills:
+  - model{m=astral_eco_primer_guardian;s=1.0} @self
+e10_eco_memoria:
+  Skills:
+  - state{s=eco_astral} @self

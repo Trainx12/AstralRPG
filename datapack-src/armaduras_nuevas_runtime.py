@@ -65,17 +65,11 @@ def art():
     for sid in SETS:
         for piece in PIECES:
             if 'assets/astral/items/'+sid+'_'+piece+'.json' not in files:raise ValueError('Falta arte '+sid+'_'+piece)
-    # Reutilizar panel E8 de Antigravity, sin dibujar ni modificar sus píxeles.
+    # Copiar el panel dedicado E13 entregado por Antigravity, byte a byte.
     with zipfile.ZipFile(ROOT/'build/AstralRPG-Textures.zip') as z:
-        providers=json.loads(z.read('assets/minecraft/font/default.json'))['providers'];selected=[]
-        for p in providers:
-            if p['type']=='space':
-                adv={c:v for c,v in p['advances'].items() if ord(c) in (0xf700,0xf701,0xf702) or 0xf758<=ord(c)<=0xf75f}
-                if adv:selected.append(dict(type='space',advances=adv))
-            elif 'mazmorras' in p.get('file','') and any(0xf750<=ord(c)<=0xf75d for row in p.get('chars',[]) for c in row):
-                selected.append(p);resource='assets/'+p['file'].replace(':','/textures/');files[resource]=z.read(resource)
-        if sum(p['type']=='bitmap' for p in selected)!=6:raise ValueError('Falta panel ilustrado E8')
-        files['assets/astral/font/e13.json']=json.dumps(dict(providers=selected),ensure_ascii=False).encode()
+        for name in ['assets/astral/font/e13.json', *[
+            f'assets/astral/textures/font/arte_sistemas/armaduras_especiales_{i}.png' for i in range(6)]]:
+            files[name]=z.read(name)
     return files
 
 def menu_access(body):
@@ -101,7 +95,7 @@ def menu_access(body):
 def build(jdk,server):
     OUT.mkdir(parents=True,exist_ok=True);work=Path(tempfile.mkdtemp(prefix='e13-build-',dir=ROOT/'.local'));classes=work/'classes';classes.mkdir()
     deps=[p for p in (server/'libraries').rglob('*.jar') if any(k in p.name for k in ('paper-api','adventure-','guava-','annotations-','jspecify-','bungeecord-chat','examination-'))]
-    deps += [server/'plugins/mythicmobs.jar',server/'plugins/auraskills.jar',server/'plugins/Vault.jar',ROOT/'build/accesorios/AstralAccesorios.jar']
+    deps += [server/'plugins/mythicmobs.jar',server/'plugins/bettermodel.jar',server/'plugins/auraskills.jar',server/'plugins/Vault.jar',ROOT/'build/accesorios/AstralAccesorios.jar']
     # Dependencias aisladas: no modificar ni seguir enlaces del servidor de referencia.
     lib=work/'lib';lib.mkdir();local=[]
     for p in deps:

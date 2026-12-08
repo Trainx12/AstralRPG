@@ -34,11 +34,11 @@ def config():
     from escala import DANO
     from minijuegos import arena_worlds
     return dict(publico=False,arenas=list(arena_worlds()),items=items,damage=dict(DANO),weapons={
-      'aguijon_colmena':dict(name='Aguijón de la Colmena',material='DIAMOND_SWORD',source='caza:colmena',ability='Picadura: veneno 3 s',factor=1.05),
-      'colmillo_eclipse':dict(name='Colmillo Eclipse',material='DIAMOND_AXE',source='caza:eclipse',ability='Cacería: cura 2% de vida al acertar',factor=1.15),
-      'martillo_brasas':dict(name='Martillo de las Brasas',material='DIAMOND_AXE',source='caza:brasas',ability='Ascua: golpe x1,5 y fuego 3 s',factor=1.2),
-      'daga_vacio':dict(name='Daga del Vacío',material='DIAMOND_SWORD',source='caza:vacio',ability='Corte vacío: golpe x1,8 a distancia',factor=.9),
-      'arpon_abisal':dict(name='Arpón Abisal',material='TRIDENT',source='pesca:criaturas',ability='Ancla: golpe y lentitud 3 s',factor=1.1),
+      'aguijon_colmena':dict(name='Colmillo de la Colmena',material='DIAMOND_SWORD',source='caza:colmena',ability='Picadura: veneno 3 s',factor=1.05),
+      'colmillo_eclipse':dict(name='Garra del Eclipse',material='DIAMOND_AXE',source='caza:eclipse',ability='Cacería: cura 2% de vida al acertar',factor=1.15),
+      'martillo_brasas':dict(name='Brasa Eterna',material='DIAMOND_AXE',source='caza:brasas',ability='Ascua: golpe x1,5 y fuego 3 s',factor=1.2),
+      'daga_vacio':dict(name='Fragmento del Vacío',material='DIAMOND_SWORD',source='caza:vacio',ability='Corte vacío: golpe x1,8 a distancia',factor=.9),
+      'arpon_abisal':dict(name='Arpón Astral',material='TRIDENT',source='pesca:criaturas',ability='Ancla: golpe y lentitud 3 s',factor=1.1),
       'cana_batalla':dict(name='Caña de Batalla',material='CARROT_ON_A_STICK',source='pesca:trofeos',ability='Latigazo: golpe y debilidad 3 s',factor=.95)},
       expansion_cost=[0,0,2500,10000,40000,150000],collection_levels=[0,0,5,15,30,50],
       tuning={'ofensiva':dict(damage=.06,mana=.04),'defensiva':dict(defense=.08,health=.04),'equilibrada':dict(damage=.025,defense=.035,health=.025,mana=.025)},
@@ -81,8 +81,8 @@ def merge_pack(base,sha1,delta):
 
 
 def assets(cfg):
-    from accesorios_arte import generate
-    return generate(cfg,ART,ROOT/'build/previews/accesorios.png')
+    with zipfile.ZipFile(OUT/'pack-delta.zip') as z:
+        return {n:z.read(n) for n in z.namelist()}
 
 
 def build(jdk,server,base=None,sha1=None):

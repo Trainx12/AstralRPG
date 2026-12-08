@@ -107,9 +107,8 @@ de E1/E2/E7 y mantener `/pesca publico no`; abrir E5 no abre sus dependencias.
 
 ## Arte faltante para Antigravity
 
-- Criatura normal `astral_tentaculo_errante`: falta bbmodel; placeholder DROWNED sin modelo.
-  Destino `plugins/BetterModel/models/astral_tentaculo_errante.bbmodel`, registro en manifiesto
-  arte_sistemas. El manifiesto trae siete normales, dos raras y Leviatán (diez).
+- E14 conecta `astral_tentaculo_errante` de Antigravity: once modelos marinos,
+  incluidos Ahogado de vuelta 3 y Tentáculo. No queda placeholder de esta criatura.
 - No se generaron renders nuevos: revisar los previews existentes de pesca de Antigravity.
 - Calidad usa los iconos base existentes y nombre/PDC; overlays de calidad existentes quedan
   disponibles para una futura variante visual de Antigravity.

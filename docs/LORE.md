@@ -125,8 +125,10 @@ Si MythicMobs recrea el NPC con otro UUID, repetir el registro; no buscar por no
 5. **La página que sigue**: vencer el Eco, volver a seis bloques del Cronista y decidir
    guardar el original/compartir copias. Ambas decisiones quedan registradas y tienen respuesta propia.
 
-Eco del primer Guardián usa zombie vanilla como placeholder mínimo: falta BetterModel
-de Antigravity. Salud `escala.VIDA_REF[tier]`, daño `DANO_GOLPE_JEFE[tier]`; tier de
+Eco del primer Guardián usa el modelo `astral_eco_primer_guardian` de Antigravity
+sobre su entidad zombie silenciosa. Instalar `build/lore/lore-skills.yml` en
+`plugins/MythicMobs/Skills/lore-skills.yml`: aplica el modelo y anima `eco_astral`
+cada ocho segundos, sin alterar la escala ni las reglas individuales del duelo. Salud `escala.VIDA_REF[tier]`, daño `DANO_GOLPE_JEFE[tier]`; tier de
 `astral.wt`, 1..10. Renacimiento máximo a 32 bloques: vida ×(1+N), misma clave/modificador
 `astral:renac` de AstralProgression para evitar duplicarlo. El daño de renacimiento
 lo aplica AstralProgression; sin ese plugin se aplica ×(1+0,5N) en E10.

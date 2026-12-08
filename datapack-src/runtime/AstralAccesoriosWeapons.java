@@ -12,13 +12,36 @@ import dev.aurelium.auraskills.api.AuraSkillsApi;
 
 /** Las seis armas pendientes E4/E5. Su obtención la conectan esas tandas al existir. */
 final class AstralAccesoriosWeapons implements Listener {
+    static final Map<String,String> NAMES=Map.ofEntries(
+        Map.entry("aguijon_colmena","Colmillo de la Colmena"),
+        Map.entry("colmillo_eclipse","Garra del Eclipse"),
+        Map.entry("martillo_brasas","Brasa Eterna"),
+        Map.entry("daga_vacio","Fragmento del Vacío"),
+        Map.entry("arpon_abisal","Arpón Astral"),
+        Map.entry("cana_batalla","Caña de Batalla"),
+        Map.entry("brujula_astral","Brújula Astral"));
+    String name(String id){return NAMES.getOrDefault(id,id);}
+    // Sólo cambia el nombre conocido anterior. Conserva nombres personalizados, UUID y PDC.
+    void rename(ItemStack item){
+        if(item==null||!item.hasItemMeta())return;
+        var m=item.getItemMeta();String id=id(item);
+        if(id.isEmpty()&&m.getPersistentDataContainer().has(plugin.key("weapon"),PersistentDataType.BOOLEAN)
+            &&new NamespacedKey("astral","e7/brujula_astral").equals(m.getItemModel()))id="brujula_astral";
+        String old=switch(id){case "aguijon_colmena"->"Aguijón de la Colmena";case "colmillo_eclipse"->"Colmillo Eclipse";case "martillo_brasas"->"Martillo de las Brasas";case "daga_vacio"->"Daga del Vacío";case "arpon_abisal"->"Arpón Abisal";default->"";};
+        if(!old.isEmpty()&&plugin.text("§d"+old).equals(m.displayName())){m.displayName(plugin.text("§d"+name(id)));item.setItemMeta(m);}
+    }
+    void renameInventory(Player p){if(plugin.allowed(p))for(ItemStack i:p.getInventory().getContents())rename(i);}
+    @EventHandler public void joined(PlayerJoinEvent e){renameInventory(e.getPlayer());}
+    @EventHandler public void held(PlayerItemHeldEvent e){if(plugin.allowed(e.getPlayer()))rename(e.getPlayer().getInventory().getItem(e.getNewSlot()));}
+    @EventHandler public void closed(org.bukkit.event.inventory.InventoryCloseEvent e){if(e.getPlayer() instanceof Player p)renameInventory(p);}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void picked(EntityPickupItemEvent e){if(e.getEntity() instanceof Player p&&plugin.allowed(p))rename(e.getItem().getItemStack());}
     final AstralAccesorios plugin;boolean casting;
     final Map<UUID,Long> cooldown=new HashMap<>();
     final Map<UUID,Double> harpoons=new HashMap<>();
     AstralAccesoriosWeapons(AstralAccesorios p){plugin=p;}
     ItemStack item(String id){
         var c=plugin.getConfig().getConfigurationSection("weapons."+id);if(c==null)return null;
-        ItemStack i=new ItemStack(Material.valueOf(c.getString("material")));var m=i.getItemMeta();m.displayName(plugin.text("§d"+c.getString("name")));m.setItemModel(new NamespacedKey("astral","e7/"+id));m.setUnbreakable(true);
+        ItemStack i=new ItemStack(Material.valueOf(c.getString("material")));var m=i.getItemMeta();m.displayName(plugin.text("§d"+name(id)));m.setItemModel(new NamespacedKey("astral","e7/"+id));m.setUnbreakable(true);
         m.getPersistentDataContainer().set(plugin.key("special"),PersistentDataType.STRING,id);m.getPersistentDataContainer().set(plugin.key("serial"),PersistentDataType.STRING,UUID.randomUUID().toString());
         m.lore(List.of(plugin.text("§7Se adapta a tu tier · origen "+c.getString("source")),plugin.text("§eDerecho: "+c.getString("ability")),plugin.text("§720 maná · 8 s de recarga · sin PvP")));i.setItemMeta(m);return i;
     }

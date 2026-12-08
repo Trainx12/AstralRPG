@@ -96,6 +96,8 @@ def existing_art():
     for k in IDS:
         for piece in PIECES:
             if 'assets/astral/items/'+k+'_'+piece+'.json' not in files:raise ValueError('Falta armadura '+k+'_'+piece)
+    if (OUT/'model-delta.zip').exists():
+        with zipfile.ZipFile(OUT/'model-delta.zip') as z:files.update({n:z.read(n) for n in z.namelist()})
     return files
 
 

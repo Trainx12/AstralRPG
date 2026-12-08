@@ -77,7 +77,7 @@ public final class E10Probe implements CommandExecutor {
   cmd("publico si");check(m.enabled(o)&&o.hasPermission("astral.lore.ver"),"interruptor abre E10");m.collect(o,1);m.puzzle(o,"observatorio","pedestal_1");check(!m.solved(o,"observatorio")&&m.pages(o).size()==1,"segundo jugador independiente");m.open(o,0);cmd("publico no");check(!m.enabled(o)&&!(o.getOpenInventory().getTopInventory().getHolder() instanceof AstralLore.View),"cerrar piloto expulsa GUI ajena");
   m.position("arena",base);m.duel(p);check(m.bosses.isEmpty(),"creativo no inicia duelo");p.setGameMode(GameMode.SURVIVAL);
   var board=Bukkit.getScoreboardManager().getMainScoreboard();for(String id:List.of("astral.wt","astral.renac"))if(board.getObjective(id)==null)board.registerNewObjective(id,org.bukkit.scoreboard.Criteria.DUMMY,net.kyori.adventure.text.Component.text(id));board.getObjective("astral.wt").getScore(p.getName()).setScore(1);board.getObjective("astral.renac").getScore(p.getName()).setScore(2);
-  m.duel(p);check(m.bosses.size()==1,"duelo crea eco");Zombie boss=(Zombie)Bukkit.getEntity(m.bosses.get(p.getUniqueId()));boss.setAI(false);check(boss.getMaxHealth()==1500,"vida canónica T1 y renacimiento x3");m.duel(p);check(m.bosses.size()==1,"no duplica duelo activo");
+  m.duel(p);check(m.bosses.size()==1,"duelo crea eco");Zombie boss=(Zombie)Bukkit.getEntity(m.bosses.get(p.getUniqueId()));boss.setAI(false);check(boss.isSilent(),"Eco silencioso");check(kr.toxicity.model.api.BetterModel.registry(boss.getUniqueId()).map(r->!r.trackers().isEmpty()).orElse(false),"Eco tiene tracker asociado");check(io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(boss,"e10_eco_memoria"),"skill eco_astral ejecutable");check(kr.toxicity.model.api.BetterModel.model("astral_eco_primer_guardian").isPresent(),"Eco BetterModel registrado");check(boss.getMaxHealth()==1500,"vida canónica T1 y renacimiento x3");m.duel(p);check(m.bosses.size()==1,"no duplica duelo activo");
   var source=org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.PLAYER_ATTACK).withCausingEntity(o).withDirectEntity(o).build();var hit=new org.bukkit.event.entity.EntityDamageByEntityEvent(o,boss,org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK,source,1);Bukkit.getPluginManager().callEvent(hit);check(hit.isCancelled(),"tercero no roba jefe");
   boss.setKiller(p);boss.setHealth(0);check(m.quest(p)==5&&m.bosses.isEmpty(),"victoria exclusiva abre última misión");use(p,"final compartir");check(m.quest(p)==5,"final exige Cronista cercano");
   var npc=p.getWorld().spawn(base.clone().add(1,0,1),Villager.class);npc.setAI(false);m.getConfig().set("npcs.cronista",npc.getUniqueId().toString());m.saveConfig();use(p,"final compartir");check(m.quest(p)==6&&"compartir".equals(m.state.getString(m.path(p)+"ending")),"quinta misión cierra con elección");
@@ -121,8 +121,13 @@ def run(a):
     outputs=verify_outputs();work=Path(tempfile.mkdtemp(prefix='e10-paper-',dir=ROOT/'.local'));server=work/'paper';server.mkdir();print('Servidor aislado:',work,flush=True)
     for name in ('libraries','versions','cache'):shutil.copytree(a.base/name,server/name,copy_function=shutil.copyfile)
     shutil.copyfile(a.base/'paper.jar',server/'paper.jar');plugins=server/'plugins';plugins.mkdir()
-    for name in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar','EssentialsX.jar'):shutil.copyfile(a.base/'plugins'/name,plugins/name)
+    for name in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar','EssentialsX.jar','bettermodel.jar'):shutil.copyfile(a.base/'plugins'/name,plugins/name)
     for path in ('lore/AstralLore.jar','accesorios/AstralAccesorios.jar','colecciones/AstralColecciones.jar'):shutil.copyfile(ROOT/'build'/path,plugins/Path(path).name)
+    skills=plugins/'MythicMobs/Skills';skills.mkdir(parents=True)
+    shutil.copyfile(ROOT/'build/lore/lore-skills.yml',skills/'lore-skills.yml')
+    models=plugins/'BetterModel/models';models.mkdir(parents=True)
+    shutil.copyfile(ROOT/'build/models/astral_eco_primer_guardian.bbmodel',models/'astral_eco_primer_guardian.bbmodel')
+    (models.parent/'config.yml').write_text('pack:\n  use-obfuscation: false\nnamespace: bettermodel\npack-type: zip\nversion-check: false\nmetrics: false\n',encoding='utf8')
     aura=plugins/'AuraSkills';aura.mkdir()
     for p in (a.base/'plugins/AuraSkills').glob('*.yml'):shutil.copyfile(p,aura/p.name)
     src=work/'E10Probe.java';src.write_text(PROBE,encoding='utf8');driver=work/'E10Driver.java';driver.write_text(DRIVER,encoding='utf8')
@@ -167,6 +172,9 @@ def run(a):
                 for b in bots:b.wait(timeout=10)
                 for f in handles:f.close()
         if phase=='blocked':assert (plugins/'AstralLore/data.yml').read_text(encoding='utf8')=='players: [unclosed'
+    report=dict(runtime_checks=total,output_checks=outputs,failures=0,
+                sha256=hashlib.sha256((ROOT/'build/lore/AstralLore.jar').read_bytes()).hexdigest())
+    (ROOT/'build/lore/pruebas.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     print(f'E10 RESULT runtime={total} outputs={outputs} failures=0',flush=True)
 
 

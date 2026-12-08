@@ -1,0 +1,12 @@
+{
+  "runtime_checks": 85,
+  "output_checks": 12,
+  "skript_checks": 1,
+  "failures": 0,
+  "artifact_copy_verified": true,
+  "sha256": {
+    "AstralClanes.jar": "e0858fdba4ae79ea58466c8af5bc2b49f849e6fb310aae78aaec57a2f84e7f41",
+    "AstralColecciones.jar": "a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d",
+    "AstralEstadisticas.jar": "999ec959418cbb28e652b870f6e42c3019bc5fe30366764e34d67aebdf5de986"
+  }
+}
