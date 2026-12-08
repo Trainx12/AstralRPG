@@ -1,0 +1,14 @@
+secrets: {}
+puzzles: {}
+example:
+  enabled: false
+  prefab: palanca_escondida
+  origin:
+  - X
+  - Y
+  - Z
+  command: /secreto poner nave palanca_escondida
+  relative_trigger:
+  - 1
+  - 2
+  - 1

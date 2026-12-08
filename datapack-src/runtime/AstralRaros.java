@@ -28,7 +28,13 @@ public final class AstralRaros extends JavaPlugin implements Listener {
     }
     public boolean enabled(Player p){return accessories.enabled(p)&&(publico||p.getName().equalsIgnoreCase("ByTrainx")||p.getUniqueId().toString().equals("20e59728-e27a-35f1-9062-ab65fa0453b8"));}
     /** E4/E5 usan este ID exacto de tabla al terminar su encuentro. No llamar además del evento Death. */
-    public double chance(Player p,int denominator){double luck=Math.max(0,AstralAccesorios.magicLuck(p)+AstralAccesorios.externalBonus("AstralCocina",p,"luck"));return Math.min(.25,(1+luck/100)/denominator);}
+    public double chance(Player p,int denominator){double luck=Math.max(0,AstralAccesorios.magicLuck(p)+AstralAccesorios.externalBonus("AstralCocina",p,"luck"));return Math.min(.25,(1+luck/100)/denominator*mazmodsMultiplier(p));}
+    double mazmodsMultiplier(Player p){
+        var plugin=Bukkit.getPluginManager().getPlugin("AstralMazmods");
+        if(plugin==null||!plugin.isEnabled())return 1;
+        try{return ((Number)plugin.getClass().getMethod("rareMultiplier",Player.class).invoke(plugin,p)).doubleValue();}
+        catch(ReflectiveOperationException ex){return 1;}
+    }
     public boolean roll(Player p,String mob,Location where){
         if(!enabled(p)||!p.getWorld().equals(where.getWorld()))return false;boolean won=false;
         for(Drop d:tables.getOrDefault(mob,List.of()))if(java.util.concurrent.ThreadLocalRandom.current().nextDouble()<chance(p,d.denominator)){award(p,d.item,d.denominator,where);won=true;}return won;

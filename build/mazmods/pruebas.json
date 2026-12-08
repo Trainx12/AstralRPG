@@ -1,0 +1,23 @@
+{
+  "paper": "26.1.2",
+  "java": 25,
+  "runtime_checks": 82,
+  "output_checks": 12,
+  "skript_checks": 2,
+  "privacy_chat_checks": 1,
+  "failures": 0,
+  "restart": true,
+  "clients": 2,
+  "economy": "Essentials/Vault real",
+  "limits": [
+    "Sin cliente visual ni consola remota",
+    "Prefabs no aplicados en mapas reales",
+    "Prueba aislada sin MythicMobs/E7 completos",
+    "CrazyCrates/LuckPerms/Gemas y tablas de loot simulados"
+  ],
+  "sha256": {
+    "AstralMazmods.jar": "5ee7424131bb8e53df61c390013207f2359b114b0227ad4cfd4900b8ed6888a9",
+    "AstralEstadisticas.jar": "4595da2fdffac3c9267cd3905eb22458e2ede522b9f43e04254956a4740926cc",
+    "AstralRaros.jar": "8618c6d0be17b95813a6e477df09db1b4e37740cdf40a03eceaf2fa19759f7e3"
+  }
+}

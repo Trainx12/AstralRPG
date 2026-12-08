@@ -1063,7 +1063,8 @@ def menus(data=None):
         if name in out:
             from cocina import menu_access as cocina_access
             from accesorios import menu_access as accesorios_access
-            out[name] = accesorios_access(cocina_access(guide_access(out[name]), guide=True))
+            from mazmods import menu_access as mazmods_access
+            out[name] = mazmods_access(accesorios_access(cocina_access(guide_access(out[name]), guide=True)))
     return out
 
 

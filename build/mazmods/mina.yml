@@ -1,0 +1,77 @@
+secrets:
+  secreto_palanca_sala1:
+    type: palanca_escondida
+    trigger:
+    - 6
+    - -44
+    - -111
+    walls: []
+    wall: minecraft:stone
+    lever: minecraft:lever[face=wall,facing=east,powered=false]
+  secreto_pared_sala4:
+    type: pared_falsa
+    trigger:
+    - 11
+    - 25
+    - -246
+    walls:
+    - - 13
+      - 25
+      - -245
+    - - 13
+      - 26
+      - -245
+    - - 13
+      - 27
+      - -245
+    - - 13
+      - 25
+      - -246
+    - - 13
+      - 26
+      - -246
+    - - 13
+      - 27
+      - -246
+    - - 13
+      - 25
+      - -247
+    - - 13
+      - 26
+      - -247
+    - - 13
+      - 27
+      - -247
+    wall: minecraft:smooth_stone
+    lever: minecraft:lever[powered=false]
+  secreto_parkour_sala1:
+    type: cofre_parkour
+    trigger:
+    - 29
+    - -40
+    - -124
+    walls: []
+    wall: minecraft:stone
+    lever: minecraft:lever[powered=false]
+puzzles:
+  acertijo_palancas_orden_sala3:
+    type: palancas_orden
+    nodes:
+    - - 53
+      - -23
+      - -199
+    - - 55
+      - -23
+      - -199
+    - - 57
+      - -23
+      - -199
+    - - 55
+      - -23
+      - -195
+    chest:
+    - 55
+    - -24
+    - -197
+    start: []
+    red: []

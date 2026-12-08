@@ -197,3 +197,15 @@ Entrega: [e7-accesorios](../build/deploy/e7-accesorios.md).
 Verificado en Paper 26.1.2 / Java 25: 135 controles de runtime, 12 de entrega y
 uno de Skript sin fallas. Dos clientes, muerte, reconexión y reinicio completos;
 suerte E6 y disparo de Brújula en aire, maná y recarga. Economía Vault simulada.
+
+## Estado E8 (08/12/2026)
+
+Preparado AstralMazmods: pareja semanal lunes 05:00 AR, seis afijos y tres bendiciones,
+nota S+/S/A/B/C sobre AstralEstadisticas, extras al cobrar cofre y ranking persistente
+por mazmorra con premios de las tablas actuales. Infinita conserva su ritmo y queda excluida.
+Tres secretos por cada mapa local y salas reutilizables conectadas al arte de Antigravity;
+registro admin de prefabs sin inventar coordenadas en Santuario/Fosa/Nave. Reinicio por copia.
+Privado por defecto, sólo ByTrainx; `/mazmods publico si|no` sólo admin. Copias mixtas no activan E8.
+No desplegado ni anunciado. Pendientes base FINAL instalada, prefabs, cliente visual y consola remota.
+Fórmula, decisiones y límites: [MAZMODS.md](MAZMODS.md). Entrega: [e8-mazmorras](../build/deploy/e8-mazmorras.md).
+Verificado en Paper 26.1.2 / Java 25: 82 controles de runtime, 12 de entrega, dos de Skript y uno de privacidad; dos clientes y reinicio. Regresiones: 15/17, con dos diferencias previas comprobadas sin E8. Límites de integración en la entrega.

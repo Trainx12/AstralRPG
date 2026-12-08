@@ -21,8 +21,8 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'estadisticas'
-VERSION = '1.0.0'
-STAMP = (2026, 11, 26, 0, 0, 0)
+VERSION = '1.1.0'
+STAMP = (2026, 12, 8, 0, 0, 0)
 ETIQUETAS = ['ad.boss.scaled', 'cav.jefe', 'nave.jefe', 'fosa.jefe']   # igual que jefes_inmunes.py
 PROBADORES = ['ByTrainx']
 PUBLICO = False

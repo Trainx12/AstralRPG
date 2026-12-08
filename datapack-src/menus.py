@@ -447,7 +447,8 @@ def principal_menu():
                          'click_commands': ['[sound] UI_BUTTON_CLICK', '[openguimenu] configuraciones']})
     from cocina import menu_access as cocina_access
     from accesorios import menu_access as accesorios_access
-    return accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True)))
+    from mazmods import menu_access as mazmods_access
+    return mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True))))
 
 
 EFECTOS_NIVELES = [

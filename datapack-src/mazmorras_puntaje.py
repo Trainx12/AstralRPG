@@ -321,7 +321,8 @@ def script():
     from navepremios import reward_hook
     L += reward_hook().rstrip().splitlines()
     L += ['        pz_cofre({_p}, arg-2, {_n})']
-    return '\n'.join(L) + '\n' + COBRO
+    from mazmods import puntaje_hook
+    return puntaje_hook('\n'.join(L) + '\n' + COBRO)
 
 
 def generate():

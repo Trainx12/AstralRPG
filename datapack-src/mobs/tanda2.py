@@ -450,6 +450,8 @@ def generate(files):
                        'scoreboard players operation @s ad.n /= #hundred ad.n',
                        f'scoreboard players set @s ad.qm {len(base)}','scoreboard players operation @s ad.qm += @s ad.n',
                        'scoreboard players set @s ad.clock 0']
+                from mazmods import wave_hook
+                lines = wave_hook(lines)
                 if n==1 and key!='forja': lines += [f'function astral:{p}/arrival']
                 lines += [f'function astral:{p}/pop']*(2 if key=='forja' else cap)
                 # Cola nueva cargada: recien ahora el tick puede soltar la espera.

@@ -1,0 +1,40 @@
+{
+  "destinations": {
+    "AstralMazmods.jar": "plugins/AstralMazmods.jar",
+    "AstralEstadisticas.jar": "plugins/AstralEstadisticas.jar",
+    "AstralRaros.jar": "plugins/AstralRaros.jar",
+    "config.yml": "plugins/AstralMazmods/config.yml (primera instalación; conservar publico false)",
+    "astral_puntaje.sk": "plugins/Skript/scripts/astral_puntaje.sk",
+    "zzzzzzzz-AstralRPG-E8.zip": "world/datapacks/zzzzzzzz-AstralRPG-E8.zip",
+    "pack-delta.zip": "Intermedio local para el FINAL privado; no instalar como pack completo",
+    "principal.yml": "plugins/DeluxeMenus/gui_menus/principal.yml",
+    "guia_astral.yml": "plugins/DeluxeMenus/gui_menus/guia_astral.yml",
+    "bosque.yml": "plugins/AstralMazmods/posiciones/bosque.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "mina.yml": "plugins/AstralMazmods/posiciones/mina.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "tumba.yml": "plugins/AstralMazmods/posiciones/tumba.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "cumbre.yml": "plugins/AstralMazmods/posiciones/cumbre.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "forja.yml": "plugins/AstralMazmods/posiciones/forja.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "santuario.yml": "plugins/AstralMazmods/posiciones/santuario.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "fosa.yml": "plugins/AstralMazmods/posiciones/fosa.yml (sólo primera instalación; conservar ubicaciones del dueño)",
+    "nave.yml": "plugins/AstralMazmods/posiciones/nave.yml (sólo primera instalación; conservar ubicaciones del dueño)"
+  },
+  "sha256": {
+    "AstralMazmods.jar": "5ee7424131bb8e53df61c390013207f2359b114b0227ad4cfd4900b8ed6888a9",
+    "AstralEstadisticas.jar": "4595da2fdffac3c9267cd3905eb22458e2ede522b9f43e04254956a4740926cc",
+    "AstralRaros.jar": "8618c6d0be17b95813a6e477df09db1b4e37740cdf40a03eceaf2fa19759f7e3",
+    "config.yml": "78f366e34b79bf4a3a4bfbbdb0adcdb94352cf7d1eb0542400da1fe01fa1e583",
+    "astral_puntaje.sk": "0f4a5d1c3d82b533a6b39fded34fe1d3274bd816213ca1ecc4145ac82f2bd2bd",
+    "zzzzzzzz-AstralRPG-E8.zip": "ac21945eed306298cd023c73900235d1b0099f8d17aa4e46bbc414ea7179f285",
+    "pack-delta.zip": "46fb33af9d91541edaeae09d667fb655c8e797fcf14090e03f8168c0b45b8201",
+    "principal.yml": "7c505da2ec3895d1d668cf80125d9cdccc457d479bd0a1aa8641fd1b128b4ab9",
+    "guia_astral.yml": "81ac7e6678460bdec610d6c7b08ad4705d4d53a665b228ddfad888f5797fd2b3",
+    "bosque.yml": "f93617c328d6339528965b96f1bb6b1721b0b2b1c4c80c92cd271670393a100d",
+    "mina.yml": "e5564f94bed2a479cf36e9e7da5fd51960be1fb896ab84747b1b7d89d5de45a2",
+    "tumba.yml": "c5e4f58a9d3d6c51fe3480b2cb175f782484c873bc9e88489eceaf25d4543083",
+    "cumbre.yml": "62647799bb7c3fa3610b0ea84d1a0a4eba19e1a14b44e0c2fba95d6107d5c821",
+    "forja.yml": "5bf32768bfc8a4922d088e0fee40755a155b7b117e1beb4314fb2fc8d9a2709d",
+    "santuario.yml": "636b802d98dab30cd4c18a1056befe7e371582db927fa4309d27921318e1cb3e",
+    "fosa.yml": "4430754d117bf949c5b748852446f005ce4f788aeb258c066b6cdcf9bdf1ffa7",
+    "nave.yml": "97f4e5236ffbc019ecd973f34514107153455089161d0ad6923b18b336242b33"
+  }
+}

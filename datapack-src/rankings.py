@@ -58,6 +58,18 @@ UNIDAD = {'infinita': 'nivel', 'trainx': 'tiempo', 'minas': 'bloques', 'bosque':
 TITULO_COLOR = {0: '&6', 1: '&7', 2: '&c'}
 
 
+def e8_rewards():
+    """E8 usa los mismos premios, con cierre independiente lunes 05:00 y sin anuncios del piloto."""
+    rewards = {}
+    for pos in (1, 2, 3):
+        commands = [f'eco give {{player}} {PLATA[pos]}']
+        commands += [f'crates forceopen {crate} {{player}}' for crate, count in TIRADAS[pos] for _ in range(count)]
+        commands += [f'loot give {{player}} loot astral:item/{iid}' for iid, count in ITEMS[pos] for _ in range(count)]
+        commands += [f'lp user {{player}} permission settemp auraskills.multiplier.{XP_EXTRA[pos]} true {DIAS_EXTRA}d accumulate']
+        rewards[str(pos)] = commands
+    return rewards
+
+
 def titulos():
     """(clave, texto, color) de todos los titulos de ranking, sin repetir (los de parkour se comparten)."""
     out = {}

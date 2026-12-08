@@ -1,0 +1,11 @@
+{
+  "tests": 17,
+  "passed": 15,
+  "preexisting_failures": [
+    "test_menu_only_adds_two_entries_and_trade_is_documented (test_ajustes_menu_oleadas.AjustesTests.test_menu_only_adds_two_entries_and_trade_is_documented)",
+    "test_deployment_override_matches_generated_functions_and_has_no_boss_ticks (test_oleadas_tanda2.OleadasTests.test_deployment_override_matches_generated_functions_and_has_no_boss_ticks)"
+  ],
+  "baseline": "fuentes HEAD fc13cace, sin E8",
+  "baseline_failures": 2,
+  "errors": 0
+}

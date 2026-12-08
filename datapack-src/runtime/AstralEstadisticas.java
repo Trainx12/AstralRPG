@@ -141,6 +141,9 @@ public final class AstralEstadisticas extends JavaPlugin implements Listener {
         Copia c = copias.remove(mundo);
         World w = Bukkit.getWorld(mundo);
         if (c == null || w == null) return;
+        var e8 = new LinkedHashMap<UUID, double[]>();
+        c.jugadores.forEach((id, n) -> e8.put(id, new double[]{n.caidas, n.mobs}));
+        mazmods("finish", mundo, e8);
         // Entran todos los que siguen en la copia (aunque no hayan pegado) y los que pegaron y siguen conectados en ella.
         for (Player p : w.getPlayers()) if (p.getGameMode() != org.bukkit.GameMode.CREATIVE || c.jugadores.containsKey(p.getUniqueId())) c.de(p.getUniqueId());
         c.jugadores.keySet().removeIf(id -> { Player p = Bukkit.getPlayer(id); return p == null || p.getWorld() != w; });
@@ -202,7 +205,7 @@ public final class AstralEstadisticas extends JavaPlugin implements Listener {
         if (sub.equals("inicio") || sub.equals("fin") || sub.equals("muerte")) {
             if (!(s instanceof ConsoleCommandSender) || a.length < 2) return true;
             switch (sub) {
-                case "inicio" -> copias.put(a[1], new Copia());
+                case "inicio" -> { copias.put(a[1], new Copia()); mazmods("begin", a[1], null); }
                 case "fin" -> fin(a[1]);
                 default -> {
                     Player p = Bukkit.getPlayerExact(a[1]);
@@ -231,6 +234,15 @@ public final class AstralEstadisticas extends JavaPlugin implements Listener {
     }
 
     /** Aparte: si MythicMobs no esta, la clase principal igual registra sus eventos. */
+    private void mazmods(String method, String world, Map<UUID, double[]> stats) {
+        var plugin = Bukkit.getPluginManager().getPlugin("AstralMazmods");
+        if (plugin == null || !plugin.isEnabled()) return;
+        try {
+            if (stats == null) plugin.getClass().getMethod(method, String.class).invoke(plugin, world);
+            else plugin.getClass().getMethod(method, String.class, Map.class).invoke(plugin, world, stats);
+        } catch (ReflectiveOperationException ex) { getLogger().log(java.util.logging.Level.SEVERE, "Falló integración E8", ex); }
+    }
+
     static final class MM {
         static boolean barraDeJefe(LivingEntity e) {
             return io.lumine.mythic.bukkit.MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId())

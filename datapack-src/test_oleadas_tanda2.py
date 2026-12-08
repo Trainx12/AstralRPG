@@ -19,6 +19,7 @@ class VM:
     def __init__(self,files,players):
         self.files=files; self.players=players; self.scores={}; self.queue=[]
         self.alive=[]; self.spawned=[]; self.tags=set(); self.calls=0
+        self.player_tags=set()
 
     def score(self,h,o): return self.scores.get((h,o),0)
     @property
@@ -31,7 +32,10 @@ class VM:
         if '..' not in ran: return val==int(ran)
         a,b=ran.split('..'); return (not a or val>=int(a)) and (not b or val<=int(b))
     def count(self,selector):
-        if selector.startswith('@a'): return self.players
+        if selector.startswith('@a'):
+            for raw in re.findall(r'tag=([^,\]]+)',selector):
+                if (raw.removeprefix('!') in self.player_tags)==raw.startswith('!'):return 0
+            return self.players
         wanted=re.search(r'tag=([^,\]]+)',selector)[1]
         return sum(wanted in e['tags'] for e in self.alive)
     def function(self,name):
@@ -134,6 +138,18 @@ class OleadasTests(unittest.TestCase):
     def setUpClass(cls):
         cls.ds=[MINA]+[d for d in catalog() if d['key']!='santuario']
         cls.files={'data/astral/function/load.mcfunction':''}; generate(cls.files)
+
+    def test_enjambre_requires_tag_and_adds_thirty_percent_before_pop(self):
+        for d in self.ds:
+            for room in d['rooms'][:-1]:
+                for number,wave in enumerate(room['oleadas'],1):
+                    for players in (1,2,5):
+                        base=len(expanded(wave,players))
+                        for active in (False,True):
+                            vm=VM(self.files,players)
+                            if active:vm.player_tags.add('astral.e8.enjambre')
+                            vm.function(path(d,room)+f'/wave{number}')
+                            self.assertEqual(vm.score('@s','ad.qm'),math.ceil(base*1.3) if active else base)
 
     def test_quantities_caps_arrivals_queue_and_reset_from_commands(self):
         for d in self.ds:
