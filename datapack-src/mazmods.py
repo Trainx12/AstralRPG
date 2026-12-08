@@ -106,7 +106,7 @@ def existing_art(source):
     """Copia bytes de Antigravity ya exportados; jamás vuelve a dibujar los assets."""
     items=json.loads((ROOT/'datapack-src/pack-source/items_expansion/manifiesto.json').read_text(encoding='utf8'))
     entries=next(v for v in items.values() if isinstance(v,list) and v and isinstance(v[0],dict) and 'id' in v[0])
-    ids={x['id'] for x in entries if x.get('tanda')=='E8'}
+    ids={x['id'] for x in entries if x.get('tanda')=='E8' and '/menu/' in x.get('item_model','')}
     with zipfile.ZipFile(source) as z:
         delta={n:z.read(n) for n in z.namelist() if 'mazmorras_mods_' in n or any(n.endswith('/'+iid+ext) for iid in ids for ext in ('.png','.json'))}
         providers=json.loads(z.read('assets/minecraft/font/default.json'))['providers'];selected=[]
@@ -120,6 +120,8 @@ def existing_art(source):
             for prefix,ext in [('items/items_expansion/menu/','.json'),('models/item/items_expansion/menu/','.json'),('textures/item/items_expansion/menu/','.png')]:
                 if 'assets/astral/'+prefix+iid+ext not in delta:raise ValueError('Falta asset E8: '+iid)
         delta['assets/astral/font/e8.json']=json.dumps(dict(providers=selected),ensure_ascii=False).encode('utf8')
+        from expansion_combate import puzzle_art
+        delta.update(puzzle_art(ROOT/'build/AstralRPG-Textures.zip',navigation=False))
         return delta
 
 
@@ -132,13 +134,14 @@ def build(jdk,server,papi=None):
         papi=papi or ROOT/'.local/party-probe/paper/plugins/placeholderapi.jar'
         if not papi.is_file():raise FileNotFoundError('Pasá --papi <PlaceholderAPI.jar> para compilar la integración TAB')
         deps.append(papi)
-    sources=['AstralMazmods','AstralMazSecrets','AstralEstadisticas','AstralRaros']
+    sources=['AstralMazmods','AstralMazSecrets','AstralPuzzleDisplay','AstralEstadisticas','AstralRaros']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),
         *[str(ROOT/f'datapack-src/runtime/{s}.java') for s in sources]],check=True)
     for name in ['AstralMazmods','AstralEstadisticas','AstralRaros']:
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')}
         if name=='AstralMazmods':
+            files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPuzzleDisplay*.class')})
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralMazSecrets*.class')})
             files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
             files['plugin.yml']="name: AstralMazmods\nversion: 1.0.0\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"

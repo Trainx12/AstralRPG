@@ -3,10 +3,13 @@ e4_colmena_0:
   - state{s=telarana} @self
 e4_colmena_1:
   Skills:
-  - state{s=telarana} @self
+  - state{s=enjambre} @self
 e4_colmena_2:
   Skills:
   - state{s=salto_colmena} @self
+e4_colmena_3:
+  Skills:
+  - state{s=trepar} @self
 e4_eclipse_0:
   Skills:
   - state{s=aullido} @self
@@ -16,6 +19,9 @@ e4_eclipse_1:
 e4_eclipse_2:
   Skills:
   - state{s=zarpazo_eclipse} @self
+e4_eclipse_3:
+  Skills:
+  - state{s=embestida} @self
 e4_brasas_0:
   Skills:
   - state{s=golpe_magma} @self
@@ -24,13 +30,28 @@ e4_brasas_1:
   - state{s=escudo_brasas} @self
 e4_brasas_2:
   Skills:
+  - state{s=lluvia_magma} @self
+e4_brasas_3:
+  Skills:
   - state{s=golpe_magma} @self
 e4_vacio_0:
   Skills:
-  - state{s=pulso_vacio} @self
+  - state{s=teletransporte} @self
 e4_vacio_1:
   Skills:
   - state{s=clones_vacio} @self
 e4_vacio_2:
   Skills:
   - state{s=pulso_vacio} @self
+e4_vacio_3:
+  Skills:
+  - state{s=pulso_vacio} @self
+e4_attack:
+  Skills:
+  - state{s=attack} @self
+e4_hurt:
+  Skills:
+  - state{s=hurt} @self
+e4_enrage:
+  Skills:
+  - state{s=enrage} @self

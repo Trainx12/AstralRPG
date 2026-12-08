@@ -23,6 +23,7 @@ import dev.aurelium.auraskills.api.skill.Skills;
 
 /** E5: trabajo por anzuelo activo, sin recorridas globales por tick. */
 public final class AstralPesca extends JavaPlugin implements Listener {
+    AstralExpansionCombat combat;
     boolean publico; final Random random=new Random();
     final Map<UUID,Cast> casts=new HashMap<>();
     final Map<UUID,UUID> creatures=new HashMap<>();
@@ -36,6 +37,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     NamespacedKey key(String id){return new NamespacedKey(this,id);}
     Component text(String s){return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(s);}
     public void onEnable(){
+        combat=new AstralExpansionCombat(this);
         saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         Bukkit.getPluginManager().registerEvents(this,this);
         var e2=(AstralColecciones)Bukkit.getPluginManager().getPlugin("AstralColecciones");
@@ -47,7 +49,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         // Bonus acuático E1: sólo jugadores habilitados, una vez cada cuatro segundos.
         Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::aquatic),1,80);
     }
-    public void onDisable(){new ArrayList<>(casts.keySet()).forEach(this::clear);for(UUID id:creatures.keySet()){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}creatures.clear();access.forEach((id,a)->{Player p=Bukkit.getPlayer(id);if(p!=null)p.removeAttachment(a);});access.clear();}
+    public void onDisable(){if(combat!=null)combat.close();new ArrayList<>(casts.keySet()).forEach(this::clear);for(UUID id:creatures.keySet()){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}creatures.clear();access.forEach((id,a)->{Player p=Bukkit.getPlayer(id);if(p!=null)p.removeAttachment(a);});access.clear();}
     public boolean enabled(Player p){return (publico||p.getName().equalsIgnoreCase("ByTrainx")||getConfig().getStringList("owners").contains(p.getUniqueId().toString()))&&!getConfig().getStringList("excluded").contains(p.getWorld().getName());}
     void permission(Player p){access.computeIfAbsent(p.getUniqueId(),id->p.addAttachment(this)).setPermission("astral.pesca.ver",enabled(p));for(UUID id:creatures.keySet()){Entity e=Bukkit.getEntity(id);if(e!=null){if(enabled(p))p.showEntity(this,e);else p.hideEntity(this,e);}}}
     int pieces(Player p){var s=(AstralSets)Bukkit.getPluginManager().getPlugin("AstralSets");return s.huntPieces(p,"agua");}
@@ -136,6 +138,10 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         mob.getPersistentDataContainer().set(key("creature"),PersistentDataType.STRING,id);mob.addScoreboardTag("astral.marino");mob.addScoreboardTag("astral.sinestados");mob.addScoreboardTag("clearlag_exclude");
         mob.addScoreboardTag("astral.seen");mob.setPersistent(false);mob.setRemoveWhenFarAway(false);
         if(mob instanceof Mob m)m.setTarget(p);creatures.put(mob.getUniqueId(),p.getUniqueId());
+        // Mythic puede volver a poner ATTACK_DAMAGE en cero al tick siguiente.
+        // El daño programado usa la misma tabla canónica capturada al pescar.
+        double combatDamage=getConfig().getDouble("damage."+tier)*getConfig().getDouble("creatures."+id+".damage",1);
+        combat.watch(mob,p,id.replaceFirst("^astral_",""),()->enabled(p)&&p.getUniqueId().equals(creatures.get(mob.getUniqueId())),()->combatDamage,true);
         for(Player viewer:Bukkit.getOnlinePlayers())if(!enabled(viewer))viewer.hideEntity(this,mob);
         Bukkit.getScheduler().runTaskLater(this,()->{creatures.remove(mob.getUniqueId());if(mob.isValid())mob.remove();},6000);
         if(id.equals("astral_leviatan_astral"))for(Player viewer:Bukkit.getOnlinePlayers())if(enabled(viewer))viewer.sendMessage("§d✦ "+p.getName()+" pescó al Leviatán Astral en el Océano.");return true;

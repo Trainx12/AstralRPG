@@ -5,23 +5,23 @@ Preparado local. Privado por defecto; sin despliegue ni anuncios. Paper 26.1.2 /
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/cazas/astral_rankings.sk` | `plugins/Skript/scripts/astral_rankings.sk` | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
-| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `3e69a1bcd0406b72d11e543b73c57ccc64e8d970c5ad79c964ea431a449dade5` |
+| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `8a6f3419b50335a53b15152b566a1af82c844ecdd0c3f659a24751a5e015900f` |
 | `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
 | `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62` |
-| `build/cazas/cazas-skills.yml` | `plugins/MythicMobs/Skills/cazas-skills.yml` | `22360805da5bc81a69ce106d1b41bbff809582460ea5a88dea07eb4a8db9e4ca` |
-| `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `f79de36f3fd4bfa86e4c86f3165d1909e1fd4c7d6470cdba918e077ac4b68da4` |
+| `build/cazas/cazas-skills.yml` | `plugins/MythicMobs/Skills/cazas-skills.yml` | `42e1e0542b6f21b7973172ffc755927036f6ccf707b0699405c77ddd351b6d86` |
+| `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `92f5d7ac2c582837ef75cdd3758650143496a964301b12b90b0046f1cc9216dd` |
 | `build/cazas/config.yml` | `plugins/AstralCazas/config.yml (primera instalación)` | `abed42c44679e40d83f86442d7e7e317977f8561091a15ff6b6b984ced094f30` |
 | `build/cazas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `051eda2d8b6c0b48c6c01fe1caf938ac661202ff156dd6a1ff15a06330f91230` |
 | `build/cazas/model-delta.zip` | `DELTA, no instalar como pack completo` | `f47e25aa3e6acd1c3fd7660d1c00cb65e3c087c37b5aa403187835f8c76a0e2f` |
 | `build/cazas/pack-delta.zip` | `DELTA, no instalar como pack completo` | `be049f94b5f04a3f4022185bd5e955bd276354bf2501c78fb71d334c299e76b7` |
 | `build/cazas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `fe8ebbf431f4b25e8f9faf785cf57ae1f159a4755afc328e1abf45cc054d8747` |
-| `build/models/astral_rey_colmena.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_rey_colmena.bbmodel` | `49173def03af890e3f31adc13296bd06a601a808ab494218c8523f73dd8da316` |
-| `build/models/astral_lobo_eclipse.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_lobo_eclipse.bbmodel` | `32caa74faeeaf3abcf30792b2075140a3aaea2d8ebcf1bde63d5a4f3131f3936` |
-| `build/models/astral_senor_brasas.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_senor_brasas.bbmodel` | `c1408e3aa218fdaffadbf0db636b4f73f9e2363e01a4d1f735255844e3ea32d9` |
-| `build/models/astral_coloso_vacio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_coloso_vacio.bbmodel` | `8099ab0c22599e1b1917d946433cf6519f56c80109fe03f7e7fc61803df652c5` |
-| `build/models/astral_npc_maestra_gremio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_npc_maestra_gremio.bbmodel` | `3532bea2da118adc7242ffeb1ae782be2ddd1f4c3420aa20410dfe9d5a2bc621` |
+| `build/models/astral_rey_colmena.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_rey_colmena.bbmodel` | `273364ebbe09da74ddf83171a1e23366f756148880d5c2938252ca7500589640` |
+| `build/models/astral_lobo_eclipse.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_lobo_eclipse.bbmodel` | `ce72b097f75164f474f035529bcaed0da9550e81f4d4680ddf6dcee5d5727aba` |
+| `build/models/astral_senor_brasas.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_senor_brasas.bbmodel` | `152de215b363708a7bd936e36fda3988a8221715c575961cf1de59ce2493fd47` |
+| `build/models/astral_coloso_vacio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_coloso_vacio.bbmodel` | `5389e093b2ea15231443ae3bfdf5fd874f7a65b2a00a477933c5f3f1fd28255b` |
+| `build/models/astral_npc_maestra_gremio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_npc_maestra_gremio.bbmodel` | `0655a7a5a053990b81d4e82ff5ee72f5c670ff76f6c3c07f0492e4138126d628` |
 
-Ensayo de este JAR: 130 controles de runtime y 13 de entrega, sin fallas.
+Ensayo de este JAR: 166 controles de runtime y 13 de entrega, sin fallas.
 
 ## Instalación y dependencias
 

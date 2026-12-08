@@ -96,7 +96,7 @@ colocación de prefabs en mapas sin coordenadas y comprobación de las cinco con
 
 Fórmula, decisiones y límites: [MAZMODS.md](../../docs/MAZMODS.md).
 Pruebas locales: `tools/probar_mazmods_paper.py`; resultado `build/mazmods/pruebas.json` al ejecutarlas.
-Paper 26.1.2 / Java 25: 82 controles de runtime, 12 de entrega, 2 de Skript y 1 de privacidad del chat; cero fallas. Dos clientes y reinicio completo. Economía Essentials/Vault real; CrazyCrates/LuckPerms/Gemas y tablas de loot simulados. No certifica integración completa con MythicMobs/E7, cliente visual ni servidor remoto.
+Paper 26.1.2 / Java 25: 85 controles de runtime, 12 de entrega, 2 de Skript y 1 de privacidad del chat; cero fallas. Dos clientes y reinicio completo. Economía Essentials/Vault real; CrazyCrates/LuckPerms/Gemas y tablas de loot simulados. No certifica integración completa con MythicMobs/E7, cliente visual ni servidor remoto.
 
 Regresiones de oleadas/menú: 15 de 17 controles pasan. Los dos restantes también fallan
 con las fuentes de HEAD `fc13cace`, sin E8: comparación histórica de `mob/roll` en el

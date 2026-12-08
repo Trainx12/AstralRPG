@@ -104,6 +104,7 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
   m.publico=true;o.teleport(new Location(w,5.5,80.1,6.5));r.members.add(o.getUniqueId());m.secrets.tick(r);check(r.solved.contains("plates"),"placas simultaneas resuelve");o.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());r.members.remove(o.getUniqueId());m.publico=false;
   use(p,1,80,9,Action.RIGHT_CLICK_BLOCK);check(r.playing.contains("memory.show"),"memoria muestra secuencia");
   later(85,()->{
+   check(!m.displays.views.getOrDefault(p.getUniqueId(),Map.of()).isEmpty(),"E15 memoria tiene displays");for(var d:m.displays.views.get(p.getUniqueId()).values())check(!d.isVisibleByDefault()&&p.canSee(d)&&!o.canSee(d),"E15 memoria individual");
    int[] order=m.secrets.sequence(r,"memory",3);for(int index:order)use(p,2+index,80,9,Action.RIGHT_CLICK_BLOCK);check(r.solved.contains("memory"),"memoria valida secuencia");
    p.setHealth(20);var explosion=new AstralMazmods.Run("mina","mina",m.week,"explosivos","prisa");explosion.members.add(p.getUniqueId());m.runs.put("mina",explosion);
    m.hazard(explosion,p.getLocation(),1,1);check(p.getHealth()==20,"explosion tiene aviso antes del daño");
@@ -151,7 +152,7 @@ def verify_outputs():
         waves=[n for n in z.namelist() if n.endswith('.mcfunction')];assert len(waves)>20
         assert all('ad.qm *= #e8' in z.read(n).decode() for n in waves)
     with zipfile.ZipFile(ROOT/'build/mazmods/pack-delta.zip') as z:
-        assert 'pack.mcmeta' not in z.namelist();assert len([n for n in z.namelist() if n.endswith('.png')])==20
+        assert 'pack.mcmeta' not in z.namelist();assert len([n for n in z.namelist() if n.endswith('.png')])>=20;assert 'assets/astral/items/items_expansion/acertijo_memoria_activa.json' in z.namelist()
     from preparar_mazmods_final import merge
     base=ROOT/'build/AstralRPG-Textures.zip';combined=merge(base,hashlib.sha1(base.read_bytes()).hexdigest(),ROOT/'build/mazmods/pack-delta.zip')
     with zipfile.ZipFile(base) as z:assert all(combined[n]==z.read(n) for n in z.namelist() if n!='assets/minecraft/font/default.json')

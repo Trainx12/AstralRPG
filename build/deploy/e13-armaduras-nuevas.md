@@ -6,7 +6,7 @@ Preparado OCULTO, sin desplegar ni R2. Paper 26.1.2 / Java 25.
 |---|---|---|
 | `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `131144d91c73852f763fffaec70982088bd2b03c8f7dc3fb3aeaafa39b2987f8` |
 | `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
-| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `12b994dbb54b944ba3084db5df54c35ccb9c17dd7868167143cccd09937b127d` |
+| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `4972a5154ee7445fb9b4a024ebc9e7f517e2d66db06be09262bb1c7c32fb131f` |
 | `build/armaduras-nuevas/AstralRaros.jar` | `plugins/AstralRaros.jar` | `8d6dc5cd527f53daf88c4682156b533e3ace13a7de1547d9c7bf9dbb84dda59a` |
 | `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62` |
 | `build/armaduras-nuevas/config.yml` | `plugins/AstralArmadurasNuevas/config.yml (sólo primera instalación)` | `bca912bd3e63d3cae4c956ec4a5bceb22702b9b7290c30e2ecca9c9aecf217c7` |

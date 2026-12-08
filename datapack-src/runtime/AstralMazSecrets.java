@@ -48,7 +48,7 @@ final class AstralMazSecrets implements Listener {
     }
     void reset(AstralMazmods.Run r){restore(r);}
     @EventHandler public void worldLoaded(WorldLoadEvent e){restoreWorld(e.getWorld().getName());}
-    void restore(AstralMazmods.Run r){restoreWorld(r.world);opened.remove(r.world);
+    void restore(AstralMazmods.Run r){host.displays.clearWorld(r.world);restoreWorld(r.world);opened.remove(r.world);
         World w=Bukkit.getWorld(r.world);if(w!=null)for(var s:entries(r,"puzzles"))if(s.getString("type").equals("memoria_bloques"))
             for(var xyz:points(s,"nodes")){Location at=at(w,xyz);for(Player p:w.getPlayers())if(host.member(p,r))p.sendBlockChange(at,at.getBlock().getBlockData());}
     }
@@ -141,7 +141,7 @@ final class AstralMazSecrets implements Listener {
     }
     void flash(AstralMazmods.Run r,Location location,boolean on){
         if(host.runs.get(r.world)!=r)return;
-        for(Player p:location.getWorld().getPlayers())if(host.member(p,r))p.sendBlockChange(location,on?Bukkit.createBlockData(Material.SEA_LANTERN):location.getBlock().getBlockData());
+        for(Player p:location.getWorld().getPlayers())if(host.member(p,r)){p.sendBlockChange(location,on?Bukkit.createBlockData(Material.SEA_LANTERN):location.getBlock().getBlockData());host.displays.show(p,location,on?"acertijo_memoria_activa":"acertijo_memoria",0,on?.12f:0,1);}
     }
     void tick(AstralMazmods.Run r){
         World w=Bukkit.getWorld(r.world);if(w==null)return;

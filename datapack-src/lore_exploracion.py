@@ -60,6 +60,8 @@ def existing_art():
         for i in ids:
             if 'assets/astral/items/items_expansion/'+i+'.json' not in files:raise ValueError('Falta arte: '+i)
         files['assets/astral/font/e10.json']=json.dumps(dict(providers=providers),ensure_ascii=False).encode('utf8')
+        from expansion_combate import puzzle_art
+        files.update(puzzle_art(ROOT/'build/AstralRPG-Textures.zip',navigation=True))
         return files
 
 
@@ -75,9 +77,11 @@ def build(jdk, server):
     deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar'),server/'plugins/mythicmobs.jar',server/'plugins/bettermodel.jar']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),
-        str(ROOT/'datapack-src/runtime/AstralLore.java')],check=True)
+        str(ROOT/'datapack-src/runtime/AstralLore.java'),str(ROOT/'datapack-src/runtime/AstralExpansionCombat.java'),str(ROOT/'datapack-src/runtime/AstralPuzzleDisplay.java')],check=True)
     cfg=yaml.safe_dump(config(),allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralLore*.class')}
+    files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('Astral*Display*.class')})
+    files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
     files['plugin.yml']="name: AstralLore\nversion: 1.0.0\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [AstralAccesorios, BetterModel]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
     files['config.yml']=cfg;write_zip(OUT/'AstralLore.jar',files)
     (OUT/'config.yml').write_text(cfg,encoding='utf8')
@@ -87,6 +91,8 @@ def build(jdk, server):
     write_zip(OUT/'pack-delta.zip',files)
     skills={'e10_eco_modelo':{'Skills':['model{m=astral_eco_primer_guardian;s=1.0} @self']},
             'e10_eco_memoria':{'Skills':['state{s=eco_astral} @self']}}
+    from expansion_combate import skills as combat_skills
+    skills.update(combat_skills('AstralLore'))
     (OUT/'lore-skills.yml').write_text(yaml.safe_dump(skills,sort_keys=False),encoding='utf8')
     # Los menús parten de HEAD, nunca del build sucio de otra tarea.
     for name in ('principal','guia_astral'):

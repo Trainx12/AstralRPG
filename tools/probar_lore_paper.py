@@ -57,6 +57,7 @@ public final class E10Probe implements CommandExecutor {
   m.open(p,0);var inv=p.getOpenInventory().getTopInventory();check(inv.getSize()==54&&inv.getItem(14)!=null&&inv.getItem(32)!=null&&inv.getItem(0)==null,"panel usa slots reales de Antigravity");
   click(p,14,ClickType.NUMBER_KEY);click(p,14,ClickType.SHIFT_LEFT);click(p,14,ClickType.DOUBLE_CLICK);check(p.getInventory().isEmpty(),"GUI no extrae iconos");
   var drag=new InventoryDragEvent(p.getOpenInventory(),new ItemStack(Material.PAPER),new ItemStack(Material.PAPER),false,Map.of(14,new ItemStack(Material.PAPER)));Bukkit.getPluginManager().callEvent(drag);check(drag.isCancelled(),"arrastre bloqueado");click(p,46,ClickType.LEFT);check(((AstralLore.View)p.getOpenInventory().getTopInventory().getHolder()).page==1,"navega hoja siguiente");p.closeInventory();
+  int placement=0;for(String ruin:m.getConfig().getConfigurationSection("ruins").getKeys(false)){String root="placements."+ruin;Location loc=base.clone().add((placement++)*30,0,0);m.getConfig().set(root+".world",loc.getWorld().getName());m.getConfig().set(root+".x",loc.getBlockX());m.getConfig().set(root+".y",loc.getBlockY());m.getConfig().set(root+".z",loc.getBlockZ());}
   int prior=accessories(p);m.puzzle(p,"observatorio","cofre");check(accessories(p)==prior,"cofre sellado no paga");
   m.puzzle(p,"observatorio","pedestal_1");check(!m.solved(p,"observatorio"),"pedestal parcial no abre");m.puzzle(p,"observatorio","pedestal_1");
   for(String part:List.of("pedestal_2","pedestal_3")){m.puzzle(p,"observatorio",part);m.puzzle(p,"observatorio",part);}check(m.solved(p,"observatorio"),"observatorio alinea tres pedestales");
@@ -70,7 +71,10 @@ public final class E10Probe implements CommandExecutor {
   for(String k:List.of("brasa_1","brasa_2","brasa_3"))m.puzzle(p,"santuario_brasas",k);check(m.solved(p,"santuario_brasas"),"tres brasas encendidas");
   m.puzzle(p,"jardin_eco","campana_4");for(int i=1;i<=4;i++)m.puzzle(p,"jardin_eco","campana_"+i);check(m.solved(p,"jardin_eco"),"melodía de cuatro campanas");
   m.puzzle(p,"umbral_vacio","cristal_1");for(int i=0;i<4;i++)m.puzzle(p,"umbral_vacio","cristal_2");for(int i=0;i<3;i++)m.puzzle(p,"umbral_vacio","cristal_3");check(m.solved(p,"umbral_vacio"),"cristales este norte oeste");
-  check(m.found(p).size()==6,"Atlas completo Cartógrafo Astral");for(int i=5;i<=40;i++)m.collect(p,i);check(m.pageCount(p)==40,"40 páginas completas");
+  check(m.found(p).size()==6,"Atlas completo Cartógrafo Astral");
+  check(!m.displays.views.getOrDefault(p.getUniqueId(),Map.of()).isEmpty(),"E15 displays de ruinas creados");
+  for(var display:m.displays.views.get(p.getUniqueId()).values()){check(!display.isVisibleByDefault()&&!o.canSee(display)&&p.canSee(display),"E15 display individual");check(display.getItemStack().getItemMeta().getItemModel().getKey().startsWith("items_expansion/acertijo_"),"E15 modelo de acertijo");}
+  m.open(p,0);var icons=p.getOpenInventory().getTopInventory();check(icons.getItem(6).getItemMeta().getItemModel().getKey().equals("items_expansion/menu/lore_atlas")&&icons.getItem(53).getItemMeta().getItemModel().getKey().equals("items_expansion/menu/lore_cerrar"),"E15 navegación final");p.closeInventory();for(int i=5;i<=40;i++)m.collect(p,i);check(m.pageCount(p)==40,"40 páginas completas");
   use(p,"premios");check(accessories(p)==4,"cuatro premios reales E7");prior=accessories(p);use(p,"premios");check(accessories(p)==prior,"E7 premios idempotentes");
   var acc=Bukkit.getPluginManager().getPlugin("AstralAccesorios");boolean legend=false;for(ItemStack i:p.getInventory().getContents())if(i!=null&&"cronista_3".equals(acc.getClass().getMethod("identify",ItemStack.class).invoke(acc,i)))legend=true;check(legend,"página 40 entrega accesorio legendario E7");
   for(String id:m.getConfig().getConfigurationSection("ruins").getKeys(false))m.puzzle(p,id,"cofre");check(accessories(p)==10,"seis cofres individuales por API E7");m.puzzle(p,"observatorio","cofre");check(accessories(p)==10,"cofre no repite premio");
@@ -108,7 +112,9 @@ def verify_outputs():
         body=(ROOT/f'build/lore/{name}.yml').read_text(encoding='utf8');assert menu_access(body)==body
         data=yaml.safe_load(body);item=data['items']['e10_lore'];assert item['view_requirement']['requirements']['e10']['permission']=='astral.lore.ver'
         assert all(item['slot']!=v.get('slot') and item['slot'] not in v.get('slots',[]) for k,v in data['items'].items() if k!='e10_lore')
-    delta=existing_art();assert len([n for n in delta if n.endswith('.png')])==13
+    delta=existing_art();assert len([n for n in delta if n.endswith('.png')])>=13
+    assert all('assets/astral/items/items_expansion/menu/'+id+'.json' in delta for id in ('lore_atlas','lore_anterior','lore_siguiente','lore_hito','lore_cerrar'))
+    assert all('assets/astral/items/items_expansion/'+id+'.json' in delta for id in ('acertijo_pedestal','acertijo_cristal','acertijo_brasa','acertijo_campana','acertijo_compuerta'))
     base=ROOT/'build/AstralRPG-Textures.zip';sha=hashlib.sha1(base.read_bytes()).hexdigest()
     result=merge(base,sha,ROOT/'build/lore/pack-delta.zip')
     with zipfile.ZipFile(base) as z:assert all(result[n]==z.read(n) for n in z.namelist() if n!='assets/minecraft/font/default.json')

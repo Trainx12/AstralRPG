@@ -54,6 +54,8 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
     static final int[] GOLPE_PARTICULAS = {3, 6, 12};
     private static final Pattern ASTRAL = Pattern.compile("astral:\\{([^{}]*)\\}");
     private final Map<UUID, Location> ultimo = new HashMap<>();
+    private Set<UUID> audienciaPrivada;
+    private boolean admite(Player p){return audienciaPrivada==null||audienciaPrivada.contains(p.getUniqueId());}
     private final List<Fx> fxs = new ArrayList<>();
     private boolean prueba;
     private final Map<Integer, Color> colorTier = new HashMap<>();
@@ -64,7 +66,7 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
 
     /** Un dibujo vivo: cuadro, tamano y movimiento se calculan por tick y el cliente interpola. */
     private static final class Fx {
-        ItemDisplay e; Categoria categoria; int min, max; String modelo; Color col;
+        Set<UUID> audiencia; ItemDisplay e; Categoria categoria; int min, max; String modelo; Color col;
         int edad, vida, cuadros = 1, cuadro = -1, curva = CRECE;
         float s0, s1, grav, largo;
         boolean ciclo, base, rayo;
@@ -133,7 +135,7 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
     }
     private void actualizarVisibilidad(Player p) {
         for (Fx f : fxs) {
-            if (f.e.isValid() && f.e.getWorld() == p.getWorld() && nivel(p) >= f.min && nivel(p) <= f.max
+            if ((f.audiencia==null||f.audiencia.contains(p.getUniqueId())) && f.e.isValid() && f.e.getWorld() == p.getWorld() && nivel(p) >= f.min && nivel(p) <= f.max
                     && activada(p, f.categoria) && p.getLocation().distanceSquared(f.e.getLocation()) < 64 * 64)
                 p.showEntity(this, f.e);
             else p.hideEntity(this, f.e);
@@ -447,6 +449,16 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
 
     // ------------------------------------------------------------------ impactos y golpes de jefes
     /** Golpe al piso: anillos de particulas; hongos de explosion, manchas, llamitas y medialunas segun el nivel. */
+    /** API E15: dibujos existentes sólo para participantes; respeta /efectos. */
+    public void golpePrivado(Location at,double radio,Collection<UUID> participantes){golpePrivado(at,radio,Color.AQUA,participantes);}
+    public void golpePrivado(Location at,double radio,Color col,Collection<UUID> participantes){
+        Color c=col==null?Color.AQUA:col;
+        Set<UUID> previous=audienciaPrivada;audienciaPrivada=Set.copyOf(participantes);
+        try{for(int nv:new int[]{MEDIO,ALTO})if(hayVisorExacto(Categoria.JEFES,at,nv)){
+            onda(Categoria.JEFES,at,c,1,(float)Math.min(12,radio*2),10,nv,0);
+            hongo(Categoria.JEFES,at,c,.7f,nv==ALTO?3:2,14,nv,0);
+        }}finally{audienciaPrivada=previous;}
+    }
     void golpe(Categoria categoria, Location at, Color col, double radio, String elem) {
         if (!hayVisor(categoria, at, MEDIO)) return;
         ThreadLocalRandom rnd = ThreadLocalRandom.current();
@@ -619,7 +631,7 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
         // cuando ya salio de fxs, sin que nadie termine su animacion.
         if (!at.getWorld().isChunkLoaded(at.getBlockX() >> 4, at.getBlockZ() >> 4)) return null;
         Fx f = new Fx();
-        f.categoria = categoria; f.min = min; f.max = max;
+        f.audiencia=audienciaPrivada;f.categoria = categoria; f.min = min; f.max = max;
         f.modelo = modelo; f.col = col; f.s0 = s0; f.s1 = s1; f.vida = vida;
         boolean rayo = modelo.equals("rayo");
         // Las transformaciones estan en coordenadas del mundo: no sumar yaw/pitch del emisor.
@@ -639,7 +651,7 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
         f.cuadro = rayo ? -1 : 0;
         for (Player p : at.getWorld().getPlayers()) {
             int nv = nivel(p);
-            if (activada(p, categoria) && nv >= min && nv <= max && p.getLocation().distanceSquared(at) < 64 * 64) p.showEntity(this, f.e);
+            if (admite(p) && activada(p, categoria) && nv >= min && nv <= max && p.getLocation().distanceSquared(at) < 64 * 64) p.showEntity(this, f.e);
         }
         fxs.add(f);
         return f;
@@ -795,17 +807,17 @@ public final class AstralEfectos extends JavaPlugin implements Listener, TabExec
     }
     private boolean hayVisor(Categoria categoria, Location at, int min) {
         if (prueba) return true;
-        for (Player p : at.getWorld().getPlayers()) if (activada(p, categoria) && nivel(p) >= min && p.getLocation().distanceSquared(at) < 64 * 64) return true;
+        for (Player p : at.getWorld().getPlayers()) if (admite(p) && activada(p, categoria) && nivel(p) >= min && p.getLocation().distanceSquared(at) < 64 * 64) return true;
         return false;
     }
     private boolean hayVisorExacto(Categoria categoria, Location at, int nv) {
         if (prueba) return true;
-        for (Player p : at.getWorld().getPlayers()) if (activada(p, categoria) && nivel(p) == nv && p.getLocation().distanceSquared(at) < 64 * 64) return true;
+        for (Player p : at.getWorld().getPlayers()) if (admite(p) && activada(p, categoria) && nivel(p) == nv && p.getLocation().distanceSquared(at) < 64 * 64) return true;
         return false;
     }
     private <T> void particula(Categoria categoria, Location at, int min, Particle part, int count, double ox, double oy, double oz, double speed, T data) {
         for (Player p : at.getWorld().getPlayers()) {
-            if (!activada(p, categoria) || nivel(p) < min || p.getLocation().distanceSquared(at) > 48 * 48) continue;
+            if (!admite(p) || !activada(p, categoria) || nivel(p) < min || p.getLocation().distanceSquared(at) > 48 * 48) continue;
             p.spawnParticle(part, at, count, ox, oy, oz, speed, data, true);
         }
     }

@@ -70,7 +70,7 @@ def mythic(cfg):
     mobs={}
     for id,r in cfg['creatures'].items():
         skills=['addtag{tag=astral.marino} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn']
-        if r['model']:skills+=[f'model{{m={r["model"]};s=1.0}} @self ~onSpawn','state{s=attack} @self ~onAttack','state{s=death} @self ~onDeath']
+        if r['model']:skills+=[f'model{{m={r["model"]};s=1.0}} @self ~onSpawn','state{s=spawn} @self ~onSpawn']
         mobs[id]=dict(Type=r['base'],Display=r['name'],Health=500,Damage=0,Options=dict(PreventOtherDrops=True,PreventSunburn=True,PreventRandomEquipment=True,Despawn=True,Silent=True,FollowRange=32,PreventDrowning=True,PreventRenaming=True),Skills=skills)
     return yaml.safe_dump(mobs,allow_unicode=True,sort_keys=False)
 
@@ -143,15 +143,18 @@ def build(jdk,server,bettermodel=None):
     source=ROOT/'datapack-src/runtime'
     local_deps=work/'deps';local_deps.mkdir()
     for i,p in enumerate(deps):shutil.copyfile(p,local_deps/(str(i)+'-'+p.name))
-    subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,local_deps.glob('*.jar'))),'-d',str(classes),*[str(source/(n+'.java')) for n in ('AstralColecciones','AstralAccesorios','AstralAccesoriosWeapons','AstralPesca')]],check=True)
+    subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,local_deps.glob('*.jar'))),'-d',str(classes),*[str(source/(n+'.java')) for n in ('AstralColecciones','AstralAccesorios','AstralAccesoriosWeapons','AstralPesca','AstralExpansionCombat')]],check=True)
     cfg=config();body=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPesca*.class')}
+    files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
     files['config.yml']=body;files['plugin.yml']="name: AstralPesca\nversion: 1.0.0\nmain: astral.AstralPesca\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios, AuraSkills]\nsoftdepend: [AstralMesa, AstralCocina, BetterModel]\ncommands:\n  pesca: {}\npermissions:\n  astral.pesca.admin:\n    default: op\n  astral.pesca.ver:\n    default: false\n"
     write_zip(OUT/'AstralPesca.jar',files)
     for name,folder in [('AstralColecciones','cazas'),('AstralAccesorios','accesorios')]:
         with zipfile.ZipFile(ROOT/f'build/{folder}/{name}.jar') as z:files={n:z.read(n) for n in z.namelist() if not n.startswith('astral/'+name)}
         files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')});write_zip(OUT/(name+'.jar'),files)
     (OUT/'config.yml').write_text(body,encoding='utf8');(OUT/'pesca.yml').write_text(mythic(cfg),encoding='utf8')
+    from expansion_combate import skills
+    (OUT/'pesca-skills.yml').write_text(yaml.safe_dump(skills('AstralPesca'),sort_keys=False),encoding='utf8')
     if bettermodel:export_models(bettermodel)
     write_zip(OUT/'pack-delta.zip',existing_art())
     for name in ('principal','guia_astral'):
@@ -163,7 +166,7 @@ def delivery():
     rows=[]
     for p in sorted(OUT.iterdir()):
         if p.suffix not in ('.jar','.yml','.zip'):continue
-        dest='plugins/'+p.name if p.suffix=='.jar' else 'plugins/AstralPesca/config.yml (sólo primera instalación)' if p.name=='config.yml' else 'DELTA: combinar con FINAL verificado; no subir solo al servidor' if p.suffix=='.zip' else 'plugins/MythicMobs/Mobs/pesca.yml' if p.name=='pesca.yml' else 'plugins/DeluxeMenus/gui_menus/'+p.name
+        dest='plugins/'+p.name if p.suffix=='.jar' else 'plugins/AstralPesca/config.yml (sólo primera instalación)' if p.name=='config.yml' else 'DELTA: combinar con FINAL verificado; no subir solo al servidor' if p.suffix=='.zip' else 'plugins/MythicMobs/Skills/pesca-skills.yml' if p.name=='pesca-skills.yml' else 'plugins/MythicMobs/Mobs/pesca.yml' if p.name=='pesca.yml' else 'plugins/DeluxeMenus/gui_menus/'+p.name
         rows.append(f'| `build/pesca/{p.name}` | `{dest}` | `{hashlib.sha256(p.read_bytes()).hexdigest()}` |')
     for r in config()['creatures'].values():
         if r['model']:

@@ -33,6 +33,21 @@ public final class E5Probe implements CommandExecutor,Listener {
  @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void fish(PlayerFishEvent e){if(!e.getPlayer().getWorld().getName().equals("world"))host.getLogger().info("E5 FISH "+e.getState());if(e.getState()==PlayerFishEvent.State.CAUGHT_FISH)caught++;if(e.getState()==PlayerFishEvent.State.BITE){bites++;host.getLogger().info("E5 BITE");}}
  public boolean onCommand(CommandSender sender,Command command,String label,String[] args){try{
  Player p=Bukkit.getPlayerExact("ByTrainx"),o=Bukkit.getPlayerExact("Otro");check(p!=null&&o!=null,"dos clientes");p.setOp(true);o.setOp(true);p.setGameMode(GameMode.SURVIVAL);p.setInvulnerable(true);
+ if(args[0].equals("combat")){
+ p.setInvulnerable(false);o.setInvulnerable(false);
+ var sbCombat=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");if(sbCombat!=null)sbCombat.getScore(p.getName()).setScore(1);
+ try{var fx=Bukkit.getPluginManager().getPlugin("AstralEfectos");fx.getClass().getMethod("golpePrivado",Location.class,double.class,Collection.class).invoke(fx,p.getLocation(),3.0,List.of(p.getUniqueId()));check(fx.isEnabled(),"E15 API astralfx privada habilitada");for(var d:p.getWorld().getEntitiesByClass(ItemDisplay.class))check(!o.canSee(d),"E15 astralfx excluye otro OP");}catch(Exception ex){throw new RuntimeException(ex);}
+p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).setBaseValue(1000);p.setHealth(1000);
+ String[] ids=m.getConfig().getConfigurationSection("creatures").getKeys(false).toArray(String[]::new);final int[] index={0};
+ new org.bukkit.scheduler.BukkitRunnable(){public void run(){try{
+   m.retire(p.getUniqueId());if(index[0]>=ids.length){if(sbCombat!=null)sbCombat.getScore(p.getName()).setScore(10);p.setInvulnerable(true);result("COMBAT");cancel();return;}
+   String id=ids[index[0]++];AstralPesca.Cast c=new AstralPesca.Cast();c.hook=p.launchProjectile(FishHook.class);c.hook.teleport(new Location(p.getWorld(),.5,63,4.5));
+   check(m.spawn(p,c,id),"E15 aparición "+id);c.hook.remove();LivingEntity mob=(LivingEntity)Bukkit.getEntity(m.creatures.keySet().iterator().next());if(mob instanceof Mob mm)mm.setAI(false);
+   p.teleport(mob.getLocation().clone().add(1,0,0));p.setHealth(1000);p.setNoDamageTicks(0);var fight=m.combat.fights.get(mob.getUniqueId());check(fight!=null,"E15 combate registrado "+id);fight.next=Long.MAX_VALUE;
+   if(id.contains("leviatan")){fight.busy=0;mob.setHealth(mob.getMaxHealth()*.3);m.combat.pulse();check(fight.phase==2&&fight.bar!=null,"E15 fase33 y barra Leviatán");fight.busy=0;fight.step=2;}
+   m.combat.special(fight);check(p.getHealth()==1000,"E15 sin daño antes del impacto "+id);
+   double hp=o.getHealth();Bukkit.getScheduler().runTaskLater(host,()->{try{check(p.getHealth()<1000,"E15 impacto diferido "+id);check(o.getHealth()==hp,"E15 especial excluye otro OP "+id);check(!o.canSee(mob),"E15 modelo oculto "+id);}catch(Throwable e){host.getLogger().severe("E5 FAIL "+e);}},22);
+ }catch(Throwable e){host.getLogger().severe("E5 FAIL "+e);cancel();}}}.runTaskTimer(host,1,45);return true;}
  if(args[0].equals("restart")){check(!m.publico&&m.enabled(p)&&!m.enabled(o),"privacidad persiste");check(p.getPersistentDataContainer().getOrDefault(m.key("trofeo_pez_lumen_3"),org.bukkit.persistence.PersistentDataType.INTEGER,0)==2,"calidad persiste");check(AstralColecciones.count(p,"trofeo_pez_lumen")>=2,"E2 persiste");check(m.creatures.isEmpty()&&m.casts.isEmpty(),"sin encuentros duplicados tras reinicio");result("RESTART");return true;}
  if(args[0].equals("prepare")){
  p.getInventory().clear();p.getInventory().setHeldItemSlot(0);p.getInventory().setItemInMainHand(m.item(args[1]));
@@ -105,7 +120,10 @@ def run(a):
     shutil.copyfile(a.base/'paper.jar',server/'paper.jar');plugins=server/'plugins';plugins.mkdir()
     for name in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar','EssentialsX.jar','bettermodel.jar'):shutil.copyfile(a.base/'plugins'/name,plugins/name)
     for path in ('pesca/AstralPesca.jar','pesca/AstralColecciones.jar','pesca/AstralAccesorios.jar','cazas/AstralSets.jar'):shutil.copyfile(ROOT/'build'/path,plugins/Path(path).name)
+    shutil.copyfile(ROOT/'build/runtime/AstralEfectos.jar',plugins/'AstralEfectos.jar')
+    shutil.copyfile(a.base/'plugins/packetevents.jar',plugins/'packetevents.jar')
     mm=plugins/'MythicMobs/Mobs';mm.mkdir(parents=True);shutil.copyfile(ROOT/'build/pesca/pesca.yml',mm/'pesca.yml')
+    skills=plugins/'MythicMobs/Skills';skills.mkdir(parents=True);shutil.copyfile(ROOT/'build/pesca/pesca-skills.yml',skills/'pesca-skills.yml')
     from pesca import config
     models=plugins/'BetterModel/models';models.mkdir(parents=True)
     (models.parent/'config.yml').write_text('pack:\n  use-obfuscation: false\nnamespace: bettermodel\npack-type: zip\nversion-check: false\nmetrics: false\n',encoding='utf8')
@@ -151,6 +169,7 @@ def run(a):
                     for id in config()['rods']:
                         action('prepare '+id,'PREPARED');start=len(content());(work/'use.signal').write_text(id+' cast');time.sleep(1);action('cast '+id,'CAST');until('E5 BITE',60,start);(work/'use.signal').write_text(id+' reel');time.sleep(1);action('caught','CAUGHT');print('Caña nativa:',id,'OK',flush=True)
                     action('prepare cana_t9_t10','PREPARED')
+                    action('combat','COMBAT')
                     action('seed','SEEDED')
                 else:action('restart','RESTART')
                 assert not re.search('Could not pass event.*AstralPesca|Error occurred while enabling AstralPesca|Task .*AstralPesca.*generated an exception',content())

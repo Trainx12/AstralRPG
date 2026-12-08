@@ -4,3 +4,63 @@ e10_eco_modelo:
 e10_eco_memoria:
   Skills:
   - state{s=eco_astral} @self
+e15_astrallore_attack:
+  Skills:
+  - state{s=attack} @self
+e15_astrallore_hurt:
+  Skills:
+  - state{s=hurt} @self
+e15_astrallore_spawn:
+  Skills:
+  - state{s=spawn} @self
+e15_astrallore_death:
+  Skills:
+  - state{s=death} @self
+e15_astrallore_enrage:
+  Skills:
+  - state{s=enrage} @self
+e15_astrallore_tinta:
+  Skills:
+  - state{s=tinta} @self
+e15_astrallore_descarga:
+  Skills:
+  - state{s=descarga} @self
+e15_astrallore_pinza:
+  Skills:
+  - state{s=pinza} @self
+e15_astrallore_enroscar:
+  Skills:
+  - state{s=enroscar} @self
+e15_astrallore_pulso:
+  Skills:
+  - state{s=pulso} @self
+e15_astrallore_tridente:
+  Skills:
+  - state{s=tridente} @self
+e15_astrallore_mordida:
+  Skills:
+  - state{s=mordida} @self
+e15_astrallore_fuego:
+  Skills:
+  - state{s=fuego} @self
+e15_astrallore_golpe:
+  Skills:
+  - state{s=golpe} @self
+e15_astrallore_latigo:
+  Skills:
+  - state{s=latigo} @self
+e15_astrallore_eco_astral:
+  Skills:
+  - state{s=eco_astral} @self
+e15_astrallore_tajo:
+  Skills:
+  - state{s=tajo} @self
+e15_astrallore_rugido_astral:
+  Skills:
+  - state{s=rugido_astral} @self
+e15_astrallore_coletazo:
+  Skills:
+  - state{s=coletazo} @self
+e15_astrallore_torbellino:
+  Skills:
+  - state{s=torbellino} @self

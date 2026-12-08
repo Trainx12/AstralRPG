@@ -17,8 +17,7 @@ astral_calamar_abisal:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_calamar_abisal;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_anguila_electrica:
   Type: DROWNED
   Display: Anguila Eléctrica
@@ -38,8 +37,7 @@ astral_anguila_electrica:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_anguila_electrica;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_cangrejo_acorazado:
   Type: DROWNED
   Display: Cangrejo Acorazado
@@ -59,8 +57,7 @@ astral_cangrejo_acorazado:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_cangrejo_acorazado;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_serpiente_marina:
   Type: DROWNED
   Display: Serpiente Marina
@@ -80,8 +77,7 @@ astral_serpiente_marina:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_serpiente_marina;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_medusa_tormenta:
   Type: DROWNED
   Display: Medusa Tormenta
@@ -101,8 +97,7 @@ astral_medusa_tormenta:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_medusa_tormenta;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_ahogado_ancestral:
   Type: DROWNED
   Display: Ahogado Ancestral
@@ -122,8 +117,7 @@ astral_ahogado_ancestral:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_ahogado_ancestral;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_tiburon_astral:
   Type: DROWNED
   Display: Tiburón Astral
@@ -143,8 +137,7 @@ astral_tiburon_astral:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_tiburon_astral;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_salamandra_magma:
   Type: MAGMA_CUBE
   Display: Salamandra de Magma
@@ -164,8 +157,7 @@ astral_salamandra_magma:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_salamandra_magma;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_golem_magma_marino:
   Type: MAGMA_CUBE
   Display: Gólem de Magma Marino
@@ -185,8 +177,7 @@ astral_golem_magma_marino:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_golem_magma_marino;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_leviatan_astral:
   Type: DROWNED
   Display: Leviatán Astral
@@ -206,8 +197,7 @@ astral_leviatan_astral:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_leviatan_astral;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn
 astral_tentaculo_errante:
   Type: DROWNED
   Display: Tentáculo Errante
@@ -227,5 +217,4 @@ astral_tentaculo_errante:
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
   - model{m=astral_tentaculo_errante;s=1.0} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
-  - state{s=death} @self ~onDeath
+  - state{s=spawn} @self ~onSpawn

@@ -94,18 +94,18 @@ def menu_access(body):
 
 def build(jdk,server):
     OUT.mkdir(parents=True,exist_ok=True);work=Path(tempfile.mkdtemp(prefix='e13-build-',dir=ROOT/'.local'));classes=work/'classes';classes.mkdir()
-    deps=[p for p in (server/'libraries').rglob('*.jar') if any(k in p.name for k in ('paper-api','adventure-','guava-','annotations-','jspecify-','bungeecord-chat','examination-'))]
+    deps=[p for p in (server/'libraries').rglob('*.jar') if any(k in p.name for k in ('paper-api','adventure-','guava-','annotations-','jspecify-','bungeecord-chat','examination-','joml-'))]
     deps += [server/'plugins/mythicmobs.jar',server/'plugins/bettermodel.jar',server/'plugins/auraskills.jar',server/'plugins/Vault.jar',ROOT/'build/accesorios/AstralAccesorios.jar']
     # Dependencias aisladas: no modificar ni seguir enlaces del servidor de referencia.
     lib=work/'lib';lib.mkdir();local=[]
     for p in deps:
         target=lib/p.name;shutil.copyfile(p,target);local.append(target)
     deps=local
-    names=('AstralSets','AstralRaros','AstralColecciones','AstralLore','AstralArmadurasNuevas');source=ROOT/'datapack-src/runtime'
+    names=('AstralSets','AstralRaros','AstralColecciones','AstralLore','AstralArmadurasNuevas','AstralExpansionCombat','AstralPuzzleDisplay');source=ROOT/'datapack-src/runtime'
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),*[str(source/(n+'.java')) for n in names]],check=True)
     for name,base in [('AstralSets','cazas'),('AstralColecciones','pesca'),('AstralRaros','accesorios'),('AstralLore','lore')]:
         with zipfile.ZipFile(ROOT/f'build/{base}/{name}.jar') as z:files={n:z.read(n) for n in z.namelist() if not n.startswith('astral/'+name)}
-        files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')});write_zip(OUT/(name+'.jar'),files)
+        files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')});files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('Astral*Display*.class')} if name=='AstralLore' else {});files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')} if name=='AstralLore' else {});write_zip(OUT/(name+'.jar'),files)
     cfg=config();files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralArmadurasNuevas*.class')}
     files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     files['plugin.yml']="name: AstralArmadurasNuevas\nversion: 1.0.0\nmain: astral.AstralArmadurasNuevas\napi-version: '26.1.2'\ndepend: [AstralSets, AstralColecciones, AstralRaros, AstralAccesorios]\nsoftdepend: [AstralLore, AstralParty, AuraSkills, AstralCocina, AstralJefesInmunes]\ncommands:\n  armadurasnuevas: {}\npermissions:\n  astral.armadurasnuevas.admin:\n    default: op\n  astral.armadurasnuevas.ver:\n    default: false\n"

@@ -38,7 +38,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     long clock;
     static final class Hunt {
         final UUID owner; final String kind; final int level,tier,renac;
-        int kills,shield,step; long born; UUID boss;
+        int kills,shield,step,phaseLevel; long born,busy,meleeUntil; int attackToken; UUID boss;
         boolean phase,trial; final Set<UUID> adds=new HashSet<>(); final Set<UUID> fighters=new HashSet<>();
         BossBar bar=BossBar.bossBar(Component.text("Encargo"),0,BossBar.Color.PURPLE,BossBar.Overlay.PROGRESS);
         Hunt(UUID u,String k,int l,int t,int r,int n){owner=u;kind=k;level=l;tier=t;renac=r;kills=n;fighters.add(u);}
@@ -67,7 +67,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     @Override public void onDisable(){for(Hunt h:new ArrayList<>(hunts.values())){store(h);retreat(h);}if(healthy)save();access.forEach((u,a)->{Player p=Bukkit.getPlayer(u);if(p!=null)p.removeAttachment(a);});}
     boolean save(){if(!healthy)return false;try{
         Path dest=getDataFolder().toPath().resolve("data.yml"),tmp=dest.resolveSibling("data.yml.tmp");
-        Files.writeString(tmp,data.saveToString());try{Files.move(tmp,dest,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException ex){Files.move(tmp,dest,StandardCopyOption.REPLACE_EXISTING);}dirty=false;return true;
+        Files.writeString(tmp,data.saveToString());try{Files.move(tmp,dest,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException|AccessDeniedException ex){try{Files.move(tmp,dest,StandardCopyOption.REPLACE_EXISTING);}catch(AccessDeniedException ex2){Files.copy(tmp,dest,StandardCopyOption.REPLACE_EXISTING);Files.deleteIfExists(tmp);}}dirty=false;return true;
     }catch(IOException ex){healthy=false;getLogger().severe("Guardado E4 falló; bloqueado: "+ex);return false;}}
     boolean owner(Player p){return p.getName().equalsIgnoreCase("ByTrainx")||getConfig().getStringList("owners").contains(p.getUniqueId().toString());}
     public boolean enabled(Player p){return healthy&&(publico||owner(p));}
@@ -118,7 +118,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     Mob spawn(String id,Location at){var active=MythicBukkit.inst().getMobManager().spawnMob(id,at);if(active==null||!(active.getEntity().getBukkitEntity() instanceof Mob m))return null;return m;}
     boolean summon(Player p,Hunt h){Location at=safe(p,8);if(at==null){p.sendActionBar(Component.text("Buscá un claro amplio con piso seguro para invocar al jefe."));return false;}
         Mob m=spawn(cfg(h.kind,"mob"),at);if(m==null)return false;
-        h.boss=m.getUniqueId();h.born=clock;h.step=0;h.phase=false;h.shield=0;
+        h.boss=m.getUniqueId();h.born=clock;h.step=0;h.phase=false;h.phaseLevel=0;h.busy=0;h.meleeUntil=System.currentTimeMillis()+1800;h.attackToken++;h.shield=0;
         double hp=getConfig().getDouble("health."+h.tier)*getConfig().getDouble("levels."+h.level+".health");
         m.getAttribute(Attribute.MAX_HEALTH).setBaseValue(hp);m.getAttribute(Attribute.MAX_HEALTH).removeModifier(NamespacedKey.fromString("astral:renac"));if(h.renac>0)m.getAttribute(Attribute.MAX_HEALTH).addModifier(new org.bukkit.attribute.AttributeModifier(NamespacedKey.fromString("astral:renac"),h.renac,org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1));m.setHealth(m.getAttribute(Attribute.MAX_HEALTH).getValue());m.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(hit(h));
         m.setPersistent(false);m.setRemoveWhenFarAway(false);m.addScoreboardTag("astral.jefe");m.addScoreboardTag("astral.sinestados");m.addScoreboardTag("clearlag_exclude");m.getPersistentDataContainer().set(key("encounter"),PersistentDataType.STRING,h.owner.toString());
@@ -126,7 +126,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         for(Player viewer:m.getWorld().getPlayers())if(!h.fighters.contains(viewer.getUniqueId()))viewer.hideEntity(this,m);
         p.showTitle(Title.title(Component.text(cfg(h.kind,"name")),Component.text("¡El encargo empieza ahora!")));return true;
     }
-    double hit(Hunt h){return getConfig().getDouble("damage."+h.tier)*getConfig().getDouble("levels."+h.level+".damage")*(Bukkit.getPluginManager().isPluginEnabled("AstralProgression")?1:1+.5*h.renac);}
+    double hit(Hunt h){return getConfig().getDouble("damage."+h.tier)*getConfig().getDouble("levels."+h.level+".damage")*(1+.15*h.phaseLevel)*(Bukkit.getPluginManager().isPluginEnabled("AstralProgression")?1:1+.5*h.renac);}
     LivingEntity boss(Hunt h){return h.boss==null?null:Bukkit.getEntity(h.boss) instanceof LivingEntity l?l:null;}
     void retreat(Hunt h){LivingEntity m=boss(h);if(m!=null)m.remove();h.boss=null;for(UUID id:h.adds){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}h.adds.clear();Player p=Bukkit.getPlayer(h.owner);if(p!=null)p.hideBossBar(h.bar);for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.resetPlayerTime();marks.remove(u);}}
     void cancel(Player p){Hunt h=hunts.remove(p.getUniqueId());if(h!=null)retreat(h);data.set(path(p)+"contract",null);save();}
@@ -136,46 +136,74 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         LivingEntity m=boss(h);
         if(h.boss!=null&&(m==null||m.isDead()||!nearbyEntity(p,m,48)||clock-h.born>600)){retreat(h);p.sendMessage("§7El jefe se retiró. /cazas invocar para volver a intentarlo.");continue;}
         if(m==null){h.bar.name(Component.text(cfg(h.kind,"name")+" · "+h.kills+"/"+goal(h)));h.bar.progress(Math.min(1f,(float)h.kills/goal(h)));}
-        else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));if(clock%6==0)ability(h,p,m);}
+        else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));if(clock%6==0)ability(h,p,m);if(nearbyEntity(p,m,3))basic(h,p);}
         p.showBossBar(h.bar);
     }}
     boolean nearbyEntity(Player p,Entity e,double r){return e!=null&&p.getWorld()==e.getWorld()&&p.getLocation().distanceSquared(e.getLocation())<=r*r;}
-    void warn(Hunt h,Location at,String msg,Particle particle){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48)){p.showTitle(Title.title(Component.text(msg),Component.text("¡Movete de la zona marcada!")));if(score(p,"astral.fx",1)>0)p.spawnParticle(particle,at.clone().add(0,.3,0),24,2,.1,2,.01);}}}
+    Color bossColor(String kind){return switch(kind){case "colmena"->Color.LIME;case "eclipse"->Color.PURPLE;case "brasas"->Color.ORANGE;default->Color.FUCHSIA;};}
+    void ring(Hunt h,Location at,Particle particle,double radius){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48))for(int i=0;i<40;i++){double a=i*Math.PI/20;p.spawnParticle(particle,at.clone().add(Math.cos(a)*radius,.2,Math.sin(a)*radius),1,0,0,0,0);}}}
+    void warn(Hunt h,Location at,String msg,Particle particle){warn(h,at,msg,particle,4,true);}
+    void warn(Hunt h,Location at,String msg,Particle particle,double radius){warn(h,at,msg,particle,radius,true);}
+    void warn(Hunt h,Location at,String msg,Particle particle,double radius,boolean showTitle){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48)){if(showTitle)p.showTitle(Title.title(Component.text(msg),Component.text("¡Movete de la zona marcada!")));else p.sendActionBar(Component.text(msg+" Salí del círculo."));p.playSound(at,Sound.BLOCK_NOTE_BLOCK_CHIME,.8f,.6f);}}ring(h,at,particle,radius);if(showTitle)later(h,6,()->ring(h,at,particle,radius));}
     void later(Hunt h,int ticks,Runnable action){UUID id=h.boss;Bukkit.getScheduler().runTaskLater(this,()->{if(healthy&&id!=null&&id.equals(h.boss)&&boss(h)!=null&&hunts.get(h.owner)==h)action.run();},ticks);}
     void animate(Hunt h,String state){LivingEntity m=boss(h);if(m!=null)MythicBukkit.inst().getAPIHelper().castSkill(m,"e4_"+state);}
-    void area(Hunt h,Location at,double radius,double factor,PotionEffectType effect,boolean pull){LivingEntity m=boss(h);if(m==null)return;for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p==null||!eligible(p)||p.getWorld()!=at.getWorld()||p.getLocation().distanceSquared(at)>radius*radius)continue;
-        if(p.isInvulnerable())continue;p.damage(hit(h)*factor,m);if(p.getLastDamageCause()==null||p.getLastDamageCause().isCancelled())continue;if(effect!=null)p.addPotionEffect(new PotionEffect(effect,60,1));if(pull){Vector v=at.toVector().subtract(p.getLocation().toVector());if(v.lengthSquared()>.01)p.setVelocity(v.normalize().multiply(.8).setY(.2));}}}
+    void area(Hunt h,Location at,double radius,double factor,PotionEffectType effect,boolean pull){LivingEntity m=boss(h);if(m==null)return;AstralExpansionCombat.impactFx(this,at,radius,bossColor(h.kind),h.fighters);for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p==null||!eligible(p)||p.getWorld()!=at.getWorld()||p.getLocation().distanceSquared(at)>radius*radius)continue;
+        if(p.isInvulnerable())continue;p.damage(hit(h)*factor,m);if(p.getLastDamageCause()==null||p.getLastDamageCause().isCancelled())continue;if(effect!=null)p.addPotionEffect(new PotionEffect(effect,60,1));if(pull){Vector v=at.toVector().subtract(p.getLocation().toVector());if(v.lengthSquared()>.01)p.setVelocity(v.normalize().multiply(.8).setY(.2));}p.playSound(at,Sound.ENTITY_GENERIC_EXPLODE,.5f,1.2f);}}
     void add(Hunt h,Location at,EntityType type,int life){
         if(h.adds.size()>=6)return;Entity e=at.getWorld().spawnEntity(at,type);if(!(e instanceof Mob m)){e.remove();return;}m.setPersistent(false);m.setRemoveWhenFarAway(false);m.getPersistentDataContainer().set(key("add"),PersistentDataType.STRING,h.owner.toString());m.addScoreboardTag("astral.no_combat_xp");m.addScoreboardTag("clearlag_exclude");m.getAttribute(Attribute.MAX_HEALTH).setBaseValue(getConfig().getDouble("health."+h.tier)*.1);m.setHealth(m.getAttribute(Attribute.MAX_HEALTH).getValue());m.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(hit(h)*.25);Player p=Bukkit.getPlayer(h.owner);m.setTarget(p);h.adds.add(m.getUniqueId());for(Player v:m.getWorld().getPlayers())if(!h.fighters.contains(v.getUniqueId()))v.hideEntity(this,m);
         Bukkit.getScheduler().runTaskLater(this,()->{if(m.isValid()){if(type==EntityType.CAVE_SPIDER&&h.boss!=null){warn(h,m.getLocation(),"¡Cría venenosa!",Particle.WITCH);later(h,20,()->{if(m.isValid()){area(h,m.getLocation(),3,.5,PotionEffectType.POISON,false);m.remove();h.adds.remove(m.getUniqueId());}});}else{m.remove();h.adds.remove(m.getUniqueId());}}},life);
     }
     void ability(Hunt h,Player p,LivingEntity m){
-        if(!h.phase&&m.getHealth()<=m.getAttribute(Attribute.MAX_HEALTH).getValue()*.5){h.phase=true;p.sendMessage("§d¡Segunda fase!");if(h.kind.equals("eclipse"))for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.setPlayerTime(18000,false);}}
-        int step=h.step++%3;animate(h,h.kind+"_"+step);Location at=p.getLocation().clone();
+        double ratio=m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue();int phase=ratio<=.33?2:ratio<=.66?1:0;
+        if(phase>h.phaseLevel){h.attackToken++;h.phaseLevel=phase;h.phase=true;animate(h,"enrage");m.getAttribute(Attribute.ATTACK_DAMAGE).setBaseValue(hit(h));
+            for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null){f.sendMessage("§d¡Fase "+(phase+1)+": el jefe enfurece!");f.playSound(m.getLocation(),Sound.ENTITY_RAVAGER_ROAR,1.3f,.7f);if(h.kind.equals("eclipse"))f.setPlayerTime(18000,false);}}
+            later(h,h.kind.equals("colmena")?15:16,()->AstralExpansionCombat.impactFx(this,m.getLocation(),5,bossColor(h.kind),h.fighters));
+            h.busy=System.currentTimeMillis()+1700;return;
+        }
+        if(System.currentTimeMillis()<h.busy)return;h.busy=System.currentTimeMillis()+2100;
+        h.attackToken++;int step=h.step++%(h.phaseLevel>0?4:3);animate(h,h.kind+"_"+step);Location at=p.getLocation().clone();
         switch(h.kind){
             case "colmena"->{
-                if(step==0){warn(h,at,"¡Red de seda!",Particle.WITCH);later(h,30,()->area(h,at,3,.4,PotionEffectType.SLOWNESS,false));}
-                else if(step==1){warn(h,at,"¡Crías de la Colmena!",Particle.WITCH);later(h,30,()->{for(int i=0;i<(h.phase?5:3);i++)add(h,m.getLocation(),EntityType.CAVE_SPIDER,60);});}
-                else{warn(h,at,"¡Salto aplastante!",Particle.CLOUD);m.setVelocity(new Vector(0,h.phase?1:.6,0));later(h,35,()->{Location landing=safe(p,3);if(landing!=null)m.teleport(landing);area(h,at,4,1.3,null,false);});}
+                if(step==0){warn(h,at,"¡Red de seda!",Particle.WITCH,3);later(h,13,()->area(h,at,3,.4,PotionEffectType.SLOWNESS,false));}
+                else if(step==1){warn(h,m.getLocation(),"¡Enjambre!",Particle.WITCH);later(h,16,()->{for(int i=0;i<(h.phase?5:3);i++)add(h,m.getLocation(),EntityType.CAVE_SPIDER,60);});}
+                else if(step==2){warn(h,at,"¡Salto aplastante!",Particle.CLOUD);m.setVelocity(new Vector(0,.6,0));later(h,17,()->{Location landing=clearAt(at)?at:safe(p,3);if(landing!=null)m.teleport(landing);area(h,at,4,1.3,null,false);});}
+                else{warn(h,at,"¡Lluvia de seda!",Particle.WITCH,5);later(h,16,()->area(h,at,5,.8,PotionEffectType.SLOWNESS,false));}
             }
-            case "eclipse"->{if(step==0){warn(h,at,"¡El Eclipse te marca!",Particle.SOUL);later(h,30,()->{if(nearbyEntity(p,m,32))marks.put(p.getUniqueId(),System.currentTimeMillis()+8000);});}
-                else if(step==1){warn(h,at,"¡Llega la manada!",Particle.SOUL);later(h,30,()->{for(int i=0;i<3;i++)add(h,m.getLocation(),EntityType.WOLF,200);});}
-                else{warn(h,at,"¡Furia del Eclipse!",Particle.SOUL);later(h,25,()->area(h,at,h.phase?5:3,h.phase?1.8:1.1,null,false));}}
-            case "brasas"->{if(step==0){warn(h,at,"¡Charco de brasas!",Particle.FLAME);later(h,30,()->{for(int i=0;i<4;i++)later(h,i*20,()->{warn(h,at,"¡Piso ardiente!",Particle.FLAME);area(h,at,3,.45,null,false);});});}
-                else if(step==1){warn(h,m.getLocation(),"¡Escudo: prepará tres golpes cargados!",Particle.FLAME);later(h,30,()->h.shield=3);}
-                else{warn(h,at,"¡Meteoro!",Particle.FLAME);later(h,40,()->area(h,at,h.phase?5:3,1.6,null,false));}}
-            case "vacio"->{if(step==0){warn(h,at,"¡Mirá atrás!",Particle.PORTAL);Location behind=at.clone().subtract(at.getDirection().setY(0).normalize().multiply(3));later(h,30,()->{Location landing=clearAt(behind)?behind:safe(p,3);if(landing!=null)m.teleport(landing);});}
-                else if(step==1){warn(h,m.getLocation(),"¡Tres ecos falsos: buscá el real!",Particle.PORTAL);later(h,30,()->{for(int i=0;i<3;i++){Location a=m.getLocation().add(Math.cos(i*2.1)*3,0,Math.sin(i*2.1)*3);if(!clearAt(a))continue;Mob clone=spawn(cfg("vacio","mob"),a);if(clone!=null){clone.setAI(false);clone.setPersistent(false);clone.setRemoveWhenFarAway(false);clone.getPersistentDataContainer().set(key("clone"),PersistentDataType.STRING,h.owner.toString());h.adds.add(clone.getUniqueId());later(h,100,()->{clone.remove();h.adds.remove(clone.getUniqueId());});}}});}
-                else{Location center=m.getLocation();warn(h,center,"¡Pulso del Vacío!",Particle.PORTAL);later(h,35,()->area(h,center,h.phase?9:7,.9,null,true));}}
+            case "eclipse"->{
+                if(step==0){warn(h,at,"¡El Eclipse te marca!",Particle.SOUL);later(h,12,()->{if(nearbyEntity(p,m,32))marks.put(p.getUniqueId(),System.currentTimeMillis()+8000);});}
+                else if(step==1){warn(h,m.getLocation(),"¡Llega la manada!",Particle.SOUL);later(h,12,()->{for(int i=0;i<3;i++)add(h,m.getLocation(),EntityType.WOLF,200);});}
+                else if(step==2){warn(h,at,"¡Doble zarpazo!",Particle.SOUL);later(h,10,()->area(h,at,4,.55,null,false));later(h,15,()->area(h,at,4,.55,null,false));}
+                else{warn(h,at,"¡Embestida del Eclipse!",Particle.SOUL,3);later(h,13,()->{Vector v=at.toVector().subtract(m.getLocation().toVector());if(v.lengthSquared()>.01)m.setVelocity(v.normalize().multiply(1.1).setY(.2));area(h,at,3,1.3,null,false);});}
+            }
+            case "brasas"->{
+                if(step==0){warn(h,at,"¡Golpe de magma!",Particle.FLAME);later(h,15,()->{area(h,at,4,1.1,null,false);for(int i=1;i<=3;i++)later(h,i*20,()->area(h,at,3,.3,null,false));});}
+                else if(step==1){warn(h,m.getLocation(),"¡Escudo: tres golpes cargados!",Particle.FLAME);later(h,8,()->h.shield=3);later(h,20,()->area(h,m.getLocation(),5,.5,null,false));}
+                else if(step==2){warn(h,at,"¡Lluvia de magma!",Particle.FLAME,3);later(h,16,()->area(h,at,3,.8,null,false));Location second=at.clone().add(3,0,0);warn(h,second,"¡Segunda caída!",Particle.FLAME,3);later(h,21,()->area(h,second,3,.8,null,false));}
+                else{Location center=m.getLocation();warn(h,center,"¡Erupción!",Particle.FLAME,7);later(h,15,()->area(h,center,7,1.2,null,false));}
+            }
+            case "vacio"->{
+                if(step==0){warn(h,at,"¡Mirá atrás!",Particle.PORTAL);Vector dir=at.getDirection().setY(0);if(dir.lengthSquared()<1e-4)dir=new Vector(0,0,1);else dir.normalize();Location behind=at.clone().subtract(dir.multiply(3));later(h,11,()->{Location landing=clearAt(behind)?behind:safe(p,3);if(landing!=null){m.teleport(landing);for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.playSound(landing,Sound.ENTITY_ENDERMAN_TELEPORT,1f,.8f);}}});}
+                else if(step==1){warn(h,m.getLocation(),"¡Tres ecos falsos: buscá el real!",Particle.PORTAL);later(h,14,()->{for(int i=0;i<3&&h.adds.size()<6;i++){Location a=m.getLocation().add(Math.cos(i*2.1)*3,0,Math.sin(i*2.1)*3);if(!clearAt(a))continue;Mob clone=spawn(cfg("vacio","mob"),a);if(clone!=null){clone.setAI(false);clone.setPersistent(false);clone.setRemoveWhenFarAway(false);clone.getPersistentDataContainer().set(key("clone"),PersistentDataType.STRING,h.owner.toString());h.adds.add(clone.getUniqueId());for(Player viewer:clone.getWorld().getPlayers())if(!h.fighters.contains(viewer.getUniqueId()))viewer.hideEntity(this,clone);later(h,100,()->{clone.remove();h.adds.remove(clone.getUniqueId());});}}});}
+                else{Location center=m.getLocation();warn(h,center,step==2?"¡Pulso del Vacío!":"¡Singularidad!",Particle.PORTAL,step==2?7:9);later(h,15,()->area(h,center,step==2?7:9,step==2?.9:1.2,null,true));}
+            }
         }
     }
     Hunt encounter(Entity e){if(e==null)return null;String u=e.getPersistentDataContainer().get(key("encounter"),PersistentDataType.STRING);if(u==null)u=e.getPersistentDataContainer().get(key("add"),PersistentDataType.STRING);if(u==null)u=e.getPersistentDataContainer().get(key("clone"),PersistentDataType.STRING);try{return u==null?null:hunts.get(UUID.fromString(u));}catch(IllegalArgumentException ex){return null;}}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void hurtBoss(EntityDamageEvent e){Hunt h=encounter(e.getEntity());if(h!=null&&e.getEntity().getUniqueId().equals(h.boss)&&System.currentTimeMillis()>=h.busy&&e.getFinalDamage()>0)animate(h,"hurt");}
+    void basic(Hunt h,Player p){
+                if(System.currentTimeMillis()<Math.max(h.busy,h.meleeUntil))return;h.meleeUntil=System.currentTimeMillis()+1200;int token=++h.attackToken;
+                animate(h,"attack");Location at=p.getLocation().clone();warn(h,at,"¡Ataque!",Particle.CRIT,3,false);
+                later(h,h.kind.equals("eclipse")?9:10,()->{if(h.attackToken!=token)return;strike=true;try{area(h,at,3,1,null,false);}finally{strike=false;}});return;
+    }
+    boolean strike;
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void damage(EntityDamageByEntityEvent e){
         Entity attacker=e.getDamageSource().getCausingEntity();Hunt h=encounter(e.getEntity());
         if(h!=null){if(!(attacker instanceof Player p)||!h.fighters.contains(p.getUniqueId())||!eligible(p)){e.setCancelled(true);return;}
             if(e.getEntity().getPersistentDataContainer().has(key("clone"))){e.setCancelled(true);e.getEntity().remove();h.adds.remove(e.getEntity().getUniqueId());return;}
             if(h.shield>0&&e.getEntity().getUniqueId().equals(h.boss)){e.setCancelled(true);if(e.getDamager() instanceof Player&&p.getAttackCooldown()>=.9){h.shield--;p.sendMessage("§6Escudo: "+h.shield+" golpes restantes.");}return;}}
-        Hunt source=attacker==null?null:encounter(attacker);if(source!=null){if(!(e.getEntity() instanceof Player p)||!eligible(p)||!source.fighters.contains(p.getUniqueId())){e.setCancelled(true);return;}if(marks.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())e.setDamage(e.getDamage()*1.5);}
+        Hunt source=attacker==null?null:encounter(attacker);if(source!=null){if(!(e.getEntity() instanceof Player p)||!eligible(p)||!source.fighters.contains(p.getUniqueId())){e.setCancelled(true);return;}if(!strike&&attacker.getUniqueId().equals(source.boss)&&e.getCause()==EntityDamageEvent.DamageCause.ENTITY_ATTACK){
+                e.setCancelled(true);basic(source,p);return;
+            }if(marks.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())e.setDamage(e.getDamage()*1.5);}
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void otherDamage(EntityDamageEvent e){if(encounter(e.getEntity())!=null&&!(e instanceof EntityDamageByEntityEvent))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e){Hunt h=encounter(e.getEntity());if(h!=null&&(!(e.getTarget() instanceof Player p)||!h.fighters.contains(p.getUniqueId())||!eligible(p)))e.setCancelled(true);}

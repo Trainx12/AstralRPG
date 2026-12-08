@@ -14,7 +14,7 @@ astral_rey_colmena:
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
+  - state{s=spawn} @self ~onSpawn
   - state{s=death} @self ~onDeath
 astral_lobo_eclipse:
   Type: WOLF
@@ -32,7 +32,7 @@ astral_lobo_eclipse:
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
+  - state{s=spawn} @self ~onSpawn
   - state{s=death} @self ~onDeath
 astral_senor_brasas:
   Type: IRON_GOLEM
@@ -50,7 +50,7 @@ astral_senor_brasas:
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
+  - state{s=spawn} @self ~onSpawn
   - state{s=death} @self ~onDeath
 astral_coloso_vacio:
   Type: IRON_GOLEM
@@ -68,7 +68,7 @@ astral_coloso_vacio:
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
-  - state{s=attack} @self ~onAttack
+  - state{s=spawn} @self ~onSpawn
   - state{s=death} @self ~onDeath
 astral_npc_maestra_gremio:
   Type: VILLAGER
@@ -82,5 +82,5 @@ astral_npc_maestra_gremio:
     Despawn: false
   Skills:
   - model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn
-  - state{s=saludo} @self ~onInteract
+  - state{s=hablar} @self ~onInteract
   - addtag{tag=astral.sincombate} @self ~onSpawn

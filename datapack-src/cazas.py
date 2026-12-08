@@ -72,8 +72,8 @@ def mythic(cfg):
     for k,row in cfg['hunts'].items():
         result[row['mob']]=dict(Type={'colmena':'SPIDER','eclipse':'WOLF','brasas':'IRON_GOLEM','vacio':'IRON_GOLEM'}[k],Display=row['name'],Health=2000,
             Options=dict(PreventOtherDrops=True,PreventSunburn=True,Despawn=True,Silent=True,FollowRange=48,PreventRandomEquipment=True),
-            Skills=[f'model{{m={row["mob"]};s=1.0}} @self ~onSpawn','addtag{tag=astral.jefe} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn','state{s=attack} @self ~onAttack','state{s=death} @self ~onDeath'])
-    result['astral_npc_maestra_gremio']=dict(Type='VILLAGER',Display='&6Maestra del Gremio',Health=100,Options=dict(NoAI=True,Invincible=True,Silent=True,PreventOtherDrops=True,Despawn=False),Skills=['model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn','state{s=saludo} @self ~onInteract','addtag{tag=astral.sincombate} @self ~onSpawn'])
+            Skills=[f'model{{m={row["mob"]};s=1.0}} @self ~onSpawn','addtag{tag=astral.jefe} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn','state{s=spawn} @self ~onSpawn','state{s=death} @self ~onDeath'])
+    result['astral_npc_maestra_gremio']=dict(Type='VILLAGER',Display='&6Maestra del Gremio',Health=100,Options=dict(NoAI=True,Invincible=True,Silent=True,PreventOtherDrops=True,Despawn=False),Skills=['model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn','state{s=hablar} @self ~onInteract','addtag{tag=astral.sincombate} @self ~onSpawn'])
     return yaml.safe_dump(result,allow_unicode=True,sort_keys=False)
 
 
@@ -105,9 +105,10 @@ def build(jdk,server):
     OUT.mkdir(parents=True,exist_ok=True);work=Path(tempfile.mkdtemp(prefix='e4-build-',dir=ROOT/'.local'));classes=work/'classes';classes.mkdir()
     deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar'),*(server/'plugins').glob('*.jar')]
     source=ROOT/'datapack-src/runtime'
-    subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),*[str(source/(n+'.java')) for n in ('AstralSets','AstralColecciones','AstralCazas')]],check=True)
+    subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),*[str(source/(n+'.java')) for n in ('AstralSets','AstralColecciones','AstralCazas','AstralExpansionCombat')]],check=True)
     cfg=config();body=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralCazas*.class')}
+    files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
     files['config.yml']=body
     files['plugin.yml']="name: AstralCazas\nversion: 1.0.0\nmain: astral.AstralCazas\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios]\nsoftdepend: [Vault, AstralParty, AstralProgression, AstralJefesInmunes, AstralTamanos]\ncommands:\n  cazas: {}\npermissions:\n  astral.cazas.admin:\n    default: op\n  astral.cazas.ver:\n    default: false\n"
     write_zip(OUT/'AstralCazas.jar',files)
@@ -116,8 +117,8 @@ def build(jdk,server):
         with zipfile.ZipFile(original) as z:files={n:z.read(n) for n in z.namelist() if not n.startswith('astral/'+name)}
         files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')})
         write_zip(OUT/(name+'.jar'),files)
-    animations={'colmena':['telarana','telarana','salto_colmena'],'eclipse':['aullido','aullido','zarpazo_eclipse'],'brasas':['golpe_magma','escudo_brasas','golpe_magma'],'vacio':['pulso_vacio','clones_vacio','pulso_vacio']}
-    skills={f'e4_{k}_{n}':{'Skills':[f'state{{s={state}}} @self']} for k,states in animations.items() for n,state in enumerate(states)}
+    from expansion_combate import cazas_skills
+    skills=cazas_skills()
     (OUT/'cazas-skills.yml').write_text(yaml.safe_dump(skills,sort_keys=False),encoding='utf8')
     (OUT/'config.yml').write_text(body,encoding='utf8');(OUT/'cazas.yml').write_text(mythic(cfg),encoding='utf8');write_zip(OUT/'pack-delta.zip',existing_art())
     for name in ('principal','guia_astral'):

@@ -39,10 +39,11 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     final Map<UUID,org.bukkit.permissions.PermissionAttachment> permissions=new HashMap<>();
     YamlConfiguration state; File stateFile; AstralMazSecrets secrets; boolean publico; long pulse;
     String week,affix,bless; Papi papi;
+    AstralPuzzleDisplay displays;
     TextDisplay sign;
     static final class View implements InventoryHolder {public Inventory getInventory(){return null;}}
     @Override public void onEnable(){
-        saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        displays=new AstralPuzzleDisplay(this);saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         for(String k:getConfig().getConfigurationSection("dungeons").getKeys(false))
             for(String w:getConfig().getStringList("dungeons."+k+".worlds"))worlds.put(w,k);
         stateFile=new File(getDataFolder(),"estado.yml");state=YamlConfiguration.loadConfiguration(stateFile);
@@ -52,7 +53,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         for(Player p:Bukkit.getOnlinePlayers())permission(p);
         Bukkit.getScheduler().runTaskTimer(this,this::pulse,20,20);
     }
-    @Override public void onDisable(){for(Run r:new ArrayList<>(runs.values()))abort(r);if(sign!=null)sign.remove();save();if(papi!=null)papi.unregister();}
+    @Override public void onDisable(){if(displays!=null)displays.close();for(Run r:new ArrayList<>(runs.values()))abort(r);if(sign!=null)sign.remove();save();if(papi!=null)papi.unregister();}
     void makeSign(){
         if(sign!=null)sign.remove();World w=Bukkit.getWorld(getConfig().getString("sign.world",""));if(w==null)return;
         sign=w.spawn(new Location(w,getConfig().getDouble("sign.x"),getConfig().getDouble("sign.y"),getConfig().getDouble("sign.z")),TextDisplay.class,e->{

@@ -6,24 +6,25 @@ Preparado local; no instalado ni anunciado. Paper 26.1.2 / Java 25.
 |---|---|---|
 | `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `cf67e1af27c5410ce7b2c14af7d0abf424e2e3b09ee87d4d10ab6a590e13d9e1` |
 | `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
-| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `6aca6626de1faa4ae22f5549446138fc70eadd50189329bd198dae4c7a0b53b0` |
+| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `a49e870a1fa3089641af1d03c03977a63408209de03cb9af2f8d218a99da4775` |
 | `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `adf6dd88827ca0b4325c34b48cb49053f7913c460ec206684098035094a58f08` |
 | `build/pesca/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `35ec7eba06df689dced0c05c4df12f8102e4e84bacac5174eaefc2cd89a525ef` |
 | `build/pesca/model-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `c1bc5cc71c899dfca4bfa5c59bac65c69c545059032fe224b9a0a525b1dbe2b8` |
 | `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `e2db9afb6a6cd70f8c438ddaab05f03ccb61b37bed1225ddaee21801a8b3f0c5` |
-| `build/pesca/pesca.yml` | `plugins/MythicMobs/Mobs/pesca.yml` | `bc7ee45f11554eb61cb70cd4ca64ec2e6d6e3cb8ac15bccb2678dbffb361a9b6` |
+| `build/pesca/pesca-skills.yml` | `plugins/MythicMobs/Skills/pesca-skills.yml` | `68a33dd893a74366fb80591e9e8fcfed568c3b1fdf8e062edb8ef1b43da05899` |
+| `build/pesca/pesca.yml` | `plugins/MythicMobs/Mobs/pesca.yml` | `dad24073ce1a9105809c568ef6cea9d90805a75de2bbf527843cbfb47d59d2c6` |
 | `build/pesca/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `2ef26df8bc592898dcb6a490c199489a669b2c644e978c3fdabe132b64e703aa` |
-| `build/models/astral_calamar_abisal.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_calamar_abisal.bbmodel` | `3a5b5b2c08229ffe34aa8b95b473cfd489aa369336fce386be0bcd80d54cc6ee` |
-| `build/models/astral_anguila_electrica.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_anguila_electrica.bbmodel` | `4a3d62b4087f0653485f971e90cf6568862200c65130e8045171f2d0ebb10c90` |
-| `build/models/astral_cangrejo_acorazado.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_cangrejo_acorazado.bbmodel` | `632a0013dfc3a8f5a802e9b7afa34339fa5f60ad2aaefbfca289adc03c6aeb46` |
-| `build/models/astral_serpiente_marina.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_serpiente_marina.bbmodel` | `08376db5898edaa65d55db2da34d9f33f666a8768e7123f537db86e509ffcb82` |
-| `build/models/astral_medusa_tormenta.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_medusa_tormenta.bbmodel` | `8b5c6c3c95de6f1fc20814706e7b3d467d8ac5fb44cb2bd5b46962c27958e2f8` |
-| `build/models/astral_ahogado_ancestral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_ahogado_ancestral.bbmodel` | `e1378de96297ee66ec44acfd9ab0b73a05b72fcc7fe96b5012fba91f0059dc8b` |
-| `build/models/astral_tiburon_astral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_tiburon_astral.bbmodel` | `c165f6e6306a2cdda738b3c5c381251543f662a5818d22c626a74f79ed6465c7` |
-| `build/models/astral_salamandra_magma.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_salamandra_magma.bbmodel` | `bd49a8b808ae5f5d43443eec758769df27bf209e1c20c5130f91234709376df7` |
-| `build/models/astral_golem_magma_marino.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_golem_magma_marino.bbmodel` | `e08c2e1c68fdec378cd51efaa35f5b8ac4d82a95532a2801d31132c059643e86` |
-| `build/models/astral_leviatan_astral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_leviatan_astral.bbmodel` | `dc32770b6259b16ca967568d0b38ea6939694891fcfab5146c14cc52f14f198f` |
-| `build/models/astral_tentaculo_errante.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_tentaculo_errante.bbmodel` | `4af4801848670dffb96543933d3bd9a7c342c030d5153e19c17cc7906f012666` |
+| `build/models/astral_calamar_abisal.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_calamar_abisal.bbmodel` | `0c8c45c2088cdaa83e9a4b659b93b39b0ec7069351d1cd4825aecf041497f5cc` |
+| `build/models/astral_anguila_electrica.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_anguila_electrica.bbmodel` | `46459288ace1e98c792745bc7278f5b52d0c8d3403a94882d405261882413f5c` |
+| `build/models/astral_cangrejo_acorazado.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_cangrejo_acorazado.bbmodel` | `dad74ff88e2d9a87baa63a270e567206af42e2be7f6ce0ea8c5f71107187694b` |
+| `build/models/astral_serpiente_marina.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_serpiente_marina.bbmodel` | `4a0cc08dee00863b05e6ac3e5ba4560467cb81bbce2340314273377895e6c500` |
+| `build/models/astral_medusa_tormenta.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_medusa_tormenta.bbmodel` | `bcec254fcb0df5f8cd0d715d0bac5905d044d9a5d1e25cbef0e2b3ef15c79ba4` |
+| `build/models/astral_ahogado_ancestral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_ahogado_ancestral.bbmodel` | `a4658aecbc4f79facb2211fde7b1f4b1ba65d650e856cc72753385f7d3e69584` |
+| `build/models/astral_tiburon_astral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_tiburon_astral.bbmodel` | `f7fe3fcfeaa23ed68ac395968e96bb48c88d623e79eafdc7793184119be1f699` |
+| `build/models/astral_salamandra_magma.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_salamandra_magma.bbmodel` | `c67b861dc0f8e054ad76916596cef064ef608246fe2aaace176bf7b5d0e3df13` |
+| `build/models/astral_golem_magma_marino.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_golem_magma_marino.bbmodel` | `070578c033f266c1441cb16d9e9d4b88042a36ee89aa7cb2e3420d9093f96440` |
+| `build/models/astral_leviatan_astral.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_leviatan_astral.bbmodel` | `1aeab418d6a9da8eba9aad77f7a0db223042c091e434e37e598afc6a62600dc9` |
+| `build/models/astral_tentaculo_errante.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_tentaculo_errante.bbmodel` | `1989f21f78704903aca903dc2753887116da78e8e6efb973bb67c6675cac4169` |
 
 ## Uso y balance E5
 
@@ -160,4 +161,4 @@ la auditoría de referencias del delta y `tools/verificar_terceros.py` sobre los
 versionados/ZIP. AstralMesa se conserva mediante sus eventos; el premio específico de
 Pescador Astral con el conjunto remoto de plugins sigue en la lista de prueba del dueño.
 
-Paper local: 147 controles runtime y 12 de entrega, sin fallas.
+Paper local: 218 controles runtime y 12 de entrega, sin fallas.

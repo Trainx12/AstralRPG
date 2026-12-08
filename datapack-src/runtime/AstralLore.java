@@ -22,6 +22,8 @@ import net.kyori.adventure.key.Key;
 
 /** E10. Interacciones indexadas por bloque, sin recorridas por tick ni escrituras de mundo. */
 public final class AstralLore extends JavaPlugin implements Listener, CommandExecutor {
+    AstralPuzzleDisplay displays;
+    AstralExpansionCombat combat;
     YamlConfiguration state;
     boolean healthy=true,publico;
     final Map<String,Point> points=new HashMap<>();
@@ -49,7 +51,8 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     }
     void message(Player p,String s){p.sendMessage(Component.text(s));}
     public void onEnable(){
-        saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        combat=new AstralExpansionCombat(this);
+        displays=new AstralPuzzleDisplay(this);saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         try{state=new YamlConfiguration();File f=new File(getDataFolder(),"data.yml");if(f.exists())state.load(f);validateState();}
         catch(Exception e){healthy=false;state=new YamlConfiguration();getLogger().severe("Datos ilegibles; E10 bloqueado, conservar data.yml: "+e);}
         getCommand("lore").setExecutor(this);Bukkit.getPluginManager().registerEvents(this,this);index();
@@ -67,12 +70,12 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     void attach(Player p){var a=access.computeIfAbsent(p.getUniqueId(),u->p.addAttachment(this));a.setPermission("astral.lore.ver",enabled(p));}
     boolean save(){
         if(!healthy)return false;
-        try{Path dir=getDataFolder().toPath();Files.createDirectories(dir);Path tmp=dir.resolve("data.tmp");Files.writeString(tmp,state.saveToString());
-            try{Files.move(tmp,dir.resolve("data.yml"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}
-            catch(AtomicMoveNotSupportedException e){Files.move(tmp,dir.resolve("data.yml"),StandardCopyOption.REPLACE_EXISTING);}return true;
+        try{Path dir=getDataFolder().toPath();Files.createDirectories(dir);Path tmp=dir.resolve("data.tmp"),dest=dir.resolve("data.yml");Files.writeString(tmp,state.saveToString());
+            try{Files.move(tmp,dest,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}
+            catch(AtomicMoveNotSupportedException|AccessDeniedException e){try{Files.move(tmp,dest,StandardCopyOption.REPLACE_EXISTING);}catch(AccessDeniedException e2){Files.copy(tmp,dest,StandardCopyOption.REPLACE_EXISTING);Files.deleteIfExists(tmp);}}return true;
         }catch(IOException e){healthy=false;Bukkit.getOnlinePlayers().forEach(this::attach);getLogger().severe("No se pudo guardar E10; bloqueado: "+e);return false;}
     }
-    public void onDisable(){if(healthy)save();for(var u:new ArrayList<>(bosses.keySet()))clearBoss(u);for(var e:access.entrySet()){Player p=Bukkit.getPlayer(e.getKey());if(p!=null)p.removeAttachment(e.getValue());}}
+    public void onDisable(){if(displays!=null)displays.close();if(combat!=null)combat.close();if(healthy)save();for(var u:new ArrayList<>(bosses.keySet()))clearBoss(u);for(var e:access.entrySet()){Player p=Bukkit.getPlayer(e.getKey());if(p!=null)p.removeAttachment(e.getValue());}}
     String key(Location l){return l.getWorld().getName()+":"+l.getBlockX()+":"+l.getBlockY()+":"+l.getBlockZ();}
     Location location(String root){String w=getConfig().getString(root+".world");World world=w==null?null:Bukkit.getWorld(w);return world==null?null:new Location(world,getConfig().getInt(root+".x"),getConfig().getInt(root+".y"),getConfig().getInt(root+".z"));}
     void position(String root,Location l){getConfig().set(root+".world",l.getWorld().getName());getConfig().set(root+".x",l.getBlockX());getConfig().set(root+".y",l.getBlockY());getConfig().set(root+".z",l.getBlockZ());saveConfig();index();}
@@ -109,7 +112,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             if(!solved(p,id)){message(p,"El sello sigue cerrado. "+getConfig().getString("ruins."+id+".hint"));return;}
             reward(p,"ruina:"+id,"cronista_1");return;
         }
-        if(solved(p,id)){message(p,"Ya resolviste este acertijo. Buscá el cofre.");return;}
+        if(solved(p,id)){displayPuzzle(p,id,part,true);message(p,"Ya resolviste este acertijo. Buscá el cofre.");return;}
         var cfg=getConfig().getConfigurationSection("ruins."+id+".parts."+part);String role=cfg.getString("rol","");boolean done=false;
         if(role.equals("tablilla_runica")||role.equals("campana_eco")){
             int expected=state.getInt(root+".order")+1;int order=cfg.getInt(role.equals("tablilla_runica")?"orden":"orden_melodia");
@@ -126,7 +129,20 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
                 if(state.getInt(root+".values."+k)!=target)done=false;
             }
         }else return;
+        displayPuzzle(p,id,part,true);
         if(done)state.set(root+".solved",true);if(save()&&done)message(p,"El sello cedió. El cofre te está esperando.");
+    }
+    void displayPuzzle(Player p,String id,String part,boolean animate){
+        String root=path(p)+"puzzles."+id;var cfg=getConfig().getConfigurationSection("ruins."+id+".parts."+part);if(cfg==null)return;String role=cfg.getString("rol","");
+        Location origin=location("placements."+id);if(origin!=null){var xyz=cfg.getIntegerList("pos");if(xyz.size()==3){Location at=origin.add(xyz.get(0),xyz.get(1),xyz.get(2));int value=state.getInt(root+".values."+part);
+            switch(role){
+                case "pedestal_estelar","cristal_rotable"->displays.show(p,at,role.equals("pedestal_estelar")?"acertijo_pedestal":"acertijo_cristal",value*(float)Math.PI/2,0,1);
+                case "palanca_compuerta"->displays.show(p,at,"acertijo_compuerta",0,value*.88f,1);
+                case "brasero_fuego"->{displays.show(p,at,value==1?"acertijo_brasa_encendida":"acertijo_brasa",0,0,value==1&&animate?1.15f:1);if(animate)Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p)&&p.getWorld()==at.getWorld())displays.show(p,at,state.getInt(root+".values."+part)==1?"acertijo_brasa_encendida":"acertijo_brasa",0,0,1);},10);}
+                case "campana_eco"->{if(animate)displays.bell(p,at);else displays.show(p,at,"acertijo_campana",0,0,1);}
+                default->{}
+            }
+        }}
     }
     boolean reward(Player p,String milestone,String item){
         if(!enabled(p))return false;var plugin=Bukkit.getPluginManager().getPlugin("AstralAccesorios");
@@ -143,12 +159,12 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         for(int i=0;i<9;i++){int n=page*9+i+1;if(n>40)break;boolean has=got.contains(n);
             inv.setItem(PAGE_SLOTS[i],icon(has?n+" · "+getConfig().getString("pages."+n+".titulo"):n+" · ???",List.of(has?getConfig().getString("pages."+n+".texto"):getConfig().getString("pages."+n+".pista")),"pagina_cronista"));}
         inv.setItem(5,icon("Libro del Cronista · "+got.size()+"/40",List.of("Hoja "+(page+1)+"/5 · clic en una página para leerla."),"libro_cronista"));
-        inv.setItem(6,icon("Atlas",List.of(found(p).size()+"/6 ruinas"),"libro_cronista"));
+        inv.setItem(6,icon("Atlas",List.of(found(p).size()+"/6 ruinas"),"menu/lore_atlas"));
         inv.setItem(7,icon("Historia del Cronista",List.of("Una cadena aparte: conserva tu historia original."),"libro_cronista"));
-        inv.setItem(8,icon("Premio de 40 páginas",List.of("Accesorio legendario del Cronista · clic para reclamar"),"libro_cronista"));
-        for(int i=0;i<3;i++)inv.setItem(41+i,icon("Premio de "+((i+1)*10)+" páginas",List.of("Clic para reclamar en la Bolsa de Accesorios."),"pagina_cronista"));
-        inv.setItem(45,icon("Anterior",List.of(),"pagina_cronista"));inv.setItem(46,icon("Siguiente",List.of(),"pagina_cronista"));
-        inv.setItem(49,icon("Volver",List.of(),"libro_cronista"));inv.setItem(53,icon("Cerrar",List.of(),"libro_cronista"));p.openInventory(inv);
+        inv.setItem(8,icon("Premio de 40 páginas",List.of("Accesorio legendario del Cronista · clic para reclamar"),"menu/lore_hito"));
+        for(int i=0;i<3;i++)inv.setItem(41+i,icon("Premio de "+((i+1)*10)+" páginas",List.of("Clic para reclamar en la Bolsa de Accesorios."),"menu/lore_hito"));
+        inv.setItem(45,icon("Anterior",List.of(),"menu/lore_anterior"));inv.setItem(46,icon("Siguiente",List.of(),"menu/lore_siguiente"));
+        inv.setItem(49,icon("Volver",List.of(),"libro_cronista"));inv.setItem(53,icon("Cerrar",List.of(),"menu/lore_cerrar"));p.openInventory(inv);
     }
     void read(Player p,int n){
         ItemStack i=new ItemStack(Material.WRITTEN_BOOK);BookMeta m=(BookMeta)i.getItemMeta();m.setTitle("Página "+n);m.setAuthor("El Cronista");
@@ -187,11 +203,9 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         kr.toxicity.model.api.BetterModel.registry(z.getUniqueId()).ifPresent(registry->{
             for(var tracker:registry.trackers())tracker.spawnCondition(viewer->viewer.uuid().equals(p.getUniqueId()));
         });
+        z.addScoreboardTag("astral.jefe");z.addScoreboardTag("astral.sinestados");z.addScoreboardTag("clearlag_exclude");
+        combat.watch(z,p,"eco_primer_guardian",()->enabled(p)&&z.getUniqueId().equals(bosses.get(p.getUniqueId())),()->z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).getValue(),true);
         UUID duelId=z.getUniqueId();Bukkit.getScheduler().runTaskLater(this,()->{if(duelId.equals(bosses.get(p.getUniqueId())))clearBoss(p.getUniqueId());},20*180);
-        Bukkit.getScheduler().runTaskTimer(this,task->{
-            if(!duelId.equals(bosses.get(p.getUniqueId()))||z.isDead()){task.cancel();return;}
-            io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(z,"e10_eco_memoria");
-        },100,160);
         message(p,"El eco despierta. Tenés tres minutos. Salir o morir lo desvanece.");
     }
     void clearBoss(UUID owner){UUID u=bosses.remove(owner);if(u!=null){Entity e=Bukkit.getEntity(u);if(e!=null)e.remove();}}
@@ -201,7 +215,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     @EventHandler public void moved(PlayerMoveEvent e){
         Player p=e.getPlayer();long now=System.currentTimeMillis();
         if(enabled(p)&&now-discoveries.getOrDefault(p.getUniqueId(),0L)>1000){discoveries.put(p.getUniqueId(),now);
-            for(String id:getConfig().getConfigurationSection("ruins").getKeys(false)){Location l=location("placements."+id);if(l!=null&&l.getWorld().equals(p.getWorld())&&l.distanceSquared(e.getTo())<20*20)discover(p,id);}}
+            for(String id:getConfig().getConfigurationSection("ruins").getKeys(false)){Location l=location("placements."+id);if(l!=null&&l.getWorld().equals(p.getWorld())&&l.distanceSquared(e.getTo())<20*20){discover(p,id);for(String part:getConfig().getConfigurationSection("ruins."+id+".parts").getKeys(false))displayPuzzle(p,id,part,false);}}}
         if(!bosses.containsKey(e.getPlayer().getUniqueId()))return;Location arena=location("arena");if(arena==null||!e.getTo().getWorld().equals(arena.getWorld())||e.getTo().distanceSquared(arena)>256)clearBoss(e.getPlayer().getUniqueId());
     }
     @EventHandler public void damage(EntityDamageByEntityEvent e){
@@ -243,7 +257,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         try{
             if(args.length>0&&Set.of("publico","poner","quitar","ruina","npc","arena").contains(args[0])){
                 if(!sender.hasPermission("astral.lore.admin")){sender.sendMessage("Sólo administración.");return true;}
-                if(args[0].equals("publico")&&args.length==2&&Set.of("si","no").contains(args[1])){publico=args[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(p->{attach(p);if(!enabled(p)){clearBoss(p.getUniqueId());if(p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}});sender.sendMessage("Lore público: "+publico);return true;}
+                if(args[0].equals("publico")&&args.length==2&&Set.of("si","no").contains(args[1])){publico=args[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(p->{attach(p);if(!enabled(p)){displays.clear(p.getUniqueId());clearBoss(p.getUniqueId());if(p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}});sender.sendMessage("Lore público: "+publico);return true;}
                 if(!(sender instanceof Player p)){sender.sendMessage("Este registro requiere estar en el lugar.");return true;}
                 if(args[0].equals("poner")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");Block b=p.getTargetBlockExact(5);if(b==null||!(b.getType()==Material.LECTERN||b.getState() instanceof org.bukkit.block.Sign||b.getState() instanceof org.bukkit.block.Skull))throw new IllegalArgumentException("Mirá un atril, cartel o cabeza a menos de cinco bloques");Point old=points.get(key(b.getLocation()));if(old!=null&&!(old.kind.equals("page")&&old.id.equals(""+n)))throw new IllegalArgumentException("Ese bloque ya tiene un marcador");position("markers."+n,b.getLocation());message(p,"Página "+n+" registrada. No se consumirá ni cambiará el bloque.");return true;}
                 if(args[0].equals("quitar")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");getConfig().set("markers."+n,null);saveConfig();index();return true;}

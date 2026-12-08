@@ -25,7 +25,8 @@ def generate():
         ('pesca', ['AstralAccesorios', 'AstralPesca']),
         ('clanes', ['AstralClanes', 'AstralEstadisticas']),
         ('cazas', ['AstralCazas']), ('arbol-minero', ['AstralArbolMinero']),
-        ('cocina', ['AstralCocina']), ('mazmods', ['AstralMazmods'])]:
+        ('cocina', ['AstralCocina']), ('mazmods', ['AstralMazmods']),
+        ('runtime', ['AstralEfectos'])]:
         for name in names:
             add(f'build/{folder}/{name}.jar', f'plugins/update/{name}.jar')
     # No superponer todas las variantes antiguas de menús/scripts.
@@ -40,7 +41,8 @@ def generate():
                          ('mazmods', 'zzzzzzzz-AstralRPG-E8.zip')]:
         add(f'build/{folder}/{name}', f'world/datapacks/{name}')
     for folder, name, kind in [('cazas', 'cazas.yml', 'Mobs'), ('cazas', 'cazas-skills.yml', 'Skills'),
-                               ('pesca', 'pesca.yml', 'Mobs'), ('lore', 'lore-skills.yml', 'Skills')]:
+                               ('pesca', 'pesca.yml', 'Mobs'), ('pesca', 'pesca-skills.yml', 'Skills'),
+                               ('lore', 'lore-skills.yml', 'Skills')]:
         add(f'build/{folder}/{name}', f'plugins/MythicMobs/{kind}/{name}')
     for ids in MODEL_IDS.values():
         for id in ids:
@@ -56,13 +58,15 @@ def generate():
         add(f'build/mazmods/{name}.yml', f'plugins/AstralMazmods/posiciones/{name}.yml (sólo primera instalación)')
     manifest = [dict(local=a, destination=b, sha256=c) for a, b, c in rows]
     (ROOT / 'build/expansion/archivos.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
-    text = '''# Expansión completa E1–E13 + arte — entrega E14
+    text = '''# Expansión completa E1–E15 + arte — entrega final
 
 Todo OCULTO para ByTrainx; no desplegado, sin R2 ni Discord. Paper 26.1.2,
 Java 25, BetterModel 3.6.0 y dependencias actuales (MythicMobs, Skript,
 AuraSkills, Vault/Essentials, DeluxeMenus, PlaceholderAPI, TAB, LuckPerms).
-E11/E12 fueron las tandas del puente que completaron E4/E5; no son plugins
-adicionales. Guerra territorial y raid nueva siguen fuera de implementación.
+E11/E12 fueron las tandas del puente que completaron E4/E5; E15 conecta el
+combate sincronizado con animaciones, fases 66%/33%, enrage, `astralfx` privado,
+iconos `lore_*` y displays `acertijo_*` sobre los plugins existentes (sin
+agregar plugins nuevos). Guerra territorial y raid nueva siguen fuera de implementación.
 
 Seguir esta única lista en orden; no instalar después JAR/menús de entregas
 anteriores. Los cinco JAR de E13 y Accesorios de E5 incluyen las APIs acumuladas.
@@ -108,7 +112,8 @@ anteriores. Los cinco JAR de E13 y Accesorios de E5 incluyen las APIs acumuladas
    `.local/expansion-formatos/groups.yml` → `plugins/TAB/groups.yml` y
    `.local/expansion-formatos/config.yml` → `plugins/nonchat/config.yml`;
    estos dos archivos requieren copias remotas actuales y no están preparados aquí.
-6. Arrancar y revisar consola: 13 plugins Astral de esta tabla habilitados, sin errores
+6. Arrancar y revisar consola: 14 plugins Astral de esta tabla habilitados (13 de la
+   expansión + `AstralEfectos` 1.6.0), sin errores
    de dependencias, eventos o Skript. `version <nombre>` por cada JAR de la tabla.
    Mantener estos interruptores (consola, uno por línea):
 
@@ -161,20 +166,23 @@ por E14**. Comparar sus hashes locales antes de subir; no incluirlos en su commi
 |---|---|---|
 '''
     text += '\n'.join(f'| `{a}` | `{b}` | `{c}` |' for a, b, c in rows) + '\n'
-    receipt = ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-atlas.json'
+    receipt = ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-e15.json'
+    if not receipt.exists():
+        receipt = ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-atlas.json'
     text += '\n## Pack FINAL local\n\n'
     if receipt.exists():
         data = json.loads(receipt.read_text(encoding='utf8'))
-        text += f"Candidato privado: `.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-atlas.zip`.\nBase SHA-1 `{data['base_sha1']}`; FINAL SHA-1 `{data['final_sha1']}`.\nBase coincide con respaldo local de propiedades del 2/12, sin verificar vigencia remota.\nNo publicado en GitHub/R2 ni instalado. Si panel difiere, volver a combinar sobre\nel FINAL real y escribir otra salida nueva. No usar este SHA antes de confirmarlo.\n"
+        zip_rel = receipt.with_suffix('.zip').relative_to(ROOT).as_posix()
+        text += f"Candidato privado: `{zip_rel}`.\nBase SHA-1 `{data['base_sha1']}`; FINAL SHA-1 `{data['final_sha1']}`.\nBase coincide con respaldo local de propiedades del 2/12, sin verificar vigencia remota.\nNo publicado en GitHub/R2 ni instalado. Si panel difiere, volver a combinar sobre\nel FINAL real y escribir otra salida nueva. No usar este SHA antes de confirmarlo.\n"
     else:
         text += 'Pendiente: confirmar SHA-1 remoto y ejecutar el combinador. No existe un FINAL certificado.\n'
     text += '\n## Pruebas locales de esta entrega\n\n'
     reports = {}
-    for folder in ('cazas', 'pesca', 'clanes', 'lore', 'armaduras-nuevas', 'accesorios'):
+    for folder in ('cazas', 'pesca', 'clanes', 'lore', 'mazmods', 'armaduras-nuevas', 'accesorios'):
         p = ROOT / f'build/{folder}/pruebas.json'
         r = json.loads(p.read_text(encoding='utf8'))
         primary = dict(cazas='AstralCazas', pesca='AstralPesca', clanes='AstralClanes',
-                       lore='AstralLore', **{'armaduras-nuevas': 'AstralArmadurasNuevas'}, accesorios='AstralAccesorios')[folder]
+                       lore='AstralLore', mazmods='AstralMazmods', **{'armaduras-nuevas': 'AstralArmadurasNuevas'}, accesorios='AstralAccesorios')[folder]
         hashes = r['sha256'] if isinstance(r['sha256'], dict) else {primary + '.jar': r['sha256']}
         if r['failures'] or any(hashlib.sha256((p.parent / n).read_bytes()).hexdigest() != sha for n, sha in hashes.items()):
             raise ValueError('Pruebas faltantes o desactualizadas: ' + folder)
@@ -183,9 +191,9 @@ por E14**. Comparar sus hashes locales antes de subir; no incluirlos en su commi
     (ROOT / 'build/expansion/pruebas.json').write_text(json.dumps(reports, ensure_ascii=False, indent=2) + '\n', encoding='utf8')
     text += '''
 Sin acceso ni acciones remotas. Pendientes: confirmar base/hosting, R2, subida,
-consola, ubicaciones y prueba visual del dueño. Arte de E14 completo; siguen
-pendientes de diseño previo los iconos secundarios de Atlas/navegación E10,
-animación de bloques de acertijos y clip de trepar E4 (ver entregas individuales).
+consola, ubicaciones y prueba visual del dueño. Arte, animaciones de los 17 modelos,
+combate sincronizado E15 (jefes de caza, Leviatán, criaturas marinas, Tentáculo y Eco),
+iconos `lore_*` y displays `acertijo_*` conectados y ocultos.
 '''
     (ROOT / 'build/deploy/expansion-entrega-final.md').write_text(text, encoding='utf8')
 
