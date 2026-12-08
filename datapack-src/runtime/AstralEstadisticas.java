@@ -148,6 +148,14 @@ public final class AstralEstadisticas extends JavaPlugin implements Listener {
         for (Player p : w.getPlayers()) if (p.getGameMode() != org.bukkit.GameMode.CREATIVE || c.jugadores.containsKey(p.getUniqueId())) c.de(p.getUniqueId());
         c.jugadores.keySet().removeIf(id -> { Player p = Bukkit.getPlayer(id); return p == null || p.getWorld() != w; });
         if (c.jugadores.isEmpty()) return;
+        // E9: una finalización por copia; el remove de arriba evita repetir /fin.
+        var clanes = Bukkit.getPluginManager().getPlugin("AstralClanes");
+        if (clanes != null && clanes.isEnabled() && !mundo.startsWith("infinita")) {
+            try {
+                var activity = clanes.getClass().getMethod("activity", Player.class, String.class, long.class);
+                for (UUID id : c.jugadores.keySet()) activity.invoke(null, Bukkit.getPlayer(id), "mazmorras", 1L);
+            } catch (ReflectiveOperationException ex) { getLogger().severe("No se pudo entregar XP E9: " + ex); }
+        }
         List<String> lineas = resumen(c);
         Bukkit.getScheduler().runTaskLater(this, () -> {
             World ww = Bukkit.getWorld(mundo);

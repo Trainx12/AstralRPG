@@ -1064,7 +1064,8 @@ def menus(data=None):
             from cocina import menu_access as cocina_access
             from accesorios import menu_access as accesorios_access
             from mazmods import menu_access as mazmods_access
-            out[name] = mazmods_access(accesorios_access(cocina_access(guide_access(out[name]), guide=True)))
+            from clanes import menu_access as clanes_access
+            out[name] = clanes_access(mazmods_access(accesorios_access(cocina_access(guide_access(out[name]), guide=True))))
     return out
 
 

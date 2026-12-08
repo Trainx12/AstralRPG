@@ -209,3 +209,20 @@ Privado por defecto, sólo ByTrainx; `/mazmods publico si|no` sólo admin. Copia
 No desplegado ni anunciado. Pendientes base FINAL instalada, prefabs, cliente visual y consola remota.
 Fórmula, decisiones y límites: [MAZMODS.md](MAZMODS.md). Entrega: [e8-mazmorras](../build/deploy/e8-mazmorras.md).
 Verificado en Paper 26.1.2 / Java 25: 82 controles de runtime, 12 de entrega, dos de Skript y uno de privacidad; dos clientes y reinicio. Regresiones: 15/17, con dos diferencias previas comprobadas sin E8. Límites de integración en la entrega.
+
+## Estado E9 (08/12/2026)
+
+Preparado AstralClanes: membresía/rangos, banco Vault con registro, cofre compartido
+serializado, nivel 1–20, tres misiones y ranking semanales, chat y placeholders para
+TAB/nonchat sin reemplazar prefijos. Menú con arte existente de Antigravity.
+E2 aporta deltas nuevos de minería/pesca; Estadisticas entrega finalizaciones únicas;
+jefes por tags y API para E4/E5 aún pendientes de esas actividades.
+Privado por defecto, sólo ByTrainx; `/clanes publico si|no` sólo admin. Sin despliegue
+ni anuncios. Guerra territorial queda en diseño. Journal bloquea ante transacciones
+interrumpidas; reconciliación manual, sin rollback automático sobre Vault/playerdata.
+Balance y límites: [CLANES.md](CLANES.md). Entrega: [e9-clanes](../build/deploy/e9-clanes.md).
+Pendientes FINAL remoto verificado, formatos reales TAB/nonchat y prueba visual del dueño.
+Verificado en Paper 26.1.2 / Java 25: 85 controles de runtime, 12 de entrega y uno
+de Skript sin fallas; dos clientes, Essentials/Vault, reconexión, reinicios y journal.
+La exclusión de arena se verifica en el listener E9, separada de la protección
+temporal de Essentials; conjunto remoto y revisión visual siguen pendientes.

@@ -47,6 +47,13 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         UnlockEvent(Player p,String c,int l){player=p;collection=c;level=l;}
         public HandlerList getHandlers(){return HANDLERS;} public static HandlerList getHandlerList(){return HANDLERS;}
     }
+    /** Progreso nuevo, nunca sembrado retroactivo. E9 y futuras actividades consumen deltas. */
+    public static final class ProgressEvent extends Event {
+        private static final HandlerList HANDLERS=new HandlerList();
+        public final Player player; public final String collection,category,statistic; public final long amount;
+        ProgressEvent(Player p,Entry e,long n){player=p;collection=e.id;category=e.category;statistic=e.stat;amount=n;}
+        public HandlerList getHandlers(){return HANDLERS;} public static HandlerList getHandlerList(){return HANDLERS;}
+    }
     private static final class View implements InventoryHolder {
         Inventory inventory; final String category; final int page;
         final Map<Integer,String> actions=new HashMap<>();
@@ -115,7 +122,9 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
     public static boolean add(Player p,String id,long amount){
         if(!Bukkit.isPrimaryThread())throw new IllegalStateException("E2 API requiere hilo principal");
         Entry e=instance.entries.get(id);if(e==null||amount<=0||!instance.enabled(p))return false;
-        long before=count(p,id);instance.set(p,e,before>Long.MAX_VALUE-amount?Long.MAX_VALUE:before+amount,true);return true;
+        long before=count(p,id),after=before>Long.MAX_VALUE-amount?Long.MAX_VALUE:before+amount;
+        instance.set(p,e,after,true);
+        if(after>before)Bukkit.getPluginManager().callEvent(new ProgressEvent(p,e,after-before));return true;
     }
     private int lvl(Entry e,long n){int l=0;for(int t:e.thresholds)if(n>=t)l++;return l;}
     private void set(Player p,Entry e,long n,boolean notify){

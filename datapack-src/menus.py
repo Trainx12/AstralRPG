@@ -448,7 +448,8 @@ def principal_menu():
     from cocina import menu_access as cocina_access
     from accesorios import menu_access as accesorios_access
     from mazmods import menu_access as mazmods_access
-    return mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True))))
+    from clanes import menu_access as clanes_access
+    return clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True)))))
 
 
 EFECTOS_NIVELES = [

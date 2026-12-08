@@ -101,3 +101,5 @@ Leer `docs/TERCEROS.md`. `ASTRAL_PRIVADO` (por defecto `.local/terceros/AstralRP
 `python accesorios.py --jdk <bin-java25>`  # E7: AstralAccesorios + AstralRaros, privado; build/deploy/e7-accesorios.md; tools/probar_accesorios_paper.py
 
 `python mazmods.py --jdk <bin Java25>`  # E8: AstralMazmods + Estadisticas 1.1; oculto; build/deploy/e8-mazmorras.md; tools/probar_mazmods_paper.py
+
+`python clanes.py --jdk <bin Java25>`  # E9: AstralClanes, E2/Estadisticas compatibles; privado; build/deploy/e9-clanes.md; tools/probar_clanes_paper.py
