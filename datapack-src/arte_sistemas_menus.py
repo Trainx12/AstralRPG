@@ -120,7 +120,29 @@ MENU_META = {
         },
         'descripcion': 'Izquierda: pergamino SEMANA (slots 10 afijo, 19 bendicion, 28 rotacion, 37 ranking). Derecha: REPORTE DE COMPLETACION con nota (slot 15 con laurel) y stats.',
     },
+    'armaduras_especiales': {
+        'sistema': 'E13',
+        'nombre': 'Armaduras Especiales (fuente astral:e13)',
+        'filas': 6,
+        'font_id': 'astral:e13',
+        'ruta_font_json': 'assets/astral/font/e13.json',
+        'slots_libres': {
+            'set_0_escarcha': [10, 11, 19, 20],
+            'set_1_tormenta': [12, 13, 21, 22],
+            'set_2_paladin_solar': [14, 15, 23, 24],
+            'set_3_nigromante': [16, 17, 25, 26],
+            'set_4_reliquia_antigua': [37, 38, 46, 47],
+            'set_5_golem_hierro': [39, 40, 48, 49],
+            'set_6_espectro': [41, 42, 50, 51],
+            'set_7_dragon_estelar': [43, 44, 52, 53],
+        },
+        'descripcion': 'Galeria de 8 sets especiales (2x2 slots por set en 10-17/19-26 y 37-44/46-53) con placas tematicas en filas 0 y 3. Usa fuente dedicada astral:e13 (mismos glifos 0xF700..0xF75D).',
+    },
 }
+
+DEDICATED_MENUS = (
+    ('armaduras_especiales', 'astral:e13', 'assets/astral/font/e13.json', 0xF750),
+)
 
 
 def all_used_slots(kind):
@@ -423,18 +445,31 @@ def draw_candle(im, cx, base_y, h=20):
     d.polygon([(cx, base_y - h - 9), (cx - 2, base_y - h - 3), (cx, base_y - h - 1), (cx + 2, base_y - h - 3)], fill='#fff8b8')
 
 
-# Micro-fuente 3x5 ultra nitida para etiquetas en 1 sola linea (BANCO / MIEMBROS / MISIONES sin cortar!)
+# Micro-fuente 3x5 ultra nitida para etiquetas en 1 sola linea (BANCO / MIEMBROS / MISIONES / sets E13)
 MICRO_FONT = {
     'A': ('010', '101', '111', '101', '101'),
     'B': ('110', '101', '110', '101', '110'),
     'C': ('011', '100', '100', '100', '011'),
+    'D': ('110', '101', '101', '101', '110'),
     'E': ('111', '100', '110', '100', '111'),
+    'F': ('111', '100', '110', '100', '100'),
+    'G': ('011', '100', '101', '101', '011'),
+    'H': ('101', '101', '111', '101', '101'),
     'I': ('111', '010', '010', '010', '111'),
+    'L': ('100', '100', '100', '100', '111'),
     'M': ('101', '111', '101', '101', '101'),
     'N': ('110', '101', '101', '101', '101'),
     'O': ('010', '101', '101', '101', '010'),
+    'P': ('110', '101', '110', '100', '100'),
+    'Q': ('010', '101', '101', '111', '011'),
     'R': ('110', '101', '110', '101', '101'),
     'S': ('011', '100', '010', '001', '110'),
+    'T': ('111', '010', '010', '010', '010'),
+    'U': ('101', '101', '101', '101', '111'),
+    'V': ('101', '101', '101', '101', '010'),
+    '0': ('111', '101', '101', '101', '111'),
+    '1': ('010', '110', '010', '010', '111'),
+    '-': ('000', '000', '111', '000', '000'),
     ' ': ('00', '00', '00', '00', '00'),
 }
 
@@ -896,12 +931,109 @@ def build_mazmorras_mods():
     return im
 
 
+# ==============================================================================
+# 6. ARMADURAS ESPECIALES (E13, fuente astral:e13, 54 slots: 8 vitrinas 2x2)
+# ==============================================================================
+def build_armaduras_especiales():
+    """Galeria real de 8 armaduras especiales (2x2 slots cada set en 10-17/19-26 y 37-44/46-53)."""
+    im = Image.new('RGBA', (W * K, H * K), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    # Salon de armeria astral: piedra forjada gris-violeta oscura + interior obsidiana/acero
+    draw_stone_bricks(im, (10, 18, W * K - 10, H * K - 10), '#242236', '#100e1a', '#433f63', bw=32, bh=18, seed='e13_out')
+    draw_stone_bricks(im, (42, 98, W * K - 42, H * K - 28), '#161422', '#0a0912', '#26233b', bw=28, bh=16, seed='e13_in')
+    draw_sculpted_border(im, (10, 18, W * K - 10, H * K - 10), (42, 98, W * K - 42, H * K - 28),
+                         base='#2f2c46', hi='#6c6696', lo='#0e0c18', trim='#d8a846', trim_hi='#fff0a6')
+
+    # Columna izquierda de armeria (columna 0 libre: x=62..98, filas 0..5)
+    col0_x0 = (31 + 0 * 18) * K
+    col0_y0 = (57 + 0 * 18) * K
+    col0_y1 = (57 + 6 * 18) * K
+    add_shadow(im, (col0_x0 + 2, col0_y0 + 2, col0_x0 + 34, col0_y1 - 2), radius=4, alpha=95)
+    d.rounded_rectangle((col0_x0 + 2, col0_y0 + 2, col0_x0 + 34, col0_y1 - 2), 4,
+                        fill='#231e34', outline='#b88e3c', width=2)
+    d.line((col0_x0 + 4, col0_y0 + 4, col0_x0 + 32, col0_y0 + 4), fill='#ffe896', width=2)
+    # Estandarte vertical de armeria + escudo/yelmo decorativo en col 0
+    cx0 = col0_x0 + 18
+    d.polygon([(cx0 - 11, col0_y0 + 12), (cx0 + 11, col0_y0 + 12), (cx0 + 11, col0_y0 + 96),
+               (cx0, col0_y0 + 84), (cx0 - 11, col0_y0 + 96)], fill='#4c2280', outline='#e0b44c', width=2)
+    draw_star_pixel(d, cx0, col0_y0 + 48, r=5, col='#ffe68c', core='#ffffff')
+    # Pequeno yunque/escudo estilizado abajo en la columna 0
+    sy0 = col0_y0 + 132
+    d.polygon([(cx0 - 11, sy0), (cx0 + 11, sy0), (cx0 + 11, sy0 + 22), (cx0, sy0 + 34), (cx0 - 11, sy0 + 22)],
+              fill='#46526e', outline='#e0b44c', width=2)
+    d.polygon([(cx0 - 7, sy0 + 4), (cx0 + 7, sy0 + 4), (cx0 + 7, sy0 + 19), (cx0, sy0 + 28), (cx0 - 7, sy0 + 19)],
+              fill='#2b344d', outline='#94a8cc')
+    draw_star_pixel(d, cx0, sy0 + 14, r=4, col='#7ceeff', core='#ffffff')
+    draw_micro_text(im, 'SETS', cx0, col0_y0 + 186, color='#ffe89e', shadow='#120c1a')
+    draw_micro_text(im, 'T1-10', cx0, col0_y0 + 198, color='#98d8f0', shadow='#120c1a')
+
+    # 8 vitrinas tematicas 2x2 con placa de titulo en la fila superior (fila 0 para sets 0..3, fila 3 para sets 4..7)
+    sets_layout = [
+        # (col_start, header_row, slot_row0, label, accent_hi, accent_lo, bg_tint)
+        (1, 0, 1, 'ESCARCHA', '#7ef2ff', '#1b6d8c', '#10212e'),
+        (3, 0, 1, 'TORMENTA', '#a698ff', '#3a2d8c', '#18152e'),
+        (5, 0, 1, 'PALADIN',  '#ffe478', '#8f5f12', '#261e12'),
+        (7, 0, 1, 'NIGRO',    '#c47eff', '#581f8c', '#20142c'),
+        (1, 3, 4, 'RELIQUIA', '#f5c462', '#7c4c14', '#241b12'),
+        (3, 3, 4, 'GOLEM',    '#d4e2f2', '#52627a', '#1b2029'),
+        (5, 3, 4, 'ESPECTRO', '#68f2dc', '#18756a', '#102424'),
+        (7, 3, 4, 'DRAGON',   '#f07eff', '#7c189c', '#24122b'),
+    ]
+    for c0, hdr_r, s_r0, lbl, acc_hi, acc_lo, bg_tint in sets_layout:
+        vx0 = (31 + c0 * 18) * K
+        vx1 = (31 + (c0 + 2) * 18) * K - 1
+        hy0 = (57 + hdr_r * 18) * K
+        hy1 = hy0 + 34
+        sy0 = (57 + s_r0 * 18) * K
+        sy1 = (57 + (s_r0 + 2) * 18) * K - 1
+
+        # Nicho de fondo del set (abarca la placa + los 4 slots 2x2)
+        add_shadow(im, (vx0 - 1, hy0 + 4, vx1 + 1, sy1 + 1), radius=3, alpha=85)
+        d.rounded_rectangle((vx0 - 1, hy0 + 4, vx1 + 1, sy1 + 1), 4, fill=bg_tint, outline=acc_lo, width=2)
+        # Placa superior con nombre del set en 1 sola linea + gema elemental!
+        d.rounded_rectangle((vx0 + 2, hy0 + 8, vx1 - 2, hy1 - 2), 3, fill='#1e192c', outline=acc_hi, width=1)
+        d.line((vx0 + 4, hy0 + 9, vx1 - 4, hy0 + 9), fill='#ffffff80', width=1)
+        # Gemas laterales en la placa
+        for gx in (vx0 + 6, vx1 - 6):
+            d.rectangle((gx - 2, hy0 + 17, gx + 2, hy0 + 21), fill=acc_hi, outline=acc_lo)
+        draw_micro_text(im, lbl, (vx0 + vx1) // 2, hy0 + 17, color=acc_hi, shadow='#0c0914')
+        # Sutil linea brillante separando placa y vitrina 2x2
+        d.line((vx0 + 4, sy0 - 2, vx1 - 4, sy0 - 2), fill=acc_hi, width=1)
+
+    # Estandartes laterales, cristales astrales y cartel superior "ARMADURAS ESPECIALES"
+    draw_purple_banner(im, 58, 22, w=28, h=56)
+    draw_purple_banner(im, W * K - 58, 22, w=28, h=56)
+    draw_banner_ribbon(im, 'ARMADURAS ESPECIALES', W * K // 2, 50, 276, 52,
+                       bg='#2e2447', edge='#1b142e', border='#0e0918',
+                       text_col='#fff4d2', outline='#150c24', gold='#f0c450', tail_col='#221938')
+    # Yelmo/corona miniatura coronando el cartel
+    cx = W * K // 2
+    d.polygon([(cx - 14, 24), (cx - 10, 12), (cx, 8), (cx + 10, 12), (cx + 14, 24)],
+              fill='#d8a846', outline='#261504', width=2)
+    d.rectangle((cx - 8, 17, cx + 8, 21), fill='#231b36')
+    d.rectangle((cx - 5, 18, cx - 2, 20), fill='#68f4ff')
+    d.rectangle((cx + 2, 18, cx + 5, 20), fill='#68f4ff')
+
+    # Faroles de forja en pilares laterales + cristales en esquinas inferiores
+    draw_lantern(im, 26, 152, '#ffae30', '#fff8c2', chain_top=98)
+    draw_lantern(im, W * K - 26, 152, '#ffae30', '#fff8c2', chain_top=98)
+    draw_crystal_cluster(im, 20, H * K - 22, flip_x=1, flip_y=1, scale=0.8)
+    draw_crystal_cluster(im, W * K - 20, H * K - 22, flip_x=-1, flip_y=1, scale=0.8)
+    draw_candle(im, 26, 336, h=20)
+    draw_candle(im, W * K - 26, 336, h=20)
+
+    draw_inventory_section(im, all_used_slots('armaduras_especiales'), slot_bg='#151220', slot_edge='#cfa044',
+                           slot_hi='#ffe896', inv_bar='#d8c9ac', inv_edge='#5c4420')
+    return im
+
+
 BUILDERS = {
     'gremio_cazadores': build_gremio_cazadores,
     'pesca': build_pesca,
     'clanes': build_clanes,
     'libro_cronista': build_libro_cronista,
     'mazmorras_mods': build_mazmorras_mods,
+    'armaduras_especiales': build_armaduras_especiales,
 }
 
 
@@ -912,11 +1044,14 @@ def panel_hd(kind):
     return BUILDERS[kind]()
 
 
-def _tiles_hd(kind):
+def _tiles_hd(kind, base_override=None):
     """Divide el fondo HD 2x (448x560) en 6 piezas <=224x224 px para la fuente bitmap de Minecraft."""
     im = panel_hd(kind)
-    j = MENU_ORDER.index(kind)
-    base = 0xF710 + 16 * j
+    if base_override is not None:
+        base = base_override
+    else:
+        j = MENU_ORDER.index(kind)
+        base = 0xF710 + 16 * j
     alto = im.height // K
     filas = [(0, 56), (56, 168), (168, alto)]
     out, t = [], 0
@@ -932,14 +1067,16 @@ def _tiles_hd(kind):
     return out
 
 
-def titulo(kind):
+def titulo(kind, base_override=None):
     """Cadena lista para usar como menu_title en DeluxeMenus o Component.text en Paper."""
-    s = ''.join((ADV112 if x0 else '') + g + v for g, v, _, _, _, x0, _ in _tiles_hd(kind))
+    s = ''.join((ADV112 if x0 else '') + g + v for g, v, _, _, _, x0, _ in _tiles_hd(kind, base_override=base_override))
     return '&f' + START + s + END
 
 
 def assets():
-    """Devuelve (files_dict, font_providers) listos para inyectar en build_pack.py."""
+    """Devuelve (files_dict, font_providers) listos para inyectar en build_pack.py.
+    Incluye los 5 menus en minecraft:default (0xF700..0xF75F) + fuentes dedicadas (ej. astral:e13)."""
+    import json as _json
     files, providers = {}, []
     advances = {START: -32, END: 32, ADV112: 112}
     for kind in MENU_ORDER:
@@ -955,6 +1092,25 @@ def assets():
             })
             advances[v] = -(avance + x0)
     providers.append({'type': 'space', 'advances': advances})
+
+    # Fuentes dedicadas (no colisionan con minecraft:default)
+    for kind, _font_id, font_path, base_code in DEDICATED_MENUS:
+        d_prov = []
+        d_adv = {START: -32, END: 32, ADV112: 112}
+        for i, (g, v, pieza, alto, ascent, x0, avance) in enumerate(_tiles_hd(kind, base_override=base_code)):
+            rel = f'font/arte_sistemas/{kind}_{i}.png'
+            files['assets/astral/textures/' + rel] = png(pieza)
+            d_prov.append({
+                'type': 'bitmap',
+                'file': 'astral:' + rel,
+                'height': alto,
+                'ascent': ascent,
+                'chars': [g],
+            })
+            d_adv[v] = -(avance + x0)
+        d_prov.append({'type': 'space', 'advances': d_adv})
+        files[font_path] = _json.dumps({'providers': d_prov}, ensure_ascii=False).encode('utf-8')
+
     return files, providers
 
 
@@ -970,11 +1126,33 @@ def export_all():
         info.update({
             'id': kind,
             'tipo': 'menu_ilustrado',
+            'font_id': 'minecraft:default',
             'ruta_png': f'datapack-src/pack-source/arte_sistemas/menus/{kind}.png',
             'resolucion_px': [im.width, im.height],
             'titulo_deluxemenus': t,
             'titulo_unicode_escape': t_esc,
             'bloque_unicode': f"0x{0xF710 + 16 * MENU_ORDER.index(kind):04X}..0x{0xF710 + 16 * MENU_ORDER.index(kind) + 15:04X}",
+            'total_slots_libres': len(all_used_slots(kind)),
+            'todos_slots_libres': all_used_slots(kind),
+        })
+        meta.append(info)
+    for kind, font_id, font_path, base_code in DEDICATED_MENUS:
+        im = BUILDERS[kind]()
+        im.save(OUT_DIR / f'{kind}.png')
+        t_raw = titulo(kind, base_override=base_code)[2:]  # sin &f (Component.text().font(astral:e13))
+        t_esc = t_raw.encode('unicode_escape').decode('ascii')
+        info = dict(MENU_META[kind])
+        info.update({
+            'id': kind,
+            'tipo': 'menu_ilustrado_fuente_dedicada',
+            'font_id': font_id,
+            'ruta_font_json': font_path,
+            'rutas_tiles_pack': [f'assets/astral/textures/font/arte_sistemas/{kind}_{i}.png' for i in range(6)],
+            'ruta_png': f'datapack-src/pack-source/arte_sistemas/menus/{kind}.png',
+            'resolucion_px': [im.width, im.height],
+            'titulo_componente': t_raw,
+            'titulo_unicode_escape': t_esc,
+            'bloque_unicode': f"0x{base_code:04X}..0x{base_code + 15:04X} (en {font_id})",
             'total_slots_libres': len(all_used_slots(kind)),
             'todos_slots_libres': all_used_slots(kind),
         })
@@ -1044,6 +1222,39 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
             cx += w_slot + 14
     sheet.alpha_composite(cur_box, (784, 672))
     sheet.save(out_dir / 'arte-menus.png')
+
+    # Preview dedicada del panel E13 (Armaduras especiales, fuente astral:e13) con numeros de slot y armaduras reales
+    e13_sheet = Image.new('RGBA', (980, 650), (16, 17, 25, 255))
+    ed = ImageDraw.Draw(e13_sheet)
+    ed.text((22, 12), 'ASTRALRPG — PANEL E13: ARMADURAS ESPECIALES (fuente astral:e13 | 54 slots)',
+            font=_font(20), fill=(255, 224, 130, 255))
+    ed.text((22, 38), '8 sets x (2 cols x 2 filas): 10-17/19-26 y 37-44/46-53 | Mismo string de titulo de AstralArmadurasNuevas',
+            font=_font(13), fill=(150, 238, 195, 255))
+    # Izquierda: panel con numeros de slot
+    e13_mock = mock_menu('armaduras_especiales')
+    e13_sheet.alpha_composite(_fit(e13_mock, 460, 566, bg=(20, 22, 32, 255)), (22, 68))
+    ed.rectangle((22, 68, 481, 633), outline=(145, 115, 195, 255), width=2)
+    # Derecha: panel simulado con los iconos reales de las 32 piezas E3e puestos en sus slots!
+    e13_live = Image.new('RGBA', (W * K, H * K), (42, 44, 54, 255))
+    e13_live.alpha_composite(panel_hd('armaduras_especiales'))
+    inv_l = Image.new('RGBA', (100, 16), (0, 0, 0, 0))
+    mc_text(inv_l, 'Inventario', (50, 3), color='#3c3c3c')
+    e13_live.alpha_composite(inv_l.resize((180, 28), Image.Resampling.NEAREST), (30, 168 * K - 2))
+    armor_tex_dir = HERE / 'pack-source' / 'armaduras_nuevas' / 'textures' / 'item'
+    e13_ids = ('escarcha', 'tormenta', 'paladin_solar', 'nigromante',
+               'reliquia_antigua', 'golem_hierro', 'espectro', 'dragon_estelar')
+    e13_pieces = ('helmet', 'chestplate', 'leggings', 'boots')
+    for n, sid in enumerate(e13_ids):
+        for x, piece in enumerate(e13_pieces):
+            slot = (n // 4) * 27 + (n % 4) * 2 + 10 + (x // 2) * 9 + (x % 2)
+            ic_p = armor_tex_dir / f'{sid}_{piece}.png'
+            if ic_p.exists():
+                ic = Image.open(ic_p).convert('RGBA').resize((32, 32), Image.Resampling.NEAREST)
+                c, r = slot % 9, slot // 9
+                e13_live.alpha_composite(ic, ((31 + c * 18) * K + 2, (57 + r * 18) * K + 2))
+    e13_sheet.alpha_composite(_fit(e13_live, 460, 566, bg=(20, 22, 32, 255)), (498, 68))
+    ed.rectangle((498, 68, 957, 633), outline=(215, 175, 85, 255), width=2)
+    e13_sheet.save(out_dir / 'arte-e13-menu.png')
 
 
 if __name__ == '__main__':

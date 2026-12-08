@@ -1,11 +1,13 @@
 # -*- coding: utf-8 -*-
-"""Modelos 3D BetterModel (.bbmodel) de los 4 Jefes de Caza (E4) y la Maestra del Gremio (NPC lobby).
+"""Modelos 3D BetterModel (.bbmodel) de los 4 Jefes de Caza (E4), la Maestra del Gremio (NPC lobby)
+y el Eco del Primer Guardian (E10 Lore).
 
-Segunda vuelta de calidad (08/12/2026):
-- Pintura pixel-art limpia con degradados suaves con desplazamiento de tono (luz arriba, sombra abajo,
-  bordes de oclusion ambiental y brillos nitidos), sin ruido moteado al azar.
-- Geometria esculpida de alta densidad (190-300+ cubos en jefes, ~95 en la Maestra del Gremio) con
-  biseles, capas de pelaje/placas, piezas chicas y extremidades articuladas.
+Tercera vuelta de calidad (08/12/2026):
+- Maestra del Gremio: ojos simetricos mirando al frente (pupilas centradas/hacia adentro, blanco y brillo).
+- Coloso del Vacio: fiel a la nueva referencia coloso-vacio.png, proporciones mas robustas ("no tan largo",
+  piernas ~40% de la altura, altura total jugable ~5.0 bloques), anillos piedra clara, runas cruz y cristales.
+- Lobo Eclipse: sin la luna dorada del lomo (el resto intacto).
+- Nuevo modelo E10: astral_eco_primer_guardian (guardian antiguo espectral de piedra y luz dorada/cian).
 - Conserva 100% IDs, nombres de archivos, animaciones, b_astral_hitbox, mtag_nombre y tamanos jugables.
 """
 import math
@@ -604,8 +606,6 @@ def lobo_eclipse():
     eye_v = p_glow('#d45cff', '#ffffff', '#7212c2')
     maw_v = p_glow('#a432f0', '#f4c4ff', '#4b0d82')
     fang_w = p_grad('#ffffff', '#e4e8f4', '#b4bccf')
-    moon_g = p_glow('#ffe07c', '#fffbe0', '#c88418')
-    moon_sh = p_grad('#3e2d5c', '#211638', '#110a20')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 22, 0), 'death_root')
@@ -645,24 +645,6 @@ def lobo_eclipse():
     ):
         cmirror(m, 'body', (7.8, y - 1.6, z - 1.5), (7.8 + ln, y + 1.8, z + 1.5), pnt,
                 rotation=(0, -26, rz), origin=(8.2, y, z))
-
-    # --- Media Luna / Eclipse arqueada suave detras de la melena (segmentos continuos sin huecos)
-    m.bone('eclipse', (0, 44.5, -5.5), 'body')
-    for ang in range(-58, 128, 11):
-        rad = math.radians(ang)
-        t = (ang + 58) / 186.0
-        thick = 0.7 + 1.15 * math.sin(t * math.pi)  # mas ancha en el centro, afilada en las puntas
-        mx = math.cos(rad) * 11.8
-        my = 44.5 + math.sin(rad) * 11.0
-        cbox(m, 'eclipse', (mx - thick, my - 1.6, -6.2), (mx + thick, my + 1.6, -4.8), moon_g,
-             rotation=(0, 0, ang), origin=(mx, my, -5.5))
-    # Contorno oscuro interior sutil que acentua la curva de eclipse
-    for ang in range(-38, 108, 14):
-        rad = math.radians(ang)
-        mx = math.cos(rad) * 9.8 + 1.1
-        my = 44.5 + math.sin(rad) * 9.2
-        cbox(m, 'eclipse', (mx - 0.75, my - 1.5, -6.0), (mx + 0.75, my + 1.5, -5.0), moon_sh,
-             rotation=(0, 0, ang), origin=(mx, my, -5.5))
 
     # --- Cabeza lupina feroz agazapada, hocico esculpido, colmillos y orejas peludas
     m.bone('head', (0, 31.5, -17.5), 'body')
@@ -744,7 +726,6 @@ def lobo_eclipse():
         'jaw': {'rotation': ('16+' + wave(6, 0.72), 0, 0)},
         'tail': {'rotation': (-26, wave(14, 0.45), 0)},
         'tail_tip': {'rotation': (20, wave(18, 0.45, 50), 0)},
-        'eclipse': {'position': (0, wave(1.0, 0.36), 0)},
     }
     walk_ch = {
         'leg_fl': {'rotation': (wave(32, 1.05), 0, 0)},
@@ -962,170 +943,305 @@ def senor_brasas():
 
 
 # ==============================================================================
-# 4. COLOSO VACIO (~220+ cubos, gigante oscuro del End articulado, SIN piernas beige!)
+# 4. COLOSO VACIO (3ra vuelta: fiel a coloso-vacio.png, robusto "no tan largo", ~5.0b)
 # ==============================================================================
+def p_void_block(top='#231738', mid='#130b21', bot='#07040e', hi='#3f2c63',
+                 rune=None, faces=SIDES, strip_side=None, crack=False,
+                 glow_mid='#d946ff', glow_core='#ffe6ff', glow_halo='#3b0f69'):
+    """Obsidiana violeta casi negra con sombreado de bloques, runas cruz (double/single),
+    grietas de luz magenta o franja vertical brillante (estilo coloso-vacio.png)."""
+    def fn(f):
+        rng = random.Random(f'vc3/{f.cube["from"]}/{f.face}')
+        k0 = FK[f.face]
+        for y in range(f.h):
+            t = y / max(1, f.h - 1) if f.face in SIDES else (0.14 if f.face == 'up' else 0.90)
+            row_c = ramp3(top, mid, bot, t)
+            for x in range(f.w):
+                c = row_c
+                if f.w >= 3 and f.h >= 3:
+                    if y == 0 or (f.face == 'up' and x == 0):
+                        c = lerp_rgb(c, hi, 0.46)
+                    elif y == f.h - 1 or x == 0 or x == f.w - 1:
+                        c = lerp_rgb(c, bot, 0.56)
+                # Sutiles juntas de bloque tallado en superficies medianas/grandes
+                if f.w >= 6 and f.h >= 6 and ((y == f.h // 2 and 1 <= x <= f.w - 2) or (x == f.w // 2 and y % 4 == 0)):
+                    c = lerp_rgb(c, bot, 0.34)
+                f.set(x, y, shade(c, k0 * (1.0 + rng.uniform(-0.015, 0.015))))
+
+        def _glow_px(px, py, core=False):
+            if not (0 <= px < f.w and 0 <= py < f.h):
+                return
+            for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                nx, ny = px + ox, py + oy
+                if 0 <= nx < f.w and 0 <= ny < f.h:
+                    # Halo suave solo si el pixel no es ya brillo principal
+                    f.set(nx, ny, glow_halo)
+            f.set(px, py, glow_core if core else glow_mid)
+
+        if rune and f.face in faces and f.w >= 4 and f.h >= 5:
+            cx, cy = f.w // 2, f.h // 2
+            span = max(2, min(f.h // 2 - 1, 4))
+            # Primero halo, luego trazo principal
+            pts = []
+            for dy in range(-span, span + 1):
+                pts.append((cx, cy + dy, abs(dy) <= max(1, span - 2)))
+            if rune == 'double':
+                y1 = max(1, cy - max(1, span // 2))
+                y2 = min(f.h - 2, cy + max(1, span // 2))
+                hw = 1 if f.w < 7 else 2
+                for dx in range(-hw, hw + 1):
+                    if dx != 0:
+                        pts.append((cx + dx, y1, abs(dx) == 1))
+                        pts.append((cx + dx, y2, abs(dx) == 1))
+            elif rune == 'single':
+                yc = max(1, cy - max(1, span // 3))
+                hw = 1 if f.w < 7 else 2
+                for dx in range(-hw, hw + 1):
+                    if dx != 0:
+                        pts.append((cx + dx, yc, abs(dx) == 1))
+            elif rune == 'diamond':
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    pts.append((cx + dx, cy + dy, False))
+                pts.append((cx, cy, True))
+            # Pintar halo primero para no pisar el nucleo
+            for px, py, _ in pts:
+                for ox, oy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = px + ox, py + oy
+                    if 0 <= nx < f.w and 0 <= ny < f.h:
+                        f.set(nx, ny, glow_halo)
+            for px, py, is_c in pts:
+                if 0 <= px < f.w and 0 <= py < f.h:
+                    f.set(px, py, glow_core if is_c else glow_mid)
+
+        if strip_side and f.face in strip_side and f.w >= 4 and f.h >= 5:
+            # Franja vertical luminosa magenta (como muslos y espinillas de coloso-vacio.png)
+            sx = 1 if f.face in ('north', 'east') else max(1, f.w - 2)
+            if f.w >= 6:
+                sx = f.w // 3 if f.face == 'north' else f.w // 2
+            for y in range(1, f.h - 1):
+                for ox in (-1, 1):
+                    if 0 <= sx + ox < f.w:
+                        f.set(sx + ox, y, glow_halo)
+            for y in range(1, f.h - 1):
+                is_hot = (f.h // 4 <= y <= 3 * f.h // 4)
+                f.set(sx, y, glow_core if is_hot else glow_mid)
+
+        if crack and f.face in SIDES and f.w >= 4 and f.h >= 6:
+            # Grieta electrica magenta bajando en zigzag (brazos superiores / costados)
+            cx = f.w // 2
+            pts = []
+            for y in range(1, f.h - 1):
+                off = -1 if (y % 4 == 1) else (1 if (y % 4 == 3) else 0)
+                px = max(1, min(f.w - 2, cx + off))
+                pts.append((px, y))
+            for px, py in pts:
+                for ox in (-1, 1):
+                    if 0 <= px + ox < f.w:
+                        f.set(px + ox, py, glow_halo)
+            for idx, (px, py) in enumerate(pts):
+                f.set(px, py, glow_core if (idx % 3 == 1) else glow_mid)
+    return fn
+
+
+def p_void_ring():
+    """Anillos/brazaletes/cinturon de piedra gris-violeta clara con bisel marcado (contraste claro de la ref)."""
+    return p_grad('#8c78ad', '#5e4e7d', '#34294a', hi='#c0ade0', rim='#1e162e', jitter=0.015, seed='vring')
+
+
 def coloso_vacio():
+    """Coloso del Vacio: fiel a coloso-vacio.png con proporciones robustas ('no tan largo', piernas ~40%, ~5.0b)."""
     m = PixelModel('astral_coloso_vacio', hitbox=((-18, 0, -12), (18, 84, 12)))
-    obs = p_void_plate('#2f224b', '#1a122e', '#0b0716', '#543f82', rune=False)
-    obs_rune = p_void_plate('#322452', '#1c1333', '#0c0818', '#5c4690', rune=True)
-    obs_dark = p_void_plate('#201736', '#110b1f', '#07040e', '#3c2d63', rune=False)
-    trim_v = p_grad('#7358a8', '#483473', '#241840', hi='#a88ce0')
-    crys = p_crystal('#f8d8ff', '#be4aff', '#52109c', '#ffffff')
-    crys_hi = p_glow('#d86eff', '#ffffff', '#6d16c2')
-    vein = p_glow('#b844ff', '#f0b8ff', '#58129c')
-    eye_m = p_glow('#f068ff', '#ffffff', '#8c16c9')
+    obs = p_void_block('#25183b', '#140c24', '#080410', '#443069')
+    obs_d = p_void_block('#1b112c', '#0e0819', '#05030b', '#332352')
+    obs_dbl = p_void_block('#271a3f', '#150d26', '#080410', '#483370', rune='double', faces=('north', 'south', 'east', 'west'))
+    obs_sgl = p_void_block('#25183b', '#140c24', '#080410', '#443069', rune='single', faces=('north', 'south', 'east', 'west'))
+    obs_dmd = p_void_block('#25183b', '#140c24', '#080410', '#443069', rune='diamond', faces=('north', 'south', 'east', 'west'))
+    obs_arm = p_void_block('#24173a', '#130b22', '#07040f', '#422e66', crack=True)
+    obs_leg = p_void_block('#24173a', '#130b22', '#07040f', '#422e66', strip_side=('north', 'east', 'west'))
+    ring_s = p_void_ring()
+    crys = p_crystal('#ffd8ff', '#cf48ff', '#5c10a8', '#ffffff')
+    crys_hi = p_glow('#e664ff', '#ffffff', '#7e18d4')
+    vein = p_glow('#d848ff', '#ffe2ff', '#6c12b8')
+    eye_m = p_glow('#f266ff', '#ffffff', '#9418cf')
 
     m.bone('death_root', (0, 0, 0))
-    m.bone('body', (0, 44, 0), 'death_root')
+    m.bone('body', (0, 35, 0), 'death_root')
 
-    # --- Torso alto estilizado de obsidiana con caja toracica rodeando el cristal del pecho
-    rbox(m, 'body', (-9.5, 49.0, -5.2), (9.5, 70.5, 5.8), obs_dark, r=1.2)
-    # Costillas / placas de armadura enmarcando la cavidad del cristal
-    rmirror(m, 'body', (4.6, 51.0, -6.8), (10.8, 69.5, 6.4), obs_rune, r=1.0)
-    cbox(m, 'body', (-8.0, 67.0, -6.6), (8.0, 71.5, 6.2), obs)
-    cbox(m, 'body', (-6.8, 48.0, -6.4), (6.8, 52.5, 5.8), obs)
-    # Filos violetas sutiles y placa de cintura articulada
-    cmirror(m, 'body', (4.2, 53.5, -7.1), (5.4, 67.5, -5.8), trim_v)
-    rbox(m, 'body', (-6.2, 39.5, -4.4), (6.2, 49.2, 4.4), obs_dark, r=0.9)
-    cbox(m, 'body', (-7.0, 42.5, -5.0), (7.0, 45.2, 5.0), trim_v)
-    cbox(m, 'body', (-2.4, 39.2, -5.2), (2.4, 46.5, -4.0), obs)
-    # Vertebras de obsidiana y vetas violetas en la espalda
-    for y in (44, 49, 54, 59, 64, 68):
-        cbox(m, 'body', (-2.6, y, 4.8), (2.6, y + 3.0, 7.6), obs)
-        cbox(m, 'body', (-1.0, y + 0.8, 7.0), (1.0, y + 2.2, 8.2), vein)
+    # --- TORSO ROBUSTO DE BLOQUES VIOLETA OSCURO CON CAVIDAD DE CRISTAL Y GRIETAS DE LUZ (y=34..66)
+    # Bloque central profundo del torso
+    cbox(m, 'body', (-11.2, 45.2, -5.8), (11.2, 65.8, 6.2), obs_d)
+    # Flancos pectorales con runas doble-cruz (‡) a ambos lados del cristal
+    cmirror(m, 'body', (6.4, 48.0, -7.8), (12.2, 65.4, 7.0), obs_dbl)
+    # Marco escalonado estilo voxel rodeando el cristal rombo del pecho (como el zoom de coloso-vacio.png)
+    cbox(m, 'body', (-8.4, 62.6, -8.2), (8.4, 66.8, 6.8), obs)
+    cbox(m, 'body', (-7.2, 45.4, -8.0), (7.2, 49.4, 6.4), obs)
+    cmirror(m, 'body', (5.0, 59.8, -8.4), (8.2, 63.4, -5.4), obs)
+    cmirror(m, 'body', (5.0, 48.8, -8.4), (8.2, 52.4, -5.4), obs)
+    cmirror(m, 'body', (6.2, 52.0, -8.2), (8.6, 60.2, -5.6), obs_d)
+    # Grietas horizontales de luz magenta saliendo del pecho hacia los hombros!
+    cmirror(m, 'body', (7.2, 54.4, -8.3), (13.4, 56.2, -7.2), vein)
+    cmirror(m, 'body', (10.5, 52.8, -8.1), (14.2, 54.6, -7.0), vein)
+    # Espalda (como la vista trasera de coloso-vacio.png): columna de nodos brillantes + doble-cruz en omoplatos
+    cmirror(m, 'body', (3.2, 53.0, 5.8), (10.2, 64.5, 7.8), obs_dbl)
+    for y in (41.0, 46.0, 51.0, 56.0, 61.0):
+        cbox(m, 'body', (-2.4, y, 5.6), (2.4, y + 3.2, 7.6), obs)
+        cbox(m, 'body', (-1.1, y + 0.7, 7.1), (1.1, y + 2.5, 8.1), crys_hi)
 
-    # Hombreras angulares flotantes de obsidiana + cristales incrustados
-    rmirror(m, 'body', (9.5, 64.0, -7.2), (16.2, 72.8, 7.2), obs_rune, r=1.0)
-    cmirror(m, 'body', (10.5, 71.5, -5.5), (17.5, 75.5, 5.5), obs, rotation=(0, 0, -18), origin=(13.5, 73.0, 0))
-    cmirror(m, 'body', (14.5, 73.5, -2.0), (17.2, 78.8, 2.0), crys, rotation=(0, 0, -24), origin=(15.5, 74.5, 0))
-    cmirror(m, 'body', (10.2, 62.0, -5.8), (15.4, 64.5, 5.8), vein)
+    # Cintura articulada + cinturon piedra clara con gema brillante + 2 gemas abdominales
+    cbox(m, 'body', (-7.6, 38.6, -5.0), (7.6, 46.2, 5.0), obs_d)
+    cbox(m, 'body', (-5.4, 41.8, -5.8), (5.4, 45.2, -4.6), obs)
+    cbox(m, 'body', (-1.3, 42.4, -6.2), (1.3, 44.6, -5.2), crys_hi)   # gema abdominal superior
+    cbox(m, 'body', (-4.8, 38.6, -5.6), (4.8, 41.6, -4.6), obs)
+    cbox(m, 'body', (-1.3, 39.2, -6.0), (1.3, 41.2, -5.0), crys_hi)   # gema abdominal inferior
+    # Cinturon grueso gris-violeta claro + hebilla con gema magenta brillante
+    cbox(m, 'body', (-8.6, 35.4, -5.8), (8.6, 38.8, 5.8), ring_s)
+    cbox(m, 'body', (-2.4, 34.8, -6.4), (2.4, 39.2, -5.2), ring_s)
+    cbox(m, 'body', (-1.4, 35.8, -6.8), (1.4, 38.2, -5.8), crys_hi)
+    # Pelvis robusta debajo del cinturon
+    cbox(m, 'body', (-7.8, 32.2, -5.0), (7.8, 35.8, 5.0), obs_d)
+    cbox(m, 'body', (-2.6, 31.2, -5.4), (2.6, 35.6, 5.4), obs)
 
-    # --- Gran Cristal Estelar 3D multifacetado en el pecho
-    m.bone('cristal', (0, 60.0, -6.8), 'body')
-    cbox(m, 'cristal', (-2.2, 51.5, -8.4), (2.2, 68.5, -5.2), crys)
-    cbox(m, 'cristal', (-5.6, 57.6, -8.4), (5.6, 62.4, -5.2), crys)
-    cbox(m, 'cristal', (-3.4, 56.6, -9.2), (3.4, 63.4, -5.6), crys_hi, rotation=(0, 0, 45), origin=(0, 60.0, -7.4))
-    cbox(m, 'cristal', (-1.6, 58.4, -9.8), (1.6, 61.6, -6.2), p_glow('#ffffff', '#ffffff', '#e896ff'),
-         rotation=(0, 0, 45), origin=(0, 60.0, -8.0))
-    # Rayos diagonales finos del cristal
-    cmirror(m, 'cristal', (2.0, 61.8, -8.0), (4.6, 65.2, -6.0), crys, rotation=(0, 0, -45), origin=(3.2, 63.2, -7.0))
-    cmirror(m, 'cristal', (2.0, 54.8, -8.0), (4.6, 58.2, -6.0), crys, rotation=(0, 0, 45), origin=(3.2, 56.8, -7.0))
+    # --- GRAN CRISTAL ROMBO EN EL PECHO + ESQUIRLAS FLOTANTES (hueso 'cristal')
+    m.bone('cristal', (0, 56.0, -7.8), 'body')
+    # Rombo exterior facetado + rombo medio brillante + nucleo blanco-magenta
+    cbox(m, 'cristal', (-4.6, 51.4, -8.8), (4.6, 60.6, -6.0), crys, rotation=(0, 0, 45), origin=(0, 56.0, -7.4))
+    cbox(m, 'cristal', (-3.2, 52.8, -9.5), (3.2, 59.2, -6.5), crys_hi, rotation=(0, 0, 45), origin=(0, 56.0, -8.0))
+    cbox(m, 'cristal', (-1.6, 54.4, -10.1), (1.6, 57.6, -7.2), p_glow('#ffffff', '#ffffff', '#f08cff'),
+         rotation=(0, 0, 45), origin=(0, 56.0, -8.6))
+    # 4 pequenos cristales flotando alrededor del rombo central (como el zoom de la referencia)
+    for sx, sy in ((-4.8, 59.8), (4.8, 59.8), (-4.8, 52.2), (4.8, 52.2)):
+        cbox(m, 'cristal', (sx - 1.0, sy - 1.0, -8.8), (sx + 1.0, sy + 1.0, -7.0), crys,
+             rotation=(0, 0, 45), origin=(sx, sy, -7.9))
 
-    # --- Cabeza tipo Enderman regio con corona de obsidiana y ojos magenta
-    m.bone('head', (0, 72.0, 0), 'body')
-    cbox(m, 'head', (-2.8, 70.0, -2.8), (2.8, 73.2, 2.8), obs_dark)  # cuello esbelto
-    rbox(m, 'head', (-5.8, 72.5, -5.8), (5.8, 84.2, 5.8), obs, r=0.9)
-    # Ojos magenta brillantes en cuenca oscura + mejillas blindadas
-    cbox(m, 'head', (-5.2, 76.2, -6.2), (5.2, 79.4, -5.2), obs_dark)
-    cmirror(m, 'head', (1.2, 76.8, -6.6), (4.8, 78.8, -5.6), eye_m)
-    cmirror(m, 'head', (4.6, 73.5, -5.2), (6.4, 82.0, 4.8), obs_dark)
-    # Corona angular del Vacio + gema central flotante
-    cmirror(m, 'head', (3.6, 83.2, -4.8), (6.4, 88.2, 3.8), obs, rotation=(-14, 0, -16), origin=(5.0, 84.0, -1.0))
-    cbox(m, 'head', (-3.2, 83.8, -3.2), (3.2, 85.8, 3.2), trim_v)
-    cbox(m, 'head', (-1.4, 86.2, -5.2), (1.4, 90.2, -2.4), crys_hi, rotation=(0, 0, 45), origin=(0, 88.2, -3.8))
+    # --- HOMBRERAS CUADRADAS GRANDES CON RUNAS DOBLE-CRUZ Y CRISTALES DE AMATISTA ARRIBA
+    cmirror(m, 'body', (11.6, 57.2, -7.8), (20.4, 67.6, 7.8), obs_dbl)
+    cmirror(m, 'body', (12.4, 66.8, -6.6), (19.6, 68.8, 6.6), obs)
+    cmirror(m, 'body', (11.8, 55.6, -6.4), (19.6, 57.4, 6.4), vein)  # luz bajo la hombrera
+    # Racimo de cristales de amatista brotando arriba de cada hombrera
+    cmirror(m, 'body', (13.4, 68.0, -2.0), (16.4, 73.6, 1.4), crys, rotation=(-8, 0, -14), origin=(14.9, 68.5, -0.3))
+    cmirror(m, 'body', (15.8, 67.8, -0.4), (18.4, 72.2, 2.4), crys_hi, rotation=(10, 0, -26), origin=(16.8, 68.4, 1.0))
+    cmirror(m, 'body', (12.4, 68.0, 0.8), (14.4, 71.4, 3.0), crys, rotation=(16, 0, 8), origin=(13.4, 68.4, 1.8))
 
-    # --- Brazos largos oscuros articulados con vetas violetas, brazales y 4 garras
+    # --- CABEZA CHICA CUADRADA CON 2 OJOS MAGENTA, PAREDES LATERALES Y CRISTALES ARRIBA (y=66..81)
+    m.bone('head', (0, 67.0, 0), 'body')
+    cbox(m, 'head', (-3.2, 65.4, -3.2), (3.2, 68.4, 3.2), obs_d)
+    cbox(m, 'head', (-5.4, 68.0, -5.4), (5.4, 76.8, 5.4), obs)
+    # 2 ojos rectangulares magenta brillantes en frente oscura
+    cbox(m, 'head', (-4.8, 70.6, -5.7), (4.8, 73.4, -5.0), obs_d)
+    cmirror(m, 'head', (1.3, 71.1, -6.0), (3.9, 72.9, -5.2), eye_m)
+    # Crestas laterales cuadradas en la parte superior de la cabeza + racimo amatista en el centro!
+    cmirror(m, 'head', (3.6, 76.2, -5.2), (5.6, 79.0, 5.2), obs)
+    cbox(m, 'head', (-3.6, 76.2, 3.2), (3.6, 78.2, 5.2), obs_d)
+    cbox(m, 'head', (-2.0, 76.4, -2.0), (2.0, 81.2, 2.0), crys_hi, rotation=(-10, 12, 8), origin=(0, 77.0, 0))
+    cbox(m, 'head', (-3.2, 76.2, -1.2), (-0.8, 79.8, 1.4), crys, rotation=(8, -14, 22), origin=(-2.0, 76.8, 0))
+    cbox(m, 'head', (0.8, 76.2, -0.8), (3.0, 79.6, 1.8), crys, rotation=(-12, 18, -20), origin=(1.9, 76.8, 0.5))
+
+    # --- BRAZOS ROBUSTOS CON ANILLOS/BRAZALETES CLAROS, GRIETAS Y MANOS CON DEDOS (y=19..62)
     for bn, sx in (('arm_l', 1), ('arm_r', -1)):
-        m.bone(bn, (15.0 * sx, 68.0, 0), 'body', rotation=(0, 0, 13 * sx))
-        # Brazo superior oscuro con veta violeta
-        x0, x1 = sorted((12.8 * sx, 17.4 * sx))
-        rbox(m, bn, (x0, 44.5, -2.8), (x1, 68.0, 2.8), obs_dark, r=0.6)
-        cbox(m, bn, (min(16.6 * sx, 17.8 * sx), 47.0, -1.0), (max(16.6 * sx, 17.8 * sx), 64.5, 1.0), vein)
-        # Codo articulado con aleta de obsidiana
-        cbox(m, bn, (min(12.2 * sx, 18.0 * sx), 42.5, -3.4), (max(12.2 * sx, 18.0 * sx), 46.5, 3.4), trim_v)
-        cbox(m, bn, (min(15.5 * sx, 19.2 * sx), 44.0, 1.8), (max(15.5 * sx, 19.2 * sx), 49.5, 5.2), obs,
-             rotation=(-22, 0, 0), origin=(17.0 * sx, 46.0, 3.0))
-        # Antebrazo largo oscuro con anillos runicos y vetas violetas (NADA de beige!)
-        rbox(m, bn, (x0, 22.0, -3.1), (x1, 43.2, 3.1), obs_rune, r=0.6)
-        cbox(m, bn, (min(12.2 * sx, 18.0 * sx), 32.5, -3.6), (max(12.2 * sx, 18.0 * sx), 35.5, 3.6), trim_v)
-        cbox(m, bn, (min(12.2 * sx, 18.0 * sx), 22.8, -3.6), (max(12.2 * sx, 18.0 * sx), 25.4, 3.6), trim_v)
-        cbox(m, bn, (min(16.8 * sx, 18.0 * sx), 25.0, -0.9), (max(16.8 * sx, 18.0 * sx), 41.0, 0.9), vein)
-        # 3 garras largas + pulgar interior de obsidiana con puntas violetas
-        for dz in (-2.4, 0.0, 2.4):
-            cbox(m, bn, (min(13.6 * sx, 16.4 * sx), 14.5, dz - 0.8), (max(13.6 * sx, 16.4 * sx), 22.4, dz + 0.8), obs_dark)
-            cbox(m, bn, (min(13.8 * sx, 16.0 * sx), 10.5, dz - 0.6), (max(13.8 * sx, 16.0 * sx), 15.0, dz + 0.6), trim_v,
-                 rotation=(0, 0, -14 * sx), origin=(15.0 * sx, 15.0, dz))
-        cbox(m, bn, (min(11.4 * sx, 13.8 * sx), 15.5, -3.4), (max(11.4 * sx, 13.8 * sx), 21.5, -1.6), obs)
+        m.bone(bn, (17.2 * sx, 60.5, 0), 'body', rotation=(0, 0, 10 * sx))
+        # Brazo superior con grieta electrica magenta
+        ux0, ux1 = sorted((14.2 * sx, 20.2 * sx))
+        cbox(m, bn, (ux0, 46.8, -3.2), (ux1, 59.5, 3.2), obs_arm)
+        # Brazalete superior claro (codo/antebrazo alto)
+        rx0, rx1 = sorted((13.4 * sx, 21.0 * sx))
+        cbox(m, bn, (rx0, 44.2, -3.9), (rx1, 47.2, 3.9), ring_s)
+        # Tramo medio del antebrazo con runa luminosa
+        cbox(m, bn, (ux0, 36.8, -3.3), (ux1, 44.4, 3.3), obs_dmd)
+        # Brazalete medio claro
+        cbox(m, bn, (rx0, 34.2, -3.9), (rx1, 37.2, 3.9), ring_s)
+        # Tramo inferior del antebrazo con runa cruz
+        cbox(m, bn, (ux0, 28.8, -3.3), (ux1, 34.4, 3.3), obs_sgl)
+        # Brazalete de muneca claro
+        cbox(m, bn, (rx0, 26.2, -4.0), (rx1, 29.2, 4.0), ring_s)
+        # Mano cuadrada de bloques + 3 dedos articulados curvados + pulgar interior
+        hx0, hx1 = sorted((14.4 * sx, 20.2 * sx))
+        cbox(m, bn, (hx0, 22.0, -3.6), (hx1, 26.4, 3.6), obs)
+        for dz in (-2.5, 0.0, 2.5):
+            fx0, fx1 = sorted((15.4 * sx, 19.6 * sx))
+            cbox(m, bn, (fx0, 18.6, dz - 0.9), (fx1, 22.4, dz + 0.9), obs_d)
+            cbox(m, bn, (min(14.8 * sx, 18.6 * sx), 15.6, dz - 0.8), (max(14.8 * sx, 18.6 * sx), 19.0, dz + 0.8), obs,
+                 rotation=(0, 0, -18 * sx), origin=(17.0 * sx, 19.0, dz))
+        # Pulgar interno articulado
+        cbox(m, bn, (min(12.2 * sx, 15.0 * sx), 18.2, -3.8), (max(12.2 * sx, 15.0 * sx), 23.0, -1.8), obs,
+             rotation=(0, 0, -16 * sx), origin=(14.2 * sx, 22.5, -2.8))
 
-    # --- Piernas largas OSCURAS articuladas con vetas violetas, rodilleras y garras (NADA de beige!)
-    for bn, lx, ang in (('leg_l', 6.8, 5), ('leg_r', -6.8, -5)):
-        sx = 1 if lx > 0 else -1
-        m.bone(bn, (lx, 41.0, 0), 'body', rotation=(0, 0, ang))
-        # Muslo oscuro blindado + veta violeta lateral
-        rbox(m, bn, (lx - 3.2, 21.5, -3.4), (lx + 3.2, 41.8, 3.4), obs_dark, r=0.6)
-        cbox(m, bn, (lx + (2.6 if sx > 0 else -3.6), 24.0, -0.9), (lx + (3.6 if sx > 0 else -2.6), 39.5, 0.9), vein)
-        # Rodillera angular con cristal de amatista
-        cbox(m, bn, (lx - 3.6, 19.2, -4.4), (lx + 3.6, 24.2, 3.6), obs)
-        cbox(m, bn, (lx - 1.5, 20.5, -5.0), (lx + 1.5, 23.2, -3.6), crys_hi)
-        # Espinilla larga oscura con bandas runicas + tobillera
-        rbox(m, bn, (lx - 2.9, 3.5, -3.2), (lx + 2.9, 20.5, 3.2), obs_rune, r=0.6)
-        cbox(m, bn, (lx - 3.4, 11.2, -3.6), (lx + 3.4, 13.6, 3.6), trim_v)
-        cbox(m, bn, (lx - 3.4, 3.6, -3.8), (lx + 3.4, 6.2, 3.8), trim_v)
-        cbox(m, bn, (lx + (2.4 if sx > 0 else -3.4), 6.0, -0.8), (lx + (3.4 if sx > 0 else -2.4), 19.0, 0.8), vein)
-        # Pie oscuro con dedos acorazados
-        rbox(m, bn, (lx - 3.6, 0.0, -5.2), (lx + 3.6, 4.0, 4.0), obs_dark, r=0.5)
-        for dx in (-2.4, 0.8):
-            cbox(m, bn, (lx + dx, 0.0, -6.6), (lx + dx + 1.6, 2.2, -4.6), obs)
+    # --- PIERNAS ROBUSTAS (~40% DE ALTURA = 33.5u!), ANILLOS CLAROS, FRANJAS LUZ Y PIES CON DEDOS
+    for bn, lx, ang in (('leg_l', 7.2, 4), ('leg_r', -7.2, -4)):
+        m.bone(bn, (lx, 33.5, 0), 'body', rotation=(0, 0, ang))
+        # Muslo robusto oscuro con franja vertical luminosa magenta
+        cbox(m, bn, (lx - 3.7, 23.8, -3.8), (lx + 3.7, 34.0, 3.8), obs_leg)
+        # Anillo de rodilla piedra clara + gema magenta brillante al frente!
+        cbox(m, bn, (lx - 4.4, 21.0, -4.5), (lx + 4.4, 24.2, 4.5), ring_s)
+        cbox(m, bn, (lx - 1.5, 21.6, -5.0), (lx + 1.5, 23.6, -4.0), crys_hi)
+        # Espinilla superior con franja vertical luminosa
+        cbox(m, bn, (lx - 3.5, 15.8, -3.6), (lx + 3.5, 21.2, 3.6), obs_leg)
+        # Anillo medio de espinilla piedra clara
+        cbox(m, bn, (lx - 4.3, 13.2, -4.4), (lx + 4.3, 16.0, 4.4), ring_s)
+        # Espinilla inferior con runas cruz (†) brillantes
+        cbox(m, bn, (lx - 3.5, 6.2, -3.6), (lx + 3.5, 13.4, 3.6), obs_sgl)
+        # Collarin de tobillo piedra clara
+        cbox(m, bn, (lx - 4.5, 3.6, -4.7), (lx + 4.5, 6.6, 4.7), ring_s)
+        # Pie ancho oscuro con 3 dedos cuadrados bien definidos al frente!
+        cbox(m, bn, (lx - 4.4, 0.0, -5.4), (lx + 4.4, 3.8, 4.6), obs_d)
+        for dx in (-3.8, -1.1, 1.6):
+            cbox(m, bn, (lx + dx, 0.0, -7.8), (lx + dx + 2.2, 2.8, -4.8), obs)
 
-    # --- 6 Cubos Runicos Orbitando detallados (nucleo de amatista + marco biselado de obsidiana)
+    # --- CUBOS RUNICOS FLOTANDO ALREDEDOR DE HOMBROS Y CABEZA (8 cubos con cruces brillantes)
     for bname, sx in (('cubos_l', 1), ('cubos_r', -1)):
-        m.bone(bname, (26 * sx, 72, 0), 'body')
+        m.bone(bname, (24 * sx, 68, 0), 'body')
         for cx, cy, cz, s, rot in (
-            (25.5 * sx, 79.0, -3.0, 3.8, (18, 28, 12)),
-            (32.5 * sx, 69.5, 4.0, 3.2, (-14, 42, -16)),
-            (24.5 * sx, 60.0, 8.0, 2.7, (24, -22, 18)),
+            (22.0 * sx, 76.5, -2.5, 3.1, (16, 28, 14)),
+            (28.5 * sx, 68.5, 3.2, 2.7, (-18, 42, -14)),
+            (24.5 * sx, 60.5, -4.8, 1.9, (24, -24, 18)),
+            (29.8 * sx, 62.0, 6.2, 1.25, (-12, 35, 22)),
         ):
             rrot = (rot[0] * sx, rot[1] * sx, rot[2] * sx)
-            cbox(m, bname, (cx - s, cy - s, cz - s), (cx + s, cy + s, cz + s), obs_rune, rotation=rrot, origin=(cx, cy, cz))
-            # Nucleo luminoso que asoma por las caras del cubo flotante
-            cbox(m, bname, (cx - s * 1.06, cy - s * 0.42, cz - s * 0.42), (cx + s * 1.06, cy + s * 0.42, cz + s * 0.42),
-                 crys_hi, rotation=rrot, origin=(cx, cy, cz))
-            cbox(m, bname, (cx - s * 0.42, cy - s * 0.42, cz - s * 1.06), (cx + s * 0.42, cy + s * 0.42, cz + s * 1.06),
-                 crys_hi, rotation=rrot, origin=(cx, cy, cz))
-            cbox(m, bname, (cx - s * 0.42, cy - s * 1.06, cz - s * 0.42), (cx + s * 0.42, cy + s * 1.06, cz + s * 0.42),
-                 trim_v, rotation=rrot, origin=(cx, cy, cz))
+            cbox(m, bname, (cx - s, cy - s, cz - s), (cx + s, cy + s, cz + s), obs_sgl, rotation=rrot, origin=(cx, cy, cz))
+            if s >= 2.5:
+                cbox(m, bname, (cx - s * 0.36, cy - s * 0.36, cz - s * 1.04), (cx + s * 0.36, cy + s * 0.36, cz + s * 1.04),
+                     crys_hi, rotation=rrot, origin=(cx, cy, cz))
 
     idle_ch = {
         'body': {'position': (0, wave(1.0, 0.31), 0)},
         'head': {'rotation': (wave(3, 0.31), wave(7, 0.22), 0)},
         'cristal': {'scale': ('1+math.sin(q.anim_time*220)*0.12',) * 3},
-        'cubos_l': {'position': (0, wave(2.4, 0.5), 0), 'rotation': (wave(12, 0.35), 'q.anim_time*50', 0)},
-        'cubos_r': {'position': (0, wave(2.4, 0.5, 180), 0), 'rotation': (wave(-12, 0.35), 'q.anim_time*-50', 0)},
+        'cubos_l': {'position': (0, wave(2.2, 0.5), 0), 'rotation': (wave(12, 0.35), 'q.anim_time*50', 0)},
+        'cubos_r': {'position': (0, wave(2.2, 0.5, 180), 0), 'rotation': (wave(-12, 0.35), 'q.anim_time*-50', 0)},
     }
     walk_ch = {
-        'leg_l': {'rotation': (wave(24, 0.83), 0, 5)},
-        'leg_r': {'rotation': (wave(-24, 0.83), 0, -5)},
-        'arm_l': {'rotation': (wave(-18, 0.83), 0, 13)},
-        'arm_r': {'rotation': (wave(18, 0.83), 0, -13)},
-        'body': {'position': (0, bob(1.5, 0.83), 0), 'rotation': (-4, wave(4, 0.83), 0)},
+        'leg_l': {'rotation': (wave(24, 0.83), 0, 4)},
+        'leg_r': {'rotation': (wave(-24, 0.83), 0, -4)},
+        'arm_l': {'rotation': (wave(-18, 0.83), 0, 10)},
+        'arm_r': {'rotation': (wave(18, 0.83), 0, -10)},
+        'body': {'position': (0, bob(1.4, 0.83), 0), 'rotation': (-4, wave(4, 0.83), 0)},
         'cubos_l': {'position': (0, wave(2.0, 0.83), 2)},
         'cubos_r': {'position': (0, wave(-2.0, 0.83), 2)},
     }
     attack_ch = {
-        'arm_r': {'rotation': kf((0, 0, 0, -13), (0.28, 125, 0, 24), (0.48, 25, 0, -18), (0.85, 0, 0, -13))},
-        'arm_l': {'rotation': kf((0, 0, 0, 13), (0.28, -18, 0, 20), (0.48, 35, 0, 8), (0.85, 0, 0, 13))},
+        'arm_r': {'rotation': kf((0, 0, 0, -10), (0.28, 125, 0, 22), (0.48, 25, 0, -16), (0.85, 0, 0, -10))},
+        'arm_l': {'rotation': kf((0, 0, 0, 10), (0.28, -18, 0, 18), (0.48, 35, 0, 8), (0.85, 0, 0, 10))},
         'body': {'rotation': kf((0, 0, 0, 0), (0.28, 8, 20, 0), (0.48, -14, -22, 0), (0.85, 0, 0, 0))},
     }
     pulso_vacio_ch = {
-        'arm_l': {'rotation': kf((0, 0, 0, 13), (0.4, 30, 0, 72), (0.75, 45, 0, 88), (1.3, 0, 0, 13))},
-        'arm_r': {'rotation': kf((0, 0, 0, -13), (0.4, 30, 0, -72), (0.75, 45, 0, -88), (1.3, 0, 0, -13))},
+        'arm_l': {'rotation': kf((0, 0, 0, 10), (0.4, 30, 0, 72), (0.75, 45, 0, 88), (1.3, 0, 0, 10))},
+        'arm_r': {'rotation': kf((0, 0, 0, -10), (0.4, 30, 0, -72), (0.75, 45, 0, -88), (1.3, 0, 0, -10))},
         'body': {'rotation': kf((0, 0, 0, 0), (0.4, 14, 0, 0), (0.75, -12, 0, 0), (1.3, 0, 0, 0))},
-        'cristal': {'scale': kf((0, 1, 1, 1), (0.4, 1.5, 1.5, 1.5), (0.75, 1.85, 1.85, 1.85), (1.3, 1, 1, 1))},
+        'cristal': {'scale': kf((0, 1, 1, 1), (0.4, 1.45, 1.45, 1.45), (0.75, 1.8, 1.8, 1.8), (1.3, 1, 1, 1))},
         'cubos_l': {'rotation': kf((0, 0, 0, 0), (0.75, 0, 360, 0), (1.3, 0, 720, 0))},
         'cubos_r': {'rotation': kf((0, 0, 0, 0), (0.75, 0, -360, 0), (1.3, 0, -720, 0))},
     }
     clones_vacio_ch = {
-        'arm_l': {'rotation': kf((0, 0, 0, 13), (0.4, 155, 0, 24), (0.8, 165, 0, 18), (1.2, 0, 0, 13))},
-        'arm_r': {'rotation': kf((0, 0, 0, -13), (0.4, 155, 0, -24), (0.8, 165, 0, -18), (1.2, 0, 0, -13))},
+        'arm_l': {'rotation': kf((0, 0, 0, 10), (0.4, 155, 0, 22), (0.8, 165, 0, 16), (1.2, 0, 0, 10))},
+        'arm_r': {'rotation': kf((0, 0, 0, -10), (0.4, 155, 0, -22), (0.8, 165, 0, -16), (1.2, 0, 0, -10))},
         'head': {'rotation': kf((0, 0, 0, 0), (0.4, -22, 0, 0), (0.8, -22, 0, 0), (1.2, 0, 0, 0))},
-        'cubos_l': {'position': kf((0, 0, 0, 0), (0.6, -4, 12, 0), (1.2, 0, 0, 0))},
-        'cubos_r': {'position': kf((0, 0, 0, 0), (0.6, 4, 12, 0), (1.2, 0, 0, 0))},
+        'cubos_l': {'position': kf((0, 0, 0, 0), (0.6, -4, 10, 0), (1.2, 0, 0, 0))},
+        'cubos_r': {'position': kf((0, 0, 0, 0), (0.6, 4, 10, 0), (1.2, 0, 0, 0))},
     }
     death_ch = {
         'death_root': {'rotation': kf((0, 0, 0, 0), (0.5, 45, 0, 20), (1.1, 88, 0, 30)),
                        'position': kf((0, 0, 0, 0), (0.5, 0, -6, 8), (1.1, 0, 6, 16))},
-        'cubos_l': {'position': kf((0, 0, 0, 0), (1.1, 8, -40, 0))},
-        'cubos_r': {'position': kf((0, 0, 0, 0), (1.1, -8, -40, 0))},
+        'cubos_l': {'position': kf((0, 0, 0, 0), (1.1, 8, -36, 0))},
+        'cubos_r': {'position': kf((0, 0, 0, 0), (1.1, -8, -36, 0))},
     }
 
     m.anim('idle', 3.2, idle_ch)
@@ -1256,22 +1372,24 @@ def maestra_gremio():
     cbox(m, 'arm_r', (5.2, 5.2, -2.2), (8.4, 6.4, -1.2), gold)
     cbox(m, 'arm_r', (6.1, 5.2, -5.3), (7.5, 6.6, -4.7), seal_r)
 
-    # --- Cabeza con CARA SIMPLE Y LINDA (SIN mechon blanco, SIN cicatriz!) + cabello con volumen y rodete
+    # --- Cabeza con CARA SIMPLE Y LINDA (ojos mirando al frente, pupilas centradas/hacia adentro, blanco y brillo)
     face = [
         "hhhhhhhhhh",
         "hShhhhhhSh",
         "hSSSSSSSSh",
-        "SddSSSSddS",
-        "SdpSSSSpdS",
-        "SbwSSSSwbS",
-        "SSkSSSSkSS",
+        "SdddSSdddS",
+        "SwgpSSpgwS",
+        "SwipSSpiwS",
+        "SkSSSSSSkS",
         "SSSmmmmSSS",
         "SSSSSSSSSS",
         "ssssssssss",
     ]
     pal = {
-        'S': '#f2c1a2', 's': '#d99e7e', 'k': '#f2a494',  # rubor suave en mejillas
-        'w': '#ffffff', 'p': '#261b1e', 'd': '#3b2822', 'b': '#543c34',
+        'S': '#f2c1a2', 's': '#d99e7e', 'k': '#f09f90',  # rubor suave en mejillas
+        'w': '#f8fafc', 'g': '#ffffff',                  # blanco de ojo + brillo superior
+        'p': '#1f161b', 'i': '#593c2e',                  # pupila oscura centrada + iris calido
+        'd': '#3b261e',                                  # cejas simetricas
         'm': '#b85a52', 'h': '#30201a',
     }
     cbox(m, 'head', (-5, 15, -5), (5, 25, 5), skin,
@@ -1304,8 +1422,159 @@ def maestra_gremio():
     return m
 
 
+# ==============================================================================
+# 6. ECO DEL PRIMER GUARDIAN (E10 Lore — pelea de memoria del Cronista)
+# ==============================================================================
+def eco_primer_guardian():
+    """Guardian antiguo espectral (piedra tallada + oro viejo + energia espectral cian/dorada)."""
+    m = PixelModel('astral_eco_primer_guardian', hitbox=((-11, 0, -9), (11, 48, 9)))
+    stone = p_grad('#8b93a6', '#5c6478', '#313745', hi='#bcc5d9', rim='#1e222c', jitter=0.014, seed='eg_st')
+    stone_d = p_grad('#626a7d', '#3e4454', '#212530', hi='#8d96ab', rim='#14171f', jitter=0.014, seed='eg_sd')
+    stone_rune = p_void_block('#687085', '#42495c', '#232733', '#9aa4bd',
+                              rune='double', faces=SIDES,
+                              glow_mid='#4aefff', glow_core='#e8ffff', glow_halo='#127e9e')
+    gold = p_grad('#ffea8a', '#dba42c', '#82570e', hi='#fff9d6', rim='#4d3105', jitter=0.01, seed='eg_gd')
+    cyan = p_glow('#48f4ff', '#e8ffff', '#0e8cb5')
+    gold_glow = p_glow('#ffd44a', '#fffbe0', '#b56a08')
+    spectral = p_grad('#7cf8ff', '#28b8d6', '#0d5478', hi='#d8ffff', rim='#072c45', jitter=0.01, seed='eg_sp')
+    cloak = p_grad('#2d5973', '#19374d', '#0b1c2b', hi='#4f92b3', rim='#06101a', jitter=0.012, seed='eg_ck')
+    visor = p_grad('#181d2b', '#0d101a', '#06080e')
+
+    m.bone('death_root', (0, 0, 0))
+    m.bone('body', (0, 20, 0), 'death_root')
+
+    # --- Base espectral semi-flotante + grebas de piedra tallada con estelas de energia cian
+    for bn, lx in (('leg_l', 4.0), ('leg_r', -4.0)):
+        m.bone(bn, (lx, 17.5, 0), 'body')
+        # Estela espectral tocando el piso + greba de piedra flotante encima
+        cbox(m, bn, (lx - 1.6, 0.2, -1.8), (lx + 1.6, 6.2, 1.8), spectral)
+        rbox(m, bn, (lx - 2.6, 5.2, -2.8), (lx + 2.6, 17.2, 2.8), stone_d, r=0.6)
+        # Rodillera dorada + sello cian
+        cbox(m, bn, (lx - 2.9, 11.2, -3.4), (lx + 2.9, 14.4, -2.0), gold)
+        cbox(m, bn, (lx - 1.1, 12.0, -3.8), (lx + 1.1, 13.6, -2.9), cyan)
+        cbox(m, bn, (lx - 2.8, 5.6, -3.2), (lx + 2.8, 7.6, 3.0), gold)
+
+    # Tiras de manto espectral antiguo colgando detras y a los costados (efecto memoria/fantasma)
+    cbox(m, 'body', (-6.0, 4.5, 4.2), (6.0, 20.0, 5.8), cloak, rotation=(10, 0, 0), origin=(0, 19.5, 4.8))
+    cbox(m, 'body', (-4.2, 1.8, 5.2), (4.2, 6.2, 6.4), spectral, rotation=(16, 0, 0), origin=(0, 6.0, 5.6))
+    cmirror(m, 'body', (5.0, 6.5, -2.2), (6.8, 18.8, 3.8), cloak, rotation=(0, 0, -10), origin=(5.8, 18.5, 0.8))
+    cmirror(m, 'body', (5.4, 3.8, -1.4), (6.8, 7.4, 2.6), spectral, rotation=(0, 0, -14), origin=(6.0, 7.0, 0.6))
+    # Tabardo delantero de templo con borde dorado
+    cbox(m, 'body', (-3.2, 7.2, -4.6), (3.2, 17.6, -3.4), cloak)
+    cbox(m, 'body', (-3.4, 6.8, -4.8), (3.4, 8.2, -3.2), gold)
+    cbox(m, 'body', (-1.0, 10.5, -5.0), (1.0, 15.8, -4.1), cyan)
+
+    # --- Torso de piedra ancestral agrietado con nucleo espectral dorado-cian brillante
+    rbox(m, 'body', (-6.8, 17.0, -4.2), (6.8, 33.8, 4.4), stone_d, r=0.9)
+    # Coraza pectoral en dos placas dejando ver el nucleo espectral
+    rmirror(m, 'body', (2.6, 22.0, -5.2), (7.6, 33.4, 4.8), stone_rune, r=0.7)
+    cbox(m, 'body', (-6.4, 31.4, -5.4), (6.4, 34.4, 4.8), gold)
+    cbox(m, 'body', (-6.6, 16.6, -4.8), (6.6, 19.4, 4.8), gold)   # cinturon de bronce/oro
+    cbox(m, 'body', (-2.0, 16.2, -5.3), (2.0, 19.8, -4.2), cyan)
+    # Nucleo de memoria pulsante en el pecho
+    m.bone('core', (0, 26.8, -4.8), 'body')
+    cbox(m, 'core', (-2.6, 24.2, -5.8), (2.6, 29.4, -3.8), cyan, rotation=(0, 0, 45), origin=(0, 26.8, -4.8))
+    cbox(m, 'core', (-1.5, 25.3, -6.3), (1.5, 28.3, -4.2), gold_glow, rotation=(0, 0, 45), origin=(0, 26.8, -5.2))
+    # Hombreras flotantes de piedra esculpida con marco dorado y luz espectral debajo
+    rmirror(m, 'body', (7.4, 28.2, -5.4), (13.4, 35.0, 5.4), stone, r=0.8)
+    cmirror(m, 'body', (7.8, 34.2, -4.8), (13.0, 36.2, 4.8), gold)
+    cmirror(m, 'body', (8.2, 27.0, -4.2), (12.4, 28.4, 4.2), cyan)
+    cmirror(m, 'body', (10.6, 35.6, -1.8), (12.8, 39.2, 1.8), gold, rotation=(0, 0, -18), origin=(11.6, 36.0, 0))
+
+    # --- Cabeza: yelmo de piedra tallada con visor oscuro, ojos cian-oro y halo runico flotante
+    m.bone('head', (0, 34.5, 0), 'body')
+    cbox(m, 'head', (-2.2, 33.4, -2.2), (2.2, 35.6, 2.2), spectral)  # cuello espectral
+    rbox(m, 'head', (-4.6, 35.2, -4.6), (4.6, 44.2, 4.6), stone, r=0.7)
+    cbox(m, 'head', (-4.2, 37.6, -5.0), (4.2, 40.8, -4.0), visor)
+    cmirror(m, 'head', (1.0, 38.4, -5.3), (3.4, 40.0, -4.5), cyan)
+    cbox(m, 'head', (-5.0, 40.8, -5.2), (5.0, 42.6, 5.0), gold)   # diadema dorada
+    cbox(m, 'head', (-1.2, 42.4, -5.4), (1.2, 46.8, -3.4), gold)  # cresta frontal
+    cbox(m, 'head', (-0.7, 43.4, -5.7), (0.7, 45.6, -4.6), cyan)
+    cmirror(m, 'head', (4.2, 39.5, -2.5), (5.8, 45.8, 2.2), stone_d, rotation=(-14, 0, -14), origin=(4.8, 40.0, 0))
+
+    # Halo astral segmentado flotando detras de la cabeza (oro + cian)
+    m.bone('halo', (0, 41.0, 5.8), 'head')
+    for ang in range(0, 360, 45):
+        rad = math.radians(ang)
+        hx = math.cos(rad) * 8.4
+        hy = 41.0 + math.sin(rad) * 8.4
+        pnt = gold_glow if (ang % 90 == 0) else cyan
+        cbox(m, 'halo', (hx - 1.3, hy - 1.3, 5.0), (hx + 1.3, hy + 1.3, 6.6), pnt,
+             rotation=(0, 0, ang), origin=(hx, hy, 5.8))
+
+    # --- Brazo derecho + Espadon/Alabarda Runica de Piedra y Luz Cian-Dorada
+    m.bone('arm_r', (11.2, 31.5, 0), 'body', rotation=(16, 0, 18))
+    rbox(m, 'arm_r', (8.4, 23.0, -2.5), (13.2, 31.8, 2.5), stone_d, r=0.5)
+    cbox(m, 'arm_r', (8.8, 21.6, -2.0), (12.8, 23.4, 2.0), spectral)  # articulacion espectral
+    rbox(m, 'arm_r', (8.2, 13.5, -2.7), (13.4, 22.0, 2.7), stone, r=0.5)
+    cbox(m, 'arm_r', (7.9, 15.2, -3.0), (13.7, 17.6, 3.0), gold)
+    # Espadon runico astral sostenido limpiamente al costado derecho
+    cbox(m, 'arm_r', (11.0, 8.0, -5.2), (12.8, 17.5, -3.4), gold)   # empunadura + pomo
+    cbox(m, 'arm_r', (8.4, 16.6, -6.0), (15.4, 19.2, -2.6), gold)   # guarda dorada ancha
+    cbox(m, 'arm_r', (11.0, 17.2, -6.3), (12.8, 18.8, -2.3), cyan)  # gema de la guarda
+    # Hoja tallada de piedra + filo luminoso cian-dorado
+    cbox(m, 'arm_r', (10.8, 19.0, -5.0), (13.0, 41.0, -3.6), stone)
+    cbox(m, 'arm_r', (9.8, 19.2, -4.6), (14.0, 39.5, -4.0), cyan)
+    cbox(m, 'arm_r', (10.6, 39.5, -4.7), (13.2, 46.5, -3.9), cyan)
+    cbox(m, 'arm_r', (11.3, 21.0, -5.2), (12.5, 44.0, -3.4), gold_glow)
+
+    # --- Brazo izquierdo + Sello/Orbe espectral de la Memoria flotando
+    m.bone('arm_l', (-10.8, 31.5, 0), 'body', rotation=(12, 0, -12))
+    rbox(m, 'arm_l', (-13.0, 23.0, -2.5), (-8.2, 31.8, 2.5), stone_d, r=0.5)
+    cbox(m, 'arm_l', (-12.6, 21.6, -2.0), (-8.6, 23.4, 2.0), spectral)
+    rbox(m, 'arm_l', (-13.2, 13.5, -2.7), (-8.0, 22.0, 2.7), stone, r=0.5)
+    cbox(m, 'arm_l', (-13.5, 15.2, -3.0), (-7.7, 17.6, 3.0), gold)
+    # Sello runico flotante junto al antebrazo izquierdo
+    cbox(m, 'arm_l', (-15.0, 14.0, -6.2), (-11.0, 18.0, -2.2), cyan, rotation=(0, 0, 45), origin=(-13.0, 16.0, -4.2))
+    cbox(m, 'arm_l', (-14.0, 15.0, -6.6), (-12.0, 17.0, -1.8), gold_glow, rotation=(0, 0, 45), origin=(-13.0, 16.0, -4.2))
+
+    idle_ch = {
+        'body': {'position': (0, wave(1.6, 0.36), 0)},
+        'head': {'rotation': (wave(3, 0.36), wave(6, 0.24), 0)},
+        'halo': {'rotation': (0, 0, 'q.anim_time * 36')},
+        'core': {'scale': ('1+math.sin(q.anim_time*200)*0.12',) * 3},
+        'arm_r': {'rotation': ('16+' + wave(4, 0.36), 0, 18)},
+        'arm_l': {'rotation': ('12+' + wave(-4, 0.36), 0, -12)},
+    }
+    walk_ch = {
+        'body': {'position': (0, wave(1.8, 0.9), 0), 'rotation': (-10, 0, wave(3, 0.9))},
+        'leg_l': {'rotation': (wave(20, 0.9), 0, 0)},
+        'leg_r': {'rotation': (wave(-20, 0.9), 0, 0)},
+        'arm_r': {'rotation': ('24+' + wave(-14, 0.9), 0, 18)},
+        'arm_l': {'rotation': ('16+' + wave(16, 0.9), 0, -14)},
+        'halo': {'rotation': (0, 0, 'q.anim_time * 72')},
+    }
+    attack_ch = {
+        'arm_r': {'rotation': kf((0, 16, 0, 18), (0.28, 145, 0, 22), (0.48, -22, 0, -6), (0.85, 16, 0, 18))},
+        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.28, 35, 0, -28), (0.48, -10, 0, -12), (0.85, 12, 0, -12))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.28, 12, 18, 0), (0.48, -16, -20, 0), (0.85, 0, 0, 0))},
+    }
+    eco_astral_ch = {
+        'body': {'position': kf((0, 0, 0, 0), (0.4, 0, 5.0, 0), (0.75, 0, -2.0, -3.0), (1.3, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.4, 16, 0, 0), (0.75, -18, 0, 0), (1.3, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 16, 0, 18), (0.4, 165, 0, 30), (0.75, 20, 0, -10), (1.3, 16, 0, 18))},
+        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.4, 140, 0, -45), (0.75, 40, 0, -68), (1.3, 12, 0, -12))},
+        'halo': {'rotation': kf((0, 0, 0, 0), (0.75, 0, 0, 360), (1.3, 0, 0, 540)),
+                 'scale': kf((0, 1, 1, 1), (0.4, 1.35, 1.35, 1.35), (0.75, 1.55, 1.55, 1.55), (1.3, 1, 1, 1))},
+        'core': {'scale': kf((0, 1, 1, 1), (0.4, 1.5, 1.5, 1.5), (0.75, 1.8, 1.8, 1.8), (1.3, 1, 1, 1))},
+    }
+    death_ch = {
+        'death_root': {'rotation': kf((0, 0, 0, 0), (0.5, -28, 0, 15), (1.1, -86, 0, 22)),
+                       'position': kf((0, 0, 0, 0), (0.5, 0, -4, -4), (1.1, 0, 4, -12))},
+        'halo': {'position': kf((0, 0, 0, 0), (1.1, 0, -18, 8)), 'scale': kf((0, 1, 1, 1), (1.1, 0.3, 0.3, 0.3))},
+    }
+
+    m.anim('idle', 2.8, idle_ch)
+    m.anim('walk', 1.1, walk_ch)
+    m.anim('attack', 0.85, attack_ch, loop='once')
+    m.anim('eco_astral', 1.3, eco_astral_ch, loop='once')
+    m.anim('death', 1.1, death_ch, loop='once')
+    return m
+
+
 HUNT_BOSSES = [rey_colmena, lobo_eclipse, senor_brasas, coloso_vacio]
 NPCS_NUEVOS = [maestra_gremio]
+LORE_MOBS = [eco_primer_guardian]
 
 
 def model_metadata(m, sistema, tipo, notas=''):
@@ -1365,7 +1634,8 @@ def render_model_card(m, img, label, sublabel, card_w=420, card_h=300, sc=4):
 
 
 def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' / 'coordination' / 'ref-items'):
-    """Genera arte-jefes-caza.png y arte-maestra.png con conteo ANTES -> AHORA y comparaciones."""
+    """Genera arte-jefes-caza.png (con comparativa Coloso frente/3-4/espalda vs coloso-vacio.png),
+    arte-maestra.png (con vista frontal exacta para ojos) y arte-eco-guardian.png."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     import creatures as existing_creatures
@@ -1380,12 +1650,13 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
     after_tot = sum(len(m.cubes) for m, _ in boss_imgs)
     summary = ' | '.join(f"{m.name.replace('astral_', '')}: {BEFORE_COUNTS_BOSSES[m.name]}->{len(m.cubes)}c" for m, _ in boss_imgs)
 
-    W, H = 1760, 1210
+    W, H = 1760, 1660
     sheet = Image.new('RGBA', (W, H), (16, 17, 25, 255))
     d = ImageDraw.Draw(sheet)
-    d.text((24, 12), f'ASTRALRPG — JEFES DE CAZA (E4, 2da vuelta) | Cubos totales: {before_tot} -> {after_tot}',
+    d.text((24, 12), f'ASTRALRPG — JEFES DE CAZA (E4, 3ra vuelta) | Cubos totales: {before_tot} -> {after_tot}',
            font=_font(23), fill=(255, 224, 130, 255))
-    d.text((24, 42), f'ANTES -> AHORA: {summary}', font=_font(14), fill=(150, 235, 190, 255))
+    d.text((24, 42), f'Lobo Eclipse sin luna en el lomo | Coloso del Vacio segun nueva ref coloso-vacio.png (mas robusto) | {summary}',
+           font=_font(13), fill=(150, 235, 190, 255))
 
     for i, (m, img) in enumerate(boss_imgs):
         meta = model_metadata(m, 'E4', 'jefe_caza')
@@ -1401,16 +1672,40 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
         ref_box = _fit(ref_im, 760, 674, bg=(20, 22, 32, 255))
         sheet.alpha_composite(ref_box, (978, 74))
         d.rectangle((978, 74, 978 + 759, 74 + 673), outline=(140, 110, 60, 255), width=2)
-        d.text((990, 82), 'REFERENCIA DEL DUENO (jefes-de-caza.png)', font=_font(15), fill=(255, 215, 120, 255))
+        d.text((990, 82), 'REFERENCIA GENERAL (jefes-de-caza.png)', font=_font(15), fill=(255, 215, 120, 255))
 
-    d.text((24, 772), 'COMPARACION CON JEFES ACTUALES DE ASTRALRPG (mismo motor BetterModel):', font=_font(18), fill=(155, 215, 240, 255))
+    # --- Banda dedicada: COLOSO DEL VACIO (frente / 3/4 / espalda) al lado de coloso-vacio.png ---
+    cv_m, cv_img = boss_imgs[3]
+    cv_meta = model_metadata(cv_m, 'E4', 'jefe_caza')
+    cv_dims = cv_meta['dimensiones_bloques']
+    d.text((24, 766), f"COLOSO DEL VACIO (3ra vuelta) — Frente / 3/4 / Espalda vs nueva referencia coloso-vacio.png | {cv_dims['ancho_x']}x{cv_dims['alto_y']}x{cv_dims['largo_z']}b ({cv_meta['cubos']} cubos)",
+           font=_font(18), fill=(224, 155, 255, 255))
+    cv_panel = Image.new('RGBA', (1180, 430), (24, 22, 36, 255))
+    cvd = ImageDraw.Draw(cv_panel)
+    cvd.rectangle((0, 0, 1179, 429), outline=(150, 95, 215, 255), width=2)
+    cv_front = preview3d(cv_m, cv_img, 0, 8, 5, background=(26, 22, 40, 255))
+    cv_34 = preview3d(cv_m, cv_img, 32, 16, 5, background=(26, 22, 40, 255))
+    cv_back = preview3d(cv_m, cv_img, 195, 14, 5, background=(26, 22, 40, 255))
+    for idx, (lbl, vim) in enumerate((('FRENTE (yaw 0)', cv_front), ('3/4 (yaw 32)', cv_34), ('ESPALDA (yaw 195)', cv_back))):
+        cv_panel.alpha_composite(_fit(vim, 380, 386, bg=(26, 22, 40, 255)), (10 + idx * 390, 34))
+        cvd.text((22 + idx * 390, 10), lbl, font=_font(14), fill=(235, 195, 255, 255))
+    sheet.alpha_composite(cv_panel, (24, 796))
+
+    cv_ref = Path(ref_dir) / 'coloso-vacio.png'
+    if cv_ref.exists():
+        crim = Image.open(cv_ref).convert('RGBA')
+        sheet.alpha_composite(_fit(crim, 514, 430, bg=(18, 16, 28, 255)), (1222, 796))
+        d.rectangle((1222, 796, 1735, 1225), outline=(190, 110, 240, 255), width=2)
+        d.text((1234, 804), 'REF NUEVA (coloso-vacio.png)', font=_font(14), fill=(245, 185, 255, 255))
+
+    d.text((24, 1244), 'COMPARACION CON JEFES ACTUALES DE ASTRALRPG (mismo motor BetterModel):', font=_font(18), fill=(155, 215, 240, 255))
     for i, (m, img) in enumerate(cur_imgs):
         card = render_model_card(m, img, f"ACTUAL: {m.name}", f"{len(m.cubes)} cubos | {len(m.anims)} anims", card_w=560, card_h=360, sc=4)
-        sheet.alpha_composite(card, (24 + i * 576, 808))
+        sheet.alpha_composite(card, (24 + i * 576, 1278))
 
     sheet.save(out_dir / 'arte-jefes-caza.png')
 
-    # --- Preview 2: Maestra del Gremio vs Referencia y NPCs actuales
+    # --- Preview 2: Maestra del Gremio (FRENTE recto yaw=0 + 3/4 + espalda + zoom cara) vs Referencia y NPCs actuales
     mg = maestra_gremio()
     mg_img = mg.export()[1]
     npc_cur = [existing_npcs.mago(), existing_npcs.herrero()]
@@ -1420,21 +1715,21 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
     msheet = Image.new('RGBA', (MW, MH), (16, 17, 25, 255))
     md = ImageDraw.Draw(msheet)
     old_mg = BEFORE_COUNTS_BOSSES['astral_npc_maestra_gremio']
-    md.text((24, 12), f'ASTRALRPG — MAESTRA DEL GREMIO (2da vuelta) | Cubos: {old_mg} -> {len(mg.cubes)}',
+    md.text((24, 12), f'ASTRALRPG — MAESTRA DEL GREMIO (3ra vuelta) | Cubos: {old_mg} -> {len(mg.cubes)}',
             font=_font(22), fill=(255, 224, 130, 255))
-    md.text((24, 40), 'Sin mechon blanco ni cicatriz | Cara limpia, abrigo largo en capas, panuelo/capucha, cinturon con bolsitas, guantes y carcaj',
+    md.text((24, 40), 'Ojos corregidos mirando al frente (pupilas centradas/hacia adentro, blanco y brillo, cejas simetricas) | Sin mechon blanco ni cicatriz',
             font=_font(13), fill=(150, 235, 190, 255))
 
-    v_front = preview3d(mg, mg_img, 24, 18, 7, background=(28, 30, 42, 255))
-    v_side = preview3d(mg, mg_img, -35, 18, 7, background=(28, 30, 42, 255))
+    v_straight = preview3d(mg, mg_img, 0, 4, 8, background=(28, 30, 42, 255))
+    v_34 = preview3d(mg, mg_img, 28, 16, 7, background=(28, 30, 42, 255))
     v_back = preview3d(mg, mg_img, 200, 18, 7, background=(28, 30, 42, 255))
     mg_panel = Image.new('RGBA', (1008, 400), (24, 26, 36, 255))
     mpd = ImageDraw.Draw(mg_panel)
     mpd.rectangle((0, 0, 1007, 399), outline=(120, 170, 160, 255), width=2)
-    mpd.text((12, 10), 'NUEVO: astral_npc_maestra_gremio (frente / 3/4 / espalda)', font=_font(16), fill=(180, 245, 235, 255))
+    mpd.text((12, 10), 'CORREGIDO: astral_npc_maestra_gremio (FRENTE recto yaw=0 / 3/4 / espalda)', font=_font(16), fill=(180, 245, 235, 255))
     mpd.text((12, 30), f'{old_mg} -> {len(mg.cubes)} cubos | hitbox jugador 0.6x1.8b | anims: idle, saludo', font=_font(13), fill=(175, 190, 215, 255))
-    mg_panel.alpha_composite(_fit(v_front, 324, 336), (10, 54))
-    mg_panel.alpha_composite(_fit(v_side, 324, 336), (342, 54))
+    mg_panel.alpha_composite(_fit(v_straight, 324, 336), (10, 54))
+    mg_panel.alpha_composite(_fit(v_34, 324, 336), (342, 54))
     mg_panel.alpha_composite(_fit(v_back, 324, 336), (674, 54))
     msheet.alpha_composite(mg_panel, (24, 68))
 
@@ -1453,6 +1748,25 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
 
     msheet.save(out_dir / 'arte-maestra.png')
 
+    # --- Preview 3: Eco del Primer Guardian (E10 Lore)
+    eg = eco_primer_guardian()
+    eg_img = eg.export()[1]
+    eg_meta = model_metadata(eg, 'E10', 'jefe_memoria')
+    eg_dims = eg_meta['dimensiones_bloques']
+    esheet = Image.new('RGBA', (1260, 520), (14, 18, 28, 255))
+    ed = ImageDraw.Draw(esheet)
+    ed.text((24, 14), f"ASTRALRPG — ECO DEL PRIMER GUARDIAN (E10 Lore) | {eg_dims['ancho_x']}x{eg_dims['alto_y']}x{eg_dims['largo_z']}b | {eg_meta['cubos']} cubos",
+            font=_font(20), fill=(150, 242, 255, 255))
+    ed.text((24, 42), f"Guardian antiguo espectral (piedra tallada + oro + luz cian/dorada) | Anims: {', '.join(eg_meta['animaciones'])}",
+            font=_font(13), fill=(255, 232, 150, 255))
+    for idx, (lbl, yaw, pitch) in enumerate((('FRENTE', 0, 8), ('3/4', 34, 18), ('ESPALDA', 200, 18))):
+        vim = preview3d(eg, eg_img, yaw, pitch, 6, background=(22, 26, 38, 255))
+        x0 = 24 + idx * 408
+        ed.rectangle((x0, 74, x0 + 396, 496), fill=(22, 26, 38, 255), outline=(92, 165, 195, 255), width=2)
+        ed.text((x0 + 12, 82), lbl, font=_font(14), fill=(200, 245, 255, 255))
+        esheet.alpha_composite(_fit(vim, 380, 384, bg=(22, 26, 38, 255)), (x0 + 8, 104))
+    esheet.save(out_dir / 'arte-eco-guardian.png')
+
 
 def export_all(out_models=ROOT / 'build' / 'models'):
     out_models = Path(out_models)
@@ -1460,10 +1774,11 @@ def export_all(out_models=ROOT / 'build' / 'models'):
     meta = []
     notes = {
         'astral_rey_colmena': 'Jefe E4 arañas; habilidades: telarana, salto_colmena; usar s=1.0 (ya a escala jugable ~3.2b alto x 5.6b ancho).',
-        'astral_lobo_eclipse': 'Jefe E4 lobos/zombis; habilidades: aullido, zarpazo_eclipse; usar s=1.0 (~3.4b alto x 5.6b largo).',
+        'astral_lobo_eclipse': 'Jefe E4 lobos/zombis (sin luna dorada en el lomo); habilidades: aullido, zarpazo_eclipse; usar s=1.0.',
         'astral_senor_brasas': 'Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.8b alto).',
-        'astral_coloso_vacio': 'Jefe E4 End; habilidades: pulso_vacio, clones_vacio; usar s=1.0 (~5.6b alto jugable, NO 40b).',
+        'astral_coloso_vacio': 'Jefe E4 End (fiel a coloso-vacio.png, proporciones mas robustas ~5.0b alto); habilidades: pulso_vacio, clones_vacio; usar s=1.0.',
         'astral_npc_maestra_gremio': 'NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo} en ~onInteract).',
+        'astral_eco_primer_guardian': 'E10 pelea de memoria del Cronista (guardian espectral piedra + oro/cian); habilidades: eco_astral; usar s=1.0 (~2.9b alto).',
     }
     for fn in HUNT_BOSSES:
         m = fn()
@@ -1473,6 +1788,10 @@ def export_all(out_models=ROOT / 'build' / 'models'):
         m = fn()
         save(m, str(out_models / f'{m.name}.bbmodel'))
         meta.append(model_metadata(m, 'E4', 'npc_lobby', notes[m.name]))
+    for fn in LORE_MOBS:
+        m = fn()
+        save(m, str(out_models / f'{m.name}.bbmodel'))
+        meta.append(model_metadata(m, 'E10', 'jefe_memoria', notes[m.name]))
     return meta
 
 

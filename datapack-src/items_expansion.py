@@ -105,10 +105,16 @@ MENU_ICONS = [
     ('menu_notas_clanes.png', 2, 0, 'nota_a', 'Nota A', 'E8', 'notas'),
     ('menu_notas_clanes.png', 3, 0, 'nota_b', 'Nota B', 'E8', 'notas'),
     ('menu_notas_clanes.png', 0, 1, 'nota_c', 'Nota C', 'E8', 'notas'),
-    # Clanes (3) - menu_notas_clanes.png
+    # Clanes (3 + 6 nuevos = 9)
     ('menu_notas_clanes.png', 1, 1, 'clan_estandarte', 'Estandarte de clan', 'E9', 'clanes'),
     ('menu_notas_clanes.png', 2, 1, 'clan_cofre', 'Cofre de clan', 'E9', 'clanes'),
     ('menu_notas_clanes.png', 3, 1, 'clan_banco', 'Banco del clan', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 0, 0, 'clan_misiones', 'Misiones de clan', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 1, 0, 'clan_nivel', 'Nivel de clan', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 2, 0, 'clan_ranking', 'Ranking de clanes', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 0, 1, 'clan_anterior', 'Página anterior', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 1, 1, 'clan_siguiente', 'Página siguiente', 'E9', 'clanes'),
+    ('menu_clanes_extra.png', 2, 1, 'clan_cerrar', 'Cerrar menú', 'E9', 'clanes'),
 ]
 
 QUALITY_OVERLAYS = [
@@ -121,9 +127,278 @@ QUALITY_OVERLAYS = [
 _ATLAS_CACHE = {}
 
 
+def _outline_sprite(im, col=(16, 12, 26, 255)):
+    """Contorno pixel-art nitido de 1 px (4 vecinos) al estilo de menu_notas_clanes.png."""
+    w, h = im.size
+    out = im.copy()
+    src = im.load()
+    dst = out.load()
+    for y in range(h):
+        for x in range(w):
+            if src[x, y][3] == 0:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    nx, ny = x + dx, y + dy
+                    if 0 <= nx < w and 0 <= ny < h and src[nx, ny][3] > 180:
+                        dst[x, y] = col
+                        break
+    return out
+
+
+def _draw_clan_extra_icons():
+    """Genera los 6 iconos pixel-art faltantes de E9 Clanes (32x32 -> 128x128) al estilo de menu_notas_clanes.png."""
+    # Paleta fiel a clan_estandarte / clan_cofre / clan_banco
+    OUT = (18, 14, 28, 255)
+    G_HI = (255, 246, 178, 255)
+    G_LT = (255, 212, 72, 255)
+    G_MD = (218, 146, 30, 255)
+    G_DK = (132, 76, 14, 255)
+    B_HI = (94, 158, 245, 255)
+    B_LT = (46, 102, 214, 255)
+    B_MD = (24, 62, 168, 255)
+    B_DK = (14, 34, 106, 255)
+    S_HI = (232, 238, 250, 255)
+    S_LT = (176, 186, 208, 255)
+    S_MD = (118, 128, 152, 255)
+    S_DK = (66, 72, 92, 255)
+    P_HI = (252, 238, 198, 255)
+    P_MD = (224, 196, 144, 255)
+    P_DK = (168, 132, 82, 255)
+    INK = (96, 68, 42, 255)
+    W_MD = (138, 86, 44, 255)
+    W_DK = (82, 46, 22, 255)
+    R_HI = (255, 132, 132, 255)
+    R_LT = (238, 58, 66, 255)
+    R_MD = (186, 26, 38, 255)
+    R_DK = (108, 12, 24, 255)
+    C_HI = (224, 255, 255, 255)
+    C_MD = (72, 226, 255, 255)
+
+    def _px(im, x, y, c):
+        if 0 <= x < im.width and 0 <= y < im.height:
+            im.putpixel((x, y), c)
+
+    def _rect(im, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                _px(im, x, y, c)
+
+    def _star(im, cx, cy, r=3):
+        for k in range(-r, r + 1):
+            _px(im, cx + k, cy, G_LT if abs(k) < r else G_MD)
+            _px(im, cx, cy + k, G_LT if abs(k) < r else G_MD)
+        for dx, dy in ((-1, -1), (1, -1), (-1, 1), (1, 1)):
+            _px(im, cx + dx, cy + dy, G_LT)
+        _px(im, cx, cy, G_HI)
+
+    # 1) clan_misiones: Pergamino de misiones con rodillos dorados, espada cruzada y sello azul/estrella
+    im_mis = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Espada plateada en diagonal claramente visible (punta arriba-derecha + guarda abajo-izquierda)
+    for k in range(26):
+        bx, by = 3 + k, 28 - k
+        _px(im_mis, bx, by, S_HI)
+        _px(im_mis, bx + 1, by, S_LT)
+        _px(im_mis, bx, by + 1, S_MD)
+    # Guarda dorada abajo-izquierda y pomo
+    for d_off in range(-3, 4):
+        _px(im_mis, 7 + d_off, 24 + d_off, G_LT)
+        _px(im_mis, 6 + d_off, 25 + d_off, G_DK)
+    _rect(im_mis, 2, 27, 4, 29, G_MD)
+    _px(im_mis, 2, 27, G_HI)
+    # Pergamino principal (cuerpo con bordes biselados y sombra)
+    _rect(im_mis, 8, 6, 23, 25, P_MD)
+    _rect(im_mis, 9, 7, 22, 24, P_HI)
+    _rect(im_mis, 8, 23, 23, 25, P_DK)
+    _rect(im_mis, 21, 7, 23, 24, P_MD)
+    # Rodillos superior e inferior de madera y remates dorados
+    for ry in (4, 25):
+        _rect(im_mis, 6, ry, 25, ry + 2, W_MD)
+        _rect(im_mis, 6, ry + 2, 25, ry + 2, W_DK)
+        _rect(im_mis, 5, ry, 7, ry + 2, G_LT)
+        _rect(im_mis, 24, ry, 26, ry + 2, G_LT)
+        _px(im_mis, 5, ry, G_HI); _px(im_mis, 24, ry, G_HI)
+        _px(im_mis, 7, ry + 2, G_DK); _px(im_mis, 26, ry + 2, G_DK)
+    # Lineas de mision + tildes dorados
+    for ly in (10, 14, 18):
+        _rect(im_mis, 13, ly, 20, ly, INK)
+        _rect(im_mis, 10, ly - 1, 11, ly, B_LT)
+        _px(im_mis, 10, ly - 1, C_MD)
+    # Sello real azul y estrella dorada abajo a la derecha
+    _rect(im_mis, 18, 19, 25, 26, B_DK)
+    _rect(im_mis, 19, 20, 24, 25, B_LT)
+    _px(im_mis, 20, 20, B_HI)
+    _star(im_mis, 21, 22, r=2)
+    im_mis = _outline_sprite(im_mis, OUT)
+
+    # 2) clan_nivel: Escudo heraldico azul real + flecha/chevron dorado ascendente + destellos
+    im_niv = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Silueta de escudo heraldico
+    for y in range(6, 28):
+        if y < 18:
+            hw = 10
+        else:
+            hw = max(1, 10 - (y - 17))
+        for x in range(16 - hw, 16 + hw):
+            border = (y <= 7) or (x <= 16 - hw + 1) or (x >= 16 + hw - 2) or (y >= 26)
+            if border:
+                c = S_HI if (y <= 7 or x < 16) else S_MD
+                if y >= 23 or x >= 16 + hw - 1:
+                    c = S_DK
+            else:
+                c = B_LT if x < 16 else B_MD
+                if y <= 10 and x < 16:
+                    c = B_HI
+                elif y >= 21:
+                    c = B_DK
+            _px(im_niv, x, y, c)
+    # Corona / borde superior dorado del escudo
+    _rect(im_niv, 7, 5, 24, 7, G_MD)
+    _rect(im_niv, 8, 5, 23, 6, G_LT)
+    _rect(im_niv, 14, 3, 17, 6, G_HI)
+    # Gran flecha/chevron dorado de subida de nivel en el centro!
+    for step in range(6):
+        _rect(im_niv, 15 - step, 9 + step, 16 + step, 10 + step, G_LT if step < 4 else G_MD)
+        _px(im_niv, 15 - step, 9 + step, G_HI)
+    _rect(im_niv, 13, 15, 18, 22, G_MD)
+    _rect(im_niv, 14, 14, 17, 21, G_LT)
+    _rect(im_niv, 15, 11, 16, 19, G_HI)
+    # Destellos cian laterales de "level up"
+    for sx, sy in ((4, 9), (27, 9), (5, 20), (26, 20)):
+        _px(im_niv, sx, sy, C_HI)
+        _px(im_niv, sx - 1, sy, C_MD); _px(im_niv, sx + 1, sy, C_MD)
+        _px(im_niv, sx, sy - 1, C_MD); _px(im_niv, sx, sy + 1, C_MD)
+    im_niv = _outline_sprite(im_niv, OUT)
+
+    # 3) clan_ranking: Copa/Trofeo dorado real con asas, banda azul con estrella y pedestal
+    im_rnk = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Asas curvas a izquierda y derecha
+    for sx in (-1, 1):
+        for y in range(8, 17):
+            x_out = 16 + sx * (10 if 10 <= y <= 14 else 9)
+            _px(im_rnk, x_out, y, G_LT if sx < 0 else G_MD)
+            _px(im_rnk, x_out - sx, y, G_DK)
+        _rect(im_rnk, 16 + sx * 7 if sx > 0 else 6, 8, 16 + sx * 9 if sx > 0 else 9, 9, G_LT)
+        _rect(im_rnk, 16 + sx * 6 if sx > 0 else 7, 15, 16 + sx * 9 if sx > 0 else 9, 16, G_MD)
+    # Copa principal dorada (mas ancha arriba, afinada abajo)
+    for y in range(6, 20):
+        hw = 7 if y < 13 else max(2, 7 - (y - 12))
+        for x in range(16 - hw, 16 + hw):
+            if x < 16 - hw + 2:
+                c = G_HI if y < 14 else G_LT
+            elif x < 16 + 1:
+                c = G_LT
+            elif x < 16 + hw - 2:
+                c = G_MD
+            else:
+                c = G_DK
+            if y == 6:
+                c = G_HI if x < 18 else G_LT
+            _px(im_rnk, x, y, c)
+    # Banda azul real con estrella en el frente de la copa
+    _rect(im_rnk, 12, 9, 19, 15, B_MD)
+    _rect(im_rnk, 13, 9, 18, 14, B_LT)
+    _star(im_rnk, 15, 11, r=2)
+    # Tallo + pedestal de piedra/oro escalonado
+    _rect(im_rnk, 14, 19, 17, 23, G_MD)
+    _rect(im_rnk, 14, 19, 15, 22, G_HI)
+    _rect(im_rnk, 10, 23, 21, 25, S_LT)
+    _rect(im_rnk, 10, 24, 21, 25, S_MD)
+    _rect(im_rnk, 8, 25, 23, 28, S_MD)
+    _rect(im_rnk, 9, 25, 22, 26, S_HI)
+    _rect(im_rnk, 8, 27, 23, 28, S_DK)
+    _rect(im_rnk, 13, 26, 18, 27, G_LT)  # placa dorada del pedestal
+    # Corona pequena sobre la copa (limpia y centrada, sin pixeles sueltos)
+    _rect(im_rnk, 12, 4, 19, 5, G_LT)
+    _px(im_rnk, 12, 3, G_HI); _px(im_rnk, 15, 2, G_HI); _px(im_rnk, 16, 2, G_HI); _px(im_rnk, 19, 3, G_LT)
+    im_rnk = _outline_sprite(im_rnk, OUT)
+
+    # 4 & 5) clan_anterior / clan_siguiente: Flecha medieval azul real con marco dorado biselado
+    def _make_arrow(flip=False):
+        im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        # Flecha apuntando a la izquierda (<) con marco dorado grueso y relleno azul real brillante
+        for y in range(5, 27):
+            dy = abs(y - 15.5)
+            # Punta de flecha (x=4..17) + cola (x=17..27)
+            for x in range(4, 28):
+                in_head = (x <= 18) and (dy <= (x - 4) * 0.85)
+                in_tail = (16 <= x <= 27) and (dy <= 5.2)
+                if not (in_head or in_tail):
+                    continue
+                # Borde dorado de 2 px
+                in_inner_h = (x <= 17) and (dy <= (x - 6.6) * 0.82)
+                in_inner_t = (15 <= x <= 25) and (dy <= 3.1)
+                if in_inner_h or in_inner_t:
+                    c = B_HI if y < 14 else (B_LT if y < 17 else (B_MD if y < 20 else B_DK))
+                    if y == 15 and 9 <= x <= 24:
+                        c = C_MD if x < 15 else B_HI
+                else:
+                    c = G_HI if y < 12 else (G_LT if y < 17 else (G_MD if y < 22 else G_DK))
+                _px(im, x, y, c)
+        # Gema brillante en el extremo de la cola
+        _rect(im, 23, 14, 25, 17, G_HI)
+        _px(im, 24, 15, C_HI)
+        im = _outline_sprite(im, OUT)
+        return ImageOps.mirror(im) if flip else im
+
+    im_ant = _make_arrow(flip=False)
+    im_sig = _make_arrow(flip=True)
+
+    # 6) clan_cerrar: Escudon octogonal piedra/oro con gran X carmesi brillante
+    im_cer = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Base octogonal piedra oscura + ribete dorado
+    for y in range(4, 28):
+        for x in range(4, 28):
+            dx, dy = abs(x - 15.5), abs(y - 15.5)
+            if dx + dy > 18.5:
+                continue
+            edge = (dx >= 10.5) or (dy >= 10.5) or (dx + dy >= 16.8)
+            inner_rim = (dx >= 9.0) or (dy >= 9.0) or (dx + dy >= 15.0)
+            if edge:
+                c = S_HI if (y < 14 and x < 16) else (S_LT if y < 16 else (S_MD if y < 22 else S_DK))
+            elif inner_rim:
+                c = G_HI if y < 12 else (G_LT if y < 18 else G_DK)
+            else:
+                c = (34, 22, 38, 255) if y < 16 else (20, 12, 26, 255)
+            _px(im_cer, x, y, c)
+    # Gran X rubi-carmesi gruesa y biselada en el centro
+    for y in range(9, 23):
+        for x in range(9, 23):
+            d1 = abs(x - y)
+            d2 = abs(x - (31 - y))
+            if min(d1, d2) <= 2:
+                if min(d1, d2) == 0 and y < 16:
+                    c = R_HI
+                elif y < 16:
+                    c = R_LT
+                elif min(d1, d2) <= 1:
+                    c = R_MD
+                else:
+                    c = R_DK
+                _px(im_cer, x, y, c)
+    # Remaches dorados en las 4 aristas cardinales
+    for rx, ry in ((15, 5), (15, 26), (5, 15), (26, 15)):
+        _rect(im_cer, rx, ry, rx + 1, ry + 1, G_HI if ry < 16 else G_MD)
+    im_cer = _outline_sprite(im_cer, OUT)
+
+    atlas = Image.new('RGBA', (CELL * 3, CELL * 2), (0, 0, 0, 0))
+    sprites = [
+        (0, 0, im_mis), (1, 0, im_niv), (2, 0, im_rnk),
+        (0, 1, im_ant), (1, 1, im_sig), (2, 1, im_cer),
+    ]
+    for col, row, sp in sprites:
+        up = sp.resize((CELL, CELL), Image.Resampling.NEAREST)
+        atlas.paste(up, (col * CELL, row * CELL))
+    ATLAS_DIR.mkdir(parents=True, exist_ok=True)
+    atlas.save(ATLAS_DIR / 'menu_clanes_extra.png')
+    _ATLAS_CACHE['menu_clanes_extra.png'] = atlas
+    return atlas
+
+
 def _load_atlas(name):
     if name not in _ATLAS_CACHE:
-        _ATLAS_CACHE[name] = Image.open(ATLAS_DIR / name).convert('RGBA')
+        p = ATLAS_DIR / name
+        if name == 'menu_clanes_extra.png' and not p.exists():
+            return _draw_clan_extra_icons()
+        _ATLAS_CACHE[name] = Image.open(p).convert('RGBA')
     return _ATLAS_CACHE[name]
 
 
@@ -786,7 +1061,7 @@ def render_previews():
     Hi = 82 + rows_ic * ich + 20
     imi = Image.new('RGBA', (Wi, Hi), '#101622')
     di = ImageDraw.Draw(imi)
-    di.text((22, 14), f'EXPANSION 12/2026 — {len(all_ic)} ICONOS (38 ITEMS + 4 OVERLAYS CALIDAD + 17 MENU)', font=f_title, fill='#f5d996')
+    di.text((22, 14), f'EXPANSION 12/2026 — {len(all_ic)} ICONOS ({len(ITEM_ICONS)} ITEMS + {len(QUALITY_OVERLAYS)} OVERLAYS CALIDAD + {len(MENU_ICONS)} MENU)', font=f_title, fill='#f5d996')
     di.text((22, 46), 'Izquierda: ampliado x4 (128 px) · Derecha arriba: menu 72 px · Derecha abajo: tamano real item 32 px', font=f_lbl, fill='#9cd6e6')
 
     for idx, (iid, name, tanda, im32, im72, kind) in enumerate(all_ic):
@@ -865,7 +1140,7 @@ def render_previews():
     dv.rounded_rectangle((24, y3 + 26, 784, y3 + 576), radius=8, fill='#161d2e', outline='#465470')
     imv.alpha_composite(ref_ic, (24 + (760 - ref_ic.width) // 2, y3 + 30))
     dv.rounded_rectangle((806, y3 + 26, 1576, y3 + 576), radius=8, fill='#161d2e', outline='#3d7a5a')
-    ic_new = [t for t in ITEM_ICONS if t[0] == 'cazas_pesca.png'] + MENU_ICONS
+    ic_new = [t for t in ITEM_ICONS if t[0] == 'cazas_pesca.png'] + [t for t in MENU_ICONS if t[0] != 'menu_clanes_extra.png']
     for idx, (an, col, row, iid, name, _, _) in enumerate(ic_new):
         rr, cc = divmod(idx, 7)
         ic = slice_icon(an, col, row, 72)
@@ -877,6 +1152,7 @@ def render_previews():
 
 
 if __name__ == '__main__':
+    _draw_clan_extra_icons()
     manifest = write_manifest()
     files = assets()
     render_previews()

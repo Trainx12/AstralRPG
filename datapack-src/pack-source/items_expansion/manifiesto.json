@@ -7,8 +7,8 @@
     "decorativos_3d": 1,
     "iconos_items": 38,
     "overlays_calidad": 4,
-    "iconos_menu": 17,
-    "total_entradas": 73
+    "iconos_menu": 23,
+    "total_entradas": 79
   },
   "items": [
     {
@@ -902,6 +902,72 @@
       "item_model": "astral:items_expansion/menu/clan_banco",
       "modelo": "assets/astral/models/item/items_expansion/menu/clan_banco.json",
       "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_banco.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_misiones",
+      "nombre": "Misiones de clan",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_misiones",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_misiones.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_misiones.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_nivel",
+      "nombre": "Nivel de clan",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_nivel",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_nivel.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_nivel.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_ranking",
+      "nombre": "Ranking de clanes",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_ranking",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_ranking.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_ranking.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_anterior",
+      "nombre": "Página anterior",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_anterior",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_anterior.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_anterior.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_siguiente",
+      "nombre": "Página siguiente",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_siguiente",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_siguiente.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_siguiente.png",
+      "tanda": "E9"
+    },
+    {
+      "id": "clan_cerrar",
+      "nombre": "Cerrar menú",
+      "tipo": "menu",
+      "categoria": "clanes",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/clan_cerrar",
+      "modelo": "assets/astral/models/item/items_expansion/menu/clan_cerrar.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_cerrar.png",
       "tanda": "E9"
     }
   ]

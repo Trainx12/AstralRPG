@@ -32,7 +32,12 @@ import arte_sistemas_mazmorras as m_dung  # noqa: E402
 MANIFEST_PATH = HERE / 'pack-source' / 'arte_sistemas' / 'manifiesto.json'
 
 # Lista de constructores .bbmodel para integrar en mobs/build_models.py sin romper los existentes
-ALL_MODEL_MAKERS = list(m_boss.HUNT_BOSSES) + list(m_boss.NPCS_NUEVOS) + list(m_sea.MARINE_CREATURES)
+ALL_MODEL_MAKERS = (
+    list(m_boss.HUNT_BOSSES)
+    + list(m_boss.NPCS_NUEVOS)
+    + list(m_boss.LORE_MOBS)
+    + list(m_sea.MARINE_CREATURES)
+)
 
 
 def assets():
@@ -44,6 +49,7 @@ def generate(include_mazmorras=True):
     jefes_npcs = m_boss.export_all()
     jefes = [x for x in jefes_npcs if x['tipo'] == 'jefe_caza']
     npcs = [x for x in jefes_npcs if x['tipo'] == 'npc_lobby']
+    lore_mobs = [x for x in jefes_npcs if x['tipo'] == 'jefe_memoria']
     marinos = m_sea.export_all()
     menus = m_menu.export_all()
     ruinas = m_ruin.export_all()
@@ -62,10 +68,11 @@ def generate(include_mazmorras=True):
         'version': 1,
         'descripcion': (
             'Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, '
-            'E9 Clanes, E10 Lore y Ruinas). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.'
+            'E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.'
         ),
         'resumen': {
             'jefes_caza': len(jefes),
+            'jefes_memoria': len(lore_mobs),
             'criaturas_marinas': len(marinos),
             'npcs_lobby': len(npcs),
             'menus_ilustrados': len(menus),
@@ -77,6 +84,7 @@ def generate(include_mazmorras=True):
             'mazmorras_sin_mapa_local': len(mazmorras['mazmorras_sin_mapa_local']),
         },
         'jefes_caza': jefes,
+        'jefes_memoria': lore_mobs,
         'criaturas_marinas': marinos,
         'npcs': npcs,
         'menus': menus,
@@ -86,7 +94,9 @@ def generate(include_mazmorras=True):
             'build/previews/arte-jefes-caza.png',
             'build/previews/arte-criaturas-marinas.png',
             'build/previews/arte-maestra.png',
+            'build/previews/arte-eco-guardian.png',
             'build/previews/arte-menus.png',
+            'build/previews/arte-e13-menu.png',
             'build/previews/arte-ruinas.png',
             'build/previews/arte-mazmorras-secretos.png',
             'build/previews/arte-mazmorras-prefabs.png',

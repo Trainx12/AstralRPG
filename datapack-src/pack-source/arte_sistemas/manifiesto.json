@@ -1,11 +1,12 @@
 {
   "version": 1,
-  "descripcion": "Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.",
+  "descripcion": "Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.",
   "resumen": {
     "jefes_caza": 4,
-    "criaturas_marinas": 10,
+    "jefes_memoria": 1,
+    "criaturas_marinas": 11,
     "npcs_lobby": 1,
-    "menus_ilustrados": 5,
+    "menus_ilustrados": 6,
     "ruinas_astrales": 6,
     "mazmorras_con_secretos_reales": 5,
     "secretos_reales_totales": 15,
@@ -56,7 +57,7 @@
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.82,
-        "alto_y": 3.57,
+        "alto_y": 3.3,
         "largo_z": 5.66
       },
       "hitbox_bloques": {
@@ -64,9 +65,9 @@
         "alto_y": 3.0,
         "largo_z": 3.5
       },
-      "cubos": 189,
-      "huesos": 12,
-      "notas": "Jefe E4 lobos/zombis; habilidades: aullido, zarpazo_eclipse; usar s=1.0 (~3.4b alto x 5.6b largo)."
+      "cubos": 161,
+      "huesos": 11,
+      "notas": "Jefe E4 lobos/zombis (sin luna dorada en el lomo); habilidades: aullido, zarpazo_eclipse; usar s=1.0."
     },
     {
       "id": "astral_senor_brasas",
@@ -109,18 +110,46 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 4.49,
-        "alto_y": 5.64,
-        "largo_z": 1.29
+        "ancho_x": 3.9,
+        "alto_y": 5.08,
+        "largo_z": 1.14
       },
       "hitbox_bloques": {
         "ancho_x": 2.25,
         "alto_y": 5.25,
         "largo_z": 1.5
       },
-      "cubos": 159,
+      "cubos": 129,
       "huesos": 11,
-      "notas": "Jefe E4 End; habilidades: pulso_vacio, clones_vacio; usar s=1.0 (~5.6b alto jugable, NO 40b)."
+      "notas": "Jefe E4 End (fiel a coloso-vacio.png, proporciones mas robustas ~5.0b alto); habilidades: pulso_vacio, clones_vacio; usar s=1.0."
+    }
+  ],
+  "jefes_memoria": [
+    {
+      "id": "astral_eco_primer_guardian",
+      "sistema": "E10",
+      "tipo": "jefe_memoria",
+      "ruta_bbmodel": "build/models/astral_eco_primer_guardian.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "attack",
+        "eco_astral",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.9,
+        "alto_y": 3.16,
+        "largo_z": 0.82
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.38,
+        "alto_y": 3.0,
+        "largo_z": 1.12
+      },
+      "cubos": 94,
+      "huesos": 10,
+      "notas": "E10 pelea de memoria del Cronista (guardian espectral piedra + oro/cian); habilidades: eco_astral; usar s=1.0 (~2.9b alto)."
     }
   ],
   "criaturas_marinas": [
@@ -267,18 +296,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.59,
-        "alto_y": 3.05,
-        "largo_z": 0.79
+        "ancho_x": 1.7,
+        "alto_y": 3.36,
+        "largo_z": 0.76
       },
       "hitbox_bloques": {
         "ancho_x": 1.12,
         "alto_y": 2.25,
         "largo_z": 0.88
       },
-      "cubos": 76,
+      "cubos": 148,
       "huesos": 8,
-      "notas": "Criatura marina normal (Oceano). Guerrero con corona de coral, algas y tridente."
+      "notas": "Criatura marina normal (Oceano, 3ra vuelta). Corona de coral ramificada, piel degradada, ropa rasgada, percebes/conchas, algas y tridente detallado."
     },
     {
       "id": "astral_tiburon_astral",
@@ -384,6 +413,32 @@
       "cubos": 147,
       "huesos": 10,
       "notas": "LEGENDARIA (1/3000 Oceano). Largo en S ~7b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral."
+    },
+    {
+      "id": "astral_tentaculo_errante",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_tentaculo_errante.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.89,
+        "alto_y": 3.17,
+        "largo_z": 2.07
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.25,
+        "alto_y": 2.38,
+        "largo_z": 1.25
+      },
+      "cubos": 85,
+      "huesos": 7,
+      "notas": "Criatura marina normal (E5 Pesca, nueva). Tallo abisal sinuoso en S con ojo bioluminiscente, ventosas cian y punta senuelo."
     }
   ],
   "npcs": [
@@ -457,6 +512,7 @@
       "descripcion": "Tablon de madera con 4 pergaminos de caza (cols 1,3,5,7; filas 1-3: jefe/nivel/aceptar) y 4 escudos de trofeo abajo (fila 4).",
       "id": "gremio_cazadores",
       "tipo": "menu_ilustrado",
+      "font_id": "minecraft:default",
       "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/gremio_cazadores.png",
       "resolucion_px": [
         448,
@@ -552,6 +608,7 @@
       "descripcion": "Vitrina marina de 3 estantes completos (27 slots: 9..35) para peces trofeo, bestiario, canas y carnadas, mas barra de pestanas y Pez del Dia.",
       "id": "pesca",
       "tipo": "menu_ilustrado",
+      "font_id": "minecraft:default",
       "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/pesca.png",
       "resolucion_px": [
         448,
@@ -666,6 +723,7 @@
       "descripcion": "Tres estantes etiquetados (BANCO fila 1, MIEMBROS fila 2, MISIONES fila 3) con boton en col 0 y 7 casillas reales a la derecha (cols 2..8).",
       "id": "clanes",
       "tipo": "menu_ilustrado",
+      "font_id": "minecraft:default",
       "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/clanes.png",
       "resolucion_px": [
         448,
@@ -751,6 +809,7 @@
       "descripcion": "Libro abierto: pagina izquierda ilustrada (isla astral y luna, sin slots encima), pagina derecha con nav (5-8) y grilla 3x3 de paginas (14-16, 23-25, 32-34).",
       "id": "libro_cronista",
       "tipo": "menu_ilustrado",
+      "font_id": "minecraft:default",
       "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/libro_cronista.png",
       "resolucion_px": [
         448,
@@ -824,6 +883,7 @@
       "descripcion": "Izquierda: pergamino SEMANA (slots 10 afijo, 19 bendicion, 28 rotacion, 37 ranking). Derecha: REPORTE DE COMPLETACION con nota (slot 15 con laurel) y stats.",
       "id": "mazmorras_mods",
       "tipo": "menu_ilustrado",
+      "font_id": "minecraft:default",
       "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/mazmorras_mods.png",
       "resolucion_px": [
         448,
@@ -852,6 +912,117 @@
         42,
         45,
         49,
+        53
+      ]
+    },
+    {
+      "sistema": "E13",
+      "nombre": "Armaduras Especiales (fuente astral:e13)",
+      "filas": 6,
+      "font_id": "astral:e13",
+      "ruta_font_json": "assets/astral/font/e13.json",
+      "slots_libres": {
+        "set_0_escarcha": [
+          10,
+          11,
+          19,
+          20
+        ],
+        "set_1_tormenta": [
+          12,
+          13,
+          21,
+          22
+        ],
+        "set_2_paladin_solar": [
+          14,
+          15,
+          23,
+          24
+        ],
+        "set_3_nigromante": [
+          16,
+          17,
+          25,
+          26
+        ],
+        "set_4_reliquia_antigua": [
+          37,
+          38,
+          46,
+          47
+        ],
+        "set_5_golem_hierro": [
+          39,
+          40,
+          48,
+          49
+        ],
+        "set_6_espectro": [
+          41,
+          42,
+          50,
+          51
+        ],
+        "set_7_dragon_estelar": [
+          43,
+          44,
+          52,
+          53
+        ]
+      },
+      "descripcion": "Galeria de 8 sets especiales (2x2 slots por set en 10-17/19-26 y 37-44/46-53) con placas tematicas en filas 0 y 3. Usa fuente dedicada astral:e13 (mismos glifos 0xF700..0xF75D).",
+      "id": "armaduras_especiales",
+      "tipo": "menu_ilustrado_fuente_dedicada",
+      "rutas_tiles_pack": [
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_0.png",
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_1.png",
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_2.png",
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_3.png",
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_4.png",
+        "assets/astral/textures/font/arte_sistemas/armaduras_especiales_5.png"
+      ],
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/armaduras_especiales.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_componente": "",
+      "titulo_unicode_escape": "\\uf700\\uf750\\uf758\\uf702\\uf751\\uf759\\uf752\\uf75a\\uf702\\uf753\\uf75b\\uf754\\uf75c\\uf702\\uf755\\uf75d\\uf701",
+      "bloque_unicode": "0xF750..0xF75F (en astral:e13)",
+      "total_slots_libres": 32,
+      "todos_slots_libres": [
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
         53
       ]
     }
@@ -3070,7 +3241,9 @@
     "build/previews/arte-jefes-caza.png",
     "build/previews/arte-criaturas-marinas.png",
     "build/previews/arte-maestra.png",
+    "build/previews/arte-eco-guardian.png",
     "build/previews/arte-menus.png",
+    "build/previews/arte-e13-menu.png",
     "build/previews/arte-ruinas.png",
     "build/previews/arte-mazmorras-secretos.png",
     "build/previews/arte-mazmorras-prefabs.png"
