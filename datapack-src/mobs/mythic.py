@@ -433,6 +433,8 @@ NPCS = {
     "astral_npc_gacha_rpg": ("&5&lGacha de Armas", "LIBRARIAN", _gacha("gacha_rpg", 1000)),
     "astral_npc_gacha_monturas": ("&a&lGacha de Monturas", "SHEPHERD",
                                   _gacha("gacha_monturas", 2500)),
+    "astral_npc_criadora": ("&d&lCriadora de Mascotas &7- fusionar rareza", "SHEPHERD",
+                            ['command{c="mascotaadmin criadora <trigger.name>"} @self ~onInteract']),
     "astral_npc_gacha_cosmeticos": ("&d&lGacha de Cosmeticos", "CARTOGRAPHER",
                                     _gacha("gacha_cosmeticos", 500)),
     "astral_npc_viajero": ("&f&lViajero &7- ir al mundo", "NITWIT",

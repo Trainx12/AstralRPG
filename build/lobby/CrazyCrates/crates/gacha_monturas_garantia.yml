@@ -127,8 +127,6 @@ Crate:
       Weight: 3.4091
       Commands:
         - "mascotaadmin premio brujita %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Brujita Estelar',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -184,8 +182,6 @@ Crate:
       Weight: 3.4091
       Commands:
         - "mascotaadmin premio fenix %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Fenix',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -213,8 +209,6 @@ Crate:
       Weight: 14.1892
       Commands:
         - "mascotaadmin premio bombardero %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Bombardero Musgoso',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -242,8 +236,6 @@ Crate:
       Weight: 14.1892
       Commands:
         - "mascotaadmin premio encapuchado %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Zorro Encapuchado',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -271,8 +263,6 @@ Crate:
       Weight: 14.1892
       Commands:
         - "mascotaadmin premio micelio %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Cubito de Micelio',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -300,8 +290,6 @@ Crate:
       Weight: 14.1892
       Commands:
         - "mascotaadmin premio honguito %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Honguito Errante',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"

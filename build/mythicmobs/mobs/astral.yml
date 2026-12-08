@@ -643,7 +643,7 @@ astral_momia:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_momia} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/momia"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -722,7 +722,7 @@ astral_yeti:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_yeti} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/yeti"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -802,7 +802,7 @@ astral_golem_forja:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/golem_forja"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -877,7 +877,7 @@ astral_cangrejo:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -956,7 +956,7 @@ astral_chaman:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_chaman} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/chaman"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1254,7 +1254,7 @@ astral_cangrejo_elite:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_AFIJO_ELEGIR_astral_cangrejo_elite} @self ~onSpawn
   - heal{a=4} @self ~onAttack ?hastag{tag=astral.af_vamp}
@@ -1372,7 +1372,7 @@ astral_momia_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_momia} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_momia} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/momia"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_momia_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_momia_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1495,7 +1495,7 @@ astral_yeti_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_yeti} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_yeti} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/yeti"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_yeti_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_yeti_2_onda} @self ~onTimer:100 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1619,7 +1619,7 @@ astral_golem_forja_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_golem_forja} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_golem_forja} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/golem_forja"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_golem_forja_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_golem_forja_2_onda} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -1737,7 +1737,7 @@ astral_cangrejo_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_cangrejo} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_cangrejo} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/cangrejo"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_cangrejo_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_cangrejo_3} @self ~onDamaged ?healthpercent{p=<0.25} ?!hastag{tag=astral.fase3}
@@ -1860,7 +1860,7 @@ astral_chaman_ancestral:
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onSpawn
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onLoad
   - skill{s=AST_JEFE_DURO_CHECK} @self ~onTimer:100
-  - skill{s=AST_JEFE_DASH_astral_chaman} @PlayersInRing{min=5;max=28;sort=RANDOM;limit=1} ~onTimer:240 ?hastag{tag=astral.duro_ok}
+  - skill{s=AST_JEFE_DASH_astral_chaman} @self ~onTimer:240
   - command{c="execute as <target.name> at @s run function astral:quest/event/chaman"} @PlayersInRadius{r=48} ~onDeath
   - skill{s=AST_FASE_astral_chaman_2} @self ~onDamaged ?healthpercent{p=<0.6} ?!hastag{tag=astral.fase2}
   - skill{s=AST_FASE_astral_chaman_2_veneno} @self ~onTimer:120 ?hastag{tag=astral.fase2} ?playerwithin{d=24}
@@ -2124,6 +2124,26 @@ astral_npc_gacha_monturas:
   - 'skill{s=AST_GACHA_MONTURAS_INFO} @trigger ~onInteract ?~crouching'
   - 'command{c="dm open gacha_monturas <trigger.name>"} @self ~onInteract ?~!crouching'
   - 'state{s=open} @self ~onInteract ?~!crouching'
+
+astral_npc_criadora:
+  Type: VILLAGER
+  Display: '&d&lCriadora de Mascotas &7- fusionar rareza'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    Despawn: false
+    Persistent: true
+    Collidable: false
+    PreventItemPickup: true
+    PreventOtherDrops: true
+    AlwaysShowName: true
+    Profession: SHEPHERD
+    VillagerType: PLAINS
+  Skills:
+  - cancelevent @self ~onInteract
+  - 'command{c="mascotaadmin criadora <trigger.name>"} @self ~onInteract'
 
 astral_npc_gacha_cosmeticos:
   Type: SHEEP

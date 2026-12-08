@@ -35,6 +35,7 @@ NPC_POS = {
     # gachas: cofres sobre los 3 cristales celestes del lado este (los cristales se sacan, ver commands())
     "astral_npc_gacha_rpg": (211.5, 101, 191.5, 90),          # el del medio
     "astral_npc_gacha_monturas": (208.5, 101, 185.5, 90),     # el del norte
+    "astral_npc_criadora": (205.5, 100, 185.5, 90),           # Criadora de Mascotas (junto a Gacha de Monturas)
     "astral_npc_gacha_cosmeticos": (208.5, 101, 197.5, 90),   # el del sur
     "astral_npc_viajero": (178.0, 98, 190.0, 180),      # union de los cuatro bloques marcados
     "astral_npc_cronista": (189.454, 102, 218.495, 90.7),
@@ -100,9 +101,9 @@ def rpg_rewards():
 
 # ------------------------------------------------------------------ gacha de monturas y mascotas
 def mascota(pid):
-    from economia import plata, texto
-    return [f"mascotaadmin premio {pid} %player%", f"eco give %player% {plata(1000)}",
-            "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan " + texto(plata(1000)) + "',color:'gold'}"]
+    # 08/12 (dueno): AstralMascotas entrega la mascota con rareza sorteada y maneja mensajes;
+    # solo da 100.000$ si ya tenes esa especie en Legendaria (o repetida en modo clasico).
+    return [f"mascotaadmin premio {pid} %player%"]
 
 
 def mount_rewards():

@@ -127,8 +127,6 @@ Crate:
       Weight: 0.1903
       Commands:
         - "mascotaadmin premio brujita %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Brujita Estelar',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -184,8 +182,6 @@ Crate:
       Weight: 0.1903
       Commands:
         - "mascotaadmin premio fenix %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Fenix',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -213,8 +209,6 @@ Crate:
       Weight: 0.792
       Commands:
         - "mascotaadmin premio bombardero %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Bombardero Musgoso',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -242,8 +236,6 @@ Crate:
       Weight: 0.792
       Commands:
         - "mascotaadmin premio encapuchado %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Zorro Encapuchado',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -271,8 +263,6 @@ Crate:
       Weight: 0.792
       Commands:
         - "mascotaadmin premio micelio %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Cubito de Micelio',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -300,8 +290,6 @@ Crate:
       Weight: 0.792
       Commands:
         - "mascotaadmin premio honguito %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "scoreboard players set %player% pity_monturas 0"
         - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Honguito Errante',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
@@ -382,8 +370,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio ghastito %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "11":
       DisplayName: "<aqua><bold>Mascota 3D: Canonero de Bolsillo"
@@ -407,8 +393,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio canonero %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "12":
       DisplayName: "<aqua><bold>Mascota 3D: Saqueador Elegante"
@@ -432,8 +416,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio saqueador %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "13":
       DisplayName: "<aqua><bold>Mascota 3D: Cubito de la Jungla"
@@ -457,8 +439,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio jungla %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "14":
       DisplayName: "<aqua><bold>Mascota 3D: Cubito Frondoso"
@@ -482,8 +462,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio frondoso %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "15":
       DisplayName: "<aqua><bold>Mascota 3D: Cubito de Nieve"
@@ -507,8 +485,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio nieve %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "16":
       DisplayName: "<aqua><bold>Mascota 3D: Cubito de Pantano"
@@ -532,8 +508,6 @@ Crate:
       Weight: 1.5349
       Commands:
         - "mascotaadmin premio pantano %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "17":
       DisplayName: "<aqua><bold>Montura: Grillo Saltarin"
@@ -699,8 +673,6 @@ Crate:
       Weight: 1.2133
       Commands:
         - "mascotaadmin premio llamita %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "24":
       DisplayName: "<white><bold>Mascota 3D: Pequeno Hondero"
@@ -724,8 +696,6 @@ Crate:
       Weight: 1.2133
       Commands:
         - "mascotaadmin premio hondero %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "25":
       DisplayName: "<white><bold>Mascota 3D: Cubito del Desierto"
@@ -749,8 +719,6 @@ Crate:
       Weight: 1.2133
       Commands:
         - "mascotaadmin premio desierto %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "26":
       DisplayName: "<white><bold>Mascota 3D: Cubito de Pradera"
@@ -774,8 +742,6 @@ Crate:
       Weight: 1.2133
       Commands:
         - "mascotaadmin premio pradera %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "27":
       DisplayName: "<white><bold>Mascota 3D: Cubito de Sabana"
@@ -799,8 +765,6 @@ Crate:
       Weight: 1.2133
       Commands:
         - "mascotaadmin premio sabana %player%"
-        - "eco give %player% 100000"
-        - "minecraft:tellraw %player% {text:'Nueva mascota: escribi /mascotas para invocarla (si ya la tenias, te quedan 100.000$',color:'gold'}"
         - "astralgacha %player% gacha_monturas ack false"
     "28":
       DisplayName: "<white><bold>Criatura: Mapache Rabioso"

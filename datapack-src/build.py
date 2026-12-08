@@ -1772,6 +1772,12 @@ fn("player/def", [
     # Sumar DESPUES de porcentajes: bonus plano, una sola vez en barra y etiquetas.
     "execute if score @s astral.dfn matches 1.. run scoreboard players operation #d astral.tmp += @s astral.dfn",
     "execute if score @s pet.def matches 1.. run scoreboard players operation #d astral.tmp += @s pet.def",
+    # Balance nuevo de mascotas (2b): Defensa en porcentaje (centesimas de %, ej. 800 = +8%) sobre la Defensa total.
+    "execute if score @s pet.defpct matches 1.. run scoreboard players set #pdp astral.tmp 10000",
+    "execute if score @s pet.defpct matches 1.. run scoreboard players operation #pdp astral.tmp += @s pet.defpct",
+    "execute if score @s pet.defpct matches 1.. run scoreboard players operation #d astral.tmp *= #pdp astral.tmp",
+    "execute if score @s pet.defpct matches 1.. run scoreboard players set #diezmil astral.tmp 10000",
+    "execute if score @s pet.defpct matches 1.. run scoreboard players operation #d astral.tmp /= #diezmil astral.tmp",
     "scoreboard players operation @s astraldef = #d astral.tmp",
     "scoreboard players operation @s astraldef += #v astral.tmp",
     "execute if score @s astral.defp = #d astral.tmp run return 0",
