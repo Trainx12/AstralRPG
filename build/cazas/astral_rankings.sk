@@ -1,0 +1,912 @@
+# Generado por datapack-src/rankings.py. No editar a mano (docs/DESEOS_Y_RANKINGS.md).
+# Rankings semanales: parkour, Infinita, Santuario, Minas y Bosque. Cierre: lunes 00:00 (Argentina).
+
+# ------------------------------------------------------------------ utilidades
+function rk_nombre(r: text) :: text:
+    if {_r} is "parkour_spiral":
+        return "Parkour Spiral"
+    if {_r} is "parkour_spiral2":
+        return "Parkour Spiral 2"
+    if {_r} is "parkour_paradise3":
+        return "Parkour Paradise 3"
+    if {_r} is "infinita":
+        return "Mazmorra Infinita"
+    if {_r} is "trainx":
+        return "Vencer Santuario"
+    if {_r} is "minas":
+        return "Minas Astrales"
+    if {_r} is "bosque":
+        return "Bosque"
+    return {_r}
+
+function rk_menor(r: text) :: boolean:
+    if {_r} is "parkour_spiral":
+        return true
+    if {_r} is "parkour_spiral2":
+        return true
+    if {_r} is "parkour_paradise3":
+        return true
+    if {_r} is "trainx":
+        return true
+    return false
+
+# Semana que empieza el lunes 00:00 en Argentina (UTC-3). El 05/01/1970 fue lunes.
+function rk_semana() :: number:
+    return floor(((unix timestamp of now) - 10800 - 345600) / 604800)
+
+function rk_tiempo(s: number) :: text:
+    set {_m} to floor({_s} / 60)
+    set {_r} to {_s} - {_m} * 60
+    set {_d} to floor({_r} * 10) / 10
+    if {_d} < 10:
+        return "%{_m}%:0%{_d}%"
+    return "%{_m}%:%{_d}%"
+
+function rk_valor(r: text, v: number) :: text:
+    if rk_menor({_r}) is true:
+        return rk_tiempo({_v})
+    if {_r} is "infinita":
+        if {_v} >= 100000:
+            return inf_rk_texto({_v})
+        set {_t} to floor({_v} / 100)
+        set {_x} to {_v} - {_t} * 100
+        if {_t} >= 11:
+            if {_x} > 0:
+                return "Tier X+ (+%{_x}%)"
+            return "Tier X+"
+        return "Tier %{_t}%"
+    return "%{_v}%"
+
+# Guarda el mejor valor de la semana y el record historico.
+function rk_mejor(p: player, r: text, v: number):
+    set {_id} to uuid of {_p}
+    set {astral.rk.nom::%{_id}%} to name of {_p}
+    set {_old} to {astral.rk.sem::%{_r}%::%{_id}%}
+    if {_old} is set:
+        if rk_menor({_r}) is true:
+            if {_v} >= {_old}:
+                stop
+        else:
+            if {_v} <= {_old}:
+                stop
+    set {astral.rk.sem::%{_r}%::%{_id}%} to {_v}
+    rk_record({_r}, {_v}, name of {_p})
+
+function rk_record(r: text, v: number, quien: text):
+    set {_old} to {astral.rk.rec::%{_r}%}
+    if {_old} is set:
+        if rk_menor({_r}) is true:
+            if {_v} >= {_old}:
+                stop
+        else:
+            if {_v} <= {_old}:
+                stop
+    set {astral.rk.rec::%{_r}%} to {_v}
+    set {astral.rk.recnom::%{_r}%} to {_quien}
+    broadcast "&6✦ Nuevo record de &e%rk_nombre({_r})%&6: &f%{_quien}% &7(%rk_valor({_r}, {_v})%)"
+
+# Suma (minas y bosque). Lo llaman astral_minas.sk y astral_bosque.sk.
+function rk_sumar(p: player, r: text, n: number):
+    set {_id} to uuid of {_p}
+    set {astral.rk.nom::%{_id}%} to name of {_p}
+    # E2: recuperar el mínimo histórico antes de sumar este bloque (sin duplicarlo).
+    if {_p} has permission "astral.colecciones.ver":
+        set {_prev} to {astral.rk.sem::%{_r}%::%{_id}%}
+        if {_prev} is not set:
+            set {_prev} to 0
+        execute console command "colecciones ranking %name of {_p}% %{_r}% semilla %{_prev}%"
+        execute console command "colecciones ranking %name of {_p}% %{_r}% sumar %{_n}%"
+    add {_n} to {astral.rk.sem::%{_r}%::%{_id}%}
+
+# Lo llama astral_renacimiento.sk cuando muere Trainx: el grupo entero comparte el tiempo.
+function rk_trainx(seg: number, ps: players):
+    loop {_ps::*}:
+        add name of loop-value to {_n::*}
+    add 1 to {astral.rk.grupos}
+    set {_k} to "g%{astral.rk.grupos}%"
+    set {astral.rk.sem::trainx::%{_k}%} to {_seg}
+    set {astral.rk.nom::%{_k}%} to join {_n::*} with ", "
+    loop {_ps::*}:
+        add "%uuid of loop-value%" to {astral.rk.grupo::%{_k}%::*}
+    rk_record("trainx", {_seg}, join {_n::*} with ", ")
+    loop {_ps::*}:
+        send "&5✦ Tiempo contra Trainx: &f%rk_tiempo({_seg})%" to loop-value
+
+# Top N de la semana: claves (uuid, o grupo para Trainx) ordenadas.
+function rk_top(r: text, n: number) :: texts:
+    loop {astral.rk.sem::%{_r}%::*}:
+        set {_v::%loop-index%} to loop-value
+    set {_menor} to rk_menor({_r})
+    loop {_n} times:
+        delete {_bk}
+        delete {_bv}
+        loop {_v::*}:
+            set {_x} to loop-value-2
+            set {_xk} to loop-index
+            if {_bk} is not set:
+                set {_bk} to {_xk}
+                set {_bv} to {_x}
+            else if {_menor} is true:
+                if {_x} < {_bv}:
+                    set {_bk} to {_xk}
+                    set {_bv} to {_x}
+            else if {_x} > {_bv}:
+                set {_bk} to {_xk}
+                set {_bv} to {_x}
+        {_bk} is set
+        add {_bk} to {_out::*}
+        delete {_v::%{_bk}%}
+    return {_out::*}
+
+# ------------------------------------------------------------------ carteles
+function rk_cartel_campeones():
+    set {_t} to "['',{text:'✦ Campeones de la semana ✦\n',color:'gold',bold:true},{text:'Ganadores del ultimo cierre\n',color:'gray'}"
+    set {_i} to 0
+    if {astral.rk.campeon::parkour_spiral} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Parkour Spiral: ',color:'yellow'},{text:'%{astral.rk.campeon::parkour_spiral}%\n',color:'white'}"
+    if {astral.rk.campeon::parkour_spiral2} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Parkour Spiral 2: ',color:'yellow'},{text:'%{astral.rk.campeon::parkour_spiral2}%\n',color:'white'}"
+    if {astral.rk.campeon::parkour_paradise3} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Parkour Paradise 3: ',color:'yellow'},{text:'%{astral.rk.campeon::parkour_paradise3}%\n',color:'white'}"
+    if {astral.rk.campeon::infinita} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Mazmorra Infinita: ',color:'yellow'},{text:'%{astral.rk.campeon::infinita}%\n',color:'white'}"
+    if {astral.rk.campeon::trainx} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Vencer Santuario: ',color:'yellow'},{text:'%{astral.rk.campeon::trainx}%\n',color:'white'}"
+    if {astral.rk.campeon::minas} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Minas Astrales: ',color:'yellow'},{text:'%{astral.rk.campeon::minas}%\n',color:'white'}"
+    if {astral.rk.campeon::bosque} is set:
+        add 1 to {_i}
+        set {_t} to "%{_t}%,{text:'Bosque: ',color:'yellow'},{text:'%{astral.rk.campeon::bosque}%\n',color:'white'}"
+    if {_i} is 0:
+        set {_t} to "%{_t}%,{text:'Todavia no hubo cierre.\n',color:'gray',italic:true}"
+    set {_t} to "%{_t}%]"
+    execute console command "execute as @e[type=text_display,tag=astral_rank_campeones] run data merge entity @s {text:%{_t}%}"
+
+function rk_cartel(r: text):
+    if {_r} is "campeones":
+        rk_cartel_campeones()
+        stop
+    set {_t} to "['',{text:'✦ %rk_nombre({_r})% ✦\n',color:'gold',bold:true},{text:'Top 10 de la semana\n',color:'gray'}"
+    set {_top::*} to rk_top({_r}, 10)
+    set {_i} to 0
+    loop {_top::*}:
+        add 1 to {_i}
+        set {_c} to "white"
+        if {_i} is 1:
+            set {_c} to "gold"
+        else if {_i} is 2:
+            set {_c} to "#d8d8e8"
+        else if {_i} is 3:
+            set {_c} to "#e08a50"
+        set {_v} to rk_valor({_r}, {astral.rk.sem::%{_r}%::%loop-value%})
+        set {_t} to "%{_t}%,{text:'%{_i}%. %{astral.rk.nom::%loop-value%}%  ',color:'%{_c}%'},{text:'%{_v}%\n',color:'aqua'}"
+    if {_i} is 0:
+        set {_t} to "%{_t}%,{text:'Nadie todavia. ¡Se el primero!\n',color:'gray',italic:true}"
+    if {astral.rk.rec::%{_r}%} is set:
+        set {_t} to "%{_t}%,{text:'Record: %{astral.rk.recnom::%{_r}%}% (%rk_valor({_r}, {astral.rk.rec::%{_r}%})%)\n',color:'light_purple'}"
+    if {_r} starts with "parkour_":
+        if {astral.rk.meta::%{_r}%} is not set:
+            set {_t} to "%{_t}%,{text:'Meta sin fijar\n',color:'red'}"
+    set {_falta} to ((rk_semana() + 1) * 604800 + 345600 + 10800) - unix timestamp of now
+    set {_d} to floor({_falta} / 86400)
+    set {_h} to floor(({_falta} - {_d} * 86400) / 3600)
+    set {_t} to "%{_t}%,{text:'Premios: top 3 · cierra en %{_d}%d %{_h}%h',color:'yellow'}]"
+    execute console command "execute as @e[type=text_display,tag=astral_rank_%{_r}%] run data merge entity @s {text:%{_t}%}"
+
+every 30 seconds:
+    rk_cartel("parkour_spiral")
+    rk_cartel("parkour_spiral2")
+    rk_cartel("parkour_paradise3")
+    rk_cartel("infinita")
+    rk_cartel("trainx")
+    rk_cartel("minas")
+    rk_cartel("bosque")
+    rk_cartel_campeones()
+
+# ------------------------------------------------------------------ parkour
+function rk_pk_entrar(p: player):
+    delete {-rk.pk::%uuid of {_p}%}
+    delete {-rk.t0::%uuid of {_p}%}
+    set {_w} to name of world of {_p}
+    if {_w} is "parkour_spiral":
+        set {-rk.pk::%uuid of {_p}%} to "parkour_spiral"
+        set {-rk.ini::%uuid of {_p}%} to location(0.5, -11, -1.5, world of {_p})
+    if {_w} is "parkour_spiral2":
+        set {-rk.pk::%uuid of {_p}%} to "parkour_spiral2"
+        set {-rk.ini::%uuid of {_p}%} to location(0.5, 54, -96.5, world of {_p})
+    if {_w} is "parkour_paradise3":
+        set {-rk.pk::%uuid of {_p}%} to "parkour_paradise3"
+        set {-rk.ini::%uuid of {_p}%} to location(-33.5, 131, 766.5, world of {_p})
+
+on world change:
+    wait 5 ticks
+    rk_pk_entrar(player)
+    wait 2 seconds
+    player is online
+    rk_aviso(player)
+
+on join:
+    wait 2 seconds
+    rk_pk_entrar(player)
+
+function rk_aviso(p: player):
+    set {_w} to name of world of {_p}
+    if {_w} is "parkour_spiral":
+        set {_r} to "parkour_spiral"
+    if {_w} is "parkour_spiral2":
+        set {_r} to "parkour_spiral2"
+    if {_w} is "parkour_paradise3":
+        set {_r} to "parkour_paradise3"
+    if {_w} is "astral_minas":
+        set {_r} to "minas"
+    if {_w} is "astral_bosque":
+        set {_r} to "bosque"
+    if {_w} is "infinita":
+        set {_r} to "infinita"
+    if {_w} is "infinita_2":
+        set {_r} to "infinita"
+    if {_w} is "infinita_3":
+        set {_r} to "infinita"
+    if {_w} is "infinita_4":
+        set {_r} to "infinita"
+    if {_w} is "infinita_5":
+        set {_r} to "infinita"
+    if {_w} is "infinita_6":
+        set {_r} to "infinita"
+    if {_w} is "santuario_azeroth":
+        set {_r} to "trainx"
+    if {_w} is "santuario_azeroth_2":
+        set {_r} to "trainx"
+    if {_w} is "santuario_azeroth_3":
+        set {_r} to "trainx"
+    if {_w} is "santuario_azeroth_4":
+        set {_r} to "trainx"
+    if {_w} is "santuario_azeroth_5":
+        set {_r} to "trainx"
+    if {_w} is "santuario_azeroth_6":
+        set {_r} to "trainx"
+    {_r} is set
+    # Solo al entrar a la zona (cada vez que entra), nunca repetido mientras esta adentro.
+    send " " to {_p}
+    send "&6&l✦ Ranking semanal: &e&l%rk_nombre({_r})%" to {_p}
+    rk_resumen({_p}, {_r})
+    send "&7Cierra cada lunes 00:00. Premios para los 3 primeros:" to {_p}
+    send "&6&l1° &73.000.000$, 5 tiradas Cosmeticos, 2 tiradas RPG, 2 Chispas Astrales, Manzana Esmeralda, frascos de XP, titulo exclusivo, Aura de Campeon" to {_p}
+    send "&f&l2° &71.500.000$, 3 tiradas Cosmeticos, 1 tirada RPG, Chispa Astral, frascos de XP, titulo exclusivo" to {_p}
+    send "&c3° &7750.000$, 2 tiradas Cosmeticos, Gema Luminica, frascos de XP, titulo exclusivo" to {_p}
+    if {_r} starts with "parkour_":
+        send "&6✦ &7El 1° de cada parkour gana ademas la mascota &f&lFenix&7." to {_p}
+    send "&7Mira todos con &f/ranking &7y tus titulos con &f/trofeos&7." to {_p}
+
+
+every 5 ticks:
+    loop all players:
+        set {_id} to uuid of loop-player
+        set {_r} to {-rk.pk::%{_id}%}
+        {_r} is set
+        set {_ini} to {-rk.ini::%{_id}%}
+        if world of loop-player is not world of {_ini}:
+            rk_pk_entrar(loop-player)
+        else if {-rk.t0::%{_id}%} is not set:
+            # Esperando: arranca al alejarse 3 bloques de la llegada.
+            if distance between loop-player and {_ini} > 3:
+                if gamemode of loop-player is adventure or survival:
+                    set {-rk.t0::%{_id}%} to unix timestamp of now
+                    send action bar "&a⏱ ¡Largaste!" to loop-player
+        else if {-rk.t0::%{_id}%} is not "fin":
+            set {_s} to (unix timestamp of now) - {-rk.t0::%{_id}%}
+            if gamemode of loop-player is creative or spectator:
+                delete {-rk.t0::%{_id}%}
+                send "&cTiempo anulado (modo de juego)." to loop-player
+            else if loop-player is flying:
+                delete {-rk.t0::%{_id}%}
+                send "&cTiempo anulado (volando)." to loop-player
+            else:
+                send action bar "&e⏱ %rk_tiempo({_s})%" to loop-player
+                set {_meta} to {astral.rk.meta::%{_r}%}
+                if {_meta} is set:
+                    if world of {_meta} is world of loop-player:
+                        if distance between loop-player and {_meta} < 2.5:
+                            delete {-rk.t0::%{_id}%}
+                            send title "&6&l¡Meta!" with subtitle "&f%rk_tiempo({_s})%" to loop-player for 3 seconds
+                            play sound "ui.toast.challenge_complete" to loop-player
+                            set {_old} to {astral.rk.sem::%{_r}%::%{_id}%}
+                            rk_mejor(loop-player, {_r}, {_s})
+                            if {_old} is not set:
+                                send "&6✦ Tu tiempo quedo en el ranking de la semana: &f%rk_tiempo({_s})%" to loop-player
+                            else if {_s} < {_old}:
+                                send "&6✦ ¡Mejoraste tu tiempo! &f%rk_tiempo({_s})% &7(antes %rk_tiempo({_old})%)" to loop-player
+                            else:
+                                send "&7Tu mejor tiempo de la semana sigue siendo &f%rk_tiempo({_old})%&7." to loop-player
+                            send "&7Volve a la llegada para correr otra vez." to loop-player
+                            set {-rk.t0::%{_id}%} to "fin"
+
+# Despues de la meta: volver a la llegada habilita otra corrida.
+every 1 second:
+    loop all players:
+        {-rk.t0::%uuid of loop-player%} is "fin"
+        set {_ini} to {-rk.ini::%uuid of loop-player%}
+        world of loop-player is world of {_ini}
+        distance between loop-player and {_ini} < 2
+        delete {-rk.t0::%uuid of loop-player%}
+
+# ------------------------------------------------------------------ Mazmorra Infinita
+# Desde el 30/11: valor = puntos x 100000 + tier x 1000 + subidas x 10 + velocidad (los puntos ordenan).
+# Valores viejos (< 100000) = tier x 100 + subidas.
+function inf_rk_mult(vel: number) :: number:
+    if {_vel} is 1:
+        return 1.0
+    if {_vel} is 2:
+        return 1.2
+    if {_vel} is 3:
+        return 1.4
+    if {_vel} is 4:
+        return 1.6
+    return 1
+
+function inf_rk_vel(vel: number) :: text:
+    if {_vel} is 1:
+        return "Facil"
+    if {_vel} is 2:
+        return "Normal"
+    if {_vel} is 3:
+        return "Dificil"
+    if {_vel} is 4:
+        return "Pesadilla"
+    return "?"
+
+function inf_rk_texto(v: number) :: text:
+    set {_pts} to floor({_v} / 100000)
+    set {_r} to {_v} - {_pts} * 100000
+    set {_t} to floor({_r} / 1000)
+    set {_r} to {_r} - {_t} * 1000
+    set {_x} to floor({_r} / 10)
+    set {_vel} to {_r} - {_x} * 10
+    set {_tt} to "Tier %{_t}%"
+    if {_t} >= 11:
+        set {_tt} to "Tier X+"
+        if {_x} > 0:
+            set {_tt} to "Tier X+ (+%{_x}%)"
+    return "%{_tt}% %inf_rk_vel({_vel})% · %{_pts}% pts"
+
+function inf_rk_valor(t: number, x: number, vel: number) :: number:
+    set {_pts} to floor(({_t} + {_x}) * 100 * inf_rk_mult({_vel}))
+    return {_pts} * 100000 + {_t} * 1000 + {_x} * 10 + {_vel}
+
+# Tier del jugador por encima del de arranque de la sala (mejor arma Astral o armadura puesta, del datapack).
+function inf_rk_arriba(p: player, t0: number) :: boolean:
+    set {_u} to uuid of {_p}
+    execute console command "execute as %{_u}% if score @s astral.wt matches %{_t0} + 1%.. run tag @s add astral.rkinfnulo"
+    execute console command "execute as %{_u}% if score @s astral.at matches %{_t0} + 1%.. run tag @s add astral.rkinfnulo"
+    if scoreboard tags of {_p} contain "astral.rkinfnulo":
+        execute console command "tag %{_u}% remove astral.rkinfnulo"
+        return true
+    return false
+
+# 02/12 (dueno): el ranking de la Infinita solo cuenta jugando solo. Cada copia es su propio mundo:
+# se cuentan los jugadores en supervivencia/aventura (admins en creativo/espectador no cuentan).
+function inf_rk_jugadores(w: world) :: number:
+    set {_c} to 0
+    loop all players in {_w}:
+        if gamemode of loop-player is survival or adventure:
+            add 1 to {_c}
+    return {_c}
+
+every 5 seconds:
+    loop all players:
+        set {_n} to name of world of loop-player
+        {-inf.tier::%{_n}%} is set
+        gamemode of loop-player is survival or adventure
+        set {_id} to uuid of loop-player
+        if rk_semana() < 2969:
+            if ({-inf.seg::%{_n}%} ? 0) >= 120:
+                rk_mejor(loop-player, "infinita", {-inf.tier::%{_n}%} * 100 + ({-inf.plus::%{_n}%} ? 0))
+        else:
+            set {_t0} to {-inf.t0::%{_n}%} ? {-inf.tier::%{_n}%}
+            set {_vel} to {-inf.vel::%{_n}%} ? 1
+            set {_run} to {-inf.id::%{_n}%} ? {_n}
+            if "%{-rk.inf.run::%{_id}%}%" is not {_run}:
+                set {-rk.inf.run::%{_id}%} to {_run}
+                delete {-rk.inf.nulo::%{_id}%}
+                if inf_rk_jugadores(world of loop-player) > 1:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida no cuenta para el ranking: &7el ranking de la Infinita solo cuenta si jugas solo." to loop-player
+                else if inf_rk_arriba(loop-player, {_t0}) is true:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida no cuenta para el ranking: &7tu equipo es de un tier mas alto que la sala. Para entrar al ranking elegi tu tier o uno mas alto." to loop-player
+                else:
+                    send "&6[Ranking] &aEsta partida cuenta para el ranking. &7Velocidad %inf_rk_vel({_vel})%: puntos x%inf_rk_mult({_vel})%. &8(aguanta 2 minutos)" to loop-player
+            else if {-rk.inf.nulo::%{_id}%} is not set:
+                if inf_rk_jugadores(world of loop-player) > 1:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida dejo de contar para el ranking: &7entro otro jugador (solo cuenta jugando solo)." to loop-player
+                else if inf_rk_arriba(loop-player, {_t0}) is true:
+                    set {-rk.inf.nulo::%{_id}%} to true
+                    send "&7[Ranking] &cEsta partida dejo de contar para el ranking: &7agarraste equipo de un tier mas alto que la sala." to loop-player
+            {-rk.inf.nulo::%{_id}%} is not set
+            ({-inf.seg::%{_n}%} ? 0) >= 120
+            rk_mejor(loop-player, "infinita", inf_rk_valor({-inf.tier::%{_n}%}, ({-inf.plus::%{_n}%} ? 0), {_vel}))
+
+# ------------------------------------------------------------------ comandos
+command /ranking [<text>] [<text>]:
+    trigger:
+        if arg-1 is "cazas":
+            execute player command "cazas ranking"
+            stop
+        if arg-1 is "meta":
+            player has permission "astral.admin.ranking"
+            set {astral.rk.meta::%arg-2%} to location of player
+            send "&aMeta de &f%arg-2% &aguardada aca." to player
+            stop
+        if arg-1 is "cartel":
+            player has permission "astral.admin.ranking"
+            # Solo el cartel de ese id en el mundo donde esta el jugador (el de Trainx tambien esta en el Santuario).
+            execute console command "execute as %uuid of player% at @s run minecraft:kill @e[type=text_display,tag=astral_rank_%arg-2%,distance=0..]"
+            execute console command "execute as %uuid of player% at @s run summon text_display ~ ~2.2 ~ {Tags:['astral_rank','astral_rank_%arg-2%'],billboard:'center',alignment:'center',line_width:240,background:1711276032,text:{text:'Ranking',color:'gold'}}"
+            rk_cartel(arg-2)
+            send "&aCartel de &f%arg-2% &apuesto aca (se borro el anterior)." to player
+            stop
+        if arg-1 is "reiniciar":
+            # Todo a 0 sin dar premios (tambien desde consola: ranking reiniciar).
+            sender has permission "astral.admin.ranking"
+            rk_borrar_puntajes()
+            delete {astral.rk.historial::*}
+            delete {astral.rk.campeon::*}
+            delete {astral.rk.premio::*}
+            set {astral.rk.semana} to rk_semana()
+            send "&aRankings reiniciados: todo en 0." to sender
+            stop
+        if arg-1 is "cerrar":
+            player has permission "astral.admin.ranking"
+            rk_cerrar()
+            stop
+        send "&6&l--- Rankings de la semana ---" to player
+        rk_resumen(player, "parkour_spiral")
+        rk_resumen(player, "parkour_spiral2")
+        rk_resumen(player, "parkour_paradise3")
+        rk_resumen(player, "infinita")
+        rk_resumen(player, "trainx")
+        rk_resumen(player, "minas")
+        rk_resumen(player, "bosque")
+        send "&7Premios cada lunes al top 3 (1°: 3.000.000$, 2°: 1.500.000$, 3°: 750.000$, tiradas, Chispas y titulos exclusivos: &f/trofeos&7)." to player
+
+function rk_resumen(p: player, r: text):
+    set {_top::*} to rk_top({_r}, 3)
+    set {_l} to "&e%rk_nombre({_r})%&7:"
+    set {_i} to 0
+    loop {_top::*}:
+        add 1 to {_i}
+        set {_l} to "%{_l}% &f%{_i}%. %{astral.rk.nom::%loop-value%}% &b(%rk_valor({_r}, {astral.rk.sem::%{_r}%::%loop-value%})%)"
+    if {_i} is 0:
+        set {_l} to "%{_l}% &8nadie todavia"
+    send {_l} to {_p}
+
+# ------------------------------------------------------------------ cierre semanal y premios
+every 1 minute:
+    {astral.rk.semana} is not rk_semana()
+    if {astral.rk.semana} is not set:
+        set {astral.rk.semana} to rk_semana()
+        stop
+    rk_cerrar()
+
+function rk_titulo(r: text, pos: number) :: text:
+    if {_r} is "parkour_spiral":
+        if {_pos} is 1:
+            return "rey_del_parkour"
+        if {_pos} is 2:
+            return "pies_de_pluma"
+        if {_pos} is 3:
+            return "saltarin"
+    if {_r} is "parkour_spiral2":
+        if {_pos} is 1:
+            return "rey_del_parkour"
+        if {_pos} is 2:
+            return "pies_de_pluma"
+        if {_pos} is 3:
+            return "saltarin"
+    if {_r} is "parkour_paradise3":
+        if {_pos} is 1:
+            return "rey_del_parkour"
+        if {_pos} is 2:
+            return "pies_de_pluma"
+        if {_pos} is 3:
+            return "saltarin"
+    if {_r} is "infinita":
+        if {_pos} is 1:
+            return "domador_del_infinito"
+        if {_pos} is 2:
+            return "caminante_eterno"
+        if {_pos} is 3:
+            return "explorador_sin_fin"
+    if {_r} is "trainx":
+        if {_pos} is 1:
+            return "verdugo_de_trainx"
+        if {_pos} is 2:
+            return "retador_de_trainx"
+        if {_pos} is 3:
+            return "testigo_de_la_estrella"
+    if {_r} is "minas":
+        if {_pos} is 1:
+            return "senor_de_las_minas"
+        if {_pos} is 2:
+            return "pico_de_oro"
+        if {_pos} is 3:
+            return "picapiedra"
+    if {_r} is "bosque":
+        if {_pos} is 1:
+            return "lenador_supremo"
+        if {_pos} is 2:
+            return "hacha_de_plata"
+        if {_pos} is 3:
+            return "guardabosques"
+    return ""
+
+function rk_cerrar():
+    set {astral.rk.semana} to rk_semana()
+    broadcast "&6&l✦ Cierre semanal de los rankings ✦"
+    rk_cerrar_uno("parkour_spiral")
+    rk_cerrar_uno("parkour_spiral2")
+    rk_cerrar_uno("parkour_paradise3")
+    rk_cerrar_uno("infinita")
+    rk_cerrar_uno("trainx")
+    rk_cerrar_uno("minas")
+    rk_cerrar_uno("bosque")
+    rk_borrar_puntajes()
+    # Primero se cierra todo y despues se avisa a cada uno con la lista completa de sus tops.
+    wait 5 seconds
+    loop all players:
+        rk_entregar(loop-player)
+
+# 23/11: al cerrar todo vuelve a 0 (puntajes de la semana, grupos y record), no queda nada de la semana anterior.
+function rk_borrar_puntajes():
+    delete {astral.rk.sem::*}
+    delete {astral.rk.grupo::*}
+    delete {astral.rk.rec::*}
+    delete {astral.rk.recnom::*}
+    delete {astral.rk.nom::*}
+    set {astral.rk.grupos} to 0
+
+function rk_cerrar_uno(r: text):
+    set {_top::*} to rk_top({_r}, 3)
+    set {_pos} to 0
+    loop {_top::*}:
+        add 1 to {_pos}
+        set {_k} to loop-value
+        broadcast "&e%rk_nombre({_r})% &7%{_pos}%°: &f%{astral.rk.nom::%{_k}%}% &b(%rk_valor({_r}, {astral.rk.sem::%{_r}%::%{_k}%})%)"
+        add "%rk_semana()%: %rk_nombre({_r})% %{_pos}%° %{astral.rk.nom::%{_k}%}%" to {astral.rk.historial::*}
+        if {_pos} is 1:
+            set {astral.rk.campeon::%{_r}%} to {astral.rk.nom::%{_k}%}
+        if {_r} is "trainx":
+            loop {astral.rk.grupo::%{_k}%::*}:
+                rk_premio_pendiente(loop-value-2, {_r}, {_pos})
+        else:
+            rk_premio_pendiente({_k}, {_r}, {_pos})
+
+function rk_premio_pendiente(u: text, r: text, pos: number):
+    add "%{_r}%|%{_pos}%" to {astral.rk.premio::%{_u}%::*}
+
+on join:
+    # Espera a que cargue el pack de texturas para que el aviso no pase de largo.
+    wait 12 seconds
+    player is online
+    rk_entregar(player)
+
+function rk_puesto_color(pos: number) :: text:
+    if {_pos} is 1:
+        return "&6&l"
+    if {_pos} is 2:
+        return "&f&l"
+    return "&c"
+
+# 30/11 (dueno): al entrar, aviso en pantalla + lista en el chat de los tops donde quedo y en que puesto,
+# y despues los premios de cada top, de a uno. Si se desconecta en el medio, lo que falta queda guardado.
+function rk_entregar(p: player):
+    set {_id} to uuid of {_p}
+    {-rk.entregando::%{_id}%} is not set
+    size of {astral.rk.premio::%{_id}%::*} > 0
+    set {-rk.entregando::%{_id}%} to true
+    set {_n} to name of {_p}
+    loop {astral.rk.premio::%{_id}%::*}:
+        add loop-value to {_lista::*}
+    delete {astral.rk.premio::%{_id}%::*}
+    set {_total} to size of {_lista::*}
+    play sound "ui.toast.challenge_complete" to {_p}
+    if {_total} is 1:
+        send title "&6&l✦ ¡Premio de ranking! ✦" with subtitle "&eQuedaste en un top de la semana" to {_p} for 5 seconds
+    else:
+        send title "&6&l✦ ¡Premios de ranking! ✦" with subtitle "&eQuedaste en %{_total}% tops de la semana" to {_p} for 5 seconds
+    send " " to {_p}
+    send "&6&l✦ Rankings semanales: recibis recompensas ✦" to {_p}
+    send "&7La semana cerro y entraste en estos tops:" to {_p}
+    loop {_lista::*}:
+        set {_parts::*} to loop-value split at "|"
+        set {_pos} to {_parts::2} parsed as integer
+        send "  %rk_puesto_color({_pos})%%{_pos}%° puesto &7en &f%rk_nombre({_parts::1})%" to {_p}
+    send "&7Ahora te damos los premios de cada uno, de a uno." to {_p}
+    wait 5 seconds
+    set {_i} to 0
+    while {_i} < {_total}:
+        add 1 to {_i}
+        if {_p} is not online:
+            # Se fue: lo que falta queda para la proxima vez que entre.
+            set {_j} to {_i}
+            while {_j} <= {_total}:
+                add {_lista::%{_j}%} to {astral.rk.premio::%{_id}%::*}
+                add 1 to {_j}
+            delete {-rk.entregando::%{_id}%}
+            stop
+        set {_parts::*} to {_lista::%{_i}%} split at "|"
+        set {_r} to {_parts::1}
+        set {_pos} to {_parts::2} parsed as integer
+        set {_t} to rk_titulo({_r}, {_pos})
+        send " " to {_p}
+        send "&6&l✦ Premio %{_i}% de %{_total}%: &e&l%rk_nombre({_r})% &7- %rk_puesto_color({_pos})%%{_pos}%° puesto" to {_p}
+        send title "&e%rk_nombre({_r})%" with subtitle "%rk_puesto_color({_pos})%%{_pos}%° puesto" to {_p} for 3 seconds
+        play sound "entity.player.levelup" to {_p}
+        execute console command "lp user %{_n}% permission set astral.ranking.titulo.%{_t}% true"
+        if {_pos} is 1:
+            execute console command "lp user %{_n}% permission set astral.ranking.aura true"
+            execute console command "lp user %{_n}% permission settemp astral.ranking.titulo.campeon_de_la_semana true 7d replace"
+        if {_pos} is 1:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f3.000.000$ de plata" to {_p}
+            send "  &a+ &f5 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &f2 tiradas del Gacha RPG" to {_p}
+            send "  &a+ &f2 Chispas Astrales" to {_p}
+            send "  &a+ &f3 Frascos de XP pequenos" to {_p}
+            send "  &a+ &f2 Frascos de XP grandes" to {_p}
+            send "  &a+ &fFrasco de XP gigante" to {_p}
+            send "  &a+ &fManzana Esmeralda" to {_p}
+            send "  &a+ &fGema Luminica Perfecta" to {_p}
+            send "  &a+ &f+10%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            send "  &a+ &fTitulo de 7 dias &e&l«Campeon de la Semana» &fy &d&lAura de Campeon" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 3000000"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_gigante"
+            execute console command "loot give %{_n}% loot astral:item/manzana_esmeralda"
+            execute console command "loot give %{_n}% loot astral:item/gema_luminica_perfecta"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.10 true 7d replace"
+            send "&d✦ Abriendo 5 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 5 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 5"
+            wait 6 seconds
+            send "&d✦ Abriendo 2 tiradas del Gacha RPG..." to {_p}
+            execute console command "crates give virtual gacha_rpg 2 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 2"
+            wait 6 seconds
+        if {_pos} is 2:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f1.500.000$ de plata" to {_p}
+            send "  &a+ &f3 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &f1 tirada del Gacha RPG" to {_p}
+            send "  &a+ &fChispa Astral" to {_p}
+            send "  &a+ &f2 Frascos de XP pequenos" to {_p}
+            send "  &a+ &fFrasco de XP grande" to {_p}
+            send "  &a+ &f2 Cristales Refinados" to {_p}
+            send "  &a+ &f+5%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 1500000"
+            execute console command "loot give %{_n}% loot astral:item/chispa_astral"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
+            send "&d✦ Abriendo 3 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 3 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 3"
+            wait 6 seconds
+            send "&d✦ Abriendo 1 tirada del Gacha RPG..." to {_p}
+            execute console command "crates give virtual gacha_rpg 1 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_rpg virtual 1"
+            wait 6 seconds
+        if {_pos} is 3:
+            send "&7Recibis:" to {_p}
+            send "  &a+ &f750.000$ de plata" to {_p}
+            send "  &a+ &f2 tiradas del Gacha de Cosmeticos" to {_p}
+            send "  &a+ &fGema Luminica" to {_p}
+            send "  &a+ &fFrasco de XP pequeno" to {_p}
+            send "  &a+ &fFrasco de XP grande" to {_p}
+            send "  &a+ &fCristal Refinado" to {_p}
+            send "  &a+ &f+5%% de experiencia de skills por 7 dias" to {_p}
+            send "  &a+ &fTitulo exclusivo: %rk_titulo_texto({_t})%" to {_p}
+            wait 3 seconds
+            execute console command "eco give %{_n}% 750000"
+            execute console command "loot give %{_n}% loot astral:item/gema_luminica"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_pequeno"
+            execute console command "loot give %{_n}% loot astral:item/frasco_xp_grande"
+            execute console command "loot give %{_n}% loot astral:item/cristal_refinado"
+            execute console command "lp user %{_n}% permission settemp auraskills.multiplier.5 true 7d replace"
+            send "&d✦ Abriendo 2 tiradas del Gacha Cosmeticos..." to {_p}
+            execute console command "crates give virtual gacha_cosmeticos 2 %{_n}% -s"
+            wait 1 second
+            execute console command "sudo %{_n}% crates mass-open gacha_cosmeticos virtual 2"
+            wait 6 seconds
+        if {_pos} is 1:
+            if {_r} starts with "parkour_":
+                if {_p} has permission "astral.mascota.fenix":
+                    send "&6✦ Ya tenias la mascota &f&lFenix&6: te damos 10 tiradas de Monturas." to {_p}
+                    execute console command "crates give virtual gacha_monturas 10 %{_n}% -s"
+                    wait 1 second
+                    execute console command "sudo %{_n}% crates mass-open gacha_monturas virtual 10"
+                    wait 6 seconds
+                else:
+                    execute console command "lp user %{_n}% permission set astral.mascota.fenix true"
+                    send "&6✦ Mascota rara: &f&lFenix&6. Llamala desde &f/mascotas&6." to {_p}
+        wait 3 seconds
+    send " " to {_p}
+    send "&a✦ Listo: ya tenes todos tus premios de ranking. &7Tus titulos estan en &f/trofeos&7." to {_p}
+    delete {-rk.entregando::%{_id}%}
+
+# ------------------------------------------------------------------ trofeos: titulos y aura
+function rk_titulo_texto(k: text) :: text:
+    if {_k} is "rey_del_parkour":
+        return "&6«Rey del Parkour»"
+    if {_k} is "pies_de_pluma":
+        return "&7«Pies de Pluma»"
+    if {_k} is "saltarin":
+        return "&c«Saltarin»"
+    if {_k} is "domador_del_infinito":
+        return "&6«Domador del Infinito»"
+    if {_k} is "caminante_eterno":
+        return "&7«Caminante Eterno»"
+    if {_k} is "explorador_sin_fin":
+        return "&c«Explorador sin Fin»"
+    if {_k} is "verdugo_de_trainx":
+        return "&6«Verdugo de Trainx»"
+    if {_k} is "retador_de_trainx":
+        return "&7«Retador de Trainx»"
+    if {_k} is "testigo_de_la_estrella":
+        return "&c«Testigo de la Estrella»"
+    if {_k} is "senor_de_las_minas":
+        return "&6«Senor de las Minas»"
+    if {_k} is "pico_de_oro":
+        return "&7«Pico de Oro»"
+    if {_k} is "picapiedra":
+        return "&c«Picapiedra»"
+    if {_k} is "lenador_supremo":
+        return "&6«Lenador Supremo»"
+    if {_k} is "hacha_de_plata":
+        return "&7«Hacha de Plata»"
+    if {_k} is "guardabosques":
+        return "&c«Guardabosques»"
+    if {_k} is "campeon_de_la_semana":
+        return "&e&l«Campeon de la Semana»"
+    return {_k}
+
+command /trofeos [<text>]:
+    executable by: players
+    trigger:
+        if arg-1 is "aura":
+            if player does not have permission "astral.ranking.aura":
+                send "&7El &d&lAura de Campeon &7se gana saliendo 1° en un ranking semanal." to player
+                stop
+            if {astral.rk.aura::%uuid of player%} is set:
+                delete {astral.rk.aura::%uuid of player%}
+                send "&7Aura apagada." to player
+            else:
+                set {astral.rk.aura::%uuid of player%} to true
+                send "&dAura de Campeon encendida." to player
+            stop
+        if arg-1 is "portador":
+            execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"
+            if scoreboard tags of player does not contain "aq.portador":
+                send "&7Portador de la Estrella se gana terminando la historia del Cronista." to player
+                stop
+            execute console command "lp user %name of player% meta setprefix 100 ""&b&l«Portador de la Estrella»"""
+            execute console command "lp user %name of player% meta removeprefix 110"
+            delete {astral.rk.equipado::%uuid of player%}
+            send "&aTitulo equipado: &b&l«Portador de la Estrella»" to player
+            stop
+        if arg-1 is set:
+            if player does not have permission "astral.ranking.titulo.%arg-1%":
+                send "&cTodavia no ganaste ese titulo." to player
+                stop
+            execute console command "lp user %name of player% meta setprefix 100 ""%rk_titulo_texto(arg-1)%"""
+            execute console command "lp user %name of player% meta removeprefix 110"
+            set {astral.rk.equipado::%uuid of player%} to arg-1
+            send "&aTitulo equipado: %rk_titulo_texto(arg-1)%" to player
+            stop
+        send "&6&l--- Tus trofeos ---" to player
+        set {_c} to 0
+        if player has permission "astral.ranking.titulo.rey_del_parkour":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Rey del Parkour» ',color:'gold'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos rey_del_parkour'}}]"
+        if player has permission "astral.ranking.titulo.pies_de_pluma":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Pies de Pluma» ',color:'gray'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos pies_de_pluma'}}]"
+        if player has permission "astral.ranking.titulo.saltarin":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Saltarin» ',color:'red'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos saltarin'}}]"
+        if player has permission "astral.ranking.titulo.domador_del_infinito":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Domador del Infinito» ',color:'gold'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos domador_del_infinito'}}]"
+        if player has permission "astral.ranking.titulo.caminante_eterno":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Caminante Eterno» ',color:'gray'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos caminante_eterno'}}]"
+        if player has permission "astral.ranking.titulo.explorador_sin_fin":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Explorador sin Fin» ',color:'red'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos explorador_sin_fin'}}]"
+        if player has permission "astral.ranking.titulo.verdugo_de_trainx":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Verdugo de Trainx» ',color:'gold'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos verdugo_de_trainx'}}]"
+        if player has permission "astral.ranking.titulo.retador_de_trainx":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Retador de Trainx» ',color:'gray'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos retador_de_trainx'}}]"
+        if player has permission "astral.ranking.titulo.testigo_de_la_estrella":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Testigo de la Estrella» ',color:'red'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos testigo_de_la_estrella'}}]"
+        if player has permission "astral.ranking.titulo.senor_de_las_minas":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Senor de las Minas» ',color:'gold'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos senor_de_las_minas'}}]"
+        if player has permission "astral.ranking.titulo.pico_de_oro":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Pico de Oro» ',color:'gray'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos pico_de_oro'}}]"
+        if player has permission "astral.ranking.titulo.picapiedra":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Picapiedra» ',color:'red'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos picapiedra'}}]"
+        if player has permission "astral.ranking.titulo.lenador_supremo":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Lenador Supremo» ',color:'gold'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos lenador_supremo'}}]"
+        if player has permission "astral.ranking.titulo.hacha_de_plata":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Hacha de Plata» ',color:'gray'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos hacha_de_plata'}}]"
+        if player has permission "astral.ranking.titulo.guardabosques":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Guardabosques» ',color:'red'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos guardabosques'}}]"
+        if player has permission "astral.ranking.titulo.campeon_de_la_semana":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Campeon de la Semana» ',color:'yellow'},{text:'[Equipar]',color:'green',click_event:{action:'run_command',command:'/trofeos campeon_de_la_semana'}}]"
+        execute console command "execute as %name of player% if score @s aq.state matches 10.. run tag @s add aq.portador"
+        if scoreboard tags of player contains "aq.portador":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Portador de la Estrella» ',color:'aqua',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/trofeos portador'}}]"
+        if player has permission "astral.cosmetico.titulo.cazador_de_bugs":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Cazador de Bugs» ',color:'yellow',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo cazador_de_bugs'}}]"
+        if player has permission "astral.cosmetico.titulo.dueno":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Dueño» ',color:'red',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo dueno'}}]"
+        if player has permission "astral.cosmetico.titulo.minero_renacido":
+            add 1 to {_c}
+            execute console command "tellraw %name of player% [{text:'  «Minero Renacido» ',color:'gold',bold:true},{text:'[Equipar]',color:'green',bold:false,click_event:{action:'run_command',command:'/titulo minero_renacido'}}]"
+        if {_c} is 0:
+            send "&7Todavia no tenes titulos de ranking ni especiales. Los de ranking se ganan cada lunes en el top 3 de &f/ranking&7." to player
+        if player has permission "astral.ranking.aura":
+            send "&d✦ Aura de Campeon: &f/trofeos aura &7(prender o apagar)" to player
+
+every 1 minute:
+    loop all players:
+        {astral.rk.equipado::%uuid of loop-player%} is "campeon_de_la_semana"
+        loop-player does not have permission "astral.ranking.titulo.campeon_de_la_semana"
+        delete {astral.rk.equipado::%uuid of loop-player%}
+        execute console command "lp user %name of loop-player% meta removeprefix 100"
+        send "&7Tu titulo &e&l«Campeon de la Semana» &7vencio." to loop-player
+
+every 10 ticks:
+    loop all players:
+        {astral.rk.aura::%uuid of loop-player%} is set
+        loop-player has permission "astral.ranking.aura"
+        gamemode of loop-player is not spectator
+        execute console command "execute at %name of loop-player% run particle minecraft:end_rod ~ ~0.2 ~ 0.4 0 0.4 0.01 3"
+        execute console command "execute at %name of loop-player% run particle minecraft:dust{color:[1.0,0.82,0.3],scale:0.8} ~ ~1 ~ 0.35 0.6 0.35 0 2"

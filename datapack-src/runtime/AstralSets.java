@@ -106,6 +106,23 @@ public final class AstralSets extends JavaPlugin implements Listener {
         return m.find() ? m.group(1) : "";
     }
     private Armor armor(ItemStack it) { return armor.get(id(it)); }
+    /** Registro E4: conserva config/datos E1 y usa su misma escala y cache de equipo. */
+    public void registerHuntArmor(String sid, String name, String two, String four) {
+        if (!Set.of("colmena", "eclipse", "brasas", "vacio").contains(sid)) throw new IllegalArgumentException(sid);
+        getConfig().set("sets." + sid + ".name", name);
+        getConfig().set("sets." + sid + ".two", two);
+        getConfig().set("sets." + sid + ".four", four);
+        String[] pieces = {"boots", "leggings", "chestplate", "helmet"};
+        for (int i = 0; i < 4; i++) {
+            String aid = "caza_" + sid + "_" + pieces[i];
+            armor.put(aid, new Armor(aid, sid, 1, pieces[i], SLOTS[i],
+                getConfig().getInt("defense.1." + pieces[i]), getConfig().getDouble("health.1") * .9, true));
+        }
+        Bukkit.getOnlinePlayers().forEach(this::queue);
+    }
+    public int huntPieces(Player p, String sid) {
+        State s = state(p); return s == null ? 0 : s.counts.getOrDefault(sid, 0);
+    }
     private int tier(Player p) { return Math.max(1, Math.min(10, score(p, "astral.wt", 1))); }
     private void clear(Player p) {
         clearEffect(p, "asesino", Attribute.MOVEMENT_SPEED);

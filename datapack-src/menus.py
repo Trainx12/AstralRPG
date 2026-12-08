@@ -450,7 +450,8 @@ def principal_menu():
     from mazmods import menu_access as mazmods_access
     from clanes import menu_access as clanes_access
     from lore_exploracion import menu_access as lore_access
-    return lore_access(clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True))))))
+    from cazas import menu_access as cazas_access
+    return cazas_access(lore_access(clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True)))))))
 
 
 EFECTOS_NIVELES = [

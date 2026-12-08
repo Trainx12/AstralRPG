@@ -1,0 +1,86 @@
+astral_rey_colmena:
+  Type: SPIDER
+  Display: Rey de la Colmena
+  Health: 2000
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: true
+    Silent: true
+    FollowRange: 48
+    PreventRandomEquipment: true
+  Skills:
+  - model{m=astral_rey_colmena;s=1.0} @self ~onSpawn
+  - addtag{tag=astral.jefe} @self ~onSpawn
+  - addtag{tag=astral.sinestados} @self ~onSpawn
+  - addtag{tag=clearlag_exclude} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - state{s=death} @self ~onDeath
+astral_lobo_eclipse:
+  Type: WOLF
+  Display: Lobo Eclipse
+  Health: 2000
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: true
+    Silent: true
+    FollowRange: 48
+    PreventRandomEquipment: true
+  Skills:
+  - model{m=astral_lobo_eclipse;s=1.0} @self ~onSpawn
+  - addtag{tag=astral.jefe} @self ~onSpawn
+  - addtag{tag=astral.sinestados} @self ~onSpawn
+  - addtag{tag=clearlag_exclude} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - state{s=death} @self ~onDeath
+astral_senor_brasas:
+  Type: IRON_GOLEM
+  Display: Señor de las Brasas
+  Health: 2000
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: true
+    Silent: true
+    FollowRange: 48
+    PreventRandomEquipment: true
+  Skills:
+  - model{m=astral_senor_brasas;s=1.0} @self ~onSpawn
+  - addtag{tag=astral.jefe} @self ~onSpawn
+  - addtag{tag=astral.sinestados} @self ~onSpawn
+  - addtag{tag=clearlag_exclude} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - state{s=death} @self ~onDeath
+astral_coloso_vacio:
+  Type: IRON_GOLEM
+  Display: Coloso Vacío
+  Health: 2000
+  Options:
+    PreventOtherDrops: true
+    PreventSunburn: true
+    Despawn: true
+    Silent: true
+    FollowRange: 48
+    PreventRandomEquipment: true
+  Skills:
+  - model{m=astral_coloso_vacio;s=1.0} @self ~onSpawn
+  - addtag{tag=astral.jefe} @self ~onSpawn
+  - addtag{tag=astral.sinestados} @self ~onSpawn
+  - addtag{tag=clearlag_exclude} @self ~onSpawn
+  - state{s=attack} @self ~onAttack
+  - state{s=death} @self ~onDeath
+astral_npc_maestra_gremio:
+  Type: VILLAGER
+  Display: '&6Maestra del Gremio'
+  Health: 100
+  Options:
+    NoAI: true
+    Invincible: true
+    Silent: true
+    PreventOtherDrops: true
+    Despawn: false
+  Skills:
+  - model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn
+  - state{s=saludo} @self ~onInteract
+  - addtag{tag=astral.sincombate} @self ~onSpawn

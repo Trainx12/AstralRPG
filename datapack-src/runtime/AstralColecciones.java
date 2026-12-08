@@ -82,6 +82,11 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskTimer(this,()->{for(Player p:Bukkit.getOnlinePlayers())if(enabled(p)){pay(p);save(p.getUniqueId());}},1200,1200);
     }
     private void register(Entry e){entries.put(e.id,e);for(Material m:e.materials)statIndex.computeIfAbsent(e.stat+":"+m.name(),k->new ArrayList<>()).add(e.id);}
+    /** E4 registra IDs Mythic sin sustituir catálogos/configuraciones instalados. */
+    public void registerHuntBoss(String mythic, String name) {
+        if (!mythic.matches("astral_(rey_colmena|lobo_eclipse|senor_brasas|coloso_vacio)")) throw new IllegalArgumentException(mythic);
+        register(new Entry("mythic_"+mythic,name,"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+    }
     private boolean allowed(Player p){return publico||p.getName().equalsIgnoreCase("ByTrainx");}
     private boolean enabled(Player p){return allowed(p)&&states.containsKey(p.getUniqueId())&&!getConfig().getStringList("excluded_worlds").contains(p.getWorld().getName());}
     private void permission(Player p){var a=access.computeIfAbsent(p.getUniqueId(),k->p.addAttachment(this));a.setPermission("astral.colecciones.ver",enabled(p));}

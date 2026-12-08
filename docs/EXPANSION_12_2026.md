@@ -242,3 +242,20 @@ por chat/sonido sin animar bloques compartidos. Títulos de pantalla/Atlas persi
 sin alta nueva en la galería equipable. Revisión visual y prueba del dueño pendientes.
 Verificado en Paper 26.1.2 / Java 25: 72 controles de runtime, 15 de entrega y siete
 accesos generados correctos; dos clientes, E7 real, reinicios y datos corruptos.
+
+## Estado E4 (08/12/2026)
+
+Preparado AstralCazas: cuatro encargos con cinco niveles, pagos Vault, kills propias/
+party cercana, invocación segura y retiro, cuatro jefes Mythic/BetterModel con avisos,
+XP Cazador 1–9, botín pendiente, fabricación y ranking semanal. Cuatro sets nuevos
+registrados en AstralSets (x0,9, Plaga/Sed de sangre/Fénix/Agujero negro) y jefes en
+Bestiario E2. Armas usan IDs/habilidades/escala canónicos E7, evitando doble escalado.
+Arte existente de Antigravity, sin dibujar/modelar. Accesos en /menu y Guía.
+Privado por defecto; `/cazas publico si|no` sólo admin. Sin despliegue ni anuncios.
+Entrega: [e4-cazas](../build/deploy/e4-cazas.md). Balance/límites: [CAZAS.md](CAZAS.md).
+Pendientes FINAL remoto verificado, instalación, ubicación de Maestra, consola remota,
+cliente y OK del dueño. Trepar por pared requiere clip adicional de Antigravity;
+Vacío usa punto detrás sólo si es seguro y, si no, otro cercano. No se tocaron mundos.
+Verificado en Paper 26.1.2 / Java 25: 128 controles de runtime, 13 de entrega y
+28 regresiones de Defensa/gemas sin fallas. Dos clientes, economía real Vault/Essentials,
+party, Bestiario, clones, tier y persistencia; alcance exacto en la entrega.

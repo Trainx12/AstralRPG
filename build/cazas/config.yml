@@ -1,0 +1,196 @@
+publico: false
+owners:
+- 20e59728-e27a-35f1-9062-ab65fa0453b8
+title: '&f'
+hunts:
+  colmena:
+    name: Rey de la Colmena
+    mob: astral_rey_colmena
+    material: quitina_arana
+    material-name: Quitina de araña
+    rare-name: Corona de la Colmena
+    set-name: Colmena
+    rare: corona_reina_arana
+    weapon: aguijon_colmena
+    weapon-name: Colmillo de la Colmena
+    two: '2p: +5% daño contra arañas.'
+    four: '4p Plaga: 3 pulsos de 15% espada del tier (8 s).'
+    targets:
+    - SPIDER
+    - CAVE_SPIDER
+    worlds:
+    - world
+  eclipse:
+    name: Lobo Eclipse
+    mob: astral_lobo_eclipse
+    material: colmillo_lunar
+    material-name: Colmillo lunar
+    rare-name: Ojo del Eclipse
+    set-name: Eclipse
+    rare: ojo_eclipse
+    weapon: colmillo_eclipse
+    weapon-name: Garra del Eclipse
+    two: '2p: +5% daño a enemigos con menos de 50% de vida.'
+    four: '4p Sed de sangre: los golpes curan 2% de vida (1 s).'
+    targets:
+    - WOLF
+    - ZOMBIE
+    worlds:
+    - world
+  brasas:
+    name: Señor de las Brasas
+    mob: astral_senor_brasas
+    material: nucleo_brasa
+    material-name: Núcleo de brasa
+    rare-name: Cuerno de Brasa
+    set-name: Brasas
+    rare: cuerno_brasa
+    weapon: martillo_brasas
+    weapon-name: Brasa Eterna
+    two: '2p: +5% daño en el Nether.'
+    four: '4p Fénix: evita daño letal y vuelve con 30% vida (5 min).'
+    targets:
+    - BLAZE
+    - MAGMA_CUBE
+    - WITHER_SKELETON
+    worlds:
+    - world_nether
+  vacio:
+    name: Coloso Vacío
+    mob: astral_coloso_vacio
+    material: esencia_vacio
+    material-name: Esencia del vacío
+    rare-name: Corazón del Vacío
+    set-name: Vacio
+    rare: corazon_vacio
+    weapon: daga_vacio
+    weapon-name: Fragmento del Vacío
+    two: '2p: +5% daño en el End.'
+    four: '4p Agujero negro: atrae hasta 6 enemigos, 25% espada (20 s).'
+    targets:
+    - ENDERMAN
+    - ENDERMITE
+    - SHULKER
+    worlds:
+    - world_the_end
+levels:
+  '1':
+    price: 2500
+    kills: 15
+    hunter: 1
+    tier: 1
+    xp: 50
+    health: 4
+    damage: 1
+  '2':
+    price: 10000
+    kills: 30
+    hunter: 3
+    tier: 3
+    xp: 125
+    health: 6
+    damage: 1.2
+  '3':
+    price: 40000
+    kills: 50
+    hunter: 5
+    tier: 5
+    xp: 300
+    health: 9
+    damage: 1.4
+  '4':
+    price: 150000
+    kills: 75
+    hunter: 7
+    tier: 7
+    xp: 700
+    health: 13
+    damage: 1.6
+  '5':
+    price: 600000
+    kills: 100
+    hunter: 9
+    tier: 8
+    xp: 1500
+    health: 18
+    damage: 1.8
+xp-levels:
+  '1': 0
+  '2': 100
+  '3': 300
+  '4': 700
+  '5': 1500
+  '6': 3000
+  '7': 5500
+  '8': 9000
+  '9': 14000
+health:
+  '1': 500
+  '2': 2400
+  '3': 11500
+  '4': 55000
+  '5': 262500
+  '6': 1250000
+  '7': 5937500
+  '8': 28125000
+  '9': 132812500
+  '10': 625000000
+damage:
+  '1': 55
+  '2': 120
+  '3': 300
+  '4': 700
+  '5': 1000
+  '6': 2800
+  '7': 5600
+  '8': 11000
+  '9': 22000
+  '10': 40000
+sword:
+  '1': 100
+  '2': 500
+  '3': 2500
+  '4': 12500
+  '5': 62500
+  '6': 312500
+  '7': 1562500
+  '8': 7812500
+  '9': 39062500
+  '10': 195312500
+armor:
+  colmena:
+    helmet: minecraft:leather_helmet[minecraft:custom_data={astral:{id:"caza_colmena_helmet",type:"armor",set:"colmena",tier:1,piece:"helmet",def:7}},minecraft:custom_name={"text":"Casco
+      de Colmena","italic":false,"color":"light_purple"},minecraft:item_model="astral:colmena_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:colmena"},minecraft:attribute_modifiers=[{"id":"astral:caza_colmena_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:unbreakable={}]
+    chestplate: minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"caza_colmena_chestplate",type:"armor",set:"colmena",tier:1,piece:"chestplate",def:18}},minecraft:custom_name={"text":"Pechera
+      de Colmena","italic":false,"color":"light_purple"},minecraft:item_model="astral:colmena_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:colmena"},minecraft:attribute_modifiers=[{"id":"astral:caza_colmena_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:unbreakable={}]
+    leggings: minecraft:leather_leggings[minecraft:custom_data={astral:{id:"caza_colmena_leggings",type:"armor",set:"colmena",tier:1,piece:"leggings",def:14}},minecraft:custom_name={"text":"Pantalones
+      de Colmena","italic":false,"color":"light_purple"},minecraft:item_model="astral:colmena_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:colmena"},minecraft:attribute_modifiers=[{"id":"astral:caza_colmena_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:unbreakable={}]
+    boots: minecraft:leather_boots[minecraft:custom_data={astral:{id:"caza_colmena_boots",type:"armor",set:"colmena",tier:1,piece:"boots",def:7}},minecraft:custom_name={"text":"Botas
+      de Colmena","italic":false,"color":"light_purple"},minecraft:item_model="astral:colmena_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:colmena"},minecraft:attribute_modifiers=[{"id":"astral:caza_colmena_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:unbreakable={}]
+  eclipse:
+    helmet: minecraft:leather_helmet[minecraft:custom_data={astral:{id:"caza_eclipse_helmet",type:"armor",set:"eclipse",tier:1,piece:"helmet",def:7}},minecraft:custom_name={"text":"Casco
+      de Eclipse","italic":false,"color":"light_purple"},minecraft:item_model="astral:eclipse_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:eclipse"},minecraft:attribute_modifiers=[{"id":"astral:caza_eclipse_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:unbreakable={}]
+    chestplate: minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"caza_eclipse_chestplate",type:"armor",set:"eclipse",tier:1,piece:"chestplate",def:18}},minecraft:custom_name={"text":"Pechera
+      de Eclipse","italic":false,"color":"light_purple"},minecraft:item_model="astral:eclipse_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:eclipse"},minecraft:attribute_modifiers=[{"id":"astral:caza_eclipse_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:unbreakable={}]
+    leggings: minecraft:leather_leggings[minecraft:custom_data={astral:{id:"caza_eclipse_leggings",type:"armor",set:"eclipse",tier:1,piece:"leggings",def:14}},minecraft:custom_name={"text":"Pantalones
+      de Eclipse","italic":false,"color":"light_purple"},minecraft:item_model="astral:eclipse_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:eclipse"},minecraft:attribute_modifiers=[{"id":"astral:caza_eclipse_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:unbreakable={}]
+    boots: minecraft:leather_boots[minecraft:custom_data={astral:{id:"caza_eclipse_boots",type:"armor",set:"eclipse",tier:1,piece:"boots",def:7}},minecraft:custom_name={"text":"Botas
+      de Eclipse","italic":false,"color":"light_purple"},minecraft:item_model="astral:eclipse_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:eclipse"},minecraft:attribute_modifiers=[{"id":"astral:caza_eclipse_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:unbreakable={}]
+  brasas:
+    helmet: minecraft:leather_helmet[minecraft:custom_data={astral:{id:"caza_brasas_helmet",type:"armor",set:"brasas",tier:1,piece:"helmet",def:7}},minecraft:custom_name={"text":"Casco
+      de Brasas","italic":false,"color":"light_purple"},minecraft:item_model="astral:brasas_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:brasas"},minecraft:attribute_modifiers=[{"id":"astral:caza_brasas_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:unbreakable={}]
+    chestplate: minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"caza_brasas_chestplate",type:"armor",set:"brasas",tier:1,piece:"chestplate",def:18}},minecraft:custom_name={"text":"Pechera
+      de Brasas","italic":false,"color":"light_purple"},minecraft:item_model="astral:brasas_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:brasas"},minecraft:attribute_modifiers=[{"id":"astral:caza_brasas_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:unbreakable={}]
+    leggings: minecraft:leather_leggings[minecraft:custom_data={astral:{id:"caza_brasas_leggings",type:"armor",set:"brasas",tier:1,piece:"leggings",def:14}},minecraft:custom_name={"text":"Pantalones
+      de Brasas","italic":false,"color":"light_purple"},minecraft:item_model="astral:brasas_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:brasas"},minecraft:attribute_modifiers=[{"id":"astral:caza_brasas_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:unbreakable={}]
+    boots: minecraft:leather_boots[minecraft:custom_data={astral:{id:"caza_brasas_boots",type:"armor",set:"brasas",tier:1,piece:"boots",def:7}},minecraft:custom_name={"text":"Botas
+      de Brasas","italic":false,"color":"light_purple"},minecraft:item_model="astral:brasas_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:brasas"},minecraft:attribute_modifiers=[{"id":"astral:caza_brasas_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:unbreakable={}]
+  vacio:
+    helmet: minecraft:leather_helmet[minecraft:custom_data={astral:{id:"caza_vacio_helmet",type:"armor",set:"vacio",tier:1,piece:"helmet",def:7}},minecraft:custom_name={"text":"Casco
+      de Vacio","italic":false,"color":"light_purple"},minecraft:item_model="astral:vacio_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:vacio"},minecraft:attribute_modifiers=[{"id":"astral:caza_vacio_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:unbreakable={}]
+    chestplate: minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"caza_vacio_chestplate",type:"armor",set:"vacio",tier:1,piece:"chestplate",def:18}},minecraft:custom_name={"text":"Pechera
+      de Vacio","italic":false,"color":"light_purple"},minecraft:item_model="astral:vacio_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:vacio"},minecraft:attribute_modifiers=[{"id":"astral:caza_vacio_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:unbreakable={}]
+    leggings: minecraft:leather_leggings[minecraft:custom_data={astral:{id:"caza_vacio_leggings",type:"armor",set:"vacio",tier:1,piece:"leggings",def:14}},minecraft:custom_name={"text":"Pantalones
+      de Vacio","italic":false,"color":"light_purple"},minecraft:item_model="astral:vacio_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:vacio"},minecraft:attribute_modifiers=[{"id":"astral:caza_vacio_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:unbreakable={}]
+    boots: minecraft:leather_boots[minecraft:custom_data={astral:{id:"caza_vacio_boots",type:"armor",set:"vacio",tier:1,piece:"boots",def:7}},minecraft:custom_name={"text":"Botas
+      de Vacio","italic":false,"color":"light_purple"},minecraft:item_model="astral:vacio_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:vacio"},minecraft:attribute_modifiers=[{"id":"astral:caza_vacio_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:unbreakable={}]

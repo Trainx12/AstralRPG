@@ -1069,7 +1069,8 @@ def menus(data=None):
     from lore_exploracion import menu_access as lore_access
     for name in ('guia_astral', 'guia_astral_n'):
         if name in out:
-            out[name] = lore_access(out[name])
+            from cazas import menu_access as cazas_access
+            out[name] = cazas_access(lore_access(out[name]))
     return out
 
 
