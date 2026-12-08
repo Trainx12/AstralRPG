@@ -1,0 +1,193 @@
+package astral;
+
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.command.*;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.*;
+import org.bukkit.event.*;
+import org.bukkit.event.block.*;
+import org.bukkit.event.player.*;
+import org.bukkit.event.inventory.*;
+import org.bukkit.inventory.*;
+import org.bukkit.permissions.PermissionAttachment;
+import org.bukkit.plugin.java.JavaPlugin;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.key.Key;
+import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
+import net.milkbowl.vault.economy.Economy;
+import dev.aurelium.auraskills.api.AuraSkillsApi;
+import dev.aurelium.auraskills.api.skill.Skills;
+import ch.njol.skript.Skript;
+import ch.njol.skript.lang.*;
+import ch.njol.skript.lang.util.SimpleExpression;
+import ch.njol.util.Kleenean;
+
+/** E3. La mina conserva la autoridad sobre bloques, pagos y procedencia de drops. */
+public final class AstralArbolMinero extends JavaPlugin implements Listener {
+    static AstralArbolMinero instance;
+    public record Node(String id,String name,String branch,int slot,int max,int unlock,String parent,String effect) {}
+    final List<Node> nodes=new ArrayList<>();
+    final Map<UUID,State> states=new HashMap<>();
+    final Map<UUID,PermissionAttachment> access=new HashMap<>();
+    final Set<UUID> busy=new HashSet<>();
+    final Set<BlockDisplay> eyeMarks=new HashSet<>();
+    final ExecutorService io=Executors.newSingleThreadExecutor();
+    volatile boolean stopping;
+    boolean publico;
+    int saveCycle;
+    public static final long[] THRESHOLDS={0,1000,5000,15000,40000,100000,250000,600000,1500000,4000000};
+    static final class State {
+        long powder,spent,next,until; double progress,fraction; boolean seeded; String active="";
+        final Map<String,Integer> levels=new HashMap<>();
+    }
+    static final class View implements InventoryHolder {
+        public Inventory getInventory(){return null;}
+    }
+    public void onEnable(){
+        instance=this;saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        var section=getConfig().getConfigurationSection("nodes");
+        for(String id:section.getKeys(false)){var c=section.getConfigurationSection(id);nodes.add(new Node(id,c.getString("name"),c.getString("branch"),c.getInt("slot"),c.getInt("max"),c.getInt("unlock"),c.getString("parent",""),c.getString("effect")));}
+        Skript.registerExpression(Value.class,Number.class,ExpressionType.COMBINED,"astral mining %string% of %player%");
+        Skript.registerEffect(Count.class,"astral mining count %number% for %player%");
+        Bukkit.getPluginManager().registerEvents(this,this);
+        Bukkit.getOnlinePlayers().forEach(this::load);
+        Bukkit.getScheduler().runTaskTimer(this,()->{saveCycle++;for(Player p:Bukkit.getOnlinePlayers()){refresh(p);if(saveCycle%12==0)save(p.getUniqueId());}},100,100);
+    }
+    public boolean allowed(Player p){return publico||p.getUniqueId().toString().equals("20e59728-e27a-35f1-9062-ab65fa0453b8")||p.getName().equalsIgnoreCase("ByTrainx");}
+    public boolean enabled(Player p){return allowed(p)&&states.containsKey(p.getUniqueId())&&p.hasPermission("astral.colecciones.ver");}
+    boolean miningWorld(Player p){return getConfig().getStringList("mining-worlds").contains(p.getWorld().getName());}
+    void permission(Player p){access.computeIfAbsent(p.getUniqueId(),k->p.addAttachment(this)).setPermission("astral.arbolminero.ver",enabled(p));}
+    Path file(UUID id){return getDataFolder().toPath().resolve("players").resolve(id+".yml");}
+    void load(Player p){
+        UUID id=p.getUniqueId();io.execute(()->{State s=new State();Exception failure=null;
+            try{if(Files.exists(file(id))){var y=new YamlConfiguration();y.load(file(id).toFile());s.powder=y.getLong("powder");s.spent=y.getLong("spent");s.seeded=y.getBoolean("seeded");s.progress=y.getDouble("progress");s.fraction=y.getDouble("fraction");s.active=y.getString("active","");s.next=y.getLong("cooldown");var c=y.getConfigurationSection("levels");if(c!=null)for(String k:c.getKeys(false))s.levels.put(k,c.getInt(k));validate(s);}}
+            catch(Exception ex){failure=ex;}
+            final Exception error=failure;if(stopping)return;
+            Bukkit.getScheduler().runTask(this,()->{if(!p.isOnline()||Bukkit.getPlayer(id)!=p)return;if(error!=null){getLogger().severe("E3 bloqueado por datos invalidos de "+id+": "+error);return;}states.put(id,s);refresh(p);});
+        });
+    }
+    void validate(State s){
+        if(s.powder<0||s.spent<0||!Double.isFinite(s.progress)||s.progress<0||!Double.isFinite(s.fraction)||s.fraction<0||s.fraction>=1)throw new IllegalArgumentException("saldo/progreso invalido");
+        for(var e:s.levels.entrySet()){Node n=node(e.getKey());if(n==null||e.getValue()<0||e.getValue()>n.max)throw new IllegalArgumentException("nodo invalido");}
+        if(!s.active.isEmpty()&&(node(s.active)==null||!node(s.active).branch.equals("Activas")||s.levels.getOrDefault(s.active,0)==0))throw new IllegalArgumentException("activa invalida");
+    }
+    void save(UUID id){
+        State s=states.get(id);if(s==null)return;var y=new YamlConfiguration();y.set("powder",s.powder);y.set("spent",s.spent);y.set("seeded",s.seeded);y.set("progress",s.progress);y.set("fraction",s.fraction);y.set("active",s.active);y.set("cooldown",s.next);y.set("levels",new HashMap<>(s.levels));String body=y.saveToString();
+        io.execute(()->{try{Path dest=file(id);Files.createDirectories(dest.getParent());Path tmp=dest.resolveSibling(id+".tmp");Files.writeString(tmp,body);try{Files.move(tmp,dest,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException ex){Files.move(tmp,dest,StandardCopyOption.REPLACE_EXISTING);}}catch(Exception ex){getLogger().severe("No se guardo E3: "+ex);}});
+    }
+    public double historical(Player p){
+        double ores=0;var weights=getConfig().getConfigurationSection("weights");
+        for(String id:weights.getKeys(false))ores+=AstralColecciones.count(p,id)*weights.getDouble(id);
+        // El ranking general puede representar los mismos minerales: usar el mayor, no sumarlos.
+        double blocks=Math.max(ores,AstralColecciones.count(p,"minas_astrales"));
+        var u=AuraSkillsApi.get().getUser(p.getUniqueId());
+        if(u==null||!u.isLoaded())return -1;
+        double xp=u.getSkillXp(Skills.MINING);
+        int lv=u.getSkillLevel(Skills.MINING);
+        // Aura consulta el nivel de DESTINO (1 -> 2 usa requisito 2).
+        for(int i=2;i<=lv;i++)xp+=AuraSkillsApi.get().getXpRequirements().getXpRequired(Skills.MINING,i);
+        return blocks+Math.max(0,xp)/10d;
+    }
+    public void refresh(Player p){
+        State s=states.get(p.getUniqueId());if(enabled(p)){double history=historical(p);if(history>=0){s.progress=Math.max(s.progress,history);if(!s.seeded&&p.getTicksLived()>=200){s.powder+=Math.min(10000,(long)(history/20));s.seeded=true;save(p.getUniqueId());}}}
+        permission(p);
+    }
+    public int level(Player p){State s=states.get(p.getUniqueId());if(s==null)return 1;int n=1;for(int i=1;i<THRESHOLDS.length;i++)if(s.progress>=THRESHOLDS[i])n=i+1;return n;}
+    public int points(Player p){return 3*level(p)-states.get(p.getUniqueId()).levels.values().stream().mapToInt(Integer::intValue).sum();}
+    Node node(String id){return nodes.stream().filter(n->n.id.equals(id)).findFirst().orElse(null);}
+    int rank(Player p,String id){State s=states.get(p.getUniqueId());return s==null?0:s.levels.getOrDefault(id,0);}
+    boolean drill(Player p){return p.getInventory().getItemInMainHand().getItemMeta()!=null&&p.getInventory().getItemInMainHand().getItemMeta().hasLore()&&p.getInventory().getItemInMainHand().getItemMeta().getLore().stream().anyMatch(l->ChatColor.stripColor(l).contains("de minado"));}
+    public double value(Player p,String kind){
+        if(!enabled(p)||!miningWorld(p)||p.getGameMode()!=GameMode.SURVIVAL)return 0;
+        State s=states.get(p.getUniqueId());
+        return switch(kind){
+            case "fortune" -> 2*(rank(p,"fortuna1")+rank(p,"fortuna2")+rank(p,"fortuna3"))+rank(p,"reserva2")+(drill(p)?2*rank(p,"taladro3"):0)+(s.active.equals("lluvia")&&s.until>System.currentTimeMillis()?100:0);
+            case "silver" -> rank(p,"plata1")+rank(p,"plata2")+rank(p,"plata3");
+            case "powder" -> 5*(rank(p,"polvo1")+rank(p,"polvo2")+rank(p,"polvo3")+rank(p,"reserva3"))+(drill(p)?5*rank(p,"taladro2"):0);
+            case "speed" -> rank(p,"velocidad1")+rank(p,"velocidad2")+rank(p,"velocidad3")+rank(p,"reserva1")+(drill(p)?rank(p,"taladro1"):0);
+            case "pulse" -> s.active.equals("pulso")&&s.until>System.currentTimeMillis()?1:0;
+            default -> 0;
+        };
+    }
+    public void mined(Player p,int amount){
+        if(!enabled(p)||!miningWorld(p)||p.getGameMode()!=GameMode.SURVIVAL||amount<=0||amount>4096)return;
+        State s=states.get(p.getUniqueId());if(!s.seeded)return;
+        // Fracciones deterministas: 1 polvo por bloque + bonus porcentual acumulado.
+        s.fraction+=amount*value(p,"powder")/100;
+        s.powder+=amount+(long)s.fraction;s.fraction-=(long)s.fraction;
+        double speed=value(p,"speed");if(speed>0)p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.HASTE,60,Math.min(2,(int)(speed-1)/3),true,false,true));
+    }
+    public boolean buy(Player p,String id){
+        if(!enabled(p))return false;refresh(p);State s=states.get(p.getUniqueId());Node n=node(id);if(n==null)return false;
+        int r=rank(p,id);long cost=100L*(r+1)*(r+1);
+        if(r>=n.max||level(p)<n.unlock||points(p)<1||s.powder<cost||(!n.parent.isEmpty()&&rank(p,n.parent)==0))return false;
+        s.powder-=cost;s.spent+=cost;s.levels.put(id,r+1);if(n.branch.equals("Activas")){s.active=id;s.until=0;}save(p.getUniqueId());return true;
+    }
+    public boolean reset(Player p){
+        if(!enabled(p))return false;State s=states.get(p.getUniqueId());if(s.levels.isEmpty())return false;
+        var reg=Bukkit.getServicesManager().getRegistration(Economy.class);if(reg==null)return false;
+        double price=1000d*level(p);if(!reg.getProvider().withdrawPlayer(p,price).transactionSuccess())return false;
+        s.powder+=s.spent;s.spent=0;s.levels.clear();s.active="";s.until=0;save(p.getUniqueId());return true;
+    }
+    public void open(Player p){
+        if(!enabled(p)){p.sendMessage("§eEl Árbol Minero todavía está en prueba privada, o las colecciones están cargando.");return;}refresh(p);
+        State s=states.get(p.getUniqueId());Inventory inv=Bukkit.createInventory(new View(),54,Component.text("\ue900\ue901\ue902\ue903\ue905").font(Key.key("astral:e3")));
+        for(Node n:nodes){int r=rank(p,n.id);ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();m.setItemModel(new NamespacedKey("astral","e3/"+n.id));m.displayName(text("§6"+n.name+" §e"+r+"/"+n.max));m.lore(List.of(text("§7"+n.effect),text("§7Corazón "+n.unlock+" · "+(n.parent.isEmpty()?"Raíz":"Requiere "+node(n.parent).name)),text("§bCosto: "+100L*(r+1)*(r+1)+" polvo + 1 punto"),text(n.branch.equals("Activas")?"§aIzq: aprender · Der: elegir (una activa)":"§aClic para mejorar")));item.setItemMeta(m);inv.setItem(n.slot,item);}
+        inv.setItem(45,button("Corazón Astral "+level(p)+" · "+points(p)+" puntos", "Polvo: "+s.powder+" · Progreso: "+(long)s.progress));
+        inv.setItem(49,button("Reiniciar árbol", "Devuelve "+s.spent+" polvo · "+1000*level(p)+" plata. Shift + clic para confirmar."));
+        inv.setItem(53,button("Volver al menú", "Activa: "+s.active+" · Agachate y hacé clic derecho con un pico."));p.openInventory(inv);
+    }
+    Component text(String value){return LegacyComponentSerializer.legacySection().deserialize(value);}
+    ItemStack button(String name,String lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text("§e"+name));m.lore(List.of(text("§7"+lore)));m.setItemModel(new NamespacedKey("astral","e3/info"));i.setItemMeta(m);return i;}
+    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==49&&e.isShiftClick()){p.sendMessage(reset(p)?"§aÁrbol reiniciado. Recuperaste tu polvo.":"§cNo se pudo reiniciar. Revisá tu plata.");open(p);return;}for(Node n:nodes)if(n.slot==slot){if(e.isRightClick()&&n.branch.equals("Activas")&&rank(p,n.id)>0){states.get(p.getUniqueId()).active=n.id;states.get(p.getUniqueId()).until=0;save(p.getUniqueId());}else if(!buy(p,n.id))p.sendMessage("§eRevisá nivel, nodo anterior, puntos y polvo.");open(p);break;}}
+    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
+    @EventHandler public void join(PlayerJoinEvent e){load(e.getPlayer());}
+    @EventHandler public void quit(PlayerQuitEvent e){UUID id=e.getPlayer().getUniqueId();save(id);states.remove(id);access.remove(id);}
+    @EventHandler public void world(PlayerChangedWorldEvent e){State s=states.get(e.getPlayer().getUniqueId());if(s!=null)s.until=0;}
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void activate(PlayerInteractEvent e){
+        Player p=e.getPlayer();if(e.getHand()!=org.bukkit.inventory.EquipmentSlot.HAND||!p.isSneaking()||!e.getAction().isRightClick()||!p.getInventory().getItemInMainHand().getType().name().endsWith("_PICKAXE")||!enabled(p)||!miningWorld(p)||p.getGameMode()!=GameMode.SURVIVAL)return;
+        e.setCancelled(true);State s=states.get(p.getUniqueId());if(s.active.isEmpty()){p.sendMessage("§eElegí una habilidad en /arbolminero.");return;}long now=System.currentTimeMillis();if(now<s.next){p.sendMessage("§eFaltan "+((s.next-now+999)/1000)+" s para tu habilidad.");return;}
+        s.next=now+(s.active.equals("ojo")?120000:180000);s.until=now+(s.active.equals("pulso")?5000:s.active.equals("lluvia")?10000:15000);save(p.getUniqueId());p.sendMessage("§6✦ "+node(s.active).name+" activado.");if(s.active.equals("ojo"))eye(p,s);
+    }
+    void eye(Player p,State s){
+        List<BlockDisplay> marks=new ArrayList<>();Block origin=p.getLocation().getBlock();
+        for(int x=-4;x<=4;x++)for(int y=-4;y<=4;y++)for(int z=-4;z<=4;z++){int bx=origin.getX()+x,bz=origin.getZ()+z;if(origin.getY()+y<p.getWorld().getMinHeight()||origin.getY()+y>=p.getWorld().getMaxHeight()||!p.getWorld().isChunkLoaded(bx>>4,bz>>4))continue;Block b=origin.getRelative(x,y,z);if(!ore(b.getType())||marks.size()>=32)continue;BlockDisplay d=p.getWorld().spawn(b.getLocation(),BlockDisplay.class,a->{a.setVisibleByDefault(false);a.setBlock(b.getBlockData());a.setGlowing(true);a.setPersistent(false);});p.showEntity(this,d);marks.add(d);}
+        eyeMarks.addAll(marks);UUID world=p.getWorld().getUID();new org.bukkit.scheduler.BukkitRunnable(){public void run(){if(!p.isOnline()||!enabled(p)||!p.getWorld().getUID().equals(world)||System.currentTimeMillis()>=s.until||!s.active.equals("ojo")){marks.forEach(Entity::remove);eyeMarks.removeAll(marks);cancel();}}}.runTaskTimer(this,10,10);
+    }
+    boolean ore(Material m){return m.name().endsWith("_ORE")||m==Material.ANCIENT_DEBRIS||m==Material.AMETHYST_CLUSTER||m==Material.OBSIDIAN;}
+    boolean mineable(Material m){return ore(m)||Set.of(Material.STONE,Material.DEEPSLATE,Material.COBBLESTONE,Material.NETHERRACK,Material.END_STONE,Material.GRANITE,Material.DIORITE,Material.ANDESITE,Material.TUFF,Material.CALCITE).contains(m);}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void breaking(BlockBreakEvent e){
+        Player p=e.getPlayer();if(p.getWorld().getName().equals("astral_minas")||!enabled(p)||!miningWorld(p)||!mineable(e.getBlock().getType())||p.getGameMode()!=GameMode.SURVIVAL)return;
+        Block b=e.getBlock();boolean pulse=value(p,"pulse")>0&&!busy.contains(p.getUniqueId());
+        var look=p.getLocation().getDirection();int axis=Math.abs(look.getY())>.7?1:Math.abs(look.getX())>.7?0:2;
+        Bukkit.getScheduler().runTask(this,()->{if(e.isCancelled()||!p.isOnline()||p.getWorld()!=b.getWorld()||p.getLocation().distanceSquared(b.getLocation())>64||!b.getType().isAir())return;mined(p,1);if(pulse&&value(p,"pulse")>0){busy.add(p.getUniqueId());try{for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){int bx=b.getX()+(axis==0?0:x),by=b.getY()+(axis==1?0:y),bz=b.getZ()+(axis==2?0:axis==0?x:y);if(by<b.getWorld().getMinHeight()||by>=b.getWorld().getMaxHeight()||!b.getWorld().isChunkLoaded(bx>>4,bz>>4))continue;Block extra=b.getWorld().getBlockAt(bx,by,bz);if(mineable(extra.getType()))p.breakBlock(extra);}}finally{busy.remove(p.getUniqueId());}}});
+    }
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void drops(BlockDropItemEvent e){
+        Player p=e.getPlayer();if(p.getWorld().getName().equals("astral_minas")||!ore(e.getBlockState().getType()))return;
+        double chance=value(p,"fortune");if(chance<=0)return;
+        for(Item item:List.copyOf(e.getItems()))if(ThreadLocalRandom.current().nextDouble(100)<Math.min(100,chance)){
+            ItemStack stack=item.getItemStack();int total=stack.getAmount()*2,limit=stack.getMaxStackSize();
+            stack.setAmount(Math.min(limit,total));item.setItemStack(stack);total-=stack.getAmount();
+            while(total>0){ItemStack extra=stack.clone();extra.setAmount(Math.min(limit,total));total-=extra.getAmount();
+                e.getItems().add(item.getWorld().dropItem(item.getLocation(),extra));}
+        }
+    }
+    public boolean onCommand(CommandSender sender,Command command,String label,String[] args){
+        if(args.length==2&&args[0].equalsIgnoreCase("publico")&&sender.hasPermission("astral.arbolminero.admin")&&(args[1].equalsIgnoreCase("si")||args[1].equalsIgnoreCase("no"))){publico=args[1].equalsIgnoreCase("si");getConfig().set("publico",publico);saveConfig();for(Player p:Bukkit.getOnlinePlayers()){State s=states.get(p.getUniqueId());if(s!=null)s.until=0;refresh(p);if(!enabled(p)&&p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}sender.sendMessage("Árbol Minero: "+(publico?"público":"solo ByTrainx"));return true;}
+        if(sender instanceof Player p)open(p);return true;
+    }
+    public void onDisable(){stopping=true;for(UUID id:states.keySet())save(id);for(var a:access.values())a.remove();eyeMarks.forEach(Entity::remove);io.shutdown();try{io.awaitTermination(30,TimeUnit.SECONDS);}catch(InterruptedException ex){Thread.currentThread().interrupt();}}
+    public static final class Value extends SimpleExpression<Number>{Expression<String> kind;Expression<Player> player;
+        @SuppressWarnings("unchecked") public boolean init(Expression<?>[] e,int m,Kleenean k,SkriptParser.ParseResult r){kind=(Expression<String>)e[0];player=(Expression<Player>)e[1];return true;}
+        protected Number[] get(Event e){Player p=player.getSingle(e);String k=kind.getSingle(e);return new Number[]{p==null||k==null?0:instance.value(p,k)};}
+        public boolean isSingle(){return true;}public Class<? extends Number> getReturnType(){return Number.class;}public String toString(Event e,boolean d){return "bonus del Árbol Minero";}
+    }
+    public static final class Count extends ch.njol.skript.lang.Effect {Expression<Number> amount;Expression<Player> player;
+        @SuppressWarnings("unchecked") public boolean init(Expression<?>[] e,int m,Kleenean k,SkriptParser.ParseResult r){amount=(Expression<Number>)e[0];player=(Expression<Player>)e[1];return true;}
+        protected void execute(Event e){Player p=player.getSingle(e);Number n=amount.getSingle(e);if(p!=null&&n!=null)instance.mined(p,n.intValue());}public String toString(Event e,boolean d){return "polvo por minado validado";}
+    }
+}

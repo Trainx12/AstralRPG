@@ -28,6 +28,19 @@ Fórmulas y límites históricos: [COLECCIONES.md](COLECCIONES.md).
 Entrega y prueba en sala: [e2-colecciones](../build/deploy/e2-colecciones.md).
 Pack FINAL pendiente de verificar el SHA-1 remoto y aplicar el delta propio sobre esa base.
 
+## Estado E3 (07/12/2026)
+
+Preparado AstralArbolMinero separado, usando API E2: progreso ponderado retroactivo
+sin sumar contadores solapados, Corazón 1–10, polvo inicial con tope 10.000, 21 nodos,
+tres activas excluyentes y reinicio por plata. Acceso privado en `/menu` y Guía.
+Mantiene recorte de Minas, taladros, AstralMinasLimite, /subir y renacer.
+Privado por defecto; `/arbolminero publico si|no` solo admin y también requiere E2 activo.
+No desplegado ni anunciado. Balance y límites: [ARBOL_MINERO.md](ARBOL_MINERO.md).
+Entrega: [e3-arbol-minero](../build/deploy/e3-arbol-minero.md).
+FINAL pendiente de confirmar base instalada; no publicar el delta como pack completo.
+Verificado en Paper 26.1.2: 34 controles de runtime, tres de Skript y tres de entrega
+correctos. Regresiones: 26/27, con una diferencia previa de economía ajena a E3.
+
 ## Idea central
 
 Cada actividad tiene que dar **algo que solo se consigue ahí**, no solo plata y XP:

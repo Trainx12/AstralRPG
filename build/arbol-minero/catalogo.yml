@@ -1,0 +1,188 @@
+publico: false
+mining-worlds:
+- world
+- world_nether
+- world_the_end
+- astral_minas
+weights:
+  coal: 1
+  copper: 1
+  iron: 2
+  gold: 3
+  redstone: 1
+  lapis: 2
+  diamond: 10
+  emerald: 10
+  quartz: 1
+  netherite: 50
+  amethyst: 5
+  obsidian: 5
+nodes:
+  velocidad1:
+    name: Pulso de piedra
+    branch: Velocidad
+    slot: 9
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +1 carga de Prisa por rango; cada 3 cargas sube un nivel (tope III)
+  velocidad2:
+    name: Manos de oro
+    branch: Velocidad
+    slot: 18
+    max: 3
+    unlock: 4
+    parent: velocidad1
+    effect: +1 carga de Prisa por rango; cada 3 cargas sube un nivel (tope III)
+  velocidad3:
+    name: Prisa Astral
+    branch: Velocidad
+    slot: 27
+    max: 3
+    unlock: 7
+    parent: velocidad2
+    effect: +1 carga de Prisa por rango; cada 3 cargas sube un nivel (tope III)
+  fortuna1:
+    name: Veta afortunada
+    branch: Fortuna
+    slot: 10
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +2% de probabilidad de duplicar drops por rango
+  fortuna2:
+    name: Gema oculta
+    branch: Fortuna
+    slot: 19
+    max: 3
+    unlock: 4
+    parent: fortuna1
+    effect: +2% de probabilidad de duplicar drops por rango
+  fortuna3:
+    name: Fortuna Astral
+    branch: Fortuna
+    slot: 28
+    max: 3
+    unlock: 7
+    parent: fortuna2
+    effect: +2% de probabilidad de duplicar drops por rango
+  taladro1:
+    name: Motor Astral
+    branch: Taladros
+    slot: 12
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +1 carga de Prisa por rango con taladro
+  taladro2:
+    name: Filtro de polvo
+    branch: Taladros
+    slot: 21
+    max: 3
+    unlock: 4
+    parent: taladro1
+    effect: +5% polvo por rango con taladro
+  taladro3:
+    name: Broca de gemas
+    branch: Taladros
+    slot: 30
+    max: 3
+    unlock: 7
+    parent: taladro2
+    effect: +2% duplicar drops por rango con taladro
+  plata1:
+    name: Bolsillo de plata
+    branch: Plata
+    slot: 14
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +1% de venta rápida de Minas por rango
+  plata2:
+    name: Mercader minero
+    branch: Plata
+    slot: 23
+    max: 3
+    unlock: 4
+    parent: plata1
+    effect: +1% de venta rápida de Minas por rango
+  plata3:
+    name: Tesoro Astral
+    branch: Plata
+    slot: 32
+    max: 3
+    unlock: 7
+    parent: plata2
+    effect: +1% de venta rápida de Minas por rango
+  polvo1:
+    name: Polvo brillante
+    branch: Polvo
+    slot: 16
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +5% de polvo por rango
+  polvo2:
+    name: Tamiz dorado
+    branch: Polvo
+    slot: 25
+    max: 3
+    unlock: 4
+    parent: polvo1
+    effect: +5% de polvo por rango
+  polvo3:
+    name: Núcleo de polvo
+    branch: Polvo
+    slot: 34
+    max: 3
+    unlock: 7
+    parent: polvo2
+    effect: +5% de polvo por rango
+  reserva1:
+    name: Reserva de prisa
+    branch: Reserva
+    slot: 17
+    max: 3
+    unlock: 1
+    parent: ''
+    effect: +1 carga de Prisa por rango
+  reserva2:
+    name: Reserva de fortuna
+    branch: Reserva
+    slot: 26
+    max: 3
+    unlock: 4
+    parent: reserva1
+    effect: +1% duplicar drops por rango
+  reserva3:
+    name: Reserva de polvo
+    branch: Reserva
+    slot: 35
+    max: 3
+    unlock: 7
+    parent: reserva2
+    effect: +5% polvo por rango
+  pulso:
+    name: Pulso Minero
+    branch: Activas
+    slot: 38
+    max: 1
+    unlock: 3
+    parent: ''
+    effect: Área 3×3 durante 5 s · enfriamiento 180 s
+  lluvia:
+    name: Lluvia de Gemas
+    branch: Activas
+    slot: 40
+    max: 1
+    unlock: 3
+    parent: ''
+    effect: Doble drop durante 10 s · enfriamiento 180 s
+  ojo:
+    name: Ojo del Topo
+    branch: Activas
+    slot: 42
+    max: 1
+    unlock: 3
+    parent: ''
+    effect: Resalta hasta 32 minerales cercanos durante 15 s · enfriamiento 120 s
