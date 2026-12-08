@@ -1,0 +1,81 @@
+{
+  "id": "jardin_eco",
+  "nombre": "Jardin del Eco",
+  "sistema": "E10",
+  "tipo": "ruina_astral",
+  "huella": {
+    "ancho_x": 11,
+    "alto_y": 8,
+    "largo_z": 11
+  },
+  "bloques_totales": 230,
+  "acertijo_tipo": "campanas_melodia",
+  "descripcion": "Haz sonar las 4 campanas en el orden correcto de la melodia astral (1 -> 2 -> 3 -> 4).",
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.json",
+  "coordenadas_relativas": {
+    "campana_1": {
+      "pos": [
+        4,
+        4,
+        2
+      ],
+      "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
+      "rol": "campana_eco",
+      "orden_melodia": 1,
+      "nota": 2
+    },
+    "campana_2": {
+      "pos": [
+        6,
+        4,
+        2
+      ],
+      "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
+      "rol": "campana_eco",
+      "orden_melodia": 2,
+      "nota": 4
+    },
+    "campana_3": {
+      "pos": [
+        2,
+        4,
+        5
+      ],
+      "bloque": "minecraft:bell[attachment=ceiling,facing=west]",
+      "rol": "campana_eco",
+      "orden_melodia": 3,
+      "nota": 6
+    },
+    "campana_4": {
+      "pos": [
+        8,
+        4,
+        5
+      ],
+      "bloque": "minecraft:bell[attachment=ceiling,facing=east]",
+      "rol": "campana_eco",
+      "orden_melodia": 4,
+      "nota": 8
+    },
+    "cofre": {
+      "pos": [
+        5,
+        1,
+        2
+      ],
+      "bloque": "minecraft:chest[facing=south]",
+      "rol": "cofre_recompensa"
+    },
+    "entrada": {
+      "pos": [
+        5,
+        1,
+        10
+      ],
+      "bloque": "minecraft:air",
+      "rol": "punto_entrada"
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "pozo_mareas",
+  "nombre": "Pozo de Mareas",
+  "sistema": "E10",
+  "tipo": "ruina_astral",
+  "huella": {
+    "ancho_x": 9,
+    "alto_y": 7,
+    "largo_z": 9
+  },
+  "bloques_totales": 197,
+  "acertijo_tipo": "canales_agua",
+  "descripcion": "Acciona las 3 compuertas para redirigir los canales de agua y llenar el pozo central.",
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.json",
+  "coordenadas_relativas": {
+    "canal_1": {
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+      "rol": "palanca_compuerta",
+      "compuerta_pos": [
+        4,
+        1,
+        2
+      ],
+      "direccion": "north",
+      "al_abrir": "minecraft:water"
+    },
+    "canal_2": {
+      "pos": [
+        2,
+        2,
+        3
+      ],
+      "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+      "rol": "palanca_compuerta",
+      "compuerta_pos": [
+        2,
+        1,
+        4
+      ],
+      "direccion": "west",
+      "al_abrir": "minecraft:water"
+    },
+    "canal_3": {
+      "pos": [
+        6,
+        2,
+        3
+      ],
+      "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+      "rol": "palanca_compuerta",
+      "compuerta_pos": [
+        6,
+        1,
+        4
+      ],
+      "direccion": "east",
+      "al_abrir": "minecraft:water"
+    },
+    "cofre": {
+      "pos": [
+        4,
+        2,
+        1
+      ],
+      "bloque": "minecraft:chest[facing=south]",
+      "rol": "cofre_recompensa"
+    },
+    "entrada": {
+      "pos": [
+        4,
+        2,
+        8
+      ],
+      "bloque": "minecraft:air",
+      "rol": "punto_entrada"
+    }
+  }
+}

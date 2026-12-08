@@ -1,0 +1,48 @@
+{
+  "id": "prefab_pared_falsa",
+  "nombre": "Prefab: Pared Falsa",
+  "sistema": "E8",
+  "tipo": "prefab_mazmorra",
+  "subtipo": "pared_falsa",
+  "huella": {
+    "ancho_x": 5,
+    "alto_y": 5,
+    "largo_z": 5
+  },
+  "bloques_totales": 100,
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa.json",
+  "marcadores_relativos": {
+    "pared_centro": {
+      "pos": [
+        2,
+        2,
+        3
+      ],
+      "bloque": "minecraft:cracked_stone_bricks",
+      "rol": "pared_falsa_3x3",
+      "rango": [
+        [
+          1,
+          1,
+          3
+        ],
+        [
+          3,
+          3,
+          3
+        ]
+      ]
+    },
+    "cofre": {
+      "pos": [
+        2,
+        1,
+        1
+      ],
+      "bloque": "minecraft:chest[facing=south]",
+      "rol": "cofre_recompensa"
+    }
+  }
+}

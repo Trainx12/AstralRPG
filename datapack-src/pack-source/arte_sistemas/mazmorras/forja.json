@@ -1,0 +1,220 @@
+{
+  "id": "forja",
+  "nombre": "Corazon de la Forja",
+  "sistema": "E8",
+  "tipo": "mazmorra_secretos_acertijo",
+  "mundo_base": "forja_volcano",
+  "copias": [
+    "forja_volcano",
+    "forja_volcano_2",
+    "forja_volcano_3",
+    "forja_volcano_4",
+    "forja_volcano_5",
+    "forja_volcano_6"
+  ],
+  "bloques_colocados": 160,
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/forja_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/forja.json",
+  "secretos": [
+    {
+      "id": "secreto_palanca_sala2",
+      "tipo": "palanca_escondida",
+      "sala": "sala2",
+      "posicion_palanca": [
+        -134,
+        15,
+        -138
+      ],
+      "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=south,powered=false]",
+      "bloque_palanca_activa": "minecraft:lever[face=wall,facing=south,powered=true]",
+      "posicion_recompensa": [
+        -135,
+        14,
+        -138
+      ],
+      "bloque_recompensa_abierto": "minecraft:chest[facing=south]",
+      "orientacion": "south",
+      "descripcion": "Palanca oculta detras de una columna/detalle de obsidian en sala2."
+    },
+    {
+      "id": "secreto_pared_sala2",
+      "tipo": "pared_falsa",
+      "sala": "sala2",
+      "pared_bloques": [
+        [
+          -126,
+          13,
+          -117
+        ],
+        [
+          -126,
+          14,
+          -117
+        ],
+        [
+          -126,
+          15,
+          -117
+        ],
+        [
+          -126,
+          13,
+          -116
+        ],
+        [
+          -126,
+          14,
+          -116
+        ],
+        [
+          -126,
+          15,
+          -116
+        ],
+        [
+          -126,
+          13,
+          -115
+        ],
+        [
+          -126,
+          14,
+          -115
+        ],
+        [
+          -126,
+          15,
+          -115
+        ]
+      ],
+      "bloque_pared_cerrada": "minecraft:obsidian",
+      "bloque_pared_abierta": "minecraft:air",
+      "posicion_cofre": [
+        -124,
+        13,
+        -116
+      ],
+      "posicion_trigger_frente": [
+        -127,
+        13,
+        -116
+      ],
+      "orientacion": "west",
+      "descripcion": "Pared falsa 3x3 de obsidian que oculta una camara con cofre en sala2."
+    },
+    {
+      "id": "secreto_parkour_sala1",
+      "tipo": "cofre_parkour",
+      "sala": "sala1",
+      "plataformas": [
+        [
+          11,
+          14,
+          -136
+        ],
+        [
+          11,
+          15,
+          -137
+        ],
+        [
+          11,
+          16,
+          -138
+        ],
+        [
+          11,
+          17,
+          -139
+        ],
+        [
+          11,
+          17,
+          -140
+        ]
+      ],
+      "posicion_cofre": [
+        11,
+        18,
+        -140
+      ],
+      "orientacion": "east",
+      "descripcion": "Mini parkour de 4 saltos por cornisas de basalt hasta cofre elevado en sala1."
+    }
+  ],
+  "sala_acertijo": {
+    "id": "acertijo_palancas_orden_sala2",
+    "tipo": "palancas_orden",
+    "sala": "sala2",
+    "centro": [
+      -135,
+      13,
+      -117
+    ],
+    "piezas": {
+      "palancas": [
+        {
+          "orden": 1,
+          "pos": [
+            -137,
+            14,
+            -119
+          ],
+          "cartel": [
+            -137,
+            13,
+            -118
+          ],
+          "pista": "1: Primero el hierro frio"
+        },
+        {
+          "orden": 2,
+          "pos": [
+            -135,
+            14,
+            -119
+          ],
+          "cartel": [
+            -135,
+            13,
+            -118
+          ],
+          "pista": "2: Luego la veta profunda"
+        },
+        {
+          "orden": 3,
+          "pos": [
+            -133,
+            14,
+            -119
+          ],
+          "cartel": [
+            -133,
+            13,
+            -118
+          ],
+          "pista": "3: Despues el pulso de piedra"
+        },
+        {
+          "orden": 4,
+          "pos": [
+            -135,
+            14,
+            -115
+          ],
+          "cartel": [
+            -135,
+            13,
+            -116
+          ],
+          "pista": "4: Al final sella la camara"
+        }
+      ],
+      "cofre": [
+        -135,
+        13,
+        -117
+      ]
+    }
+  }
+}

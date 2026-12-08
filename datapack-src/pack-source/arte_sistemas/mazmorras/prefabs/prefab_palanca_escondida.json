@@ -1,0 +1,36 @@
+{
+  "id": "prefab_palanca_escondida",
+  "nombre": "Prefab: Palanca Escondida",
+  "sistema": "E8",
+  "tipo": "prefab_mazmorra",
+  "subtipo": "palanca_escondida",
+  "huella": {
+    "ancho_x": 3,
+    "alto_y": 4,
+    "largo_z": 3
+  },
+  "bloques_totales": 24,
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida.json",
+  "marcadores_relativos": {
+    "palanca": {
+      "pos": [
+        1,
+        2,
+        1
+      ],
+      "bloque": "minecraft:lever[face=wall,facing=south,powered=false]",
+      "rol": "palanca_secreta"
+    },
+    "cofre_recompensa": {
+      "pos": [
+        0,
+        1,
+        2
+      ],
+      "bloque": "minecraft:air",
+      "rol": "cofre_al_activar"
+    }
+  }
+}

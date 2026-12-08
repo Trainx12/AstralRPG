@@ -1,0 +1,91 @@
+{
+  "id": "umbral_vacio",
+  "nombre": "Umbral del Vacio",
+  "sistema": "E10",
+  "tipo": "ruina_astral",
+  "huella": {
+    "ancho_x": 9,
+    "alto_y": 9,
+    "largo_z": 13
+  },
+  "bloques_totales": 159,
+  "acertijo_tipo": "rotar_cristales",
+  "descripcion": "Rota los 3 cristales de amatista para alinear sus haces hacia el nucleo central.",
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.json",
+  "coordenadas_relativas": {
+    "nucleo_central": {
+      "pos": [
+        4,
+        4,
+        3
+      ],
+      "bloque": "minecraft:amethyst_block",
+      "rol": "nucleo_objetivo"
+    },
+    "cristal_1": {
+      "pos": [
+        2,
+        2,
+        7
+      ],
+      "bloque": "minecraft:amethyst_block",
+      "rol": "cristal_rotable",
+      "direccion_objetivo": "east",
+      "cluster": [
+        2,
+        3,
+        7
+      ]
+    },
+    "cristal_2": {
+      "pos": [
+        4,
+        2,
+        9
+      ],
+      "bloque": "minecraft:amethyst_block",
+      "rol": "cristal_rotable",
+      "direccion_objetivo": "north",
+      "cluster": [
+        4,
+        3,
+        9
+      ]
+    },
+    "cristal_3": {
+      "pos": [
+        6,
+        2,
+        7
+      ],
+      "bloque": "minecraft:amethyst_block",
+      "rol": "cristal_rotable",
+      "direccion_objetivo": "west",
+      "cluster": [
+        6,
+        3,
+        7
+      ]
+    },
+    "cofre": {
+      "pos": [
+        4,
+        1,
+        1
+      ],
+      "bloque": "minecraft:chest[facing=south]",
+      "rol": "cofre_recompensa"
+    },
+    "entrada": {
+      "pos": [
+        4,
+        1,
+        12
+      ],
+      "bloque": "minecraft:air",
+      "rol": "punto_entrada"
+    }
+  }
+}

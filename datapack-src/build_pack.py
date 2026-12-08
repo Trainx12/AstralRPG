@@ -536,6 +536,13 @@ files["assets/minecraft/font/default.json"] = json.dumps(_default).encode()
 # Arte de items nuevos de la Expansion 12/2026 (items_expansion.py, solo suma modelos/texturas bajo items_expansion/)
 from items_expansion import assets as items_expansion_assets
 files.update(items_expansion_assets())
+# Arte de menus ilustrados de sistemas E4/E5/E8/E9/E10 (arte_sistemas.py, bloque PUA 0xF700..0xF75F)
+from arte_sistemas import assets as arte_sistemas_assets
+_as_files, _as_providers = arte_sistemas_assets()
+files.update(_as_files)
+_default = json.loads(files["assets/minecraft/font/default.json"])
+_default["providers"].extend(_as_providers)
+files["assets/minecraft/font/default.json"] = json.dumps(_default).encode()
 relocate_model_textures(files)
 from cascos_planos import normalize as normalize_helmets
 normalize_helmets(files)

@@ -1,0 +1,86 @@
+{
+  "id": "cripta",
+  "nombre": "Cripta Runica",
+  "sistema": "E10",
+  "tipo": "ruina_astral",
+  "huella": {
+    "ancho_x": 7,
+    "alto_y": 7,
+    "largo_z": 9
+  },
+  "bloques_totales": 198,
+  "acertijo_tipo": "tablillas_runicas",
+  "descripcion": "Activa las 3 tablillas runicas en la secuencia correcta (R -> G -> K).",
+  "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem",
+  "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/cripta_comandos.txt",
+  "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.json",
+  "coordenadas_relativas": {
+    "tablilla_1": {
+      "pos": [
+        2,
+        2,
+        2
+      ],
+      "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+      "rol": "tablilla_runica",
+      "orden": 1,
+      "simbolo": "R",
+      "soporte": [
+        2,
+        2,
+        1
+      ]
+    },
+    "tablilla_2": {
+      "pos": [
+        3,
+        2,
+        2
+      ],
+      "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+      "rol": "tablilla_runica",
+      "orden": 2,
+      "simbolo": "G",
+      "soporte": [
+        3,
+        2,
+        1
+      ]
+    },
+    "tablilla_3": {
+      "pos": [
+        4,
+        2,
+        2
+      ],
+      "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+      "rol": "tablilla_runica",
+      "orden": 3,
+      "simbolo": "K",
+      "soporte": [
+        4,
+        2,
+        1
+      ]
+    },
+    "cofre": {
+      "pos": [
+        3,
+        1,
+        4
+      ],
+      "bloque": "minecraft:chest[facing=south]",
+      "rol": "cofre_recompensa",
+      "aparece_al_resolver": true
+    },
+    "entrada": {
+      "pos": [
+        3,
+        1,
+        7
+      ],
+      "bloque": "minecraft:air",
+      "rol": "punto_entrada"
+    }
+  }
+}

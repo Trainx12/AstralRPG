@@ -1,0 +1,3078 @@
+{
+  "version": 1,
+  "descripcion": "Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.",
+  "resumen": {
+    "jefes_caza": 4,
+    "criaturas_marinas": 10,
+    "npcs_lobby": 1,
+    "menus_ilustrados": 5,
+    "ruinas_astrales": 6,
+    "mazmorras_con_secretos_reales": 5,
+    "secretos_reales_totales": 15,
+    "salas_acertijo_reales": 5,
+    "prefabs_mazmorra": 7,
+    "mazmorras_sin_mapa_local": 4
+  },
+  "jefes_caza": [
+    {
+      "id": "astral_rey_colmena",
+      "sistema": "E4",
+      "tipo": "jefe_caza",
+      "ruta_bbmodel": "build/models/astral_rey_colmena.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "attack",
+        "telarana",
+        "salto_colmena",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 5.69,
+        "alto_y": 3.18,
+        "largo_z": 4.01
+      },
+      "hitbox_bloques": {
+        "ancho_x": 3.25,
+        "alto_y": 2.75,
+        "largo_z": 3.0
+      },
+      "cubos": 83,
+      "huesos": 23,
+      "notas": "Jefe E4 arañas; habilidades: telarana, salto_colmena; usar s=1.0 (ya a escala jugable ~2.8b alto x 4.6b ancho)."
+    },
+    {
+      "id": "astral_lobo_eclipse",
+      "sistema": "E4",
+      "tipo": "jefe_caza",
+      "ruta_bbmodel": "build/models/astral_lobo_eclipse.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "attack",
+        "aullido",
+        "zarpazo_eclipse",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 2.0,
+        "alto_y": 3.38,
+        "largo_z": 5.54
+      },
+      "hitbox_bloques": {
+        "ancho_x": 2.25,
+        "alto_y": 3.0,
+        "largo_z": 3.5
+      },
+      "cubos": 62,
+      "huesos": 11,
+      "notas": "Jefe E4 lobos/zombis; habilidades: aullido, zarpazo_eclipse; usar s=1.0 (~3.1b alto x 4.5b largo)."
+    },
+    {
+      "id": "astral_senor_brasas",
+      "sistema": "E4",
+      "tipo": "jefe_caza",
+      "ruta_bbmodel": "build/models/astral_senor_brasas.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "attack",
+        "golpe_magma",
+        "escudo_brasas",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 3.88,
+        "alto_y": 4.53,
+        "largo_z": 1.33
+      },
+      "hitbox_bloques": {
+        "ancho_x": 3.0,
+        "alto_y": 4.12,
+        "largo_z": 2.0
+      },
+      "cubos": 44,
+      "huesos": 8,
+      "notas": "Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.1b alto)."
+    },
+    {
+      "id": "astral_coloso_vacio",
+      "sistema": "E4",
+      "tipo": "jefe_caza",
+      "ruta_bbmodel": "build/models/astral_coloso_vacio.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "attack",
+        "pulso_vacio",
+        "clones_vacio",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 4.41,
+        "alto_y": 5.33,
+        "largo_z": 1.24
+      },
+      "hitbox_bloques": {
+        "ancho_x": 2.25,
+        "alto_y": 5.25,
+        "largo_z": 1.5
+      },
+      "cubos": 35,
+      "huesos": 11,
+      "notas": "Jefe E4 End; habilidades: pulso_vacio, clones_vacio; usar s=1.0 (~5.25b alto jugable, NO 40b)."
+    }
+  ],
+  "criaturas_marinas": [
+    {
+      "id": "astral_calamar_abisal",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_calamar_abisal.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.56,
+        "alto_y": 0.94,
+        "largo_z": 2.91
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.38,
+        "alto_y": 1.25,
+        "largo_z": 2.12
+      },
+      "cubos": 31,
+      "huesos": 11,
+      "notas": "Criatura marina normal (Survival/Oceano). Anims: idle, walk, swim, attack, death."
+    },
+    {
+      "id": "astral_anguila_electrica",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_anguila_electrica.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 0.59,
+        "alto_y": 0.66,
+        "largo_z": 3.66
+      },
+      "hitbox_bloques": {
+        "ancho_x": 0.88,
+        "alto_y": 0.69,
+        "largo_z": 2.75
+      },
+      "cubos": 20,
+      "huesos": 9,
+      "notas": "Criatura marina normal (Survival/Oceano). Nado sinuoso 5 segmentos."
+    },
+    {
+      "id": "astral_cangrejo_acorazado",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_cangrejo_acorazado.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 2.38,
+        "alto_y": 1.06,
+        "largo_z": 2.19
+      },
+      "hitbox_bloques": {
+        "ancho_x": 2.0,
+        "alto_y": 1.12,
+        "largo_z": 1.75
+      },
+      "cubos": 26,
+      "huesos": 11,
+      "notas": "Criatura marina normal (Survival/Oceano). Pinzas y 6 patas acorazadas."
+    },
+    {
+      "id": "astral_serpiente_marina",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_serpiente_marina.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 0.69,
+        "alto_y": 1.82,
+        "largo_z": 4.25
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.38,
+        "alto_y": 1.88,
+        "largo_z": 2.75
+      },
+      "cubos": 27,
+      "huesos": 9,
+      "notas": "Criatura marina normal (Oceano Astral). Cuello alzado y cuerpo en S."
+    },
+    {
+      "id": "astral_medusa_tormenta",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_medusa_tormenta.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.5,
+        "alto_y": 2.28,
+        "largo_z": 1.5
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.5,
+        "alto_y": 2.12,
+        "largo_z": 1.5
+      },
+      "cubos": 28,
+      "huesos": 11,
+      "notas": "Criatura marina normal (lluvia/Oceano). Campana brillante y 8 rayos."
+    },
+    {
+      "id": "astral_ahogado_ancestral",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_ahogado_ancestral.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.5,
+        "alto_y": 2.84,
+        "largo_z": 0.76
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.12,
+        "alto_y": 2.25,
+        "largo_z": 0.88
+      },
+      "cubos": 25,
+      "huesos": 8,
+      "notas": "Criatura marina normal (Oceano). Guerrero con corona de coral y tridente."
+    },
+    {
+      "id": "astral_tiburon_astral",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_tiburon_astral.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 2.44,
+        "alto_y": 1.44,
+        "largo_z": 4.19
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.5,
+        "alto_y": 1.12,
+        "largo_z": 3.25
+      },
+      "cubos": 16,
+      "huesos": 6,
+      "notas": "Criatura marina rara (Oceano). Constelaciones brillantes en el cuerpo."
+    },
+    {
+      "id": "astral_salamandra_magma",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_salamandra_magma.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.57,
+        "alto_y": 1.0,
+        "largo_z": 3.5
+      },
+      "hitbox_bloques": {
+        "ancho_x": 1.38,
+        "alto_y": 0.94,
+        "largo_z": 2.62
+      },
+      "cubos": 27,
+      "huesos": 10,
+      "notas": "Criatura de lava (Nether, cana de lava). Cresta flameante."
+    },
+    {
+      "id": "astral_golem_magma_marino",
+      "sistema": "E5",
+      "tipo": "criatura_marina",
+      "ruta_bbmodel": "build/models/astral_golem_magma_marino.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 2.88,
+        "alto_y": 2.8,
+        "largo_z": 1.07
+      },
+      "hitbox_bloques": {
+        "ancho_x": 2.25,
+        "alto_y": 2.75,
+        "largo_z": 1.5
+      },
+      "cubos": 22,
+      "huesos": 8,
+      "notas": "Criatura marina rara (Oceano/Nether). Prismarina, coral y nucleo de magma."
+    },
+    {
+      "id": "astral_leviatan_astral",
+      "sistema": "E5",
+      "tipo": "criatura_marina_legendaria",
+      "ruta_bbmodel": "build/models/astral_leviatan_astral.bbmodel",
+      "animaciones": [
+        "idle",
+        "walk",
+        "swim",
+        "attack",
+        "rugido_astral",
+        "death"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 2.31,
+        "alto_y": 2.33,
+        "largo_z": 8.12
+      },
+      "hitbox_bloques": {
+        "ancho_x": 2.38,
+        "alto_y": 2.62,
+        "largo_z": 4.5
+      },
+      "cubos": 49,
+      "huesos": 10,
+      "notas": "LEGENDARIA (1/3000 Oceano). Largo en S ~6.5b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "astral_npc_maestra_gremio",
+      "sistema": "E4",
+      "tipo": "npc_lobby",
+      "ruta_bbmodel": "build/models/astral_npc_maestra_gremio.bbmodel",
+      "animaciones": [
+        "idle",
+        "saludo"
+      ],
+      "dimensiones_bloques": {
+        "ancho_x": 1.12,
+        "alto_y": 1.84,
+        "largo_z": 0.78
+      },
+      "hitbox_bloques": {
+        "ancho_x": 0.6,
+        "alto_y": 1.8,
+        "largo_z": 0.6
+      },
+      "cubos": 40,
+      "huesos": 8,
+      "notas": "NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo} en ~onInteract)."
+    }
+  ],
+  "menus": [
+    {
+      "sistema": "E4",
+      "nombre": "Gremio de Cazadores",
+      "filas": 6,
+      "slots_libres": {
+        "cabecera": [
+          4,
+          8
+        ],
+        "encargo_colmena": [
+          10,
+          19,
+          28
+        ],
+        "encargo_eclipse": [
+          12,
+          21,
+          30
+        ],
+        "encargo_brasas": [
+          14,
+          23,
+          32
+        ],
+        "encargo_vacio": [
+          16,
+          25,
+          34
+        ],
+        "trofeos_fila": [
+          37,
+          39,
+          41,
+          43
+        ],
+        "navegacion": [
+          45,
+          49,
+          51,
+          53
+        ]
+      },
+      "descripcion": "Tablon de madera con 4 pergaminos de caza (cols 1,3,5,7; filas 1-3: jefe/nivel/aceptar) y 4 escudos de trofeo abajo (fila 4).",
+      "id": "gremio_cazadores",
+      "tipo": "menu_ilustrado",
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/gremio_cazadores.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_deluxemenus": "&f",
+      "titulo_unicode_escape": "&f\\uf700\\uf710\\uf718\\uf702\\uf711\\uf719\\uf712\\uf71a\\uf702\\uf713\\uf71b\\uf714\\uf71c\\uf702\\uf715\\uf71d\\uf701",
+      "bloque_unicode": "0xF710..0xF71F",
+      "total_slots_libres": 22,
+      "todos_slots_libres": [
+        4,
+        8,
+        10,
+        12,
+        14,
+        16,
+        19,
+        21,
+        23,
+        25,
+        28,
+        30,
+        32,
+        34,
+        37,
+        39,
+        41,
+        43,
+        45,
+        49,
+        51,
+        53
+      ]
+    },
+    {
+      "sistema": "E5",
+      "nombre": "Pesca y Bestiario Marino",
+      "filas": 6,
+      "slots_libres": {
+        "cabecera": [
+          1,
+          4,
+          7,
+          8
+        ],
+        "vitrina_fila1": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "vitrina_fila2": [
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "vitrina_fila3": [
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "pestanas": [
+          37,
+          39,
+          41,
+          43
+        ],
+        "navegacion": [
+          45,
+          48,
+          49,
+          50,
+          53
+        ]
+      },
+      "descripcion": "Vitrina marina de 3 estantes completos (27 slots: 9..35) para peces trofeo, bestiario, canas y carnadas, mas barra de pestanas y Pez del Dia.",
+      "id": "pesca",
+      "tipo": "menu_ilustrado",
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/pesca.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_deluxemenus": "&f",
+      "titulo_unicode_escape": "&f\\uf700\\uf720\\uf728\\uf702\\uf721\\uf729\\uf722\\uf72a\\uf702\\uf723\\uf72b\\uf724\\uf72c\\uf702\\uf725\\uf72d\\uf701",
+      "bloque_unicode": "0xF720..0xF72F",
+      "total_slots_libres": 40,
+      "todos_slots_libres": [
+        1,
+        4,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        37,
+        39,
+        41,
+        43,
+        45,
+        48,
+        49,
+        50,
+        53
+      ]
+    },
+    {
+      "sistema": "E9",
+      "nombre": "Menu de Clanes",
+      "filas": 6,
+      "slots_libres": {
+        "cabecera": [
+          0,
+          4,
+          8
+        ],
+        "banco_boton": [
+          9
+        ],
+        "banco_slots": [
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17
+        ],
+        "miembros_boton": [
+          18
+        ],
+        "miembros_slots": [
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26
+        ],
+        "misiones_boton": [
+          27
+        ],
+        "misiones_slots": [
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35
+        ],
+        "acciones": [
+          38,
+          40,
+          42
+        ],
+        "navegacion": [
+          45,
+          48,
+          49,
+          50,
+          53
+        ]
+      },
+      "descripcion": "Tres estantes etiquetados (BANCO fila 1, MIEMBROS fila 2, MISIONES fila 3) con boton en col 0 y 7 casillas reales a la derecha (cols 2..8).",
+      "id": "clanes",
+      "tipo": "menu_ilustrado",
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/clanes.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_deluxemenus": "&f",
+      "titulo_unicode_escape": "&f\\uf700\\uf730\\uf738\\uf702\\uf731\\uf739\\uf732\\uf73a\\uf702\\uf733\\uf73b\\uf734\\uf73c\\uf702\\uf735\\uf73d\\uf701",
+      "bloque_unicode": "0xF730..0xF73F",
+      "total_slots_libres": 35,
+      "todos_slots_libres": [
+        0,
+        4,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        38,
+        40,
+        42,
+        45,
+        48,
+        49,
+        50,
+        53
+      ]
+    },
+    {
+      "sistema": "E10",
+      "nombre": "Libro del Cronista (/lore)",
+      "filas": 6,
+      "slots_libres": {
+        "pagina_derecha_nav": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "paginas_grilla_3x3": [
+          14,
+          15,
+          16,
+          23,
+          24,
+          25,
+          32,
+          33,
+          34
+        ],
+        "hitos_recompensa": [
+          41,
+          42,
+          43
+        ],
+        "navegacion": [
+          45,
+          46,
+          47,
+          49,
+          53
+        ]
+      },
+      "descripcion": "Libro abierto: pagina izquierda ilustrada (isla astral y luna, sin slots encima), pagina derecha con nav (5-8) y grilla 3x3 de paginas (14-16, 23-25, 32-34).",
+      "id": "libro_cronista",
+      "tipo": "menu_ilustrado",
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/libro_cronista.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_deluxemenus": "&f",
+      "titulo_unicode_escape": "&f\\uf700\\uf740\\uf748\\uf702\\uf741\\uf749\\uf742\\uf74a\\uf702\\uf743\\uf74b\\uf744\\uf74c\\uf702\\uf745\\uf74d\\uf701",
+      "bloque_unicode": "0xF740..0xF74F",
+      "total_slots_libres": 21,
+      "todos_slots_libres": [
+        5,
+        6,
+        7,
+        8,
+        14,
+        15,
+        16,
+        23,
+        24,
+        25,
+        32,
+        33,
+        34,
+        41,
+        42,
+        43,
+        45,
+        46,
+        47,
+        49,
+        53
+      ]
+    },
+    {
+      "sistema": "E8",
+      "nombre": "Mazmorras — Modificadores y Reporte",
+      "filas": 6,
+      "slots_libres": {
+        "semana_modificadores": [
+          10,
+          19,
+          28,
+          37
+        ],
+        "reporte_nota": [
+          15
+        ],
+        "reporte_stats": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "reporte_detalles": [
+          31,
+          32,
+          33,
+          34
+        ],
+        "reporte_acciones": [
+          40,
+          41,
+          42
+        ],
+        "navegacion": [
+          45,
+          49,
+          53
+        ]
+      },
+      "descripcion": "Izquierda: pergamino SEMANA (slots 10 afijo, 19 bendicion, 28 rotacion, 37 ranking). Derecha: REPORTE DE COMPLETACION con nota (slot 15 con laurel) y stats.",
+      "id": "mazmorras_mods",
+      "tipo": "menu_ilustrado",
+      "ruta_png": "datapack-src/pack-source/arte_sistemas/menus/mazmorras_mods.png",
+      "resolucion_px": [
+        448,
+        560
+      ],
+      "titulo_deluxemenus": "&f",
+      "titulo_unicode_escape": "&f\\uf700\\uf750\\uf758\\uf702\\uf751\\uf759\\uf752\\uf75a\\uf702\\uf753\\uf75b\\uf754\\uf75c\\uf702\\uf755\\uf75d\\uf701",
+      "bloque_unicode": "0xF750..0xF75F",
+      "total_slots_libres": 19,
+      "todos_slots_libres": [
+        10,
+        15,
+        19,
+        22,
+        23,
+        24,
+        25,
+        28,
+        31,
+        32,
+        33,
+        34,
+        37,
+        40,
+        41,
+        42,
+        45,
+        49,
+        53
+      ]
+    }
+  ],
+  "ruinas": [
+    {
+      "id": "observatorio",
+      "nombre": "Observatorio Astral",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 9,
+        "alto_y": 8,
+        "largo_z": 11
+      },
+      "bloques_totales": 158,
+      "acertijo_tipo": "pedestales_estelares",
+      "descripcion": "Alinea los 3 pedestales estelares con la misma constelacion para abrir el cofre.",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/observatorio_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/observatorio.json",
+      "coordenadas_relativas": {
+        "pedestal_1": {
+          "pos": [
+            2,
+            2,
+            3
+          ],
+          "bloque": "minecraft:amethyst_cluster[facing=up]",
+          "rol": "pedestal_estelar",
+          "base": [
+            2,
+            1,
+            3
+          ],
+          "estado_inicial": 0,
+          "estado_objetivo": 2
+        },
+        "pedestal_2": {
+          "pos": [
+            4,
+            2,
+            2
+          ],
+          "bloque": "minecraft:amethyst_cluster[facing=up]",
+          "rol": "pedestal_estelar",
+          "base": [
+            4,
+            1,
+            2
+          ],
+          "estado_inicial": 0,
+          "estado_objetivo": 2
+        },
+        "pedestal_3": {
+          "pos": [
+            6,
+            2,
+            3
+          ],
+          "bloque": "minecraft:amethyst_cluster[facing=up]",
+          "rol": "pedestal_estelar",
+          "base": [
+            6,
+            1,
+            3
+          ],
+          "estado_inicial": 0,
+          "estado_objetivo": 2
+        },
+        "cofre": {
+          "pos": [
+            4,
+            1,
+            1
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa"
+        },
+        "entrada": {
+          "pos": [
+            4,
+            1,
+            10
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    },
+    {
+      "id": "cripta",
+      "nombre": "Cripta Runica",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 7,
+        "alto_y": 7,
+        "largo_z": 9
+      },
+      "bloques_totales": 198,
+      "acertijo_tipo": "tablillas_runicas",
+      "descripcion": "Activa las 3 tablillas runicas en la secuencia correcta (R -> G -> K).",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/cripta_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.json",
+      "coordenadas_relativas": {
+        "tablilla_1": {
+          "pos": [
+            2,
+            2,
+            2
+          ],
+          "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+          "rol": "tablilla_runica",
+          "orden": 1,
+          "simbolo": "R",
+          "soporte": [
+            2,
+            2,
+            1
+          ]
+        },
+        "tablilla_2": {
+          "pos": [
+            3,
+            2,
+            2
+          ],
+          "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+          "rol": "tablilla_runica",
+          "orden": 2,
+          "simbolo": "G",
+          "soporte": [
+            3,
+            2,
+            1
+          ]
+        },
+        "tablilla_3": {
+          "pos": [
+            4,
+            2,
+            2
+          ],
+          "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
+          "rol": "tablilla_runica",
+          "orden": 3,
+          "simbolo": "K",
+          "soporte": [
+            4,
+            2,
+            1
+          ]
+        },
+        "cofre": {
+          "pos": [
+            3,
+            1,
+            4
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa",
+          "aparece_al_resolver": true
+        },
+        "entrada": {
+          "pos": [
+            3,
+            1,
+            7
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    },
+    {
+      "id": "pozo_mareas",
+      "nombre": "Pozo de Mareas",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 9,
+        "alto_y": 7,
+        "largo_z": 9
+      },
+      "bloques_totales": 197,
+      "acertijo_tipo": "canales_agua",
+      "descripcion": "Acciona las 3 compuertas para redirigir los canales de agua y llenar el pozo central.",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.json",
+      "coordenadas_relativas": {
+        "canal_1": {
+          "pos": [
+            3,
+            2,
+            2
+          ],
+          "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+          "rol": "palanca_compuerta",
+          "compuerta_pos": [
+            4,
+            1,
+            2
+          ],
+          "direccion": "north",
+          "al_abrir": "minecraft:water"
+        },
+        "canal_2": {
+          "pos": [
+            2,
+            2,
+            3
+          ],
+          "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+          "rol": "palanca_compuerta",
+          "compuerta_pos": [
+            2,
+            1,
+            4
+          ],
+          "direccion": "west",
+          "al_abrir": "minecraft:water"
+        },
+        "canal_3": {
+          "pos": [
+            6,
+            2,
+            3
+          ],
+          "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
+          "rol": "palanca_compuerta",
+          "compuerta_pos": [
+            6,
+            1,
+            4
+          ],
+          "direccion": "east",
+          "al_abrir": "minecraft:water"
+        },
+        "cofre": {
+          "pos": [
+            4,
+            2,
+            1
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa"
+        },
+        "entrada": {
+          "pos": [
+            4,
+            2,
+            8
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    },
+    {
+      "id": "santuario_brasas",
+      "nombre": "Santuario de Brasas",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 7,
+        "alto_y": 8,
+        "largo_z": 11
+      },
+      "bloques_totales": 155,
+      "acertijo_tipo": "encender_brasas",
+      "descripcion": "Enciende los 3 braseros del santuario con fuego o redstone para activar el altar.",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.json",
+      "coordenadas_relativas": {
+        "brasa_1": {
+          "pos": [
+            1,
+            2,
+            5
+          ],
+          "bloque": "minecraft:campfire[lit=false]",
+          "rol": "brasero_fuego",
+          "al_encender": "minecraft:campfire[lit=true]"
+        },
+        "brasa_2": {
+          "pos": [
+            3,
+            2,
+            3
+          ],
+          "bloque": "minecraft:campfire[lit=false]",
+          "rol": "brasero_fuego",
+          "al_encender": "minecraft:campfire[lit=true]"
+        },
+        "brasa_3": {
+          "pos": [
+            5,
+            2,
+            5
+          ],
+          "bloque": "minecraft:campfire[lit=false]",
+          "rol": "brasero_fuego",
+          "al_encender": "minecraft:campfire[lit=true]"
+        },
+        "cofre": {
+          "pos": [
+            3,
+            1,
+            1
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa"
+        },
+        "entrada": {
+          "pos": [
+            3,
+            1,
+            10
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    },
+    {
+      "id": "jardin_eco",
+      "nombre": "Jardin del Eco",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 11,
+        "alto_y": 8,
+        "largo_z": 11
+      },
+      "bloques_totales": 230,
+      "acertijo_tipo": "campanas_melodia",
+      "descripcion": "Haz sonar las 4 campanas en el orden correcto de la melodia astral (1 -> 2 -> 3 -> 4).",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.json",
+      "coordenadas_relativas": {
+        "campana_1": {
+          "pos": [
+            4,
+            4,
+            2
+          ],
+          "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
+          "rol": "campana_eco",
+          "orden_melodia": 1,
+          "nota": 2
+        },
+        "campana_2": {
+          "pos": [
+            6,
+            4,
+            2
+          ],
+          "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
+          "rol": "campana_eco",
+          "orden_melodia": 2,
+          "nota": 4
+        },
+        "campana_3": {
+          "pos": [
+            2,
+            4,
+            5
+          ],
+          "bloque": "minecraft:bell[attachment=ceiling,facing=west]",
+          "rol": "campana_eco",
+          "orden_melodia": 3,
+          "nota": 6
+        },
+        "campana_4": {
+          "pos": [
+            8,
+            4,
+            5
+          ],
+          "bloque": "minecraft:bell[attachment=ceiling,facing=east]",
+          "rol": "campana_eco",
+          "orden_melodia": 4,
+          "nota": 8
+        },
+        "cofre": {
+          "pos": [
+            5,
+            1,
+            2
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa"
+        },
+        "entrada": {
+          "pos": [
+            5,
+            1,
+            10
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    },
+    {
+      "id": "umbral_vacio",
+      "nombre": "Umbral del Vacio",
+      "sistema": "E10",
+      "tipo": "ruina_astral",
+      "huella": {
+        "ancho_x": 9,
+        "alto_y": 9,
+        "largo_z": 13
+      },
+      "bloques_totales": 159,
+      "acertijo_tipo": "rotar_cristales",
+      "descripcion": "Rota los 3 cristales de amatista para alinear sus haces hacia el nucleo central.",
+      "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem",
+      "ruta_comandos": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio_comandos.txt",
+      "ruta_json": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.json",
+      "coordenadas_relativas": {
+        "nucleo_central": {
+          "pos": [
+            4,
+            4,
+            3
+          ],
+          "bloque": "minecraft:amethyst_block",
+          "rol": "nucleo_objetivo"
+        },
+        "cristal_1": {
+          "pos": [
+            2,
+            2,
+            7
+          ],
+          "bloque": "minecraft:amethyst_block",
+          "rol": "cristal_rotable",
+          "direccion_objetivo": "east",
+          "cluster": [
+            2,
+            3,
+            7
+          ]
+        },
+        "cristal_2": {
+          "pos": [
+            4,
+            2,
+            9
+          ],
+          "bloque": "minecraft:amethyst_block",
+          "rol": "cristal_rotable",
+          "direccion_objetivo": "north",
+          "cluster": [
+            4,
+            3,
+            9
+          ]
+        },
+        "cristal_3": {
+          "pos": [
+            6,
+            2,
+            7
+          ],
+          "bloque": "minecraft:amethyst_block",
+          "rol": "cristal_rotable",
+          "direccion_objetivo": "west",
+          "cluster": [
+            6,
+            3,
+            7
+          ]
+        },
+        "cofre": {
+          "pos": [
+            4,
+            1,
+            1
+          ],
+          "bloque": "minecraft:chest[facing=south]",
+          "rol": "cofre_recompensa"
+        },
+        "entrada": {
+          "pos": [
+            4,
+            1,
+            12
+          ],
+          "bloque": "minecraft:air",
+          "rol": "punto_entrada"
+        }
+      }
+    }
+  ],
+  "mazmorras": {
+    "mazmorras_reales": [
+      {
+        "id": "mina",
+        "nombre": "Minas Olvidadas",
+        "sistema": "E8",
+        "tipo": "mazmorra_secretos_acertijo",
+        "mundo_base": "mina",
+        "copias": [
+          "mina",
+          "mina_2",
+          "mina_3",
+          "mina_4",
+          "mina_5",
+          "mina_6"
+        ],
+        "bloques_colocados": 140,
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/mina_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/mina.json",
+        "secretos": [
+          {
+            "id": "secreto_palanca_sala1",
+            "tipo": "palanca_escondida",
+            "sala": "sala1",
+            "posicion_palanca": [
+              6,
+              -44,
+              -111
+            ],
+            "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=east,powered=false]",
+            "bloque_palanca_activa": "minecraft:lever[face=wall,facing=east,powered=true]",
+            "posicion_recompensa": [
+              6,
+              -45,
+              -110
+            ],
+            "bloque_recompensa_abierto": "minecraft:chest[facing=east]",
+            "orientacion": "east",
+            "descripcion": "Palanca oculta detras de una columna/detalle de stone en sala1."
+          },
+          {
+            "id": "secreto_pared_sala4",
+            "tipo": "pared_falsa",
+            "sala": "sala4",
+            "pared_bloques": [
+              [
+                13,
+                25,
+                -245
+              ],
+              [
+                13,
+                26,
+                -245
+              ],
+              [
+                13,
+                27,
+                -245
+              ],
+              [
+                13,
+                25,
+                -246
+              ],
+              [
+                13,
+                26,
+                -246
+              ],
+              [
+                13,
+                27,
+                -246
+              ],
+              [
+                13,
+                25,
+                -247
+              ],
+              [
+                13,
+                26,
+                -247
+              ],
+              [
+                13,
+                27,
+                -247
+              ]
+            ],
+            "bloque_pared_cerrada": "minecraft:smooth_stone",
+            "bloque_pared_abierta": "minecraft:air",
+            "posicion_cofre": [
+              11,
+              25,
+              -246
+            ],
+            "posicion_trigger_frente": [
+              14,
+              25,
+              -246
+            ],
+            "orientacion": "east",
+            "descripcion": "Pared falsa 3x3 de smooth_stone que oculta una camara con cofre en sala4."
+          },
+          {
+            "id": "secreto_parkour_sala1",
+            "tipo": "cofre_parkour",
+            "sala": "sala1",
+            "plataformas": [
+              [
+                25,
+                -44,
+                -124
+              ],
+              [
+                26,
+                -43,
+                -124
+              ],
+              [
+                27,
+                -42,
+                -124
+              ],
+              [
+                28,
+                -41,
+                -124
+              ],
+              [
+                29,
+                -41,
+                -124
+              ]
+            ],
+            "posicion_cofre": [
+              29,
+              -40,
+              -124
+            ],
+            "orientacion": "south",
+            "descripcion": "Mini parkour de 4 saltos por cornisas de spruce_planks hasta cofre elevado en sala1."
+          }
+        ],
+        "sala_acertijo": {
+          "id": "acertijo_palancas_orden_sala3",
+          "tipo": "palancas_orden",
+          "sala": "sala3",
+          "centro": [
+            55,
+            -24,
+            -197
+          ],
+          "piezas": {
+            "palancas": [
+              {
+                "orden": 1,
+                "pos": [
+                  53,
+                  -23,
+                  -199
+                ],
+                "cartel": [
+                  53,
+                  -24,
+                  -198
+                ],
+                "pista": "1: Primero el hierro frio"
+              },
+              {
+                "orden": 2,
+                "pos": [
+                  55,
+                  -23,
+                  -199
+                ],
+                "cartel": [
+                  55,
+                  -24,
+                  -198
+                ],
+                "pista": "2: Luego la veta profunda"
+              },
+              {
+                "orden": 3,
+                "pos": [
+                  57,
+                  -23,
+                  -199
+                ],
+                "cartel": [
+                  57,
+                  -24,
+                  -198
+                ],
+                "pista": "3: Despues el pulso de piedra"
+              },
+              {
+                "orden": 4,
+                "pos": [
+                  55,
+                  -23,
+                  -195
+                ],
+                "cartel": [
+                  55,
+                  -24,
+                  -196
+                ],
+                "pista": "4: Al final sella la camara"
+              }
+            ],
+            "cofre": [
+              55,
+              -24,
+              -197
+            ]
+          }
+        }
+      },
+      {
+        "id": "bosque",
+        "nombre": "Bosque Sombrio",
+        "sistema": "E8",
+        "tipo": "mazmorra_secretos_acertijo",
+        "mundo_base": "bosque",
+        "copias": [
+          "bosque",
+          "bosque_2",
+          "bosque_3",
+          "bosque_4",
+          "bosque_5",
+          "bosque_6"
+        ],
+        "bloques_colocados": 167,
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/bosque_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/bosque.json",
+        "secretos": [
+          {
+            "id": "secreto_palanca_sala2",
+            "tipo": "palanca_escondida",
+            "sala": "sala2",
+            "posicion_palanca": [
+              1618,
+              98,
+              1365
+            ],
+            "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=north,powered=false]",
+            "bloque_palanca_activa": "minecraft:lever[face=wall,facing=north,powered=true]",
+            "posicion_recompensa": [
+              1619,
+              97,
+              1365
+            ],
+            "bloque_recompensa_abierto": "minecraft:chest[facing=north]",
+            "orientacion": "north",
+            "descripcion": "Palanca oculta detras de una columna/detalle de coarse_dirt en sala2."
+          },
+          {
+            "id": "secreto_pared_sala2",
+            "tipo": "pared_falsa",
+            "sala": "sala2",
+            "pared_bloques": [
+              [
+                1601,
+                102,
+                1371
+              ],
+              [
+                1601,
+                103,
+                1371
+              ],
+              [
+                1601,
+                104,
+                1371
+              ],
+              [
+                1600,
+                102,
+                1371
+              ],
+              [
+                1600,
+                103,
+                1371
+              ],
+              [
+                1600,
+                104,
+                1371
+              ],
+              [
+                1599,
+                102,
+                1371
+              ],
+              [
+                1599,
+                103,
+                1371
+              ],
+              [
+                1599,
+                104,
+                1371
+              ]
+            ],
+            "bloque_pared_cerrada": "minecraft:stripped_dark_oak_log",
+            "bloque_pared_abierta": "minecraft:air",
+            "posicion_cofre": [
+              1600,
+              102,
+              1373
+            ],
+            "posicion_trigger_frente": [
+              1600,
+              102,
+              1370
+            ],
+            "orientacion": "north",
+            "descripcion": "Pared falsa 3x3 de stripped_dark_oak_log que oculta una camara con cofre en sala2."
+          },
+          {
+            "id": "secreto_parkour_sala1",
+            "tipo": "cofre_parkour",
+            "sala": "sala1",
+            "plataformas": [
+              [
+                1458,
+                98,
+                1572
+              ],
+              [
+                1457,
+                99,
+                1572
+              ],
+              [
+                1456,
+                100,
+                1572
+              ],
+              [
+                1455,
+                101,
+                1572
+              ],
+              [
+                1454,
+                101,
+                1572
+              ]
+            ],
+            "posicion_cofre": [
+              1454,
+              102,
+              1572
+            ],
+            "orientacion": "north",
+            "descripcion": "Mini parkour de 4 saltos por cornisas de spruce_log hasta cofre elevado en sala1."
+          }
+        ],
+        "sala_acertijo": {
+          "id": "acertijo_placas_simultaneas_sala2",
+          "tipo": "placas_simultaneas",
+          "sala": "sala2",
+          "centro": [
+            1614,
+            100,
+            1374
+          ],
+          "piezas": {
+            "placas": [
+              {
+                "id": "placa_1",
+                "pos": [
+                  1612,
+                  100,
+                  1374
+                ]
+              },
+              {
+                "id": "placa_2",
+                "pos": [
+                  1616,
+                  100,
+                  1374
+                ]
+              },
+              {
+                "id": "placa_3",
+                "pos": [
+                  1614,
+                  100,
+                  1372
+                ]
+              },
+              {
+                "id": "placa_4",
+                "pos": [
+                  1614,
+                  100,
+                  1376
+                ]
+              }
+            ],
+            "cofre": [
+              1614,
+              102,
+              1374
+            ]
+          }
+        }
+      },
+      {
+        "id": "tumba",
+        "nombre": "Tumba del Rey de Arena",
+        "sistema": "E8",
+        "tipo": "mazmorra_secretos_acertijo",
+        "mundo_base": "tumba",
+        "copias": [
+          "tumba",
+          "tumba_2",
+          "tumba_3",
+          "tumba_4",
+          "tumba_5",
+          "tumba_6"
+        ],
+        "bloques_colocados": 127,
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/tumba_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/tumba.json",
+        "secretos": [
+          {
+            "id": "secreto_palanca_sala1",
+            "tipo": "palanca_escondida",
+            "sala": "sala1",
+            "posicion_palanca": [
+              -153,
+              59,
+              -110
+            ],
+            "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=south,powered=false]",
+            "bloque_palanca_activa": "minecraft:lever[face=wall,facing=south,powered=true]",
+            "posicion_recompensa": [
+              -154,
+              58,
+              -110
+            ],
+            "bloque_recompensa_abierto": "minecraft:chest[facing=south]",
+            "orientacion": "south",
+            "descripcion": "Palanca oculta detras de una columna/detalle de sandstone en sala1."
+          },
+          {
+            "id": "secreto_pared_sala2",
+            "tipo": "pared_falsa",
+            "sala": "sala2",
+            "pared_bloques": [
+              [
+                -176,
+                84,
+                184
+              ],
+              [
+                -176,
+                85,
+                184
+              ],
+              [
+                -176,
+                86,
+                184
+              ],
+              [
+                -177,
+                84,
+                184
+              ],
+              [
+                -177,
+                85,
+                184
+              ],
+              [
+                -177,
+                86,
+                184
+              ],
+              [
+                -178,
+                84,
+                184
+              ],
+              [
+                -178,
+                85,
+                184
+              ],
+              [
+                -178,
+                86,
+                184
+              ]
+            ],
+            "bloque_pared_cerrada": "minecraft:smooth_sandstone",
+            "bloque_pared_abierta": "minecraft:air",
+            "posicion_cofre": [
+              -177,
+              84,
+              186
+            ],
+            "posicion_trigger_frente": [
+              -177,
+              84,
+              183
+            ],
+            "orientacion": "north",
+            "descripcion": "Pared falsa 3x3 de smooth_sandstone que oculta una camara con cofre en sala2."
+          },
+          {
+            "id": "secreto_parkour_sala2",
+            "tipo": "cofre_parkour",
+            "sala": "sala2",
+            "plataformas": [
+              [
+                -160,
+                89,
+                204
+              ],
+              [
+                -160,
+                90,
+                203
+              ],
+              [
+                -160,
+                91,
+                202
+              ],
+              [
+                -160,
+                92,
+                201
+              ],
+              [
+                -160,
+                92,
+                200
+              ]
+            ],
+            "posicion_cofre": [
+              -160,
+              93,
+              200
+            ],
+            "orientacion": "east",
+            "descripcion": "Mini parkour de 4 saltos por cornisas de purpur_pillar hasta cofre elevado en sala2."
+          }
+        ],
+        "sala_acertijo": {
+          "id": "acertijo_memoria_bloques_sala2",
+          "tipo": "memoria_bloques",
+          "sala": "sala2",
+          "centro": [
+            -183,
+            84,
+            179
+          ],
+          "piezas": {
+            "lamparas_3x3": [
+              {
+                "idx": 0,
+                "pos": [
+                  -184,
+                  83,
+                  178
+                ]
+              },
+              {
+                "idx": 1,
+                "pos": [
+                  -183,
+                  83,
+                  178
+                ]
+              },
+              {
+                "idx": 2,
+                "pos": [
+                  -182,
+                  83,
+                  178
+                ]
+              },
+              {
+                "idx": 3,
+                "pos": [
+                  -184,
+                  83,
+                  179
+                ]
+              },
+              {
+                "idx": 4,
+                "pos": [
+                  -183,
+                  83,
+                  179
+                ]
+              },
+              {
+                "idx": 5,
+                "pos": [
+                  -182,
+                  83,
+                  179
+                ]
+              },
+              {
+                "idx": 6,
+                "pos": [
+                  -184,
+                  83,
+                  180
+                ]
+              },
+              {
+                "idx": 7,
+                "pos": [
+                  -183,
+                  83,
+                  180
+                ]
+              },
+              {
+                "idx": 8,
+                "pos": [
+                  -182,
+                  83,
+                  180
+                ]
+              }
+            ],
+            "boton_inicio": [
+              -183,
+              85,
+              176
+            ],
+            "cofre": [
+              -183,
+              84,
+              182
+            ]
+          }
+        }
+      },
+      {
+        "id": "cumbre",
+        "nombre": "Cumbre Helada",
+        "sistema": "E8",
+        "tipo": "mazmorra_secretos_acertijo",
+        "mundo_base": "cumbre_hielo",
+        "copias": [
+          "cumbre_hielo",
+          "cumbre_hielo_2",
+          "cumbre_hielo_3",
+          "cumbre_hielo_4",
+          "cumbre_hielo_5",
+          "cumbre_hielo_6"
+        ],
+        "bloques_colocados": 131,
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/cumbre_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/cumbre.json",
+        "secretos": [
+          {
+            "id": "secreto_palanca_sala1",
+            "tipo": "palanca_escondida",
+            "sala": "sala1",
+            "posicion_palanca": [
+              -26,
+              31,
+              -4
+            ],
+            "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=north,powered=false]",
+            "bloque_palanca_activa": "minecraft:lever[face=wall,facing=north,powered=true]",
+            "posicion_recompensa": [
+              -25,
+              30,
+              -4
+            ],
+            "bloque_recompensa_abierto": "minecraft:chest[facing=north]",
+            "orientacion": "north",
+            "descripcion": "Palanca oculta detras de una columna/detalle de cobblestone en sala1."
+          },
+          {
+            "id": "secreto_pared_sala1",
+            "tipo": "pared_falsa",
+            "sala": "sala1",
+            "pared_bloques": [
+              [
+                -33,
+                30,
+                -3
+              ],
+              [
+                -33,
+                31,
+                -3
+              ],
+              [
+                -33,
+                32,
+                -3
+              ],
+              [
+                -34,
+                30,
+                -3
+              ],
+              [
+                -34,
+                31,
+                -3
+              ],
+              [
+                -34,
+                32,
+                -3
+              ],
+              [
+                -35,
+                30,
+                -3
+              ],
+              [
+                -35,
+                31,
+                -3
+              ],
+              [
+                -35,
+                32,
+                -3
+              ]
+            ],
+            "bloque_pared_cerrada": "minecraft:cobblestone",
+            "bloque_pared_abierta": "minecraft:air",
+            "posicion_cofre": [
+              -34,
+              30,
+              -1
+            ],
+            "posicion_trigger_frente": [
+              -34,
+              30,
+              -4
+            ],
+            "orientacion": "north",
+            "descripcion": "Pared falsa 3x3 de cobblestone que oculta una camara con cofre en sala1."
+          },
+          {
+            "id": "secreto_parkour_sala1",
+            "tipo": "cofre_parkour",
+            "sala": "sala1",
+            "plataformas": [
+              [
+                -11,
+                37,
+                -46
+              ],
+              [
+                -11,
+                38,
+                -47
+              ],
+              [
+                -11,
+                39,
+                -48
+              ],
+              [
+                -11,
+                40,
+                -49
+              ],
+              [
+                -11,
+                40,
+                -50
+              ]
+            ],
+            "posicion_cofre": [
+              -11,
+              41,
+              -50
+            ],
+            "orientacion": "east",
+            "descripcion": "Mini parkour de 4 saltos por cornisas de spruce_planks hasta cofre elevado en sala1."
+          }
+        ],
+        "sala_acertijo": {
+          "id": "acertijo_piso_prohibido_sala1",
+          "tipo": "piso_prohibido",
+          "sala": "sala1",
+          "centro": [
+            -39,
+            30,
+            -25
+          ],
+          "piezas": {
+            "piso_seguro": [
+              [
+                -41,
+                29,
+                -23
+              ],
+              [
+                -40,
+                29,
+                -25
+              ],
+              [
+                -40,
+                29,
+                -24
+              ],
+              [
+                -40,
+                29,
+                -23
+              ],
+              [
+                -39,
+                29,
+                -27
+              ],
+              [
+                -39,
+                29,
+                -25
+              ],
+              [
+                -38,
+                29,
+                -27
+              ],
+              [
+                -38,
+                29,
+                -26
+              ],
+              [
+                -38,
+                29,
+                -25
+              ]
+            ],
+            "piso_prohibido": [
+              [
+                -41,
+                29,
+                -27
+              ],
+              [
+                -41,
+                29,
+                -26
+              ],
+              [
+                -41,
+                29,
+                -25
+              ],
+              [
+                -41,
+                29,
+                -24
+              ],
+              [
+                -40,
+                29,
+                -27
+              ],
+              [
+                -40,
+                29,
+                -26
+              ],
+              [
+                -39,
+                29,
+                -26
+              ],
+              [
+                -39,
+                29,
+                -24
+              ],
+              [
+                -39,
+                29,
+                -23
+              ],
+              [
+                -38,
+                29,
+                -24
+              ],
+              [
+                -38,
+                29,
+                -23
+              ],
+              [
+                -37,
+                29,
+                -27
+              ],
+              [
+                -37,
+                29,
+                -26
+              ],
+              [
+                -37,
+                29,
+                -25
+              ],
+              [
+                -37,
+                29,
+                -24
+              ],
+              [
+                -37,
+                29,
+                -23
+              ]
+            ],
+            "inicio": [
+              -41,
+              30,
+              -22
+            ],
+            "cofre": [
+              -39,
+              30,
+              -28
+            ]
+          }
+        }
+      },
+      {
+        "id": "forja",
+        "nombre": "Corazon de la Forja",
+        "sistema": "E8",
+        "tipo": "mazmorra_secretos_acertijo",
+        "mundo_base": "forja_volcano",
+        "copias": [
+          "forja_volcano",
+          "forja_volcano_2",
+          "forja_volcano_3",
+          "forja_volcano_4",
+          "forja_volcano_5",
+          "forja_volcano_6"
+        ],
+        "bloques_colocados": 160,
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/forja_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/forja.json",
+        "secretos": [
+          {
+            "id": "secreto_palanca_sala2",
+            "tipo": "palanca_escondida",
+            "sala": "sala2",
+            "posicion_palanca": [
+              -134,
+              15,
+              -138
+            ],
+            "bloque_palanca_inicial": "minecraft:lever[face=wall,facing=south,powered=false]",
+            "bloque_palanca_activa": "minecraft:lever[face=wall,facing=south,powered=true]",
+            "posicion_recompensa": [
+              -135,
+              14,
+              -138
+            ],
+            "bloque_recompensa_abierto": "minecraft:chest[facing=south]",
+            "orientacion": "south",
+            "descripcion": "Palanca oculta detras de una columna/detalle de obsidian en sala2."
+          },
+          {
+            "id": "secreto_pared_sala2",
+            "tipo": "pared_falsa",
+            "sala": "sala2",
+            "pared_bloques": [
+              [
+                -126,
+                13,
+                -117
+              ],
+              [
+                -126,
+                14,
+                -117
+              ],
+              [
+                -126,
+                15,
+                -117
+              ],
+              [
+                -126,
+                13,
+                -116
+              ],
+              [
+                -126,
+                14,
+                -116
+              ],
+              [
+                -126,
+                15,
+                -116
+              ],
+              [
+                -126,
+                13,
+                -115
+              ],
+              [
+                -126,
+                14,
+                -115
+              ],
+              [
+                -126,
+                15,
+                -115
+              ]
+            ],
+            "bloque_pared_cerrada": "minecraft:obsidian",
+            "bloque_pared_abierta": "minecraft:air",
+            "posicion_cofre": [
+              -124,
+              13,
+              -116
+            ],
+            "posicion_trigger_frente": [
+              -127,
+              13,
+              -116
+            ],
+            "orientacion": "west",
+            "descripcion": "Pared falsa 3x3 de obsidian que oculta una camara con cofre en sala2."
+          },
+          {
+            "id": "secreto_parkour_sala1",
+            "tipo": "cofre_parkour",
+            "sala": "sala1",
+            "plataformas": [
+              [
+                11,
+                14,
+                -136
+              ],
+              [
+                11,
+                15,
+                -137
+              ],
+              [
+                11,
+                16,
+                -138
+              ],
+              [
+                11,
+                17,
+                -139
+              ],
+              [
+                11,
+                17,
+                -140
+              ]
+            ],
+            "posicion_cofre": [
+              11,
+              18,
+              -140
+            ],
+            "orientacion": "east",
+            "descripcion": "Mini parkour de 4 saltos por cornisas de basalt hasta cofre elevado en sala1."
+          }
+        ],
+        "sala_acertijo": {
+          "id": "acertijo_palancas_orden_sala2",
+          "tipo": "palancas_orden",
+          "sala": "sala2",
+          "centro": [
+            -135,
+            13,
+            -117
+          ],
+          "piezas": {
+            "palancas": [
+              {
+                "orden": 1,
+                "pos": [
+                  -137,
+                  14,
+                  -119
+                ],
+                "cartel": [
+                  -137,
+                  13,
+                  -118
+                ],
+                "pista": "1: Primero el hierro frio"
+              },
+              {
+                "orden": 2,
+                "pos": [
+                  -135,
+                  14,
+                  -119
+                ],
+                "cartel": [
+                  -135,
+                  13,
+                  -118
+                ],
+                "pista": "2: Luego la veta profunda"
+              },
+              {
+                "orden": 3,
+                "pos": [
+                  -133,
+                  14,
+                  -119
+                ],
+                "cartel": [
+                  -133,
+                  13,
+                  -118
+                ],
+                "pista": "3: Despues el pulso de piedra"
+              },
+              {
+                "orden": 4,
+                "pos": [
+                  -135,
+                  14,
+                  -115
+                ],
+                "cartel": [
+                  -135,
+                  13,
+                  -116
+                ],
+                "pista": "4: Al final sella la camara"
+              }
+            ],
+            "cofre": [
+              -135,
+              13,
+              -117
+            ]
+          }
+        }
+      }
+    ],
+    "prefabs": [
+      {
+        "id": "prefab_palanca_escondida",
+        "nombre": "Prefab: Palanca Escondida",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "palanca_escondida",
+        "huella": {
+          "ancho_x": 3,
+          "alto_y": 4,
+          "largo_z": 3
+        },
+        "bloques_totales": 24,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_palanca_escondida.json",
+        "marcadores_relativos": {
+          "palanca": {
+            "pos": [
+              1,
+              2,
+              1
+            ],
+            "bloque": "minecraft:lever[face=wall,facing=south,powered=false]",
+            "rol": "palanca_secreta"
+          },
+          "cofre_recompensa": {
+            "pos": [
+              0,
+              1,
+              2
+            ],
+            "bloque": "minecraft:air",
+            "rol": "cofre_al_activar"
+          }
+        }
+      },
+      {
+        "id": "prefab_pared_falsa",
+        "nombre": "Prefab: Pared Falsa",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "pared_falsa",
+        "huella": {
+          "ancho_x": 5,
+          "alto_y": 5,
+          "largo_z": 5
+        },
+        "bloques_totales": 100,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_pared_falsa.json",
+        "marcadores_relativos": {
+          "pared_centro": {
+            "pos": [
+              2,
+              2,
+              3
+            ],
+            "bloque": "minecraft:cracked_stone_bricks",
+            "rol": "pared_falsa_3x3",
+            "rango": [
+              [
+                1,
+                1,
+                3
+              ],
+              [
+                3,
+                3,
+                3
+              ]
+            ]
+          },
+          "cofre": {
+            "pos": [
+              2,
+              1,
+              1
+            ],
+            "bloque": "minecraft:chest[facing=south]",
+            "rol": "cofre_recompensa"
+          }
+        }
+      },
+      {
+        "id": "prefab_cofre_parkour",
+        "nombre": "Prefab: Cofre en Parkour",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "cofre_parkour",
+        "huella": {
+          "ancho_x": 6,
+          "alto_y": 7,
+          "largo_z": 3
+        },
+        "bloques_totales": 61,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_cofre_parkour.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_cofre_parkour_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_cofre_parkour.json",
+        "marcadores_relativos": {
+          "cofre": {
+            "pos": [
+              5,
+              5,
+              1
+            ],
+            "bloque": "minecraft:chest[facing=south]",
+            "rol": "cofre_recompensa"
+          }
+        }
+      },
+      {
+        "id": "prefab_acertijo_palancas",
+        "nombre": "Prefab Acertijo: Palancas en Orden",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "palancas_orden",
+        "huella": {
+          "ancho_x": 7,
+          "alto_y": 5,
+          "largo_z": 7
+        },
+        "bloques_totales": 74,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.json",
+        "marcadores_relativos": {
+          "palancas": [
+            {
+              "orden": 1,
+              "pos": [
+                1,
+                2,
+                1
+              ],
+              "cartel": [
+                1,
+                1,
+                2
+              ],
+              "pista": "1: Primero el hierro frio"
+            },
+            {
+              "orden": 2,
+              "pos": [
+                3,
+                2,
+                1
+              ],
+              "cartel": [
+                3,
+                1,
+                2
+              ],
+              "pista": "2: Luego la veta profunda"
+            },
+            {
+              "orden": 3,
+              "pos": [
+                5,
+                2,
+                1
+              ],
+              "cartel": [
+                5,
+                1,
+                2
+              ],
+              "pista": "3: Despues el pulso de piedra"
+            },
+            {
+              "orden": 4,
+              "pos": [
+                3,
+                2,
+                5
+              ],
+              "cartel": [
+                3,
+                1,
+                4
+              ],
+              "pista": "4: Al final sella la camara"
+            }
+          ],
+          "cofre": [
+            3,
+            1,
+            3
+          ]
+        }
+      },
+      {
+        "id": "prefab_acertijo_placas",
+        "nombre": "Prefab Acertijo: Placas Simultaneas",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "placas_simultaneas",
+        "huella": {
+          "ancho_x": 7,
+          "alto_y": 5,
+          "largo_z": 7
+        },
+        "bloques_totales": 68,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas.json",
+        "marcadores_relativos": {
+          "placas": [
+            {
+              "id": "placa_1",
+              "pos": [
+                1,
+                1,
+                3
+              ]
+            },
+            {
+              "id": "placa_2",
+              "pos": [
+                5,
+                1,
+                3
+              ]
+            },
+            {
+              "id": "placa_3",
+              "pos": [
+                3,
+                1,
+                1
+              ]
+            },
+            {
+              "id": "placa_4",
+              "pos": [
+                3,
+                1,
+                5
+              ]
+            }
+          ],
+          "cofre": [
+            3,
+            3,
+            3
+          ]
+        }
+      },
+      {
+        "id": "prefab_acertijo_memoria",
+        "nombre": "Prefab Acertijo: Memoria de Bloques",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "memoria_bloques",
+        "huella": {
+          "ancho_x": 7,
+          "alto_y": 5,
+          "largo_z": 7
+        },
+        "bloques_totales": 64,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.json",
+        "marcadores_relativos": {
+          "lamparas_3x3": [
+            {
+              "idx": 0,
+              "pos": [
+                2,
+                0,
+                2
+              ]
+            },
+            {
+              "idx": 1,
+              "pos": [
+                3,
+                0,
+                2
+              ]
+            },
+            {
+              "idx": 2,
+              "pos": [
+                4,
+                0,
+                2
+              ]
+            },
+            {
+              "idx": 3,
+              "pos": [
+                2,
+                0,
+                3
+              ]
+            },
+            {
+              "idx": 4,
+              "pos": [
+                3,
+                0,
+                3
+              ]
+            },
+            {
+              "idx": 5,
+              "pos": [
+                4,
+                0,
+                3
+              ]
+            },
+            {
+              "idx": 6,
+              "pos": [
+                2,
+                0,
+                4
+              ]
+            },
+            {
+              "idx": 7,
+              "pos": [
+                3,
+                0,
+                4
+              ]
+            },
+            {
+              "idx": 8,
+              "pos": [
+                4,
+                0,
+                4
+              ]
+            }
+          ],
+          "boton_inicio": [
+            3,
+            2,
+            0
+          ],
+          "cofre": [
+            3,
+            1,
+            6
+          ]
+        }
+      },
+      {
+        "id": "prefab_acertijo_piso",
+        "nombre": "Prefab Acertijo: Piso Prohibido",
+        "sistema": "E8",
+        "tipo": "prefab_mazmorra",
+        "subtipo": "piso_prohibido",
+        "huella": {
+          "ancho_x": 7,
+          "alto_y": 5,
+          "largo_z": 7
+        },
+        "bloques_totales": 63,
+        "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.schem",
+        "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso_comandos.txt",
+        "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.json",
+        "marcadores_relativos": {
+          "piso_seguro": [
+            [
+              1,
+              0,
+              5
+            ],
+            [
+              2,
+              0,
+              3
+            ],
+            [
+              2,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              5
+            ],
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              3,
+              0,
+              3
+            ],
+            [
+              4,
+              0,
+              1
+            ],
+            [
+              4,
+              0,
+              2
+            ],
+            [
+              4,
+              0,
+              3
+            ]
+          ],
+          "piso_prohibido": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3
+            ],
+            [
+              1,
+              0,
+              4
+            ],
+            [
+              2,
+              0,
+              1
+            ],
+            [
+              2,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              2
+            ],
+            [
+              3,
+              0,
+              4
+            ],
+            [
+              3,
+              0,
+              5
+            ],
+            [
+              4,
+              0,
+              4
+            ],
+            [
+              4,
+              0,
+              5
+            ],
+            [
+              5,
+              0,
+              1
+            ],
+            [
+              5,
+              0,
+              2
+            ],
+            [
+              5,
+              0,
+              3
+            ],
+            [
+              5,
+              0,
+              4
+            ],
+            [
+              5,
+              0,
+              5
+            ]
+          ],
+          "inicio": [
+            1,
+            1,
+            6
+          ],
+          "cofre": [
+            3,
+            1,
+            0
+          ]
+        }
+      }
+    ],
+    "mazmorras_sin_mapa_local": [
+      {
+        "key": "santuario",
+        "world": "world_minecraft_santuario_azeroth",
+        "nombre": "Santuario Celestial (Azeroth)",
+        "motivo": "Mapa privado en .local/santuario-azeroth (sin regiones en .local/mapas/server); usar prefabs con /secreto poner y /acertijo poner."
+      },
+      {
+        "key": "fosa",
+        "world": "fosa",
+        "nombre": "Fosa del Crustaceo",
+        "motivo": "Arena acuatica privada en .local/acuatico; usar prefabs con /secreto poner (version sumergida sin antorchas)."
+      },
+      {
+        "key": "nave",
+        "world": "nave",
+        "nombre": "Nave del Vacio",
+        "motivo": "Mapa privado de AstralNave; usar prefabs con /secreto poner."
+      },
+      {
+        "key": "infinita",
+        "world": "infinita",
+        "nombre": "Mazmorra Infinita",
+        "motivo": "Excluida de modificadores semanales E8 (ritmo propio); prefabs opcionales si el dueno agrega secretos."
+      }
+    ]
+  },
+  "previews": [
+    "build/previews/arte-jefes-caza.png",
+    "build/previews/arte-criaturas-marinas.png",
+    "build/previews/arte-maestra.png",
+    "build/previews/arte-menus.png",
+    "build/previews/arte-ruinas.png",
+    "build/previews/arte-mazmorras-secretos.png",
+    "build/previews/arte-mazmorras-prefabs.png"
+  ]
+}

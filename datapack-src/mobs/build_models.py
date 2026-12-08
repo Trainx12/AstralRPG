@@ -177,10 +177,21 @@ def preview3d(model, img, yaw=35, pitch=25, scale=4, background=(50, 50, 60, 255
     return o2
 
 
+def _extra_model_makers():
+    parent = os.path.dirname(HERE)
+    if parent not in sys.path:
+        sys.path.insert(0, parent)
+    try:
+        from arte_sistemas import ALL_MODEL_MAKERS
+        return list(ALL_MODEL_MAKERS)
+    except Exception:
+        return []
+
+
 def main(preview_path=None):
     os.makedirs(OUT, exist_ok=True)
     previews = []
-    for fn in creatures.ALL:
+    for fn in list(creatures.ALL) + _extra_model_makers():
         m = fn()
         if not m.name.startswith("astral_cofre") and not any(b.startswith("mtag_") for b in m.bones):
             # Hueso 'mtag_' de BetterModel: muestra el nombre del mob ("[T3] Zombi ❤ 11.500") arriba del
