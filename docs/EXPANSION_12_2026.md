@@ -274,3 +274,20 @@ Cliente visual, consola remota y prueba del dueño en sala pendientes.
 Verificado en Paper 26.1.2 / Java 25: 147 controles de runtime y 12 de entrega sin
 fallas; seis cañas nativas, Océano sumergido, lava, Mareas, armas, E2 y reinicio.
 Auditorías de terceros y referencias del delta aprobadas; alcance en la entrega.
+
+## Estado E13 (08/12/2026)
+
+Preparadas las ocho armaduras especiales fuera de Cazas: 32 piezas con arte E3e
+existente de Antigravity, requisitos y escala x0,9 mediante AstralSets. Bonus 2p/4p,
+loot por pieza con tablas E7, hitos de Hierro/páginas y tirada única por ruina E10;
+orígenes en Bestiario/Colecciones, catálogo ilustrado y accesos en /menu y Guía.
+Privado por defecto; `/armadurasnuevas publico si|no` sólo admin, uso sólo ByTrainx.
+Se conserva la recarga del aliento al cambiar equipo/reconectar/reiniciar; aliados
+sin persistencia y sin premios. No se aplica ascender a estas piezas.
+Verificado en Paper 26.1.2 / Java 25: 149 controles de runtime y 9 de entrega sin
+fallas, dos clientes y reinicio; 28 regresiones de Defensa/gemas aprobadas.
+No desplegado ni anunciado. FINAL remoto sin confirmar: delta preparado y unión
+con SHA-1 obligatorio; pendiente R2, servidor, consola remota y prueba visual.
+Panel E8 reutilizado: panel propio pendiente de Antigravity. Fuentes, límites y
+arte pendiente: [ARMADURAS_NUEVAS.md](ARMADURAS_NUEVAS.md).
+Entrega: [e13-armaduras-nuevas](../build/deploy/e13-armaduras-nuevas.md).

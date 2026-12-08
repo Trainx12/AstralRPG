@@ -41,6 +41,12 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     public boolean enabled(Player p){return healthy&&(publico||getConfig().getStringList("owners").contains(p.getUniqueId().toString())||p.getName().equalsIgnoreCase("ByTrainx"));}
     public boolean isPublic(){return publico;}
     public int pageCount(Player p){return enabled(p)?pages(p).size():0;}
+    /** E13 consulta progreso validado en memoria; no vuelve a leer playerdata ni archivos. */
+    public Set<String> solvedRuins(Player p){
+        if(!enabled(p))return Set.of();Set<String> result=new HashSet<>();
+        for(String id:getConfig().getConfigurationSection("ruins").getKeys(false))if(solved(p,id))result.add(id);
+        return Set.copyOf(result);
+    }
     void message(Player p,String s){p.sendMessage(Component.text(s));}
     public void onEnable(){
         saveDefaultConfig();publico=getConfig().getBoolean("publico",false);

@@ -33,6 +33,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
     private final NamespacedKey healthKey = new NamespacedKey(this, "vida");
     private final NamespacedKey summonOwner = new NamespacedKey("astral", "invocacion_dueno");
     private final Map<String, Armor> armor = new HashMap<>();
+    private final Map<String, java.util.function.Predicate<Player>> externalSets = new HashMap<>();
     private final Map<UUID, State> states = new HashMap<>();
     private final Map<UUID, Quote> quotes = new HashMap<>();
     private final Map<UUID, BukkitTask> tierTasks = new HashMap<>();
@@ -123,6 +124,29 @@ public final class AstralSets extends JavaPlugin implements Listener {
     public int huntPieces(Player p, String sid) {
         State s = state(p); return s == null ? 0 : s.counts.getOrDefault(sid, 0);
     }
+    /** E13: registro independiente, sin recetas de ascenso ni cambio de config E1. */
+    public void registerSpecialArmor(String sid, String prefix, String name, String two, String four,
+                                     java.util.function.Predicate<Player> access) {
+        if (!sid.matches("[a-z_]+") || !prefix.matches("[a-z0-9_]+")) throw new IllegalArgumentException(sid);
+        externalSets.put(sid, access);
+        getConfig().set("sets." + sid + ".name", name);
+        getConfig().set("sets." + sid + ".two", two);
+        getConfig().set("sets." + sid + ".four", four);
+        String[] pieces = {"boots", "leggings", "chestplate", "helmet"};
+        for (int i = 0; i < 4; i++) {
+            String aid = prefix + pieces[i];
+            armor.put(aid, new Armor(aid, sid, 1, pieces[i], SLOTS[i],
+                getConfig().getInt("defense.1." + pieces[i]), getConfig().getDouble("health.1") * .9, true));
+        }
+        Bukkit.getOnlinePlayers().forEach(this::queue);
+    }
+    public void unregisterSpecialArmor(String sid) {
+        externalSets.remove(sid); armor.values().removeIf(a -> a.set.equals(sid));
+        Bukkit.getOnlinePlayers().forEach(this::queue);
+    }
+    private boolean armorEnabled(Player p, Armor a) {
+        return enabled(p) && (!externalSets.containsKey(a.set) || externalSets.get(a.set).test(p));
+    }
     private int tier(Player p) { return Math.max(1, Math.min(10, score(p, "astral.wt", 1))); }
     private void clear(Player p) {
         clearEffect(p, "asesino", Attribute.MOVEMENT_SPEED);
@@ -152,7 +176,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
             Armor a = armor(items[i]);
             if (a == null || !a.slot.equals(SLOTS[i])) continue;
             s.pieces.add(a);
-            if (enabled(p)) s.groups.merge(a.group(), 1, Integer::sum);
+            if (armorEnabled(p, a)) s.groups.merge(a.group(), 1, Integer::sum);
         }
         for (Armor a : s.pieces) s.counts.merge(a.set, s.groups.getOrDefault(a.group(), 0), Math::max);
         // No renovar counters ni enfriamientos por abrir el inventario/lore; cambiar de set los reinicia.
@@ -164,7 +188,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
         double hp = 0;
         for (Armor a : s.pieces) {
             int delta = 0;
-            if (enabled(p) && a.special && s.tier > a.tier) {
+            if (armorEnabled(p, a) && a.special && s.tier > a.tier) {
                 delta = Math.max(0, getConfig().getInt("defense." + s.tier + "." + a.piece) - a.defense);
                 hp += Math.max(0, getConfig().getDouble("health." + s.tier) * .9 - a.health);
             }
@@ -205,7 +229,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
         var plain = PlainTextComponentSerializer.plainText();
         // Solo quitar lineas E1. No tocar los bonus historicos ni descripciones de otros plugins.
         lines.removeIf(c -> { String t = plain.serialize(c); return t.startsWith(MARK) || t.startsWith("E1 · ") || t.startsWith(SCALE); });
-        if (enabled(p)) {
+        if (armorEnabled(p, a)) {
             int count = s.groups.getOrDefault(a.group(), 0);
             lines.add(line(MARK + count + "/4) — " + getConfig().getString("sets." + a.set + ".name"), count >= 4));
             lines.add(line("E1 · " + getConfig().getString("sets." + a.set + ".two"), count >= 2));

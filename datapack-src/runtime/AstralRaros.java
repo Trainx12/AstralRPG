@@ -18,6 +18,29 @@ public final class AstralRaros extends JavaPlugin implements Listener {
     record Drop(String item,int denominator) {}
     final Map<String,List<Drop>> tables=new LinkedHashMap<>();
     AstralAccesorios accessories;boolean publico;
+    record External(java.util.function.Function<String,ItemStack> items, java.util.function.Predicate<Player> access,
+                    Map<String,List<Drop>> tables) {}
+    final Map<String,External> external=new HashMap<>();
+    public void registerArmorDrops(String system,java.util.function.Function<String,ItemStack> items,
+                                    java.util.function.Predicate<Player> access,Map<String,Map<String,Integer>> rows){
+        Map<String,List<Drop>> result=new LinkedHashMap<>();
+        rows.forEach((source,table)->{List<Drop> list=new ArrayList<>();table.forEach((id,den)->{
+            if(den<1||den>10000||items.apply(id)==null)throw new IllegalArgumentException(id);
+            list.add(new Drop(id,den));});result.put(source,list);});
+        external.put(system,new External(items,access,result));
+    }
+    public void unregisterArmorDrops(String system){external.remove(system);}
+    public Map<String,Integer> armorTable(String system,String source){
+        External x=external.get(system);if(x==null)return Map.of();
+        Map<String,Integer> result=new LinkedHashMap<>();for(Drop d:x.tables.getOrDefault(source,List.of()))result.put(d.item,d.denominator);return Collections.unmodifiableMap(result);
+    }
+    public boolean rollArmor(Player p,String system,String source,Location at){
+        External x=external.get(system);if(x==null||!x.access.test(p)||!p.getWorld().equals(at.getWorld()))return false;
+        boolean won=false;for(Drop d:x.tables.getOrDefault(source,List.of()))
+            if(java.util.concurrent.ThreadLocalRandom.current().nextDouble()<chance(p,d.denominator)){
+                awardStack(p,x.items.apply(d.item),d.denominator,at,false);won=true;
+            }return won;
+    }
     static final class View implements InventoryHolder{public Inventory getInventory(){return null;}}
     NamespacedKey key(String s){return new NamespacedKey(this,s);}
     public void onEnable(){
@@ -41,10 +64,13 @@ public final class AstralRaros extends JavaPlugin implements Listener {
     }
     public Item award(Player p,String id,int denominator,Location at){
         if(!enabled(p)||!p.getWorld().equals(at.getWorld()))return null;ItemStack result=accessories.item(id);if(result==null)return null;
+        return awardStack(p,result,denominator,at,publico&&accessories.isPublic());
+    }
+    private Item awardStack(Player p,ItemStack result,int denominator,Location at,boolean announce){
         Item item=at.getWorld().dropItem(at,result);item.setPickupDelay(0);item.getPersistentDataContainer().set(key("owner"),PersistentDataType.STRING,p.getUniqueId().toString());item.getPersistentDataContainer().set(key("until"),PersistentDataType.LONG,System.currentTimeMillis()+60000);
         Component message=Component.text("¡"+p.getName()+" consiguió ").append(result.displayName().hoverEvent(result.asHoverEvent())).append(Component.text(" (1/"+denominator+")!"));
         // El piloto nunca revela contenido al público aunque un OP pruebe comandos.
-        if(publico&&accessories.isPublic())Bukkit.broadcast(message);else p.sendMessage(message);
+        if(announce)Bukkit.broadcast(message);else p.sendMessage(message);
         p.showTitle(Title.title(Component.text("¡Drop raro!"),result.displayName()));p.playSound(p.getLocation(),Sound.UI_TOAST_CHALLENGE_COMPLETE,.7f,1.2f);
         int fx=AstralAccesorios.fx(p);if(fx>0)p.spawnParticle(Particle.END_ROD,p.getLocation().add(0,1,0),fx==1?8:24,.5,.8,.5,.03);return item;
     }
@@ -52,7 +78,7 @@ public final class AstralRaros extends JavaPlugin implements Listener {
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void pickup(EntityPickupItemEvent e){if(!protectedItem(e.getItem()))return;String owner=e.getItem().getPersistentDataContainer().get(key("owner"),PersistentDataType.STRING);if(!e.getEntity().getUniqueId().toString().equals(owner))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void hopper(InventoryPickupItemEvent e){if(protectedItem(e.getItem()))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void merge(ItemMergeEvent e){if(protectedItem(e.getEntity())||protectedItem(e.getTarget()))e.setCancelled(true);}
-    String mobId(LivingEntity e){
+    public String mobId(LivingEntity e){
         if(Bukkit.getPluginManager().isPluginEnabled("MythicMobs")){
             var mob=io.lumine.mythic.bukkit.MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId());
             if(mob.isPresent())return "mythic:"+mob.get().getType().getInternalName();
@@ -68,6 +94,9 @@ public final class AstralRaros extends JavaPlugin implements Listener {
     @EventHandler public void click(InventoryClickEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     public boolean onCommand(CommandSender sender,Command cmd,String label,String[] a){
+        if(a.length==1&&a[0].equals("armaduras")&&sender instanceof Player p){
+            External x=external.get("e13");if(x!=null&&x.access.test(p))p.performCommand("armadurasnuevas");return true;
+        }
         if(a.length==2&&a[0].equals("publico")&&sender.hasPermission("astral.raros.admin")){
             if(!Set.of("si","no").contains(a[1])){sender.sendMessage("Usá /raros publico si|no");return true;}
             publico=a[1].equals("si");getConfig().set("publico",publico);saveConfig();for(Player p:Bukkit.getOnlinePlayers())if(!enabled(p)&&p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();sender.sendMessage("Raros público: "+publico);return true;

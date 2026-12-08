@@ -108,3 +108,5 @@ Leer `docs/TERCEROS.md`. `ASTRAL_PRIVADO` (por defecto `.local/terceros/AstralRP
 `python cazas.py --jdk <bin Java25>`  # E4: AstralCazas, API E1/E2 y arte existente; oculto; build/deploy/e4-cazas.md; tools/probar_cazas_paper.py
 
 `python pesca.py --jdk <bin Java25>`  # E5: AstralPesca, cañas nativas y trofeos; privado; build/deploy/e5-pesca.md; tools/probar_pesca_paper.py
+
+`python armaduras_nuevas_runtime.py --jdk <bin Java25>`  # E13: ocho sets especiales, E1/E2/E7/E10; oculto; build/deploy/e13-armaduras-nuevas.md; tools/probar_armaduras_nuevas_paper.py

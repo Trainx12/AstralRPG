@@ -1,0 +1,297 @@
+publico: false
+owners:
+- 20e59728-e27a-35f1-9062-ab65fa0453b8
+sets:
+  escarcha:
+    name: Escarcha Eterna
+    source: cumbre
+    denominator: 20
+    origin: Yeti de la Cumbre
+    two: '2p: +5% Defensa.'
+    four: '4p: cada 6 golpes congela 1,5 s; +30% daño al marcado (jefes sin congelar).'
+  tormenta:
+    name: Tormenta
+    source: lluvia
+    denominator: 1000
+    origin: Mobs del Survival con lluvia
+    two: '2p: +5% daño mientras llueve.'
+    four: '4p: cada 5 golpes un rayo salta a 3 enemigos; 6 con lluvia (30% espada).'
+  paladin_solar:
+    name: Paladín Solar
+    source: santuario
+    denominator: 20
+    origin: Trainx, jefe del Santuario
+    two: '2p: +5% Defensa.'
+    four: '4p: cada golpe cura 1% a vos y party a 16 bloques; aura +10% Defensa.'
+  nigromante:
+    name: Nigromante
+    source: tumba
+    denominator: 40
+    origin: Momia de la Tumba / Coloso de Minas Olvidadas
+    two: '2p: +5% Defensa.'
+    four: '4p: cada 3 kills invoca un esqueleto aliado; máximo 3 durante 20 s.'
+  reliquia_antigua:
+    name: Reliquia Antigua
+    source: paginas
+    denominator: 0
+    origin: 'Páginas 10/20/30/40; ruinas resueltas: 1/8 por pieza, una tirada por
+      ruina'
+    two: '2p: +0,25% de estadísticas por página (máximo +5%).'
+    four: '4p: +1% daño, Defensa, vida, velocidad y maná por página (máximo +40%).'
+  golem_hierro:
+    name: Gólem de Hierro
+    source: mineria
+    denominator: 0
+    origin: 'Colección Hierro: niveles 3/5/7/10'
+    two: '2p: +10% Defensa.'
+    four: '4p: +30% Defensa, -15% velocidad; 20% de devolver mitad del daño recibido.'
+  espectro:
+    name: Espectro
+    source: noche
+    denominator: 2000
+    origin: Mobs del Survival de noche
+    two: '2p: +5% velocidad.'
+    four: '4p: invisible agachado quieto 2 s; primer golpe x2.'
+  dragon_estelar:
+    name: Dragón Estelar
+    source: end
+    denominator: 200
+    origin: Dragón del End
+    two: '2p: +5% daño en el End.'
+    four: '4p: aliento en cono cada 40 s (80% espada); +10% estadísticas en el End.'
+items:
+  escarcha_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_escarcha_helmet",type:"armor",set:"escarcha",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:escarcha"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  escarcha_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_escarcha_chestplate",type:"armor",set:"escarcha",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:escarcha"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  escarcha_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_escarcha_leggings",type:"armor",set:"escarcha",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:escarcha"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  escarcha_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_escarcha_boots",type:"armor",set:"escarcha",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:escarcha"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  tormenta_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_tormenta_helmet",type:"armor",set:"tormenta",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:tormenta"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival con
+    lluvia","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  tormenta_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_tormenta_chestplate",type:"armor",set:"tormenta",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:tormenta"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival
+    con lluvia","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  tormenta_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_tormenta_leggings",type:"armor",set:"tormenta",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:tormenta"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival
+    con lluvia","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  tormenta_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_tormenta_boots",type:"armor",set:"tormenta",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:tormenta"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival con
+    lluvia","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  paladin_solar_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_paladin_solar_helmet",type:"armor",set:"paladin_solar",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:paladin_solar"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  paladin_solar_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_paladin_solar_chestplate",type:"armor",set:"paladin_solar",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:paladin_solar"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del
+    Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  paladin_solar_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_paladin_solar_leggings",type:"armor",set:"paladin_solar",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:paladin_solar"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del
+    Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  paladin_solar_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_paladin_solar_boots",type:"armor",set:"paladin_solar",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:paladin_solar"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  nigromante_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_nigromante_helmet",type:"armor",set:"nigromante",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:nigromante"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba / Coloso
+    de Minas Olvidadas","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  nigromante_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_nigromante_chestplate",type:"armor",set:"nigromante",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:nigromante"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba
+    / Coloso de Minas Olvidadas","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  nigromante_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_nigromante_leggings",type:"armor",set:"nigromante",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:nigromante"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba
+    / Coloso de Minas Olvidadas","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  nigromante_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_nigromante_boots",type:"armor",set:"nigromante",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:nigromante"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba / Coloso
+    de Minas Olvidadas","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  reliquia_antigua_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_reliquia_antigua_helmet",type:"armor",set:"reliquia_antigua",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:reliquia_antigua"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
+    ruinas resueltas: 1/8 por pieza, una tirada por ruina","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  reliquia_antigua_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_reliquia_antigua_chestplate",type:"armor",set:"reliquia_antigua",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:reliquia_antigua"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
+    ruinas resueltas: 1/8 por pieza, una tirada por ruina","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  reliquia_antigua_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_reliquia_antigua_leggings",type:"armor",set:"reliquia_antigua",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:reliquia_antigua"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
+    ruinas resueltas: 1/8 por pieza, una tirada por ruina","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  reliquia_antigua_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_reliquia_antigua_boots",type:"armor",set:"reliquia_antigua",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:reliquia_antigua"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
+    ruinas resueltas: 1/8 por pieza, una tirada por ruina","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  golem_hierro_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_golem_hierro_helmet",type:"armor",set:"golem_hierro",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:golem_hierro"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro: niveles
+    3/5/7/10","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  golem_hierro_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_golem_hierro_chestplate",type:"armor",set:"golem_hierro",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:golem_hierro"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro:
+    niveles 3/5/7/10","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  golem_hierro_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_golem_hierro_leggings",type:"armor",set:"golem_hierro",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:golem_hierro"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro:
+    niveles 3/5/7/10","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  golem_hierro_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_golem_hierro_boots",type:"armor",set:"golem_hierro",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:golem_hierro"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro: niveles
+    3/5/7/10","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  espectro_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_espectro_helmet",type:"armor",set:"espectro",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:espectro"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival de
+    noche","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  espectro_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_espectro_chestplate",type:"armor",set:"espectro",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:espectro"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival
+    de noche","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  espectro_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_espectro_leggings",type:"armor",set:"espectro",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:espectro"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival
+    de noche","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  espectro_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_espectro_boots",type:"armor",set:"espectro",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:espectro"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival de
+    noche","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  dragon_estelar_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_dragon_estelar_helmet",type:"armor",set:"dragon_estelar",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
+    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  dragon_estelar_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_dragon_estelar_chestplate",type:"armor",set:"dragon_estelar",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
+    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
+    18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  dragon_estelar_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_dragon_estelar_leggings",type:"armor",set:"dragon_estelar",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
+    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
+    14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
+    adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
+    no se puede ascender.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+  dragon_estelar_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_dragon_estelar_boots",type:"armor",set:"dragon_estelar",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
+    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
+    7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
+    al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
+    puede ascender.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+damage:
+  '1': 100
+  '2': 500
+  '3': 2500
+  '4': 12500
+  '5': 62500
+  '6': 312500
+  '7': 1562500
+  '8': 7812500
+  '9': 39062500
+  '10': 195312500
+summon_health:
+  '1': 220
+  '2': 360
+  '3': 600
+  '4': 1467
+  '5': 4000
+  '6': 7520
+  '7': 12500
+  '8': 20018
+  '9': 32444
+  '10': 49875
+title: 
+excluded-worlds:
+- arena
+- arenas_tft
+- parkour_spiral
+- parkour_spiral2
+- parkour_paradise3
+- colorescape
+- magmarun
+- battleship
+- dropper_facil
+- dropper_h4rs
+ruin-denominator: 8
+sources:
+  cumbre:
+  - mythic:astral_cumbre_yeti
+  santuario:
+  - mythic:astral_santuario_trainx
+  tumba:
+  - mythic:astral_tumba_momia
+  - mythic:astral_mina_guardian
+  end:
+  - ENDER_DRAGON
+bestiary:
+  mythic_astral_cumbre_yeti: 'Escarcha: 1/20 por pieza.'
+  mythic_astral_santuario_trainx: 'Paladín Solar: 1/20 por pieza.'
+  mythic_astral_tumba_momia: 'Nigromante: 1/40 por pieza.'
+  mythic_astral_mina_guardian: 'Nigromante: 1/40 por pieza.'
+  vanilla_ender_dragon: 'Dragón Estelar: 1/200 por pieza.'
+  iron: 'Gólem: piezas a niveles 3/5/7/10.'
+  vanilla_zombie: 'Survival: Tormenta lluvia 1/1000; Espectro noche 1/2000, por pieza.'

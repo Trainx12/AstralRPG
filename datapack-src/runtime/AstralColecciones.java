@@ -93,6 +93,14 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         if (!mythic.matches("astral_(rey_colmena|lobo_eclipse|senor_brasas|coloso_vacio)")) throw new IllegalArgumentException(mythic);
         register(new Entry("mythic_"+mythic,name,"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
     }
+    private final Map<String,String> armorSources = new HashMap<>();
+    public void registerArmorSource(String entry,String info) {
+        if (!entries.containsKey(entry) && entry.startsWith("mythic_astral_"))
+            register(new Entry(entry,entry.substring(7).replace('_',' '),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+        if (!entries.containsKey(entry)) throw new IllegalArgumentException(entry);
+        armorSources.put(entry,info);
+    }
+    public void unregisterArmorSources(){armorSources.clear();}
     private boolean allowed(Player p){return publico||p.getName().equalsIgnoreCase("ByTrainx");}
     private boolean enabled(Player p){return allowed(p)&&states.containsKey(p.getUniqueId())&&!getConfig().getStringList("excluded_worlds").contains(p.getWorld().getName());}
     private void permission(Player p){var a=access.computeIfAbsent(p.getUniqueId(),k->p.addAttachment(this));a.setPermission("astral.colecciones.ver",enabled(p));}
@@ -247,6 +255,7 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
                 Entry e=rows.get(n);long count=count(p,e.id);int l=lvl(e,count);long goal=l==e.thresholds.size()?e.thresholds.getLast():e.thresholds.get(l);
                 int bars=(int)Math.min(10,count*10d/goal);List<String> lore=new ArrayList<>(List.of("§7"+category+" · nivel "+l+"/"+e.thresholds.size(),"§a"+"▰".repeat(bars)+"§8"+"▱".repeat(10-bars),"§f"+count+" / "+goal));
                 lore.add(e.category.equals("bestiario")?"§b+"+l+"% daño y Defensa contra este tipo":"§6Plata por nivel: 100 × nivel");
+                if(p.hasPermission("astral.armadurasnuevas.ver")&&armorSources.containsKey(e.id))lore.add("§d"+armorSources.get(e.id));
                 if(!e.category.equals("bestiario"))lore.add("§7Recetas futuras: hook de nivel para E5–E7");
                 lore.add("§eAl máximo: "+title(e));if(l==e.thresholds.size())lore.add("§aClic para equipar título");
                 v.inventory.setItem(9+n%36,item(e.name,lore,null));v.actions.put(9+n%36,"titulo:"+e.id);
