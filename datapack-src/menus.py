@@ -449,7 +449,8 @@ def principal_menu():
     from accesorios import menu_access as accesorios_access
     from mazmods import menu_access as mazmods_access
     from clanes import menu_access as clanes_access
-    return clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True)))))
+    from lore_exploracion import menu_access as lore_access
+    return lore_access(clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True))))))
 
 
 EFECTOS_NIVELES = [
@@ -724,7 +725,8 @@ def misiones_menu(current_page=0):
     L += item('volver', 'ARROW', 53, '&fVolver al menu', extra={'item_model': q('astral:cronista/back'),
               'click_commands': ['[openguimenu] principal']})
     result = menu(cronista_title(current_page), mission_menu_id(current_page), 54, L, update=True)
-    return result.replace('items:\n', f"open_commands:\n- '[console] execute as {P} at @s run function astral:quest/sync'\n- '[refresh]<delay=2>'\nitems:\n", 1)
+    from lore_exploracion import menu_access as lore_access
+    return lore_access(result.replace('items:\n', f"open_commands:\n- '[console] execute as {P} at @s run function astral:quest/sync'\n- '[refresh]<delay=2>'\nitems:\n", 1))
 
 
 def mission_menu_id(page):

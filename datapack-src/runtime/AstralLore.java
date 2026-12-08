@@ -1,0 +1,256 @@
+package astral;
+
+import java.io.*;
+import java.nio.file.*;
+import java.util.*;
+import org.bukkit.*;
+import org.bukkit.block.Block;
+import org.bukkit.command.*;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.*;
+import org.bukkit.event.*;
+import org.bukkit.event.block.*;
+import org.bukkit.event.entity.*;
+import org.bukkit.event.inventory.*;
+import org.bukkit.event.player.*;
+import org.bukkit.inventory.*;
+import org.bukkit.inventory.meta.BookMeta;
+import org.bukkit.persistence.PersistentDataType;
+import org.bukkit.plugin.java.JavaPlugin;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.key.Key;
+
+/** E10. Interacciones indexadas por bloque, sin recorridas por tick ni escrituras de mundo. */
+public final class AstralLore extends JavaPlugin implements Listener, CommandExecutor {
+    YamlConfiguration state;
+    boolean healthy=true,publico;
+    final Map<String,Point> points=new HashMap<>();
+    final Map<UUID,org.bukkit.permissions.PermissionAttachment> access=new HashMap<>();
+    final Map<UUID,UUID> bosses=new HashMap<>();
+    final Map<UUID,Long> clicks=new HashMap<>();
+    final Map<UUID,Long> discoveries=new HashMap<>();
+    record Point(String kind,String id,String part) {}
+    static final class View implements InventoryHolder {
+        final int page; View(int p){page=p;} public Inventory getInventory(){return null;}
+    }
+    NamespacedKey bossKey(){return new NamespacedKey(this,"guardian");}
+    String path(Player p){return "players."+p.getUniqueId()+".";}
+    int quest(Player p){return state.getInt(path(p)+"quest");}
+    List<Integer> pages(Player p){return state.getIntegerList(path(p)+"pages");}
+    Set<String> found(Player p){return new HashSet<>(state.getStringList(path(p)+"ruins"));}
+    public boolean enabled(Player p){return healthy&&(publico||getConfig().getStringList("owners").contains(p.getUniqueId().toString())||p.getName().equalsIgnoreCase("ByTrainx"));}
+    public boolean isPublic(){return publico;}
+    public int pageCount(Player p){return enabled(p)?pages(p).size():0;}
+    void message(Player p,String s){p.sendMessage(Component.text(s));}
+    public void onEnable(){
+        saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        try{state=new YamlConfiguration();File f=new File(getDataFolder(),"data.yml");if(f.exists())state.load(f);validateState();}
+        catch(Exception e){healthy=false;state=new YamlConfiguration();getLogger().severe("Datos ilegibles; E10 bloqueado, conservar data.yml: "+e);}
+        getCommand("lore").setExecutor(this);Bukkit.getPluginManager().registerEvents(this,this);index();
+        Bukkit.getOnlinePlayers().forEach(this::attach);
+    }
+    void validateState(){
+        if(state.contains("players")&&!state.isConfigurationSection("players"))throw new IllegalArgumentException("players no es una sección");
+        var all=state.getConfigurationSection("players");if(all==null)return;
+        for(String id:all.getKeys(false)){UUID.fromString(id);String root="players."+id+".";
+            if(state.contains(root+"pages")){var raw=state.getList(root+"pages");if(raw==null||raw.stream().anyMatch(n->!(n instanceof Integer i)||i<1||i>40)||new HashSet<>(raw).size()!=raw.size())throw new IllegalArgumentException("Páginas inválidas: "+id);}
+            if(state.getInt(root+"quest")<0||state.getInt(root+"quest")>6)throw new IllegalArgumentException("Misión inválida: "+id);
+            if(state.getStringList(root+"ruins").stream().anyMatch(r->!getConfig().contains("ruins."+r)))throw new IllegalArgumentException("Ruina desconocida: "+id);
+        }
+    }
+    void attach(Player p){var a=access.computeIfAbsent(p.getUniqueId(),u->p.addAttachment(this));a.setPermission("astral.lore.ver",enabled(p));}
+    boolean save(){
+        if(!healthy)return false;
+        try{Path dir=getDataFolder().toPath();Files.createDirectories(dir);Path tmp=dir.resolve("data.tmp");Files.writeString(tmp,state.saveToString());
+            try{Files.move(tmp,dir.resolve("data.yml"),StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}
+            catch(AtomicMoveNotSupportedException e){Files.move(tmp,dir.resolve("data.yml"),StandardCopyOption.REPLACE_EXISTING);}return true;
+        }catch(IOException e){healthy=false;Bukkit.getOnlinePlayers().forEach(this::attach);getLogger().severe("No se pudo guardar E10; bloqueado: "+e);return false;}
+    }
+    public void onDisable(){if(healthy)save();for(var u:new ArrayList<>(bosses.keySet()))clearBoss(u);for(var e:access.entrySet()){Player p=Bukkit.getPlayer(e.getKey());if(p!=null)p.removeAttachment(e.getValue());}}
+    String key(Location l){return l.getWorld().getName()+":"+l.getBlockX()+":"+l.getBlockY()+":"+l.getBlockZ();}
+    Location location(String root){String w=getConfig().getString(root+".world");World world=w==null?null:Bukkit.getWorld(w);return world==null?null:new Location(world,getConfig().getInt(root+".x"),getConfig().getInt(root+".y"),getConfig().getInt(root+".z"));}
+    void position(String root,Location l){getConfig().set(root+".world",l.getWorld().getName());getConfig().set(root+".x",l.getBlockX());getConfig().set(root+".y",l.getBlockY());getConfig().set(root+".z",l.getBlockZ());saveConfig();index();}
+    void addPoint(Location l,Point p){if(points.putIfAbsent(key(l),p)!=null)throw new IllegalArgumentException("Marcadores E10 superpuestos en "+key(l));}
+    void index(){
+        points.clear();try{
+            for(int n=1;n<=40;n++){Location l=location("markers."+n);if(l!=null){addPoint(l,new Point("page",""+n,""));
+                for(String alias:getConfig().getStringList("copies."+l.getWorld().getName())){World w=Bukkit.getWorld(alias);if(w!=null)addPoint(new Location(w,l.getX(),l.getY(),l.getZ()),new Point("page",""+n,""));}}}
+            var ruins=getConfig().getConfigurationSection("ruins");if(ruins!=null)for(String id:ruins.getKeys(false)){
+                Location origin=location("placements."+id);if(origin==null)continue;
+                var parts=ruins.getConfigurationSection(id+".parts");for(String part:parts.getKeys(false)){
+                    List<Integer> xyz=parts.getIntegerList(part+".pos");Location l=origin.clone().add(xyz.get(0),xyz.get(1),xyz.get(2));addPoint(l,new Point("ruin",id,part));
+                    if(parts.contains(part+".cluster")){List<Integer> c=parts.getIntegerList(part+".cluster");addPoint(origin.clone().add(c.get(0),c.get(1),c.get(2)),new Point("ruin",id,part));}
+                }
+            }
+        }catch(Exception e){healthy=false;getLogger().severe("Configuración E10 inválida; bloqueado: "+e);}
+    }
+    public boolean collect(Player p,int n){
+        if(!enabled(p)||n<1||n>40)return false;List<Integer> all=pages(p);if(all.contains(n))return false;
+        all.add(n);Collections.sort(all);state.set(path(p)+"pages",all);if(!save())return false;
+        message(p,"Página "+n+": "+getConfig().getString("pages."+n+".titulo")+" · "+all.size()+"/40");return true;
+    }
+    void discover(Player p,String id){
+        Set<String> all=found(p);if(!all.add(id))return;state.set(path(p)+"ruins",new ArrayList<>(all));if(!save())return;
+        String title=all.size()==6?"Cartógrafo Astral":"Explorador";
+        p.showTitle(net.kyori.adventure.title.Title.title(Component.text(title),Component.text(getConfig().getString("ruins."+id+".name"))));
+        message(p,"Atlas: "+all.size()+"/6 ruinas. /lore atlas");
+    }
+    boolean solved(Player p,String id){return state.getBoolean(path(p)+"puzzles."+id+".solved");}
+    void puzzle(Player p,String id,String part){
+        if(!enabled(p))return;discover(p,id);String root=path(p)+"puzzles."+id;
+        if(part.equals("entrada")){message(p,getConfig().getString("ruins."+id+".hint"));return;}
+        if(part.equals("cofre")){
+            if(!solved(p,id)){message(p,"El sello sigue cerrado. "+getConfig().getString("ruins."+id+".hint"));return;}
+            reward(p,"ruina:"+id,"cronista_1");return;
+        }
+        if(solved(p,id)){message(p,"Ya resolviste este acertijo. Buscá el cofre.");return;}
+        var cfg=getConfig().getConfigurationSection("ruins."+id+".parts."+part);String role=cfg.getString("rol","");boolean done=false;
+        if(role.equals("tablilla_runica")||role.equals("campana_eco")){
+            int expected=state.getInt(root+".order")+1;int order=cfg.getInt(role.equals("tablilla_runica")?"orden":"orden_melodia");
+            int next=order==expected?expected:0;state.set(root+".order",next);done=next==(id.equals("jardin_eco")?4:3);
+            message(p,next==0?"La secuencia se apagó. Escuchá otra vez.":"El eco responde: "+next);
+            p.playSound(p.getLocation(),Sound.BLOCK_NOTE_BLOCK_BELL,0.7f,0.6f+0.2f*order);
+        }else if(Set.of("pedestal_estelar","palanca_compuerta","brasero_fuego","cristal_rotable").contains(role)){
+            int mod=role.equals("pedestal_estelar")||role.equals("cristal_rotable")?4:2;
+            int v=(state.getInt(root+".values."+part)+1)%mod;state.set(root+".values."+part,v);
+            message(p,part+": "+(role.equals("cristal_rotable")?List.of("norte","este","sur","oeste").get(v):v));
+            done=true;var parts=getConfig().getConfigurationSection("ruins."+id+".parts");
+            for(String k:parts.getKeys(false)){String r=parts.getString(k+".rol");if(!r.equals(role))continue;
+                int target=role.equals("pedestal_estelar")?parts.getInt(k+".estado_objetivo"):role.equals("cristal_rotable")?List.of("north","east","south","west").indexOf(parts.getString(k+".direccion_objetivo")):1;
+                if(state.getInt(root+".values."+k)!=target)done=false;
+            }
+        }else return;
+        if(done)state.set(root+".solved",true);if(save()&&done)message(p,"El sello cedió. El cofre te está esperando.");
+    }
+    boolean reward(Player p,String milestone,String item){
+        if(!enabled(p))return false;var plugin=Bukkit.getPluginManager().getPlugin("AstralAccesorios");
+        try{boolean ok=plugin!=null&&plugin.isEnabled()&&(boolean)plugin.getClass().getMethod("reward",Player.class,String.class,String.class).invoke(plugin,p,"lore:"+milestone,item);
+            message(p,ok?"El Cronista te entrega una reliquia.":"Premio ya cobrado, Bolsa deshabilitada o inventario lleno. Podés volver a comprobarlo.");return ok;
+        }catch(ReflectiveOperationException e){getLogger().warning("API E7 no disponible: "+e);message(p,"La Bolsa de Accesorios no está disponible. Conservás tu progreso.");return false;}
+    }
+    ItemStack icon(String name,List<String> lines,String model){var i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(Component.text(name));m.lore(lines.stream().map(Component::text).toList());m.setItemModel(new NamespacedKey("astral","items_expansion/"+model));i.setItemMeta(m);return i;}
+    static final int[] PAGE_SLOTS={14,15,16,23,24,25,32,33,34};
+    void open(Player p,int page){
+        if(!enabled(p))return;page=Math.max(0,Math.min(4,page));
+        Inventory inv=Bukkit.createInventory(new View(page),54,Component.text(getConfig().getString("title").replace("&f","")).font(Key.key("astral:e10")));
+        List<Integer> got=pages(p);
+        for(int i=0;i<9;i++){int n=page*9+i+1;if(n>40)break;boolean has=got.contains(n);
+            inv.setItem(PAGE_SLOTS[i],icon(has?n+" · "+getConfig().getString("pages."+n+".titulo"):n+" · ???",List.of(has?getConfig().getString("pages."+n+".texto"):getConfig().getString("pages."+n+".pista")),"pagina_cronista"));}
+        inv.setItem(5,icon("Libro del Cronista · "+got.size()+"/40",List.of("Hoja "+(page+1)+"/5 · clic en una página para leerla."),"libro_cronista"));
+        inv.setItem(6,icon("Atlas",List.of(found(p).size()+"/6 ruinas"),"libro_cronista"));
+        inv.setItem(7,icon("Historia del Cronista",List.of("Una cadena aparte: conserva tu historia original."),"libro_cronista"));
+        inv.setItem(8,icon("Premio de 40 páginas",List.of("Accesorio legendario del Cronista · clic para reclamar"),"libro_cronista"));
+        for(int i=0;i<3;i++)inv.setItem(41+i,icon("Premio de "+((i+1)*10)+" páginas",List.of("Clic para reclamar en la Bolsa de Accesorios."),"pagina_cronista"));
+        inv.setItem(45,icon("Anterior",List.of(),"pagina_cronista"));inv.setItem(46,icon("Siguiente",List.of(),"pagina_cronista"));
+        inv.setItem(49,icon("Volver",List.of(),"libro_cronista"));inv.setItem(53,icon("Cerrar",List.of(),"libro_cronista"));p.openInventory(inv);
+    }
+    void read(Player p,int n){
+        ItemStack i=new ItemStack(Material.WRITTEN_BOOK);BookMeta m=(BookMeta)i.getItemMeta();m.setTitle("Página "+n);m.setAuthor("El Cronista");
+        m.addPages(Component.text(pages(p).contains(n)?getConfig().getString("pages."+n+".titulo")+"\n\n"+getConfig().getString("pages."+n+".texto"):"???\n\n"+getConfig().getString("pages."+n+".pista")));i.setItemMeta(m);p.openBook(i);
+    }
+    void atlas(Player p){message(p,"Atlas · "+found(p).size()+"/6");for(String id:getConfig().getConfigurationSection("ruins").getKeys(false))message(p,(found(p).contains(id)?"✓ ":"? ")+getConfig().getString("ruins."+id+".name")+(solved(p,id)?" · sello abierto":" · "+getConfig().getString("ruins."+id+".hint")));}
+    void story(Player p){
+        String[] texts={"El Cronista: Encontré un margen sin firma. ¿Querés recordar lo perdido o proteger lo que queda? /lore elegir recordar|proteger",
+            "1 · Tinta dispersa: encontrá tres páginas y volvé a comprobar.","2 · La voz de las piedras: resolvé una ruina y volvé a comprobar.",
+            "3 · Metal con memoria: hablá con el Herrero sobre el margen sin firma.","4 · El primer Guardián: andá al lugar de la memoria y usá /lore duelo. Podés retirarte sin perder tu historia.",
+            "5 · La página que sigue: volvé con el Cronista y elegí /lore final guardar|compartir.","El Cronista guardó tu decisión. La historia sigue abierta."};
+        message(p,texts[Math.min(6,quest(p))]);
+        if(quest(p)==0)p.sendMessage(Component.text("[Recordar]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore elegir recordar")).append(Component.text("  [Proteger]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore elegir proteger"))));
+        if(quest(p)==5)p.sendMessage(Component.text("[Guardar el original]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore final guardar")).append(Component.text("  [Compartir copias]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore final compartir"))));
+        if(quest(p)>0)message(p,"Tu decisión: "+state.getString(path(p)+"choice","recordar")+". /lore comprobar");
+    }
+    void advance(Player p,int q){state.set(path(p)+"quest",q);if(save())story(p);}
+    int score(Player p,String id,int fallback){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(id);return o==null||!o.getScore(p.getName()).isScoreSet()?fallback:o.getScore(p.getName()).getScore();}
+    void duel(Player p){
+        Location arena=location("arena");if(quest(p)!=4||arena==null||!p.getWorld().equals(arena.getWorld())||p.getLocation().distanceSquared(arena)>64){message(p,"La memoria requiere su lugar preparado por el dueño, cerca del sello.");return;}
+        if(p.getGameMode()!=GameMode.SURVIVAL||!bosses.isEmpty()){message(p,"La memoria necesita un viajero en supervivencia y una sala libre.");return;}
+        int t=Math.min(10,Math.max(1,score(p,"astral.wt",1)));
+        Zombie z=arena.getWorld().spawn(arena.clone().add(.5,1,.5),Zombie.class,b->{b.setPersistent(false);b.setRemoveWhenFarAway(true);b.setShouldBurnInDay(false);b.customName(Component.text("Eco del primer Guardián"));b.setCustomNameVisible(true);b.getEquipment().clear();});
+        z.getPersistentDataContainer().set(bossKey(),PersistentDataType.STRING,p.getUniqueId().toString());
+        z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).setBaseValue(getConfig().getDouble("health."+t));
+        // Misma clave y operación que AstralProgression: no duplica el renacimiento.
+        int renac=0;for(Player near:p.getWorld().getPlayers())if(near.getLocation().distanceSquared(z.getLocation())<=32*32)renac=Math.max(renac,score(near,"astral.renac",0));
+        if(renac>0)z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).addModifier(new org.bukkit.attribute.AttributeModifier(NamespacedKey.fromString("astral:renac"),renac,org.bukkit.attribute.AttributeModifier.Operation.MULTIPLY_SCALAR_1,EquipmentSlotGroup.ANY));
+        double requested=getConfig().getDouble("health."+t)*(1+renac);
+        if(z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()+.01<requested){z.remove();message(p,"La sala no tiene los topes de vida Astral en spigot.yml. Pedile al dueño que los revise.");return;}
+        z.setHealth(z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue());
+        z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).setBaseValue(getConfig().getDouble("damage."+t));z.setTarget(p);bosses.put(p.getUniqueId(),z.getUniqueId());
+        for(Player other:Bukkit.getOnlinePlayers())if(!other.getUniqueId().equals(p.getUniqueId()))other.hideEntity(this,z);
+        UUID duelId=z.getUniqueId();Bukkit.getScheduler().runTaskLater(this,()->{if(duelId.equals(bosses.get(p.getUniqueId())))clearBoss(p.getUniqueId());},20*180);
+        message(p,"El eco despierta. Tenés tres minutos. Salir o morir lo desvanece.");
+    }
+    void clearBoss(UUID owner){UUID u=bosses.remove(owner);if(u!=null){Entity e=Bukkit.getEntity(u);if(e!=null)e.remove();}}
+    @EventHandler public void join(PlayerJoinEvent e){attach(e.getPlayer());for(var entry:bosses.entrySet()){Entity entity=Bukkit.getEntity(entry.getValue());if(entity!=null&&!entry.getKey().equals(e.getPlayer().getUniqueId()))e.getPlayer().hideEntity(this,entity);}}
+    @EventHandler public void quit(PlayerQuitEvent e){clearBoss(e.getPlayer().getUniqueId());access.remove(e.getPlayer().getUniqueId());clicks.remove(e.getPlayer().getUniqueId());discoveries.remove(e.getPlayer().getUniqueId());}
+    @EventHandler public void died(PlayerDeathEvent e){clearBoss(e.getEntity().getUniqueId());}
+    @EventHandler public void moved(PlayerMoveEvent e){
+        Player p=e.getPlayer();long now=System.currentTimeMillis();
+        if(enabled(p)&&now-discoveries.getOrDefault(p.getUniqueId(),0L)>1000){discoveries.put(p.getUniqueId(),now);
+            for(String id:getConfig().getConfigurationSection("ruins").getKeys(false)){Location l=location("placements."+id);if(l!=null&&l.getWorld().equals(p.getWorld())&&l.distanceSquared(e.getTo())<20*20)discover(p,id);}}
+        if(!bosses.containsKey(e.getPlayer().getUniqueId()))return;Location arena=location("arena");if(arena==null||!e.getTo().getWorld().equals(arena.getWorld())||e.getTo().distanceSquared(arena)>256)clearBoss(e.getPlayer().getUniqueId());
+    }
+    @EventHandler public void damage(EntityDamageByEntityEvent e){
+        if(e.getEntity().getPersistentDataContainer().has(bossKey())){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);Entity cause=e.getDamageSource().getCausingEntity();
+            if(!(cause instanceof Player p)||!enabled(p)||!p.getUniqueId().toString().equals(owner))e.setCancelled(true);}
+        if(e.getDamager().getPersistentDataContainer().has(bossKey())&&e.getEntity() instanceof Player p){String owner=e.getDamager().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);if(!enabled(p)||!p.getUniqueId().toString().equals(owner))e.setCancelled(true);
+            if(Bukkit.getPluginManager().getPlugin("AstralProgression")==null){int n=0;for(Player near:p.getWorld().getPlayers())if(near.getLocation().distanceSquared(p.getLocation())<=32*32)n=Math.max(n,score(near,"astral.renac",0));e.setDamage(e.getDamage()*(1+.5*n));}}
+    }
+    @EventHandler public void target(EntityTargetLivingEntityEvent e){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);if(owner!=null&&(!(e.getTarget() instanceof Player p)||!p.getUniqueId().toString().equals(owner)))e.setCancelled(true);}
+    @EventHandler public void death(EntityDeathEvent e){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);if(owner==null)return;e.getDrops().clear();e.setDroppedExp(0);Player p=Bukkit.getPlayer(UUID.fromString(owner));
+        UUID active=bosses.get(UUID.fromString(owner));if(e.getEntity().getUniqueId().equals(active)){bosses.remove(UUID.fromString(owner));if(p!=null&&enabled(p)&&e.getEntity().getKiller()==p&&quest(p)==4)advance(p,5);}}
+    @EventHandler public void chunk(org.bukkit.event.world.ChunkLoadEvent e){for(Entity entity:e.getChunk().getEntities())if(entity.getPersistentDataContainer().has(bossKey())&&!bosses.containsValue(entity.getUniqueId()))entity.remove();}
+    @EventHandler public void world(org.bukkit.event.world.WorldLoadEvent e){index();}
+    @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e){
+        if(e.getHand()!=EquipmentSlot.HAND||e.getClickedBlock()==null||e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)return;
+        Point point=points.get(key(e.getClickedBlock().getLocation()));if(point==null)return;e.setCancelled(true);Player p=e.getPlayer();if(!enabled(p))return;
+        long now=System.currentTimeMillis();if(now-clicks.getOrDefault(p.getUniqueId(),0L)<200)return;clicks.put(p.getUniqueId(),now);
+        if(point.kind.equals("page")){int n=Integer.parseInt(point.id);collect(p,n);read(p,n);}else puzzle(p,point.id,point.part);
+    }
+    @EventHandler public void npc(PlayerInteractEntityEvent e){if(e.getHand()!=EquipmentSlot.HAND)return;Player p=e.getPlayer();if(!enabled(p))return;
+        String u=e.getRightClicked().getUniqueId().toString();if(u.equals(getConfig().getString("npcs.herrero"))&&quest(p)==3){message(p,"Herrero: Esa tinta lleva mi ceniza. El Guardián recuerda lo que yo quise olvidar. Andá con cuidado.");advance(p,4);}
+        // El Cronista original conserva su interacción y su GUI; E10 añade solamente el diálogo por chat.
+        if(u.equals(getConfig().getString("npcs.cronista")))story(p);
+    }
+    @EventHandler public void inventory(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);
+        if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}if(e.getClick()!=ClickType.LEFT||e.getRawSlot()<0||e.getRawSlot()>=54)return;
+        int s=e.getRawSlot();if(s==45)open(p,v.page-1);else if(s==46)open(p,v.page+1);else if(s==53)p.closeInventory();else if(s==49){p.closeInventory();p.performCommand("menu");}
+        else if(s==6){p.closeInventory();atlas(p);}else if(s==7){p.closeInventory();story(p);}else if(s==8)claim(p,40);else if(s>=41&&s<=43)claim(p,(s-40)*10);
+        else for(int i=0;i<PAGE_SLOTS.length;i++)if(s==PAGE_SLOTS[i]&&v.page*9+i<40){read(p,v.page*9+i+1);break;}
+    }
+    void claim(Player p,int n){if(pages(p).size()<n){message(p,"Todavía faltan páginas para este premio.");return;}reward(p,"paginas:"+n,"cronista_"+(n==10?1:n==40?3:2));}
+    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
+    @EventHandler public void breakBlock(BlockBreakEvent e){if(points.containsKey(key(e.getBlock().getLocation())))e.setCancelled(true);}
+    @EventHandler public void explode(EntityExplodeEvent e){e.blockList().removeIf(b->points.containsKey(key(b.getLocation())));}
+    @EventHandler public void blockExplode(BlockExplodeEvent e){e.blockList().removeIf(b->points.containsKey(key(b.getLocation())));}
+    @EventHandler public void piston(BlockPistonExtendEvent e){if(e.getBlocks().stream().anyMatch(b->points.containsKey(key(b.getLocation()))))e.setCancelled(true);}
+    @EventHandler public void retract(BlockPistonRetractEvent e){if(e.getBlocks().stream().anyMatch(b->points.containsKey(key(b.getLocation()))))e.setCancelled(true);}
+    public boolean onCommand(CommandSender sender,Command command,String label,String[] args){
+        try{
+            if(args.length>0&&Set.of("publico","poner","quitar","ruina","npc","arena").contains(args[0])){
+                if(!sender.hasPermission("astral.lore.admin")){sender.sendMessage("Sólo administración.");return true;}
+                if(args[0].equals("publico")&&args.length==2&&Set.of("si","no").contains(args[1])){publico=args[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(p->{attach(p);if(!enabled(p)){clearBoss(p.getUniqueId());if(p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}});sender.sendMessage("Lore público: "+publico);return true;}
+                if(!(sender instanceof Player p)){sender.sendMessage("Este registro requiere estar en el lugar.");return true;}
+                if(args[0].equals("poner")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");Block b=p.getTargetBlockExact(5);if(b==null||!(b.getType()==Material.LECTERN||b.getState() instanceof org.bukkit.block.Sign||b.getState() instanceof org.bukkit.block.Skull))throw new IllegalArgumentException("Mirá un atril, cartel o cabeza a menos de cinco bloques");Point old=points.get(key(b.getLocation()));if(old!=null&&!(old.kind.equals("page")&&old.id.equals(""+n)))throw new IllegalArgumentException("Ese bloque ya tiene un marcador");position("markers."+n,b.getLocation());message(p,"Página "+n+" registrada. No se consumirá ni cambiará el bloque.");return true;}
+                if(args[0].equals("quitar")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");getConfig().set("markers."+n,null);saveConfig();index();return true;}
+                if(args[0].equals("ruina")&&args.length==2&&getConfig().contains("ruins."+args[1])){if(!p.getWorld().getName().equals("world"))throw new IllegalArgumentException("Las ruinas se registran en Survival (world)");if(p.getLocation().distanceSquared(p.getWorld().getSpawnLocation())<512*512)throw new IllegalArgumentException("Registrá la ruina a 512 bloques o más del spawn");if(location("placements."+args[1])!=null)throw new IllegalArgumentException("Ya registrada; editar config con respaldo para trasladarla");
+                    // Sólo registra el origen sin pegar construcciones ni cargar chunks lejanos.
+                    position("placements."+args[1],p.getLocation());message(p,"Origen registrado: debe coincidir con el 0,0,0 del schematic, sin rotación.");return true;}
+                if(args[0].equals("arena")&&args.length==1){position("arena",p.getLocation());return true;}
+                if(args[0].equals("npc")&&args.length==2&&Set.of("cronista","herrero").contains(args[1])){Entity target=p.getTargetEntity(5);if(target==null||target instanceof Player)throw new IllegalArgumentException("Mirá al NPC existente a menos de cinco bloques");getConfig().set("npcs."+args[1],target.getUniqueId().toString());saveConfig();message(p,"NPC registrado sin reemplazar su interacción.");return true;}
+                throw new IllegalArgumentException("Admin: /lore publico si|no, poner <1..40>, quitar <n>, ruina <id>, npc cronista|herrero, arena");
+            }
+            if(!(sender instanceof Player p))return true;if(!enabled(p)){message(p,"El Libro del Cronista todavía no está disponible.");return true;}
+            if(args.length==0){open(p,0);return true;}
+            switch(args[0]){
+                case "atlas"->atlas(p);
+                case "historia"->story(p);
+                case "premios"->{for(int n:new int[]{10,20,30,40})claim(p,n);}
+                case "elegir"->{if(quest(p)==0&&args.length==2&&Set.of("recordar","proteger").contains(args[1])){state.set(path(p)+"choice",args[1]);advance(p,1);}else story(p);}
+                case "comprobar"->{if(quest(p)==1&&pages(p).size()>=3)advance(p,2);else if(quest(p)==2&&found(p).stream().anyMatch(id->solved(p,id)))advance(p,3);else story(p);}
+                case "duelo"->duel(p);
+                case "final"->{String npc=getConfig().getString("npcs.cronista");Entity e=npc==null?null:Bukkit.getEntity(UUID.fromString(npc));if(quest(p)==5&&args.length==2&&Set.of("guardar","compartir").contains(args[1])&&e!=null&&e.getWorld().equals(p.getWorld())&&e.getLocation().distanceSquared(p.getLocation())<=36){state.set(path(p)+"ending",args[1]);advance(p,6);message(p,args[1].equals("compartir")?"El Cronista: Voy a dejar copias para quienes lleguen mañana.":"El Cronista: Guardaré el original. Vos llevás su memoria.");}else story(p);}
+                default->message(p,"/lore · atlas · historia · comprobar · premios");
+            }
+        }catch(IllegalArgumentException e){sender.sendMessage(e.getMessage());}return true;
+    }
+}

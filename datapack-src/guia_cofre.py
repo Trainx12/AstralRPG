@@ -1066,6 +1066,10 @@ def menus(data=None):
             from mazmods import menu_access as mazmods_access
             from clanes import menu_access as clanes_access
             out[name] = clanes_access(mazmods_access(accesorios_access(cocina_access(guide_access(out[name]), guide=True))))
+    from lore_exploracion import menu_access as lore_access
+    for name in ('guia_astral', 'guia_astral_n'):
+        if name in out:
+            out[name] = lore_access(out[name])
     return out
 
 

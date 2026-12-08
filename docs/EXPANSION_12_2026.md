@@ -226,3 +226,19 @@ Verificado en Paper 26.1.2 / Java 25: 85 controles de runtime, 12 de entrega y u
 de Skript sin fallas; dos clientes, Essentials/Vault, reconexión, reinicios y journal.
 La exclusión de arena se verifica en el listener E9, separada de la protección
 temporal de Essentials; conjunto remoto y revisión visual siguen pendientes.
+
+## Estado E10 (08/12/2026)
+
+Preparado AstralLore: 40 páginas originales, libro con panel de Antigravity, pistas,
+Atlas, seis sellos y cofres individuales sobre sus schematics existentes, premios
+idempotentes mediante E7 (40 páginas: cronista_3 legendario) y cinco misiones nuevas
+con decisiones, NPC registrados y duelo del Eco. Conserva historia y diarias anteriores.
+Privado por defecto, sólo ByTrainx; `/lore publico si|no` sólo admin. No desplegado
+ni anunciado. Entrega: [e10-lore](../build/deploy/e10-lore.md); detalles: [LORE.md](LORE.md).
+Ubicaciones sin activar: el dueño registra páginas, seis ruinas, NPC y arena. FINAL
+remoto sin verificar; sólo delta propio. Sin cambios a mundos, R2 ni servidor.
+El Eco usa placeholder zombie hasta BetterModel de Antigravity; estados de acertijo
+por chat/sonido sin animar bloques compartidos. Títulos de pantalla/Atlas persistente,
+sin alta nueva en la galería equipable. Revisión visual y prueba del dueño pendientes.
+Verificado en Paper 26.1.2 / Java 25: 72 controles de runtime, 15 de entrega y siete
+accesos generados correctos; dos clientes, E7 real, reinicios y datos corruptos.
