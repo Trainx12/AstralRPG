@@ -14,6 +14,7 @@ import dev.aurelium.auraskills.api.AuraSkillsApi;
 final class AstralAccesoriosWeapons implements Listener {
     final AstralAccesorios plugin;boolean casting;
     final Map<UUID,Long> cooldown=new HashMap<>();
+    final Map<UUID,Double> harpoons=new HashMap<>();
     AstralAccesoriosWeapons(AstralAccesorios p){plugin=p;}
     ItemStack item(String id){
         var c=plugin.getConfig().getConfigurationSection("weapons."+id);if(c==null)return null;
@@ -22,20 +23,26 @@ final class AstralAccesoriosWeapons implements Listener {
         m.lore(List.of(plugin.text("§7Se adapta a tu tier · origen "+c.getString("source")),plugin.text("§eDerecho: "+c.getString("ability")),plugin.text("§720 maná · 8 s de recarga · sin PvP")));i.setItemMeta(m);return i;
     }
     String id(ItemStack i){if(i==null||!i.hasItemMeta())return "";return i.getItemMeta().getPersistentDataContainer().getOrDefault(plugin.key("special"),PersistentDataType.STRING,"");}
+    boolean fishingAllowed(Player p,String id){if(!Set.of("arpon_abisal","cana_batalla").contains(id))return true;var e5=Bukkit.getPluginManager().getPlugin("AstralPesca");if(e5==null)return true;try{return (boolean)e5.getClass().getMethod("enabled",Player.class).invoke(e5,p);}catch(ReflectiveOperationException ex){return false;}}
     double damage(Player p,String id){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");int tier=o==null?1:Math.clamp(o.getScore(p.getName()).getScore(),1,10);return plugin.getConfig().getDouble("damage."+tier,100)*plugin.getConfig().getDouble("weapons."+id+".factor",1);}
     static boolean enemy(Entity x){return x instanceof LivingEntity&&!(x instanceof Player)&&!(x instanceof ArmorStand)&&!(x instanceof AbstractVillager)&&!(x instanceof Tameable t&&t.isTamed())&&!x.isInvulnerable()&&!x.isDead()&&Collections.disjoint(x.getScoreboardTags(),Set.of("astral.sincombate","astral.mascota","astral.invocacion","asw.protected"));}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void melee(EntityDamageByEntityEvent e){
         if(casting||!(e.getDamager() instanceof Player p))return;String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;
-        if(!plugin.enabled(p)||!enemy(e.getEntity())){e.setCancelled(true);return;}
+        if(!plugin.enabled(p)||!fishingAllowed(p,id)||!enemy(e.getEntity())){e.setCancelled(true);return;}
         // Es daño base del tier, con el enfriamiento vanilla. El complemento E7 final suma bonus.
         e.setDamage(damage(p,id)*(.2+.8*Math.pow(p.getAttackCooldown(),2)));
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
         if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick()||e.useItemInHand()==Event.Result.DENY)return;Player p=e.getPlayer();String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;e.setCancelled(true);
-        if(!plugin.enabled(p)||cooldown.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())return;
-        var hit=p.getWorld().rayTrace(p.getEyeLocation(),p.getEyeLocation().getDirection(),16,FluidCollisionMode.NEVER,true,.5,AstralAccesoriosWeapons::enemy);if(hit==null||!(hit.getHitEntity() instanceof LivingEntity target))return;
+        if(!plugin.enabled(p)||!fishingAllowed(p,id)||cooldown.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())return;
+        var hit=p.getWorld().rayTrace(p.getEyeLocation(),p.getEyeLocation().getDirection(),16,FluidCollisionMode.NEVER,true,.5,AstralAccesoriosWeapons::enemy);LivingEntity target=hit!=null&&hit.getHitEntity() instanceof LivingEntity entity?entity:null;if(target==null&&!id.equals("arpon_abisal"))return;
         var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cNecesitás 20 de maná.");return;}
         user.setMana(user.getMana()-20);cooldown.put(p.getUniqueId(),System.currentTimeMillis()+8000);
+        if(id.equals("arpon_abisal")){
+            Snowball spear=p.launchProjectile(Snowball.class,p.getEyeLocation().getDirection().multiply(1.6));
+            spear.setItem(p.getInventory().getItemInMainHand().asOne());harpoons.put(spear.getUniqueId(),damage(p,id));
+            Bukkit.getScheduler().runTaskLater(plugin,()->{if(harpoons.remove(spear.getUniqueId())!=null){spear.remove();returnHarpoon(p,spear.getLocation());}},20);return;
+        }
         double factor=id.equals("martillo_brasas")?1.5:id.equals("daga_vacio")?1.8:1;
         casting=true;try{target.damage(damage(p,id)*factor,p);}finally{casting=false;}
         var cause=target.getLastDamageCause();if(cause==null||cause.isCancelled())return;
@@ -44,9 +51,19 @@ final class AstralAccesoriosWeapons implements Listener {
             case "colmillo_eclipse"->{var heal=new EntityRegainHealthEvent(p,p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()*.02,EntityRegainHealthEvent.RegainReason.CUSTOM);Bukkit.getPluginManager().callEvent(heal);if(!heal.isCancelled())p.setHealth(Math.min(p.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue(),p.getHealth()+heal.getAmount()));}
             case "martillo_brasas"->target.setFireTicks(Math.max(60,target.getFireTicks()));
             case "arpon_abisal"->target.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS,60,1));
-            case "cana_batalla"->target.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS,60,1));
+            case "cana_batalla"->{target.addPotionEffect(new PotionEffect(PotionEffectType.WEAKNESS,60,1));target.setVelocity(p.getLocation().toVector().subtract(target.getLocation().toVector()).normalize().multiply(1.2).setY(.2));}
         }
         if(AstralAccesorios.fx(p)>0)p.spawnParticle(Particle.ENCHANT,target.getLocation().add(0,1,0),12,.4,.5,.4,.01);
+    }
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void harpoon(ProjectileHitEvent e){
+        Double amount=harpoons.remove(e.getEntity().getUniqueId());if(amount==null||!(e.getEntity().getShooter() instanceof Player p))return;
+        if(plugin.enabled(p)&&fishingAllowed(p,"arpon_abisal")&&enemy(e.getHitEntity())&&e.getHitEntity() instanceof LivingEntity target){casting=true;try{target.damage(amount,p);}finally{casting=false;}}
+        Location at=e.getEntity().getLocation();e.getEntity().remove();returnHarpoon(p,at);
+    }
+    void returnHarpoon(Player p,Location at){
+        if(!p.isOnline()||p.getWorld()!=at.getWorld())return;
+        Snowball back=at.getWorld().spawn(at,Snowball.class);back.setGravity(false);back.setItem(item("arpon_abisal"));
+        new org.bukkit.scheduler.BukkitRunnable(){int ticks;public void run(){if(!p.isOnline()||p.getWorld()!=back.getWorld()||!back.isValid()||++ticks>25||back.getLocation().distanceSquared(p.getEyeLocation())<1){back.remove();cancel();return;}back.setVelocity(p.getEyeLocation().toVector().subtract(back.getLocation().toVector()).normalize().multiply(1.8));}}.runTaskTimer(plugin,1,1);
     }
     @EventHandler public void quit(PlayerQuitEvent e){cooldown.remove(e.getPlayer().getUniqueId());}
 }

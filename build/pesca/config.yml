@@ -1,0 +1,562 @@
+publico: false
+owners:
+- 20e59728-e27a-35f1-9062-ab65fa0453b8
+excluded:
+- arenas
+- duelos
+title: '&f'
+items:
+  cana_t1_t2:
+    name: Caña de Madera (T1-T2)
+    model: astral:items_expansion/cana_t1_t2
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +10%'
+    - '§7Criatura marina: +0.5%'
+    - §7Requiere tier 1
+  cana_t3_t4:
+    name: Caña de Cobre (T3-T4)
+    model: astral:items_expansion/cana_t3_t4
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +20%'
+    - '§7Criatura marina: +1%'
+    - §7Requiere tier 3
+  cana_t5_t6:
+    name: Caña de Coral (T5-T6)
+    model: astral:items_expansion/cana_t5_t6
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +30%'
+    - '§7Criatura marina: +1.5%'
+    - §7Requiere tier 5
+  cana_t7_t8:
+    name: Caña Estelar (T7-T8)
+    model: astral:items_expansion/cana_t7_t8
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +40%'
+    - '§7Criatura marina: +2%'
+    - §7Requiere tier 7
+  cana_t9_t10:
+    name: Caña Astral (T9-T10)
+    model: astral:items_expansion/cana_t9_t10
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +50%'
+    - '§7Criatura marina: +2.5%'
+    - §7Requiere tier 9
+  cana_lava:
+    name: Caña de Lava
+    model: astral:items_expansion/cana_lava
+    material: FISHING_ROD
+    lore:
+    - '§7Velocidad de Pesca: +30%'
+    - '§7Criatura marina: +1.5%'
+    - §7Requiere tier 5
+  carnada_rapida:
+    name: Carnada rápida
+    model: astral:items_expansion/carnada_rapida
+    material: PAPER
+  carnada_criaturas:
+    name: Carnada de criaturas
+    model: astral:items_expansion/carnada_criaturas
+    material: PAPER
+  carnada_trofeos:
+    name: Carnada de trofeos
+    model: astral:items_expansion/carnada_trofeos
+    material: PAPER
+  tinta_abisal:
+    name: Tinta abisal
+    model: astral:items_expansion/tinta_abisal
+    material: PAPER
+  escama_serpiente:
+    name: Escama de serpiente
+    model: astral:items_expansion/escama_serpiente
+    material: PAPER
+  aguijon_medusa:
+    name: Aguijón de medusa
+    model: astral:items_expansion/aguijon_medusa
+    material: PAPER
+  diente_tiburon:
+    name: Diente de tiburón
+    model: astral:items_expansion/diente_tiburon
+    material: PAPER
+  perla_leviatan:
+    name: Perla del Leviatán
+    model: astral:items_expansion/perla_leviatan
+    material: PAPER
+  bateria_anguila:
+    name: Batería de anguila
+    model: astral:items_expansion/bateria_anguila
+    material: PAPER
+  caparazon_cangrejo:
+    name: Caparazón de cangrejo
+    model: astral:items_expansion/caparazon_cangrejo
+    material: PAPER
+  coral_ahogado:
+    name: Coral del ahogado
+    model: astral:items_expansion/coral_ahogado
+    material: PAPER
+  escama_salamandra:
+    name: Escama de salamandra
+    model: astral:items_expansion/escama_salamandra
+    material: PAPER
+  nucleo_magma_marino:
+    name: Núcleo de magma marino
+    model: astral:items_expansion/nucleo_magma_marino
+    material: PAPER
+  tentaculo_abisal:
+    name: Tentáculo abisal
+    model: astral:items_expansion/tentaculo_abisal
+    material: PAPER
+  calidad_bronce:
+    name: Calidad Bronce
+    model: astral:items_expansion/calidad_bronce
+    material: PAPER
+  calidad_plata:
+    name: Calidad Plata
+    model: astral:items_expansion/calidad_plata
+    material: PAPER
+  calidad_oro:
+    name: Calidad Oro
+    model: astral:items_expansion/calidad_oro
+    material: PAPER
+  calidad_diamante:
+    name: Calidad Diamante
+    model: astral:items_expansion/calidad_diamante
+    material: PAPER
+fish:
+  pez_lumen:
+    name: Pez Lumen
+    model: astral:items_expansion/pez_lumen
+    material: COD
+  trucha_estelar:
+    name: Trucha Estelar
+    model: astral:items_expansion/trucha_estelar
+    material: COD
+  pez_luna:
+    name: Pez Luna
+    model: astral:items_expansion/pez_luna
+    material: COD
+  pez_globo_cristal:
+    name: Pez Globo de Cristal
+    model: astral:items_expansion/pez_globo_cristal
+    material: COD
+  anguila_aurora:
+    name: Anguila Aurora
+    model: astral:items_expansion/anguila_aurora
+    material: COD
+  raya_nebulosa:
+    name: Raya Nebulosa
+    model: astral:items_expansion/raya_nebulosa
+    material: COD
+  pez_espada_solar:
+    name: Pez Espada Solar
+    model: astral:items_expansion/pez_espada_solar
+    material: COD
+  carpa_oro_viejo:
+    name: Carpa de Oro Viejo
+    model: astral:items_expansion/carpa_oro_viejo
+    material: COD
+  pez_linterna_abisal:
+    name: Pez Linterna Abisal
+    model: astral:items_expansion/pez_linterna_abisal
+    material: COD
+  salmon_magma:
+    name: Salmón de Magma
+    model: astral:items_expansion/salmon_magma
+    material: COD
+  pez_fantasma:
+    name: Pez Fantasma
+    model: astral:items_expansion/pez_fantasma
+    material: COD
+  pez_cometa:
+    name: Pez Cometa
+    model: astral:items_expansion/pez_cometa
+    material: COD
+rods:
+  cana_t1_t2:
+    tier: 1
+    speed: 10
+    chance: 0.005
+  cana_t3_t4:
+    tier: 3
+    speed: 20
+    chance: 0.01
+  cana_t5_t6:
+    tier: 5
+    speed: 30
+    chance: 0.015
+  cana_t7_t8:
+    tier: 7
+    speed: 40
+    chance: 0.02
+  cana_t9_t10:
+    tier: 9
+    speed: 50
+    chance: 0.025
+  cana_lava:
+    tier: 5
+    speed: 30
+    chance: 0.015
+baits:
+- carnada_rapida
+- carnada_criaturas
+- carnada_trofeos
+creatures:
+  astral_calamar_abisal:
+    name: Calamar Abisal
+    drop: tinta_abisal
+    model: astral_calamar_abisal
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_anguila_electrica:
+    name: Anguila Eléctrica
+    drop: bateria_anguila
+    model: astral_anguila_electrica
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_cangrejo_acorazado:
+    name: Cangrejo Acorazado
+    drop: caparazon_cangrejo
+    model: astral_cangrejo_acorazado
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_serpiente_marina:
+    name: Serpiente Marina
+    drop: escama_serpiente
+    model: astral_serpiente_marina
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_medusa_tormenta:
+    name: Medusa Tormenta
+    drop: aguijon_medusa
+    model: astral_medusa_tormenta
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_ahogado_ancestral:
+    name: Ahogado Ancestral
+    drop: coral_ahogado
+    model: astral_ahogado_ancestral
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_tiburon_astral:
+    name: Tiburón Astral
+    drop: diente_tiburon
+    model: astral_tiburon_astral
+    base: DROWNED
+    health: 4
+    damage: 1.2
+    rarity: Rara
+  astral_salamandra_magma:
+    name: Salamandra de Magma
+    drop: escama_salamandra
+    model: astral_salamandra_magma
+    base: MAGMA_CUBE
+    health: 1
+    damage: 0.8
+    rarity: Normal
+  astral_golem_magma_marino:
+    name: Gólem de Magma Marino
+    drop: nucleo_magma_marino
+    model: astral_golem_magma_marino
+    base: MAGMA_CUBE
+    health: 4
+    damage: 1.2
+    rarity: Rara
+  astral_leviatan_astral:
+    name: Leviatán Astral
+    drop: perla_leviatan
+    model: astral_leviatan_astral
+    base: DROWNED
+    health: 20
+    damage: 2
+    rarity: Legendaria
+  astral_tentaculo_errante:
+    name: Tentáculo Errante
+    drop: tentaculo_abisal
+    model: null
+    base: DROWNED
+    health: 1
+    damage: 0.8
+    rarity: Normal
+tables:
+  survival:
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_medusa_tormenta
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tentaculo_errante
+  - astral_tiburon_astral
+  oceano:
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_calamar_abisal
+  - astral_anguila_electrica
+  - astral_cangrejo_acorazado
+  - astral_serpiente_marina
+  - astral_medusa_tormenta
+  - astral_ahogado_ancestral
+  - astral_tentaculo_errante
+  - astral_tiburon_astral
+  - astral_tiburon_astral
+  - astral_tiburon_astral
+  - astral_tiburon_astral
+  - astral_golem_magma_marino
+  - astral_golem_magma_marino
+  - astral_golem_magma_marino
+  - astral_golem_magma_marino
+  lava:
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_salamandra_magma
+  - astral_golem_magma_marino
+fish-tables:
+  survival:
+  - pez_lumen
+  - trucha_estelar
+  - pez_luna
+  - pez_globo_cristal
+  - anguila_aurora
+  - raya_nebulosa
+  - pez_espada_solar
+  - carpa_oro_viejo
+  oceano:
+  - pez_lumen
+  - trucha_estelar
+  - pez_luna
+  - pez_globo_cristal
+  - anguila_aurora
+  - raya_nebulosa
+  - pez_espada_solar
+  - carpa_oro_viejo
+  - pez_linterna_abisal
+  - pez_fantasma
+  - pez_cometa
+  lava:
+  - salmon_magma
+  - pez_cometa
+  - pez_fantasma
+recipes:
+  cana_t1_t2:
+    FISHING_ROD: 1
+    IRON_INGOT: 8
+    STRING: 16
+  cana_t3_t4:
+    e5_cana_t1_t2: 1
+    COPPER_INGOT: 8
+    STRING: 16
+  cana_t5_t6:
+    e5_cana_t3_t4: 1
+    GOLD_INGOT: 8
+    STRING: 16
+  cana_t7_t8:
+    e5_cana_t5_t6: 1
+    DIAMOND: 8
+    STRING: 16
+  cana_t9_t10:
+    e5_cana_t7_t8: 1
+    NETHERITE_INGOT: 8
+    STRING: 16
+  cana_lava:
+    e5_cana_t5_t6: 1
+    BLAZE_ROD: 8
+    OBSIDIAN: 16
+  carnada_rapida:
+    WHEAT: 4
+    SUGAR: 2
+  carnada_criaturas:
+    ROTTEN_FLESH: 4
+    SPIDER_EYE: 2
+  carnada_trofeos:
+    COD: 4
+    GOLD_NUGGET: 8
+  arpon_abisal:
+    e5_diente_tiburon: 8
+    e5_escama_serpiente: 16
+    IRON_INGOT: 32
+  cana_batalla:
+    e5_caparazon_cangrejo: 16
+    e5_bateria_anguila: 8
+    STRING: 32
+ingredients:
+- tinta_abisal
+- bateria_anguila
+- caparazon_cangrejo
+- escama_serpiente
+- aguijon_medusa
+- coral_ahogado
+- diente_tiburon
+- escama_salamandra
+- nucleo_magma_marino
+- perla_leviatan
+- tentaculo_abisal
+- pez_lumen
+- trucha_estelar
+- pez_luna
+- pez_globo_cristal
+- anguila_aurora
+- raya_nebulosa
+- pez_espada_solar
+- carpa_oro_viejo
+- pez_linterna_abisal
+- salmon_magma
+- pez_fantasma
+- pez_cometa
+health:
+  '1': 500
+  '2': 2400
+  '3': 11500
+  '4': 55000
+  '5': 262500
+  '6': 1250000
+  '7': 5937500
+  '8': 28125000
+  '9': 132812500
+  '10': 625000000
+damage:
+  '1': 55
+  '2': 120
+  '3': 300
+  '4': 1100
+  '5': 4000
+  '6': 9400
+  '7': 18750
+  '8': 36700
+  '9': 73000
+  '10': 133000

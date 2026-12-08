@@ -82,6 +82,12 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         Bukkit.getScheduler().runTaskTimer(this,()->{for(Player p:Bukkit.getOnlinePlayers())if(enabled(p)){pay(p);save(p.getUniqueId());}},1200,1200);
     }
     private void register(Entry e){entries.put(e.id,e);for(Material m:e.materials)statIndex.computeIfAbsent(e.stat+":"+m.name(),k->new ArrayList<>()).add(e.id);}
+    /** E5 añade trofeos y especies sin reemplazar el catálogo instalado ni sembrar historia inventada. */
+    public void registerFishing(String id,String name,boolean creature){
+        if(!id.matches("(trofeo_[a-z0-9_]+|astral_[a-z0-9_]+)"))throw new IllegalArgumentException(id);
+        String key=creature?"mythic_"+id:id;
+        register(new Entry(key,name,creature?"bestiario":"pesca","CUSTOM",List.of(),getConfig().getIntegerList(creature?"best_thresholds":"collections.capturas.thresholds")));
+    }
     /** E4 registra IDs Mythic sin sustituir catálogos/configuraciones instalados. */
     public void registerHuntBoss(String mythic, String name) {
         if (!mythic.matches("astral_(rey_colmena|lobo_eclipse|senor_brasas|coloso_vacio)")) throw new IllegalArgumentException(mythic);

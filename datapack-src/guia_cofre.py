@@ -1070,7 +1070,8 @@ def menus(data=None):
     for name in ('guia_astral', 'guia_astral_n'):
         if name in out:
             from cazas import menu_access as cazas_access
-            out[name] = cazas_access(lore_access(out[name]))
+            from pesca import menu_access as pesca_access
+            out[name] = pesca_access(cazas_access(lore_access(out[name])))
     return out
 
 

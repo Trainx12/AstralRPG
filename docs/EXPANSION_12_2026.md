@@ -259,3 +259,18 @@ Vacío usa punto detrás sólo si es seguro y, si no, otro cercano. No se tocaro
 Verificado en Paper 26.1.2 / Java 25: 128 controles de runtime, 13 de entrega y
 28 regresiones de Defensa/gemas sin fallas. Dos clientes, economía real Vault/Essentials,
 party, Bestiario, clones, tier y persistencia; alcance exacto en la entrega.
+
+## Estado E5 (08/12/2026)
+
+Preparado AstralPesca: seis cañas nativas con animación cast existente, carnadas,
+doce peces con cuatro calidades, pez del día y colección propia E2; once criaturas
+por zona con escala canónica, renacimiento y drops; diez modelos existentes y un
+tentáculo provisional. Mareas E1 recibe 2p respirar/nadar y 4p +3 puntos de criatura/
++20% daño marino. Arpón lanzado con regreso y caña que atrae mediante armas E7.
+Privado por defecto, sólo ByTrainx; `/pesca publico si|no` admin. Sin Set del Abismo,
+sin anuncios ni despliegue. Entrega: [e5-pesca](../build/deploy/e5-pesca.md),
+detalles: [PESCA.md](PESCA.md). FINAL remoto por verificar; delta propio, sin R2.
+Cliente visual, consola remota y prueba del dueño en sala pendientes.
+Verificado en Paper 26.1.2 / Java 25: 147 controles de runtime y 12 de entrega sin
+fallas; seis cañas nativas, Océano sumergido, lava, Mareas, armas, E2 y reinicio.
+Auditorías de terceros y referencias del delta aprobadas; alcance en la entrega.
