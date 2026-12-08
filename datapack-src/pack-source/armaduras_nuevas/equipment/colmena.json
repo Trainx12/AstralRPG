@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "astral:colmena"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "astral:colmena"
+      }
+    ]
+  }
+}

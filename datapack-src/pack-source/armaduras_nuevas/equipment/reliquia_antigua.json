@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "astral:reliquia_antigua"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "astral:reliquia_antigua"
+      }
+    ]
+  }
+}

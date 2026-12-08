@@ -254,3 +254,73 @@ def render(layers, yaw, pitch=12):
                 alpha[y_min:y_max + 1, x_min:x_max + 1][m] = 1
     img = np.dstack([color, alpha])
     return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), 'RGBA')
+
+
+def render_view(layers, yaw, pitch=12, w=None, h=None, scale=None, center=(0.0, 16.0, 0.0), y_shift=4.0,
+                ambient=0.55, diffuse=0.45):
+    """Variante configurable de render() con recorte limpio de UV por quad (no altera render())."""
+    w = w or W
+    h = h or H
+    sc = scale or S
+    ctr = np.array(center, float)
+    color = np.zeros((h, w, 3), np.float32)
+    alpha = np.zeros((h, w), np.float32)
+    zbuf = np.full((h, w), np.inf, np.float32)
+    R = rot_matrix(pitch, 0, 0) @ rot_matrix(0, yaw, 0)
+    light_cam = R @ LIGHT
+    for li, (quads, tex) in enumerate(layers):
+        th, tw = tex.shape[:2]
+        bias = -0.02 * li
+        for pts, uvs in quads:
+            P = (pts - ctr) @ R.T
+            n = np.cross(P[1] - P[0], P[3] - P[0])
+            nn = np.linalg.norm(n)
+            if nn < 1e-9:
+                continue
+            n /= nn
+            shade = ambient + diffuse * abs(float(n @ light_cam))
+            sx = w / 2.0 - P[:, 0] * sc
+            sy = h / 2.0 - P[:, 1] * sc + y_shift * sc
+            sz = P[:, 2] + bias
+            u_lo, u_hi = float(uvs[:, 0].min()), float(uvs[:, 0].max())
+            v_lo, v_hi = float(uvs[:, 1].min()), float(uvs[:, 1].max())
+            tx_lo = max(0, min(tw - 1, int(round(u_lo * tw))))
+            tx_hi = max(tx_lo, min(tw - 1, int(round(u_hi * tw)) - 1))
+            ty_lo = max(0, min(th - 1, int(round(v_lo * th))))
+            ty_hi = max(ty_lo, min(th - 1, int(round(v_hi * th)) - 1))
+            for tri in ((0, 1, 2), (0, 2, 3)):
+                xs, ys = sx[list(tri)], sy[list(tri)]
+                x_min = int(max(0, math.floor(xs.min())))
+                x_max = int(min(w - 1, math.ceil(xs.max())))
+                y_min = int(max(0, math.floor(ys.min())))
+                y_max = int(min(h - 1, math.ceil(ys.max())))
+                if x_min > x_max or y_min > y_max:
+                    continue
+                gx, gy = np.meshgrid(np.arange(x_min, x_max + 1) + 0.5, np.arange(y_min, y_max + 1) + 0.5)
+                (x0, x1, x2), (y0, y1, y2) = xs, ys
+                den = (y1 - y2) * (x0 - x2) + (x2 - x1) * (y0 - y2)
+                if abs(den) < 1e-9:
+                    continue
+                a = ((y1 - y2) * (gx - x2) + (x2 - x1) * (gy - y2)) / den
+                b = ((y2 - y0) * (gx - x2) + (x0 - x2) * (gy - y2)) / den
+                c = 1.0 - a - b
+                m = (a >= -1e-4) & (b >= -1e-4) & (c >= -1e-4)
+                if not m.any():
+                    continue
+                z = a * sz[tri[0]] + b * sz[tri[1]] + c * sz[tri[2]]
+                uv = uvs[list(tri)]
+                u = np.clip(a * uv[0, 0] + b * uv[1, 0] + c * uv[2, 0], u_lo, u_hi)
+                v = np.clip(a * uv[0, 1] + b * uv[1, 1] + c * uv[2, 1], v_lo, v_hi)
+                tu = np.clip(np.floor(u * tw).astype(int), tx_lo, tx_hi)
+                tv = np.clip(np.floor(v * th).astype(int), ty_lo, ty_hi)
+                texel = tex[tv, tu]
+                m &= texel[..., 3] > 0.5
+                sub_z = zbuf[y_min:y_max + 1, x_min:x_max + 1]
+                m &= z < sub_z
+                if not m.any():
+                    continue
+                sub_z[m] = z[m]
+                color[y_min:y_max + 1, x_min:x_max + 1][m] = texel[..., :3][m] * shade
+                alpha[y_min:y_max + 1, x_min:x_max + 1][m] = 1.0
+    img = np.dstack([color, alpha])
+    return Image.fromarray((np.clip(img, 0, 1) * 255).astype(np.uint8), 'RGBA')
