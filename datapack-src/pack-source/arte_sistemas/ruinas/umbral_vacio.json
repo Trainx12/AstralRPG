@@ -4,11 +4,11 @@
   "sistema": "E10",
   "tipo": "ruina_astral",
   "huella": {
-    "ancho_x": 9,
-    "alto_y": 9,
-    "largo_z": 13
+    "ancho_x": 13,
+    "alto_y": 12,
+    "largo_z": 15
   },
-  "bloques_totales": 159,
+  "bloques_totales": 384,
   "acertijo_tipo": "rotar_cristales",
   "descripcion": "Rota los 3 cristales de amatista para alinear sus haces hacia el nucleo central.",
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem",
@@ -17,72 +17,72 @@
   "coordenadas_relativas": {
     "nucleo_central": {
       "pos": [
-        4,
-        4,
-        3
+        6,
+        6,
+        4
       ],
       "bloque": "minecraft:amethyst_block",
       "rol": "nucleo_objetivo"
     },
     "cristal_1": {
       "pos": [
-        2,
-        2,
-        7
+        3,
+        3,
+        8
       ],
       "bloque": "minecraft:amethyst_block",
       "rol": "cristal_rotable",
       "direccion_objetivo": "east",
       "cluster": [
-        2,
         3,
-        7
+        4,
+        8
       ]
     },
     "cristal_2": {
       "pos": [
-        4,
-        2,
-        9
+        6,
+        3,
+        10
       ],
       "bloque": "minecraft:amethyst_block",
       "rol": "cristal_rotable",
       "direccion_objetivo": "north",
       "cluster": [
+        6,
         4,
-        3,
-        9
+        10
       ]
     },
     "cristal_3": {
       "pos": [
-        6,
-        2,
-        7
+        9,
+        3,
+        8
       ],
       "bloque": "minecraft:amethyst_block",
       "rol": "cristal_rotable",
       "direccion_objetivo": "west",
       "cluster": [
-        6,
-        3,
-        7
+        9,
+        4,
+        8
       ]
     },
     "cofre": {
       "pos": [
-        4,
-        1,
-        1
+        6,
+        3,
+        2
       ],
       "bloque": "minecraft:chest[facing=south]",
       "rol": "cofre_recompensa"
     },
     "entrada": {
       "pos": [
-        4,
-        1,
-        12
+        6,
+        2,
+        13
       ],
       "bloque": "minecraft:air",
       "rol": "punto_entrada"

@@ -4,11 +4,11 @@
   "sistema": "E10",
   "tipo": "ruina_astral",
   "huella": {
-    "ancho_x": 7,
-    "alto_y": 8,
-    "largo_z": 11
+    "ancho_x": 11,
+    "alto_y": 11,
+    "largo_z": 13
   },
-  "bloques_totales": 155,
+  "bloques_totales": 344,
   "acertijo_tipo": "encender_brasas",
   "descripcion": "Enciende los 3 braseros del santuario con fuego o redstone para activar el altar.",
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.schem",
@@ -17,9 +17,9 @@
   "coordenadas_relativas": {
     "brasa_1": {
       "pos": [
-        1,
-        2,
-        5
+        3,
+        3,
+        6
       ],
       "bloque": "minecraft:campfire[lit=false]",
       "rol": "brasero_fuego",
@@ -27,9 +27,9 @@
     },
     "brasa_2": {
       "pos": [
+        5,
         3,
-        2,
-        3
+        4
       ],
       "bloque": "minecraft:campfire[lit=false]",
       "rol": "brasero_fuego",
@@ -37,9 +37,9 @@
     },
     "brasa_3": {
       "pos": [
-        5,
-        2,
-        5
+        7,
+        3,
+        6
       ],
       "bloque": "minecraft:campfire[lit=false]",
       "rol": "brasero_fuego",
@@ -47,18 +47,18 @@
     },
     "cofre": {
       "pos": [
+        5,
         3,
-        1,
-        1
+        2
       ],
       "bloque": "minecraft:chest[facing=south]",
       "rol": "cofre_recompensa"
     },
     "entrada": {
       "pos": [
-        3,
-        1,
-        10
+        5,
+        2,
+        11
       ],
       "bloque": "minecraft:air",
       "rol": "punto_entrada"

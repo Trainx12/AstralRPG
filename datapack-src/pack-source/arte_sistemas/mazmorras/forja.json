@@ -12,7 +12,7 @@
     "forja_volcano_5",
     "forja_volcano_6"
   ],
-  "bloques_colocados": 160,
+  "bloques_colocados": 200,
   "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/forja_comandos.txt",
   "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/forja.json",
   "secretos": [

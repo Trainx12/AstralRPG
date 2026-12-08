@@ -1,4 +1,4 @@
-# Ruina Astral: Prefab: Pared Falsa (prefab_pared_falsa) — huella 5x5, alto 5
+# Ruina Astral: Prefab: Pared Falsa (prefab_pared_falsa) — huella 5x5, alto 5, 100 bloques
 # Acertijo: pared_falsa | Ejecutar con: execute positioned <X> <Y> <Z> run ...
 fill ~0 ~0 ~0 ~4 ~4 ~4 minecraft:air
 setblock ~0 ~0 ~0 minecraft:stone_bricks

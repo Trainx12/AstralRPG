@@ -9,7 +9,7 @@
     "alto_y": 5,
     "largo_z": 7
   },
-  "bloques_totales": 64,
+  "bloques_totales": 84,
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.schem",
   "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria_comandos.txt",
   "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.json",

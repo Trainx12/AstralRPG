@@ -9,7 +9,7 @@
     "alto_y": 5,
     "largo_z": 7
   },
-  "bloques_totales": 63,
+  "bloques_totales": 82,
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.schem",
   "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso_comandos.txt",
   "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.json",

@@ -4,11 +4,11 @@
   "sistema": "E10",
   "tipo": "ruina_astral",
   "huella": {
-    "ancho_x": 9,
-    "alto_y": 8,
-    "largo_z": 11
+    "ancho_x": 13,
+    "alto_y": 11,
+    "largo_z": 13
   },
-  "bloques_totales": 158,
+  "bloques_totales": 306,
   "acertijo_tipo": "pedestales_estelares",
   "descripcion": "Alinea los 3 pedestales estelares con la misma constelacion para abrir el cofre.",
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem",
@@ -17,56 +17,56 @@
   "coordenadas_relativas": {
     "pedestal_1": {
       "pos": [
-        2,
-        2,
-        3
+        3,
+        3,
+        5
       ],
       "bloque": "minecraft:amethyst_cluster[facing=up]",
       "rol": "pedestal_estelar",
       "base": [
+        3,
         2,
-        1,
-        3
+        5
       ],
       "estado_inicial": 0,
       "estado_objetivo": 2
     },
     "pedestal_2": {
       "pos": [
-        4,
-        2,
-        2
+        6,
+        3,
+        3
       ],
       "bloque": "minecraft:amethyst_cluster[facing=up]",
       "rol": "pedestal_estelar",
       "base": [
-        4,
-        1,
-        2
+        6,
+        2,
+        3
       ],
       "estado_inicial": 0,
       "estado_objetivo": 2
     },
     "pedestal_3": {
       "pos": [
-        6,
-        2,
-        3
+        9,
+        3,
+        5
       ],
       "bloque": "minecraft:amethyst_cluster[facing=up]",
       "rol": "pedestal_estelar",
       "base": [
-        6,
-        1,
-        3
+        9,
+        2,
+        5
       ],
       "estado_inicial": 0,
       "estado_objetivo": 2
     },
     "cofre": {
       "pos": [
-        4,
-        1,
+        6,
+        3,
         1
       ],
       "bloque": "minecraft:chest[facing=south]",
@@ -74,9 +74,9 @@
     },
     "entrada": {
       "pos": [
-        4,
-        1,
-        10
+        6,
+        2,
+        11
       ],
       "bloque": "minecraft:air",
       "rol": "punto_entrada"

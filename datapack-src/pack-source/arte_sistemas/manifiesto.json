@@ -28,18 +28,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 5.69,
-        "alto_y": 3.18,
-        "largo_z": 4.01
+        "ancho_x": 5.97,
+        "alto_y": 3.07,
+        "largo_z": 4.69
       },
       "hitbox_bloques": {
         "ancho_x": 3.25,
         "alto_y": 2.75,
         "largo_z": 3.0
       },
-      "cubos": 83,
+      "cubos": 261,
       "huesos": 23,
-      "notas": "Jefe E4 arañas; habilidades: telarana, salto_colmena; usar s=1.0 (ya a escala jugable ~2.8b alto x 4.6b ancho)."
+      "notas": "Jefe E4 arañas; habilidades: telarana, salto_colmena; usar s=1.0 (ya a escala jugable ~3.2b alto x 5.6b ancho)."
     },
     {
       "id": "astral_lobo_eclipse",
@@ -55,18 +55,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 2.0,
-        "alto_y": 3.38,
-        "largo_z": 5.54
+        "ancho_x": 1.82,
+        "alto_y": 3.57,
+        "largo_z": 5.66
       },
       "hitbox_bloques": {
         "ancho_x": 2.25,
         "alto_y": 3.0,
         "largo_z": 3.5
       },
-      "cubos": 62,
-      "huesos": 11,
-      "notas": "Jefe E4 lobos/zombis; habilidades: aullido, zarpazo_eclipse; usar s=1.0 (~3.1b alto x 4.5b largo)."
+      "cubos": 189,
+      "huesos": 12,
+      "notas": "Jefe E4 lobos/zombis; habilidades: aullido, zarpazo_eclipse; usar s=1.0 (~3.4b alto x 5.6b largo)."
     },
     {
       "id": "astral_senor_brasas",
@@ -82,18 +82,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 3.88,
-        "alto_y": 4.53,
-        "largo_z": 1.33
+        "ancho_x": 4.33,
+        "alto_y": 4.83,
+        "largo_z": 1.48
       },
       "hitbox_bloques": {
         "ancho_x": 3.0,
         "alto_y": 4.12,
         "largo_z": 2.0
       },
-      "cubos": 44,
+      "cubos": 167,
       "huesos": 8,
-      "notas": "Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.1b alto)."
+      "notas": "Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.8b alto)."
     },
     {
       "id": "astral_coloso_vacio",
@@ -109,18 +109,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 4.41,
-        "alto_y": 5.33,
-        "largo_z": 1.24
+        "ancho_x": 4.49,
+        "alto_y": 5.64,
+        "largo_z": 1.29
       },
       "hitbox_bloques": {
         "ancho_x": 2.25,
         "alto_y": 5.25,
         "largo_z": 1.5
       },
-      "cubos": 35,
+      "cubos": 159,
       "huesos": 11,
-      "notas": "Jefe E4 End; habilidades: pulso_vacio, clones_vacio; usar s=1.0 (~5.25b alto jugable, NO 40b)."
+      "notas": "Jefe E4 End; habilidades: pulso_vacio, clones_vacio; usar s=1.0 (~5.6b alto jugable, NO 40b)."
     }
   ],
   "criaturas_marinas": [
@@ -137,16 +137,16 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.56,
-        "alto_y": 0.94,
-        "largo_z": 2.91
+        "ancho_x": 1.94,
+        "alto_y": 1.12,
+        "largo_z": 3.79
       },
       "hitbox_bloques": {
         "ancho_x": 1.38,
         "alto_y": 1.25,
         "largo_z": 2.12
       },
-      "cubos": 31,
+      "cubos": 77,
       "huesos": 11,
       "notas": "Criatura marina normal (Survival/Oceano). Anims: idle, walk, swim, attack, death."
     },
@@ -163,16 +163,16 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 0.59,
-        "alto_y": 0.66,
-        "largo_z": 3.66
+        "ancho_x": 1.02,
+        "alto_y": 0.78,
+        "largo_z": 4.38
       },
       "hitbox_bloques": {
         "ancho_x": 0.88,
         "alto_y": 0.69,
         "largo_z": 2.75
       },
-      "cubos": 20,
+      "cubos": 67,
       "huesos": 9,
       "notas": "Criatura marina normal (Survival/Oceano). Nado sinuoso 5 segmentos."
     },
@@ -189,16 +189,16 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 2.38,
-        "alto_y": 1.06,
-        "largo_z": 2.19
+        "ancho_x": 2.58,
+        "alto_y": 1.16,
+        "largo_z": 2.29
       },
       "hitbox_bloques": {
         "ancho_x": 2.0,
         "alto_y": 1.12,
         "largo_z": 1.75
       },
-      "cubos": 26,
+      "cubos": 84,
       "huesos": 11,
       "notas": "Criatura marina normal (Survival/Oceano). Pinzas y 6 patas acorazadas."
     },
@@ -215,16 +215,16 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 0.69,
-        "alto_y": 1.82,
-        "largo_z": 4.25
+        "ancho_x": 1.27,
+        "alto_y": 1.93,
+        "largo_z": 4.83
       },
       "hitbox_bloques": {
         "ancho_x": 1.38,
         "alto_y": 1.88,
         "largo_z": 2.75
       },
-      "cubos": 27,
+      "cubos": 65,
       "huesos": 9,
       "notas": "Criatura marina normal (Oceano Astral). Cuello alzado y cuerpo en S."
     },
@@ -241,18 +241,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.5,
-        "alto_y": 2.28,
-        "largo_z": 1.5
+        "ancho_x": 1.6,
+        "alto_y": 2.42,
+        "largo_z": 1.6
       },
       "hitbox_bloques": {
         "ancho_x": 1.5,
         "alto_y": 2.12,
         "largo_z": 1.5
       },
-      "cubos": 28,
+      "cubos": 67,
       "huesos": 11,
-      "notas": "Criatura marina normal (lluvia/Oceano). Campana brillante y 8 rayos."
+      "notas": "Criatura marina normal (lluvia/Oceano). Campana organica translucida y 8 rayos."
     },
     {
       "id": "astral_ahogado_ancestral",
@@ -267,18 +267,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.5,
-        "alto_y": 2.84,
-        "largo_z": 0.76
+        "ancho_x": 1.59,
+        "alto_y": 3.05,
+        "largo_z": 0.79
       },
       "hitbox_bloques": {
         "ancho_x": 1.12,
         "alto_y": 2.25,
         "largo_z": 0.88
       },
-      "cubos": 25,
+      "cubos": 76,
       "huesos": 8,
-      "notas": "Criatura marina normal (Oceano). Guerrero con corona de coral y tridente."
+      "notas": "Criatura marina normal (Oceano). Guerrero con corona de coral, algas y tridente."
     },
     {
       "id": "astral_tiburon_astral",
@@ -293,16 +293,16 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 2.44,
-        "alto_y": 1.44,
-        "largo_z": 4.19
+        "ancho_x": 2.95,
+        "alto_y": 1.81,
+        "largo_z": 4.66
       },
       "hitbox_bloques": {
         "ancho_x": 1.5,
         "alto_y": 1.12,
         "largo_z": 3.25
       },
-      "cubos": 16,
+      "cubos": 74,
       "huesos": 6,
       "notas": "Criatura marina rara (Oceano). Constelaciones brillantes en el cuerpo."
     },
@@ -319,18 +319,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.57,
-        "alto_y": 1.0,
-        "largo_z": 3.5
+        "ancho_x": 1.7,
+        "alto_y": 1.09,
+        "largo_z": 3.84
       },
       "hitbox_bloques": {
         "ancho_x": 1.38,
         "alto_y": 0.94,
         "largo_z": 2.62
       },
-      "cubos": 27,
+      "cubos": 85,
       "huesos": 10,
-      "notas": "Criatura de lava (Nether, cana de lava). Cresta flameante."
+      "notas": "Criatura de lava (Nether, cana de lava). Cresta flameante y branquias."
     },
     {
       "id": "astral_golem_magma_marino",
@@ -345,18 +345,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 2.88,
-        "alto_y": 2.8,
-        "largo_z": 1.07
+        "ancho_x": 3.1,
+        "alto_y": 3.01,
+        "largo_z": 1.13
       },
       "hitbox_bloques": {
         "ancho_x": 2.25,
         "alto_y": 2.75,
         "largo_z": 1.5
       },
-      "cubos": 22,
+      "cubos": 79,
       "huesos": 8,
-      "notas": "Criatura marina rara (Oceano/Nether). Prismarina, coral y nucleo de magma."
+      "notas": "Criatura marina rara (Oceano/Nether). Prismarina, corales, algas y nucleo de magma."
     },
     {
       "id": "astral_leviatan_astral",
@@ -372,18 +372,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 2.31,
-        "alto_y": 2.33,
-        "largo_z": 8.12
+        "ancho_x": 3.58,
+        "alto_y": 2.79,
+        "largo_z": 8.79
       },
       "hitbox_bloques": {
         "ancho_x": 2.38,
         "alto_y": 2.62,
         "largo_z": 4.5
       },
-      "cubos": 49,
+      "cubos": 147,
       "huesos": 10,
-      "notas": "LEGENDARIA (1/3000 Oceano). Largo en S ~6.5b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral."
+      "notas": "LEGENDARIA (1/3000 Oceano). Largo en S ~7b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral."
     }
   ],
   "npcs": [
@@ -397,16 +397,16 @@
         "saludo"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.12,
+        "ancho_x": 1.14,
         "alto_y": 1.84,
-        "largo_z": 0.78
+        "largo_z": 0.79
       },
       "hitbox_bloques": {
         "ancho_x": 0.6,
         "alto_y": 1.8,
         "largo_z": 0.6
       },
-      "cubos": 40,
+      "cubos": 92,
       "huesos": 8,
       "notas": "NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo} en ~onInteract)."
     }
@@ -863,11 +863,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 9,
-        "alto_y": 8,
-        "largo_z": 11
+        "ancho_x": 13,
+        "alto_y": 11,
+        "largo_z": 13
       },
-      "bloques_totales": 158,
+      "bloques_totales": 306,
       "acertijo_tipo": "pedestales_estelares",
       "descripcion": "Alinea los 3 pedestales estelares con la misma constelacion para abrir el cofre.",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem",
@@ -876,56 +876,56 @@
       "coordenadas_relativas": {
         "pedestal_1": {
           "pos": [
-            2,
-            2,
-            3
+            3,
+            3,
+            5
           ],
           "bloque": "minecraft:amethyst_cluster[facing=up]",
           "rol": "pedestal_estelar",
           "base": [
+            3,
             2,
-            1,
-            3
+            5
           ],
           "estado_inicial": 0,
           "estado_objetivo": 2
         },
         "pedestal_2": {
           "pos": [
-            4,
-            2,
-            2
+            6,
+            3,
+            3
           ],
           "bloque": "minecraft:amethyst_cluster[facing=up]",
           "rol": "pedestal_estelar",
           "base": [
-            4,
-            1,
-            2
+            6,
+            2,
+            3
           ],
           "estado_inicial": 0,
           "estado_objetivo": 2
         },
         "pedestal_3": {
           "pos": [
-            6,
-            2,
-            3
+            9,
+            3,
+            5
           ],
           "bloque": "minecraft:amethyst_cluster[facing=up]",
           "rol": "pedestal_estelar",
           "base": [
-            6,
-            1,
-            3
+            9,
+            2,
+            5
           ],
           "estado_inicial": 0,
           "estado_objetivo": 2
         },
         "cofre": {
           "pos": [
-            4,
-            1,
+            6,
+            3,
             1
           ],
           "bloque": "minecraft:chest[facing=south]",
@@ -933,9 +933,9 @@
         },
         "entrada": {
           "pos": [
-            4,
-            1,
-            10
+            6,
+            2,
+            11
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -948,11 +948,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 7,
-        "alto_y": 7,
-        "largo_z": 9
+        "ancho_x": 11,
+        "alto_y": 10,
+        "largo_z": 13
       },
-      "bloques_totales": 198,
+      "bloques_totales": 419,
       "acertijo_tipo": "tablillas_runicas",
       "descripcion": "Activa las 3 tablillas runicas en la secuencia correcta (R -> G -> K).",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem",
@@ -961,57 +961,57 @@
       "coordenadas_relativas": {
         "tablilla_1": {
           "pos": [
+            4,
             2,
-            2,
-            2
+            3
           ],
           "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
           "rol": "tablilla_runica",
           "orden": 1,
           "simbolo": "R",
           "soporte": [
+            4,
             2,
-            2,
-            1
+            2
           ]
         },
         "tablilla_2": {
           "pos": [
-            3,
+            5,
             2,
-            2
+            3
           ],
           "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
           "rol": "tablilla_runica",
           "orden": 2,
           "simbolo": "G",
           "soporte": [
-            3,
+            5,
             2,
-            1
+            2
           ]
         },
         "tablilla_3": {
           "pos": [
-            4,
+            6,
             2,
-            2
+            3
           ],
           "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
           "rol": "tablilla_runica",
           "orden": 3,
           "simbolo": "K",
           "soporte": [
-            4,
+            6,
             2,
-            1
+            2
           ]
         },
         "cofre": {
           "pos": [
-            3,
+            5,
             1,
-            4
+            6
           ],
           "bloque": "minecraft:chest[facing=south]",
           "rol": "cofre_recompensa",
@@ -1019,9 +1019,9 @@
         },
         "entrada": {
           "pos": [
-            3,
+            5,
             1,
-            7
+            11
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -1034,11 +1034,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 9,
-        "alto_y": 7,
-        "largo_z": 9
+        "ancho_x": 13,
+        "alto_y": 10,
+        "largo_z": 13
       },
-      "bloques_totales": 197,
+      "bloques_totales": 495,
       "acertijo_tipo": "canales_agua",
       "descripcion": "Acciona las 3 compuertas para redirigir los canales de agua y llenar el pozo central.",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem",
@@ -1047,56 +1047,56 @@
       "coordenadas_relativas": {
         "canal_1": {
           "pos": [
-            3,
-            2,
-            2
+            5,
+            4,
+            3
           ],
           "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
           "rol": "palanca_compuerta",
           "compuerta_pos": [
-            4,
-            1,
-            2
+            6,
+            2,
+            3
           ],
           "direccion": "north",
           "al_abrir": "minecraft:water"
         },
         "canal_2": {
           "pos": [
-            2,
-            2,
-            3
+            3,
+            4,
+            5
           ],
           "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
           "rol": "palanca_compuerta",
           "compuerta_pos": [
+            3,
             2,
-            1,
-            4
+            6
           ],
           "direccion": "west",
           "al_abrir": "minecraft:water"
         },
         "canal_3": {
           "pos": [
-            6,
-            2,
-            3
+            9,
+            4,
+            5
           ],
           "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
           "rol": "palanca_compuerta",
           "compuerta_pos": [
-            6,
-            1,
-            4
+            9,
+            2,
+            6
           ],
           "direccion": "east",
           "al_abrir": "minecraft:water"
         },
         "cofre": {
           "pos": [
+            6,
             4,
-            2,
             1
           ],
           "bloque": "minecraft:chest[facing=south]",
@@ -1104,9 +1104,9 @@
         },
         "entrada": {
           "pos": [
-            4,
-            2,
-            8
+            6,
+            3,
+            11
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -1119,11 +1119,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 7,
-        "alto_y": 8,
-        "largo_z": 11
+        "ancho_x": 11,
+        "alto_y": 11,
+        "largo_z": 13
       },
-      "bloques_totales": 155,
+      "bloques_totales": 344,
       "acertijo_tipo": "encender_brasas",
       "descripcion": "Enciende los 3 braseros del santuario con fuego o redstone para activar el altar.",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/santuario_brasas.schem",
@@ -1132,9 +1132,9 @@
       "coordenadas_relativas": {
         "brasa_1": {
           "pos": [
-            1,
-            2,
-            5
+            3,
+            3,
+            6
           ],
           "bloque": "minecraft:campfire[lit=false]",
           "rol": "brasero_fuego",
@@ -1142,9 +1142,9 @@
         },
         "brasa_2": {
           "pos": [
+            5,
             3,
-            2,
-            3
+            4
           ],
           "bloque": "minecraft:campfire[lit=false]",
           "rol": "brasero_fuego",
@@ -1152,9 +1152,9 @@
         },
         "brasa_3": {
           "pos": [
-            5,
-            2,
-            5
+            7,
+            3,
+            6
           ],
           "bloque": "minecraft:campfire[lit=false]",
           "rol": "brasero_fuego",
@@ -1162,18 +1162,18 @@
         },
         "cofre": {
           "pos": [
+            5,
             3,
-            1,
-            1
+            2
           ],
           "bloque": "minecraft:chest[facing=south]",
           "rol": "cofre_recompensa"
         },
         "entrada": {
           "pos": [
-            3,
-            1,
-            10
+            5,
+            2,
+            11
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -1186,11 +1186,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 11,
-        "alto_y": 8,
-        "largo_z": 11
+        "ancho_x": 15,
+        "alto_y": 11,
+        "largo_z": 15
       },
-      "bloques_totales": 230,
+      "bloques_totales": 518,
       "acertijo_tipo": "campanas_melodia",
       "descripcion": "Haz sonar las 4 campanas en el orden correcto de la melodia astral (1 -> 2 -> 3 -> 4).",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/jardin_eco.schem",
@@ -1199,9 +1199,9 @@
       "coordenadas_relativas": {
         "campana_1": {
           "pos": [
-            4,
-            4,
-            2
+            5,
+            5,
+            3
           ],
           "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
           "rol": "campana_eco",
@@ -1210,9 +1210,9 @@
         },
         "campana_2": {
           "pos": [
-            6,
-            4,
-            2
+            9,
+            5,
+            3
           ],
           "bloque": "minecraft:bell[attachment=ceiling,facing=north]",
           "rol": "campana_eco",
@@ -1221,9 +1221,9 @@
         },
         "campana_3": {
           "pos": [
-            2,
-            4,
-            5
+            3,
+            5,
+            7
           ],
           "bloque": "minecraft:bell[attachment=ceiling,facing=west]",
           "rol": "campana_eco",
@@ -1232,9 +1232,9 @@
         },
         "campana_4": {
           "pos": [
-            8,
-            4,
-            5
+            11,
+            5,
+            7
           ],
           "bloque": "minecraft:bell[attachment=ceiling,facing=east]",
           "rol": "campana_eco",
@@ -1243,18 +1243,18 @@
         },
         "cofre": {
           "pos": [
-            5,
-            1,
-            2
+            7,
+            3,
+            3
           ],
           "bloque": "minecraft:chest[facing=south]",
           "rol": "cofre_recompensa"
         },
         "entrada": {
           "pos": [
-            5,
-            1,
-            10
+            7,
+            2,
+            13
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -1267,11 +1267,11 @@
       "sistema": "E10",
       "tipo": "ruina_astral",
       "huella": {
-        "ancho_x": 9,
-        "alto_y": 9,
-        "largo_z": 13
+        "ancho_x": 13,
+        "alto_y": 12,
+        "largo_z": 15
       },
-      "bloques_totales": 159,
+      "bloques_totales": 384,
       "acertijo_tipo": "rotar_cristales",
       "descripcion": "Rota los 3 cristales de amatista para alinear sus haces hacia el nucleo central.",
       "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/umbral_vacio.schem",
@@ -1280,72 +1280,72 @@
       "coordenadas_relativas": {
         "nucleo_central": {
           "pos": [
-            4,
-            4,
-            3
+            6,
+            6,
+            4
           ],
           "bloque": "minecraft:amethyst_block",
           "rol": "nucleo_objetivo"
         },
         "cristal_1": {
           "pos": [
-            2,
-            2,
-            7
+            3,
+            3,
+            8
           ],
           "bloque": "minecraft:amethyst_block",
           "rol": "cristal_rotable",
           "direccion_objetivo": "east",
           "cluster": [
-            2,
             3,
-            7
+            4,
+            8
           ]
         },
         "cristal_2": {
           "pos": [
-            4,
-            2,
-            9
+            6,
+            3,
+            10
           ],
           "bloque": "minecraft:amethyst_block",
           "rol": "cristal_rotable",
           "direccion_objetivo": "north",
           "cluster": [
+            6,
             4,
-            3,
-            9
+            10
           ]
         },
         "cristal_3": {
           "pos": [
-            6,
-            2,
-            7
+            9,
+            3,
+            8
           ],
           "bloque": "minecraft:amethyst_block",
           "rol": "cristal_rotable",
           "direccion_objetivo": "west",
           "cluster": [
-            6,
-            3,
-            7
+            9,
+            4,
+            8
           ]
         },
         "cofre": {
           "pos": [
-            4,
-            1,
-            1
+            6,
+            3,
+            2
           ],
           "bloque": "minecraft:chest[facing=south]",
           "rol": "cofre_recompensa"
         },
         "entrada": {
           "pos": [
-            4,
-            1,
-            12
+            6,
+            2,
+            13
           ],
           "bloque": "minecraft:air",
           "rol": "punto_entrada"
@@ -1369,7 +1369,7 @@
           "mina_5",
           "mina_6"
         ],
-        "bloques_colocados": 140,
+        "bloques_colocados": 177,
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/mina_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/mina.json",
         "secretos": [
@@ -1589,7 +1589,7 @@
           "bosque_5",
           "bosque_6"
         ],
-        "bloques_colocados": 167,
+        "bloques_colocados": 203,
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/bosque_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/bosque.json",
         "secretos": [
@@ -1785,7 +1785,7 @@
           "tumba_5",
           "tumba_6"
         ],
-        "bloques_colocados": 127,
+        "bloques_colocados": 167,
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/tumba_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/tumba.json",
         "secretos": [
@@ -2026,7 +2026,7 @@
           "cumbre_hielo_5",
           "cumbre_hielo_6"
         ],
-        "bloques_colocados": 131,
+        "bloques_colocados": 168,
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/cumbre_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/cumbre.json",
         "secretos": [
@@ -2322,7 +2322,7 @@
           "forja_volcano_5",
           "forja_volcano_6"
         ],
-        "bloques_colocados": 160,
+        "bloques_colocados": 200,
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/forja_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/forja.json",
         "secretos": [
@@ -2652,7 +2652,7 @@
           "alto_y": 5,
           "largo_z": 7
         },
-        "bloques_totales": 74,
+        "bloques_totales": 94,
         "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.schem",
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.json",
@@ -2733,7 +2733,7 @@
           "alto_y": 5,
           "largo_z": 7
         },
-        "bloques_totales": 68,
+        "bloques_totales": 88,
         "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas.schem",
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_placas.json",
@@ -2790,7 +2790,7 @@
           "alto_y": 5,
           "largo_z": 7
         },
-        "bloques_totales": 64,
+        "bloques_totales": 84,
         "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.schem",
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_memoria.json",
@@ -2892,7 +2892,7 @@
           "alto_y": 5,
           "largo_z": 7
         },
-        "bloques_totales": 63,
+        "bloques_totales": 82,
         "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.schem",
         "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso_comandos.txt",
         "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_piso.json",

@@ -1,5 +1,5 @@
 # Mazmorra: Tumba del Rey de Arena (tumba) — mundo base: tumba (repetir cambiando minecraft:tumba por tumba_2..tumba_6)
-# 3 secretos + 1 sala de acertijo (memoria_bloques) — total 127 bloques puestos por nosotros.
+# 3 secretos + 1 sala de acertijo (memoria_bloques) — total 167 bloques puestos por nosotros.
 # Aplicable desde consola o como .mcfunction sin editar regiones de terceros.
 execute in minecraft:tumba run setblock -154 58 -110 minecraft:purpur_block
 execute in minecraft:tumba run setblock -152 58 -110 minecraft:sandstone_wall
@@ -7,13 +7,16 @@ execute in minecraft:tumba run setblock -153 59 -111 minecraft:sandstone
 execute in minecraft:tumba run setblock -154 59 -110 minecraft:sandstone_slab[type=top]
 execute in minecraft:tumba run setblock -152 59 -110 minecraft:sandstone_wall
 execute in minecraft:tumba run setblock -152 60 -110 minecraft:sandstone_slab[type=top]
-execute in minecraft:tumba run setblock -186 83 176 minecraft:purpur_block
+execute in minecraft:tumba run setblock -184 83 175 minecraft:purpur_block
+execute in minecraft:tumba run setblock -183 83 175 minecraft:purpur_block
+execute in minecraft:tumba run setblock -182 83 175 minecraft:purpur_block
+execute in minecraft:tumba run setblock -186 83 176 minecraft:purpur_pillar
 execute in minecraft:tumba run setblock -185 83 176 minecraft:purpur_block
 execute in minecraft:tumba run setblock -184 83 176 minecraft:purpur_block
 execute in minecraft:tumba run setblock -183 83 176 minecraft:purpur_block
 execute in minecraft:tumba run setblock -182 83 176 minecraft:purpur_block
 execute in minecraft:tumba run setblock -181 83 176 minecraft:purpur_block
-execute in minecraft:tumba run setblock -180 83 176 minecraft:purpur_block
+execute in minecraft:tumba run setblock -180 83 176 minecraft:purpur_pillar
 execute in minecraft:tumba run setblock -186 83 177 minecraft:purpur_block
 execute in minecraft:tumba run setblock -185 83 177 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -184 83 177 minecraft:smooth_sandstone
@@ -21,6 +24,7 @@ execute in minecraft:tumba run setblock -183 83 177 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -182 83 177 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -181 83 177 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -180 83 177 minecraft:purpur_block
+execute in minecraft:tumba run setblock -187 83 178 minecraft:purpur_block
 execute in minecraft:tumba run setblock -186 83 178 minecraft:purpur_block
 execute in minecraft:tumba run setblock -185 83 178 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -184 83 178 minecraft:redstone_lamp[lit=false]
@@ -28,6 +32,8 @@ execute in minecraft:tumba run setblock -183 83 178 minecraft:redstone_lamp[lit=
 execute in minecraft:tumba run setblock -182 83 178 minecraft:redstone_lamp[lit=false]
 execute in minecraft:tumba run setblock -181 83 178 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -180 83 178 minecraft:purpur_block
+execute in minecraft:tumba run setblock -179 83 178 minecraft:purpur_block
+execute in minecraft:tumba run setblock -187 83 179 minecraft:purpur_block
 execute in minecraft:tumba run setblock -186 83 179 minecraft:purpur_block
 execute in minecraft:tumba run setblock -185 83 179 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -184 83 179 minecraft:redstone_lamp[lit=false]
@@ -35,6 +41,8 @@ execute in minecraft:tumba run setblock -183 83 179 minecraft:redstone_lamp[lit=
 execute in minecraft:tumba run setblock -182 83 179 minecraft:redstone_lamp[lit=false]
 execute in minecraft:tumba run setblock -181 83 179 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -180 83 179 minecraft:purpur_block
+execute in minecraft:tumba run setblock -179 83 179 minecraft:purpur_block
+execute in minecraft:tumba run setblock -187 83 180 minecraft:purpur_block
 execute in minecraft:tumba run setblock -186 83 180 minecraft:purpur_block
 execute in minecraft:tumba run setblock -185 83 180 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -184 83 180 minecraft:redstone_lamp[lit=false]
@@ -42,6 +50,7 @@ execute in minecraft:tumba run setblock -183 83 180 minecraft:redstone_lamp[lit=
 execute in minecraft:tumba run setblock -182 83 180 minecraft:redstone_lamp[lit=false]
 execute in minecraft:tumba run setblock -181 83 180 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -180 83 180 minecraft:purpur_block
+execute in minecraft:tumba run setblock -179 83 180 minecraft:purpur_block
 execute in minecraft:tumba run setblock -186 83 181 minecraft:purpur_block
 execute in minecraft:tumba run setblock -185 83 181 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -184 83 181 minecraft:smooth_sandstone
@@ -49,13 +58,16 @@ execute in minecraft:tumba run setblock -183 83 181 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -182 83 181 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -181 83 181 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -180 83 181 minecraft:purpur_block
-execute in minecraft:tumba run setblock -186 83 182 minecraft:purpur_block
+execute in minecraft:tumba run setblock -186 83 182 minecraft:purpur_pillar
 execute in minecraft:tumba run setblock -185 83 182 minecraft:purpur_block
 execute in minecraft:tumba run setblock -184 83 182 minecraft:purpur_block
 execute in minecraft:tumba run setblock -183 83 182 minecraft:purpur_block
 execute in minecraft:tumba run setblock -182 83 182 minecraft:purpur_block
 execute in minecraft:tumba run setblock -181 83 182 minecraft:purpur_block
-execute in minecraft:tumba run setblock -180 83 182 minecraft:purpur_block
+execute in minecraft:tumba run setblock -180 83 182 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -184 83 183 minecraft:purpur_block
+execute in minecraft:tumba run setblock -183 83 183 minecraft:purpur_block
+execute in minecraft:tumba run setblock -182 83 183 minecraft:purpur_block
 execute in minecraft:tumba run setblock -177 83 183 minecraft:purpur_block
 execute in minecraft:tumba run setblock -178 83 185 minecraft:purpur_block
 execute in minecraft:tumba run setblock -177 83 185 minecraft:purpur_block
@@ -63,11 +75,27 @@ execute in minecraft:tumba run setblock -176 83 185 minecraft:purpur_block
 execute in minecraft:tumba run setblock -178 83 186 minecraft:purpur_block
 execute in minecraft:tumba run setblock -177 83 186 minecraft:purpur_block
 execute in minecraft:tumba run setblock -176 83 186 minecraft:purpur_block
+execute in minecraft:tumba run setblock -186 84 175 minecraft:sandstone_stairs[facing=south]
+execute in minecraft:tumba run setblock -180 84 175 minecraft:sandstone_stairs[facing=south]
+execute in minecraft:tumba run setblock -187 84 176 minecraft:sandstone_stairs[facing=east]
 execute in minecraft:tumba run setblock -186 84 176 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -185 84 176 minecraft:sandstone_wall
 execute in minecraft:tumba run setblock -183 84 176 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -181 84 176 minecraft:sandstone_wall
 execute in minecraft:tumba run setblock -180 84 176 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -179 84 176 minecraft:sandstone_stairs[facing=west]
+execute in minecraft:tumba run setblock -186 84 177 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -180 84 177 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -186 84 181 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -180 84 181 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -187 84 182 minecraft:sandstone_stairs[facing=east]
 execute in minecraft:tumba run setblock -186 84 182 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -185 84 182 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -181 84 182 minecraft:sandstone_wall
 execute in minecraft:tumba run setblock -180 84 182 minecraft:purpur_pillar
+execute in minecraft:tumba run setblock -179 84 182 minecraft:sandstone_stairs[facing=west]
+execute in minecraft:tumba run setblock -186 84 183 minecraft:sandstone_stairs[facing=north]
+execute in minecraft:tumba run setblock -180 84 183 minecraft:sandstone_stairs[facing=north]
 execute in minecraft:tumba run setblock -178 84 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -177 84 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -176 84 184 minecraft:smooth_sandstone
@@ -76,10 +104,10 @@ execute in minecraft:tumba run setblock -177 84 185 minecraft:air
 execute in minecraft:tumba run setblock -176 84 185 minecraft:air
 execute in minecraft:tumba run setblock -178 84 186 minecraft:air
 execute in minecraft:tumba run setblock -176 84 186 minecraft:air
-execute in minecraft:tumba run setblock -186 85 176 minecraft:sandstone_wall
-execute in minecraft:tumba run setblock -180 85 176 minecraft:sandstone_wall
-execute in minecraft:tumba run setblock -186 85 182 minecraft:sandstone_wall
-execute in minecraft:tumba run setblock -180 85 182 minecraft:sandstone_wall
+execute in minecraft:tumba run setblock -186 85 176 minecraft:smooth_sandstone
+execute in minecraft:tumba run setblock -180 85 176 minecraft:smooth_sandstone
+execute in minecraft:tumba run setblock -186 85 182 minecraft:smooth_sandstone
+execute in minecraft:tumba run setblock -180 85 182 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -178 85 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -177 85 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -176 85 184 minecraft:smooth_sandstone
@@ -89,6 +117,10 @@ execute in minecraft:tumba run setblock -176 85 185 minecraft:air
 execute in minecraft:tumba run setblock -178 85 186 minecraft:air
 execute in minecraft:tumba run setblock -177 85 186 minecraft:air
 execute in minecraft:tumba run setblock -176 85 186 minecraft:air
+execute in minecraft:tumba run setblock -186 86 176 minecraft:purpur_block
+execute in minecraft:tumba run setblock -180 86 176 minecraft:purpur_block
+execute in minecraft:tumba run setblock -186 86 182 minecraft:purpur_block
+execute in minecraft:tumba run setblock -180 86 182 minecraft:purpur_block
 execute in minecraft:tumba run setblock -178 86 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -177 86 184 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -176 86 184 minecraft:smooth_sandstone
@@ -97,6 +129,14 @@ execute in minecraft:tumba run setblock -177 86 185 minecraft:air
 execute in minecraft:tumba run setblock -176 86 185 minecraft:air
 execute in minecraft:tumba run setblock -178 86 186 minecraft:air
 execute in minecraft:tumba run setblock -176 86 186 minecraft:air
+execute in minecraft:tumba run setblock -186 87 176 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -185 87 176 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -181 87 176 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -180 87 176 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -186 87 182 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -185 87 182 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -181 87 182 minecraft:sandstone_slab[type=top]
+execute in minecraft:tumba run setblock -180 87 182 minecraft:sandstone_slab[type=top]
 execute in minecraft:tumba run setblock -178 87 185 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -177 87 185 minecraft:smooth_sandstone
 execute in minecraft:tumba run setblock -176 87 185 minecraft:smooth_sandstone
@@ -121,10 +161,10 @@ execute in minecraft:tumba run setblock -154 60 -110 minecraft:soul_lantern
 execute in minecraft:tumba run setblock -183 84 182 minecraft:chest[facing=north]
 execute in minecraft:tumba run setblock -177 84 186 minecraft:chest[facing=north]
 execute in minecraft:tumba run setblock -183 85 176 minecraft:stone_button[face=floor,facing=south]
-execute in minecraft:tumba run setblock -186 86 176 minecraft:soul_lantern
-execute in minecraft:tumba run setblock -180 86 176 minecraft:soul_lantern
-execute in minecraft:tumba run setblock -186 86 182 minecraft:soul_lantern
-execute in minecraft:tumba run setblock -180 86 182 minecraft:soul_lantern
+execute in minecraft:tumba run setblock -185 86 176 minecraft:soul_lantern[hanging=true]
+execute in minecraft:tumba run setblock -181 86 176 minecraft:soul_lantern[hanging=true]
+execute in minecraft:tumba run setblock -185 86 182 minecraft:soul_lantern[hanging=true]
+execute in minecraft:tumba run setblock -181 86 182 minecraft:soul_lantern[hanging=true]
 execute in minecraft:tumba run setblock -177 86 186 minecraft:soul_lantern[hanging=true]
 execute in minecraft:tumba run setblock -160 93 200 minecraft:chest[facing=east]
 execute in minecraft:tumba run setblock -160 94 201 minecraft:soul_lantern

@@ -9,7 +9,7 @@
     "alto_y": 5,
     "largo_z": 7
   },
-  "bloques_totales": 74,
+  "bloques_totales": 94,
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.schem",
   "ruta_comandos": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas_comandos.txt",
   "ruta_json": "datapack-src/pack-source/arte_sistemas/mazmorras/prefabs/prefab_acertijo_palancas.json",

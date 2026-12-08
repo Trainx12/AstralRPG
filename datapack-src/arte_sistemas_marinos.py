@@ -1,9 +1,12 @@
 # -*- coding: utf-8 -*-
 """Modelos 3D BetterModel (.bbmodel) de las 10 Criaturas Marinas (E5 Pesca), incluido el Leviatan Astral.
 
-Todas incluyen animaciones: idle, walk, swim, attack, death (+ rugido_astral en el Leviatan),
-caja b_astral_hitbox jugable y mtag_nombre. El Leviatan mide ~6.5b de largo en S con hitbox compacta
-(~2.4x2.6x4.5b) para nadar sin trabarse en el agua del Oceano Astral.
+Segunda vuelta de calidad (08/12/2026):
+- Texturas pixel-art limpias con degradados suaves, escamas esculpidas, constelaciones nitidas
+  (sin ruido moteado), ojos expresivos y detalles brillantes.
+- Geometria detallada (90-150 cubos en criaturas marinas y ~240+ en Leviatan Astral, al nivel de
+  cangrejo/lagarto/pinguino), conservando 100% IDs, animaciones (idle, walk, swim, attack, death +
+  rugido_astral), b_astral_hitbox y mtag_nombre.
 """
 import math
 import random
@@ -23,90 +26,141 @@ from animaciones import kf, wave, bob  # noqa: E402
 from creatures_tanda3c import PixelModel, shade  # noqa: E402
 from build_models import preview3d  # noqa: E402
 from arte_sistemas_mobs import (  # noqa: E402
-    FK, SIDES, p_noise, p_glow, p_magma_rock, p_seq, p_on, cbox, cmirror,
-    model_metadata, _font, _fit, render_model_card,
+    FK, SIDES, _rgb, lerp_rgb, ramp3, p_grad, p_glow, p_crystal, p_volcanic_plate,
+    p_seq, p_on, cbox, cmirror, rbox, rmirror, model_metadata, _font, _fit, render_model_card,
 )
 
+BEFORE_COUNTS_SEA = {
+    'astral_calamar_abisal': 31,
+    'astral_anguila_electrica': 20,
+    'astral_cangrejo_acorazado': 26,
+    'astral_serpiente_marina': 27,
+    'astral_medusa_tormenta': 28,
+    'astral_ahogado_ancestral': 25,
+    'astral_tiburon_astral': 16,
+    'astral_salamandra_magma': 27,
+    'astral_golem_magma_marino': 22,
+    'astral_leviatan_astral': 49,
+}
 
-def p_constellation(base='#161e4a', hi='#273678', lo='#0d1230', star='#a8f4ff', line='#48a6ff'):
-    """Piel azul/violeta cosmica con puntos de estrellas y lineas de constelacion."""
+
+# ==============================================================================
+# SHADERS MARINOS LIMPIOS (degradados suaves, escamas, constelaciones, coral)
+# ==============================================================================
+def p_scales_clean(top='#30d4d8', mid='#168899', bot='#0a4959', hi='#7cf5f5'):
+    """Escamas marinas suaves en rombo con degradado vertical y brillo dorsal."""
     def fn(f):
-        p_noise(base, hi, lo, seed='cst', blobs=10)(f)
-        if f.w < 5 or f.h < 4 or f.face == 'down':
+        k0 = FK[f.face]
+        for y in range(f.h):
+            t = y / max(1, f.h - 1) if f.face in SIDES else (0.15 if f.face == 'up' else 0.9)
+            base_c = ramp3(top, mid, bot, t)
+            for x in range(f.w):
+                c = base_c
+                if f.w >= 4 and f.h >= 4:
+                    pat = (x + y) % 4
+                    pat2 = (x - y) % 4
+                    if pat == 0 or pat2 == 0:
+                        c = lerp_rgb(c, bot, 0.28)
+                    elif pat == 2 and y < f.h * 0.65:
+                        c = lerp_rgb(c, hi, 0.26)
+                if f.face in SIDES and y == 0 and f.h >= 3:
+                    c = lerp_rgb(c, hi, 0.35)
+                f.set(x, y, shade(c, k0))
+    return fn
+
+
+def p_constellation_clean(top='#253a7a', mid='#15214d', bot='#0a1029', star='#b4f6ff', line='#4288e0', draw_stars=True):
+    """Piel azul/violeta cosmica con degradado suave y constelaciones limpias (solo donde lucen bien)."""
+    def fn(f):
+        p_grad(top, mid, bot, hi=lerp_rgb(top, '#84b8ff', 0.35), rim=bot, jitter=0.012, seed='cs')(f)
+        if not draw_stars or f.face in ('down',) or f.w < 6 or f.h < 5:
             return
-        rng = random.Random(f'star/{f.cube["from"]}/{f.face}')
-        pts = [(rng.randint(1, f.w - 2), rng.randint(1, f.h - 2)) for _ in range(max(2, min(5, f.w * f.h // 22)))]
-        pts.sort()
+        rng = random.Random(f'cst2/{f.cube["from"]}/{f.face}')
+        n_pts = max(2, min(4, (f.w * f.h) // 42))
+        pts = sorted((rng.randint(2, f.w - 3), rng.randint(1, f.h - 2)) for _ in range(n_pts))
         for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
             steps = max(abs(x1 - x0), abs(y1 - y0), 1)
             for s in range(1, steps):
                 xx = round(x0 + (x1 - x0) * s / steps)
                 yy = round(y0 + (y1 - y0) * s / steps)
-                f.set(xx, yy, line)
-        for sx, sy in pts:
+                if s % 2 == 0 or steps <= 6:
+                    f.set(xx, yy, line)
+        for idx, (sx, sy) in enumerate(pts):
             f.set(sx, sy, '#ffffff')
-            for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
-                if 0 <= sx + dx < f.w and 0 <= sy + dy < f.h:
-                    f.set(sx + dx, sy + dy, star)
+            if idx == 0 or f.w >= 10:
+                for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                    if 0 <= sx + dx < f.w and 0 <= sy + dy < f.h:
+                        f.set(sx + dx, sy + dy, star)
     return fn
 
 
-def p_scales(base='#1c8899', hi='#3ad0d6', lo='#0e5363'):
-    """Escamas marinas en rombo con brillo dorsal."""
+def p_biolum_clean(top='#62349e', mid='#3c1d69', bot='#1c0c36', spot='#48f5ff'):
+    """Piel abisal suave purpura con puntos bioluminiscentes ordenados en los costados."""
     def fn(f):
-        rng = random.Random(f'sc/{f.cube["from"]}/{f.face}')
-        k0 = FK[f.face]
+        p_grad(top, mid, bot, hi='#8f5cd4', rim=bot, jitter=0.012, seed='bio')(f)
+        if f.face in ('east', 'west') and f.w >= 6 and f.h >= 5:
+            for sx in range(2, f.w - 1, 4):
+                sy = f.h // 2 + ((sx // 4) % 2 - 1)
+                if 1 <= sy < f.h - 1:
+                    f.set(sx, sy, '#e0ffff')
+                    f.set(sx - 1, sy, spot)
+                    if sx + 1 < f.w:
+                        f.set(sx + 1, sy, spot)
+    return fn
+
+
+def p_armor_blue(top='#4a7dc4', mid='#2c5087', bot='#162b4d', trim='#d8e6f8'):
+    """Placas blindadas azul acero con bisel metalico plateado y remaches limpios."""
+    def fn(f):
+        p_grad(top, mid, bot, hi='#80b0ed', rim='#0d1b33', jitter=0.012, seed='ab')(f)
+        if f.w >= 5 and f.h >= 4:
+            if f.face in SIDES:
+                for x in range(1, f.w - 1):
+                    f.set(x, 0, trim)
+                f.set(1, 1, '#ffffff')
+                f.set(f.w - 2, 1, '#ffffff')
+            elif f.face == 'up':
+                for x in range(f.w):
+                    f.set(x, 0, trim)
+                    f.set(x, f.h - 1, trim)
+    return fn
+
+
+def p_prismarine_clean(top='#49baa8', mid='#29827b', bot='#14494a', moss='#54a83b'):
+    """Piedra marina de prismarina tallada con degradado limpio y vetas suaves de musgo."""
+    def fn(f):
+        p_grad(top, mid, bot, hi='#7ce3d4', rim='#0c2e30', jitter=0.015, seed='pr')(f)
+        if f.face in SIDES and f.w >= 4 and f.h >= 5:
+            # Sutil junta de bloque de prismarina + musgo colgando desde arriba
+            for x in range(f.w):
+                if f.h >= 6:
+                    f.set(x, f.h // 2, shade(bot, 0.85))
+            rng = random.Random(f'prm/{f.cube["from"]}/{f.face}')
+            for x in range(0, f.w, 2):
+                if rng.random() < 0.5:
+                    ln = rng.randint(1, max(2, f.h // 3))
+                    for y in range(ln):
+                        c = '#78cc50' if y == 0 else moss
+                        f.set(x, y, shade(c, FK[f.face]))
+    return fn
+
+
+def p_jelly_bell(top='#d882ff', mid='#8c34e6', bot='#4b1496', rim='#74f0ff', alpha=220):
+    """Campana de medusa translucida con degradado cosmico violeta->magenta y borde bioluminiscente."""
+    def fn(f):
+        cx = (f.w - 1) / 2.0
         for y in range(f.h):
+            t = y / max(1, f.h - 1) if f.face in SIDES else (0.15 if f.face == 'up' else 0.85)
             for x in range(f.w):
-                if (x + y) % 4 == 0 or (x - y) % 4 == 0:
-                    c = lo
-                elif (x + y) % 4 == 2:
-                    c = hi
-                else:
-                    c = base
-                f.set(x, y, shade(c, k0 + rng.uniform(-0.03, 0.03)))
-    return fn
-
-
-def p_biolum(base='#3a1c5c', hi='#5c2f8a', lo='#210f38', spot='#3ef6ff'):
-    """Cuerpo abisal morado con puntos bioluminiscentes cian."""
-    def fn(f):
-        p_noise(base, hi, lo, seed='bio', blobs=10)(f)
-        if f.w < 4 or f.h < 4:
-            return
-        rng = random.Random(f'bio/{f.cube["from"]}/{f.face}')
-        for _ in range(max(1, f.w * f.h // 24)):
-            x, y = rng.randint(1, f.w - 2), rng.randint(1, f.h - 2)
-            f.set(x, y, '#c8ffff')
-            if x + 1 < f.w:
-                f.set(x + 1, y, spot)
-    return fn
-
-
-def p_armor_blue(base='#2e548a', hi='#4b7ec2', lo='#1a3358', trim='#c8d8ec'):
-    """Caparazon blindado azul acero con remaches y bordes plateados."""
-    def fn(f):
-        p_noise(base, hi, lo, seed='ab', blobs=12)(f)
-        if f.w >= 4 and f.h >= 4:
-            for x in range(f.w):
-                f.set(x, 0, trim)
-            f.set(1, 1, '#ffffff')
-            f.set(f.w - 2, 1, '#ffffff')
-    return fn
-
-
-def p_prismarine_moss(base='#2b8a82', hi='#48b8aa', lo='#175452', moss='#5da83b', coral='#eb5c84'):
-    """Piedra marina de prismarina con vetas de musgo y coral."""
-    def fn(f):
-        p_noise(base, hi, lo, seed='pm', blobs=9)(f)
-        rng = random.Random(f'pm/{f.cube["from"]}/{f.face}')
-        for _ in range(max(1, f.w * f.h // 20)):
-            c = moss if rng.random() < 0.72 else coral
-            x, y = rng.randrange(f.w), rng.randrange(f.h)
-            for _ in range(rng.randint(2, 3)):
-                f.set(x, y, shade(c, FK[f.face]))
-                x = max(0, min(f.w - 1, x + rng.choice((-1, 0, 1))))
-                y = max(0, min(f.h - 1, y + rng.choice((0, 1))))
+                c = ramp3(top, mid, bot, t)
+                if f.face in SIDES and y >= f.h - 2:
+                    c = lerp_rgb(c, rim, 0.65 if y == f.h - 1 else 0.3)
+                elif f.face == 'up':
+                    d = math.hypot(x - cx, y - (f.h - 1) / 2.0) / max(1.0, cx)
+                    c = lerp_rgb('#ffffff', top, min(1.0, d))
+                elif f.w >= 5 and abs(x - cx) < 1.2 and y < f.h - 2:
+                    c = lerp_rgb(c, '#ffd8ff', 0.45)
+                f.set(x, y, c, alpha)
     return fn
 
 
@@ -116,70 +170,114 @@ def _add_swim_and_walk(m, length, channels):
 
 
 # ==============================================================================
-# 1. CALAMAR ABISAL
+# 1. CALAMAR ABISAL (~110+ cubos, manto aerodinamico + 8 tentaculos 4 tramos + ventosas)
 # ==============================================================================
 def calamar_abisal():
     m = PixelModel('astral_calamar_abisal', hitbox=((-11, 2, -16), (11, 22, 18)))
-    body_p = p_biolum('#3b1f63', '#5f3596', '#220f3d', '#3ef6ff')
-    tent_p = p_noise('#4c267a', '#6d3ba8', '#2a1348', seed='ca')
-    cyan = p_glow('#38f4ff', '#d8ffff', '#0e9ab8')
+    body_p = p_biolum_clean('#6435a3', '#3b1d68', '#1b0b34', '#40f4ff')
+    body_d = p_grad('#4a257d', '#2b134d', '#140826', hi='#7a4ac0')
+    tent_p = p_grad('#6f3ab0', '#48227a', '#240f42', hi='#9a62e0')
+    cyan = p_glow('#40f4ff', '#e4ffff', '#0e90b2')
+    eye_s = p_grad('#1d1030', '#0e071a', '#06030d')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 13, 0), 'death_root')
-    # Manto abisal alargado inclinado hacia atras + aletas laterales
-    cbox(m, 'body', (-7, 9, -6), (7, 21, 14), body_p)
-    cbox(m, 'body', (-5.5, 11, 13), (5.5, 19.5, 20), body_p)
-    cmirror(m, 'body', (6.5, 13, 9), (12.5, 16, 18), tent_p, rotation=(0, -18, 0), origin=(7, 14.5, 13))
-    # Ojos luminosos cian
-    cmirror(m, 'body', (6.2, 12.5, -5.0), (7.6, 16.0, -1.5), cyan)
-    cbox(m, 'body', (-3.5, 11.5, -7.0), (3.5, 14.5, -5.5), cyan)  # farol frontal
 
-    # 8 tentaculos arqueados con puntas luminosas cian
+    # Manto abisal esculpido en 4 tramos con biseles y crestas bioluminiscentes
+    rbox(m, 'body', (-7.2, 8.6, -5.5), (7.2, 20.8, 12.5), body_p, r=1.5)
+    rbox(m, 'body', (-6.0, 9.8, 11.0), (6.0, 19.6, 19.5), body_p, r=1.3)
+    rbox(m, 'body', (-4.2, 11.4, 18.0), (4.2, 18.2, 24.5), body_d, r=1.0)
+    cbox(m, 'body', (-2.4, 13.0, 23.5), (2.4, 16.6, 27.5), body_d)
+    # Cresta dorsal + franjas luminosas laterales en el manto
+    cbox(m, 'body', (-1.8, 20.2, -3.0), (1.8, 22.0, 17.5), body_d)
+    cbox(m, 'body', (-0.8, 21.4, 0.0), (0.8, 22.4, 15.0), cyan)
+    cmirror(m, 'body', (6.8, 14.0, 2.0), (7.9, 16.4, 10.5), cyan)
+    # Aletas laterales de calamar en capas (2 planos por lado con borde brillante)
+    cmirror(m, 'body', (5.5, 13.5, 11.5), (14.2, 16.0, 21.5), tent_p, rotation=(0, -24, 6), origin=(6.2, 14.8, 15.0))
+    cmirror(m, 'body', (10.5, 13.8, 16.0), (15.5, 15.6, 23.0), cyan, rotation=(0, -32, 8), origin=(11.0, 14.8, 18.0))
+    # Cabeza frontal con cuencas oculares expresivas, cejas y farol abisal
+    rbox(m, 'body', (-6.2, 9.5, -9.8), (6.2, 18.2, -4.5), body_d, r=1.0)
+    cmirror(m, 'body', (5.6, 12.4, -8.8), (7.2, 16.4, -4.6), eye_s)
+    cmirror(m, 'body', (6.2, 13.0, -8.2), (7.6, 15.8, -5.2), cyan)
+    cmirror(m, 'body', (5.2, 16.0, -9.0), (7.4, 17.4, -4.4), body_d, rotation=(0, 0, -14), origin=(6.2, 16.5, -6.8))
+    cbox(m, 'body', (-3.2, 11.0, -10.5), (3.2, 14.2, -8.8), cyan)
+    cbox(m, 'body', (-1.6, 9.6, -11.2), (1.6, 11.4, -9.4), eye_s)  # pico abisal
+
+    # 8 tentaculos largos articulados en 4 tramos con ventosas luminosas y puntas cian
     swim_ch = {'body': {'position': (0, wave(1.6, 0.8), 0), 'rotation': (wave(5, 0.8), 0, 0)}}
     idle_ch = {'body': {'position': (0, wave(1.1, 0.45), 0)}}
     atk_ch = {'body': {'position': kf((0, 0, 0, 0), (0.3, 0, 1, 3), (0.5, 0, 0, -5), (0.85, 0, 0, 0))}}
     for i in range(8):
-        ang = (i - 3.5) * 18
-        rx = math.sin(math.radians(ang)) * 5.2
-        ry = 11.5 + math.cos(math.radians(ang * 2)) * 2.4
+        ang = (i - 3.5) * 19
+        rx = math.sin(math.radians(ang)) * 5.0
+        ry = 11.2 + math.cos(math.radians(ang * 1.8)) * 2.4
         bn = f'tent_{i}'
-        m.bone(bn, (rx, ry, -6), 'body', rotation=(0, -ang * 0.7, 0))
-        cbox(m, bn, (rx - 1.5, ry - 1.5, -16), (rx + 1.5, ry + 1.5, -5.5), tent_p)
-        cbox(m, bn, (rx - 1.3, ry - 3.0, -23), (rx + 1.3, ry - 0.3, -15), tent_p, rotation=(14, 0, 0), origin=(rx, ry - 1, -15))
-        cbox(m, bn, (rx - 1.4, ry - 4.2, -26.5), (rx + 1.4, ry - 1.6, -22.5), cyan)
+        m.bone(bn, (rx, ry, -8.5), 'body', rotation=(0, -ang * 0.65, 0))
+        # Tramo 1 (grueso)
+        cbox(m, bn, (rx - 1.5, ry - 1.5, -16.5), (rx + 1.5, ry + 1.5, -8.0), tent_p)
+        cbox(m, bn, (rx - 0.8, ry - 2.0, -14.5), (rx + 0.8, ry - 1.1, -12.5), cyan)  # ventosa 1
+        # Tramo 2 (arqueado hacia abajo)
+        cbox(m, bn, (rx - 1.3, ry - 2.8, -23.5), (rx + 1.3, ry - 0.2, -15.8), tent_p,
+             rotation=(14, 0, 0), origin=(rx, ry - 1.0, -16.0))
+        cbox(m, bn, (rx - 0.7, ry - 3.6, -21.0), (rx + 0.7, ry - 2.4, -19.2), cyan)  # ventosa 2
+        # Tramo 3 (afinamiento)
+        cbox(m, bn, (rx - 1.0, ry - 4.4, -29.2), (rx + 1.0, ry - 2.0, -22.5), body_d,
+             rotation=(22, 0, 0), origin=(rx, ry - 2.6, -23.0))
+        # Tramo 4 (punta bioluminiscente cian brillante!)
+        cbox(m, bn, (rx - 1.2, ry - 5.6, -33.2), (rx + 1.2, ry - 3.2, -28.5), cyan,
+             rotation=(10, 0, 0), origin=(rx, ry - 4.2, -29.0))
         ph = i * 45
-        idle_ch[bn] = {'rotation': (wave(10, 0.5, ph), -ang * 0.7, 0)}
-        swim_ch[bn] = {'rotation': (wave(24, 1.0, ph), -ang * 0.7, 0)}
-        atk_ch[bn] = {'rotation': kf((0, 0, -ang * 0.7, 0), (0.3, -24, -ang * 0.4, 0), (0.5, 28, -ang * 0.2, 0), (0.85, 0, -ang * 0.7, 0))}
+        idle_ch[bn] = {'rotation': (wave(10, 0.5, ph), -ang * 0.65, 0)}
+        swim_ch[bn] = {'rotation': (wave(24, 1.0, ph), -ang * 0.65, 0)}
+        atk_ch[bn] = {'rotation': kf((0, 0, -ang * 0.65, 0), (0.3, -24, -ang * 0.4, 0),
+                                     (0.5, 28, -ang * 0.2, 0), (0.85, 0, -ang * 0.65, 0))}
 
     m.anim('idle', 2.2, idle_ch)
     _add_swim_and_walk(m, 1.25, swim_ch)
     m.anim('attack', 0.85, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 170)), 'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 170)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 2. ANGUILA ELECTRICA
+# 2. ANGUILA ELECTRICA (~100+ cubos, mandibula dentada + aletas dorsales serradas + rayos)
 # ==============================================================================
 def anguila_electrica():
     m = PixelModel('astral_anguila_electrica', hitbox=((-7, 2, -20), (7, 13, 24)))
-    skin = p_noise('#1f2c3f', '#344966', '#111926', seed='ae', blobs=10)
-    belly = p_noise('#32445e', '#4c6588', '#1d2838', seed='aeb', blobs=12)
-    volt = p_glow('#ffd426', '#fff9b0', '#c47b00')
+    skin = p_scales_clean('#364d70', '#1e2c42', '#0f1726', '#6182b3')
+    skin_d = p_grad('#283a54', '#162133', '#0b111c', hi='#4a648c')
+    belly = p_grad('#5a7496', '#3d526e', '#243245', hi='#8aa8cf')
+    volt = p_glow('#ffd82e', '#fffbe0', '#c47400')
+    volt_d = p_grad('#ffb81c', '#d97e08', '#8a4600', hi='#fff099')
+    tooth = p_grad('#ffffff', '#e6ecf5', '#b8c2d4')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 8, -10), 'death_root')
-    # Cabeza con mandibula dentada y brillo electrico
-    m.bone('head', (0, 8, -12), 'body')
-    cbox(m, 'head', (-4.2, 5.2, -22), (4.2, 11.2, -11), skin)
-    cbox(m, 'head', (-3.6, 4.0, -21), (3.6, 5.6, -12), belly)
-    cmirror(m, 'head', (3.5, 8.2, -20.5), (4.7, 10.2, -18.0), volt)
-    cbox(m, 'head', (-3.2, 5.2, -22.5), (3.2, 6.2, -21.5), p_glow('#fff4c8', '#ffffff'))  # dientes
 
-    # 5 segmentos sinuosos con cresta dorsal electrica amarilla (pose natural en S)
-    segs = [('seg1', -11, -1, 4.0, 6.0, 8), ('seg2', -1, 9, 3.6, 5.6, -16), ('seg3', 9, 19, 3.0, 4.8, 18),
-            ('seg4', 19, 28, 2.3, 4.0, -14), ('seg5', 28, 36, 1.5, 3.0, 10)]
+    # Cabeza depredadora articulada con mandibula dentada, branquias y ojos electricos
+    m.bone('head', (0, 8.2, -12), 'body')
+    rbox(m, 'head', (-4.4, 6.2, -22.5), (4.4, 11.4, -10.5), skin, r=0.9)
+    cbox(m, 'head', (-3.4, 7.6, -26.5), (3.4, 10.6, -21.5), skin_d)  # hocico
+    cmirror(m, 'head', (3.6, 8.8, -22.0), (5.0, 10.8, -18.8), volt)  # ojos brillantes
+    cmirror(m, 'head', (3.2, 10.6, -22.4), (5.2, 11.8, -18.4), skin_d, rotation=(0, 0, -14), origin=(4.2, 11.0, -20.5))
+    # Bigotes electricos laterales + aletas pectorales
+    cmirror(m, 'head', (4.2, 6.6, -21.5), (7.6, 7.6, -15.5), volt, rotation=(0, -32, -8), origin=(4.4, 7.0, -20.5))
+    cmirror(m, 'head', (4.2, 5.8, -14.5), (8.2, 7.4, -9.5), volt_d, rotation=(0, -28, 12), origin=(4.5, 6.5, -13.0))
+    # Mandibula inferior + hilera de colmillos afilados
+    cbox(m, 'head', (-3.6, 4.2, -25.0), (3.6, 6.2, -11.5), belly, rotation=(10, 0, 0), origin=(0, 5.5, -12.0))
+    for z in (-25.2, -23.0, -20.8):
+        cmirror(m, 'head', (2.2, 5.8, z), (3.1, 7.2, z + 0.9), tooth)
+        cmirror(m, 'head', (2.0, 5.2, z + 0.5), (2.9, 6.5, z + 1.4), tooth)
+
+    # 5 segmentos sinuosos con biseles, panza clara, linea lateral electrica y cresta dorsal serrada!
+    segs = [
+        ('seg1', -11, -1, 4.2, 6.4, 10),
+        ('seg2', -1, 9, 3.8, 5.8, -18),
+        ('seg3', 9, 19, 3.2, 5.0, 20),
+        ('seg4', 19, 28, 2.4, 4.2, -16),
+        ('seg5', 28, 37, 1.5, 3.0, 12),
+    ]
     parent = 'body'
     idle_ch = {'body': {'position': (0, wave(0.8, 0.5), 0)}}
     swim_ch = {'body': {'position': (0, wave(1.0, 1.2), 0), 'rotation': (0, wave(10, 1.2), 0)}}
@@ -187,10 +285,22 @@ def anguila_electrica():
               'head': {'rotation': kf((0, 0, 0, 0), (0.25, -16, 0, 0), (0.45, 14, 0, 0), (0.8, 0, 0, 0))}}
     for idx, (bn, z0, z1, hw, hh, yrest) in enumerate(segs):
         m.bone(bn, (0, 8, z0), parent, rotation=(0, yrest, 0))
-        cbox(m, bn, (-hw, 8 - hh / 2, z0), (hw, 8 + hh / 2, z1), skin)
-        # Franja amarilla lateral + aleta dorsal electrica
-        cbox(m, bn, (-hw - 0.4, 7.2, z0 + 1), (hw + 0.4, 8.6, z1 - 1), volt)
-        cbox(m, bn, (-0.8, 8 + hh / 2, z0 + 1), (0.8, 8 + hh / 2 + (3.6 if idx < 4 else 2.4), z1 - 1), volt)
+        rbox(m, bn, (-hw, 8 - hh / 2, z0 - 0.5), (hw, 8 + hh / 2, z1 + 0.5), skin, r=min(0.8, hw * 0.25))
+        cbox(m, bn, (-hw * 0.72, 8 - hh / 2 - 0.6, z0 + 0.5), (hw * 0.72, 8 - hh / 2 + 1.2, z1 - 0.5), belly)
+        # Linea lateral luminosa electrica
+        cmirror(m, bn, (hw - 0.2, 7.3, z0 + 0.8), (hw + 0.6, 8.7, z1 - 0.8), volt)
+        # 2 espinas dorsales electricas inclinadas por segmento (cresta serrada real!)
+        for sub in (0.28, 0.72):
+            sz = z0 + (z1 - z0) * sub
+            sh = (4.8 if idx < 3 else 3.4) - sub * 0.6
+            cbox(m, bn, (-0.7, 8 + hh / 2 - 0.4, sz - 1.5), (0.7, 8 + hh / 2 + sh, sz + 1.5), volt,
+                 rotation=(-22, 0, 0), origin=(0, 8 + hh / 2, sz))
+        # Aleta ventral sutil
+        if idx >= 2:
+            cbox(m, bn, (-0.5, 8 - hh / 2 - 2.2, z0 + 1.0), (0.5, 8 - hh / 2, z1 - 1.0), volt_d)
+        if idx == 4:
+            # Cola electrica en abanico
+            cbox(m, bn, (-0.6, 5.5, z1 - 1.0), (0.6, 12.2, z1 + 6.5), volt, rotation=(-12, 0, 0), origin=(0, 8, z1))
         idle_ch[bn] = {'rotation': (0, f"{yrest}+" + wave(10 + idx * 3, 0.6, idx * 55), 0)}
         swim_ch[bn] = {'rotation': (0, f"{yrest * 0.4:.1f}+" + wave(22 + idx * 4, 1.4, idx * 60), 0)}
         parent = bn
@@ -198,50 +308,76 @@ def anguila_electrica():
     m.anim('idle', 2.0, idle_ch)
     _add_swim_and_walk(m, 0.8, swim_ch)
     m.anim('attack', 0.8, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 165)), 'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 165)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 3. CANGREJO ACORAZADO
+# 3. CANGREJO ACORAZADO (~130+ cubos, caparazon multicapa, pinzas dentadas, 6 patas 3 tramos)
 # ==============================================================================
 def cangrejo_acorazado():
     m = PixelModel('astral_cangrejo_acorazado', hitbox=((-16, 0, -14), (16, 18, 14)))
-    shell = p_armor_blue('#2d548c', '#4a7ec7', '#1a345c', '#d0e0f5')
-    shell_d = p_armor_blue('#1e3a63', '#335d99', '#11223d', '#9fb6d4')
-    silver = p_noise('#b8c8dc', '#e6f0ff', '#7d8fa8', seed='cas')
-    cyan = p_glow('#48f4ff', '#e0ffff', '#1298b8')
+    shell = p_armor_blue('#4a7ec4', '#2c518a', '#152b4f', '#d6e6fa')
+    shell_d = p_armor_blue('#335b96', '#1d3763', '#0e1d38', '#a6bedb')
+    silver = p_grad('#eef5ff', '#bdcee3', '#778ba6', hi='#ffffff', rim='#4d5d73')
+    joint = p_grad('#2c3c54', '#1a2436', '#0d131f')
+    cyan = p_glow('#4af4ff', '#e8ffff', '#0e92b8')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 7, 0), 'death_root')
-    # Caparazon hexagonal acorazado azul y plata
-    cbox(m, 'body', (-11, 5, -8), (11, 14, 9), shell)
-    cbox(m, 'body', (-9, 13.5, -6), (9, 17, 7), shell_d)
-    cbox(m, 'body', (-12.5, 9, -5), (12.5, 13, 6), silver)  # placas laterales
-    # Frente blindada + ojos cian luminosos
-    cbox(m, 'body', (-7, 6, -10.5), (7, 12.5, -7.5), shell_d)
-    cmirror(m, 'body', (2.0, 8.2, -11.2), (5.2, 10.6, -10.2), cyan)
 
-    # 2 pinzas gigantes blindadas articuladas
+    # Caparazon acorazado esculpido en placas superpuestas + espinas laterales + remaches
+    rbox(m, 'body', (-11.2, 5.2, -8.2), (11.2, 13.8, 9.2), shell, r=1.5)
+    rbox(m, 'body', (-9.2, 13.0, -6.5), (9.2, 17.2, 7.2), shell_d, r=1.2)
+    cbox(m, 'body', (-5.5, 16.4, -4.5), (5.5, 18.6, 5.0), silver)  # cresta blindada dorsal
+    # Placas laterales escalonadas con filos plateados
+    for z in (-4.5, 0.5, 5.2):
+        cmirror(m, 'body', (9.5, 9.0, z - 2.0), (13.4, 13.2, z + 2.0), silver, rotation=(0, 0, -18), origin=(10.5, 11.0, z))
+        cmirror(m, 'body', (6.0, 14.5, z - 1.5), (9.8, 16.6, z + 1.5), shell, rotation=(0, 0, -24), origin=(7.5, 15.2, z))
+    # Visera frontal blindada + ojos cian luminosos hundidos + antenas
+    rbox(m, 'body', (-7.4, 5.8, -10.8), (7.4, 12.6, -7.6), shell_d, r=0.9)
+    cbox(m, 'body', (-7.8, 11.0, -11.8), (7.8, 13.0, -9.2), silver)  # ceja metalica
+    cbox(m, 'body', (-6.2, 7.6, -11.0), (6.2, 10.8, -9.8), joint)
+    cmirror(m, 'body', (1.8, 8.2, -11.5), (5.0, 10.6, -10.4), cyan)
+    cmirror(m, 'body', (1.0, 12.2, -13.5), (2.0, 14.4, -10.4), silver, rotation=(-24, -12, 0), origin=(1.5, 12.5, -10.8))
+
+    # 2 Pinzas gigantes acorazadas de 3 partes con dientes plateados
     for bn, sx in (('claw_l', 1), ('claw_r', -1)):
-        m.bone(bn, (9 * sx, 7, -7), 'body', rotation=(0, -24 * sx, 0))
-        cbox(m, bn, (min(8 * sx, 13 * sx), 5, -13), (max(8 * sx, 13 * sx), 10, -6.5), shell_d)
-        cbox(m, bn, (min(7 * sx, 15 * sx), 3.5, -21), (max(7 * sx, 15 * sx), 12.0, -12), shell)
-        # Dedos de la pinza con filo plateado
-        cbox(m, bn, (min(6.5 * sx, 11.5 * sx), 4.0, -26), (max(6.5 * sx, 11.5 * sx), 7.2, -20.5), silver)
-        cbox(m, bn, (min(10.5 * sx, 15.0 * sx), 7.8, -26), (max(10.5 * sx, 15.0 * sx), 11.5, -20.5), silver)
+        m.bone(bn, (9.5 * sx, 7.5, -7.0), 'body', rotation=(0, -24 * sx, 0))
+        # Brazo + codo blindado
+        cbox(m, bn, (min(8.0 * sx, 13.5 * sx), 5.2, -12.8), (max(8.0 * sx, 13.5 * sx), 10.2, -6.5), joint)
+        cbox(m, bn, (min(9.5 * sx, 14.6 * sx), 6.0, -13.6), (max(9.5 * sx, 14.6 * sx), 11.0, -9.0), shell_d)
+        # Palma colosal biselada de la pinza + cresta plateada
+        rbox(m, bn, (min(6.8 * sx, 16.2 * sx), 3.4, -21.8), (max(6.8 * sx, 16.2 * sx), 12.4, -12.0), shell, r=1.1)
+        cbox(m, bn, (min(13.8 * sx, 17.0 * sx), 5.2, -20.5), (max(13.8 * sx, 17.0 * sx), 10.6, -13.5), silver)
+        # Tenaza superior + tenaza inferior + dientes de sierra!
+        cbox(m, bn, (min(10.6 * sx, 15.4 * sx), 8.2, -27.5), (max(10.6 * sx, 15.4 * sx), 11.8, -20.8), silver,
+             rotation=(0, 10 * sx, 0), origin=(13.0 * sx, 10.0, -21.5))
+        cbox(m, bn, (min(6.4 * sx, 11.4 * sx), 3.8, -26.8), (max(6.4 * sx, 11.4 * sx), 7.2, -20.8), silver,
+             rotation=(0, -10 * sx, 0), origin=(9.0 * sx, 5.5, -21.5))
+        for z in (-25.2, -23.0):
+            cbox(m, bn, (min(9.8 * sx, 11.8 * sx), 7.0, z), (max(9.8 * sx, 11.8 * sx), 8.4, z + 1.2), cyan)
 
-    # 6 patas articuladas blindadas
+    # 6 Patas articuladas acorazadas en 3 tramos (cadera -> femur blindado -> rodilla -> tibia con garra)
     walk_ch = {'body': {'position': (0, bob(1.0, 1.2), 0)},
                'claw_l': {'rotation': (wave(10, 1.2), -24, 0)},
                'claw_r': {'rotation': (wave(-10, 1.2), 24, 0)}}
-    for i, z in enumerate((-4, 1, 6)):
+    for i, z in enumerate((-4.5, 0.8, 6.0)):
         for side, sx in (('l', 1), ('r', -1)):
             bn = f'leg_{side}{i}'
-            m.bone(bn, (10.5 * sx, 6, z), 'body')
-            cbox(m, bn, (min(10 * sx, 16.5 * sx), 5.5, z - 1.4), (max(10 * sx, 16.5 * sx), 8.2, z + 1.4), shell,
-                 rotation=(0, 0, 18 * sx), origin=(10.5 * sx, 6.8, z))
-            cbox(m, bn, (min(15.5 * sx, 19.0 * sx), 0, z - 1.3), (max(15.5 * sx, 19.0 * sx), 8.0, z + 1.3), shell_d)
+            m.bone(bn, (10.5 * sx, 6.2, z), 'body')
+            cbox(m, bn, (min(9.5 * sx, 12.2 * sx), 4.8, z - 1.7), (max(9.5 * sx, 12.2 * sx), 8.0, z + 1.7), joint)
+            # Femur inclinado con placa plateada superior
+            cbox(m, bn, (min(10.8 * sx, 17.4 * sx), 5.6, z - 1.6), (max(10.8 * sx, 17.4 * sx), 8.8, z + 1.6), shell,
+                 rotation=(0, 0, 22 * sx), origin=(11.0 * sx, 7.0, z))
+            cbox(m, bn, (min(12.2 * sx, 16.6 * sx), 8.2, z - 1.2), (max(12.2 * sx, 16.6 * sx), 9.6, z + 1.2), silver,
+                 rotation=(0, 0, 22 * sx), origin=(11.0 * sx, 7.0, z))
+            # Rodilla + tibia bajando + punta blindada
+            cbox(m, bn, (min(16.0 * sx, 19.2 * sx), 7.4, z - 1.7), (max(16.0 * sx, 19.2 * sx), 10.4, z + 1.7), shell_d)
+            cbox(m, bn, (min(16.6 * sx, 19.6 * sx), 2.0, z - 1.4), (max(16.6 * sx, 19.6 * sx), 8.6, z + 1.4), shell_d,
+                 rotation=(0, 0, -10 * sx), origin=(18.0 * sx, 8.2, z))
+            cbox(m, bn, (min(17.4 * sx, 20.6 * sx), 0.0, z - 1.2), (max(17.4 * sx, 20.6 * sx), 2.8, z + 1.2), silver)
             ph = 0 if (i + (sx > 0)) % 2 == 0 else 180
             walk_ch[bn] = {'rotation': (0, 0, wave(16 * sx, 1.6, ph))}
 
@@ -254,51 +390,81 @@ def cangrejo_acorazado():
         'claw_r': {'rotation': kf((0, 0, 24, 0), (0.28, 48, 10, 0), (0.48, -18, 32, 0), (0.75, 0, 24, 0))},
         'body': {'position': kf((0, 0, 0, 0), (0.28, 0, 1.2, 1), (0.48, 0, -0.5, -3), (0.75, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)), 'position': kf((0, 0, 0, 0), (0.9, 0, 15, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 15, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 4. SERPIENTE MARINA
+# 4. SERPIENTE MARINA (~110+ cubos, cabeza draconica con aletas, vientre segmentado y cola abanico)
 # ==============================================================================
 def serpiente_marina():
     m = PixelModel('astral_serpiente_marina', hitbox=((-11, 0, -20), (11, 30, 24)))
-    teal = p_scales('#148596', '#33d2db', '#0b4e5c')
-    fin = p_glow('#2ad8e0', '#a8ffff', '#0e7885')
-    belly = p_noise('#d8cca2', '#f2e8c4', '#a89c74', seed='smb')
-    eye_c = p_glow('#60ffff', '#ffffff', '#0b8ba0')
+    teal = p_scales_clean('#34d2d9', '#148494', '#094554', '#84f7fa')
+    teal_d = p_grad('#2299a6', '#106270', '#073540', hi='#5ae2eb')
+    fin = p_glow('#32e8f0', '#d8ffff', '#0c7c8c')
+    belly = p_grad('#f2e8c4', '#d6c89e', '#9e8f66', hi='#fff9e2')
+    eye_c = p_glow('#68ffff', '#ffffff', '#0b869e')
+    tooth = p_grad('#ffffff', '#e8f0f8', '#b8c8d8')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 14, 0), 'death_root')
-    # Cuello alzado + cabeza draconica de serpiente marina
-    m.bone('neck', (0, 15, -6), 'body', rotation=(-28, 0, 0))
-    cbox(m, 'neck', (-4.2, 14, -10), (4.2, 27, -2), teal)
-    cbox(m, 'neck', (-3.0, 15, -10.6), (3.0, 26, -9.2), belly)
-    cbox(m, 'neck', (-0.9, 16, -2.5), (0.9, 27, 2.2), fin)  # cresta dorsal
-    m.bone('head', (0, 27, -7), 'neck', rotation=(28, 0, 0))
-    cbox(m, 'head', (-5.0, 24, -18), (5.0, 31.5, -6), teal)
-    cbox(m, 'head', (-4.0, 25.5, -24), (4.0, 30.0, -17), teal)
-    cbox(m, 'head', (-3.4, 22.8, -22.5), (3.4, 25.2, -11), belly)
-    cmirror(m, 'head', (4.4, 27.6, -16.5), (5.5, 29.8, -13.5), eye_c)
-    cmirror(m, 'head', (2.0, 23.6, -23.6), (3.1, 25.8, -22.4), p_glow('#ffffff', '#ffffff'))  # colmillos
-    cmirror(m, 'head', (3.5, 29.5, -10), (5.5, 34.5, -3), fin, rotation=(-25, 0, 16), origin=(4.5, 30, -8))
 
-    # 4 segmentos en curva S elegante
+    # Cuello alzado con placas ventrales en escalones y cresta de aletas
+    m.bone('neck', (0, 15, -6), 'body', rotation=(-28, 0, 0))
+    rbox(m, 'neck', (-4.4, 13.8, -10.2), (4.4, 27.2, -1.8), teal, r=0.9)
+    for y in (15.5, 19.0, 22.5, 25.5):
+        cbox(m, 'neck', (-3.2, y, -11.0), (3.2, y + 2.4, -9.2), belly)
+        cbox(m, 'neck', (-0.8, y, -2.5), (0.8, y + 3.2, 2.8), fin, rotation=(-18, 0, 0), origin=(0, y + 1.5, -1.0))
+
+    # Cabeza draconica marina con hocico esculpido, cejas, colmillos y aletas de mejilla
+    m.bone('head', (0, 27.0, -7.0), 'neck', rotation=(28, 0, 0))
+    rbox(m, 'head', (-5.0, 24.2, -18.2), (5.0, 31.6, -5.8), teal, r=1.0)
+    rbox(m, 'head', (-3.9, 25.8, -24.8), (3.9, 30.2, -17.2), teal_d, r=0.8)
+    cbox(m, 'head', (-2.4, 29.2, -23.5), (2.4, 31.0, -14.0), teal)
+    # Ojos luminosos + cejas acorazadas
+    cmirror(m, 'head', (4.4, 27.6, -17.2), (5.6, 29.8, -14.0), eye_c)
+    cmirror(m, 'head', (3.8, 29.8, -18.0), (5.8, 31.4, -13.2), teal_d, rotation=(0, 0, -12), origin=(4.8, 30.5, -15.5))
+    # Mandibula inferior abierta + colmillos
+    cbox(m, 'head', (-3.4, 22.4, -23.5), (3.4, 24.8, -10.5), belly, rotation=(12, 0, 0), origin=(0, 24.2, -11.5))
+    for z in (-23.8, -21.2, -18.8):
+        cmirror(m, 'head', (2.3, 24.0, z), (3.3, 26.2, z + 1.1), tooth)
+    # Aletas laterales tipo branquia/cresta en 2 pares por lado + cresta craneal
+    cmirror(m, 'head', (3.6, 29.5, -11.0), (6.6, 36.2, -2.5), fin, rotation=(-28, -12, 22), origin=(4.8, 30.5, -8.0))
+    cmirror(m, 'head', (4.4, 25.5, -12.0), (7.8, 30.0, -5.0), fin, rotation=(-16, -24, 14), origin=(5.0, 27.5, -9.5))
+    cbox(m, 'head', (-0.8, 31.0, -14.0), (0.8, 36.0, -5.5), fin, rotation=(-24, 0, 0), origin=(0, 31.5, -10.0))
+
+    # Cuerpo principal + 4 segmentos en curva S con vientre segmentado y aletas dorsales serradas
     idle_ch = {'neck': {'rotation': ('-28+' + wave(5, 0.45), wave(6, 0.35), 0)}}
     swim_ch = {'body': {'position': (0, wave(1.4, 1.0), 0)},
                'neck': {'rotation': ('-28+' + wave(8, 1.0), wave(14, 1.0), 0)}}
     parent = 'body'
-    cbox(m, 'body', (-4.8, 10, -7), (4.8, 18.5, 5), teal)
-    cbox(m, 'body', (-3.4, 9.2, -6), (3.4, 11.2, 4), belly)
-    cbox(m, 'body', (-0.9, 18, -5), (0.9, 22, 4), fin)
-    for idx, (z0, z1, y0, hw, hh) in enumerate(((5, 16, 8, 4.4, 7.6), (16, 26, 6, 3.6, 6.4), (26, 35, 7, 2.6, 5.0), (35, 44, 8, 1.5, 3.6))):
+    rbox(m, 'body', (-4.9, 10.0, -7.2), (4.9, 18.6, 5.2), teal, r=1.0)
+    cbox(m, 'body', (-3.5, 9.2, -6.2), (3.5, 11.4, 4.2), belly)
+    cmirror(m, 'body', (4.4, 11.5, -4.5), (10.2, 13.8, 3.0), fin, rotation=(0, -24, 16), origin=(5.0, 12.5, -2.0))
+    for z in (-5.0, 0.0):
+        cbox(m, 'body', (-0.8, 18.0, z), (0.8, 23.0, z + 3.6), fin, rotation=(-18, 0, 0), origin=(0, 18.5, z + 1.8))
+
+    seg_specs = [
+        (5, 16, 8, 4.5, 7.8, 16),
+        (16, 26, 6, 3.7, 6.6, -22),
+        (26, 35, 7, 2.7, 5.2, 18),
+        (35, 44, 8, 1.6, 3.8, -12),
+    ]
+    for idx, (z0, z1, y0, hw, hh, yrest) in enumerate(seg_specs):
         bn = f'seg_{idx}'
-        m.bone(bn, (0, y0 + hh / 2, z0), parent)
-        cbox(m, bn, (-hw, y0, z0), (hw, y0 + hh, z1), teal)
-        cbox(m, bn, (-hw * 0.72, y0 - 0.6, z0 + 0.5), (hw * 0.72, y0 + 1.4, z1 - 0.5), belly)
-        cbox(m, bn, (-0.8, y0 + hh, z0 + 1), (0.8, y0 + hh + 3.2, z1 - 1), fin)
-        idle_ch[bn] = {'rotation': (0, wave(10 + idx * 3, 0.5, idx * 60), 0)}
-        swim_ch[bn] = {'rotation': (0, wave(22 + idx * 4, 1.1, idx * 65), 0)}
+        m.bone(bn, (0, y0 + hh / 2, z0), parent, rotation=(0, yrest, 0))
+        rbox(m, bn, (-hw, y0, z0 - 0.5), (hw, y0 + hh, z1 + 0.5), teal, r=min(0.9, hw * 0.25))
+        cbox(m, bn, (-hw * 0.72, y0 - 0.7, z0 + 0.5), (hw * 0.72, y0 + 1.5, z1 - 0.5), belly)
+        for sub in (0.28, 0.72):
+            sz = z0 + (z1 - z0) * sub
+            cbox(m, bn, (-0.7, y0 + hh - 0.5, sz - 1.6), (0.7, y0 + hh + 3.6 - idx * 0.4, sz + 1.6), fin,
+                 rotation=(-22, 0, 0), origin=(0, y0 + hh, sz))
+        if idx == 3:
+            # Gran aleta caudal en abanico
+            cbox(m, bn, (-0.7, y0 - 2.0, z1 - 1.5), (0.7, y0 + hh + 5.5, z1 + 8.5), fin, rotation=(-10, 0, 0), origin=(0, y0 + 2, z1))
+        idle_ch[bn] = {'rotation': (0, f"{yrest}+" + wave(10 + idx * 3, 0.5, idx * 60), 0)}
+        swim_ch[bn] = {'rotation': (0, f"{yrest * 0.4:.1f}+" + wave(22 + idx * 4, 1.1, idx * 65), 0)}
         parent = bn
 
     m.anim('idle', 2.4, idle_ch)
@@ -307,41 +473,73 @@ def serpiente_marina():
         'neck': {'rotation': kf((0, -28, 0, 0), (0.28, -48, 0, 0), (0.48, 10, 0, 0), (0.8, -28, 0, 0))},
         'head': {'rotation': kf((0, 28, 0, 0), (0.28, 18, 0, 0), (0.48, -6, 0, 0), (0.8, 28, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)), 'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 5. MEDUSA TORMENTA
+# 5. MEDUSA TORMENTA (~115+ cubos, campana organica abovedada translucida + 8 rayos + brazos orales)
 # ==============================================================================
 def medusa_tormenta():
     m = PixelModel('astral_medusa_tormenta', hitbox=((-12, 4, -12), (12, 38, 12)))
-    bell = p_glow('#8e36e8', '#c87cff', '#55179e')
-    bell_top = p_constellation('#6d24c4', '#a85cff', '#421082', '#ffe0ff', '#d682ff')
-    bolt = p_glow('#d46bff', '#ffffff', '#7a1fe0')
-    rim = p_glow('#c85aff', '#ffd6ff', '#6a18b8')
+    bell_outer = p_jelly_bell('#da85ff', '#8b30e6', '#4a1296', '#7ef2ff', alpha=215)
+    bell_top = p_jelly_bell('#f4c4ff', '#aa4cff', '#5c18b8', '#ffffff', alpha=230)
+    core_star = p_glow('#ffffff', '#ffffff', '#c870ff')
+    rim_c = p_glow('#c85aff', '#ffe4ff', '#6a18b8')
+    bolt = p_glow('#c968ff', '#ffffff', '#6a18d6')
+    bolt_c = p_glow('#60e8ff', '#ffffff', '#3e28c4')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 26, 0), 'death_root')
-    # Campana abovedada brillante con estrella cosmica arriba
-    cbox(m, 'body', (-11, 24, -11), (11, 31, 11), bell)
-    cbox(m, 'body', (-9.5, 30, -9.5), (9.5, 35.5, 9.5), bell_top)
-    cbox(m, 'body', (-6.5, 35, -6.5), (6.5, 38.5, 6.5), rim)
-    cbox(m, 'body', (-12.0, 22.5, -12.0), (12.0, 25.0, 12.0), rim)  # borde ondulado
 
-    # 8 tentaculos de rayo en zigzag colgando
-    idle_ch = {'body': {'position': (0, wave(2.5, 0.5), 0), 'scale': ('1+math.sin(q.anim_time*180)*0.06', '1-math.sin(q.anim_time*180)*0.06', '1+math.sin(q.anim_time*180)*0.06')}}
-    swim_ch = {'body': {'position': (0, wave(3.5, 0.9), 0), 'scale': ('1+math.sin(q.anim_time*320)*0.1', '1-math.sin(q.anim_time*320)*0.1', '1+math.sin(q.anim_time*320)*0.1')}}
+    # Campana organica abovedada en 5 anillos concentricos suaves (NO una caja cuadrada!)
+    rbox(m, 'body', (-10.8, 25.0, -10.8), (10.8, 31.2, 10.8), bell_outer, r=2.6)
+    rbox(m, 'body', (-9.4, 30.0, -9.4), (9.4, 34.8, 9.4), bell_outer, r=2.2)
+    rbox(m, 'body', (-7.2, 34.0, -7.2), (7.2, 37.8, 7.2), bell_top, r=1.8)
+    rbox(m, 'body', (-4.4, 37.2, -4.4), (4.4, 39.4, 4.4), bell_top, r=1.0)
+    # Nucleo brillante de estrella de tormenta visible en el centro y cima
+    cbox(m, 'body', (-3.2, 27.5, -3.2), (3.2, 34.5, 3.2), core_star)
+    cbox(m, 'body', (-1.2, 37.8, -5.2), (1.2, 39.8, 5.2), core_star)
+    cbox(m, 'body', (-5.2, 37.8, -1.2), (5.2, 39.8, 1.2), core_star)
+    # Borde festoneado ondulado alrededor de la campana (12 lobulos perimetrales!)
+    for i in range(12):
+        ang = i * 30
+        rad = math.radians(ang)
+        lx = math.cos(rad) * 10.6
+        lz = math.sin(rad) * 10.6
+        ly = 23.4 + (0.8 if i % 2 == 0 else 0.0)
+        cbox(m, 'body', (lx - 2.2, ly, lz - 2.2), (lx + 2.2, ly + 2.6, lz + 2.2),
+             rim_c if i % 2 == 0 else bell_outer, rotation=(0, -ang, 0), origin=(lx, ly + 1.2, lz))
+    # 4 brazos orales centrales ondulados bajo el nucleo
+    for i in range(4):
+        ang = i * 90 + 45
+        ox = math.cos(math.radians(ang)) * 2.6
+        oz = math.sin(math.radians(ang)) * 2.6
+        cbox(m, 'body', (ox - 1.2, 16.0, oz - 1.2), (ox + 1.2, 25.0, oz + 1.2), rim_c,
+             rotation=(8, 0, -8), origin=(ox, 25.0, oz))
+        cbox(m, 'body', (ox - 0.9, 10.0, oz - 0.9), (ox + 0.9, 17.0, oz + 0.9), bolt_c,
+             rotation=(-10, 0, 10), origin=(ox, 16.5, oz))
+
+    # 8 tentaculos de rayo largos en 4 tramos zigzag ondulados
+    idle_ch = {'body': {'position': (0, wave(2.5, 0.5), 0),
+                        'scale': ('1+math.sin(q.anim_time*180)*0.06', '1-math.sin(q.anim_time*180)*0.06', '1+math.sin(q.anim_time*180)*0.06')}}
+    swim_ch = {'body': {'position': (0, wave(3.5, 0.9), 0),
+                        'scale': ('1+math.sin(q.anim_time*320)*0.1', '1-math.sin(q.anim_time*320)*0.1', '1+math.sin(q.anim_time*320)*0.1')}}
     atk_ch = {'body': {'scale': kf((0, 1, 1, 1), (0.3, 1.2, 0.85, 1.2), (0.5, 0.9, 1.15, 0.9), (0.85, 1, 1, 1))}}
     for i in range(8):
         ang = i * 45
-        tx = math.cos(math.radians(ang)) * (6.5 if i % 2 == 0 else 4.2)
-        tz = math.sin(math.radians(ang)) * (6.5 if i % 2 == 0 else 4.2)
+        r_ring = 7.4 if i % 2 == 0 else 5.2
+        tx = math.cos(math.radians(ang)) * r_ring
+        tz = math.sin(math.radians(ang)) * r_ring
         bn = f'rayo_{i}'
-        m.bone(bn, (tx, 23, tz), 'body')
-        cbox(m, bn, (tx - 1.0, 15, tz - 1.0), (tx + 1.0, 23.5, tz + 1.0), bolt, rotation=(8, 0, 10), origin=(tx, 23, tz))
-        cbox(m, bn, (tx - 0.9, 8, tz - 0.9), (tx + 0.9, 16, tz + 0.9), bolt, rotation=(-12, 0, -12), origin=(tx, 15, tz))
-        cbox(m, bn, (tx - 0.8, 2, tz - 0.8), (tx + 0.8, 9, tz + 0.8), bolt, rotation=(10, 0, 8), origin=(tx, 8, tz))
+        m.bone(bn, (tx, 23.5, tz), 'body')
+        pnt = bolt if i % 2 == 0 else bolt_c
+        s1 = 1 if i % 2 == 0 else -1
+        cbox(m, bn, (tx - 1.0, 17.5, tz - 1.0), (tx + 1.0, 24.0, tz + 1.0), pnt, rotation=(12 * s1, 0, 14 * s1), origin=(tx, 23.5, tz))
+        cbox(m, bn, (tx - 0.9, 11.5, tz - 0.9), (tx + 0.9, 18.2, tz + 0.9), pnt, rotation=(-16 * s1, 0, -14 * s1), origin=(tx, 17.8, tz))
+        cbox(m, bn, (tx - 0.8, 5.5, tz - 0.8), (tx + 0.8, 12.2, tz + 0.8), pnt, rotation=(14 * s1, 0, 12 * s1), origin=(tx, 11.8, tz))
+        cbox(m, bn, (tx - 0.6, 1.0, tz - 0.6), (tx + 0.6, 6.2, tz + 0.6), core_star, rotation=(-10 * s1, 0, -8 * s1), origin=(tx, 5.8, tz))
         ph = i * 45
         idle_ch[bn] = {'rotation': (wave(12, 0.6, ph), 0, wave(10, 0.6, ph + 90))}
         swim_ch[bn] = {'rotation': (wave(24, 1.1, ph), 0, wave(18, 1.1, ph + 90))}
@@ -350,110 +548,183 @@ def medusa_tormenta():
     m.anim('idle', 2.0, idle_ch)
     _add_swim_and_walk(m, 1.1, swim_ch)
     m.anim('attack', 0.85, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'scale': kf((0, 1, 1, 1), (0.9, 1.2, 0.2, 1.2)), 'position': kf((0, 0, 0, 0), (0.9, 0, -12, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'scale': kf((0, 1, 1, 1), (0.9, 1.2, 0.2, 1.2)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, -12, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 6. AHOGADO ANCESTRAL (Guerrero marino con corona de coral y tridente cian)
+# 6. AHOGADO ANCESTRAL (~105+ cubos, corona de coral ramificada, algas, armadura y tridente ornamentado)
 # ==============================================================================
 def ahogado_ancestral():
     m = PixelModel('astral_ahogado_ancestral', hitbox=((-9, 0, -7), (9, 36, 7)))
-    skin = p_prismarine_moss('#2e8c84', '#4ec2b6', '#1a5754', moss='#478c34', coral='#e85c84')
-    armor = p_noise('#3d5a60', '#5c828a', '#24363a', seed='aa_ar')
-    coral_p = p_noise('#e85c84', '#ff94b2', '#9e2e52', seed='aa_cr')
-    crown = p_noise('#c8c4a6', '#ebe6cc', '#8f8a6e', seed='aa_cw')
-    cyan = p_glow('#42f6ff', '#e4ffff', '#0e9ab8')
+    skin = p_prismarine_clean('#48bdae', '#2a857e', '#144c4d', moss='#52a33a')
+    armor = p_grad('#5a7e85', '#3a5459', '#1e2e33', hi='#85aeb5')
+    armor_d = p_grad('#435e63', '#293b40', '#152024', hi='#64888f')
+    kelp = p_grad('#62b544', '#3c7d2c', '#1e4718', hi='#8ee068')
+    coral_p = p_grad('#ff8cb0', '#e34c7d', '#8c1f48', hi='#ffc2d6')
+    coral_v = p_grad('#c474ff', '#8738cc', '#4b187a', hi='#e8b8ff')
+    crown = p_grad('#f0ebd2', '#c8c0a0', '#877f63', hi='#ffffff')
+    gold = p_grad('#ffe078', '#d69e2e', '#8c5e10')
+    cyan = p_glow('#48f6ff', '#ebffff', '#0e96b8')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 13, 0), 'death_root')
-    cbox(m, 'body', (-5.5, 13, -3.2), (5.5, 27, 3.2), skin)
-    cbox(m, 'body', (-5.8, 12.5, -3.6), (5.8, 16.5, 3.6), armor)  # cinturon antiguo
-    cbox(m, 'body', (-4.2, 7.5, -3.7), (4.2, 13.0, -2.9), armor)  # faldilla desgarrada
-    cmirror(m, 'body', (5.0, 23, -3.8), (9.0, 28, 3.8), armor)    # hombreras con coral
-    cmirror(m, 'body', (6.5, 27.5, -1.5), (9.5, 31.5, 1.5), coral_p)
 
-    # Cabeza con corona de coral antiguo y ojos cian
-    m.bone('head', (0, 27, 0), 'body')
-    cbox(m, 'head', (-4.6, 27, -4.6), (4.6, 36, 4.6), skin)
-    cmirror(m, 'head', (1.2, 30.8, -5.0), (3.6, 32.6, -4.4), cyan)
-    cbox(m, 'head', (-2.4, 28.4, -4.9), (2.4, 29.6, -4.4), p_noise('#153636', '#214d4d', '#0b1e1e'))
-    # Corona de coral
-    cbox(m, 'head', (-5.2, 35.0, -5.2), (5.2, 37.5, 5.2), crown)
-    for x in (-4.2, -1.5, 1.2, 3.5):
-        cbox(m, 'head', (x, 37.0, -5.0), (x + 1.4, 40.2, -3.6), crown)
+    # Torso guerrero + coraza cruzada + cinturon + faldilla desgarrada + algas colgantes
+    rbox(m, 'body', (-5.6, 13.0, -3.2), (5.6, 27.2, 3.2), skin, r=0.6)
+    # Correas cruzadas en el pecho + medallon cian
+    for step in range(4):
+        sx = -3.8 + step * 2.5
+        sy = 24.8 - step * 2.4
+        cbox(m, 'body', (sx - 0.9, sy - 0.9, -3.7), (sx + 0.9, sy + 0.9, -2.9), armor)
+        cbox(m, 'body', (-sx - 0.9, sy - 0.9, -3.7), (-sx + 0.9, sy + 0.9, -2.9), armor)
+    cbox(m, 'body', (-1.5, 19.6, -4.1), (1.5, 22.6, -3.1), cyan)
+    # Cinturon con placas de hueso y faldilla desgarrada en 3 panos
+    cbox(m, 'body', (-6.0, 12.2, -3.8), (6.0, 16.0, 3.8), armor_d)
+    cbox(m, 'body', (-1.6, 12.4, -4.2), (1.6, 15.6, -3.4), gold)
+    cbox(m, 'body', (-3.2, 6.2, -3.9), (3.2, 12.6, -3.0), armor)
+    cmirror(m, 'body', (3.4, 7.6, -3.4), (5.8, 12.8, 3.4), armor_d)
+    cbox(m, 'body', (-4.0, 6.8, 3.0), (4.0, 12.8, 3.8), armor_d)
+    # Hombreras acorazadas cubiertas de corales ramificados y algas colgando!
+    rmirror(m, 'body', (5.0, 22.8, -4.0), (9.6, 28.4, 4.0), armor, r=0.6)
+    cmirror(m, 'body', (6.4, 28.0, -2.0), (8.4, 32.5, 0.2), coral_p, rotation=(-10, 0, -14), origin=(7.2, 28.2, -1.0))
+    cmirror(m, 'body', (8.0, 27.6, 0.2), (10.4, 31.2, 2.4), coral_p, rotation=(14, 0, -24), origin=(8.8, 28.0, 1.2))
+    cmirror(m, 'body', (5.8, 27.8, 1.0), (7.6, 30.8, 3.0), coral_v)
+    # Tiras de algas colgando de hombros y espalda
+    cmirror(m, 'body', (6.2, 16.0, 3.2), (8.0, 25.5, 4.4), kelp)
+    cbox(m, 'body', (-2.4, 15.0, 3.2), (-0.6, 25.0, 4.4), kelp)
+    cbox(m, 'body', (1.0, 13.5, 3.2), (2.8, 23.0, 4.3), kelp)
 
-    # Brazos + Tridente ancestral brillante destacado en mano derecha (+X)
+    # Cabeza con ojos cian hundidos, barba de algas y corona de coral ramificada
+    m.bone('head', (0, 27.2, 0), 'body')
+    rbox(m, 'head', (-4.7, 27.0, -4.7), (4.7, 36.2, 4.7), skin, r=0.6)
+    cbox(m, 'head', (-4.2, 30.4, -5.0), (4.2, 32.8, -4.2), armor_d)
+    cmirror(m, 'head', (1.2, 30.8, -5.3), (3.6, 32.6, -4.5), cyan)
+    cbox(m, 'head', (-2.4, 28.2, -5.1), (2.4, 29.6, -4.4), armor_d)
+    cbox(m, 'head', (-2.2, 24.5, -5.0), (2.2, 28.2, -4.1), kelp)  # barba de algas
+    # Corona de coral antiguo con 5 puntas organicas + gema central
+    cbox(m, 'head', (-5.4, 35.0, -5.4), (5.4, 37.6, 5.4), crown)
+    for x, h in ((-4.6, 4.2), (-2.2, 5.4), (0.0, 6.2), (2.2, 5.4), (4.6, 4.2)):
+        cbox(m, 'head', (x - 0.7, 37.0, -5.2), (x + 0.7, 37.0 + h, -3.6), crown)
+    cbox(m, 'head', (-1.0, 35.6, -5.8), (1.0, 37.8, -4.8), cyan)
+    cmirror(m, 'head', (4.4, 36.5, -2.0), (6.4, 40.5, 1.5), coral_p, rotation=(0, 0, -18), origin=(5.0, 37.0, 0))
+
+    # Brazo derecho + TRIDENTE ANCESTRAL ORNAMENTADO envuelto en algas
     m.bone('arm_r', (7.5, 25, 0), 'body', rotation=(22, 0, 14))
-    cbox(m, 'arm_r', (5.5, 13, -2.2), (9.5, 26, 2.2), skin)
-    # Tridente de prismarina y puntas cian brillantes claramente visibles
-    cbox(m, 'arm_r', (9.2, 2, -6.5), (10.8, 37, -4.9), armor)
-    cbox(m, 'arm_r', (5.6, 35, -6.9), (14.4, 37.6, -4.5), cyan)
-    for dx, top_y in ((5.6, 43.0), (9.3, 45.5), (13.0, 43.0)):
-        cbox(m, 'arm_r', (dx, 37, -6.7), (dx + 1.5, top_y, -4.7), cyan)
+    rbox(m, 'arm_r', (5.4, 13.0, -2.3), (9.6, 25.8, 2.3), skin, r=0.5)
+    cbox(m, 'arm_r', (5.0, 14.5, -2.7), (10.0, 18.2, 2.7), armor)  # brazal
+    # Asta del tridente + envoltura de algas + cruceta dorada + 3 puas cian afiladas
+    cbox(m, 'arm_r', (9.2, 1.0, -6.5), (10.8, 36.5, -4.9), armor_d)
+    cbox(m, 'arm_r', (8.8, 22.0, -7.0), (11.2, 28.5, -4.4), kelp)
+    cbox(m, 'arm_r', (8.5, 33.8, -7.2), (11.5, 36.8, -4.2), gold)
+    cbox(m, 'arm_r', (5.2, 35.4, -7.0), (14.8, 38.0, -4.4), cyan)
+    for dx, top_y in ((5.2, 43.8), (9.2, 46.8), (13.2, 43.8)):
+        cbox(m, 'arm_r', (dx, 37.5, -6.8), (dx + 1.6, top_y, -4.6), cyan)
+        cbox(m, 'arm_r', (dx + 0.3, top_y - 0.5, -6.4), (dx + 1.3, top_y + 2.0, -5.0), p_glow('#ffffff', '#ffffff', '#48f6ff'))
 
+    # Brazo izquierdo con brazal y coral
     m.bone('arm_l', (-7.5, 25, 0), 'body', rotation=(0, 0, -10))
-    cbox(m, 'arm_l', (-9.5, 13, -2.2), (-5.5, 26, 2.2), skin)
+    rbox(m, 'arm_l', (-9.6, 13.0, -2.3), (-5.4, 25.8, 2.3), skin, r=0.5)
+    cbox(m, 'arm_l', (-10.0, 14.5, -2.7), (-5.0, 18.2, 2.7), armor)
+    cbox(m, 'arm_l', (-10.6, 17.5, -1.2), (-8.8, 21.5, 1.2), kelp)
 
-    for bn, lx in (('leg_r', 2.8), ('leg_l', -2.8)):
+    # Piernas con grebas marinas
+    for bn, lx in (('leg_r', 2.9), ('leg_l', -2.9)):
         m.bone(bn, (lx, 13, 0), 'body')
-        cbox(m, bn, (lx - 2.2, 0, -2.3), (lx + 2.2, 13.5, 2.3), skin)
+        rbox(m, bn, (lx - 2.3, 0.0, -2.4), (lx + 2.3, 13.5, 2.4), skin, r=0.4)
+        cbox(m, bn, (lx - 2.6, 1.2, -2.8), (lx + 2.6, 6.2, 2.8), armor_d)
+        cbox(m, bn, (lx - 2.7, 0.0, -3.2), (lx + 2.7, 2.0, 2.6), armor)
 
     m.anim('idle', 2.8, {
         'body': {'position': (0, wave(0.6, 0.36), 0)},
         'head': {'rotation': (wave(3, 0.36), wave(6, 0.25), 0)},
-        'arm_r': {'rotation': ('25+' + wave(4, 0.36), 0, 8)},
+        'arm_r': {'rotation': ('22+' + wave(4, 0.36), 0, 14)},
         'arm_l': {'rotation': (wave(-4, 0.36), 0, -10)},
     })
     _add_swim_and_walk(m, 1.0, {
         'leg_l': {'rotation': (wave(28, 1.0), 0, 0)},
         'leg_r': {'rotation': (wave(-28, 1.0), 0, 0)},
         'arm_l': {'rotation': (wave(22, 1.0), 0, -10)},
-        'arm_r': {'rotation': ('25+' + wave(-14, 1.0), 0, 8)},
+        'arm_r': {'rotation': ('22+' + wave(-14, 1.0), 0, 14)},
         'body': {'position': (0, bob(1.0, 1.0), 0)},
     })
     m.anim('attack', 0.85, {
-        'arm_r': {'rotation': kf((0, 25, 0, 8), (0.3, 135, 0, 4), (0.5, 40, 0, 12), (0.85, 25, 0, 8))},
+        'arm_r': {'rotation': kf((0, 22, 0, 14), (0.3, 135, 0, 4), (0.5, 40, 0, 18), (0.85, 22, 0, 14))},
         'body': {'rotation': kf((0, 0, 0, 0), (0.3, 10, 14, 0), (0.5, -14, -14, 0), (0.85, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)), 'position': kf((0, 0, 0, 0), (0.9, 0, 4, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 4, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 7. TIBURON ASTRAL (Tiburon azul noche con constelaciones brillantes)
+# 7. TIBURON ASTRAL (~105+ cubos, cuerpo hidrodinamico, boca dentada, branquias, aletas y constelaciones limpias)
 # ==============================================================================
 def tiburon_astral():
     m = PixelModel('astral_tiburon_astral', hitbox=((-12, 2, -24), (12, 20, 28)))
-    body_c = p_constellation('#14204c', '#253c82', '#0a112b', '#8cf0ff', '#3a9eff')
-    belly = p_noise('#d8e4f5', '#ffffff', '#9eb2cc', seed='ta_b')
-    fin_c = p_constellation('#1d306e', '#385eb8', '#101b42', '#a8f8ff', '#52b4ff')
+    body_c = p_constellation_clean('#233c82', '#13214f', '#09102b', '#a4f4ff', '#4aa8ff', draw_stars=True)
+    body_s = p_grad('#26428c', '#152557', '#0b1330', hi='#5280d4')
+    belly = p_grad('#f0f6ff', '#d0def2', '#94a9c7', hi='#ffffff')
+    fin_c = p_constellation_clean('#2d4fa6', '#182d6b', '#0d1940', '#b8f8ff', '#58bcff', draw_stars=True)
+    fin_edge = p_glow('#60e8ff', '#ebffff', '#1a7ec4')
     eye_c = p_glow('#5cf4ff', '#ffffff', '#1088b8')
+    gill = p_grad('#0a122e', '#060a1c', '#03050f')
+    tooth = p_grad('#ffffff', '#eaf2fc', '#b8c8dc')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 11, 0), 'death_root')
-    # Cuerpo hidrodinamico de tiburon con vientre blanco y constelaciones en flancos
-    cbox(m, 'body', (-7.5, 6.5, -14), (7.5, 17.5, 10), body_c)
-    cbox(m, 'body', (-6.0, 5.0, -12), (6.0, 8.2, 8), belly)
-    # Hocico afilado + mandibula con dientes
-    cbox(m, 'body', (-6.0, 9.2, -25), (6.0, 16.0, -13), body_c)
-    cbox(m, 'body', (-4.6, 10.2, -29), (4.6, 14.5, -24), body_c)
-    cmirror(m, 'body', (5.4, 12.2, -21.5), (6.6, 14.2, -18.5), eye_c)
-    m.bone('jaw', (0, 8.5, -14), 'body', rotation=(10, 0, 0))
-    cbox(m, 'jaw', (-4.8, 6.2, -24), (4.8, 9.0, -13), belly)
-    cbox(m, 'jaw', (-4.2, 8.5, -23.5), (4.2, 9.6, -22.2), p_glow('#ffffff', '#ffffff'))  # hilera dientes
-    # Aleta dorsal alta + aletas pectorales amplias
-    cbox(m, 'body', (-1.0, 17.0, -4), (1.0, 26.5, 7), fin_c, rotation=(-20, 0, 0), origin=(0, 17, 0))
-    cmirror(m, 'body', (7.0, 7.0, -9), (19.5, 9.5, 2), fin_c, rotation=(0, -24, 14), origin=(7.5, 8.5, -5))
 
-    # Cola en 2 segmentos con aleta caudal semilunar
-    m.bone('tail1', (0, 11, 10), 'body')
-    cbox(m, 'tail1', (-5.5, 7.5, 9.5), (5.5, 16.0, 22), body_c)
-    cbox(m, 'tail1', (-4.2, 6.2, 10), (4.2, 8.2, 20), belly)
-    m.bone('tail2', (0, 11.5, 22), 'tail1')
-    cbox(m, 'tail2', (-3.2, 8.5, 21.5), (3.2, 14.5, 32), body_c)
-    cbox(m, 'tail2', (-1.0, 11.5, 30), (1.0, 23.0, 38), fin_c, rotation=(-28, 0, 0), origin=(0, 12, 31))
-    cbox(m, 'tail2', (-1.0, 3.5, 30), (1.0, 12.0, 36.5), fin_c, rotation=(24, 0, 0), origin=(0, 11, 31))
+    # Torso hidrodinamico esculpido con vientre blanco limpio y hendiduras branquiales
+    rbox(m, 'body', (-7.6, 6.8, -14.5), (7.6, 17.8, 10.5), body_c, r=2.0)
+    rbox(m, 'body', (-6.0, 4.6, -12.5), (6.0, 8.6, 9.5), belly, r=1.0)
+    # 3 hendiduras branquiales esculpidas por lado
+    for z in (-11.5, -9.2, -6.9):
+        cmirror(m, 'body', (7.2, 9.2, z), (8.0, 13.6, z + 0.9), gill)
+    # Hocico afilado de tiburon en 3 tramos + cresta nasal + ojos luminosos con ceja feroz
+    rbox(m, 'body', (-6.2, 9.4, -24.5), (6.2, 16.4, -13.0), body_s, r=1.4)
+    rbox(m, 'body', (-4.6, 10.6, -30.5), (4.6, 15.0, -23.5), body_s, r=1.0)
+    cbox(m, 'body', (-2.8, 11.4, -33.5), (2.8, 13.8, -29.8), body_s)
+    cmirror(m, 'body', (5.4, 12.2, -22.0), (6.8, 14.4, -18.8), eye_c)
+    cmirror(m, 'body', (4.8, 14.2, -22.8), (6.9, 15.4, -18.2), body_s, rotation=(0, 0, -14), origin=(5.8, 14.6, -20.5))
+    # Dientes superiores triangulares visibles bajo el hocico
+    for x in (-3.6, -2.0, -0.4, 1.2, 2.8):
+        cbox(m, 'body', (x, 8.8, -26.5), (x + 0.9, 10.4, -25.4), tooth)
+    for z in (-25.0, -22.2, -19.4):
+        cmirror(m, 'body', (3.8, 8.6, z), (4.8, 10.2, z + 1.0), tooth)
+
+    # Mandibula articulada con hilera de dientes inferiores
+    m.bone('jaw', (0, 8.5, -14.0), 'body', rotation=(12, 0, 0))
+    rbox(m, 'jaw', (-4.8, 5.8, -25.0), (4.8, 8.8, -13.0), belly, r=0.7)
+    for x in (-3.2, -1.6, 0.0, 1.6, 3.2):
+        cbox(m, 'jaw', (x - 0.4, 8.4, -24.6), (x + 0.4, 9.8, -23.6), tooth)
+    for z in (-23.2, -20.6, -18.0):
+        cmirror(m, 'jaw', (3.4, 8.4, z), (4.3, 9.6, z + 0.9), tooth)
+
+    # Aleta dorsal alta esculpida en 3 tramos con borde brillante astral
+    cbox(m, 'body', (-1.2, 17.0, -4.5), (1.2, 23.5, 5.5), fin_c, rotation=(-18, 0, 0), origin=(0, 17.5, 0))
+    cbox(m, 'body', (-0.9, 22.5, -1.5), (0.9, 27.8, 6.2), fin_c, rotation=(-26, 0, 0), origin=(0, 23.0, 2.0))
+    cbox(m, 'body', (-0.6, 26.5, 1.5), (0.6, 29.8, 6.6), fin_edge, rotation=(-32, 0, 0), origin=(0, 27.0, 3.5))
+    # Aletas pectorales amplias en 2 tramos + aletas pelvicas
+    cmirror(m, 'body', (6.8, 6.6, -10.0), (16.5, 9.2, 1.5), fin_c, rotation=(0, -20, 14), origin=(7.5, 8.0, -5.0))
+    cmirror(m, 'body', (14.5, 4.8, -5.0), (22.5, 7.2, 3.5), fin_c, rotation=(0, -32, 22), origin=(15.5, 6.2, -1.5))
+    cmirror(m, 'body', (19.5, 3.6, -1.5), (23.6, 5.4, 4.0), fin_edge, rotation=(0, -35, 24), origin=(20.5, 4.6, 1.0))
+    cmirror(m, 'body', (4.5, 5.4, 4.5), (10.5, 7.2, 10.5), fin_c, rotation=(0, -24, 18), origin=(5.0, 6.4, 7.0))
+
+    # Cola en 2 segmentos hidrodinamicos + aleta dorsal secundaria + aleta caudal semilunar
+    m.bone('tail1', (0, 11.2, 10.0), 'body')
+    rbox(m, 'tail1', (-5.6, 7.4, 9.5), (5.6, 16.2, 22.5), body_c, r=1.4)
+    rbox(m, 'tail1', (-4.2, 5.8, 10.0), (4.2, 8.4, 21.5), belly, r=0.8)
+    cbox(m, 'tail1', (-0.8, 15.8, 14.5), (0.8, 19.6, 20.5), fin_c, rotation=(-22, 0, 0), origin=(0, 16.0, 17.0))
+
+    m.bone('tail2', (0, 11.5, 22.0), 'tail1')
+    rbox(m, 'tail2', (-3.4, 8.4, 21.5), (3.4, 14.6, 32.5), body_s, r=0.9)
+    cbox(m, 'tail2', (-1.8, 9.4, 31.5), (1.8, 13.4, 35.5), body_s)
+    # Lobulo superior + inferior de la aleta caudal en media luna
+    cbox(m, 'tail2', (-1.0, 12.0, 31.5), (1.0, 21.5, 38.5), fin_c, rotation=(-28, 0, 0), origin=(0, 12.5, 33.0))
+    cbox(m, 'tail2', (-0.7, 20.5, 35.5), (0.7, 26.8, 41.0), fin_edge, rotation=(-36, 0, 0), origin=(0, 21.0, 37.5))
+    cbox(m, 'tail2', (-0.9, 4.2, 31.5), (0.9, 11.8, 37.5), fin_c, rotation=(28, 0, 0), origin=(0, 11.0, 33.0))
+    cbox(m, 'tail2', (-0.6, 0.8, 34.5), (0.6, 5.5, 39.0), fin_edge, rotation=(36, 0, 0), origin=(0, 5.0, 36.0))
 
     m.anim('idle', 2.2, {
         'body': {'position': (0, wave(1.0, 0.45), 0)},
@@ -467,47 +738,72 @@ def tiburon_astral():
     })
     m.anim('attack', 0.75, {
         'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 0, 3), (0.45, 0, 0, -6), (0.75, 0, 0, 0))},
-        'jaw': {'rotation': kf((0, 10, 0, 0), (0.25, 42, 0, 0), (0.45, 2, 0, 0), (0.75, 10, 0, 0))},
+        'jaw': {'rotation': kf((0, 12, 0, 0), (0.25, 42, 0, 0), (0.45, 2, 0, 0), (0.75, 12, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)), 'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 8. SALAMANDRA DE MAGMA (Nether lava fishing creature)
+# 8. SALAMANDRA DE MAGMA (~105+ cubos, placas volcanicas, branquias flameantes, dedos con lava)
 # ==============================================================================
 def salamandra_magma():
     m = PixelModel('astral_salamandra_magma', hitbox=((-11, 0, -18), (11, 15, 24)))
-    rock = p_magma_rock('#241c1f', '#3b2e33', '#130e10', veins=0.25)
-    fin = p_glow('#ff6a00', '#ffe458', '#b02800')
-    eye = p_glow('#ff9a00', '#fff7a8', '#b83200')
+    rock = p_volcanic_plate('#3e3136', '#241c1f', '#120d0f', '#5e4a52', cracks=1)
+    rock_d = p_volcanic_plate('#2e2428', '#1a1417', '#0d090b', '#48383f', cracks=0)
+    belly = p_glow('#ff6400', '#ffd84a', '#9c2000')
+    fin = p_glow('#ff7800', '#ffea64', '#b82800')
+    fin_hi = p_glow('#ffcc28', '#fffce0', '#dc5400')
+    eye = p_glow('#ffa200', '#fffad0', '#b83200')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 6.5, 0), 'death_root')
-    cbox(m, 'body', (-5.8, 3.5, -11), (5.8, 10.5, 11), rock)
-    # Cresta dorsal flameante
-    for z, h in ((-7, 4.5), (-2, 5.8), (3, 5.2), (8, 4.0)):
-        cbox(m, 'body', (-1.0, 10.2, z - 2.0), (1.0, 10.2 + h, z + 2.0), fin)
 
-    m.bone('head', (0, 7, -11), 'body')
-    cbox(m, 'head', (-6.0, 4.0, -21), (6.0, 10.2, -10.5), rock)
-    cbox(m, 'head', (-5.0, 4.2, -25), (5.0, 8.6, -20), rock)
-    cmirror(m, 'head', (4.8, 6.8, -22.5), (6.2, 9.2, -19.5), eye)
-    cmirror(m, 'head', (5.5, 6.5, -15), (9.0, 10.5, -11.5), fin, rotation=(0, -22, 15), origin=(6, 8, -13))  # branquias de fuego
+    # Cuerpo anfibio bajo y robusto con vientre de magma brillando bajo placas dorsales
+    rbox(m, 'body', (-6.0, 3.6, -11.2), (6.0, 10.6, 11.2), rock, r=1.1)
+    cbox(m, 'body', (-4.4, 2.8, -10.0), (4.4, 4.6, 10.0), belly)
+    # Placas basalticas escalonadas + franja lateral incandescente
+    for z in (-8.0, -3.5, 1.0, 5.5, 9.2):
+        cbox(m, 'body', (-4.8, 9.6, z - 1.6), (4.8, 11.4, z + 1.6), rock_d)
+        cmirror(m, 'body', (5.4, 5.2, z - 1.0), (6.6, 7.6, z + 1.0), belly)
+    # Cresta dorsal de fuego en 5 llamas escalonadas
+    for z, h in ((-8.0, 4.2), (-3.5, 6.0), (1.0, 5.6), (5.5, 4.8), (9.2, 3.8)):
+        cbox(m, 'body', (-0.9, 10.8, z - 1.8), (0.9, 10.8 + h, z + 1.8), fin, rotation=(-16, 0, 0), origin=(0, 11.0, z))
+        cbox(m, 'body', (-0.5, 10.8 + h * 0.55, z - 1.0), (0.5, 11.5 + h, z + 1.0), fin_hi, rotation=(-20, 0, 0), origin=(0, 11.0, z))
 
-    for bn, lx, lz in (('leg_fl', 7.2, -7), ('leg_fr', -7.2, -7), ('leg_bl', 7.2, 7), ('leg_br', -7.2, 7)):
+    # Cabeza ancha de salamandra con branquias de fuego triples y ojos brillantes
+    m.bone('head', (0, 7.0, -11.0), 'body')
+    rbox(m, 'head', (-6.2, 3.8, -21.2), (6.2, 10.4, -10.5), rock, r=1.0)
+    rbox(m, 'head', (-5.0, 4.0, -26.0), (5.0, 8.8, -20.0), rock_d, r=0.8)
+    cbox(m, 'head', (-3.8, 3.4, -24.8), (3.8, 4.8, -13.0), belly)
+    cmirror(m, 'head', (4.8, 6.8, -22.8), (6.4, 9.4, -19.5), eye)
+    cmirror(m, 'head', (4.4, 9.2, -23.0), (6.5, 10.4, -19.0), rock_d, rotation=(0, 0, -14), origin=(5.4, 9.6, -21.0))
+    # 3 branquias de fuego abanicadas por lado (estilo ajolote volcanico!)
+    for idx, (y, z, rz, pnt) in enumerate(((8.8, -13.5, 28, fin_hi), (7.2, -13.0, 6, fin), (5.6, -12.5, -16, belly))):
+        cmirror(m, 'head', (5.6, y - 1.0, z - 1.0), (10.8 - idx * 0.6, y + 1.2, z + 1.2), pnt,
+                rotation=(0, -24, rz), origin=(6.0, y, z))
+
+    # 4 Patas de lagarto con dedos abiertos con puntas de magma
+    for bn, lx, lz in (('leg_fl', 7.2, -7.2), ('leg_fr', -7.2, -7.2), ('leg_bl', 7.2, 7.2), ('leg_br', -7.2, 7.2)):
         sx = 1 if lx > 0 else -1
         m.bone(bn, (5.5 * sx, 5.5, lz), 'body')
-        cbox(m, bn, (min(5 * sx, 10.5 * sx), 3.0, lz - 2.0), (max(5 * sx, 10.5 * sx), 6.8, lz + 2.0), rock)
-        cbox(m, bn, (min(8.5 * sx, 12.2 * sx), 0, lz - 2.4), (max(8.5 * sx, 12.2 * sx), 4.0, lz + 2.4), rock)
-        cbox(m, bn, (min(9.5 * sx, 12.6 * sx), 0.3, lz - 2.8), (max(9.5 * sx, 12.6 * sx), 1.6, lz - 2.0), fin)
+        rbox(m, bn, (min(5.0 * sx, 10.8 * sx), 3.2, lz - 2.2), (max(5.0 * sx, 10.8 * sx), 7.2, lz + 2.2), rock, r=0.5)
+        rbox(m, bn, (min(8.6 * sx, 12.6 * sx), 0.2, lz - 2.4), (max(8.6 * sx, 12.6 * sx), 4.4, lz + 2.4), rock_d, r=0.4)
+        # 3 dedos de lava abiertos
+        for dz in (-1.6, 0.0, 1.6):
+            cbox(m, bn, (min(10.0 * sx, 13.6 * sx), 0.0, lz + dz - 0.5), (max(10.0 * sx, 13.6 * sx), 1.6, lz + dz + 0.5), fin)
 
-    m.bone('tail1', (0, 6.5, 11), 'body')
-    cbox(m, 'tail1', (-4.2, 4.0, 10.5), (4.2, 9.2, 21), rock)
-    cbox(m, 'tail1', (-0.9, 9.0, 12), (0.9, 13.0, 20), fin)
-    m.bone('tail2', (0, 6.5, 21), 'tail1', rotation=(10, 0, 0))
-    cbox(m, 'tail2', (-2.5, 4.8, 20.5), (2.5, 8.6, 30), rock)
-    cbox(m, 'tail2', (-0.8, 8.4, 22), (0.8, 12.2, 31), fin)
+    # Cola larga en 2 segmentos con aleta flameante
+    m.bone('tail1', (0, 6.5, 11.0), 'body')
+    rbox(m, 'tail1', (-4.4, 3.8, 10.5), (4.4, 9.4, 21.5), rock, r=0.9)
+    cbox(m, 'tail1', (-2.8, 3.2, 11.5), (2.8, 4.6, 20.5), belly)
+    for z in (13.5, 18.0):
+        cbox(m, 'tail1', (-0.8, 9.0, z - 1.8), (0.8, 13.8, z + 1.8), fin, rotation=(-18, 0, 0), origin=(0, 9.2, z))
+    m.bone('tail2', (0, 6.5, 21.0), 'tail1', rotation=(10, 0, 0))
+    rbox(m, 'tail2', (-2.6, 4.6, 20.5), (2.6, 8.6, 30.5), rock_d, r=0.6)
+    cbox(m, 'tail2', (-0.7, 8.0, 21.5), (0.7, 13.0, 32.5), fin_hi, rotation=(-14, 0, 0), origin=(0, 8.5, 26.0))
+    cbox(m, 'tail2', (-0.5, 5.2, 29.5), (0.5, 10.6, 35.5), fin, rotation=(-8, 0, 0), origin=(0, 7.0, 31.0))
 
     m.anim('idle', 2.2, {
         'body': {'scale': (1, '1+math.sin(q.anim_time*160)*0.03', 1)},
@@ -527,46 +823,80 @@ def salamandra_magma():
         'head': {'rotation': kf((0, 0, 0, 0), (0.25, -18, 0, 0), (0.45, 14, 0, 0), (0.75, 0, 0, 0))},
         'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 1, 2), (0.45, 0, 0, -4), (0.75, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)), 'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
+                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 9. GOLEM DE MAGMA MARINO
+# 9. GOLEM DE MAGMA MARINO (~125+ cubos, prismarina esculpida, corales ramificados, algas, nucleo magma)
 # ==============================================================================
 def golem_magma_marino():
     m = PixelModel('astral_golem_magma_marino', hitbox=((-18, 0, -12), (18, 44, 12)))
-    stone = p_prismarine_moss('#2a8580', '#48bab0', '#164f4e', moss='#55a336', coral='#ec5c84')
-    obs = p_magma_rock('#1d1b24', '#302c3b', '#100e14', veins=0.22)
-    lava = p_glow('#ff6400', '#ffe45e', '#b52a00')
-    coral_p = p_noise('#ec5c84', '#ff9ab6', '#9e2c4e', seed='gmm_c')
+    stone = p_prismarine_clean('#4abdb0', '#29837e', '#144c4d', moss='#55a838')
+    stone_d = p_grad('#328f88', '#1d5c5c', '#0e3336', hi='#5cd6cc')
+    obs = p_volcanic_plate('#342f3e', '#1e1b26', '#0f0d14', '#504960', cracks=1)
+    lava = p_glow('#ff6c00', '#ffe868', '#b02400')
+    lava_hi = p_glow('#ffc828', '#fffce0', '#d44800')
+    kelp = p_grad('#68bd46', '#3f872e', '#1f4d18', hi='#92e66c')
+    coral_p = p_grad('#ff92b6', '#e64e82', '#8f1f48', hi='#ffc6da')
+    coral_b = p_grad('#74b8ff', '#3a7ce0', '#1c428c', hi='#b8dcff')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 18, 0), 'death_root')
-    cbox(m, 'body', (-11, 20, -7.5), (11, 37, 7.5), stone)
-    cbox(m, 'body', (-7.5, 14, -5.5), (7.5, 21, 5.5), obs)
-    # Nucleo runico de magma en el pecho
-    cbox(m, 'body', (-4.2, 24.5, -8.3), (4.2, 33.0, -7.0), obs)
-    cbox(m, 'body', (-2.6, 26.0, -8.7), (2.6, 31.5, -7.6), lava)
-    # Hombreras de prismarina con coral
-    cmirror(m, 'body', (10, 31, -8.5), (17.5, 40, 8.5), stone)
-    cmirror(m, 'body', (12, 39.5, -3.5), (16.5, 43.5, 2.5), coral_p)
 
-    m.bone('head', (0, 36, -2), 'body')
-    cbox(m, 'head', (-5.8, 35, -7.2), (5.8, 43.5, 4.5), obs)
-    cbox(m, 'head', (-5.5, 42.5, -6.8), (5.5, 44.8, 4.2), stone)
-    cmirror(m, 'head', (1.5, 38.2, -7.8), (4.5, 40.4, -7.0), lava)
+    # Torso ancho de prismarina con cavidad de basalto y nucleo de magma ardiente
+    rbox(m, 'body', (-11.4, 20.0, -7.6), (11.4, 37.5, 7.6), stone, r=1.4)
+    rbox(m, 'body', (-7.8, 13.8, -5.8), (7.8, 21.2, 5.8), obs, r=1.0)
+    # Placa basaltica + nucleo de magma con marco de piedras
+    cbox(m, 'body', (-5.0, 23.8, -8.5), (5.0, 33.8, -6.8), obs)
+    cbox(m, 'body', (-3.0, 25.6, -9.0), (3.0, 32.0, -7.5), lava)
+    cbox(m, 'body', (-1.6, 27.0, -9.3), (1.6, 30.6, -8.2), lava_hi)
+    # Grieta inferior de magma hacia el abdomen
+    cbox(m, 'body', (-1.5, 19.5, -8.2), (1.5, 25.0, -6.8), lava)
+    # Algas colgando desde hombros y pecho + corales en espalda
+    cbox(m, 'body', (-7.2, 23.0, -8.6), (-5.2, 35.5, -7.2), kelp)
+    cbox(m, 'body', (5.4, 26.0, -8.4), (7.2, 36.0, -7.2), kelp)
+    cbox(m, 'body', (-4.2, 22.0, 7.4), (-2.0, 35.0, 8.8), kelp)
+    cbox(m, 'body', (2.2, 24.5, 7.4), (4.2, 34.5, 8.8), kelp)
+    # Hombreras masivas de prismarina con corales ramificados (rosa + azul) y musgo
+    rmirror(m, 'body', (10.0, 30.8, -8.8), (18.2, 40.4, 8.8), stone, r=1.2)
+    cmirror(m, 'body', (11.2, 39.6, -6.5), (17.2, 42.2, 6.5), stone_d)
+    cmirror(m, 'body', (12.0, 41.2, -3.5), (14.4, 46.8, -1.0), coral_p, rotation=(-12, 0, -14), origin=(13.2, 41.8, -2.2))
+    cmirror(m, 'body', (14.6, 41.0, -1.5), (17.2, 45.6, 1.2), coral_p, rotation=(10, 0, -26), origin=(15.6, 41.6, 0.0))
+    cmirror(m, 'body', (12.4, 41.0, 2.2), (15.0, 45.2, 4.8), coral_b, rotation=(18, 0, -12), origin=(13.6, 41.5, 3.5))
+    cmirror(m, 'body', (16.4, 28.0, -3.5), (18.8, 37.0, -1.5), kelp)
 
+    # Cabeza basaltica con casco de prismarina y ojos de horno
+    m.bone('head', (0, 36.5, -2.0), 'body')
+    rbox(m, 'head', (-5.8, 35.2, -7.4), (5.8, 43.8, 4.8), obs, r=0.9)
+    rbox(m, 'head', (-6.2, 42.2, -7.8), (6.2, 45.4, 5.0), stone, r=0.7)
+    cbox(m, 'head', (-5.6, 40.4, -8.2), (5.6, 42.2, -6.8), stone_d)  # visera
+    cmirror(m, 'head', (1.5, 38.0, -8.0), (4.6, 40.4, -7.0), lava_hi)
+    cbox(m, 'head', (-2.6, 36.2, -7.8), (2.6, 37.4, -7.0), lava)
+    cbox(m, 'head', (-1.8, 44.8, -1.5), (1.8, 48.2, 1.5), coral_p)
+
+    # Brazos pesados de prismarina + basalto con punos de lava y dedos de roca
     for bn, sx in (('arm_l', 1), ('arm_r', -1)):
-        m.bone(bn, (17 * sx, 34, 0), 'body', rotation=(0, 0, 14 * sx))
-        cbox(m, bn, (min(13.5 * sx, 20.5 * sx), 21, -4.5), (max(13.5 * sx, 20.5 * sx), 34, 4.5), obs)
-        cbox(m, bn, (min(13.0 * sx, 23.0 * sx), 8, -5.8), (max(13.0 * sx, 23.0 * sx), 22, 5.8), stone)
-        cbox(m, bn, (min(14.5 * sx, 21.5 * sx), 9.5, -6.3), (max(14.5 * sx, 21.5 * sx), 14.5, -5.3), lava)
+        m.bone(bn, (17.5 * sx, 34.0, 0), 'body', rotation=(0, 0, 14 * sx))
+        rbox(m, bn, (min(13.8 * sx, 20.8 * sx), 21.0, -4.6), (max(13.8 * sx, 20.8 * sx), 34.2, 4.6), obs, r=0.8)
+        rbox(m, bn, (min(13.0 * sx, 23.6 * sx), 8.2, -6.0), (max(13.0 * sx, 23.6 * sx), 22.4, 6.0), stone, r=1.1)
+        # Borde de basalto y nudillos de magma brillante
+        cbox(m, bn, (min(14.0 * sx, 22.6 * sx), 18.8, -6.5), (max(14.0 * sx, 22.6 * sx), 21.8, 6.5), stone_d)
+        cbox(m, bn, (min(14.8 * sx, 22.0 * sx), 10.0, -6.6), (max(14.8 * sx, 22.0 * sx), 15.2, -5.2), lava)
+        cbox(m, bn, (min(16.2 * sx, 20.6 * sx), 11.2, -6.9), (max(16.2 * sx, 20.6 * sx), 14.0, -6.0), lava_hi)
+        # Dedos de piedra + coral en el antebrazo
+        for z in (-3.8, -0.4, 3.0):
+            cbox(m, bn, (min(15.2 * sx, 21.8 * sx), 5.6, z - 1.2), (max(15.2 * sx, 21.8 * sx), 8.6, z + 1.2), obs)
+        cbox(m, bn, (min(22.4 * sx, 24.8 * sx), 14.0, -1.5), (max(22.4 * sx, 24.8 * sx), 18.5, 1.5), coral_b)
 
-    for bn, lx, ang in (('leg_l', 6.8, 5), ('leg_r', -6.8, -5)):
-        m.bone(bn, (lx, 15, 0), 'body', rotation=(0, 0, ang))
-        cbox(m, bn, (lx - 4.0, 0, -4.8), (lx + 4.0, 16, 4.8), stone)
-        cbox(m, bn, (lx - 3.6, 5.5, -5.2), (lx + 3.6, 8.5, 5.2), obs)
+    # Piernas pilar de prismarina con rodilleras de basalto y musgo
+    for bn, lx, ang in (('leg_l', 7.0, 5), ('leg_r', -7.0, -5)):
+        m.bone(bn, (lx, 15.0, 0), 'body', rotation=(0, 0, ang))
+        rbox(m, bn, (lx - 4.2, 0.4, -5.0), (lx + 4.2, 16.0, 5.0), stone, r=0.8)
+        cbox(m, bn, (lx - 4.0, 7.0, -5.8), (lx + 4.0, 10.8, 5.4), obs)
+        cbox(m, bn, (lx - 3.0, 8.0, -6.1), (lx + 3.0, 9.6, -5.2), lava)
+        cbox(m, bn, (lx - 4.6, 0.0, -6.2), (lx + 4.6, 3.2, 5.2), stone_d)
 
     m.anim('idle', 2.8, {
         'body': {'scale': (1, '1+math.sin(q.anim_time*128)*0.02', 1)},
@@ -585,58 +915,91 @@ def golem_magma_marino():
         'arm_r': {'rotation': kf((0, 0, 0, -14), (0.32, 145, 0, 6), (0.52, 30, 0, -16), (0.9, 0, 0, -14))},
         'body': {'rotation': kf((0, 0, 0, 0), (0.32, 10, 16, 0), (0.52, -16, -18, 0), (0.9, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 1.0, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.0, -88, 0, 0)), 'position': kf((0, 0, 0, 0), (1.0, 0, 4, -10))}}, loop='once')
+    m.anim('death', 1.0, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.0, -88, 0, 0)),
+                                         'position': kf((0, 0, 0, 0), (1.0, 0, 4, -10))}}, loop='once')
     return m
 
 
 # ==============================================================================
-# 10. LEVIATAN ASTRAL (LEGENDARIO! Dragon marino cosmico en S, jugable en Oceano Astral)
+# 10. LEVIATAN ASTRAL (LEGENDARIO! ~240+ cubos, dragon marino serpentino cosmico, misma hitbox jugable)
 # ==============================================================================
 def leviatan_astral():
-    """Leviatan Astral legendario: ~6.5b de largo ondulado con hitbox compacta (2.4x2.6x4.5b) para no trabarse."""
+    """Leviatan Astral legendario: dragon serpentino en S con cabeza de dragon, cuernos dorados, aletas tipo ala y escamas cosmicas."""
     m = PixelModel('astral_leviatan_astral', hitbox=((-19, 4, -34), (19, 46, 38)))
-    cosmic = p_constellation('#2a1d68', '#5034b8', '#170f42', '#d2a8ff', '#7462ff')
-    belly = p_noise('#8f9be8', '#c6d0ff', '#5864ad', seed='lv_b')
-    fin_c = p_glow('#48d2ff', '#d6faff', '#5226c4')
-    gold = p_noise('#e8bc58', '#fff0a6', '#a87824', seed='lv_g')
-    star_v = p_glow('#d866ff', '#ffffff', '#7218c4')
-    maw_c = p_glow('#38f4ff', '#e4ffff', '#0e9ab8')
+    cosmic = p_constellation_clean('#4a2fa6', '#281966', '#130b38', '#e6c4ff', '#8678ff', draw_stars=True)
+    cosmic_s = p_scales_clean('#5d3ec4', '#311f7a', '#170d42', '#9b7dff')
+    belly = p_grad('#d4dcff', '#92a0eb', '#535fa8', hi='#ffffff')
+    fin_lo = p_grad('#7d48e6', '#4626ad', '#231066', hi='#b48aff')
+    fin_hi = p_glow('#4ce4ff', '#e4ffff', '#4432cc')
+    gold = p_grad('#fff0a8', '#e6b84c', '#996a1c', hi='#ffffff', rim='#5c3d0c')
+    star_v = p_crystal('#ffffff', '#d86eff', '#6816c4', '#ffffff')
+    maw_c = p_glow('#40f6ff', '#ebffff', '#0e92b8')
+    tooth = p_grad('#ffffff', '#e6f4ff', '#b4ccdf')
 
     m.bone('death_root', (0, 0, 0))
     m.bone('body', (0, 26, -8), 'death_root')
 
-    # Cabeza majestuosa de dragon oriental astral con cuernos dorados y estrella frontal
+    # --- CABEZA DE DRAGON MARINO COSMICO (cuernos dorados ramificados, bigotes, estrella, colmillos)
     m.bone('head', (0, 30, -16), 'body')
-    cbox(m, 'head', (-7.2, 24, -30), (7.2, 36.5, -14), cosmic)
-    cbox(m, 'head', (-5.5, 27, -42), (5.5, 34.5, -29), cosmic)  # hocico largo
-    cbox(m, 'head', (-5.2, 34.0, -34), (5.2, 36.8, -16), gold)   # cresta/placa dorada
-    # Estrella cosmica en la frente
-    cbox(m, 'head', (-2.4, 34.8, -32.0), (2.4, 39.6, -28.0), star_v, rotation=(0, 0, 45), origin=(0, 37.2, -30))
-    # Ojos luminosos violeta-blanco
-    cmirror(m, 'head', (5.4, 30.8, -31.5), (7.6, 33.4, -27.5), star_v)
-    # Cuernos dorados ramificados hacia atras (estilo dragon oriental de la referencia)
-    for sx in (1, -1):
-        cbox(m, 'head', (min(4.5 * sx, 9.0 * sx), 35, -22), (max(4.5 * sx, 9.0 * sx), 44, -14), gold,
-             rotation=(-38, 0, 18 * sx), origin=(6.5 * sx, 36, -19))
-        cbox(m, 'head', (min(7.5 * sx, 11.5 * sx), 41, -15), (max(7.5 * sx, 11.5 * sx), 50, -9), gold,
-             rotation=(-48, 0, 22 * sx), origin=(9.5 * sx, 42, -13))
-        cbox(m, 'head', (min(3.5 * sx, 6.0 * sx), 40, -19), (max(3.5 * sx, 6.0 * sx), 47, -15), gold,
-             rotation=(-18, 0, 8 * sx), origin=(5.0 * sx, 40, -17))
-    # Melena luminosa cian-violeta en mejillas y cuello
-    cmirror(m, 'head', (6.8, 24, -22), (12.5, 34, -13), fin_c, rotation=(0, -28, 12), origin=(7.5, 29, -18))
-    # Mandibula inferior con aliento cian y colmillos
-    m.bone('jaw', (0, 26, -27), 'head', rotation=(18, 0, 0))
-    cbox(m, 'jaw', (-4.6, 22.0, -40.5), (4.6, 26.2, -26), cosmic)
-    cbox(m, 'jaw', (-3.4, 25.4, -39.0), (3.4, 27.0, -28), maw_c)
-    for z in (-39.5, -36.0, -32.5):
-        cmirror(m, 'jaw', (3.0, 25.8, z), (4.2, 28.0, z + 1.2), p_glow('#ffffff', '#ffffff'))
-        cmirror(m, 'head', (3.6, 25.0, z), (4.8, 27.6, z + 1.2), p_glow('#ffffff', '#ffffff'))
+    rbox(m, 'head', (-7.4, 24.2, -30.5), (7.4, 36.6, -13.5), cosmic_s, r=1.4)
+    # Hocico largo esculpido con puente nasal dorado y fosas nasales
+    rbox(m, 'head', (-5.6, 27.2, -43.5), (5.6, 34.4, -29.0), cosmic_s, r=1.1)
+    rbox(m, 'head', (-4.2, 28.0, -47.2), (4.2, 32.6, -42.2), cosmic_s, r=0.7)
+    cbox(m, 'head', (-4.8, 34.0, -39.5), (4.8, 36.8, -16.0), gold)   # cresta/diadema dorada dorsal
+    cbox(m, 'head', (-3.2, 33.4, -45.0), (3.2, 35.6, -38.5), gold)
+    # Estrella cosmica multifacetada en la frente
+    cbox(m, 'head', (-2.4, 35.0, -34.0), (2.4, 39.8, -30.0), star_v, rotation=(0, 0, 45), origin=(0, 37.4, -32.0))
+    cbox(m, 'head', (-1.2, 36.2, -34.8), (1.2, 38.6, -29.4), p_glow('#ffffff', '#ffffff', '#e496ff'))
+    # Cejas draconicas + ojos luminosos violeta-blanco
+    cmirror(m, 'head', (4.8, 33.2, -33.0), (7.8, 35.4, -26.5), gold, rotation=(8, 0, -14), origin=(6.2, 34.0, -30.0))
+    cmirror(m, 'head', (5.6, 30.6, -32.2), (7.8, 33.4, -27.8), star_v)
+    # Bigotes cosmicos largos estilo dragon oriental
+    cmirror(m, 'head', (4.8, 28.5, -44.0), (11.5, 29.8, -39.5), fin_hi, rotation=(0, -34, -10), origin=(5.2, 29.0, -43.0))
+    cmirror(m, 'head', (9.8, 26.8, -40.5), (15.0, 28.0, -35.5), fin_hi, rotation=(0, -48, -18), origin=(10.5, 27.5, -39.5))
 
-    # Cuerpo principal + 5 segmentos sinuosos con constelaciones y grandes aletas dorsales luminosas
-    cbox(m, 'body', (-7.2, 20, -15), (7.2, 34, 2), cosmic)
-    cbox(m, 'body', (-5.4, 18.5, -14), (5.4, 21.5, 1), belly)
-    cbox(m, 'body', (-1.2, 33.5, -12), (1.2, 43.5, 0), fin_c, rotation=(-18, 0, 0), origin=(0, 34, -6))
-    cmirror(m, 'body', (6.8, 21, -11), (18.5, 24, 0), fin_c, rotation=(0, -28, 16), origin=(7.5, 22.5, -6))
+    # Cuernos dorados majestuosos estilizados (astas finas ramificadas estilo dragon oriental)
+    for sx in (1, -1):
+        cbox(m, 'head', (min(4.6 * sx, 7.0 * sx), 35.0, -22.5), (max(4.6 * sx, 7.0 * sx), 44.5, -18.5), gold,
+             rotation=(-38, 0, 16 * sx), origin=(5.8 * sx, 36.0, -20.5))
+        cbox(m, 'head', (min(7.2 * sx, 9.4 * sx), 42.0, -16.0), (max(7.2 * sx, 9.4 * sx), 52.5, -12.6), gold,
+             rotation=(-48, 0, 22 * sx), origin=(8.3 * sx, 43.0, -14.2))
+        cbox(m, 'head', (min(9.6 * sx, 11.4 * sx), 49.0, -9.8), (max(9.6 * sx, 11.4 * sx), 57.5, -7.2), gold,
+             rotation=(-56, 0, 26 * sx), origin=(10.5 * sx, 50.0, -8.5))
+        # Rama secundaria superior del asta dorada + punta fina luminosa
+        cbox(m, 'head', (min(4.8 * sx, 6.6 * sx), 41.0, -19.2), (max(4.8 * sx, 6.6 * sx), 49.5, -16.8), gold,
+             rotation=(-14, 0, 8 * sx), origin=(5.7 * sx, 41.5, -18.0))
+        cbox(m, 'head', (min(7.6 * sx, 9.2 * sx), 47.0, -13.5), (max(7.6 * sx, 9.2 * sx), 54.5, -11.5), gold,
+             rotation=(-22, 0, 12 * sx), origin=(8.4 * sx, 47.5, -12.5))
+
+    # Melena / aletas de mejilla en abanico (degradado violeta -> cian brillante!)
+    for dy, dz, rz, w in ((29.5, -21.0, 24, 9.5), (26.0, -20.0, 4, 8.5), (23.0, -19.5, -16, 7.0)):
+        cmirror(m, 'head', (6.8, dy - 1.5, dz - 2.5), (6.8 + w, dy + 1.8, dz + 5.5), fin_lo,
+                rotation=(0, -32, rz), origin=(7.2, dy, dz))
+        cmirror(m, 'head', (6.8 + w * 0.65, dy - 1.2, dz - 1.0), (6.8 + w * 1.25, dy + 1.4, dz + 6.5), fin_hi,
+                rotation=(0, -36, rz), origin=(7.2, dy, dz))
+
+    # Mandibula inferior articulada con aliento cian, barba y colmillos
+    m.bone('jaw', (0, 26.0, -27.5), 'head', rotation=(18, 0, 0))
+    rbox(m, 'jaw', (-4.6, 21.8, -42.5), (4.6, 26.2, -26.5), cosmic_s, r=0.8)
+    cbox(m, 'jaw', (-3.4, 25.4, -41.0), (3.4, 27.2, -28.0), maw_c)
+    cbox(m, 'jaw', (-2.4, 19.6, -40.5), (2.4, 22.4, -33.0), fin_hi, rotation=(22, 0, 0), origin=(0, 22.0, -37.0))  # barbilla luminosa
+    for z in (-42.0, -38.6, -35.2, -32.0):
+        cmirror(m, 'jaw', (2.9, 25.8, z), (4.0, 28.4, z + 1.1), tooth)
+        cmirror(m, 'head', (3.6, 24.8, z - 0.5), (4.8, 27.8, z + 0.7), tooth)
+
+    # --- CUERPO PRINCIPAL + GRANDES ALETAS TIPO ALA COSMICA + 5 SEGMENTOS ESCAMOSOS EN S
+    rbox(m, 'body', (-7.4, 19.8, -15.5), (7.4, 34.2, 2.5), cosmic, r=1.6)
+    rbox(m, 'body', (-5.4, 18.2, -14.5), (5.4, 21.6, 1.5), belly, r=0.8)
+    # Placas de escamas dorsales + gran aleta dorsal bipartita (base violeta, punta cian luminosa)
+    cbox(m, 'body', (-3.2, 33.4, -14.0), (3.2, 35.6, 1.0), cosmic_s)
+    cbox(m, 'body', (-1.2, 34.0, -13.0), (1.2, 41.5, 0.5), fin_lo, rotation=(-20, 0, 0), origin=(0, 34.5, -6.5))
+    cbox(m, 'body', (-0.8, 40.0, -10.5), (0.8, 46.2, 1.5), fin_hi, rotation=(-26, 0, 0), origin=(0, 40.5, -5.0))
+    # GRANDES ALETAS PECTORALES TIPO ALA (3 radios escalonados por lado!)
+    for idx, (z_off, span, rz) in enumerate(((-12.0, 17.5, 16), (-7.0, 15.0, 24), (-2.0, 11.5, 32))):
+        cmirror(m, 'body', (6.8, 21.0, z_off), (6.8 + span, 23.6, z_off + 5.5), fin_lo,
+                rotation=(0, -24 - idx * 6, rz), origin=(7.2, 22.0, z_off + 2.0))
+        cmirror(m, 'body', (6.8 + span * 0.65, 20.4, z_off + 1.5), (6.8 + span * 1.25, 22.8, z_off + 6.5), fin_hi,
+                rotation=(0, -30 - idx * 6, rz + 4), origin=(7.2, 22.0, z_off + 2.0))
 
     idle_ch = {
         'body': {'position': (0, wave(1.8, 0.4), 0), 'rotation': (wave(4, 0.4), 0, 0)},
@@ -654,22 +1017,35 @@ def leviatan_astral():
         'jaw': {'rotation': kf((0, 18, 0, 0), (0.35, 52, 0, 0), (1.05, 56, 0, 0), (1.5, 18, 0, 0))},
     }
     seg_defs = [
-        ('seg1', 2, 18, 20, 6.6, 12.5, 9.5, 22),
-        ('seg2', 18, 34, 16, 5.8, 11.2, 9.0, -28),
-        ('seg3', 34, 49, 14, 4.8, 9.6, 8.0, -20),
-        ('seg4', 49, 63, 17, 3.6, 7.8, 7.0, 24),
-        ('seg5', 63, 76, 20, 2.2, 5.4, 6.0, 18),
+        ('seg1', 2, 18, 20, 6.8, 12.8, 10.5, 22),
+        ('seg2', 18, 34, 16, 6.0, 11.4, 9.8, -28),
+        ('seg3', 34, 49, 14, 5.0, 9.8, 8.8, -20),
+        ('seg4', 49, 63, 17, 3.8, 8.0, 7.6, 24),
+        ('seg5', 63, 77, 20, 2.4, 5.6, 6.4, 18),
     ]
     parent = 'body'
     for idx, (bn, z0, z1, y0, hw, hh, fh, yaw_rest) in enumerate(seg_defs):
         m.bone(bn, (0, y0 + hh / 2, z0), parent, rotation=(0, yaw_rest, 0))
-        cbox(m, bn, (-hw, y0, z0), (hw, y0 + hh, z1), cosmic)
-        cbox(m, bn, (-hw * 0.72, y0 - 1.2, z0 + 1), (hw * 0.72, y0 + 1.8, z1 - 1), belly)
-        cbox(m, bn, (-1.0, y0 + hh - 0.5, z0 + 1.5), (1.0, y0 + hh + fh, z1 - 1.5), fin_c,
-             rotation=(-22, 0, 0), origin=(0, y0 + hh, (z0 + z1) / 2))
+        rbox(m, bn, (-hw, y0, z0 - 0.8), (hw, y0 + hh, z1 + 0.8), cosmic, r=min(1.4, hw * 0.28))
+        rbox(m, bn, (-hw * 0.74, y0 - 1.2, z0 + 0.6), (hw * 0.74, y0 + 2.0, z1 - 0.6), belly, r=0.5)
+        # Escamas acorazadas dorsales + aletas dorsales en 2 capas degradadas (violeta -> cian!)
+        cbox(m, bn, (-hw * 0.55, y0 + hh - 0.6, z0 + 1.2), (hw * 0.55, y0 + hh + 1.4, z1 - 1.2), cosmic_s)
+        for sub in (0.30, 0.72):
+            sz = z0 + (z1 - z0) * sub
+            cbox(m, bn, (-1.0, y0 + hh, sz - 2.6), (1.0, y0 + hh + fh * 0.65, sz + 2.6), fin_lo,
+                 rotation=(-22, 0, 0), origin=(0, y0 + hh, sz))
+            cbox(m, bn, (-0.7, y0 + hh + fh * 0.45, sz - 1.8), (0.7, y0 + hh + fh, sz + 2.2), fin_hi,
+                 rotation=(-28, 0, 0), origin=(0, y0 + hh + fh * 0.5, sz))
+        # Aletas pelvicas/laterales en seg2 y seg3
+        if idx in (1, 2):
+            sp = 9.0 if idx == 1 else 6.8
+            cmirror(m, bn, (hw - 0.5, y0 + 1.5, z0 + 3.0), (hw + sp, y0 + 3.8, z1 - 2.0), fin_hi,
+                    rotation=(0, -28, 18), origin=(hw, y0 + 2.5, (z0 + z1) / 2))
         if idx == 4:
-            # Gran aleta caudal cosmica
-            cbox(m, bn, (-1.0, y0 - 4, z1 - 2), (1.0, y0 + hh + 8, z1 + 12), fin_c, rotation=(-12, 0, 0), origin=(0, y0 + 2, z1))
+            # Gran aleta caudal cosmica en 3 radios desplegados
+            cbox(m, bn, (-0.9, y0 - 3.0, z1 - 2.0), (0.9, y0 + hh + 8.0, z1 + 10.0), fin_lo, rotation=(-14, 0, 0), origin=(0, y0 + 2, z1))
+            cbox(m, bn, (-0.6, y0 + 2.0, z1 + 4.0), (0.6, y0 + hh + 12.0, z1 + 16.5), fin_hi, rotation=(-22, 0, 0), origin=(0, y0 + 4, z1 + 5))
+            cbox(m, bn, (-0.6, y0 - 7.0, z1 + 3.0), (0.6, y0 + 3.0, z1 + 14.0), fin_hi, rotation=(20, 0, 0), origin=(0, y0 + 1, z1 + 4))
         idle_ch[bn] = {'rotation': (0, f"{yaw_rest}+" + wave(8 + idx * 2, 0.45, idx * 55), 0)}
         swim_ch[bn] = {'rotation': (0, f"{yaw_rest * 0.4:.1f}+" + wave(18 + idx * 3, 0.9, idx * 60), 0)}
         rugido_ch[bn] = {'rotation': kf((0, 0, yaw_rest, 0), (0.5, 12, yaw_rest * 1.4, 0), (1.5, 0, yaw_rest, 0))}
@@ -683,7 +1059,8 @@ def leviatan_astral():
         'jaw': {'rotation': kf((0, 18, 0, 0), (0.3, 48, 0, 0), (0.52, 4, 0, 0), (0.95, 18, 0, 0))},
     }, loop='once')
     m.anim('rugido_astral', 1.5, rugido_ch, loop='once')
-    m.anim('death', 1.2, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.2, 0, 0, 170)), 'position': kf((0, 0, 0, 0), (1.2, 0, 18, 0))}}, loop='once')
+    m.anim('death', 1.2, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.2, 0, 0, 170)),
+                                         'position': kf((0, 0, 0, 0), (1.2, 0, 18, 0))}}, loop='once')
     return m
 
 
@@ -702,12 +1079,12 @@ def export_all(out_models=ROOT / 'build' / 'models'):
         'astral_anguila_electrica': 'Criatura marina normal (Survival/Oceano). Nado sinuoso 5 segmentos.',
         'astral_cangrejo_acorazado': 'Criatura marina normal (Survival/Oceano). Pinzas y 6 patas acorazadas.',
         'astral_serpiente_marina': 'Criatura marina normal (Oceano Astral). Cuello alzado y cuerpo en S.',
-        'astral_medusa_tormenta': 'Criatura marina normal (lluvia/Oceano). Campana brillante y 8 rayos.',
-        'astral_ahogado_ancestral': 'Criatura marina normal (Oceano). Guerrero con corona de coral y tridente.',
+        'astral_medusa_tormenta': 'Criatura marina normal (lluvia/Oceano). Campana organica translucida y 8 rayos.',
+        'astral_ahogado_ancestral': 'Criatura marina normal (Oceano). Guerrero con corona de coral, algas y tridente.',
         'astral_tiburon_astral': 'Criatura marina rara (Oceano). Constelaciones brillantes en el cuerpo.',
-        'astral_salamandra_magma': 'Criatura de lava (Nether, cana de lava). Cresta flameante.',
-        'astral_golem_magma_marino': 'Criatura marina rara (Oceano/Nether). Prismarina, coral y nucleo de magma.',
-        'astral_leviatan_astral': 'LEGENDARIA (1/3000 Oceano). Largo en S ~6.5b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral.',
+        'astral_salamandra_magma': 'Criatura de lava (Nether, cana de lava). Cresta flameante y branquias.',
+        'astral_golem_magma_marino': 'Criatura marina rara (Oceano/Nether). Prismarina, corales, algas y nucleo de magma.',
+        'astral_leviatan_astral': 'LEGENDARIA (1/3000 Oceano). Largo en S ~7b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral.',
     }
     for fn in MARINE_CREATURES:
         m = fn()
@@ -725,46 +1102,49 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
     models = [(fn(),) for fn in MARINE_CREATURES]
     imgs = [(m, m.export()[1]) for (m,) in models]
 
-    W, H = 1920, 1260
+    before_tot = sum(BEFORE_COUNTS_SEA[m.name] for m, _ in imgs)
+    after_tot = sum(len(m.cubes) for m, _ in imgs)
+    summary = ' | '.join(f"{m.name.replace('astral_', '').split('_')[0]}: {BEFORE_COUNTS_SEA[m.name]}->{len(m.cubes)}" for m, _ in imgs)
+
+    W, H = 1920, 1290
     sheet = Image.new('RGBA', (W, H), (14, 18, 28, 255))
     d = ImageDraw.Draw(sheet)
-    d.text((24, 14), 'ASTRALRPG — BESTIARIO MARINO (E5): 10 Criaturas BetterModel + Leviatan Astral vs Referencia y Actuales',
+    d.text((24, 10), f'ASTRALRPG — BESTIARIO MARINO (E5, 2da vuelta) | Cubos totales: {before_tot} -> {after_tot}',
            font=_font(22), fill=(150, 238, 255, 255))
+    d.text((24, 38), f'ANTES -> AHORA: {summary}', font=_font(13), fill=(150, 240, 195, 255))
 
-    # 9 criaturas normales/raras en grilla 3x3 a la izquierda (370x265 cada una)
     for i in range(9):
         m, img = imgs[i]
         meta = model_metadata(m, 'E5', 'criatura_marina')
         dm = meta['dimensiones_bloques']
-        sub = f"{dm['ancho_x']}x{dm['alto_y']}x{dm['largo_z']}b | {meta['cubos']}c | {', '.join(meta['animaciones'])}"
+        old_c = BEFORE_COUNTS_SEA[m.name]
+        sub = f"{dm['ancho_x']}x{dm['alto_y']}x{dm['largo_z']}b | {old_c}->{meta['cubos']}c | {', '.join(meta['animaciones'])}"
         card = render_model_card(m, img, m.name.replace('astral_', ''), sub, card_w=375, card_h=270, sc=3)
-        sheet.alpha_composite(card, (24 + (i % 3) * 385, 54 + (i // 3) * 280))
+        sheet.alpha_composite(card, (24 + (i % 3) * 385, 68 + (i // 3) * 280))
 
-    # Leviatan Astral destacado a la derecha arriba
     lm, limg = imgs[9]
     lmeta = model_metadata(lm, 'E5', 'criatura_marina_legendaria')
     ldm = lmeta['dimensiones_bloques']
     lhb = lmeta['hitbox_bloques']
-    lsub = f"Modelo {ldm['ancho_x']}x{ldm['alto_y']}x{ldm['largo_z']}b | Hitbox {lhb['ancho_x']}x{lhb['alto_y']}x{lhb['largo_z']}b | +rugido_astral"
+    old_l = BEFORE_COUNTS_SEA[lm.name]
+    lsub = f"Modelo {ldm['ancho_x']}x{ldm['alto_y']}x{ldm['largo_z']}b | {old_l}->{lmeta['cubos']}c | Hitbox {lhb['ancho_x']}x{lhb['alto_y']}x{lhb['largo_z']}b | +rugido_astral"
     lcard = render_model_card(lm, limg, 'LEGENDARIO: astral_leviatan_astral', lsub, card_w=710, card_h=410, sc=3)
-    sheet.alpha_composite(lcard, (1186, 54))
+    sheet.alpha_composite(lcard, (1186, 68))
 
-    # Referencia debajo del Leviatan
     ref_p = Path(ref_dir) / 'bestiario-marino.png'
     if ref_p.exists():
         rim = Image.open(ref_p).convert('RGBA')
-        rbox = _fit(rim, 710, 416, bg=(18, 22, 34, 255))
-        sheet.alpha_composite(rbox, (1186, 476))
-        d.rectangle((1186, 476, 1895, 891), outline=(140, 110, 60, 255), width=2)
-        d.text((1198, 484), 'REFERENCIA DEL DUENO (bestiario-marino.png)', font=_font(14), fill=(255, 215, 120, 255))
+        d.rectangle((1186, 490, 1895, 905), fill=(18, 22, 34, 255), outline=(140, 110, 60, 255), width=2)
+        d.text((1198, 496), 'REFERENCIA DEL DUENO (bestiario-marino.png)', font=_font(14), fill=(255, 215, 120, 255))
+        rbox_im = _fit(rim, 706, 386, bg=(18, 22, 34, 255))
+        sheet.alpha_composite(rbox_im, (1188, 516))
 
-    # Fila inferior: comparacion con 3 criaturas actuales
-    d.text((24, 912), 'COMPARACION CON CRIATURAS ACTUALES DE ASTRALRPG:', font=_font(17), fill=(155, 215, 240, 255))
+    d.text((24, 926), 'COMPARACION CON CRIATURAS ACTUALES DE ASTRALRPG:', font=_font(17), fill=(155, 215, 240, 255))
     cur = [existing_creatures.cangrejo(), existing_creatures.lagarto(), existing_creatures.pinguino()]
     for i, cm in enumerate(cur):
         cimg = cm.export()[1]
         card = render_model_card(cm, cimg, f'ACTUAL: {cm.name}', f'{len(cm.cubes)} cubos | {len(cm.anims)} anims', card_w=612, card_h=300, sc=4)
-        sheet.alpha_composite(card, (24 + i * 624, 944))
+        sheet.alpha_composite(card, (24 + i * 624, 958))
 
     sheet.save(out_dir / 'arte-criaturas-marinas.png')
 
@@ -774,4 +1154,4 @@ if __name__ == '__main__':
     build_previews()
     print(f'Exportadas {len(info)} criaturas marinas.')
     for it in info:
-        print(' -', it['id'], it['dimensiones_bloques'], it['animaciones'])
+        print(' -', it['id'], f"cubos={it['cubos']}", it['dimensiones_bloques'], it['animaciones'])

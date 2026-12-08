@@ -1,4 +1,4 @@
-# Ruina Astral: Prefab: Cofre en Parkour (prefab_cofre_parkour) — huella 6x3, alto 7
+# Ruina Astral: Prefab: Cofre en Parkour (prefab_cofre_parkour) — huella 6x3, alto 7, 61 bloques
 # Acertijo: cofre_parkour | Ejecutar con: execute positioned <X> <Y> <Z> run ...
 fill ~0 ~0 ~0 ~5 ~6 ~2 minecraft:air
 setblock ~0 ~0 ~0 minecraft:stone_bricks

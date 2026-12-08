@@ -4,11 +4,11 @@
   "sistema": "E10",
   "tipo": "ruina_astral",
   "huella": {
-    "ancho_x": 7,
-    "alto_y": 7,
-    "largo_z": 9
+    "ancho_x": 11,
+    "alto_y": 10,
+    "largo_z": 13
   },
-  "bloques_totales": 198,
+  "bloques_totales": 419,
   "acertijo_tipo": "tablillas_runicas",
   "descripcion": "Activa las 3 tablillas runicas en la secuencia correcta (R -> G -> K).",
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem",
@@ -17,57 +17,57 @@
   "coordenadas_relativas": {
     "tablilla_1": {
       "pos": [
+        4,
         2,
-        2,
-        2
+        3
       ],
       "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
       "rol": "tablilla_runica",
       "orden": 1,
       "simbolo": "R",
       "soporte": [
+        4,
         2,
-        2,
-        1
+        2
       ]
     },
     "tablilla_2": {
       "pos": [
-        3,
+        5,
         2,
-        2
+        3
       ],
       "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
       "rol": "tablilla_runica",
       "orden": 2,
       "simbolo": "G",
       "soporte": [
-        3,
+        5,
         2,
-        1
+        2
       ]
     },
     "tablilla_3": {
       "pos": [
-        4,
+        6,
         2,
-        2
+        3
       ],
       "bloque": "minecraft:dark_oak_wall_sign[facing=south]",
       "rol": "tablilla_runica",
       "orden": 3,
       "simbolo": "K",
       "soporte": [
-        4,
+        6,
         2,
-        1
+        2
       ]
     },
     "cofre": {
       "pos": [
-        3,
+        5,
         1,
-        4
+        6
       ],
       "bloque": "minecraft:chest[facing=south]",
       "rol": "cofre_recompensa",
@@ -75,9 +75,9 @@
     },
     "entrada": {
       "pos": [
-        3,
+        5,
         1,
-        7
+        11
       ],
       "bloque": "minecraft:air",
       "rol": "punto_entrada"

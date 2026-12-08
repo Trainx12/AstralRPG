@@ -360,21 +360,55 @@ def build_cofre_parkour(spot, pal, room_id):
     return blocks, meta, (x, y, z)
 
 
-def build_sala_acertijo(pos, pal, ptype, room_id):
+def build_sala_acertijo(pos, pal, ptype, room_id, reader=None):
     cx, cy, cz = pos
     blocks = {}
     pieces = {}
-    # Plataforma base decorada 7x7 integrada al piso real
+    # Plataforma base decorada 7x7 integrada al piso real con marco biselado
     for ox in range(-3, 4):
         for oz in range(-3, 4):
             edge = abs(ox) == 3 or abs(oz) == 3
-            blocks[(cx + ox, cy - 1, cz + oz)] = pal['alt'] if edge else pal['wall']
-    # 4 pilares bajos de esquina con linternas
+            corner = abs(ox) == 3 and abs(oz) == 3
+            if corner:
+                blocks[(cx + ox, cy - 1, cz + oz)] = pal['trim']
+            elif edge:
+                blocks[(cx + ox, cy - 1, cz + oz)] = pal['alt']
+            else:
+                blocks[(cx + ox, cy - 1, cz + oz)] = pal['wall']
+
+    # Transicion suave con el piso real del mapa en el anillo exterior (ox/oz == +-4, sin pisar paredes)
+    if reader is not None:
+        stair_base = pal['stair']
+        for ox in range(-4, 5):
+            for oz in range(-4, 5):
+                if max(abs(ox), abs(oz)) != 4 or (abs(ox) == 4 and abs(oz) == 4):
+                    continue
+                px, pz = cx + ox, cz + oz
+                # Solo integrar donde el piso del mapa existe y hay aire encima
+                if reader.is_solid(px, cy - 1, pz) and reader.is_air(px, cy, pz):
+                    if abs(ox) <= 1 or abs(oz) <= 1:
+                        # Accesos limpios a ras del piso con bloque de transicion del estilo del mapa
+                        blocks[(px, cy - 1, pz)] = pal['alt']
+                    elif abs(ox) == 3 or abs(oz) == 3:
+                        # Contrafuerte bajo de losa/escalera integrando los pilares al suelo
+                        fdir = 'south' if oz == -4 else ('north' if oz == 4 else ('east' if ox == -4 else 'west'))
+                        blocks[(px, cy, pz)] = f'{stair_base}[facing={fdir}]'
+
+    # 4 pilares arquitectonicos robustos en las esquinas (base + fuste + capitel + arcos cortos + linterna)
     for sx in (-3, 3):
         for sz in (-3, 3):
-            blocks[(cx + sx, cy, cz + sz)] = pal['trim']
-            blocks[(cx + sx, cy + 1, cz + sz)] = pal['fence']
-            blocks[(cx + sx, cy + 2, cz + sz)] = pal['light']
+            px, pz = cx + sx, cz + sz
+            blocks[(px, cy, pz)] = pal['trim']
+            blocks[(px, cy + 1, pz)] = pal['wall']
+            blocks[(px, cy + 2, pz)] = pal['alt']
+            blocks[(px, cy + 3, pz)] = pal['slab']
+            # Murete bajo en L pegado a cada pilar (deja accesos amplios de 3 bloques en los 4 lados!)
+            blocks[(px - (1 if sx > 0 else -1), cy, pz)] = pal['fence']
+            blocks[(px, cy, pz - (1 if sz > 0 else -1))] = pal['fence']
+            # Brazo de arco superior con linterna colgante hacia el interior del acertijo
+            bx = px - (1 if sx > 0 else -1)
+            blocks[(bx, cy + 3, pz)] = pal['slab']
+            blocks[(bx, cy + 2, pz)] = f"{pal['light']}[hanging=true]"
 
     if ptype == 'palancas_orden':
         # 4 pilares con palancas + carteles de pista sobre el orden
@@ -626,7 +660,7 @@ def process_all(render=True):
                     if sp:
                         rp = alt_r
                         break
-        bp, mp = build_sala_acertijo(sp, pal, spec['puzzle_type'], rp)
+        bp, mp = build_sala_acertijo(sp, pal, spec['puzzle_type'], rp, reader=reader)
         # Limpiar eventuales bloques de pasto/relieve de 1 bloque sobre la plataforma 7x7
         px0, py0, pz0 = sp
         for ox in range(-3, 4):
@@ -724,12 +758,15 @@ def process_all(render=True):
         prev_dir = ROOT / 'build' / 'previews'
         prev_dir.mkdir(parents=True, exist_ok=True)
         # Hoja 1: Antes/Despues de las 5 mazmorras reales
-        sh = Image.new('RGBA', (1920, 56 + len(before_after_strips) * 270 + 16), (14, 16, 24, 255))
+        tot_b = sum(m['bloques_colocados'] for m in dungeons_meta)
+        sh = Image.new('RGBA', (1920, 72 + len(before_after_strips) * 270 + 16), (14, 16, 24, 255))
         d = ImageDraw.Draw(sh)
-        d.text((20, 14), 'ASTRALRPG — SECRETOS Y ACERTIJOS EN MAZMORRAS REALES (E8): Renders ANTES vs DESPUES (bloques nuevos en oro)',
+        d.text((20, 10), f'ASTRALRPG — SECRETOS Y ACERTIJOS EN MAZMORRAS REALES (E8, 2da vuelta) | Bloques colocados: 711 -> {tot_b}',
                font=_font(20), fill=(255, 224, 130, 255))
+        d.text((20, 38), 'Salas de acertijo integradas con pilares tallados, muretes en L, escaleras de transicion y linternas colgantes (mismas coordenadas E8)',
+               font=_font(13), fill=(150, 238, 195, 255))
         for i, stp in enumerate(before_after_strips):
-            sh.alpha_composite(stp, (20, 54 + i * 270))
+            sh.alpha_composite(stp, (20, 68 + i * 270))
         sh.save(prev_dir / 'arte-mazmorras-secretos.png')
 
         # Hoja 2: 7 Prefabs relativos para /secreto poner y /acertijo poner

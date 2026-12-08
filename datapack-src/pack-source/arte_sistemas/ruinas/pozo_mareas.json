@@ -4,11 +4,11 @@
   "sistema": "E10",
   "tipo": "ruina_astral",
   "huella": {
-    "ancho_x": 9,
-    "alto_y": 7,
-    "largo_z": 9
+    "ancho_x": 13,
+    "alto_y": 10,
+    "largo_z": 13
   },
-  "bloques_totales": 197,
+  "bloques_totales": 495,
   "acertijo_tipo": "canales_agua",
   "descripcion": "Acciona las 3 compuertas para redirigir los canales de agua y llenar el pozo central.",
   "ruta_schem": "datapack-src/pack-source/arte_sistemas/ruinas/pozo_mareas.schem",
@@ -17,56 +17,56 @@
   "coordenadas_relativas": {
     "canal_1": {
       "pos": [
-        3,
-        2,
-        2
+        5,
+        4,
+        3
       ],
       "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
       "rol": "palanca_compuerta",
       "compuerta_pos": [
-        4,
-        1,
-        2
+        6,
+        2,
+        3
       ],
       "direccion": "north",
       "al_abrir": "minecraft:water"
     },
     "canal_2": {
       "pos": [
-        2,
-        2,
-        3
+        3,
+        4,
+        5
       ],
       "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
       "rol": "palanca_compuerta",
       "compuerta_pos": [
+        3,
         2,
-        1,
-        4
+        6
       ],
       "direccion": "west",
       "al_abrir": "minecraft:water"
     },
     "canal_3": {
       "pos": [
-        6,
-        2,
-        3
+        9,
+        4,
+        5
       ],
       "bloque": "minecraft:lever[face=floor,facing=south,powered=false]",
       "rol": "palanca_compuerta",
       "compuerta_pos": [
-        6,
-        1,
-        4
+        9,
+        2,
+        6
       ],
       "direccion": "east",
       "al_abrir": "minecraft:water"
     },
     "cofre": {
       "pos": [
+        6,
         4,
-        2,
         1
       ],
       "bloque": "minecraft:chest[facing=south]",
@@ -74,9 +74,9 @@
     },
     "entrada": {
       "pos": [
-        4,
-        2,
-        8
+        6,
+        3,
+        11
       ],
       "bloque": "minecraft:air",
       "rol": "punto_entrada"

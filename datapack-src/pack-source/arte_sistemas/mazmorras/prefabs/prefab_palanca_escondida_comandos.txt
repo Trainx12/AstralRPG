@@ -1,4 +1,4 @@
-# Ruina Astral: Prefab: Palanca Escondida (prefab_palanca_escondida) — huella 3x3, alto 4
+# Ruina Astral: Prefab: Palanca Escondida (prefab_palanca_escondida) — huella 3x3, alto 4, 24 bloques
 # Acertijo: palanca_escondida | Ejecutar con: execute positioned <X> <Y> <Z> run ...
 fill ~0 ~0 ~0 ~2 ~3 ~2 minecraft:air
 setblock ~0 ~0 ~0 minecraft:stone_bricks
