@@ -1,11 +1,13 @@
 {
-  "version": 1,
-  "descripcion": "Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.",
+  "version": 2,
+  "descripcion": "Arte, animaciones completas (duracion en ticks + tick de impacto) y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.",
   "resumen": {
     "jefes_caza": 4,
     "jefes_memoria": 1,
     "criaturas_marinas": 11,
     "npcs_lobby": 1,
+    "acertijos_display": 6,
+    "iconos_lore_nav": 5,
     "menus_ilustrados": 6,
     "ruinas_astrales": 6,
     "mazmorras_con_secretos_reales": 5,
@@ -24,9 +26,115 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "spawn",
+        "trepar",
         "telarana",
         "salto_colmena",
+        "enjambre",
+        "enrage",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.6,
+          "duracion_ticks": 52,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion corporal, abdomen de panal pulsante, cabeza escaneando y queliceros alternos."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Marcha aracnida pesada en 8 patas de 2 tramos, rebote corporal y contrapeso de abdomen."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Levanta patas delanteras y cuerpo (wind-up) y aplasta mordiendo con queliceros."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retroceso brusco hacia atras, cabeza hundida y patas delanteras replegadas."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Emerge desde el suelo desplegando las 8 patas, se alza y chasquea mandibulas."
+        },
+        {
+          "nombre": "trepar",
+          "loop": "once",
+          "duracion_s": 1.4,
+          "duracion_ticks": 28,
+          "rol": "especial",
+          "tick_impacto": 16,
+          "descripcion": "Se incorpora vertical en pose de trepar muro, patalea rapido subiendo y lanza lluvia desde arriba."
+        },
+        {
+          "nombre": "telarana",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "especial",
+          "tick_impacto": 13,
+          "descripcion": "Agacha el cefalotorax, infla el abdomen de panal y lanza rafaga de telarana."
+        },
+        {
+          "nombre": "salto_colmena",
+          "loop": "once",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "especial",
+          "tick_impacto": 17,
+          "descripcion": "Se agazapa comprimiendo patas, salta alto en arco y cae aplastando en area."
+        },
+        {
+          "nombre": "enjambre",
+          "loop": "once",
+          "duracion_s": 1.5,
+          "duracion_ticks": 30,
+          "rol": "especial",
+          "tick_impacto": 16,
+          "descripcion": "Eleva e infla el abdomen temblando y se abre de golpe soltando crias."
+        },
+        {
+          "nombre": "enrage",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "fase2",
+          "tick_impacto": 15,
+          "descripcion": "Fase 2: se agazapa temblando, se yergue agitando las 4 patas frontales y ruge abriendo queliceros."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se encoge en espasmo, curva las 8 patas hacia adentro y cae boca arriba."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 5.97,
@@ -40,7 +148,7 @@
       },
       "cubos": 261,
       "huesos": 23,
-      "notas": "Jefe E4 arañas; habilidades: telarana, salto_colmena; usar s=1.0 (ya a escala jugable ~3.2b alto x 5.6b ancho)."
+      "notas": "Jefe E4 arañas; habilidades: trepar (t16), telarana (t13), salto_colmena (t17), enjambre (t16), enrage (t15); usar s=1.0."
     },
     {
       "id": "astral_lobo_eclipse",
@@ -51,9 +159,109 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "spawn",
         "aullido",
         "zarpazo_eclipse",
+        "embestida",
+        "enrage",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.8,
+          "duracion_ticks": 56,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion profunda del pecho, cabeza acechando, mandibula jadeante y cola ondeando."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 0.95,
+          "duracion_ticks": 19,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Trote lupino depredador con rebote de hombros, balanceo y cola fluida."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 9,
+          "descripcion": "Se retrae sobre cuartos traseros abriendo fauces y se lanza en mordida con zarpazo."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Sacudida lateral hacia atras con gruñido breve y cola replegada."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Surge desde agazapado de sombra, sacude la melena y lanza un gruñido inicial."
+        },
+        {
+          "nombre": "aullido",
+          "loop": "once",
+          "duracion_s": 1.5,
+          "duracion_ticks": 30,
+          "rol": "especial",
+          "tick_impacto": 12,
+          "descripcion": "Se sienta atras, eleva pecho y cabeza al cielo abriendo mandibula en aullido eclipse."
+        },
+        {
+          "nombre": "zarpazo_eclipse",
+          "loop": "once",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "especial",
+          "tick_impacto": 10,
+          "descripcion": "Doble zarpazo cruzado: se para en dos patas, desgarra con izquierda (t10) y remata con derecha (t15).",
+          "ticks_impacto": [
+            10,
+            15
+          ]
+        },
+        {
+          "nombre": "embestida",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "especial",
+          "tick_impacto": 13,
+          "descripcion": "Se agazapa como resorte, acelera en carrera baja y embiste con impacto frontal."
+        },
+        {
+          "nombre": "enrage",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "fase2",
+          "tick_impacto": 16,
+          "descripcion": "Fase 2: tiembla agazapado, se alza rugiendo con garras abiertas y golpea el suelo."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Tambalea hacia atras, ceden las patas delanteras y cae de costado con fauces abiertas."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.82,
@@ -67,7 +275,7 @@
       },
       "cubos": 161,
       "huesos": 11,
-      "notas": "Jefe E4 lobos/zombis (sin luna dorada en el lomo); habilidades: aullido, zarpazo_eclipse; usar s=1.0."
+      "notas": "Jefe E4 lobos/zombis; habilidades: aullido (t12), zarpazo_eclipse (t10/t15), embestida (t13), enrage (t16); usar s=1.0."
     },
     {
       "id": "astral_senor_brasas",
@@ -78,9 +286,113 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "spawn",
         "golpe_magma",
         "escudo_brasas",
+        "lluvia_magma",
+        "enrage",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 3.0,
+          "duracion_ticks": 60,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion pesada de horno, nucleo de magma latiendo y puños colosales balanceando."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Marcha sismica de golem con rebote fuerte, giro de torso y brazos pesados."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.95,
+          "duracion_ticks": 19,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Carga el puño derecho girando el torso hacia atras y descarga un derechazo aplastante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.45,
+          "duracion_ticks": 9,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retroceso macizo de roca con brazos abriendose brevemente por el golpe."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.8,
+          "duracion_ticks": 36,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Erupciona saliendo desde abajo, se endereza y choca los puños incandescentes."
+        },
+        {
+          "nombre": "golpe_magma",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "especial",
+          "tick_impacto": 15,
+          "descripcion": "Alza ambos puños sobre la cabeza (wind-up) y los estrella contra el suelo (t15, igual a SLAM_IMPACTO)."
+        },
+        {
+          "nombre": "escudo_brasas",
+          "loop": "once",
+          "duracion_s": 1.35,
+          "duracion_ticks": 27,
+          "rol": "especial",
+          "tick_impacto": 8,
+          "descripcion": "Cruza ambos brazos cubriendo el nucleo (escudo activo t8) y los abre en onda de fuego (t20).",
+          "ticks_impacto": [
+            8,
+            20
+          ]
+        },
+        {
+          "nombre": "lluvia_magma",
+          "loop": "once",
+          "duracion_s": 1.55,
+          "duracion_ticks": 31,
+          "rol": "especial",
+          "tick_impacto": 16,
+          "descripcion": "Planta piernas, alza ambos brazos al cielo invocando meteoros volcanicos en dos pulsos.",
+          "ticks_impacto": [
+            16,
+            21
+          ]
+        },
+        {
+          "nombre": "enrage",
+          "loop": "once",
+          "duracion_s": 1.65,
+          "duracion_ticks": 33,
+          "rol": "fase2",
+          "tick_impacto": 16,
+          "descripcion": "Fase 2: se encoge temblando, explota hacia arriba abriendo brazos en rugido volcanico."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Tambalea hacia atras, cae de rodillas y se desploma de frente con peso."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 4.33,
@@ -94,7 +406,7 @@
       },
       "cubos": 167,
       "huesos": 8,
-      "notas": "Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.8b alto)."
+      "notas": "Jefe E4 Nether; habilidades: golpe_magma (t15), escudo_brasas (t8/t20), lluvia_magma (t16/t21), enrage (t16); usar s=1.0."
     },
     {
       "id": "astral_coloso_vacio",
@@ -105,9 +417,105 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "spawn",
         "pulso_vacio",
         "clones_vacio",
+        "teletransporte",
+        "enrage",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 3.2,
+          "duracion_ticks": 64,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Levitacion sutil, cristal del pecho pulsando y 8 cubos runicos orbitando en contrafase."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Paso pesado de obsidiana con balanceo y cubos flotantes acompañando la inercia."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Abre brazo derecho y cubos hacia atras y barre con golpe de vacio girando torso."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retroceso seco; el cristal se contrae y los cubos se dispersan un instante."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.8,
+          "duracion_ticks": 36,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Se materializa girando desde una singularidad diminuta mientras los cubos entran en orbita."
+        },
+        {
+          "nombre": "pulso_vacio",
+          "loop": "once",
+          "duracion_s": 1.35,
+          "duracion_ticks": 27,
+          "rol": "especial",
+          "tick_impacto": 15,
+          "descripcion": "Absorbe energia juntando brazos y cubos; luego libera pulso de vacio con cristal a 1.85x y giro 720°."
+        },
+        {
+          "nombre": "clones_vacio",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "especial",
+          "tick_impacto": 14,
+          "descripcion": "Eleva ambos brazos y los cubos sobre la cabeza canalizando la division de clones ilusorios."
+        },
+        {
+          "nombre": "teletransporte",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Gira comprimiendose en una grieta fina hasta desaparecer (TP en t11) y reaparece expandiendose."
+        },
+        {
+          "nombre": "enrage",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "fase2",
+          "tick_impacto": 16,
+          "descripcion": "Fase 2: se eleva con cristal a 1.9x, abre brazos y los cubos orbitan ultra-rapido (1080°)."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "El cristal colapsa, los cubos pierden levitacion cayendo al suelo y el cuerpo se desploma atras."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 3.9,
@@ -121,7 +529,7 @@
       },
       "cubos": 129,
       "huesos": 11,
-      "notas": "Jefe E4 End (fiel a coloso-vacio.png, proporciones mas robustas ~5.0b alto); habilidades: pulso_vacio, clones_vacio; usar s=1.0."
+      "notas": "Jefe E4 End; habilidades: pulso_vacio (t15), clones_vacio (t14), teletransporte (TP t11), enrage (t16); usar s=1.0."
     }
   ],
   "jefes_memoria": [
@@ -134,8 +542,85 @@
         "idle",
         "walk",
         "attack",
+        "hurt",
+        "spawn",
         "eco_astral",
+        "tajo",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.8,
+          "duracion_ticks": 56,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Flotacion espectral, nucleo dorado/cian pulsando y arco de 5 cubos orbitando sobre el casco."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Avance firme ligeramente inclinado con espada en guardia y halo oscilando."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Tajo vertical de espada dorada/cian con preparacion de hombro y paso adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retroceso etereo; el halo se desestabiliza brevemente y el nucleo parpadea."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Desciende levitando desde arriba mientras el halo de cubos se ensambla girando y la espada baja a guardia."
+        },
+        {
+          "nombre": "eco_astral",
+          "loop": "once",
+          "duracion_s": 1.35,
+          "duracion_ticks": 27,
+          "rol": "especial",
+          "tick_impacto": 15,
+          "descripcion": "Se eleva cargando palma izquierda y espada; el halo gira 720° y libera onda de memoria astral."
+        },
+        {
+          "nombre": "tajo",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Gran tajo horizontal amplio con giro completo de torso y estela de espada cian."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Cae de rodillas, el arco de cubos se apaga cayendo y el guardian se desploma hacia adelante."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.97,
@@ -149,7 +634,7 @@
       },
       "cubos": 143,
       "huesos": 10,
-      "notas": "E10 pelea de memoria del Cronista (fiel a eco-guardian.png: piedra con espirales, oro, cian, tabardo petroleo, espada dorada/cian, pies espectrales y arco de cubos); habilidades: eco_astral; usar s=1.0 (~3.3b con arco)."
+      "notas": "E10 pelea de memoria del Cronista; habilidades: eco_astral (t15), tajo (t11); usar s=1.0."
     }
   ],
   "criaturas_marinas": [
@@ -163,7 +648,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "tinta",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.2,
+          "duracion_ticks": 44,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Flotacion bioluminiscente con 8 tentaculos ondulando desfasados."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Propulsion de manto con barrido ritmico de los 8 tentaculos."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado a chorro con inclinacion de manto y ondulacion amplia de tentaculos."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Contrae manto atras abriendo tentaculos y embiste cerrandolos sobre la presa."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Contrae el manto en sacudida corta abriendo los tentaculos en abanico."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Asciende girando suavemente desde lo profundo desplegando los 8 tentaculos."
+        },
+        {
+          "nombre": "tinta",
+          "loop": "once",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Infla el manto abriendo tentaculos y se propulsa atras expulsando nube de tinta abisal."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Gira boca arriba con tentaculos flojos y se hunde."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.94,
@@ -177,7 +739,7 @@
       },
       "cubos": 77,
       "huesos": 11,
-      "notas": "Criatura marina normal (Survival/Oceano). Anims: idle, walk, swim, attack, death."
+      "notas": "Criatura marina normal (Survival/Oceano); especial: tinta (t11)."
     },
     {
       "id": "astral_anguila_electrica",
@@ -189,7 +751,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "descarga",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Flotacion sinuosa suave a lo largo de sus 5 segmentos electricos."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Serpenteo agil de 5 segmentos con cabeza estabilizada."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado rapido en S con ondulacion creciente hacia la cola."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ataque",
+          "tick_impacto": 9,
+          "descripcion": "Se repliega en S y dispara mordida electrica hacia adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Latigazo nervioso hacia un costado recorriendo los segmentos."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Brota serpenteando desde abajo con arco electrico y cabeza alzada."
+        },
+        {
+          "nombre": "descarga",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "especial",
+          "tick_impacto": 12,
+          "descripcion": "Se enrolla cargando voltaje y estalla en vibracion electrica rapida estirando el cuerpo."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se voltea boca arriba quedando rigida tras una ultima sacudida."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.02,
@@ -203,7 +842,7 @@
       },
       "cubos": 67,
       "huesos": 9,
-      "notas": "Criatura marina normal (Survival/Oceano). Nado sinuoso 5 segmentos."
+      "notas": "Criatura marina normal (Survival/Oceano); especial: descarga (t12)."
     },
     {
       "id": "astral_cangrejo_acorazado",
@@ -215,7 +854,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "pinza",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.4,
+          "duracion_ticks": 48,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion baja con las dos pinzas blindadas en guardia alterna."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Marcha acorazada de 6 patas en 2 fases con rebote de caparazon."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Avance submarino rapido impulsando patas y pinzas."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Alza ambas pinzas en tijera y cierra golpeando hacia adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Se repliega bajo el caparazon cubriendose con las pinzas."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Emerge de la arena sacudiendo el caparazon y chasqueando ambas pinzas en alto."
+        },
+        {
+          "nombre": "pinza",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Alza el caparazon y ambas pinzas bien arriba y las estrella aplastando contra el piso."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se voltea boca arriba agitando brevemente las patas."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 2.58,
@@ -229,7 +945,7 @@
       },
       "cubos": 84,
       "huesos": 11,
-      "notas": "Criatura marina normal (Survival/Oceano). Pinzas y 6 patas acorazadas."
+      "notas": "Criatura marina normal (Survival/Oceano); especial: pinza (t11)."
     },
     {
       "id": "astral_serpiente_marina",
@@ -241,7 +957,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "enroscar",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.4,
+          "duracion_ticks": 48,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Cuello draconico alzado balanceando mientras la cola en S ondula."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Deslizamiento serpentino con cuello equilibrado."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado en S rapido de los 4 segmentos traseros."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Arquea el cuello hacia atras y lanza estocada con la cabeza."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retrae cuello y cabeza en reflejo rapido hacia atras."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.35,
+          "duracion_ticks": 27,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Sube desenroscando el cuello y despliega aletas en pose amenazante."
+        },
+        {
+          "nombre": "enroscar",
+          "loop": "once",
+          "duracion_s": 1.35,
+          "duracion_ticks": 27,
+          "rol": "especial",
+          "tick_impacto": 14,
+          "descripcion": "Enrosca los 4 segmentos en espiral tensa girando y descarga golpe constrictor."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "El cuello se desploma y el cuerpo cae de costado."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.27,
@@ -255,7 +1048,7 @@
       },
       "cubos": 65,
       "huesos": 9,
-      "notas": "Criatura marina normal (Oceano Astral). Cuello alzado y cuerpo en S."
+      "notas": "Criatura marina normal (Oceano Astral); especial: enroscar (t14)."
     },
     {
       "id": "astral_medusa_tormenta",
@@ -267,7 +1060,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "pulso",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Pulso suave de la campana translucida con 8 tentaculos de rayo flotando."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Impulso ritmico de campana con arrastre electrico de rayos."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Propulsion pulsante amplia de campana y latigueo de los 8 rayos."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Comprime campana y dispara los 8 rayos hacia adelante en latigazo."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Contrae la campana en sacudida electrica corta."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Desciende chispeando desde arriba abriendo campana y rayos."
+        },
+        {
+          "nombre": "pulso",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "especial",
+          "tick_impacto": 12,
+          "descripcion": "Aplasta la campana absorbiendo rayos y estalla en anillo electrico expandiendo los 8 tentaculos."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "La campana se desinfla y cae disipandose hacia abajo."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.6,
@@ -281,7 +1151,7 @@
       },
       "cubos": 67,
       "huesos": 11,
-      "notas": "Criatura marina normal (lluvia/Oceano). Campana organica translucida y 8 rayos."
+      "notas": "Criatura marina normal (lluvia/Oceano); especial: pulso (t12)."
     },
     {
       "id": "astral_ahogado_ancestral",
@@ -293,7 +1163,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "tridente",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.8,
+          "duracion_ticks": 56,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion pesada con tridente en guardia y cabeza escaneando."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Marcha de guerrero marino con piernas alternas y tridente en alto."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Avance submarino inclinado impulsando piernas y brazo libre."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Alza el tridente hacia atras girando el torso y estoca con peso hacia adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Tambalea hacia atras protegiendose con el brazo izquierdo."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Emerge de las profundidades clavando el tridente y alzando la corona de coral."
+        },
+        {
+          "nombre": "tridente",
+          "loop": "once",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Pose de lanzamiento: gira el cuerpo atras apuntando con mano libre y arroja/estoca el tridente."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Suelta la postura, cae de lado con el tridente extendido."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.7,
@@ -307,7 +1254,7 @@
       },
       "cubos": 148,
       "huesos": 8,
-      "notas": "Criatura marina normal (Oceano, 3ra vuelta). Corona de coral ramificada, piel degradada, ropa rasgada, percebes/conchas, algas y tridente detallado."
+      "notas": "Criatura marina normal (Oceano); especial: tridente (t11)."
     },
     {
       "id": "astral_tiburon_astral",
@@ -319,7 +1266,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "mordida",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.2,
+          "duracion_ticks": 44,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Planeo depredador suave con movimiento continuo de cola en 2 tramos."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Deslizamiento rapido con batido firme de aleta caudal."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado hidrodinamico potente con balanceo de cuerpo y latigueo caudal."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ataque",
+          "tick_impacto": 9,
+          "descripcion": "Toma impulso con la cola, abre mandibula dentada y muerde embistiendo."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Vira bruscamente de costado agitando la cola en reflejo."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Irrupcion ascendente en arco desde abajo abriendo las fauces."
+        },
+        {
+          "nombre": "mordida",
+          "loop": "once",
+          "duracion_s": 1.05,
+          "duracion_ticks": 21,
+          "rol": "especial",
+          "tick_impacto": 10,
+          "descripcion": "Acelera con latigazo caudal, abre fauces a 52° y muerde sacudiendo lateralmente la presa."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se voltea panza arriba con la mandibula floja."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 2.95,
@@ -333,7 +1357,7 @@
       },
       "cubos": 74,
       "huesos": 6,
-      "notas": "Criatura marina rara (Oceano). Constelaciones brillantes en el cuerpo."
+      "notas": "Criatura marina rara (Oceano); especial: mordida (t10)."
     },
     {
       "id": "astral_salamandra_magma",
@@ -345,7 +1369,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "fuego",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.2,
+          "duracion_ticks": 44,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion calida del vientre de magma con cola en S lenta."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Paso de lagarto volcanico de 4 patas con meneo de cuerpo y cola."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado en lava con patas replegadas y batido rapido de cola flameante."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.8,
+          "duracion_ticks": 16,
+          "rol": "ataque",
+          "tick_impacto": 9,
+          "descripcion": "Se impulsa hacia atras y lanza cabezazo ardiente hacia adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Se encoge siseando con cabeza atras y cola azotando."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Salta emergiendo de la lava aterrizando agazapada con branquias encendidas."
+        },
+        {
+          "nombre": "fuego",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "especial",
+          "tick_impacto": 12,
+          "descripcion": "Infla el pecho inhalando fuego con cabeza atras y exhala chorro volcanico hacia adelante."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Cae de espaldas con las patas encogidas."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.7,
@@ -359,7 +1460,7 @@
       },
       "cubos": 85,
       "huesos": 10,
-      "notas": "Criatura de lava (Nether, cana de lava). Cresta flameante y branquias."
+      "notas": "Criatura de lava (Nether, cana de lava); especial: fuego (t12)."
     },
     {
       "id": "astral_golem_magma_marino",
@@ -371,7 +1472,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "golpe",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.8,
+          "duracion_ticks": 56,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion pesada de prismarina con nucleo de lava y brazos macizos."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Marcha pesada de golem submarino con rebote corporal y brazos alternos."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Avance pesado empujando el agua con brazadas amplias."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Carga el puño derecho atras y golpea girando el torso de prismarina."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.45,
+          "duracion_ticks": 9,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Retroceso rigido de piedra con cabeza echada atras."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.4,
+          "duracion_ticks": 28,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Se alza pesadamente desde el fondo marino sacudiendo los hombros de coral."
+        },
+        {
+          "nombre": "golpe",
+          "loop": "once",
+          "duracion_s": 1.25,
+          "duracion_ticks": 25,
+          "rol": "especial",
+          "tick_impacto": 15,
+          "descripcion": "Alza ambos puños de lava sobre la cabeza y los estrella contra el suelo (t15)."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se inclina lentamente y cae de frente con impacto sordo."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 3.1,
@@ -385,7 +1563,7 @@
       },
       "cubos": 79,
       "huesos": 8,
-      "notas": "Criatura marina rara (Oceano/Nether). Prismarina, corales, algas y nucleo de magma."
+      "notas": "Criatura marina rara (Oceano/Nether); especial: golpe (t15)."
     },
     {
       "id": "astral_leviatan_astral",
@@ -397,8 +1575,124 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
         "rugido_astral",
+        "mordida",
+        "coletazo",
+        "torbellino",
+        "enrage",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.6,
+          "duracion_ticks": 52,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Ondulacion majestuosa en S por los 5 segmentos cosmicos, respiracion y mandibula sutil."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Desplazamiento serpentino propagando ondas de cabeza a cola (alias terrestre de swim)."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Nado serpentino potente con ondas progresivas en los 5 segmentos y cabeza estabilizada."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.95,
+          "duracion_ticks": 19,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Repliega el cuello en S abriendo fauces y lanza mordida rapida hacia adelante."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.45,
+          "duracion_ticks": 9,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Sacudida brusca de cabeza hacia un costado propagando onda de retroceso por el lomo."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.8,
+          "duracion_ticks": 36,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Emerge del abismo elevandose arqueado, despliega toda la cola y ruge abriendo las fauces."
+        },
+        {
+          "nombre": "rugido_astral",
+          "loop": "once",
+          "duracion_s": 1.5,
+          "duracion_ticks": 30,
+          "rol": "especial",
+          "tick_impacto": 12,
+          "descripcion": "Se alza arqueando cabeza y cuello atras y suelta un rugido cosmico con mandibula a 58°."
+        },
+        {
+          "nombre": "mordida",
+          "loop": "once",
+          "duracion_s": 1.1,
+          "duracion_ticks": 22,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Mordida abisal pesada: se enrosca atras con mandibula a 62°, embiste profundo y cierra sacudiendo."
+        },
+        {
+          "nombre": "coletazo",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "rol": "especial",
+          "tick_impacto": 13,
+          "descripcion": "Enrolla los 5 segmentos de la cola a un costado y azota en barrido amplio de 180°."
+        },
+        {
+          "nombre": "torbellino",
+          "loop": "once",
+          "duracion_s": 1.5,
+          "duracion_ticks": 30,
+          "rol": "especial",
+          "tick_impacto": 14,
+          "descripcion": "Se enrosca en anillo cosmico y gira 720° en remolino ascendente antes de desplegarse."
+        },
+        {
+          "nombre": "enrage",
+          "loop": "once",
+          "duracion_s": 1.65,
+          "duracion_ticks": 33,
+          "rol": "fase2",
+          "tick_impacto": 16,
+          "descripcion": "Fase 2: se hunde y estalla hacia arriba en espiral draconica rugiendo con cola agitada."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se arquea en convulsion final, gira boca arriba y se hunde relajando los segmentos."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 3.58,
@@ -412,7 +1706,7 @@
       },
       "cubos": 147,
       "huesos": 10,
-      "notas": "LEGENDARIA (1/3000 Oceano). Largo en S ~7b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral."
+      "notas": "LEGENDARIA (1/3000 Oceano); especiales: rugido_astral (t12), mordida (t11), coletazo (t13), torbellino (t14), enrage (t16)."
     },
     {
       "id": "astral_tentaculo_errante",
@@ -424,7 +1718,84 @@
         "walk",
         "swim",
         "attack",
+        "hurt",
+        "spawn",
+        "latigo",
         "death"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.2,
+          "duracion_ticks": 44,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Ondulacion hipnotica en S de los 4 tramos con punta señuelo balanceando."
+        },
+        {
+          "nombre": "walk",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Desplazamiento sinuoso con base girando y tallo ondulando."
+        },
+        {
+          "nombre": "swim",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Ondulacion marina amplia propagada de seg1 a la punta."
+        },
+        {
+          "nombre": "attack",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "rol": "ataque",
+          "tick_impacto": 10,
+          "descripcion": "Se arquea atras abriendo el ojo abisal y golpea de frente con la punta."
+        },
+        {
+          "nombre": "hurt",
+          "loop": "once",
+          "duracion_s": 0.4,
+          "duracion_ticks": 8,
+          "rol": "reaccion",
+          "tick_impacto": null,
+          "descripcion": "Se encoge en espiral rapida hacia atras protegiendo el ojo."
+        },
+        {
+          "nombre": "spawn",
+          "loop": "once",
+          "duracion_s": 1.3,
+          "duracion_ticks": 26,
+          "rol": "aparicion",
+          "tick_impacto": null,
+          "descripcion": "Brota verticalmente desde el piso desenrollando los 4 tramos hacia el cielo."
+        },
+        {
+          "nombre": "latigo",
+          "loop": "once",
+          "duracion_s": 1.15,
+          "duracion_ticks": 23,
+          "rol": "especial",
+          "tick_impacto": 11,
+          "descripcion": "Enrolla todo el tallo hacia atras como un latigo y descarga chasquido secuencial al frente."
+        },
+        {
+          "nombre": "death",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "rol": "muerte",
+          "tick_impacto": null,
+          "descripcion": "Se desploma flacido hacia adelante colapsando el tallo."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.89,
@@ -438,7 +1809,7 @@
       },
       "cubos": 85,
       "huesos": 7,
-      "notas": "Criatura marina normal (E5 Pesca, nueva). Tallo abisal sinuoso en S con ojo bioluminiscente, ventosas cian y punta senuelo."
+      "notas": "Criatura marina normal (E5 Pesca); especial: latigo (t11)."
     }
   ],
   "npcs": [
@@ -449,7 +1820,37 @@
       "ruta_bbmodel": "build/models/astral_npc_maestra_gremio.bbmodel",
       "animaciones": [
         "idle",
-        "saludo"
+        "saludo",
+        "hablar"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 4.0,
+          "duracion_ticks": 80,
+          "rol": "ciclo",
+          "tick_impacto": null,
+          "descripcion": "Respiracion natural, mirada amable mirando alrededor y pergamino firme en mano derecha."
+        },
+        {
+          "nombre": "saludo",
+          "loop": "once",
+          "duracion_s": 1.5,
+          "duracion_ticks": 30,
+          "rol": "interaccion",
+          "tick_impacto": null,
+          "descripcion": "Levanta el brazo izquierdo hacia afuera saludando con dos vaivenes y cabeza inclinada."
+        },
+        {
+          "nombre": "hablar",
+          "loop": "once",
+          "duracion_s": 2.2,
+          "duracion_ticks": 44,
+          "rol": "interaccion",
+          "tick_impacto": null,
+          "descripcion": "Adelanta el pergamino sellado gesticulando al explicar un contrato, asiente dos veces y gesticula con mano izquierda."
+        }
       ],
       "dimensiones_bloques": {
         "ancho_x": 1.14,
@@ -463,7 +1864,312 @@
       },
       "cubos": 92,
       "huesos": 8,
-      "notas": "NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo} en ~onInteract)."
+      "notas": "NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo|hablar})."
+    }
+  ],
+  "acertijos_display": [
+    {
+      "id": "acertijo_pedestal",
+      "nombre": "Pedestal Estelar Giratorio",
+      "origen": "E10 — Observatorio Astral",
+      "ruta_bbmodel": "build/models/acertijo_pedestal.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_pedestal"
+      ],
+      "uso_item_display": "Rotar `leftRotation` alrededor de Y en pasos de 90° (interpolación 8–12 ticks) según el estado individual del jugador.",
+      "animaciones": [
+        "idle",
+        "girar_90",
+        "alineado"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.4,
+          "duracion_ticks": 48,
+          "tick_pico": null
+        },
+        {
+          "nombre": "girar_90",
+          "loop": "once",
+          "duracion_s": 0.6,
+          "duracion_ticks": 12,
+          "tick_pico": 9
+        },
+        {
+          "nombre": "alineado",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        }
+      ],
+      "cubos": 16,
+      "huesos": 3
+    },
+    {
+      "id": "acertijo_cristal",
+      "nombre": "Cristal de Amatista Rotable",
+      "origen": "E10 — Umbral del Vacío",
+      "ruta_bbmodel": "build/models/acertijo_cristal.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_cristal"
+      ],
+      "uso_item_display": "Rotar `leftRotation` en Y cada 90° apuntando la lente emisora hacia el núcleo (interpolación 8–10 ticks).",
+      "animaciones": [
+        "idle",
+        "rotar_90",
+        "alineado"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.4,
+          "duracion_ticks": 48,
+          "tick_pico": null
+        },
+        {
+          "nombre": "rotar_90",
+          "loop": "once",
+          "duracion_s": 0.55,
+          "duracion_ticks": 11,
+          "tick_pico": 8
+        },
+        {
+          "nombre": "alineado",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        }
+      ],
+      "cubos": 12,
+      "huesos": 3
+    },
+    {
+      "id": "acertijo_compuerta",
+      "nombre": "Compuerta de Prismarina Elevable",
+      "origen": "E10 — Pozo de Mareas",
+      "ruta_bbmodel": "build/models/acertijo_compuerta.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_compuerta"
+      ],
+      "uso_item_display": "Interpolar `translation.y` de `0.0` a `+0.88` en 14–16 ticks al abrir la compuerta del jugador.",
+      "animaciones": [
+        "idle",
+        "subir",
+        "abierta",
+        "bajar"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        },
+        {
+          "nombre": "subir",
+          "loop": "once",
+          "duracion_s": 0.85,
+          "duracion_ticks": 17,
+          "tick_pico": 14
+        },
+        {
+          "nombre": "abierta",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        },
+        {
+          "nombre": "bajar",
+          "loop": "once",
+          "duracion_s": 0.65,
+          "duracion_ticks": 13,
+          "tick_pico": 10
+        }
+      ],
+      "cubos": 8,
+      "huesos": 2
+    },
+    {
+      "id": "acertijo_brasa",
+      "nombre": "Brasero Volcánico Encendible",
+      "origen": "E10 — Santuario de Brasas",
+      "ruta_bbmodel": "build/models/acertijo_brasa.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_brasa",
+        "astral:items_expansion/acertijo_brasa_encendida"
+      ],
+      "uso_item_display": "Alternar `item_model` de `acertijo_brasa` a `acertijo_brasa_encendida` (con llama animada `.mcmeta` + escala pop 1.15→1.0).",
+      "animaciones": [
+        "idle",
+        "encender",
+        "encendida",
+        "apagar"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        },
+        {
+          "nombre": "encender",
+          "loop": "once",
+          "duracion_s": 0.7,
+          "duracion_ticks": 14,
+          "tick_pico": 8
+        },
+        {
+          "nombre": "encendida",
+          "loop": "loop",
+          "duracion_s": 1.4,
+          "duracion_ticks": 28,
+          "tick_pico": null
+        },
+        {
+          "nombre": "apagar",
+          "loop": "once",
+          "duracion_s": 0.45,
+          "duracion_ticks": 9,
+          "tick_pico": null
+        }
+      ],
+      "cubos": 11,
+      "huesos": 2
+    },
+    {
+      "id": "acertijo_campana",
+      "nombre": "Campana del Eco Oscilante",
+      "origen": "E10 — Jardín del Eco",
+      "ruta_bbmodel": "build/models/acertijo_campana.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_campana"
+      ],
+      "uso_item_display": "Aplicar oscilación amortiguada en `leftRotation` eje Z (+35° → -28° → +16° → 0°) al sonar la nota del jugador.",
+      "animaciones": [
+        "idle",
+        "oscilar",
+        "resonando"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 3.0,
+          "duracion_ticks": 60,
+          "tick_pico": null
+        },
+        {
+          "nombre": "oscilar",
+          "loop": "once",
+          "duracion_s": 1.2,
+          "duracion_ticks": 24,
+          "tick_pico": 4
+        },
+        {
+          "nombre": "resonando",
+          "loop": "loop",
+          "duracion_s": 1.0,
+          "duracion_ticks": 20,
+          "tick_pico": null
+        }
+      ],
+      "cubos": 11,
+      "huesos": 3
+    },
+    {
+      "id": "acertijo_memoria",
+      "nombre": "Bloque de Memoria Rúnico",
+      "origen": "E8 — Mazmorras (memoria_bloques)",
+      "ruta_bbmodel": "build/models/acertijo_memoria.bbmodel",
+      "item_models": [
+        "astral:items_expansion/acertijo_memoria",
+        "astral:items_expansion/acertijo_memoria_activa"
+      ],
+      "uso_item_display": "Alternar a `acertijo_memoria_activa` con `translation.y = +0.12` durante la secuencia luminosa o acierto.",
+      "animaciones": [
+        "idle",
+        "brillar",
+        "acierto",
+        "error"
+      ],
+      "animaciones_detalle": [
+        {
+          "nombre": "idle",
+          "loop": "loop",
+          "duracion_s": 2.0,
+          "duracion_ticks": 40,
+          "tick_pico": null
+        },
+        {
+          "nombre": "brillar",
+          "loop": "once",
+          "duracion_s": 0.9,
+          "duracion_ticks": 18,
+          "tick_pico": 4
+        },
+        {
+          "nombre": "acierto",
+          "loop": "loop",
+          "duracion_s": 1.6,
+          "duracion_ticks": 32,
+          "tick_pico": null
+        },
+        {
+          "nombre": "error",
+          "loop": "once",
+          "duracion_s": 0.55,
+          "duracion_ticks": 11,
+          "tick_pico": null
+        }
+      ],
+      "cubos": 4,
+      "huesos": 2
+    }
+  ],
+  "iconos_lore_nav": [
+    {
+      "id": "lore_atlas",
+      "nombre": "Atlas de Ruinas",
+      "item_model": "astral:items_expansion/menu/lore_atlas",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_atlas.png",
+      "uso": "Botón Atlas de las 6 Ruinas Astrales en /lore (reemplaza placeholder libro_cronista)."
+    },
+    {
+      "id": "lore_anterior",
+      "nombre": "Hoja anterior",
+      "item_model": "astral:items_expansion/menu/lore_anterior",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_anterior.png",
+      "uso": "Botón navegar a la hoja anterior del Libro del Cronista (slot 45/46)."
+    },
+    {
+      "id": "lore_siguiente",
+      "nombre": "Hoja siguiente",
+      "item_model": "astral:items_expansion/menu/lore_siguiente",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_siguiente.png",
+      "uso": "Botón navegar a la hoja siguiente del Libro del Cronista (slot 49/53)."
+    },
+    {
+      "id": "lore_hito",
+      "nombre": "Hito de recompensa",
+      "item_model": "astral:items_expansion/menu/lore_hito",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_hito.png",
+      "uso": "Indicador de hitos 10/20/30/40 páginas descubiertas (slots 41..43)."
+    },
+    {
+      "id": "lore_cerrar",
+      "nombre": "Cerrar libro",
+      "item_model": "astral:items_expansion/menu/lore_cerrar",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_cerrar.png",
+      "uso": "Botón cerrar ventana del Libro del Cronista (slot 53)."
     }
   ],
   "menus": [
@@ -3237,7 +4943,10 @@
       }
     ]
   },
+  "documentacion_animaciones": "build/deploy/animaciones-expansion.md",
   "previews": [
+    "build/previews/arte-animaciones.png",
+    "build/previews/arte-acertijos.png",
     "build/previews/arte-jefes-caza.png",
     "build/previews/arte-criaturas-marinas.png",
     "build/previews/arte-maestra.png",

@@ -5,10 +5,11 @@
     "objetos_3d_expansion": 6,
     "objetos_3d_e7_rehechos": 7,
     "decorativos_3d": 1,
+    "acertijos_3d": 8,
     "iconos_items": 38,
     "overlays_calidad": 4,
-    "iconos_menu": 23,
-    "total_entradas": 79
+    "iconos_menu": 28,
+    "total_entradas": 92
   },
   "items": [
     {
@@ -170,6 +171,94 @@
       "modelo": "assets/astral/models/item/items_expansion/atril_cronista_display.json",
       "textura": "assets/astral/textures/item/items_expansion/atril_cronista_display.png",
       "tanda": "E10"
+    },
+    {
+      "id": "acertijo_pedestal",
+      "nombre": "Acertijo: Pedestal Estelar (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_pedestal",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_pedestal.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_pedestal.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_cristal",
+      "nombre": "Acertijo: Cristal Rotable (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_cristal",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_cristal.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_cristal.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_compuerta",
+      "nombre": "Acertijo: Compuerta de Mareas (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_compuerta",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_compuerta.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_compuerta.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_brasa",
+      "nombre": "Acertijo: Brasero Apagado (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_brasa",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_brasa.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_brasa.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_brasa_encendida",
+      "nombre": "Acertijo: Brasero Encendido (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_brasa_encendida",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_brasa_encendida.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_brasa_encendida.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_campana",
+      "nombre": "Acertijo: Campana del Eco (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_campana",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_campana.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_campana.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "acertijo_memoria",
+      "nombre": "Acertijo: Bloque de Memoria (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_memoria",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_memoria.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_memoria.png",
+      "tanda": "E8"
+    },
+    {
+      "id": "acertijo_memoria_activa",
+      "nombre": "Acertijo: Bloque de Memoria Activo (3D)",
+      "tipo": "3d_acertijo",
+      "categoria": "acertijos",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/acertijo_memoria_activa",
+      "modelo": "assets/astral/models/item/items_expansion/acertijo_memoria_activa.json",
+      "textura": "assets/astral/textures/item/items_expansion/acertijo_memoria_activa.png",
+      "tanda": "E8"
     },
     {
       "id": "quitina_arana",
@@ -969,6 +1058,61 @@
       "modelo": "assets/astral/models/item/items_expansion/menu/clan_cerrar.json",
       "icono_menu": "assets/astral/textures/item/items_expansion/menu/clan_cerrar.png",
       "tanda": "E9"
+    },
+    {
+      "id": "lore_atlas",
+      "nombre": "Atlas de Ruinas",
+      "tipo": "menu",
+      "categoria": "lore",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/lore_atlas",
+      "modelo": "assets/astral/models/item/items_expansion/menu/lore_atlas.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_atlas.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "lore_anterior",
+      "nombre": "Hoja anterior",
+      "tipo": "menu",
+      "categoria": "lore",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/lore_anterior",
+      "modelo": "assets/astral/models/item/items_expansion/menu/lore_anterior.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_anterior.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "lore_siguiente",
+      "nombre": "Hoja siguiente",
+      "tipo": "menu",
+      "categoria": "lore",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/lore_siguiente",
+      "modelo": "assets/astral/models/item/items_expansion/menu/lore_siguiente.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_siguiente.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "lore_hito",
+      "nombre": "Hito de recompensa",
+      "tipo": "menu",
+      "categoria": "lore",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/lore_hito",
+      "modelo": "assets/astral/models/item/items_expansion/menu/lore_hito.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_hito.png",
+      "tanda": "E10"
+    },
+    {
+      "id": "lore_cerrar",
+      "nombre": "Cerrar libro",
+      "tipo": "menu",
+      "categoria": "lore",
+      "origen": "items_expansion",
+      "item_model": "astral:items_expansion/menu/lore_cerrar",
+      "modelo": "assets/astral/models/item/items_expansion/menu/lore_cerrar.json",
+      "icono_menu": "assets/astral/textures/item/items_expansion/menu/lore_cerrar.png",
+      "tanda": "E10"
     }
   ]
 }

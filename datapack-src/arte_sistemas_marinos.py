@@ -205,9 +205,20 @@ def calamar_abisal():
     cbox(m, 'body', (-1.6, 9.6, -11.2), (1.6, 11.4, -9.4), eye_s)  # pico abisal
 
     # 8 tentaculos largos articulados en 4 tramos con ventosas luminosas y puntas cian
-    swim_ch = {'body': {'position': (0, wave(1.6, 0.8), 0), 'rotation': (wave(5, 0.8), 0, 0)}}
-    idle_ch = {'body': {'position': (0, wave(1.1, 0.45), 0)}}
-    atk_ch = {'body': {'position': kf((0, 0, 0, 0), (0.3, 0, 1, 3), (0.5, 0, 0, -5), (0.85, 0, 0, 0))}}
+    swim_ch = {'body': {'position': (0, wave(1.6, 0.8), 0), 'rotation': (wave(6, 0.8), 0, wave(3, 0.8))}}
+    idle_ch = {'body': {'position': (0, wave(1.2, 0.45), 0), 'rotation': (wave(3, 0.45), 0, 0)}}
+    atk_ch = {'body': {'position': kf((0, 0, 0, 0), (0.30, 0, 1.5, 4.0), (0.50, 0, -0.5, -7.0), (0.85, 0, 0, 0)),
+                       'rotation': kf((0, 0, 0, 0), (0.30, 10, 0, 0), (0.50, -12, 0, 0), (0.85, 0, 0, 0))}}
+    hurt_ch = {'body': {'position': kf((0, 0, 0, 0), (0.12, 0, 1.5, 4.0), (0.40, 0, 0, 0)),
+                        'scale': kf((0, 1, 1, 1), (0.12, 1.12, 0.88, 0.92), (0.40, 1, 1, 1))}}
+    spawn_ch = {'body': {'position': kf((0, 0, -24, 0), (0.75, 0, 4, 0), (1.20, 0, 0, 0)),
+                         'rotation': kf((0, 22, 0, 0), (0.75, -10, 0, 0), (1.20, 0, 0, 0))}}
+    # Tinta (1.15s / 23t, impacto t11 / 0.55s): infla manto abriendo tentaculos y dispara chorro atras
+    tinta_ch = {
+        'body': {'scale': kf((0, 1, 1, 1), (0.35, 1.22, 1.18, 0.86), (0.55, 0.86, 0.90, 1.18), (0.82, 0.95, 0.95, 1.05), (1.15, 1, 1, 1)),
+                 'position': kf((0, 0, 0, 0), (0.35, 0, 1.0, -2.0), (0.55, 0, 3.5, 9.0), (0.85, 0, 2.0, 5.0), (1.15, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.35, -10, 0, 0), (0.55, 14, 0, 0), (1.15, 0, 0, 0))},
+    }
     for i in range(8):
         ang = (i - 3.5) * 19
         rx = math.sin(math.radians(ang)) * 5.0
@@ -228,16 +239,22 @@ def calamar_abisal():
         cbox(m, bn, (rx - 1.2, ry - 5.6, -33.2), (rx + 1.2, ry - 3.2, -28.5), cyan,
              rotation=(10, 0, 0), origin=(rx, ry - 4.2, -29.0))
         ph = i * 45
-        idle_ch[bn] = {'rotation': (wave(10, 0.5, ph), -ang * 0.65, 0)}
-        swim_ch[bn] = {'rotation': (wave(24, 1.0, ph), -ang * 0.65, 0)}
-        atk_ch[bn] = {'rotation': kf((0, 0, -ang * 0.65, 0), (0.3, -24, -ang * 0.4, 0),
-                                     (0.5, 28, -ang * 0.2, 0), (0.85, 0, -ang * 0.65, 0))}
+        spread = (i - 3.5) * 6
+        idle_ch[bn] = {'rotation': (wave(10, 0.5, ph), wave(5, 0.5, ph + 90), 0)}
+        swim_ch[bn] = {'rotation': (wave(24, 1.0, ph), wave(8, 1.0, ph + 90), 0)}
+        atk_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.30, -26, -spread, 0), (0.50, 26, spread * 0.7, 0), (0.85, 0, 0, 0))}
+        hurt_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.12, -20, -spread, 0), (0.40, 0, 0, 0))}
+        spawn_ch[bn] = {'rotation': kf((0, 30, spread, 0), (0.70, -22, -spread, 0), (1.20, 0, 0, 0))}
+        tinta_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.35, -34, -spread * 1.4, 0), (0.55, 22, spread * 0.8, 0), (1.15, 0, 0, 0))}
 
     m.anim('idle', 2.2, idle_ch)
     _add_swim_and_walk(m, 1.25, swim_ch)
     m.anim('attack', 0.85, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 170)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
+    m.anim('hurt', 0.40, hurt_ch, loop='once')
+    m.anim('spawn', 1.20, spawn_ch, loop='once')
+    m.anim('tinta', 1.15, tinta_ch, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 170)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 14, 0))}}, loop='once')
     return m
 
 
@@ -280,10 +297,23 @@ def anguila_electrica():
         ('seg5', 28, 37, 1.5, 3.0, 12),
     ]
     parent = 'body'
-    idle_ch = {'body': {'position': (0, wave(0.8, 0.5), 0)}}
-    swim_ch = {'body': {'position': (0, wave(1.0, 1.2), 0), 'rotation': (0, wave(10, 1.2), 0)}}
-    atk_ch = {'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 0, 3), (0.45, 0, 0, -6), (0.8, 0, 0, 0))},
-              'head': {'rotation': kf((0, 0, 0, 0), (0.25, -16, 0, 0), (0.45, 14, 0, 0), (0.8, 0, 0, 0))}}
+    idle_ch = {'body': {'position': (0, wave(0.9, 0.5), 0)}}
+    swim_ch = {'body': {'position': (0, wave(1.1, 1.2), 0), 'rotation': (0, wave(10, 1.2), 0)},
+               'head': {'rotation': (0, wave(-8, 1.2), 0)}}
+    atk_ch = {'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 0.8, 3.5), (0.45, 0, -0.5, -7.5), (0.80, 0, 0, 0)),
+                       'rotation': kf((0, 0, 0, 0), (0.25, 0, 18, 0), (0.45, 0, -16, 0), (0.80, 0, 0, 0))},
+              'head': {'rotation': kf((0, 0, 0, 0), (0.25, 16, -12, 0), (0.45, -14, 10, 0), (0.80, 0, 0, 0))}}
+    hurt_ch = {'body': {'rotation': kf((0, 0, 0, 0), (0.12, 0, -24, 14), (0.40, 0, 0, 0)),
+                        'position': kf((0, 0, 0, 0), (0.12, 0, 1.0, 3.0), (0.40, 0, 0, 0))},
+               'head': {'rotation': kf((0, 0, 0, 0), (0.12, 14, 18, 0), (0.40, 0, 0, 0))}}
+    spawn_ch = {'body': {'position': kf((0, 0, -20, 0), (0.65, 0, 3.5, 0), (1.15, 0, 0, 0)),
+                         'rotation': kf((0, 32, 0, 0), (0.65, -10, 0, 0), (1.15, 0, 0, 0))}}
+    # Descarga (1.20s / 24t, impacto t12 / 0.60s): enrolla cargando voltaje y vibra rapido descargando
+    descarga_ch = {
+        'body': {'scale': kf((0, 1, 1, 1), (0.40, 1.08, 1.08, 0.92), (0.60, 1.18, 1.18, 1.12), (0.75, 0.94, 0.94, 1.02), (0.90, 1.12, 1.12, 1.08), (1.20, 1, 1, 1)),
+                 'rotation': kf((0, 0, 0, 0), (0.40, 0, 26, 0), (0.55, 0, -22, 10), (0.60, 0, 18, -12), (0.70, 0, -16, 10), (0.82, 0, 12, -8), (1.20, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.40, 16, -20, 0), (0.60, -10, 14, 0), (1.20, 0, 0, 0))},
+    }
     for idx, (bn, z0, z1, hw, hh, yrest) in enumerate(segs):
         m.bone(bn, (0, 8, z0), parent, rotation=(0, yrest, 0))
         rbox(m, bn, (-hw, 8 - hh / 2, z0 - 0.5), (hw, 8 + hh / 2, z1 + 0.5), skin, r=min(0.8, hw * 0.25))
@@ -302,15 +332,24 @@ def anguila_electrica():
         if idx == 4:
             # Cola electrica en abanico
             cbox(m, bn, (-0.6, 5.5, z1 - 1.0), (0.6, 12.2, z1 + 6.5), volt, rotation=(-12, 0, 0), origin=(0, 8, z1))
-        idle_ch[bn] = {'rotation': (0, f"{yrest}+" + wave(10 + idx * 3, 0.6, idx * 55), 0)}
-        swim_ch[bn] = {'rotation': (0, f"{yrest * 0.4:.1f}+" + wave(22 + idx * 4, 1.4, idx * 60), 0)}
+        sgn = 1 if idx % 2 == 0 else -1
+        idle_ch[bn] = {'rotation': (0, wave(10 + idx * 3, 0.6, idx * 55), 0)}
+        swim_ch[bn] = {'rotation': (0, wave(22 + idx * 4, 1.4, idx * 60), 0)}
+        atk_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.25, 0, 20 * sgn, 0), (0.45, 0, -14 * sgn, 0), (0.80, 0, 0, 0))}
+        hurt_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.14, 0, 22 * sgn, 0), (0.40, 0, 0, 0))}
+        spawn_ch[bn] = {'rotation': kf((0, 0, 26 * sgn, 0), (0.65, 0, -18 * sgn, 0), (1.15, 0, 0, 0))}
+        descarga_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.40, 0, 34, 0), (0.60, 0, -28 * sgn, 14 * sgn),
+                                          (0.72, 0, 24 * sgn, -14 * sgn), (0.86, 0, -18 * sgn, 10 * sgn), (1.20, 0, 0, 0))}
         parent = bn
 
     m.anim('idle', 2.0, idle_ch)
     _add_swim_and_walk(m, 0.8, swim_ch)
-    m.anim('attack', 0.8, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 165)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('attack', 0.80, atk_ch, loop='once')
+    m.anim('hurt', 0.40, hurt_ch, loop='once')
+    m.anim('spawn', 1.15, spawn_ch, loop='once')
+    m.anim('descarga', 1.20, descarga_ch, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 165)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 8, 0))}}, loop='once')
     return m
 
 
@@ -361,9 +400,9 @@ def cangrejo_acorazado():
             cbox(m, bn, (min(9.8 * sx, 11.8 * sx), 7.0, z), (max(9.8 * sx, 11.8 * sx), 8.4, z + 1.2), cyan)
 
     # 6 Patas articuladas acorazadas en 3 tramos (cadera -> femur blindado -> rodilla -> tibia con garra)
-    walk_ch = {'body': {'position': (0, bob(1.0, 1.2), 0)},
-               'claw_l': {'rotation': (wave(10, 1.2), -24, 0)},
-               'claw_r': {'rotation': (wave(-10, 1.2), 24, 0)}}
+    walk_ch = {'body': {'position': (0, bob(1.1, 1.2), 0), 'rotation': (0, 0, wave(3.5, 1.2))},
+               'claw_l': {'rotation': (wave(10, 1.2), 0, 0)},
+               'claw_r': {'rotation': (wave(-10, 1.2), 0, 0)}}
     for i, z in enumerate((-4.5, 0.8, 6.0)):
         for side, sx in (('l', 1), ('r', -1)):
             bn = f'leg_{side}{i}'
@@ -382,17 +421,36 @@ def cangrejo_acorazado():
             ph = 0 if (i + (sx > 0)) % 2 == 0 else 180
             walk_ch[bn] = {'rotation': (0, 0, wave(16 * sx, 1.6, ph))}
 
-    m.anim('idle', 2.4, {'body': {'position': (0, wave(0.5, 0.42), 0)},
-                         'claw_l': {'rotation': (wave(7, 0.42), -24, 0)},
-                         'claw_r': {'rotation': (wave(-7, 0.42), 24, 0)}})
+    m.anim('idle', 2.4, {'body': {'position': (0, wave(0.6, 0.42), 0)},
+                         'claw_l': {'rotation': (wave(7, 0.42), wave(4, 0.42), 0)},
+                         'claw_r': {'rotation': (wave(-7, 0.42), wave(-4, 0.42), 0)}})
     _add_swim_and_walk(m, 0.85, walk_ch)
-    m.anim('attack', 0.75, {
-        'claw_l': {'rotation': kf((0, 0, -24, 0), (0.28, 48, -10, 0), (0.48, -18, -32, 0), (0.75, 0, -24, 0))},
-        'claw_r': {'rotation': kf((0, 0, 24, 0), (0.28, 48, 10, 0), (0.48, -18, 32, 0), (0.75, 0, 24, 0))},
-        'body': {'position': kf((0, 0, 0, 0), (0.28, 0, 1.2, 1), (0.48, 0, -0.5, -3), (0.75, 0, 0, 0))},
+    m.anim('attack', 0.80, {
+        'claw_l': {'rotation': kf((0, 0, 0, 0), (0.28, 48, 14, 0), (0.50, -18, -12, 0), (0.80, 0, 0, 0))},
+        'claw_r': {'rotation': kf((0, 0, 0, 0), (0.28, 48, -14, 0), (0.50, -18, 12, 0), (0.80, 0, 0, 0))},
+        'body': {'position': kf((0, 0, 0, 0), (0.28, 0, 1.5, 1.5), (0.50, 0, -0.8, -3.5), (0.80, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.28, 10, 0, 0), (0.50, -10, 0, 0), (0.80, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 15, 0))}}, loop='once')
+    m.anim('hurt', 0.40, {
+        'body': {'position': kf((0, 0, 0, 0), (0.12, 0, -1.8, 2.5), (0.40, 0, 0, 0))},
+        'claw_l': {'rotation': kf((0, 0, 0, 0), (0.12, 24, -18, 0), (0.40, 0, 0, 0))},
+        'claw_r': {'rotation': kf((0, 0, 0, 0), (0.12, 24, 18, 0), (0.40, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.25, {
+        'body': {'position': kf((0, 0, -14, 0), (0.60, 0, 3.0, 0), (0.95, 0, -0.8, 0), (1.25, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.60, 14, 0, 0), (1.25, 0, 0, 0))},
+        'claw_l': {'rotation': kf((0, -20, 0, 0), (0.65, 58, 14, 0), (0.95, -10, -8, 0), (1.25, 0, 0, 0))},
+        'claw_r': {'rotation': kf((0, -20, 0, 0), (0.65, 58, -14, 0), (0.95, -10, 8, 0), (1.25, 0, 0, 0))},
+    }, loop='once')
+    # Pinza (1.10s / 22t, impacto t11 / 0.55s): alza caparazon y pinzas alto y aplasta el suelo
+    m.anim('pinza', 1.10, {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.36, 18, 0, 0), (0.55, -14, 0, 0), (0.75, -10, 0, 0), (1.10, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.36, 0, 3.5, 1.5), (0.55, 0, -2.5, -4.0), (0.75, 0, -1.5, -2.5), (1.10, 0, 0, 0))},
+        'claw_l': {'rotation': kf((0, 0, 0, 0), (0.36, 72, 16, 12), (0.55, -30, -16, -6), (0.75, -22, -10, 0), (1.10, 0, 0, 0))},
+        'claw_r': {'rotation': kf((0, 0, 0, 0), (0.36, 72, -16, -12), (0.55, -30, 16, 6), (0.75, -22, 10, 0), (1.10, 0, 0, 0))},
+    }, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 175)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 15, 0))}}, loop='once')
     return m
 
 
@@ -436,9 +494,18 @@ def serpiente_marina():
     cbox(m, 'head', (-0.8, 31.0, -14.0), (0.8, 36.0, -5.5), fin, rotation=(-24, 0, 0), origin=(0, 31.5, -10.0))
 
     # Cuerpo principal + 4 segmentos en curva S con vientre segmentado y aletas dorsales serradas
-    idle_ch = {'neck': {'rotation': ('-28+' + wave(5, 0.45), wave(6, 0.35), 0)}}
-    swim_ch = {'body': {'position': (0, wave(1.4, 1.0), 0)},
-               'neck': {'rotation': ('-28+' + wave(8, 1.0), wave(14, 1.0), 0)}}
+    idle_ch = {'body': {'position': (0, wave(0.8, 0.45), 0)},
+               'neck': {'rotation': (wave(5, 0.45), wave(6, 0.35), 0)},
+               'head': {'rotation': (wave(-4, 0.45), wave(5, 0.35, 30), 0)}}
+    swim_ch = {'body': {'position': (0, wave(1.4, 1.0), 0), 'rotation': (0, wave(8, 1.0), 0)},
+               'neck': {'rotation': (wave(8, 1.0), wave(14, 1.0), 0)},
+               'head': {'rotation': (wave(-6, 1.0), wave(-10, 1.0), 0)}}
+    enroscar_ch = {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.42, 0, 48, 0), (0.70, 0, -32, 0), (1.00, 0, -12, 0), (1.35, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.42, 0, 3.0, 2.0), (0.70, 0, -1.0, -6.5), (1.35, 0, 0, 0))},
+        'neck': {'rotation': kf((0, 0, 0, 0), (0.42, 26, -24, 0), (0.70, -44, 18, 0), (1.35, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.42, 18, 0, 0), (0.70, -24, 0, 0), (1.35, 0, 0, 0))},
+    }
     parent = 'body'
     rbox(m, 'body', (-4.9, 10.0, -7.2), (4.9, 18.6, 5.2), teal, r=1.0)
     cbox(m, 'body', (-3.5, 9.2, -6.2), (3.5, 11.4, 4.2), belly)
@@ -464,18 +531,30 @@ def serpiente_marina():
         if idx == 3:
             # Gran aleta caudal en abanico
             cbox(m, bn, (-0.7, y0 - 2.0, z1 - 1.5), (0.7, y0 + hh + 5.5, z1 + 8.5), fin, rotation=(-10, 0, 0), origin=(0, y0 + 2, z1))
-        idle_ch[bn] = {'rotation': (0, f"{yrest}+" + wave(10 + idx * 3, 0.5, idx * 60), 0)}
-        swim_ch[bn] = {'rotation': (0, f"{yrest * 0.4:.1f}+" + wave(22 + idx * 4, 1.1, idx * 65), 0)}
+        idle_ch[bn] = {'rotation': (0, wave(10 + idx * 3, 0.5, idx * 60), 0)}
+        swim_ch[bn] = {'rotation': (0, wave(22 + idx * 4, 1.1, idx * 65), 0)}
+        enroscar_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.42, 0, 44 + idx * 8, 0), (0.70, 0, -28 - idx * 5, 0), (1.35, 0, 0, 0))}
         parent = bn
 
     m.anim('idle', 2.4, idle_ch)
     _add_swim_and_walk(m, 1.0, swim_ch)
-    m.anim('attack', 0.8, {
-        'neck': {'rotation': kf((0, -28, 0, 0), (0.28, -48, 0, 0), (0.48, 10, 0, 0), (0.8, -28, 0, 0))},
-        'head': {'rotation': kf((0, 28, 0, 0), (0.28, 18, 0, 0), (0.48, -6, 0, 0), (0.8, 28, 0, 0))},
+    m.anim('attack', 0.85, {
+        'body': {'position': kf((0, 0, 0, 0), (0.30, 0, 1.0, 2.5), (0.50, 0, -0.5, -5.5), (0.85, 0, 0, 0))},
+        'neck': {'rotation': kf((0, 0, 0, 0), (0.30, 24, 0, 0), (0.50, -38, 0, 0), (0.85, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.30, -14, 0, 0), (0.50, 22, 0, 0), (0.85, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('hurt', 0.40, {
+        'neck': {'rotation': kf((0, 0, 0, 0), (0.14, 24, -14, 0), (0.40, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.14, -12, 16, 0), (0.40, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.35, {
+        'body': {'position': kf((0, 0, -26, 0), (0.70, 0, 5.0, 0), (1.35, 0, 0, 0))},
+        'neck': {'rotation': kf((0, -34, 0, 0), (0.75, 22, 0, 0), (1.35, 0, 0, 0))},
+        'head': {'rotation': kf((0, 20, 0, 0), (0.75, -16, 0, 0), (1.35, 0, 0, 0))},
+    }, loop='once')
+    m.anim('enroscar', 1.35, enroscar_ch, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 90)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 8, 0))}}, loop='once')
     return m
 
 
@@ -527,7 +606,15 @@ def medusa_tormenta():
                         'scale': ('1+math.sin(q.anim_time*180)*0.06', '1-math.sin(q.anim_time*180)*0.06', '1+math.sin(q.anim_time*180)*0.06')}}
     swim_ch = {'body': {'position': (0, wave(3.5, 0.9), 0),
                         'scale': ('1+math.sin(q.anim_time*320)*0.1', '1-math.sin(q.anim_time*320)*0.1', '1+math.sin(q.anim_time*320)*0.1')}}
-    atk_ch = {'body': {'scale': kf((0, 1, 1, 1), (0.3, 1.2, 0.85, 1.2), (0.5, 0.9, 1.15, 0.9), (0.85, 1, 1, 1))}}
+    atk_ch = {'body': {'scale': kf((0, 1, 1, 1), (0.30, 1.22, 0.84, 1.22), (0.50, 0.88, 1.18, 0.88), (0.85, 1, 1, 1)),
+                       'position': kf((0, 0, 0, 0), (0.30, 0, 2.5, 2.0), (0.50, 0, -1.0, -4.5), (0.85, 0, 0, 0))}}
+    hurt_ch = {'body': {'scale': kf((0, 1, 1, 1), (0.14, 0.82, 1.16, 0.82), (0.40, 1, 1, 1)),
+                        'position': kf((0, 0, 0, 0), (0.14, 0, 2.5, 3.0), (0.40, 0, 0, 0))}}
+    spawn_ch = {'body': {'position': kf((0, 0, 26, 0), (0.75, 0, -2.0, 0), (1.20, 0, 0, 0)),
+                         'scale': kf((0, 0.4, 0.4, 0.4), (0.75, 1.16, 0.88, 1.16), (1.20, 1, 1, 1))}}
+    # Pulso (1.25s / 25t, impacto t12 / 0.60s): comprime campana absorbiendo rayos y estalla en anillo
+    pulso_ch = {'body': {'scale': kf((0, 1, 1, 1), (0.40, 1.30, 0.72, 1.30), (0.60, 0.86, 1.28, 0.86), (0.88, 1.14, 0.92, 1.14), (1.25, 1, 1, 1)),
+                         'position': kf((0, 0, 0, 0), (0.40, 0, -2.0, 0), (0.60, 0, 6.0, 0), (1.25, 0, 0, 0))}}
     for i in range(8):
         ang = i * 45
         r_ring = 7.4 if i % 2 == 0 else 5.2
@@ -542,15 +629,24 @@ def medusa_tormenta():
         cbox(m, bn, (tx - 0.8, 5.5, tz - 0.8), (tx + 0.8, 12.2, tz + 0.8), pnt, rotation=(14 * s1, 0, 12 * s1), origin=(tx, 11.8, tz))
         cbox(m, bn, (tx - 0.6, 1.0, tz - 0.6), (tx + 0.6, 6.2, tz + 0.6), core_star, rotation=(-10 * s1, 0, -8 * s1), origin=(tx, 5.8, tz))
         ph = i * 45
+        cx_out = math.cos(math.radians(ang))
+        cz_out = math.sin(math.radians(ang))
         idle_ch[bn] = {'rotation': (wave(12, 0.6, ph), 0, wave(10, 0.6, ph + 90))}
         swim_ch[bn] = {'rotation': (wave(24, 1.1, ph), 0, wave(18, 1.1, ph + 90))}
-        atk_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.3, 35, 0, 25), (0.5, -25, 0, -18), (0.85, 0, 0, 0))}
+        atk_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.30, -32, 0, 22 * s1), (0.50, 38, 0, -18 * s1), (0.85, 0, 0, 0))}
+        hurt_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.14, 24 * cz_out, 0, -24 * cx_out), (0.40, 0, 0, 0))}
+        spawn_ch[bn] = {'rotation': kf((0, -25 * cz_out, 0, 25 * cx_out), (0.75, 30 * cz_out, 0, -30 * cx_out), (1.20, 0, 0, 0))}
+        pulso_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.40, 28 * cz_out, 0, -28 * cx_out),
+                                       (0.60, -56 * cz_out, 0, 56 * cx_out), (0.95, -24 * cz_out, 0, 24 * cx_out), (1.25, 0, 0, 0))}
 
     m.anim('idle', 2.0, idle_ch)
     _add_swim_and_walk(m, 1.1, swim_ch)
     m.anim('attack', 0.85, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'scale': kf((0, 1, 1, 1), (0.9, 1.2, 0.2, 1.2)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, -12, 0))}}, loop='once')
+    m.anim('hurt', 0.40, hurt_ch, loop='once')
+    m.anim('spawn', 1.20, spawn_ch, loop='once')
+    m.anim('pulso', 1.25, pulso_ch, loop='once')
+    m.anim('death', 0.90, {'death_root': {'scale': kf((0, 1, 1, 1), (0.90, 1.2, 0.2, 1.2)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, -12, 0))}}, loop='once')
     return m
 
 
@@ -756,25 +852,48 @@ def ahogado_ancestral():
             cbox(m, bn, (lx - 3.4, 2.2, 0.6), (lx - 1.8, 7.2, 2.2), kelp_d)
 
     m.anim('idle', 2.8, {
-        'body': {'position': (0, wave(0.6, 0.36), 0)},
-        'head': {'rotation': (wave(3, 0.36), wave(6, 0.25), 0)},
-        'arm_r': {'rotation': ('24+' + wave(4, 0.36), 0, 12)},
-        'arm_l': {'rotation': ('14+' + wave(-4, 0.36), 0, -12)},
+        'body': {'position': (0, wave(0.6, 0.36), 0), 'rotation': (wave(1.5, 0.36), 0, wave(1.5, 0.25))},
+        'head': {'rotation': (wave(3, 0.36), wave(7, 0.25), 0)},
+        'arm_r': {'rotation': (wave(4.5, 0.36), 0, wave(2, 0.36))},
+        'arm_l': {'rotation': (wave(-4.5, 0.36), 0, wave(-2, 0.36))},
     })
     _add_swim_and_walk(m, 1.0, {
         'leg_l': {'rotation': (wave(28, 1.0), 0, 0)},
         'leg_r': {'rotation': (wave(-28, 1.0), 0, 0)},
-        'arm_l': {'rotation': ('14+' + wave(22, 1.0), 0, -12)},
-        'arm_r': {'rotation': ('24+' + wave(-14, 1.0), 0, 12)},
-        'body': {'position': (0, bob(1.0, 1.0), 0)},
+        'arm_l': {'rotation': (wave(22, 1.0), 0, 0)},
+        'arm_r': {'rotation': (wave(-14, 1.0), 0, 0)},
+        'body': {'position': (0, bob(1.1, 1.0), 0), 'rotation': (-5, wave(5, 1.0), 0)},
+        'head': {'rotation': (4, wave(-4, 1.0), 0)},
     })
     m.anim('attack', 0.85, {
-        'arm_r': {'rotation': kf((0, 24, 0, 12), (0.3, 138, 0, 4), (0.5, 38, 0, 18), (0.85, 24, 0, 12))},
-        'arm_l': {'rotation': kf((0, 14, 0, -12), (0.3, -15, 0, -24), (0.5, 45, 0, -8), (0.85, 14, 0, -12))},
-        'body': {'rotation': kf((0, 0, 0, 0), (0.3, 10, 14, 0), (0.5, -14, -14, 0), (0.85, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 0, 0, 0), (0.30, 118, 0, 12), (0.50, 18, 0, -14), (0.85, 0, 0, 0))},
+        'arm_l': {'rotation': kf((0, 0, 0, 0), (0.30, -20, 0, -14), (0.50, 38, 0, -6), (0.85, 0, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.30, 12, -16, 0), (0.50, -16, 16, 0), (0.85, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.30, 0, 0.8, 1.5), (0.50, 0, -1.0, -3.0), (0.85, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 90)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 4, 0))}}, loop='once')
+    m.anim('hurt', 0.40, {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.12, 12, 10, 0), (0.40, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.12, 0, -0.8, 2.5), (0.40, 0, 0, 0))},
+        'arm_l': {'rotation': kf((0, 0, 0, 0), (0.12, 36, 0, 16), (0.40, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.30, {
+        'body': {'position': kf((0, 0, -22, 0), (0.70, 0, 2.0, 0), (1.30, 0, 0, 0)),
+                 'rotation': kf((0, -22, 0, 0), (0.80, 12, 0, 0), (1.30, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 70, 0, 20), (0.85, 118, 0, 18), (1.30, 0, 0, 0))},
+        'head': {'rotation': kf((0, -20, 0, 0), (0.85, 16, 0, 0), (1.30, 0, 0, 0))},
+    }, loop='once')
+    # Tridente (1.15s / 23t, impacto t11 / 0.55s): carga de lanzamiento y estocada/tiro de tridente
+    m.anim('tridente', 1.15, {
+        'arm_r': {'rotation': kf((0, 0, 0, 0), (0.35, 152, -16, 22), (0.44, 162, -18, 24), (0.55, 58, 12, -12), (0.76, 46, 8, -8), (1.15, 0, 0, 0))},
+        'arm_l': {'rotation': kf((0, 0, 0, 0), (0.35, 76, 12, -16), (0.55, -24, -10, -24), (1.15, 0, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.35, 12, -26, 0), (0.55, -18, 24, 0), (0.76, -10, 12, 0), (1.15, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.35, 0, 1.0, 2.5), (0.55, 0, -1.2, -4.5), (1.15, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.35, 6, 18, 0), (0.55, -8, -16, 0), (1.15, 0, 0, 0))},
+        'leg_r': {'rotation': kf((0, 0, 0, 0), (0.35, 18, 0, 0), (0.55, -24, 0, 0), (1.15, 0, 0, 0))},
+        'leg_l': {'rotation': kf((0, 0, 0, 0), (0.35, -14, 0, 0), (0.55, 22, 0, 0), (1.15, 0, 0, 0))},
+    }, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 90)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 4, 0))}}, loop='once')
     return m
 
 
@@ -813,8 +932,8 @@ def tiburon_astral():
     for z in (-25.0, -22.2, -19.4):
         cmirror(m, 'body', (3.8, 8.6, z), (4.8, 10.2, z + 1.0), tooth)
 
-    # Mandibula articulada con hilera de dientes inferiores
-    m.bone('jaw', (0, 8.5, -14.0), 'body', rotation=(12, 0, 0))
+    # Mandibula articulada con hilera de dientes inferiores (X negativo abre hacia abajo)
+    m.bone('jaw', (0, 8.5, -14.0), 'body', rotation=(-8, 0, 0))
     rbox(m, 'jaw', (-4.8, 5.8, -25.0), (4.8, 8.8, -13.0), belly, r=0.7)
     for x in (-3.2, -1.6, 0.0, 1.6, 3.2):
         cbox(m, 'jaw', (x - 0.4, 8.4, -24.6), (x + 0.4, 9.8, -23.6), tooth)
@@ -847,21 +966,44 @@ def tiburon_astral():
     cbox(m, 'tail2', (-0.6, 0.8, 34.5), (0.6, 5.5, 39.0), fin_edge, rotation=(36, 0, 0), origin=(0, 5.0, 36.0))
 
     m.anim('idle', 2.2, {
-        'body': {'position': (0, wave(1.0, 0.45), 0)},
-        'tail1': {'rotation': (0, wave(10, 0.65), 0)},
-        'tail2': {'rotation': (0, wave(16, 0.65, 50), 0)},
+        'body': {'position': (0, wave(1.0, 0.45), 0), 'rotation': (wave(2, 0.45), 0, wave(2, 0.45))},
+        'jaw': {'rotation': (wave(4, 0.45), 0, 0)},
+        'tail1': {'rotation': (0, wave(11, 0.65), 0)},
+        'tail2': {'rotation': (0, wave(18, 0.65, 50), 0)},
     })
     _add_swim_and_walk(m, 0.9, {
-        'body': {'position': (0, wave(1.2, 1.1), 0), 'rotation': (0, wave(6, 1.1), 0)},
-        'tail1': {'rotation': (0, wave(20, 1.1, 40), 0)},
-        'tail2': {'rotation': (0, wave(28, 1.1, 90), 0)},
+        'body': {'position': (0, wave(1.2, 1.1), 0), 'rotation': (0, wave(7, 1.1), wave(4, 1.1))},
+        'tail1': {'rotation': (0, wave(22, 1.1, 40), 0)},
+        'tail2': {'rotation': (0, wave(30, 1.1, 90), 0)},
     })
-    m.anim('attack', 0.75, {
-        'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 0, 3), (0.45, 0, 0, -6), (0.75, 0, 0, 0))},
-        'jaw': {'rotation': kf((0, 12, 0, 0), (0.25, 42, 0, 0), (0.45, 2, 0, 0), (0.75, 12, 0, 0))},
+    m.anim('attack', 0.80, {
+        'body': {'position': kf((0, 0, 0, 0), (0.26, 0, 1.0, 3.5), (0.45, 0, -0.5, -7.5), (0.80, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.26, 8, 8, 0), (0.45, -8, -8, 0), (0.80, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.26, -38, 0, 0), (0.45, 8, 0, 0), (0.80, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 0, 0), (0.26, 0, -24, 0), (0.45, 0, 26, 0), (0.80, 0, 0, 0))},
+        'tail2': {'rotation': kf((0, 0, 0, 0), (0.26, 0, -32, 0), (0.45, 0, 34, 0), (0.80, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 14, 0))}}, loop='once')
+    m.anim('hurt', 0.40, {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.12, 8, -16, 18), (0.40, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 0, 0), (0.14, 0, 28, 0), (0.40, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.25, {
+        'body': {'position': kf((0, 0, -22, 8), (0.65, 0, 5.0, -4), (1.25, 0, 0, 0)),
+                 'rotation': kf((0, 28, 0, 0), (0.65, -14, 0, 0), (1.25, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, -32, 0, 0), (0.70, -36, 0, 0), (1.25, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 22, 0), (0.65, 0, -24, 0), (1.25, 0, 0, 0))},
+    }, loop='once')
+    # Mordida (1.05s / 21t, impacto t10 / 0.50s): fauces 52° + embestida + sacudida lateral feroz
+    m.anim('mordida', 1.05, {
+        'body': {'position': kf((0, 0, 0, 0), (0.30, 0, 2.0, 5.0), (0.50, 0, -1.0, -10.5), (0.74, 0, -0.5, -7.0), (1.05, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.30, 14, 12, 0), (0.50, -6, -16, -12), (0.64, -4, 18, 12), (0.78, -2, -14, -8), (1.05, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.30, -46, 0, 0), (0.50, 10, 0, 0), (0.78, 8, 0, 0), (1.05, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 0, 0), (0.30, 0, -30, 0), (0.50, 0, 32, 0), (0.70, 0, -26, 0), (1.05, 0, 0, 0))},
+        'tail2': {'rotation': kf((0, 0, 0, 0), (0.30, 0, -38, 0), (0.50, 0, 40, 0), (0.70, 0, -34, 0), (1.05, 0, 0, 0))},
+    }, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 175)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 14, 0))},
+                           'jaw': {'rotation': kf((0, 0, 0, 0), (0.90, -28, 0, 0))}}, loop='once')
     return m
 
 
@@ -926,25 +1068,45 @@ def salamandra_magma():
     cbox(m, 'tail2', (-0.5, 5.2, 29.5), (0.5, 10.6, 35.5), fin, rotation=(-8, 0, 0), origin=(0, 7.0, 31.0))
 
     m.anim('idle', 2.2, {
-        'body': {'scale': (1, '1+math.sin(q.anim_time*160)*0.03', 1)},
+        'body': {'scale': (1, '1+math.sin(q.anim_time*160)*0.035', 1)},
+        'head': {'rotation': (wave(3, 0.45), wave(5, 0.35), 0)},
         'tail1': {'rotation': (0, wave(12, 0.5), 0)},
-        'tail2': {'rotation': (10, wave(18, 0.5, 50), 0)},
+        'tail2': {'rotation': (0, wave(18, 0.5, 50), 0)},
     })
     _add_swim_and_walk(m, 0.85, {
         'leg_fl': {'rotation': (wave(28, 1.2), 0, 0)},
         'leg_br': {'rotation': (wave(28, 1.2), 0, 0)},
         'leg_fr': {'rotation': (wave(-28, 1.2), 0, 0)},
         'leg_bl': {'rotation': (wave(-28, 1.2), 0, 0)},
-        'body': {'rotation': (0, wave(7, 1.2), 0)},
+        'body': {'rotation': (0, wave(8, 1.2), 0), 'position': (0, bob(0.8, 1.2), 0)},
         'tail1': {'rotation': (0, wave(22, 1.2, 40), 0)},
-        'tail2': {'rotation': (10, wave(30, 1.2, 90), 0)},
+        'tail2': {'rotation': (0, wave(30, 1.2, 90), 0)},
     })
-    m.anim('attack', 0.75, {
-        'head': {'rotation': kf((0, 0, 0, 0), (0.25, -18, 0, 0), (0.45, 14, 0, 0), (0.75, 0, 0, 0))},
-        'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 1, 2), (0.45, 0, 0, -4), (0.75, 0, 0, 0))},
+    m.anim('attack', 0.80, {
+        'head': {'rotation': kf((0, 0, 0, 0), (0.25, 20, 0, 0), (0.45, -18, 0, 0), (0.80, 0, 0, 0))},
+        'body': {'position': kf((0, 0, 0, 0), (0.25, 0, 1.5, 2.5), (0.45, 0, -0.5, -5.5), (0.80, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 0, 0), (0.25, 0, 16, 0), (0.45, 0, -18, 0), (0.80, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 0, 0, 175)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, 8, 0))}}, loop='once')
+    m.anim('hurt', 0.40, {
+        'body': {'position': kf((0, 0, 0, 0), (0.12, 0, -1.0, 2.5), (0.40, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.12, 10, -10, 0), (0.40, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.12, 18, 12, 0), (0.40, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.20, {
+        'body': {'position': kf((0, 0, -16, 0), (0.45, 0, 8.0, -2), (0.80, 0, -2.0, -2), (1.20, 0, 0, 0)),
+                 'rotation': kf((0, 22, 0, 0), (0.45, -12, 0, 0), (0.80, 8, 0, 0), (1.20, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, -20, 0), (0.60, 0, 24, 0), (1.20, 0, 0, 0))},
+    }, loop='once')
+    # Fuego (1.25s / 25t, impacto t12 / 0.60s): inhala inflando pecho y exhala chorro de fuego
+    m.anim('fuego', 1.25, {
+        'body': {'scale': kf((0, 1, 1, 1), (0.40, 1.22, 1.18, 1.10), (0.60, 0.94, 0.96, 1.10), (0.95, 1.04, 1.04, 1.04), (1.25, 1, 1, 1)),
+                 'rotation': kf((0, 0, 0, 0), (0.40, 14, 0, 0), (0.60, -12, 0, 0), (0.95, -8, 0, 0), (1.25, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.40, 0, 1.5, 2.0), (0.60, 0, 0, -4.5), (1.25, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.40, 28, 0, 0), (0.60, -18, 6, 0), (0.80, -16, -6, 0), (0.98, -14, 4, 0), (1.25, 0, 0, 0))},
+        'tail1': {'rotation': kf((0, 0, 0, 0), (0.40, -14, 18, 0), (0.60, 10, -24, 0), (0.95, 8, 20, 0), (1.25, 0, 0, 0))},
+    }, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, 0, 0, 175)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, 8, 0))}}, loop='once')
     return m
 
 
@@ -1019,24 +1181,45 @@ def golem_magma_marino():
         cbox(m, bn, (lx - 4.6, 0.0, -6.2), (lx + 4.6, 3.2, 5.2), stone_d)
 
     m.anim('idle', 2.8, {
-        'body': {'scale': (1, '1+math.sin(q.anim_time*128)*0.02', 1)},
-        'head': {'rotation': (wave(3, 0.35), wave(5, 0.25), 0)},
-        'arm_l': {'rotation': (wave(4, 0.35), 0, 14)},
-        'arm_r': {'rotation': (wave(-4, 0.35), 0, -14)},
+        'body': {'scale': (1, '1+math.sin(q.anim_time*128)*0.024', 1), 'position': (0, wave(0.5, 0.35), 0)},
+        'head': {'rotation': (wave(3, 0.35), wave(6, 0.25), 0)},
+        'arm_l': {'rotation': (wave(4.5, 0.35), 0, wave(2.5, 0.35))},
+        'arm_r': {'rotation': (wave(-4.5, 0.35), 0, wave(-2.5, 0.35))},
     })
     _add_swim_and_walk(m, 1.2, {
-        'leg_l': {'rotation': (wave(22, 0.83), 0, 5)},
-        'leg_r': {'rotation': (wave(-22, 0.83), 0, -5)},
-        'arm_l': {'rotation': (wave(-20, 0.83), 0, 14)},
-        'arm_r': {'rotation': (wave(20, 0.83), 0, -14)},
-        'body': {'position': (0, bob(1.2, 0.83), 0)},
+        'leg_l': {'rotation': (wave(24, 0.83), 0, 0)},
+        'leg_r': {'rotation': (wave(-24, 0.83), 0, 0)},
+        'arm_l': {'rotation': (wave(-22, 0.83), 0, 0)},
+        'arm_r': {'rotation': (wave(22, 0.83), 0, 0)},
+        'body': {'position': (0, bob(1.4, 0.83), 0), 'rotation': (-3.5, wave(5, 0.83), wave(3, 0.83))},
     })
-    m.anim('attack', 0.9, {
-        'arm_r': {'rotation': kf((0, 0, 0, -14), (0.32, 145, 0, 6), (0.52, 30, 0, -16), (0.9, 0, 0, -14))},
-        'body': {'rotation': kf((0, 0, 0, 0), (0.32, 10, 16, 0), (0.52, -16, -18, 0), (0.9, 0, 0, 0))},
+    m.anim('attack', 0.90, {
+        'arm_r': {'rotation': kf((0, 0, 0, 0), (0.32, 148, 0, -12), (0.50, 28, 0, 16), (0.90, 0, 0, 0))},
+        'arm_l': {'rotation': kf((0, 0, 0, 0), (0.32, -18, 0, 12), (0.50, 38, 0, -6), (0.90, 0, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.32, 10, 18, 0), (0.50, -16, -20, 0), (0.90, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.32, 0, 1.0, 1.5), (0.50, 0, -1.6, -3.0), (0.90, 0, 0, 0))},
     }, loop='once')
-    m.anim('death', 1.0, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.0, -88, 0, 0)),
-                                         'position': kf((0, 0, 0, 0), (1.0, 0, 4, -10))}}, loop='once')
+    m.anim('hurt', 0.45, {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.14, 12, -8, 0), (0.45, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.14, 0, -1.0, 2.5), (0.45, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.14, 14, 10, 0), (0.45, 0, 0, 0))},
+    }, loop='once')
+    m.anim('spawn', 1.40, {
+        'body': {'position': kf((0, 0, -28, 0), (0.75, 0, 2.0, 0), (1.10, 0, -1.5, 0), (1.40, 0, 0, 0)),
+                 'rotation': kf((0, -20, 0, 0), (0.80, 14, 0, 0), (1.40, 0, 0, 0))},
+        'arm_l': {'rotation': kf((0, 45, 0, 10), (0.80, 95, 0, 26), (1.40, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 45, 0, -10), (0.80, 95, 0, -26), (1.40, 0, 0, 0))},
+    }, loop='once')
+    # Golpe (1.25s / 25t, impacto t15 / 0.75s): slam pesado con ambos punos de lava al suelo
+    m.anim('golpe', 1.25, {
+        'arm_l': {'rotation': kf((0, 0, 0, 0), (0.45, 166, 0, 10), (0.60, 176, 0, 12), (0.75, 38, 0, -8), (0.95, 32, 0, -6), (1.25, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 0, 0, 0), (0.45, 166, 0, -10), (0.60, 176, 0, -12), (0.75, 38, 0, 8), (0.95, 32, 0, 6), (1.25, 0, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.45, 14, 0, 0), (0.75, -28, 0, 0), (0.95, -22, 0, 0), (1.25, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.45, 0, 2.0, 1.0), (0.75, 0, -4.5, -2.5), (0.95, 0, -3.5, -2.0), (1.25, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.45, 14, 0, 0), (0.75, -18, 0, 0), (1.25, 0, 0, 0))},
+    }, loop='once')
+    m.anim('death', 1.00, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.00, -88, 0, 0)),
+                                          'position': kf((0, 0, 0, 0), (1.00, 0, 4, -10))}}, loop='once')
     return m
 
 
@@ -1098,8 +1281,8 @@ def leviatan_astral():
         cmirror(m, 'head', (6.8 + w * 0.65, dy - 1.2, dz - 1.0), (6.8 + w * 1.25, dy + 1.4, dz + 6.5), fin_hi,
                 rotation=(0, -36, rz), origin=(7.2, dy, dz))
 
-    # Mandibula inferior articulada con aliento cian, barba y colmillos
-    m.bone('jaw', (0, 26.0, -27.5), 'head', rotation=(18, 0, 0))
+    # Mandibula inferior articulada con aliento cian, barba y colmillos (X negativo abre hacia abajo)
+    m.bone('jaw', (0, 26.0, -27.5), 'head', rotation=(-12, 0, 0))
     rbox(m, 'jaw', (-4.6, 21.8, -42.5), (4.6, 26.2, -26.5), cosmic_s, r=0.8)
     cbox(m, 'jaw', (-3.4, 25.4, -41.0), (3.4, 27.2, -28.0), maw_c)
     cbox(m, 'jaw', (-2.4, 19.6, -40.5), (2.4, 22.4, -33.0), fin_hi, rotation=(22, 0, 0), origin=(0, 22.0, -37.0))  # barbilla luminosa
@@ -1122,19 +1305,70 @@ def leviatan_astral():
                 rotation=(0, -30 - idx * 6, rz + 4), origin=(7.2, 22.0, z_off + 2.0))
 
     idle_ch = {
-        'body': {'position': (0, wave(1.8, 0.4), 0), 'rotation': (wave(4, 0.4), 0, 0)},
-        'head': {'rotation': (wave(4, 0.4, 30), wave(6, 0.3), 0)},
-        'jaw': {'rotation': ('18+' + wave(6, 0.7), 0, 0)},
+        'body': {'position': (0, wave(2.0, 0.4), 0), 'rotation': (wave(4.5, 0.4), wave(4, 0.25), 0)},
+        'head': {'rotation': (wave(4, 0.4, 30), wave(7, 0.3), 0)},
+        'jaw': {'rotation': (wave(6, 0.7), 0, 0)},
     }
     swim_ch = {
-        'body': {'position': (0, wave(2.4, 0.85), 0), 'rotation': (wave(6, 0.85), wave(10, 0.85), 0)},
-        'head': {'rotation': (wave(-5, 0.85), wave(-10, 0.85), 0)},
+        'body': {'position': (0, wave(2.6, 0.85), 0), 'rotation': (wave(6, 0.85), wave(11, 0.85), wave(4, 0.85))},
+        'head': {'rotation': (wave(-5, 0.85), wave(-11, 0.85), 0)},
+        'jaw': {'rotation': (wave(5, 1.7), 0, 0)},
     }
+    # Attack (0.95s / 19t, impacto t10 / 0.50s): repliega en S y lanza mordida rapida
+    atk_ch = {
+        'body': {'position': kf((0, 0, 0, 0), (0.30, 0, 3.5, 5.5), (0.50, 0, -2.0, -10.5), (0.68, 0, -1.0, -5.0), (0.95, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.30, 14, 10, 0), (0.50, -14, -10, 0), (0.95, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.30, 20, -8, 0), (0.50, -14, 8, 0), (0.95, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.30, -38, 0, 0), (0.50, 12, 0, 0), (0.95, 0, 0, 0))},
+    }
+    # Hurt (0.45s / 9t): sacudida brusca de cabeza propagada por el lomo
+    hurt_ch = {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.14, 12, -16, 10), (0.45, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.14, 0, 2.0, 4.0), (0.45, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.14, 18, 22, -12), (0.45, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.14, -26, 0, 0), (0.45, 0, 0, 0))},
+    }
+    # Spawn (1.80s / 36t): emerge del abismo arqueado y ruge desplegando la cola
+    spawn_ch = {
+        'body': {'position': kf((0, 0, -40, 10), (0.75, 0, 11.0, -2), (1.20, 0, 6.0, 0), (1.80, 0, 0, 0)),
+                 'rotation': kf((0, 38, 0, 0), (0.75, 22, 0, 0), (1.20, -10, 0, 0), (1.80, 0, 0, 0))},
+        'head': {'rotation': kf((0, 24, 0, 0), (0.85, 36, 0, 0), (1.25, 24, 0, 0), (1.80, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, -10, 0, 0), (0.85, -48, 0, 0), (1.30, -42, 0, 0), (1.80, 0, 0, 0))},
+    }
+    # Rugido astral (1.50s / 30t, impacto t12 / 0.60s): alza cuello cosmico y ruge a 58°
     rugido_ch = {
-        'body': {'rotation': kf((0, 0, 0, 0), (0.35, -18, 0, 0), (1.05, -20, 0, 0), (1.5, 0, 0, 0)),
-                 'position': kf((0, 0, 0, 0), (0.35, 0, 6, 0), (1.05, 0, 6, 0), (1.5, 0, 0, 0))},
-        'head': {'rotation': kf((0, 0, 0, 0), (0.35, -36, 0, 0), (1.05, -38, 0, 0), (1.5, 0, 0, 0))},
-        'jaw': {'rotation': kf((0, 18, 0, 0), (0.35, 52, 0, 0), (1.05, 56, 0, 0), (1.5, 18, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.35, 18, 0, 0), (0.60, 24, 0, 0), (1.10, 20, 0, 0), (1.50, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.35, 0, 7.0, 2.0), (0.60, 0, 9.5, 2.0), (1.10, 0, 8.0, 2.0), (1.50, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.35, 32, 0, 0), (0.60, 42, 3, 0), (0.85, 40, -3, 0), (1.10, 36, 0, 0), (1.50, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.35, -36, 0, 0), (0.60, -46, 0, 0), (1.10, -44, 0, 0), (1.50, 0, 0, 0))},
+    }
+    # Mordida (1.10s / 22t, impacto t11 / 0.55s): mordida abisal gigante con embestida y sacudida
+    mordida_ch = {
+        'body': {'position': kf((0, 0, 0, 0), (0.36, 0, 5.5, 9.0), (0.55, 0, -3.0, -15.0), (0.76, 0, -1.5, -10.0), (1.10, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.36, 22, 0, 0), (0.55, -18, -14, -8), (0.72, -12, 16, 8), (1.10, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.36, 28, 0, 0), (0.55, -16, -12, 0), (0.72, -12, 14, 0), (1.10, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.36, -50, 0, 0), (0.55, 14, 0, 0), (0.80, 12, 0, 0), (1.10, 0, 0, 0))},
+    }
+    # Coletazo (1.20s / 24t, impacto t13 / 0.65s): enrolla los 5 segmentos y azota 180° en barrido
+    coletazo_ch = {
+        'body': {'rotation': kf((0, 0, 0, 0), (0.42, 0, 52, 12), (0.65, 0, -110, -16), (0.90, 0, -75, -8), (1.20, 0, 0, 0)),
+                 'position': kf((0, 0, 0, 0), (0.42, 4, 2.0, 2.0), (0.65, -6, 0, -4.0), (1.20, 0, 0, 0))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.42, 8, -32, 0), (0.65, -6, 48, 0), (1.20, 0, 0, 0))},
+    }
+    # Torbellino (1.50s / 30t, impacto t14 / 0.70s): espiral cosmica girando 720° en remolino
+    torbellino_ch = {
+        'death_root': {'rotation': kf((0, 0, 0, 0), (0.30, 0, -35, 0), (0.70, 0, 360, 0), (1.15, 0, 720, 0), (1.50, 0, 720, 0)),
+                       'position': kf((0, 0, 0, 0), (0.30, 0, -4, 0), (0.70, 0, 14, 0), (1.15, 0, 8, 0), (1.50, 0, 0, 0))},
+        'body': {'rotation': kf((0, 0, 0, 0), (0.40, 14, 0, 20), (0.70, 18, 0, 28), (1.15, 10, 0, 16), (1.50, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.40, -34, 0, 0), (1.15, -34, 0, 0), (1.50, 0, 0, 0))},
+    }
+    # Enrage (1.65s / 33t, impacto t16 / 0.80s): fase 2 furia abisal en espiral draconica
+    enrage_ch = {
+        'body': {'position': kf((0, 0, 0, 0), (0.40, 0, -8.0, 4.0), (0.80, 0, 16.0, -2.0), (1.25, 0, 14.0, -2.0), (1.65, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.40, -18, 0, 0), (0.80, 30, 0, 0), (1.25, 26, 0, 0), (1.65, 0, 0, 0)),
+                 'scale': kf((0, 1, 1, 1), (0.80, 1.12, 1.12, 1.12), (1.25, 1.08, 1.08, 1.08), (1.65, 1, 1, 1))},
+        'head': {'rotation': kf((0, 0, 0, 0), (0.40, -24, 0, 0), (0.80, 46, 0, 0), (1.25, 42, 0, 0), (1.65, 0, 0, 0))},
+        'jaw': {'rotation': kf((0, 0, 0, 0), (0.40, -14, 0, 0), (0.80, -52, 0, 0), (1.25, -48, 0, 0), (1.65, 0, 0, 0))},
     }
     seg_defs = [
         ('seg1', 2, 18, 20, 6.8, 12.8, 10.5, 22),
@@ -1166,21 +1400,32 @@ def leviatan_astral():
             cbox(m, bn, (-0.9, y0 - 3.0, z1 - 2.0), (0.9, y0 + hh + 8.0, z1 + 10.0), fin_lo, rotation=(-14, 0, 0), origin=(0, y0 + 2, z1))
             cbox(m, bn, (-0.6, y0 + 2.0, z1 + 4.0), (0.6, y0 + hh + 12.0, z1 + 16.5), fin_hi, rotation=(-22, 0, 0), origin=(0, y0 + 4, z1 + 5))
             cbox(m, bn, (-0.6, y0 - 7.0, z1 + 3.0), (0.6, y0 + 3.0, z1 + 14.0), fin_hi, rotation=(20, 0, 0), origin=(0, y0 + 1, z1 + 4))
-        idle_ch[bn] = {'rotation': (0, f"{yaw_rest}+" + wave(8 + idx * 2, 0.45, idx * 55), 0)}
-        swim_ch[bn] = {'rotation': (0, f"{yaw_rest * 0.4:.1f}+" + wave(18 + idx * 3, 0.9, idx * 60), 0)}
-        rugido_ch[bn] = {'rotation': kf((0, 0, yaw_rest, 0), (0.5, 12, yaw_rest * 1.4, 0), (1.5, 0, yaw_rest, 0))}
+        sgn = 1 if idx % 2 == 0 else -1
+        idle_ch[bn] = {'rotation': (0, wave(9 + idx * 2, 0.45, idx * 55), 0)}
+        swim_ch[bn] = {'rotation': (0, wave(19 + idx * 3, 0.9, idx * 60), 0)}
+        atk_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.30, 0, 20 * sgn, 0), (0.50, 0, -14 * sgn, 0), (0.95, 0, 0, 0))}
+        hurt_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.16, 0, 22 * sgn, 0), (0.45, 0, 0, 0))}
+        spawn_ch[bn] = {'rotation': kf((0, 14, 20 * sgn, 0), (0.85, -10, -18 * sgn, 0), (1.80, 0, 0, 0))}
+        rugido_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.60, 14, 14 * sgn, 0), (1.10, 12, -12 * sgn, 0), (1.50, 0, 0, 0))}
+        mordida_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.36, 12, 26 * sgn, 0), (0.55, -10, -18 * sgn, 0), (1.10, 0, 0, 0))}
+        coletazo_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.42, 0, 34 + idx * 7, 0), (0.65, 0, -42 - idx * 8, 0), (0.95, 0, -20, 0), (1.20, 0, 0, 0))}
+        torbellino_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.40, 8, 42 + idx * 6, 0), (1.15, 8, 42 + idx * 6, 0), (1.50, 0, 0, 0))}
+        enrage_ch[bn] = {'rotation': kf((0, 0, 0, 0), (0.40, 16, 22 * sgn, 0), (0.80, -18, -32 * sgn, 0), (1.10, -14, 30 * sgn, 0), (1.65, 0, 0, 0))}
         parent = bn
 
     m.anim('idle', 2.6, idle_ch)
     _add_swim_and_walk(m, 1.15, swim_ch)
-    m.anim('attack', 0.95, {
-        'body': {'position': kf((0, 0, 0, 0), (0.3, 0, 3, 5), (0.52, 0, -2, -9), (0.95, 0, 0, 0))},
-        'head': {'rotation': kf((0, 0, 0, 0), (0.3, -20, 0, 0), (0.52, 16, 0, 0), (0.95, 0, 0, 0))},
-        'jaw': {'rotation': kf((0, 18, 0, 0), (0.3, 48, 0, 0), (0.52, 4, 0, 0), (0.95, 18, 0, 0))},
-    }, loop='once')
-    m.anim('rugido_astral', 1.5, rugido_ch, loop='once')
-    m.anim('death', 1.2, {'death_root': {'rotation': kf((0, 0, 0, 0), (1.2, 0, 0, 170)),
-                                         'position': kf((0, 0, 0, 0), (1.2, 0, 18, 0))}}, loop='once')
+    m.anim('attack', 0.95, atk_ch, loop='once')
+    m.anim('hurt', 0.45, hurt_ch, loop='once')
+    m.anim('spawn', 1.80, spawn_ch, loop='once')
+    m.anim('rugido_astral', 1.50, rugido_ch, loop='once')
+    m.anim('mordida', 1.10, mordida_ch, loop='once')
+    m.anim('coletazo', 1.20, coletazo_ch, loop='once')
+    m.anim('torbellino', 1.50, torbellino_ch, loop='once')
+    m.anim('enrage', 1.65, enrage_ch, loop='once')
+    m.anim('death', 1.30, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.45, 18, 0, 45), (1.30, 0, 0, 170)),
+                                          'position': kf((0, 0, 0, 0), (0.45, 0, 8, 0), (1.30, 0, 18, 0))},
+                           'jaw': {'rotation': kf((0, 0, 0, 0), (1.30, -34, 0, 0))}}, loop='once')
     return m
 
 
@@ -1262,29 +1507,51 @@ def tentaculo_errante():
     cbox(m, 'tip', (-0.9, 41.8, -4.0), (0.9, 44.2, -1.2), sucker, rotation=(28, 0, 0), origin=(0, 42.8, -1.6))
 
     idle_ch = {
-        'seg1': {'rotation': ('-28+' + wave(6, 0.45), wave(8, 0.35), '-8+' + wave(6, 0.45, 45))},
-        'seg2': {'rotation': ('38+' + wave(8, 0.45, 55), wave(10, 0.35, 55), '12+' + wave(8, 0.45, 100))},
-        'seg3': {'rotation': ('44+' + wave(10, 0.45, 110), 0, '-10+' + wave(10, 0.45, 155))},
-        'tip': {'rotation': ('52+' + wave(14, 0.55, 165), 0, '8+' + wave(12, 0.55, 210))},
+        'seg1': {'rotation': (wave(6, 0.45), wave(8, 0.35), wave(6, 0.45, 45))},
+        'seg2': {'rotation': (wave(8, 0.45, 55), wave(10, 0.35, 55), wave(8, 0.45, 100))},
+        'seg3': {'rotation': (wave(10, 0.45, 110), 0, wave(10, 0.45, 155))},
+        'tip': {'rotation': (wave(14, 0.55, 165), 0, wave(12, 0.55, 210))},
     }
     swim_ch = {
         'body': {'position': (0, wave(1.4, 0.9), 0), 'rotation': (0, wave(10, 0.9), 0)},
-        'seg1': {'rotation': ('-28+' + wave(14, 1.0), wave(14, 1.0), '-8+' + wave(12, 1.0, 45))},
-        'seg2': {'rotation': ('38+' + wave(18, 1.0, 60), wave(16, 1.0, 60), '12+' + wave(14, 1.0, 105))},
-        'seg3': {'rotation': ('44+' + wave(22, 1.0, 120), 0, '-10+' + wave(16, 1.0, 165))},
-        'tip': {'rotation': ('52+' + wave(26, 1.0, 180), 0, '8+' + wave(20, 1.0, 225))},
+        'seg1': {'rotation': (wave(14, 1.0), wave(14, 1.0), wave(12, 1.0, 45))},
+        'seg2': {'rotation': (wave(18, 1.0, 60), wave(16, 1.0, 60), wave(14, 1.0, 105))},
+        'seg3': {'rotation': (wave(22, 1.0, 120), 0, wave(16, 1.0, 165))},
+        'tip': {'rotation': (wave(26, 1.0, 180), 0, wave(20, 1.0, 225))},
     }
     atk_ch = {
-        'seg1': {'rotation': kf((0, -28, 0, -8), (0.28, -50, 0, -8), (0.48, 22, 0, 0), (0.85, -28, 0, -8))},
-        'seg2': {'rotation': kf((0, 38, 0, 12), (0.28, -14, 0, 12), (0.48, 62, 0, 0), (0.85, 38, 0, 12))},
-        'seg3': {'rotation': kf((0, 44, 0, -10), (0.28, -6, 0, -10), (0.48, 56, 0, 0), (0.85, 44, 0, -10))},
-        'tip': {'rotation': kf((0, 52, 0, 8), (0.28, 0, 0, 8), (0.48, 66, 0, 0), (0.85, 52, 0, 8))},
+        'seg1': {'rotation': kf((0, 0, 0, 0), (0.30, 26, 0, 0), (0.50, -34, 0, 0), (0.85, 0, 0, 0))},
+        'seg2': {'rotation': kf((0, 0, 0, 0), (0.30, 30, 0, 0), (0.50, -28, 0, 0), (0.85, 0, 0, 0))},
+        'seg3': {'rotation': kf((0, 0, 0, 0), (0.30, 34, 0, 0), (0.50, -26, 0, 0), (0.85, 0, 0, 0))},
+        'tip': {'rotation': kf((0, 0, 0, 0), (0.30, 32, 0, 0), (0.50, -30, 0, 0), (0.85, 0, 0, 0))},
+    }
+    hurt_ch = {
+        'seg1': {'rotation': kf((0, 0, 0, 0), (0.14, 24, -14, 10), (0.40, 0, 0, 0))},
+        'seg2': {'rotation': kf((0, 0, 0, 0), (0.14, 22, 16, -12), (0.40, 0, 0, 0))},
+        'tip': {'rotation': kf((0, 0, 0, 0), (0.14, 28, 0, 18), (0.40, 0, 0, 0))},
+    }
+    spawn_ch = {
+        'body': {'position': kf((0, 0, -26, 0), (0.70, 0, 2.0, 0), (1.30, 0, 0, 0))},
+        'seg1': {'rotation': kf((0, 35, 0, 0), (0.80, -14, 0, 0), (1.30, 0, 0, 0))},
+        'seg2': {'rotation': kf((0, -35, 0, 0), (0.80, 12, 0, 0), (1.30, 0, 0, 0))},
+        'seg3': {'rotation': kf((0, -35, 0, 0), (0.80, 14, 0, 0), (1.30, 0, 0, 0))},
+        'tip': {'rotation': kf((0, -40, 0, 0), (0.85, 16, 0, 0), (1.30, 0, 0, 0))},
+    }
+    # Latigo (1.15s / 23t, impacto t11 / 0.55s): enrolla todo el tallo atras y descarga latigazo secuencial
+    latigo_ch = {
+        'seg1': {'rotation': kf((0, 0, 0, 0), (0.36, 46, 0, 12), (0.55, -52, 0, -8), (0.76, -34, 0, -4), (1.15, 0, 0, 0))},
+        'seg2': {'rotation': kf((0, 0, 0, 0), (0.38, 42, 0, -14), (0.55, -42, 0, 10), (0.78, -26, 0, 4), (1.15, 0, 0, 0))},
+        'seg3': {'rotation': kf((0, 0, 0, 0), (0.40, 44, 0, 14), (0.55, -38, 0, -10), (0.80, -20, 0, 0), (1.15, 0, 0, 0))},
+        'tip': {'rotation': kf((0, 0, 0, 0), (0.42, 48, 0, -16), (0.55, -46, 0, 12), (0.82, -22, 0, 0), (1.15, 0, 0, 0))},
     }
     m.anim('idle', 2.2, idle_ch)
     _add_swim_and_walk(m, 1.0, swim_ch)
     m.anim('attack', 0.85, atk_ch, loop='once')
-    m.anim('death', 0.9, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.9, 86, 0, 0)),
-                                         'position': kf((0, 0, 0, 0), (0.9, 0, -4, 0))}}, loop='once')
+    m.anim('hurt', 0.40, hurt_ch, loop='once')
+    m.anim('spawn', 1.30, spawn_ch, loop='once')
+    m.anim('latigo', 1.15, latigo_ch, loop='once')
+    m.anim('death', 0.90, {'death_root': {'rotation': kf((0, 0, 0, 0), (0.90, -86, 0, 0)),
+                                          'position': kf((0, 0, 0, 0), (0.90, 0, -4, 0))}}, loop='once')
     return m
 
 
@@ -1300,17 +1567,17 @@ def export_all(out_models=ROOT / 'build' / 'models'):
     out_models.mkdir(parents=True, exist_ok=True)
     meta = []
     notes = {
-        'astral_calamar_abisal': 'Criatura marina normal (Survival/Oceano). Anims: idle, walk, swim, attack, death.',
-        'astral_anguila_electrica': 'Criatura marina normal (Survival/Oceano). Nado sinuoso 5 segmentos.',
-        'astral_cangrejo_acorazado': 'Criatura marina normal (Survival/Oceano). Pinzas y 6 patas acorazadas.',
-        'astral_serpiente_marina': 'Criatura marina normal (Oceano Astral). Cuello alzado y cuerpo en S.',
-        'astral_medusa_tormenta': 'Criatura marina normal (lluvia/Oceano). Campana organica translucida y 8 rayos.',
-        'astral_ahogado_ancestral': 'Criatura marina normal (Oceano, 3ra vuelta). Corona de coral ramificada, piel degradada, ropa rasgada, percebes/conchas, algas y tridente detallado.',
-        'astral_tiburon_astral': 'Criatura marina rara (Oceano). Constelaciones brillantes en el cuerpo.',
-        'astral_salamandra_magma': 'Criatura de lava (Nether, cana de lava). Cresta flameante y branquias.',
-        'astral_golem_magma_marino': 'Criatura marina rara (Oceano/Nether). Prismarina, corales, algas y nucleo de magma.',
-        'astral_leviatan_astral': 'LEGENDARIA (1/3000 Oceano). Largo en S ~7b, hitbox compacta ~2.4x2.6x4.5b para no trabarse; especial: rugido_astral.',
-        'astral_tentaculo_errante': 'Criatura marina normal (E5 Pesca, nueva). Tallo abisal sinuoso en S con ojo bioluminiscente, ventosas cian y punta senuelo.',
+        'astral_calamar_abisal': 'Criatura marina normal (Survival/Oceano); especial: tinta (t11).',
+        'astral_anguila_electrica': 'Criatura marina normal (Survival/Oceano); especial: descarga (t12).',
+        'astral_cangrejo_acorazado': 'Criatura marina normal (Survival/Oceano); especial: pinza (t11).',
+        'astral_serpiente_marina': 'Criatura marina normal (Oceano Astral); especial: enroscar (t14).',
+        'astral_medusa_tormenta': 'Criatura marina normal (lluvia/Oceano); especial: pulso (t12).',
+        'astral_ahogado_ancestral': 'Criatura marina normal (Oceano); especial: tridente (t11).',
+        'astral_tiburon_astral': 'Criatura marina rara (Oceano); especial: mordida (t10).',
+        'astral_salamandra_magma': 'Criatura de lava (Nether, cana de lava); especial: fuego (t12).',
+        'astral_golem_magma_marino': 'Criatura marina rara (Oceano/Nether); especial: golpe (t15).',
+        'astral_leviatan_astral': 'LEGENDARIA (1/3000 Oceano); especiales: rugido_astral (t12), mordida (t11), coletazo (t13), torbellino (t14), enrage (t16).',
+        'astral_tentaculo_errante': 'Criatura marina normal (E5 Pesca); especial: latigo (t11).',
     }
     for fn in MARINE_CREATURES:
         m = fn()

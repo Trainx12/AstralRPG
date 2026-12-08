@@ -28,6 +28,8 @@ import arte_sistemas_marinos as m_sea  # noqa: E402
 import arte_sistemas_menus as m_menu  # noqa: E402
 import arte_sistemas_ruinas as m_ruin  # noqa: E402
 import arte_sistemas_mazmorras as m_dung  # noqa: E402
+import arte_sistemas_acertijos as m_acer  # noqa: E402
+import arte_sistemas_animaciones as m_anim  # noqa: E402
 
 MANIFEST_PATH = HERE / 'pack-source' / 'arte_sistemas' / 'manifiesto.json'
 
@@ -45,36 +47,71 @@ def assets():
     return m_menu.assets()
 
 
-def generate(include_mazmorras=True):
+LORE_NAV_META = [
+    dict(id='lore_atlas', nombre='Atlas de Ruinas', item_model='astral:items_expansion/menu/lore_atlas',
+         icono_menu='assets/astral/textures/item/items_expansion/menu/lore_atlas.png',
+         uso='Botón Atlas de las 6 Ruinas Astrales en /lore (reemplaza placeholder libro_cronista).'),
+    dict(id='lore_anterior', nombre='Hoja anterior', item_model='astral:items_expansion/menu/lore_anterior',
+         icono_menu='assets/astral/textures/item/items_expansion/menu/lore_anterior.png',
+         uso='Botón navegar a la hoja anterior del Libro del Cronista (slot 45/46).'),
+    dict(id='lore_siguiente', nombre='Hoja siguiente', item_model='astral:items_expansion/menu/lore_siguiente',
+         icono_menu='assets/astral/textures/item/items_expansion/menu/lore_siguiente.png',
+         uso='Botón navegar a la hoja siguiente del Libro del Cronista (slot 49/53).'),
+    dict(id='lore_hito', nombre='Hito de recompensa', item_model='astral:items_expansion/menu/lore_hito',
+         icono_menu='assets/astral/textures/item/items_expansion/menu/lore_hito.png',
+         uso='Indicador de hitos 10/20/30/40 páginas descubiertas (slots 41..43).'),
+    dict(id='lore_cerrar', nombre='Cerrar libro', item_model='astral:items_expansion/menu/lore_cerrar',
+         icono_menu='assets/astral/textures/item/items_expansion/menu/lore_cerrar.png',
+         uso='Botón cerrar ventana del Libro del Cronista (slot 53).'),
+]
+
+
+def generate(include_mazmorras=True, only_anims_and_props=False):
+    existing = json.loads(MANIFEST_PATH.read_text(encoding='utf-8')) if MANIFEST_PATH.exists() else {}
+
     jefes_npcs = m_boss.export_all()
     jefes = [x for x in jefes_npcs if x['tipo'] == 'jefe_caza']
     npcs = [x for x in jefes_npcs if x['tipo'] == 'npc_lobby']
     lore_mobs = [x for x in jefes_npcs if x['tipo'] == 'jefe_memoria']
     marinos = m_sea.export_all()
-    menus = m_menu.export_all()
-    ruinas = m_ruin.export_all()
+    acertijos = m_acer.export_all()
 
-    m_boss.build_previews()
-    m_sea.build_previews()
-    m_menu.build_previews()
-    m_ruin.build_previews()
-
-    if include_mazmorras and (ROOT / '.local/mapas/server/mina/region').is_dir():
-        mazmorras = m_dung.process_all(render=True)
+    if only_anims_and_props and existing:
+        menus = existing.get('menus', [])
+        ruinas = existing.get('ruinas', [])
+        mazmorras = existing.get('mazmorras', {'mazmorras_reales': [], 'prefabs': [], 'mazmorras_sin_mapa_local': m_dung.MAPLESS_DUNGEONS})
     else:
-        mazmorras = {'mazmorras_reales': [], 'prefabs': [], 'mazmorras_sin_mapa_local': m_dung.MAPLESS_DUNGEONS}
+        menus = m_menu.export_all()
+        ruinas = m_ruin.export_all()
+        m_boss.build_previews()
+        m_sea.build_previews()
+        m_menu.build_previews()
+        m_ruin.build_previews()
+        if include_mazmorras and (ROOT / '.local/mapas/server/mina/region').is_dir():
+            mazmorras = m_dung.process_all(render=True)
+        else:
+            mazmorras = {'mazmorras_reales': [], 'prefabs': [], 'mazmorras_sin_mapa_local': m_dung.MAPLESS_DUNGEONS}
+
+    m_anim.build_anim_preview()
+    m_acer.build_preview()
+
+    all_mobs_meta = jefes + lore_mobs + npcs + marinos
+    m_anim.write_anim_doc(all_mobs_meta, acertijos, LORE_NAV_META)
 
     manifest = {
-        'version': 1,
+        'version': 2,
         'descripcion': (
-            'Arte y construcciones de la Expansion 12/2026 (E4 Cazas, E5 Pesca, E8 Mazmorras, '
-            'E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.'
+            'Arte, animaciones completas (duracion en ticks + tick de impacto) y construcciones de la Expansion 12/2026 '
+            '(E4 Cazas, E5 Pesca, E8 Mazmorras, E9 Clanes, E10 Lore y Ruinas, E13 Armaduras especiales). '
+            'Generado por datapack-src/arte_sistemas.py. Solo arte/construccion, sin logica.'
         ),
         'resumen': {
             'jefes_caza': len(jefes),
             'jefes_memoria': len(lore_mobs),
             'criaturas_marinas': len(marinos),
             'npcs_lobby': len(npcs),
+            'acertijos_display': len(acertijos),
+            'iconos_lore_nav': len(LORE_NAV_META),
             'menus_ilustrados': len(menus),
             'ruinas_astrales': len(ruinas),
             'mazmorras_con_secretos_reales': len(mazmorras['mazmorras_reales']),
@@ -87,10 +124,15 @@ def generate(include_mazmorras=True):
         'jefes_memoria': lore_mobs,
         'criaturas_marinas': marinos,
         'npcs': npcs,
+        'acertijos_display': acertijos,
+        'iconos_lore_nav': LORE_NAV_META,
         'menus': menus,
         'ruinas': ruinas,
         'mazmorras': mazmorras,
+        'documentacion_animaciones': 'build/deploy/animaciones-expansion.md',
         'previews': [
+            'build/previews/arte-animaciones.png',
+            'build/previews/arte-acertijos.png',
             'build/previews/arte-jefes-caza.png',
             'build/previews/arte-criaturas-marinas.png',
             'build/previews/arte-maestra.png',
@@ -109,6 +151,7 @@ def generate(include_mazmorras=True):
 
 if __name__ == '__main__':
     inc = '--no-mazmorras' not in sys.argv
-    mf = generate(include_mazmorras=inc)
+    only_ap = '--solo-animaciones' in sys.argv
+    mf = generate(include_mazmorras=inc, only_anims_and_props=only_ap)
     print('Manifiesto generado:', MANIFEST_PATH.relative_to(ROOT))
     print('Resumen:', json.dumps(mf['resumen'], ensure_ascii=False))

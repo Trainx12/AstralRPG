@@ -115,6 +115,12 @@ MENU_ICONS = [
     ('menu_clanes_extra.png', 0, 1, 'clan_anterior', 'Página anterior', 'E9', 'clanes'),
     ('menu_clanes_extra.png', 1, 1, 'clan_siguiente', 'Página siguiente', 'E9', 'clanes'),
     ('menu_clanes_extra.png', 2, 1, 'clan_cerrar', 'Cerrar menú', 'E9', 'clanes'),
+    # Libro del Cronista - navegacion (5)
+    ('menu_lore_nav.png', 0, 0, 'lore_atlas', 'Atlas de Ruinas', 'E10', 'lore'),
+    ('menu_lore_nav.png', 1, 0, 'lore_anterior', 'Hoja anterior', 'E10', 'lore'),
+    ('menu_lore_nav.png', 2, 0, 'lore_siguiente', 'Hoja siguiente', 'E10', 'lore'),
+    ('menu_lore_nav.png', 0, 1, 'lore_hito', 'Hito de recompensa', 'E10', 'lore'),
+    ('menu_lore_nav.png', 1, 1, 'lore_cerrar', 'Cerrar libro', 'E10', 'lore'),
 ]
 
 QUALITY_OVERLAYS = [
@@ -393,11 +399,193 @@ def _draw_clan_extra_icons():
     return atlas
 
 
+def _draw_lore_nav_icons():
+    """Genera los 5 iconos pixel-art de navegacion del Libro del Cronista E10 (32x32 -> 128x128)."""
+    OUT = (22, 14, 24, 255)
+    # Paleta pergamino antiguo + bronce/oro + acentos astrales cian/violeta (fiel a libro_cronista)
+    G_HI = (255, 248, 190, 255)
+    G_LT = (248, 206, 74, 255)
+    G_MD = (204, 138, 32, 255)
+    G_DK = (122, 72, 16, 255)
+    P_HI = (252, 239, 204, 255)
+    P_LT = (234, 210, 160, 255)
+    P_MD = (196, 164, 112, 255)
+    P_DK = (138, 106, 66, 255)
+    W_LT = (146, 94, 52, 255)
+    W_MD = (104, 62, 32, 255)
+    W_DK = (64, 36, 18, 255)
+    C_HI = (230, 255, 255, 255)
+    C_LT = (94, 240, 255, 255)
+    C_MD = (26, 168, 214, 255)
+    C_DK = (14, 92, 138, 255)
+    V_LT = (192, 110, 255, 255)
+    V_MD = (126, 52, 204, 255)
+    V_DK = (64, 24, 118, 255)
+    R_HI = (255, 138, 138, 255)
+    R_LT = (232, 56, 68, 255)
+    R_MD = (176, 26, 40, 255)
+    R_DK = (102, 12, 24, 255)
+    INK = (86, 62, 42, 255)
+
+    def _px(im, x, y, c):
+        if 0 <= x < im.width and 0 <= y < im.height:
+            im.putpixel((x, y), c)
+
+    def _rect(im, x0, y0, x1, y1, c):
+        for y in range(y0, y1 + 1):
+            for x in range(x0, x1 + 1):
+                _px(im, x, y, c)
+
+    # 1) lore_atlas: Mapa astral antiguo desplegado con 6 marcadores de ruinas y rosa de los vientos dorada
+    im_atl = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Rodillos laterales de madera y remates dorados
+    for rx in (3, 26):
+        _rect(im_atl, rx, 5, rx + 2, 26, W_MD)
+        _rect(im_atl, rx, 5, rx, 26, W_LT)
+        _rect(im_atl, rx + 2, 5, rx + 2, 26, W_DK)
+        _rect(im_atl, rx, 3, rx + 2, 5, G_LT)
+        _rect(im_atl, rx, 26, rx + 2, 28, G_MD)
+        _px(im_atl, rx, 3, G_HI)
+    # Mapa central en 3 pliegues con degradado de pergamino
+    _rect(im_atl, 6, 6, 25, 25, P_LT)
+    _rect(im_atl, 6, 6, 25, 7, P_HI)
+    _rect(im_atl, 6, 24, 25, 25, P_DK)
+    _rect(im_atl, 12, 6, 12, 25, P_MD)
+    _rect(im_atl, 19, 6, 19, 25, P_MD)
+    # Trazos de ruta/constelacion en tinta suave
+    for x, y in ((9, 10), (10, 11), (11, 12), (14, 14), (17, 13), (18, 12), (21, 11), (14, 18), (15, 19), (17, 20), (20, 20)):
+        _px(im_atl, x, y, INK)
+    # Rosa de los vientos astral dorada/cian en el centro
+    for k in range(-4, 5):
+        _px(im_atl, 16 + k, 16, G_LT if abs(k) < 4 else G_MD)
+        _px(im_atl, 16, 16 + k, G_LT if abs(k) < 4 else G_MD)
+    for dx, dy in ((-2, -2), (2, -2), (-2, 2), (2, 2), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+        _px(im_atl, 16 + dx, 16 + dy, G_MD if abs(dx) == 2 else G_HI)
+    _px(im_atl, 16, 16, C_HI)
+    # 6 puntos brillantes de las 6 Ruinas Astrales
+    for rx, ry, col in ((8, 9, C_LT), (22, 9, V_LT), (8, 21, C_LT), (22, 21, R_LT), (15, 8, G_HI), (16, 22, C_LT)):
+        _rect(im_atl, rx, ry, rx + 1, ry + 1, col)
+        _px(im_atl, rx, ry, C_HI if col != R_LT else G_HI)
+    im_atl = _outline_sprite(im_atl, OUT)
+
+    # 2 & 3) lore_anterior / lore_siguiente: Flecha/puntero de pergamino y oro antiguo con gema cian
+    def _make_lore_arrow(flip=False):
+        im = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+        for y in range(6, 26):
+            dy = abs(y - 15.5)
+            for x in range(4, 28):
+                in_head = (x <= 17) and (dy <= (x - 4) * 0.82)
+                in_tail = (16 <= x <= 26) and (dy <= 4.6)
+                if not (in_head or in_tail):
+                    continue
+                inner_h = (x <= 16) and (dy <= (x - 6.4) * 0.78)
+                inner_t = (15 <= x <= 24) and (dy <= 2.6)
+                if inner_h or inner_t:
+                    c = P_HI if y < 14 else (P_LT if y < 17 else (P_MD if y < 20 else P_DK))
+                else:
+                    c = G_HI if y < 12 else (G_LT if y < 17 else (G_MD if y < 22 else G_DK))
+                _px(im, x, y, c)
+        # Pluma/muesca decorativa en la cola + gema cian del Cronista en el centro
+        _rect(im, 14, 14, 17, 17, C_DK)
+        _rect(im, 15, 14, 16, 17, C_LT)
+        _px(im, 15, 15, C_HI)
+        _rect(im, 25, 13, 27, 18, G_MD)
+        _rect(im, 26, 14, 27, 17, G_HI)
+        im = _outline_sprite(im, OUT)
+        return ImageOps.mirror(im) if flip else im
+
+    im_ant = _make_lore_arrow(flip=False)
+    im_sig = _make_lore_arrow(flip=True)
+
+    # 4) lore_hito: Medallon dorado con cinta purpura y estrella astral cian (hitos 10/20/30/40)
+    im_hit = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    # Doble cinta colgante purpura/oro abajo
+    for y in range(18, 29):
+        cut = max(0, y - 24)
+        for x in range(10, 22):
+            if abs(x - 15.5) < cut:
+                continue
+            c = V_LT if x in (11, 20) else (V_MD if y < 25 else V_DK)
+            if x in (10, 21):
+                c = G_MD
+            _px(im_hit, x, y, c)
+    # Disco solar dorado biselado
+    for y in range(4, 23):
+        for x in range(6, 26):
+            d = math.hypot(x - 15.5, y - 13.0)
+            if d > 9.4:
+                continue
+            if d > 7.6:
+                c = G_HI if y < 11 else (G_LT if y < 15 else (G_MD if y < 19 else G_DK))
+            elif d > 6.2:
+                c = V_MD if y > 13 else V_LT
+            else:
+                c = C_DK if d > 4.2 else C_MD
+            _px(im_hit, x, y, c)
+    # Estrella astral de 4 puntas brillante en el centro
+    for k in range(-5, 6):
+        _px(im_hit, 16 + k, 13, G_HI if abs(k) <= 2 else G_LT)
+        _px(im_hit, 16, 13 + k, G_HI if abs(k) <= 2 else G_LT)
+    for dx, dy in ((-2, -2), (2, -2), (-2, 2), (2, 2), (-1, -1), (1, -1), (-1, 1), (1, 1)):
+        _px(im_hit, 16 + dx, 13 + dy, C_LT if abs(dx) == 2 else C_HI)
+    _px(im_hit, 16, 13, (255, 255, 255, 255))
+    im_hit = _outline_sprite(im_hit, OUT)
+
+    # 5) lore_cerrar: Broche circular de bronce/oro del libro con X carmesi en el centro
+    im_cer = Image.new('RGBA', (32, 32), (0, 0, 0, 0))
+    for y in range(4, 28):
+        for x in range(4, 28):
+            d = math.hypot(x - 15.5, y - 15.5)
+            if d > 11.4:
+                continue
+            if d > 9.2:
+                c = G_HI if y < 12 else (G_LT if y < 17 else (G_MD if y < 22 else G_DK))
+            elif d > 8.0:
+                c = W_MD
+            else:
+                c = (44, 22, 34, 255) if y < 16 else (26, 12, 22, 255)
+            _px(im_cer, x, y, c)
+    # Gran X rubi brillante
+    for y in range(9, 23):
+        for x in range(9, 23):
+            d1 = abs(x - y)
+            d2 = abs(x - (31 - y))
+            if min(d1, d2) <= 2:
+                if min(d1, d2) == 0 and y < 16:
+                    c = R_HI
+                elif y < 16:
+                    c = R_LT
+                elif min(d1, d2) <= 1:
+                    c = R_MD
+                else:
+                    c = R_DK
+                _px(im_cer, x, y, c)
+    # 4 remaches dorados cardinales
+    for rx, ry in ((15, 5), (15, 25), (5, 15), (25, 15)):
+        _rect(im_cer, rx, ry, rx + 1, ry + 1, G_HI if ry < 16 else G_MD)
+    im_cer = _outline_sprite(im_cer, OUT)
+
+    atlas = Image.new('RGBA', (CELL * 3, CELL * 2), (0, 0, 0, 0))
+    sprites = [
+        (0, 0, im_atl), (1, 0, im_ant), (2, 0, im_sig),
+        (0, 1, im_hit), (1, 1, im_cer),
+    ]
+    for col, row, sp in sprites:
+        up = sp.resize((CELL, CELL), Image.Resampling.NEAREST)
+        atlas.paste(up, (col * CELL, row * CELL))
+    ATLAS_DIR.mkdir(parents=True, exist_ok=True)
+    atlas.save(ATLAS_DIR / 'menu_lore_nav.png')
+    _ATLAS_CACHE['menu_lore_nav.png'] = atlas
+    return atlas
+
+
 def _load_atlas(name):
     if name not in _ATLAS_CACHE:
         p = ATLAS_DIR / name
         if name == 'menu_clanes_extra.png' and not p.exists():
             return _draw_clan_extra_icons()
+        if name == 'menu_lore_nav.png' and not p.exists():
+            return _draw_lore_nav_icons()
         _ATLAS_CACHE[name] = Image.open(p).convert('RGBA')
     return _ATLAS_CACHE[name]
 
@@ -773,6 +961,26 @@ def assets():
         {'model': {'type': 'minecraft:model', 'model': 'astral:item/items_expansion/atril_cronista_display'}}, indent=1
     ).encode()
 
+    # 2b. 8 Modelos 3D de display para Acertijos (E8 y Ruinas E10) — ids acertijo_*
+    from arte_sistemas_acertijos import build_acertijo_item_models
+    ac_models = build_acertijo_item_models()
+    ac_probs = v.check(ac_models)
+    if ac_probs:
+        raise ValueError('Problemas en acertijos 3D: ' + '; '.join(ac_probs))
+    for am in ac_models:
+        ttex, tframes = v.texture(am)
+        files[f'assets/astral/textures/item/items_expansion/{am.iid}.png'] = _png(ttex)
+        if tframes > 1:
+            files[f'assets/astral/textures/item/items_expansion/{am.iid}.png.mcmeta'] = json.dumps(
+                {'animation': {'frametime': v.FRAMETIME, 'interpolate': True}}, indent=1
+            ).encode()
+        mmj = v.model_json(am)
+        mmj['display']['fixed'] = {'rotation': [0, 0, 0], 'translation': [0, 0, 0], 'scale': [1.0, 1.0, 1.0]}
+        files[f'assets/astral/models/item/items_expansion/{am.iid}.json'] = json.dumps(mmj, indent=1).encode()
+        files[f'assets/astral/items/items_expansion/{am.iid}.json'] = json.dumps(
+            {'model': {'type': 'minecraft:model', 'model': f'astral:item/items_expansion/{am.iid}'}}, indent=1
+        ).encode()
+
     # 3. 38 Iconos de items (textura 32x32 de item + icono 72x72 de menu)
     for atlas_name, col, row, iid, _, _, _ in ITEM_ICONS:
         ic32 = slice_icon(atlas_name, col, row, 32)
@@ -865,7 +1073,7 @@ def write_manifest():
             'textura': f'assets/astral/textures/item/e7_armas/{iid}.png',
             'tanda': tanda,
         })
-    # Atril 3D decorativo
+    # Atril 3D decorativo + 8 displays 3D de acertijos (E8 y E10)
     entries.append({
         'id': 'atril_cronista_display',
         'nombre': 'Atril del Cronista (bloque/display 3D)',
@@ -877,6 +1085,20 @@ def write_manifest():
         'textura': 'assets/astral/textures/item/items_expansion/atril_cronista_display.png',
         'tanda': 'E10',
     })
+    from arte_sistemas_acertijos import build_acertijo_item_models
+    ac_item_models = build_acertijo_item_models()
+    for am in ac_item_models:
+        entries.append({
+            'id': am.iid,
+            'nombre': am.name,
+            'tipo': '3d_acertijo',
+            'categoria': 'acertijos',
+            'origen': 'items_expansion',
+            'item_model': f'astral:items_expansion/{am.iid}',
+            'modelo': f'assets/astral/models/item/items_expansion/{am.iid}.json',
+            'textura': f'assets/astral/textures/item/items_expansion/{am.iid}.png',
+            'tanda': 'E8' if 'memoria' in am.iid else 'E10',
+        })
     # 38 iconos de items
     for _, _, _, iid, name, tanda, cat in ITEM_ICONS:
         entries.append({
@@ -928,6 +1150,7 @@ def write_manifest():
             'objetos_3d_expansion': len(RODS_SPEC),
             'objetos_3d_e7_rehechos': len(e7_meta),
             'decorativos_3d': 1,
+            'acertijos_3d': len(ac_item_models),
             'iconos_items': len(ITEM_ICONS),
             'overlays_calidad': len(QUALITY_OVERLAYS),
             'iconos_menu': len(MENU_ICONS),
@@ -1140,7 +1363,7 @@ def render_previews():
     dv.rounded_rectangle((24, y3 + 26, 784, y3 + 576), radius=8, fill='#161d2e', outline='#465470')
     imv.alpha_composite(ref_ic, (24 + (760 - ref_ic.width) // 2, y3 + 30))
     dv.rounded_rectangle((806, y3 + 26, 1576, y3 + 576), radius=8, fill='#161d2e', outline='#3d7a5a')
-    ic_new = [t for t in ITEM_ICONS if t[0] == 'cazas_pesca.png'] + [t for t in MENU_ICONS if t[0] != 'menu_clanes_extra.png']
+    ic_new = [t for t in ITEM_ICONS if t[0] == 'cazas_pesca.png'] + [t for t in MENU_ICONS if t[0] not in ('menu_clanes_extra.png', 'menu_lore_nav.png')]
     for idx, (an, col, row, iid, name, _, _) in enumerate(ic_new):
         rr, cc = divmod(idx, 7)
         ic = slice_icon(an, col, row, 72)
@@ -1153,6 +1376,7 @@ def render_previews():
 
 if __name__ == '__main__':
     _draw_clan_extra_icons()
+    _draw_lore_nav_icons()
     manifest = write_manifest()
     files = assets()
     render_previews()
