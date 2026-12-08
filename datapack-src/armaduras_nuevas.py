@@ -1,23 +1,24 @@
 # -*- coding: utf-8 -*-
-"""Arte 3D original y horneado de las 12 armaduras nuevas (Plan E3c — segunda vuelta).
+"""Arte 3D original y horneado de las 12 armaduras nuevas (Plan E3d — tercera vuelta).
 
-Construye 12 modelos 3D GeckoLib originales (`.geo.json` con huesos bipedHead/bipedBody/
-bipedRightArm/bipedLeftArm/bipedRightLeg/bipedLeftLeg + piezas 3D propias) y sus texturas
-256x256 sombreadas + glowmask en `datapack-src/pack-source/armaduras_nuevas/modelos/`.
-
-Luego hornea cada set con el MISMO pipeline de `armaduras_t6_10.py` (`bake`, `helmet_model`,
-`to_img`, `K=4` -> texturas equipment 256x128 + casco 3D completo), genera 48 iconos 72x72
-volumetricos renderizados desde la geometria 3D y produce las 5 hojas de vista previa en
-`build/previews/`:
-  - `armaduras-nuevas-1.png` (sets 1-6 horneados: frente, costado, espalda)
-  - `armaduras-nuevas-2.png` (sets 7-12 horneados: frente, costado, espalda)
-  - `armaduras-nuevas-vs-actuales.png` (los 12 sets al lado de Destructor, Manto Mortal y Absolucion)
-  - `armaduras-nuevas-modelo.png` (los 12 modelos 3D originales sin hornear: frente y espalda)
-  - `armaduras-nuevas-iconos.png` (48 iconos 72px con volumen)
+Mejoras respecto a E3c:
+1. Geometria esculpida menos cuadrada: cascos 3D unicos con siluetas organicas y anguladas,
+   hombreras en multiples capas inclinadas, cuernos curvos de 5 segmentos, petos en V sobre
+   cota de malla, biseles finos (0.4-0.5 u), capas/faldones caidos en V, calaveras 3D reales
+   en Nigromante (craneo, cuencas hundidas, mandibula separada y dientes), mascara 3D esculpida
+   y jirones en Espectro, cabeza de lobo con hocico y orejas modeladas en Eclipse, placas
+   apiladas con remaches 3D en Golem y piedra tallada con hilos de musgo 3D en Reliquia.
+2. Texturas de mayor resolucion efectiva (atlas 256x256 empaquetado con PPU=4, igualando K=4
+   del horneado, con deduplicacion de caras y degradados suaves continuos con luz arriba-izq,
+   sombra abajo-der, brillos especulares metalicos y desgaste limpio en bordes; cero ruido).
+3. Glowmask fino y selectivo (lineas, runas, ojos, grietas, bruma tenue — sin bloques solidos).
+4. Comparativa completa contra 13 armaduras actuales de armaduras_t6_10.py + hoja de zooms
+   de casco y pechera lado a lado contra Destructor.
 
 Uso (desde raiz o datapack-src):
   python datapack-src/armaduras_nuevas.py [id ...]
 """
+import hashlib
 import io
 import json
 import math
@@ -44,559 +45,715 @@ import armaduras_t6_10 as T  # noqa: E402
 PIECES = ("helmet", "chestplate", "leggings", "boots")
 PIECE_ES = {"helmet": "Casco", "chestplate": "Pechera", "leggings": "Pantalones", "boots": "Botas"}
 
+# 13 armaduras actuales de armaduras_t6_10.py (todas las pedidas en Plan E3d)
 REF_ARMORS = [
-    ("armadura_destroyer_armor", "Destructor (Ref. T10)"),
-    ("armadura_deathmantle_armor", "Manto Mortal (Ref. T10)"),
-    ("armadura_absolution_robe", "Absolucion (Ref. T10)"),
+    ("armadura_destroyer_armor", "Destructor (T10)"),
+    ("armadura_deathmantle_armor", "Manto Mortal (T10)"),
+    ("armadura_absolution_robe", "Absolucion (T10)"),
+    ("armadura_redentor", "Redentor (T10)"),
+    ("armadura_justicar_armor", "Justiciero (T9)"),
+    ("armadura_onslaught_armor", "Embestida (T8)"),
+    ("armadura_lightbringer_armor", "Portador de Luz (T7)"),
+    ("armadura_nebula", "Nebulosa (T9)"),
+    ("armadura_archievocador", "Archievocador (T9)"),
+    ("armadura_cultist", "Cultista (T9)"),
+    ("armadura_verdugo_dorado", "Verdugo Dorado (T7)"),
+    ("armadura_kintsugi", "Kintsugi (T5)"),
+    ("armadura_dark_lord", "Senor Oscuro (T5)"),
 ]
 
 TEX_W, TEX_H = 256, 256
-PPU = 2  # 2 pixeles de textura por unidad Blockbench -> nitido con K=4
+PPU_HERO = 4   # 4 texeles por unidad Blockbench (1:1 con K=4 en T.bake y cascos 3D super nitidos)
+PPU_DET = 3    # piezas chicas/biseles
 
 
-def h2c(hx, a=255):
+def h2rgb(hx):
     hx = hx.lstrip("#")
-    return (int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16), a)
+    return np.array([int(hx[0:2], 16), int(hx[2:4], 16), int(hx[4:6], 16)], dtype=np.float32)
 
 
-def ramp(hexes):
-    return [h2c(x) for x in hexes]
+def ramp_rgb(hexes):
+    return np.stack([h2rgb(x) for x in hexes], axis=0)
+
+
+def sample_ramp(ramp, t):
+    """Interpolacion suave continua sobre una rampa RGB (N, 3) para t en [0, 1]."""
+    t = np.clip(t, 0.0, 1.0)
+    n = len(ramp) - 1
+    x = t * n
+    i0 = np.clip(np.floor(x).astype(np.int32), 0, n - 1)
+    f = (x - i0)[..., None]
+    return ramp[i0] * (1.0 - f) + ramp[i0 + 1] * f
+
+
+def make_rgba(rgb, alpha=None):
+    h, w = rgb.shape[:2]
+    out = np.zeros((h, w, 4), dtype=np.uint8)
+    out[..., :3] = np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+    if alpha is None:
+        out[..., 3] = 255
+    else:
+        out[..., 3] = np.clip(np.round(alpha * 255.0), 0, 255).astype(np.uint8)
+    return out
+
+
+def empty_glow(w, h):
+    return np.zeros((h, w, 4), dtype=np.uint8)
+
+
+def blend_over(dst, rgb, mask, alpha=1.0):
+    """Mezcla suave rgb sobre dst[..., :3] donde mask > 0."""
+    a = np.clip(mask * alpha, 0.0, 1.0)[..., None]
+    dst[..., :3] = dst[..., :3] * (1.0 - a) + rgb * a
+
+
+def add_glow_px(glow_arr, rgb, intensity):
+    """Agrega glow fino y limpio en glow_arr (uint8 HxWx4)."""
+    m = intensity > 0.25
+    if not m.any():
+        return
+    c = np.clip(np.round(rgb), 0, 255).astype(np.uint8)
+    glow_arr[m, :3] = c
+    glow_arr[m, 3] = 255
+
+
+def draw_aa_segment(canvas_mask, x0, y0, x1, y1, width=1.0):
+    """Distancia suave a un segmento 2D sobre una grilla (h, w)."""
+    h, w = canvas_mask.shape
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    vx, vy = float(x1 - x0), float(y1 - y0)
+    l2 = vx * vx + vy * vy
+    if l2 < 1e-6:
+        d = np.hypot(xx - x0, yy - y0)
+    else:
+        t = np.clip(((xx - x0) * vx + (yy - y0) * vy) / l2, 0.0, 1.0)
+        px, py = x0 + t * vx, y0 + t * vy
+        d = np.hypot(xx - px, yy - py)
+    return np.clip(1.0 - (d - width * 0.45) / max(0.65, width * 0.65), 0.0, 1.0)
 
 
 # ---------------------------------------------------------------------------
-# Paletas acotadas (6-7 tonos hue-shifted por material, sin ruido)
+# Paletas profesionales con desplazamiento de matiz (frio en sombra, calido/vivo en luz)
 # ---------------------------------------------------------------------------
 SETS = [
     {
         "id": "colmena", "num": 1, "name": "Set de la Colmena", "origin": "Caza de aranas",
-        "motif": "Quitina violacea, 6 ojos rubi, patas de arana en espalda",
-        "pri": ramp(["#110B1A", "#1E1430", "#2E1F4A", "#432E6B", "#5B418C", "#785CAE", "#9E84CF"]),
-        "sec": ramp(["#0B0712", "#160F24", "#24193B", "#352654", "#4A3673", "#624B91"]),
-        "trim": ramp(["#3D304F", "#614E7A", "#8A74A6", "#B6A1D1", "#DBCFF0", "#F5EFFC"]),
-        "glow": ramp(["#59061B", "#A80E35", "#EB1E50", "#FF6E92", "#FFE0E8"]),
+        "motif": "Quitina violacea, 6 ojos rubi 3D, colmillos y patas",
+        "pri": ramp_rgb(["#0E0817", "#1B112E", "#2D1C4D", "#442B70", "#5F4094", "#8161B8", "#B296E0"]),
+        "sec": ramp_rgb(["#090510", "#130B21", "#201338", "#311F52", "#463070", "#614791"]),
+        "trim": ramp_rgb(["#36294A", "#574473", "#7F699E", "#AB96C9", "#D3C4EB", "#F2EBFC"]),
+        "glow": ramp_rgb(["#4D0518", "#9E0B32", "#E6194B", "#FF5E88", "#FFD9E3"]),
+        "outline": (14, 8, 23, 255),
     },
     {
         "id": "eclipse", "num": 2, "name": "Set del Eclipse", "origin": "Caza de lobos",
-        "motif": "Capucha de lobo con orejas/colmillos, acero nocturno, capa y luna",
-        "pri": ramp(["#111724", "#1D283D", "#2C3C59", "#40567D", "#5772A1", "#7692BF", "#A1B9DB"]),
-        "sec": ramp(["#0D101A", "#181E2E", "#262F45", "#37435E", "#4C5A7A", "#667699"]),
-        "trim": ramp(["#495261", "#6C778A", "#93A0B5", "#BAC5D6", "#DBE3EE", "#F5F8FC"]),
-        "gold": ramp(["#543408", "#8F5D10", "#CC8F1C", "#F2BD38", "#FFE27A", "#FFF8CC"]),
-        "glow": ramp(["#6E3F05", "#BF740B", "#F7AE1E", "#FFDF5C", "#FFF9CC"]),
+        "motif": "Capucha de lobo 3D (hocico, orejas, colmillos) y luna",
+        "pri": ramp_rgb(["#0D1320", "#182338", "#273857", "#3B527A", "#5571A0", "#7896C4", "#ACC4E6"]),
+        "sec": ramp_rgb(["#090D17", "#121929", "#1E2840", "#2E3C5C", "#42537A", "#5E719B"]),
+        "trim": ramp_rgb(["#383F4D", "#586275", "#7E8BA0", "#A8B4C7", "#CFD8E6", "#EFF4FA"]),
+        "gold": ramp_rgb(["#4A2D06", "#82520C", "#C28318", "#EDB432", "#FFDF73", "#FFF7CC"]),
+        "glow": ramp_rgb(["#693B04", "#BF720A", "#F5AA1C", "#FFDC59", "#FFF7C7"]),
+        "outline": (13, 19, 32, 255),
     },
     {
         "id": "brasas", "num": 3, "name": "Set de las Brasas", "origin": "Caza del Nether",
-        "motif": "Obsidiana volcanica, cuernos curvos gigantes, hombreras de magma",
-        "pri": ramp(["#110B12", "#1F1724", "#2F2436", "#42344A", "#574761", "#705E7A", "#8F7C99"]),
-        "sec": ramp(["#1F0D09", "#38160E", "#592211", "#803216", "#A6461B", "#CC6025"]),
-        "trim": ramp(["#2E1813", "#4F291E", "#753C2A", "#9E5338", "#C2704B", "#E39468"]),
-        "glow": ramp(["#851704", "#D43808", "#FA6E12", "#FFBE29", "#FFF5B8"]),
+        "motif": "Obsidiana biselada, cuernos 5 seg y magma fino",
+        "pri": ramp_rgb(["#0E0910", "#1C1421", "#2D2133", "#403147", "#57455E", "#735F7A", "#9985A1"]),
+        "sec": ramp_rgb(["#1C0B08", "#36140C", "#572011", "#7D3117", "#A6461D", "#CF642B"]),
+        "trim": ramp_rgb(["#291612", "#47251D", "#6E3A2B", "#96513A", "#BD704F", "#E0966C"]),
+        "glow": ramp_rgb(["#7A1303", "#CC3106", "#FA6A10", "#FFBC26", "#FFF5B8"]),
+        "outline": (14, 9, 16, 255),
     },
     {
         "id": "vacio", "num": 4, "name": "Set del Vacio", "origin": "Caza del End",
-        "motif": "Obsidiana negra, corona de cristales, placas flotantes y runas",
-        "pri": ramp(["#0B0914", "#161226", "#231C3D", "#332859", "#47387A", "#604E9E", "#7E6BC2"]),
-        "sec": ramp(["#0E0A1A", "#1A1230", "#291C4A", "#3B2869", "#50378A", "#684CAD"]),
-        "trim": ramp(["#3A1263", "#611FA1", "#8B32DB", "#B25AF7", "#D494FF", "#F0D9FF"]),
-        "glow": ramp(["#065D75", "#0B9EC2", "#22E4FF", "#94F6FF", "#FFFFFF"]),
+        "motif": "Obsidiana, corona gotica amatista y runas finas",
+        "pri": ramp_rgb(["#090712", "#141024", "#21193B", "#312657", "#46377A", "#61509E", "#8775C7"]),
+        "sec": ramp_rgb(["#0C0817", "#17102E", "#261A47", "#382766", "#4E388A", "#6A50B0"]),
+        "trim": ramp_rgb(["#330E5C", "#591B96", "#832FD4", "#AB54F2", "#CF8EFF", "#EED6FF"]),
+        "glow": ramp_rgb(["#05576E", "#0A96BA", "#22DEFA", "#94F5FF", "#FFFFFF"]),
+        "outline": (9, 7, 18, 255),
     },
     {
         "id": "escarcha", "num": 5, "name": "Escarcha Eterna", "origin": "Cumbre Helada",
-        "motif": "Acero glacial, picos de hielo en casco/hombros, pelaje helado",
-        "pri": ramp(["#10233D", "#1C3B61", "#2A578A", "#3D7AB5", "#579AD6", "#82C0F0", "#B8E1FC"]),
-        "sec": ramp(["#142842", "#204066", "#305B8A", "#4377AB", "#5E97CC", "#84BAE6"]),
-        "trim": ramp(["#5E7E9C", "#88ABC7", "#B2D0E6", "#D4EAF9", "#EDF7FF", "#FFFFFF"]),
-        "glow": ramp(["#0C75A6", "#14B5EB", "#54EBFF", "#BAFAFF", "#FFFFFF"]),
+        "motif": "Acero glacial, corona de hielo y pelaje escarchado",
+        "pri": ramp_rgb(["#0E1F38", "#19365C", "#275185", "#3B74B0", "#5697D4", "#82C0F0", "#C0E5FF"]),
+        "sec": ramp_rgb(["#12233B", "#1E395E", "#2E5485", "#4372A8", "#5E93CC", "#87BCE8"]),
+        "trim": ramp_rgb(["#537391", "#7EA3C2", "#AACBE3", "#CFE8F7", "#EBF6FF", "#FFFFFF"]),
+        "glow": ramp_rgb(["#0A6E9E", "#14B2E8", "#59EBFF", "#BFFAFF", "#FFFFFF"]),
+        "outline": (14, 31, 56, 255),
     },
     {
         "id": "tormenta", "num": 6, "name": "Tormenta", "origin": "Caza de tormenta",
-        "motif": "Cobalto y oro bruñido, cresta alada, hombreras con rayos",
-        "pri": ramp(["#0E1C40", "#18306B", "#234696", "#3260C4", "#477EE8", "#6C9EF7", "#9EC1FF"]),
-        "sec": ramp(["#0D1530", "#17254F", "#243973", "#345099", "#4868BA", "#6384D6"]),
-        "trim": ramp(["#4F3007", "#87550E", "#C28217", "#EDB42B", "#FFDC66", "#FFF5BF"]),
-        "glow": ramp(["#076EA8", "#10B0F0", "#54EBFF", "#BDFAFF", "#FFFFFF"]),
+        "motif": "Cobalto y oro, alas de 5 plumas y rayos finos",
+        "pri": ramp_rgb(["#0C1838", "#162C63", "#21428F", "#305DC2", "#477CE8", "#70A1FA", "#A8C8FF"]),
+        "sec": ramp_rgb(["#0B122B", "#142147", "#20346B", "#304B94", "#4565B8", "#6586D9"]),
+        "trim": ramp_rgb(["#4A2C06", "#82510C", "#BF7F15", "#EBB228", "#FFDB63", "#FFF5BF"]),
+        "glow": ramp_rgb(["#076BA3", "#12AEEB", "#5CEBFF", "#C2FAFF", "#FFFFFF"]),
+        "outline": (12, 24, 56, 255),
     },
     {
         "id": "paladin_solar", "num": 7, "name": "Paladin Solar", "origin": "Santuario",
-        "motif": "Marfil y oro solar, alas en casco, sol en pecho y tabardo",
-        "pri": ramp(["#544B3E", "#7D7261", "#A89D8B", "#CFC6B6", "#E6E0D4", "#F4F0E8", "#FFFFFF"]),
-        "sec": ramp(["#302015", "#4D3221", "#6B4730", "#8A5E40", "#A87755", "#C49370"]),
-        "trim": ramp(["#543406", "#8F5C0D", "#CC8B19", "#F2B82E", "#FFDF6B", "#FFF6C4"]),
-        "glow": ramp(["#944005", "#E07B0C", "#FFB31C", "#FFE670", "#FFFCE3"]),
+        "motif": "Yelmo serafico marfil/oro, alas y tabardo en V",
+        "pri": ramp_rgb(["#4D4438", "#756A5A", "#A19684", "#C9C0AF", "#E3DDD0", "#F4F0E8", "#FFFFFF"]),
+        "sec": ramp_rgb(["#2B1C12", "#472E1E", "#66432C", "#875B3D", "#A87654", "#C79673"]),
+        "trim": ramp_rgb(["#4F3005", "#8A580B", "#C78716", "#F0B62B", "#FFDE66", "#FFF6C4"]),
+        "glow": ramp_rgb(["#8F3D04", "#DC780A", "#FFB21A", "#FFE56B", "#FFFCE3"]),
+        "outline": (54, 42, 26, 255),
     },
     {
         "id": "nigromante", "num": 8, "name": "Nigromante", "origin": "Tumba / Minas",
-        "motif": "Capucha oscura, hombreras calavera, costillas de hueso, capa rota",
-        "pri": ramp(["#0B0D12", "#161A24", "#232A38", "#333D4F", "#465269", "#5D6B85", "#7A89A6"]),
-        "sec": ramp(["#0F131C", "#1B2130", "#2A3347", "#3B4761", "#4F5E7D", "#67789C"]),
-        "trim": ramp(["#4F483C", "#786F5E", "#A39984", "#CCC2A7", "#E8DFC8", "#FAF5E8"]),
-        "glow": ramp(["#054F29", "#0E964D", "#22E37B", "#7AFFB8", "#E3FFEF"]),
+        "motif": "Capucha 3D, calaveras 3D reales, costillas y jirones",
+        "pri": ramp_rgb(["#090B10", "#131721", "#1F2636", "#2E384D", "#414E66", "#5A6985", "#7C8CA8"]),
+        "sec": ramp_rgb(["#0C1018", "#171D2B", "#252E42", "#36435E", "#4B5B7D", "#66789E"]),
+        "trim": ramp_rgb(["#4A4338", "#736A5A", "#9E947F", "#C7BD9F", "#E6DEC6", "#FAF5E6"]),
+        "glow": ramp_rgb(["#054A26", "#0D914A", "#22E078", "#7AFFB6", "#E3FFEF"]),
+        "outline": (9, 11, 16, 255),
     },
     {
         "id": "reliquia_antigua", "num": 9, "name": "Reliquia Antigua", "origin": "Exploracion",
-        "motif": "Piedra tallada de templo, musgo colgando, runas doradas",
-        "pri": ramp(["#1F2422", "#353C38", "#4D5751", "#68756D", "#84948A", "#A4B3A9", "#C5D1C9"]),
-        "sec": ramp(["#181C1B", "#2A302D", "#3D4541", "#525E58", "#6B7871", "#85948B"]),
-        "trim": ramp(["#153618", "#245928", "#37853A", "#50B04E", "#7AD470", "#B0F0A3"]),
-        "glow": ramp(["#704305", "#C27B0C", "#F7B720", "#FFE369", "#FFF9CC"]),
+        "motif": "Piedra tallada agrietada, hilos de musgo 3D y runas",
+        "pri": ramp_rgb(["#1B201E", "#2F3633", "#46504B", "#616E67", "#7E8E85", "#9EAD9F", "#C2CFC6"]),
+        "sec": ramp_rgb(["#141817", "#242A27", "#363F3B", "#4B5751", "#64736C", "#809088"]),
+        "trim": ramp_rgb(["#123015", "#205224", "#337D36", "#4DA84B", "#78CF6D", "#B2F0A5"]),
+        "glow": ramp_rgb(["#6B3F04", "#BD770A", "#F5B51E", "#FFE266", "#FFF8C9"]),
+        "outline": (27, 32, 30, 255),
     },
     {
         "id": "golem_hierro", "num": 10, "name": "Golem de Hierro", "origin": "Coleccion Mineria",
-        "motif": "Placas gruesas remachadas, visor de acero, nucleo rojo",
-        "pri": ramp(["#1D222B", "#323A47", "#4B5666", "#68768C", "#8A99B0", "#AFBDCE", "#D6E0ED"]),
-        "sec": ramp(["#211815", "#382822", "#523B33", "#6E5146", "#8A685B", "#A68274"]),
-        "trim": ramp(["#2C3340", "#495366", "#6B7991", "#93A2BA", "#BCC9DB", "#E8EFFA"]),
-        "glow": ramp(["#61050E", "#B30E1C", "#F02232", "#FF707A", "#FFDCE0"]),
+        "motif": "Placas apiladas, remaches 3D reales y nucleo rojo",
+        "pri": ramp_rgb(["#181D26", "#2B3340", "#424E60", "#5E6D82", "#7E8FA6", "#A4B4C9", "#D4DFED"]),
+        "sec": ramp_rgb(["#1D1512", "#33241F", "#4D372F", "#694D42", "#876659", "#A88475"]),
+        "trim": ramp_rgb(["#252C38", "#3F4A5C", "#5E6E85", "#8697B0", "#B3C2D6", "#E6EEF8"]),
+        "glow": ramp_rgb(["#5E040C", "#B00C1A", "#ED1F30", "#FF6E78", "#FFDCE0"]),
+        "outline": (24, 29, 38, 255),
     },
     {
         "id": "espectro", "num": 11, "name": "Espectro", "origin": "Raro de noche",
-        "motif": "Capucha picuda, mascara blanca de porcelana, jirones y humo",
-        "pri": ramp(["#090B12", "#141826", "#21273D", "#313A57", "#445075", "#5C6A94", "#7988B5"]),
-        "sec": ramp(["#0D101C", "#181E30", "#26304A", "#384569", "#4E5E8A", "#6879AB"]),
-        "trim": ramp(["#566478", "#7E90A8", "#A7B8CF", "#CEDAE8", "#EAEFF5", "#FFFFFF"]),
-        "glow": ramp(["#768699", "#A6B6C9", "#D4DFEB", "#EFF3F8", "#FFFFFF"]),
+        "motif": "Capucha curva, mascara 3D de porcelana y tiras",
+        "pri": ramp_rgb(["#080A12", "#121624", "#1D243A", "#2C3654", "#3F4C73", "#586894", "#798AB8"]),
+        "sec": ramp_rgb(["#0C101C", "#161D30", "#242E4A", "#36446B", "#4C5E8F", "#687CB0"]),
+        "trim": ramp_rgb(["#5A677A", "#8292A8", "#AAB9CE", "#CFDCEB", "#EBF0F7", "#FFFFFF"]),
+        "glow": ramp_rgb(["#5E7C99", "#8BB3D6", "#BDE0FF", "#E6F4FF", "#FFFFFF"]),
+        "outline": (8, 10, 18, 255),
     },
     {
         "id": "dragon_estelar", "num": 12, "name": "Dragon Estelar", "origin": "Jefe del End",
-        "motif": "Cabeza de dragon con cuernos, escamas estelares, alas chicas",
-        "pri": ramp(["#0E0A24", "#1C1545", "#2D236B", "#423496", "#5A4AC2", "#7869E3", "#9E92FA"]),
-        "sec": ramp(["#180B2E", "#2C1552", "#45227D", "#6332AB", "#8448D6", "#A76EF2"]),
-        "trim": ramp(["#34145E", "#572296", "#7E36CC", "#A657F2", "#CC8CFF", "#EDD1FF"]),
-        "glow": ramp(["#087099", "#14B5EB", "#63EDFF", "#C2FAFF", "#FFFFFF"]),
+        "motif": "Cabeza de dragon 3D, cuernos curvos y escamas suaves",
+        "pri": ramp_rgb(["#0B081F", "#17113D", "#271E61", "#3B2E8A", "#5445B8", "#7465DE", "#A196FA"]),
+        "sec": ramp_rgb(["#140929", "#26124A", "#3D1E73", "#5A2E9E", "#7B44CC", "#A36CF0"]),
+        "trim": ramp_rgb(["#2E1154", "#501E8C", "#7732C4", "#9E52EB", "#C987FF", "#ECD0FF"]),
+        "glow": ramp_rgb(["#076B94", "#14B2E8", "#61ECFF", "#C2FAFF", "#FFFFFF"]),
+        "outline": (11, 8, 31, 255),
     },
 ]
 
 
 # ---------------------------------------------------------------------------
-# Pintura pixel-art limpia (sin contornos negros duros en cada caja!)
+# Pintores vectorizados de alta calidad (degradados suaves, biseles, cero ruido)
 # ---------------------------------------------------------------------------
-def new_tile(w, h, col=(0, 0, 0, 0)):
-    return Image.new("RGBA", (w, h), col)
+def _coords(w, h):
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    fx = xx / max(1.0, w - 1.0)
+    fy = yy / max(1.0, h - 1.0)
+    return xx, yy, fx, fy
 
 
-def fill_rect(im, x0, y0, x1, y1, col):
-    px = im.load()
-    w, h = im.size
-    for y in range(max(0, y0), min(h, y1)):
-        for x in range(max(0, x0), min(w, x1)):
-            px[x, y] = col
+def paint_metal_plate(w, h, r, sheen=True, trim_r=None, trim_edges=(),
+                      bevel=True, inset=False, wear=True, dark_seam=True):
+    """Placa metalica forjada con degradado suave continuo (luz arriba-izq, sombra abajo-der),
+    brillo especular diagonal, biseles limpios y desgaste sutil en bordes (sin ruido)."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Iluminacion direccional suave (arriba-izq -> abajo-der) + suave curvatura cilindrica
+    curve = 0.14 * np.cos((fx - 0.42) * math.pi)
+    val = 0.78 - 0.44 * fy - 0.22 * fx + curve
+    if sheen and w >= 6 and h >= 6:
+        # Brillo especular diagonal ancho + nucleo fino
+        diag = (fx * 0.82 + fy * 0.57) - 0.48
+        spec = np.exp(-(diag * diag) / 0.018) * 0.22 + np.exp(-(diag * diag) / 0.0035) * 0.14
+        val = val + spec
+    rgb = sample_ramp(r, val)
+
+    # Desgaste sutil y limpio a lo largo de aristas superiores (no manchas aleatorias)
+    if wear and w >= 8 and h >= 8:
+        top_wear = np.exp(-((yy - 1.0) ** 2) / 1.2) * (0.5 + 0.5 * np.sin(xx * 0.65)) * 0.14
+        rgb = rgb * (1.0 - top_wear[..., None]) + r[-1] * top_wear[..., None]
+
+    # Bisel luminoso arriba/izquierda + sombra oscura abajo/derecha (1px limpio)
+    if bevel and w >= 4 and h >= 4:
+        hi = sample_ramp(r, np.array(0.92))
+        mid_hi = sample_ramp(r, np.array(0.76))
+        sh = sample_ramp(r, np.array(0.18 if dark_seam else 0.26))
+        sh_deep = sample_ramp(r, np.array(0.08 if dark_seam else 0.18))
+        rgb[0, :] = rgb[0, :] * 0.35 + hi * 0.65
+        rgb[:, 0] = rgb[:, 0] * 0.45 + mid_hi * 0.55
+        rgb[-1, :] = rgb[-1, :] * 0.30 + sh_deep * 0.70
+        rgb[:, -1] = rgb[:, -1] * 0.35 + sh * 0.65
+        if w >= 8 and h >= 8:
+            rgb[1, 1:-1] = rgb[1, 1:-1] * 0.65 + hi * 0.35
+            rgb[-2, 1:-1] = rgb[-2, 1:-1] * 0.70 + sh * 0.30
+
+    if inset and w >= 12 and h >= 12:
+        m = 3
+        sh = sample_ramp(r, np.array(0.10))
+        hi = sample_ramp(r, np.array(0.86))
+        rgb[m, m:-m] = sh
+        rgb[m:-m, m] = sh * 0.8 + rgb[m:-m, m] * 0.2
+        rgb[-m - 1, m:-m] = hi * 0.6 + rgb[-m - 1, m:-m] * 0.4
+        rgb[m:-m, -m - 1] = hi * 0.45 + rgb[m:-m, -m - 1] * 0.55
+
+    if trim_r is not None and trim_edges:
+        t_val = 0.85 - 0.38 * fy - 0.18 * fx
+        t_rgb = sample_ramp(trim_r, t_val)
+        t_hi = sample_ramp(trim_r, np.array(0.96))
+        t_dk = sample_ramp(trim_r, np.array(0.16))
+        thk = 2 if min(w, h) >= 10 else 1
+        if "top" in trim_edges and h >= 5:
+            rgb[:thk, :] = t_rgb[:thk, :]
+            rgb[0, :] = t_rgb[0, :] * 0.45 + t_hi * 0.55
+            if h > thk + 1:
+                rgb[thk, :] = rgb[thk, :] * 0.45 + r[0] * 0.55
+        if "bottom" in trim_edges and h >= 5:
+            rgb[-thk:, :] = t_rgb[-thk:, :]
+            rgb[-1, :] = t_rgb[-1, :] * 0.45 + t_dk * 0.55
+            if h > thk + 1:
+                rgb[-thk - 1, :] = rgb[-thk - 1, :] * 0.5 + r[0] * 0.5
+        if "frame" in trim_edges and w >= 8 and h >= 8:
+            rgb[:thk, :] = t_rgb[:thk, :]
+            rgb[-thk:, :] = t_rgb[-thk:, :]
+            rgb[:, :thk] = t_rgb[:, :thk]
+            rgb[:, -thk:] = t_rgb[:, -thk:]
+            rgb[0, :] = t_rgb[0, :] * 0.4 + t_hi * 0.6
+            rgb[:, 0] = t_rgb[:, 0] * 0.5 + t_hi * 0.5
+            rgb[-1, :] = t_rgb[-1, :] * 0.4 + t_dk * 0.6
+            rgb[:, -1] = t_rgb[:, -1] * 0.4 + t_dk * 0.6
+            if w >= 12 and h >= 12:
+                rgb[thk, thk:-thk] = rgb[thk, thk:-thk] * 0.4 + r[0] * 0.6
+                rgb[thk:-thk, thk] = rgb[thk:-thk, thk] * 0.5 + r[0] * 0.5
+
+    return make_rgba(rgb), empty_glow(w, h)
 
 
-def put_px(im, x, y, col):
-    w, h = im.size
-    if 0 <= x < w and 0 <= y < h:
-        im.putpixel((x, y), col)
+def paint_chainmail(w, h, r):
+    """Cota de malla oscura sutil y limpia para capa interior bajo placas."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Anillos suaves entrelazados de bajo contraste (no compiten con las placas 3D encima)
+    ring = 0.5 + 0.5 * np.sin((xx + (yy % 2) * 1.2) * math.pi * 0.85) * np.cos(yy * math.pi * 0.85)
+    val = 0.24 - 0.10 * fy - 0.05 * fx + 0.14 * ring
+    rgb = sample_ramp(r, val)
+    return make_rgba(rgb), empty_glow(w, h)
 
 
-def draw_line(im, x0, y0, x1, y1, col):
-    dx = abs(x1 - x0)
-    dy = abs(y1 - y0)
-    sx = 1 if x0 < x1 else -1
-    sy = 1 if y0 < y1 else -1
-    err = dx - dy
-    x, y = x0, y0
-    while True:
-        put_px(im, x, y, col)
-        if x == x1 and y == y1:
-            break
-        e2 = 2 * err
-        if e2 > -dy:
-            err -= dy
-            x += sx
-        if e2 < dx:
-            err += dx
-            y += sy
+def paint_cloth(w, h, r, trim_r=None, folds=3, tattered=False, wisp_glow=None, v_taper=False):
+    """Tela/capa/capucha con pliegues suaves continuos, hem opcional y jirones organicos."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Pliegues suaves con ligera apertura hacia abajo
+    phase = (fx - 0.5) * (1.0 - 0.18 * fy) * folds * math.pi * 2.0
+    wave = np.sin(phase)
+    crest = np.maximum(0.0, wave) ** 1.4
+    trough = np.maximum(0.0, -wave) ** 1.3
+    val = 0.48 + 0.24 * crest - 0.24 * trough - 0.20 * fy - 0.08 * fx
+    rgb = sample_ramp(r, val)
+    alpha = np.ones((h, w), dtype=np.float32)
+    glow = empty_glow(w, h)
+
+    # Sombra suave en el cuello/borde superior y costura
+    if h >= 6:
+        rgb[0, :] = rgb[0, :] * 0.65 + sample_ramp(r, np.array(0.75)) * 0.35
+
+    if trim_r is not None and not tattered and h >= 8:
+        thk = 2 if h >= 14 else 1
+        t_val = 0.80 - 0.25 * fx + 0.14 * wave
+        t_rgb = sample_ramp(trim_r, t_val)
+        rgb[-thk - 1:-1, :] = t_rgb[-thk - 1:-1, :]
+        rgb[-thk - 2, :] = rgb[-thk - 2, :] * 0.45 + r[0] * 0.55
+        rgb[-1, :] = t_rgb[-1, :] * 0.45 + trim_r[0] * 0.55
+
+    if v_taper and w >= 6 and h >= 8:
+        # Caida elegante en V en el tercio inferior
+        half_w = 1.0 - np.clip((fy - 0.58) / 0.42, 0.0, 1.0) * 0.85
+        inside = np.abs(fx - 0.5) * 2.0 <= half_w
+        alpha = np.where(inside, 1.0, 0.0)
+        # Borde sutil en el contorno V
+        edge = inside & (np.abs(fx - 0.5) * 2.0 > half_w - 0.16)
+        if trim_r is not None:
+            rgb[edge] = sample_ramp(trim_r, np.array(0.72))
+        else:
+            rgb[edge] = rgb[edge] * 0.55
+
+    if tattered and h >= 8:
+        # Jirones puntiagudos organicos (asimetricos, suaves, no rectangulares)
+        edge_y = 0.72 + 0.22 * np.sin(fx * math.pi * 5.0 + 0.4) * np.cos(fx * math.pi * 2.5) + 0.06 * np.sin(fx * math.pi * 11.0)
+        keep = fy <= edge_y
+        alpha = np.where(keep, alpha, 0.0)
+        fray = keep & (fy > edge_y - 0.08)
+        rgb[fray] = rgb[fray] * 0.65
+
+    if wisp_glow is not None and h >= 10 and w >= 6:
+        # Bruma espectral FINA y suave solo en el borde inferior (cero puntos sueltos arriba)
+        fade_y = np.clip((fy - 0.72) / 0.28, 0.0, 1.0) ** 1.8 * alpha
+        wave_wisp = (0.50 + 0.50 * np.sin(fx * math.pi * 4.0 + fy * 3.0)) * fade_y
+        blend_over(rgb, sample_ramp(wisp_glow, np.array(0.62)), wave_wisp, 0.42)
+        add_glow_px(glow, sample_ramp(wisp_glow, np.array(0.74)), np.where(fade_y > 0.65, wave_wisp * 0.85, 0.0))
+
+    return make_rgba(rgb, alpha), glow
 
 
-def paint_beveled_plate(im, r, border=True, sheen=True, trim_r=None, trim_edges=(),
-                        rivets=False, inset_panel=False):
-    """Placa forjada estilo T10: bordes sombreados armoniosos (r[1]/r[2], no negro puro),
-    bisel luminoso superior, brillo diagonal sutil y desgaste limpio."""
-    w, h = im.size
-    px = im.load()
-    n = len(r)
-    c_out = r[0]
-    c_edge = r[1]  # borde suave armonioso (evita efecto cuadricula negra!)
-    c_dk = r[min(2, n - 1)]
-    c_base = r[min(3, n - 1)]
-    c_mid = r[min(4, n - 1)]
-    c_hi = r[min(5, n - 1)]
-    c_spec = r[-1]
-
-    for y in range(h):
-        fy = y / max(1, h - 1)
-        for x in range(w):
-            fx = x / max(1, w - 1)
-            v = 0.98 - 0.56 * fy - 0.20 * abs(fx - 0.45)
-            if sheen and w >= 6 and h >= 6:
-                d = abs((x * 0.78 + y * 0.48) - (w * 0.36 + h * 0.22))
-                if d < 1.15:
-                    v += 0.20
-                elif d < 2.1:
-                    v += 0.08
-            if v > 0.78:
-                col = c_hi
-            elif v > 0.56:
-                col = c_mid
-            elif v > 0.36:
-                col = c_base
-            elif v > 0.20:
-                col = c_dk
-            else:
-                col = c_edge
-            px[x, y] = col
-
-    if border and w >= 3 and h >= 3:
-        for x in range(w):
-            px[x, 0] = c_hi if h <= 4 else c_mid
-            px[x, h - 1] = c_edge
-        for y in range(h):
-            px[0, y] = c_dk
-            px[w - 1, y] = c_edge
-        if w >= 5 and h >= 5:
-            for x in range(1, w - 1):
-                px[x, 0] = c_spec if x < w * 0.6 else c_hi
-                px[x, h - 1] = c_edge
-            for y in range(1, h - 1):
-                px[0, y] = c_hi if y < h * 0.45 else c_dk
-                px[w - 1, y] = c_edge
-
-    if inset_panel and w >= 8 and h >= 8:
-        fill_rect(im, 2, 2, w - 2, 3, c_out)
-        fill_rect(im, 2, h - 3, w - 2, h - 2, c_hi)
-        fill_rect(im, 2, 2, 3, h - 2, c_edge)
-        fill_rect(im, w - 3, 2, w - 2, h - 2, c_mid)
-
-    if trim_r and trim_edges:
-        td, tm, th, ts = trim_r[1], trim_r[min(3, len(trim_r) - 1)], trim_r[min(4, len(trim_r) - 1)], trim_r[-1]
-        if "top" in trim_edges and h >= 4:
-            fill_rect(im, 0, 0, w, 1, ts)
-            fill_rect(im, 0, 1, w, 2, tm)
-            if h >= 6:
-                fill_rect(im, 1, 2, w - 1, 3, td)
-        if "bottom" in trim_edges and h >= 4:
-            fill_rect(im, 0, h - 2, w, h - 1, th)
-            fill_rect(im, 0, h - 1, w, h, td)
-            if h >= 6:
-                fill_rect(im, 1, h - 3, w - 1, h - 2, c_out)
-        if "frame" in trim_edges and w >= 6 and h >= 6:
-            fill_rect(im, 0, 0, w, 1, ts)
-            fill_rect(im, 0, 1, w, 2, tm)
-            fill_rect(im, 0, h - 2, w, h - 1, tm)
-            fill_rect(im, 0, h - 1, w, h, td)
-            fill_rect(im, 0, 0, 1, h, th)
-            fill_rect(im, 1, 1, 2, h - 1, tm)
-            fill_rect(im, w - 2, 1, w - 1, h - 1, tm)
-            fill_rect(im, w - 1, 0, w, h, td)
-            if w >= 8 and h >= 8:
-                fill_rect(im, 2, 2, w - 2, 3, c_out)
-                fill_rect(im, 2, 2, 3, h - 2, c_edge)
-
-    if rivets and w >= 6 and h >= 6:
-        pts = [(2, 2), (w - 3, 2), (2, h - 3), (w - 3, h - 3)]
-        if h >= 14:
-            pts += [(2, h // 2), (w - 3, h // 2)]
-        for rx, ry in pts:
-            put_px(im, rx, ry, c_spec)
-            put_px(im, rx, ry + 1 if ry < h - 2 else ry, c_out)
+def paint_fur(w, h, r):
+    """Pelaje suave en mechones solapados organicos (cero rayas de codigo de barras)."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Multi-capa de mechones suaves en ondas escalonadas (escala suave para PPU=4)
+    sx = xx / max(3.0, w / 4.2)
+    sy = yy / max(4.0, h / 3.0)
+    row = np.floor(sy)
+    lx = (sx + (row % 2) * 0.5) % 1.0
+    ly = sy % 1.0
+    # Forma de mechon suave (U redondeada apuntando abajo)
+    tuft = 1.0 - ((lx - 0.5) * 1.9) ** 2 - (ly - 0.25) ** 2 * 0.85
+    # Mecha secundaria mas fina para naturalidad organica
+    fine = 0.10 * np.sin(xx * 0.95 + np.sin(yy * 0.35) * 1.4)
+    val = 0.58 - 0.28 * fy - 0.10 * fx + 0.24 * np.clip(tuft, -0.6, 0.8) + fine
+    rgb = sample_ramp(r, val)
+    # Borde superior mullido iluminado
+    if h >= 5:
+        rgb[0, :] = rgb[0, :] * 0.45 + sample_ramp(r, np.array(0.90)) * 0.55
+    return make_rgba(rgb), empty_glow(w, h)
 
 
-def paint_cloth(im, r, trim_r=None, tattered=False, folds=3, smoke_r=None):
-    """Tela/capa/capucha con pliegues verticales profundos y legibles."""
-    w, h = im.size
-    px = im.load()
-    for y in range(h):
-        fy = y / max(1, h - 1)
-        for x in range(w):
-            wave = math.sin((x + 0.5) / max(1, w) * math.pi * folds * 2.0 + 0.35 * fy)
-            shade = 0.55 + 0.32 * wave - 0.22 * fy
-            idx = max(0, min(len(r) - 1, int(shade * (len(r) - 1))))
-            px[x, y] = r[idx]
-    if w >= 4 and h >= 4:
-        for x in range(w):
-            px[x, 0] = r[min(len(r) - 1, 4)]
-    if smoke_r and w >= 6 and h >= 8:
-        # Neblina espectral sutil y vertical en el borde inferior (sin rayas horizontales tipo tejido)
-        for x in range(1, w - 1):
-            mist_h = 2 + int(round(1.5 + 1.4 * math.sin(x * 0.85)))
-            for k in range(mist_h):
-                yy = h - 1 - k
-                if 0 <= yy < h:
-                    px[x, yy] = smoke_r[2] if k == 0 else smoke_r[1] if k == 1 else r[min(len(r) - 1, 4)]
-    if trim_r and not tattered and h >= 5:
-        fill_rect(im, 0, h - 3, w, h - 2, trim_r[1])
-        fill_rect(im, 0, h - 2, w, h - 1, trim_r[-2])
-        fill_rect(im, 0, h - 1, w, h, trim_r[0])
-    if tattered and h >= 6:
-        for x in range(w):
-            cut = int(round(1.6 + 1.5 * math.sin(x * 1.15) + 0.8 * math.cos(x * 2.3)))
-            cut = max(0, min(h // 3, cut))
-            for y in range(h - cut, h):
-                px[x, y] = (0, 0, 0, 0)
-            if h - cut - 1 >= 0:
-                px[x, h - cut - 1] = r[1]
+def paint_chitin(w, h, r, trim_r=None):
+    """Quitina de arana brillante con banda especular iridiscente curva y segmentos suaves."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Curvatura abovedada brillante tipo caparazon
+    dome = 1.0 - 0.75 * ((fx - 0.42) ** 2 + (fy - 0.38) ** 2)
+    spec_band = np.exp(-((fx * 0.65 + fy * 0.75 - 0.42) ** 2) / 0.012) * 0.34
+    val = 0.28 + 0.42 * np.clip(dome, 0.0, 1.0) + spec_band - 0.16 * fy
+    rgb = sample_ramp(r, val)
+    # Crestas suaves horizontales de quitina si es alto
+    if h >= 14:
+        for ry in (int(h * 0.36), int(h * 0.68)):
+            rgb[ry, 1:-1] = rgb[ry, 1:-1] * 0.35 + r[0] * 0.65
+            if ry + 1 < h:
+                rgb[ry + 1, 1:-1] = rgb[ry + 1, 1:-1] * 0.55 + r[-1] * 0.45
+    if trim_r is not None and w >= 6 and h >= 6:
+        rgb[0, :] = rgb[0, :] * 0.35 + sample_ramp(trim_r, np.array(0.85)) * 0.65
+        rgb[-1, :] = rgb[-1, :] * 0.35 + r[0] * 0.65
+    return make_rgba(rgb), empty_glow(w, h)
 
 
-def paint_fur(im, r):
-    """Pelaje suave en mechones verticales organicos (sin efecto ladrillo)."""
-    w, h = im.size
-    px = im.load()
-    for x in range(w):
-        # Cada columna tiene su fase y largo de mechon vertical
-        phase = (x * 7 + (x // 2) * 3) % 5
-        for y in range(h):
-            fy = y / max(1, h - 1)
-            streak = math.sin(x * 1.45 + y * 0.25) * 0.32 + math.cos(x * 2.7 - phase) * 0.18
-            val = 0.72 - 0.34 * fy + streak
-            # Puntas suaves de mechones cada ~5px en vertical sin linea recta horizontal
-            if (y + phase) % 5 == 4:
-                val -= 0.24
-            elif (y + phase) % 5 == 0:
-                val += 0.18
-            idx = max(0, min(len(r) - 1, int(val * (len(r) - 1))))
-            px[x, y] = r[idx]
-    if h >= 4:
-        for x in range(w):
-            px[x, 0] = r[-1] if x % 2 == 0 else r[-2]
-
-
-def paint_scales(im, r, glow_im=None, glow_r=None, stars=False):
-    """Escamas de dragon elegantes y limpias; constelaciones selectivas (sin saturar)."""
-    w, h = im.size
-    px = im.load()
-    for y in range(h):
-        row = y // 4
-        ly = y % 4
-        off = (row % 2) * 2
-        fy = y / max(1, h - 1)
-        for x in range(w):
-            lx = (x + off) % 4
-            if ly == 3 and lx in (1, 2):
-                col = r[0]
-            elif ly == 0 and lx in (1, 2):
-                col = r[5] if fy < 0.6 else r[4]
-            elif ly == 1 and lx == 1:
-                col = r[4]
-            elif lx == 0:
-                col = r[1]
-            else:
-                col = r[2] if fy > 0.5 else r[3]
-            px[x, y] = col
-    if stars and glow_im is not None and glow_r is not None and w >= 8 and h >= 8:
-        # Constelacion discreta y elegante de 3-4 estrellas conectadas
-        pts = [(w // 4, h // 4), (w // 2, h // 3), (3 * w // 4, h // 4), (w // 2, 2 * h // 3)]
-        for i in range(len(pts) - 1):
-            draw_line(im, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], glow_r[0])
-        for sx, sy in pts:
-            put_px(im, sx, sy, glow_r[-1])
-            put_px(glow_im, sx, sy, glow_r[-1])
-            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                if 1 <= sx + dx < w - 1 and 1 <= sy + dy < h - 1:
-                    put_px(im, sx + dx, sy + dy, glow_r[1])
-                    put_px(glow_im, sx + dx, sy + dy, glow_r[2])
-
-
-def paint_magma_cracks(im, glow_im, pri_r, glow_r, branches=True):
-    """Obsidiana biselada con venas de magma incandescentes limpias."""
-    paint_beveled_plate(im, pri_r, border=True, sheen=False)
-    w, h = im.size
-    if w < 4 or h < 4:
-        return
-    cx = w // 2
-    pts = [(cx, 1)]
-    y = 1
-    x = cx
-    step = 0
-    while y < h - 2:
-        y += 2
-        x = max(2, min(w - 3, x + (-1 if step % 2 == 0 else 1)))
-        pts.append((x, min(h - 2, y)))
-        step += 1
-
-    def paint_vein(x0, y0, x1, y1, hot=True):
-        dx, dy = abs(x1 - x0), abs(y1 - y0)
-        sx, sy = (1 if x0 < x1 else -1), (1 if y0 < y1 else -1)
-        err = dx - dy
-        px_x, px_y = x0, y0
-        while True:
-            for ox, oy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
-                if 1 <= px_x + ox < w - 1 and 1 <= px_y + oy < h - 1:
-                    put_px(im, px_x + ox, px_y + oy, glow_r[0])
-            put_px(im, px_x, px_y, glow_r[3 if hot else 2])
-            put_px(glow_im, px_x, px_y, glow_r[4 if hot else 2])
-            if px_x == x1 and px_y == y1:
-                break
-            e2 = 2 * err
-            if e2 > -dy:
-                err -= dy
-                px_x += sx
-            if e2 < dx:
-                err += dx
-                px_y += sy
-
+def paint_obsidian_magma(w, h, obs_r, glow_r, veins=True, branches=True):
+    """Obsidiana volcanica oscura con biseles limpios y fisuras de magma FINAS."""
+    base_rgba, glow = paint_metal_plate(w, h, obs_r, sheen=True, bevel=True, wear=False)
+    if not veins or w < 6 or h < 6:
+        return base_rgba, glow
+    rgb = base_rgba[..., :3].astype(np.float32)
+    # Fisura sinuosa organica (no recta)
+    pts = []
+    steps = max(4, h // 5)
+    for i in range(steps + 1):
+        t = i / steps
+        x = w * (0.5 + 0.18 * math.sin(t * math.pi * 2.1 + 0.5))
+        y = 1.5 + t * (h - 3.0)
+        pts.append((x, y))
+    core_m = np.zeros((h, w), dtype=np.float32)
+    halo_m = np.zeros((h, w), dtype=np.float32)
     for i in range(len(pts) - 1):
-        paint_vein(pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], hot=True)
-    if branches and w >= 8 and h >= 8:
+        x0, y0 = pts[i]
+        x1, y1 = pts[i + 1]
+        core_m = np.maximum(core_m, draw_aa_segment(core_m, x0, y0, x1, y1, width=0.65))
+        halo_m = np.maximum(halo_m, draw_aa_segment(halo_m, x0, y0, x1, y1, width=1.8))
+    if branches and w >= 12 and h >= 12:
         mid = pts[len(pts) // 2]
-        paint_vein(mid[0], mid[1], 2, max(2, mid[1] - 2), hot=False)
-        paint_vein(mid[0], mid[1], w - 3, min(h - 3, mid[1] + 2), hot=False)
+        for bx, by in ((w * 0.20, h * 0.34), (w * 0.80, h * 0.64)):
+            core_m = np.maximum(core_m, draw_aa_segment(core_m, mid[0], mid[1], bx, by, width=0.50) * 0.80)
+            halo_m = np.maximum(halo_m, draw_aa_segment(halo_m, mid[0], mid[1], bx, by, width=1.4) * 0.72)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.14)), halo_m, 0.78)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.62)), core_m, 0.92)
+    hot = np.clip((core_m - 0.50) / 0.50, 0.0, 1.0)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.95)), hot, 0.95)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.72)), core_m * 0.80)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.96)), hot)
+    return make_rgba(rgb), glow
 
 
-def paint_ice_crystal(im, glow_im, pri_r, glow_r):
-    """Cristal de hielo facetado con aristas blancas y nucleo cian luminoso."""
-    w, h = im.size
-    px = im.load()
-    for y in range(h):
-        for x in range(w):
-            fx = x / max(1, w - 1)
-            fy = y / max(1, h - 1)
-            facet = fx - fy * 0.72
-            if facet < -0.25:
-                col = pri_r[1]
-            elif facet < 0.08:
-                col = pri_r[3]
-            elif facet < 0.36:
-                col = glow_r[2]
-            else:
-                col = glow_r[3]
-            px[x, y] = col
-    for x in range(w):
-        put_px(im, x, 0, glow_r[-1])
-        put_px(glow_im, x, 0, glow_r[-1])
-        put_px(im, x, h - 1, pri_r[1])
-    for y in range(h):
-        put_px(im, 0, y, glow_r[3])
-        put_px(im, w - 1, y, pri_r[2])
+def paint_crystal(w, h, base_r, glow_r):
+    """Cristal facetado con planos diagonales limpios y arista luminosa fina."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Tres facetas geometricas limpias con degradado suave dentro de cada faceta
+    diag = (fx - 0.5) * 1.15 - (fy - 0.45) * 0.7
+    f1 = diag < -0.18
+    f2 = (diag >= -0.18) & (diag < 0.22)
+    val = np.where(f1, 0.24 + 0.18 * (1.0 - fy),
+          np.where(f2, 0.58 + 0.22 * (1.0 - fy) - 0.10 * fx,
+                       0.82 + 0.16 * (1.0 - fy)))
+    rgb = sample_ramp(base_r, val)
+    # Tinte cristalino luminoso en la faceta iluminada
+    lit = np.clip((diag + 0.10) * 1.4, 0.0, 1.0) * (1.0 - 0.45 * fy)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.70)), lit, 0.55)
+    glow = empty_glow(w, h)
+    # Arista central fina brillante + filo superior
+    ridge = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.18, 1.0, w * 0.82, h - 2.0, width=0.8)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.96)), ridge, 0.85)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.85)), ridge * 0.75)
     if w >= 4 and h >= 4:
-        draw_line(im, 1, 1, w - 2, h - 2, glow_r[-1])
-        draw_line(glow_im, 1, 1, w - 2, h - 2, glow_r[3])
+        rgb[0, :] = sample_ramp(glow_r, np.array(0.94))
+        rgb[-1, :] = sample_ramp(base_r, np.array(0.14))
+    return make_rgba(rgb), glow
 
 
-def paint_carved_stone(im, glow_im, stone_r, moss_r, glow_r, rune=False, moss=True):
-    """Bloques de piedra tallada con juntas, musgo colgante y runas doradas."""
-    paint_beveled_plate(im, stone_r, border=True, sheen=False)
-    w, h = im.size
-    for y in range(5, h - 2, 5):
-        fill_rect(im, 1, y, w - 1, y + 1, stone_r[0])
-        fill_rect(im, 1, y + 1, w - 1, y + 2, stone_r[5])
-    if moss and w >= 4 and h >= 5:
-        for x in range(1, w - 1):
-            drop = int(round(2.0 + 1.8 * math.sin(x * 0.9) + 0.9 * math.cos(x * 1.7)))
-            drop = max(0, min(h // 2, drop))
-            for y in range(0, drop):
-                c = moss_r[-2] if y == 0 else moss_r[3] if y < drop - 1 else moss_r[1]
-                put_px(im, x, y, c)
-    if rune and w >= 6 and h >= 8:
-        cx, cy = w // 2, h // 2
-        for rx, ry in ((cx - 2, cy - 2), (cx - 1, cy - 2), (cx, cy - 2), (cx + 1, cy - 2),
-                       (cx, cy - 1), (cx, cy), (cx, cy + 1), (cx - 1, cy + 2), (cx + 1, cy + 2),
-                       (cx - 2, cy), (cx + 2, cy)):
-            if 1 <= rx < w - 1 and 1 <= ry < h - 1:
-                put_px(im, rx, ry, glow_r[3])
-                put_px(glow_im, rx, ry, glow_r[4])
+def paint_stone_carved(w, h, stone_r, moss_r, glow_r, rune=False, moss=True):
+    """Piedra tallada de templo: bloques limpios, grietas finas, musgo suave y runas doradas finas."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Degradado mineral suave (sin manchas ruidosas)
+    macro = 0.07 * np.sin(fx * math.pi * 2.2) * np.cos(fy * math.pi * 1.8)
+    val = 0.68 - 0.34 * fy - 0.16 * fx + macro
+    rgb = sample_ramp(stone_r, val)
+    glow = empty_glow(w, h)
+
+    # Juntas limpias de sillares tallados + bisel superior de cada hilada
+    if h >= 12:
+        step = max(8, h // 3)
+        for sy in range(step, h - 3, step):
+            rgb[sy, :] = sample_ramp(stone_r, np.array(0.10))
+            if sy + 1 < h:
+                rgb[sy + 1, :] = rgb[sy + 1, :] * 0.45 + sample_ramp(stone_r, np.array(0.82)) * 0.55
+            # Junta vertical alternada
+            vx = int(w * (0.33 if (sy // step) % 2 == 0 else 0.66))
+            y_hi = min(h, sy + step)
+            rgb[sy:y_hi, vx] = sample_ramp(stone_r, np.array(0.12))
+            if vx + 1 < w:
+                rgb[sy:y_hi, vx + 1] = rgb[sy:y_hi, vx + 1] * 0.55 + sample_ramp(stone_r, np.array(0.78)) * 0.45
+
+    # Grieta tallada fina diagonal (1px oscura + 1px luz)
+    if w >= 10 and h >= 10:
+        cr = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.18, h * 0.25, w * 0.44, h * 0.52, width=0.6)
+        cr_hi = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.18 + 1, h * 0.25 + 1, w * 0.44 + 1, h * 0.52 + 1, width=0.55)
+        blend_over(rgb, sample_ramp(stone_r, np.array(0.84)), cr_hi, 0.55)
+        blend_over(rgb, sample_ramp(stone_r, np.array(0.06)), cr, 0.85)
+
+    # Biseles exteriores de la pieza de piedra
+    if w >= 4 and h >= 4:
+        rgb[0, :] = rgb[0, :] * 0.4 + sample_ramp(stone_r, np.array(0.88)) * 0.6
+        rgb[-1, :] = rgb[-1, :] * 0.35 + sample_ramp(stone_r, np.array(0.10)) * 0.65
+        rgb[:, 0] = rgb[:, 0] * 0.5 + sample_ramp(stone_r, np.array(0.75)) * 0.5
+        rgb[:, -1] = rgb[:, -1] * 0.4 + sample_ramp(stone_r, np.array(0.14)) * 0.6
+
+    # Musgo organico cayendo suavemente desde arriba (sin cuadros ni ruido)
+    if moss and w >= 6 and h >= 8:
+        drip = 0.16 + 0.14 * np.sin(fx * math.pi * 3.2 + 0.6) + 0.08 * np.cos(fx * math.pi * 6.4)
+        drip = np.clip(drip, 0.04, 0.40)
+        in_moss = fy < drip
+        m_val = 0.82 - 0.55 * (fy / np.maximum(0.05, drip)) - 0.15 * fx
+        m_rgb = sample_ramp(moss_r, m_val)
+        # Sombra sutil bajo el borde del musgo
+        under = (fy >= drip) & (fy < drip + 0.06)
+        rgb[under] = rgb[under] * 0.72
+        rgb[in_moss] = m_rgb[in_moss]
+
+    # Runa dorada FINA grabada en hueco (1px oscuro alrededor + nucleo dorado fino)
+    if rune and w >= 12 and h >= 14:
+        cx, cy = w * 0.5, h * 0.56
+        s = min(w, h) * 0.22
+        segs = [
+            (cx, cy - s * 1.15, cx, cy + s * 1.15),
+            (cx - s * 0.75, cy - s * 0.75, cx + s * 0.75, cy - s * 0.75),
+            (cx - s * 0.7, cy, cx, cy - s * 0.55),
+            (cx + s * 0.7, cy, cx, cy - s * 0.55),
+            (cx - s * 0.55, cy + s * 0.85, cx, cy + s * 0.35),
+            (cx + s * 0.55, cy + s * 0.85, cx, cy + s * 0.35),
+        ]
+        rm = np.zeros((h, w), dtype=np.float32)
+        rh = np.zeros((h, w), dtype=np.float32)
+        for x0, y0, x1, y1 in segs:
+            rm = np.maximum(rm, draw_aa_segment(rm, x0, y0, x1, y1, width=0.8))
+            rh = np.maximum(rh, draw_aa_segment(rh, x0, y0, x1, y1, width=2.0))
+        blend_over(rgb, sample_ramp(stone_r, np.array(0.06)), rh, 0.75)
+        blend_over(rgb, sample_ramp(glow_r, np.array(0.76)), rm, 0.95)
+        add_glow_px(glow, sample_ramp(glow_r, np.array(0.86)), rm)
+
+    return make_rgba(rgb), glow
 
 
-def paint_lightning_plate(im, glow_im, pri_r, gold_r, glow_r):
-    """Placa azul cobalto con marco dorado y rayo electrico nitido."""
-    paint_beveled_plate(im, pri_r, border=True, sheen=True, trim_r=gold_r, trim_edges=("frame",))
-    w, h = im.size
-    if w >= 6 and h >= 8:
-        cx = w // 2
-        bolt = [(cx + 1, 2), (cx - 1, h // 3), (cx + 1, h // 2), (cx - 1, 2 * h // 3), (cx, h - 3)]
-        for i in range(len(bolt) - 1):
-            x0, y0 = bolt[i]
-            x1, y1 = bolt[i + 1]
-            draw_line(im, x0 + 1, y0, x1 + 1, y1, glow_r[1])
-            draw_line(im, x0, y0, x1, y1, glow_r[3])
-            draw_line(glow_im, x0, y0, x1, y1, glow_r[4])
+def paint_scales_smooth(w, h, scale_r, glow_r=None, constellations=False):
+    """Escamas de dragon grandes, limpias y suavemente sombreadas (cero estatica 4x4)."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Escamas limpias de ~6-7 pixeles (perfecto a PPU=4!)
+    sw, sh = 6.5, 6.0
+    row = np.floor(yy / sh)
+    lx = ((xx + (row % 2) * (sw * 0.5)) % sw) / sw - 0.5   # -0.5..0.5
+    ly = (yy % sh) / sh                                     # 0..1
+    # Cada escama: escudo suavemente abovedado con borde inferior oscuro y centro luminoso arriba-izq
+    dist = np.hypot(lx * 1.65, (ly - 0.32) * 1.25)
+    scale_shade = np.clip(1.0 - dist * 0.85, 0.0, 1.0)
+    rim = (dist > 0.76) & (ly > 0.35)
+    hi = np.exp(-(((lx + 0.14) ** 2 + (ly - 0.22) ** 2) / 0.06)) * 0.25
+    val = 0.22 + 0.54 * scale_shade + hi - 0.16 * fy - 0.08 * fx
+    val = np.where(rim, val * 0.38, val)
+    rgb = sample_ramp(scale_r, val)
+    glow = empty_glow(w, h)
+
+    if constellations and glow_r is not None and w >= 14 and h >= 14:
+        pts = [(w * 0.26, h * 0.26), (w * 0.52, h * 0.42), (w * 0.76, h * 0.28), (w * 0.50, h * 0.70)]
+        lm = np.zeros((h, w), dtype=np.float32)
+        for i in range(len(pts) - 1):
+            lm = np.maximum(lm, draw_aa_segment(lm, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], width=0.55))
+        blend_over(rgb, sample_ramp(glow_r, np.array(0.45)), lm, 0.65)
+        add_glow_px(glow, sample_ramp(glow_r, np.array(0.55)), lm * 0.65)
+        for sx, sy in pts:
+            d = np.hypot(xx - sx, yy - sy)
+            star = np.exp(-(d * d) / 1.4)
+            blend_over(rgb, sample_ramp(glow_r, np.array(0.95)), star, 0.95)
+            add_glow_px(glow, sample_ramp(glow_r, np.array(0.98)), star)
+
+    return make_rgba(rgb), glow
 
 
-def paint_glow_gem(im, glow_im, cx, cy, rx, ry, glow_r, frame_r=None):
-    w, h = im.size
-    for y in range(max(0, cy - ry - 1), min(h, cy + ry + 2)):
-        for x in range(max(0, cx - rx - 1), min(w, cx + rx + 2)):
-            d = ((x - cx) / max(0.5, rx)) ** 2 + ((y - cy) / max(0.5, ry)) ** 2
-            if d <= 0.25:
-                put_px(im, x, y, glow_r[4])
-                put_px(glow_im, x, y, glow_r[4])
-            elif d <= 0.65:
-                put_px(im, x, y, glow_r[3])
-                put_px(glow_im, x, y, glow_r[3])
-            elif d <= 1.05:
-                put_px(im, x, y, glow_r[2])
-                put_px(glow_im, x, y, glow_r[2])
-            elif frame_r and d <= 1.65:
-                put_px(im, x, y, frame_r[3] if y < cy else frame_r[1])
+def paint_bone(w, h, bone_r, cracks=True):
+    """Hueso antiguo esculpido con curvatura organica suave y grietas finas."""
+    xx, yy, fx, fy = _coords(w, h)
+    cyl = np.cos((fx - 0.45) * math.pi * 0.95)
+    val = 0.36 + 0.44 * np.clip(cyl, 0.0, 1.0) - 0.22 * fy
+    rgb = sample_ramp(bone_r, val)
+    if w >= 4 and h >= 4:
+        rgb[0, :] = rgb[0, :] * 0.45 + sample_ramp(bone_r, np.array(0.92)) * 0.55
+        rgb[-1, :] = rgb[-1, :] * 0.4 + sample_ramp(bone_r, np.array(0.14)) * 0.6
+    if cracks and w >= 10 and h >= 10:
+        cr = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.25, h * 0.15, w * 0.42, h * 0.48, width=0.55)
+        blend_over(rgb, sample_ramp(bone_r, np.array(0.10)), cr, 0.75)
+    return make_rgba(rgb), empty_glow(w, h)
 
 
-def paint_fierce_visor(im, gim, pri_r, trim_r, glow_r, brow_h=7, narrow=True):
-    """Visera de caballero RPG agresiva (estilo Destructor/Manto Mortal):
-    ceja pesada baja, ojos estrechos inclinados, carrilleras blindadas y mentonera."""
-    w, h = im.size
-    cx = w // 2
-    ey = max(brow_h + 1, h // 2)
-    # Ceja pesada angular en V
-    fill_rect(im, 1, 1, w - 1, brow_h, pri_r[3])
-    fill_rect(im, 1, brow_h - 1, w - 1, brow_h + 1, trim_r[4])
-    fill_rect(im, cx - 2, brow_h, cx + 2, brow_h + 2, trim_r[3])
-    # Abertura de visera estrecha y feroz (no un cuadrado enorme!)
-    fill_rect(im, 3, ey, w - 3, ey + 3, (8, 8, 12, 255))
-    # Carrilleras diagonales + mentonera blindada abajo
-    fill_rect(im, 2, ey + 3, w - 2, h - 1, pri_r[2])
-    fill_rect(im, 3, ey + 3, cx - 1, ey + 4, pri_r[4])
-    fill_rect(im, cx + 1, ey + 3, w - 3, ey + 4, pri_r[4])
-    # Rejilla de respiracion en mentonera
-    fill_rect(im, cx - 2, ey + 4, cx + 2, h - 2, pri_r[0])
-    fill_rect(im, cx - 1, ey + 3, cx + 1, h - 2, trim_r[4])
-    # Puente nasal central
-    fill_rect(im, cx - 1, brow_h - 1, cx + 1, ey + 4, trim_r[4])
-    fill_rect(im, cx, brow_h, cx + 1, ey + 3, trim_r[5])
-    # Ojos feroces inclinados (3x1 + esquina interior brillante)
-    for side in (-1, 1):
-        ex0 = cx + side * 2 if side > 0 else cx - 5
-        fill_rect(im, ex0, ey + 1, ex0 + 3, ey + 2, glow_r[3])
-        fill_rect(gim, ex0, ey + 1, ex0 + 3, ey + 2, glow_r[4])
-        # Inclinacion agresiva en esquina exterior
-        outer_x = ex0 + 2 if side > 0 else ex0
-        put_px(im, outer_x, ey, glow_r[2])
-        put_px(gim, outer_x, ey, glow_r[3])
-        inner_x = ex0 if side > 0 else ex0 + 2
-        put_px(im, inner_x, ey + 1, glow_r[4])
-        put_px(gim, inner_x, ey + 1, glow_r[4])
+def paint_feather(w, h, main_r, edge_r, glow_r=None):
+    """Pluma esculpida con raquis luminoso y barbas diagonales suaves."""
+    xx, yy, fx, fy = _coords(w, h)
+    # Raquis central diagonal + barbas finas suaves
+    barbs = 0.07 * np.sin((fx * 2.5 + fy * 4.5) * math.pi * 2.0)
+    val = 0.84 - 0.38 * fy - 0.20 * fx + barbs
+    rgb = sample_ramp(main_r, val)
+    glow = empty_glow(w, h)
+    # Raquis brillante
+    quill = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.20, h * 0.92, w * 0.78, h * 0.08, width=0.85)
+    blend_over(rgb, sample_ramp(edge_r, np.array(0.92)), quill, 0.85)
+    if glow_r is not None:
+        add_glow_px(glow, sample_ramp(glow_r, np.array(0.85)), quill * 0.75)
+    if w >= 4 and h >= 4:
+        rgb[:, 0] = sample_ramp(edge_r, np.array(0.88))
+        rgb[0, :] = sample_ramp(edge_r, np.array(0.96))
+        rgb[:, -1] = sample_ramp(main_r, np.array(0.18))
+    return make_rgba(rgb), glow
 
 
-def paint_wing_feather(im, main_r, edge_r, glow_r=None):
-    """Pluma de ala esculpida con borde frontal brillante y barbas en diagonal."""
-    w, h = im.size
-    px = im.load()
-    for y in range(h):
-        fy = y / max(1, h - 1)
-        for x in range(w):
-            fx = x / max(1, w - 1)
-            barb = ((x + y) % 3 == 0)
-            v = 0.85 - 0.45 * fy - 0.2 * fx + (0.12 if barb else -0.06)
-            idx = max(1, min(len(main_r) - 1, int(v * (len(main_r) - 1))))
-            px[x, y] = main_r[idx]
-    for y in range(h):
-        put_px(im, 0, y, edge_r[-1] if y < h // 2 else edge_r[3])
-        put_px(im, w - 1, y, main_r[1])
-    for x in range(w):
-        put_px(im, x, 0, glow_r[3] if glow_r else edge_r[-1])
+def paint_lightning_metal(w, h, pri_r, gold_r, glow_r):
+    """Placa cobalto con marco dorado y rayo electrico FINO (glowmask delicado)."""
+    base_rgba, glow = paint_metal_plate(w, h, pri_r, sheen=True, trim_r=gold_r, trim_edges=("frame",))
+    if w < 10 or h < 12:
+        return base_rgba, glow
+    rgb = base_rgba[..., :3].astype(np.float32)
+    pts = [
+        (w * 0.56, h * 0.14),
+        (w * 0.38, h * 0.38),
+        (w * 0.58, h * 0.50),
+        (w * 0.40, h * 0.74),
+        (w * 0.52, h * 0.88),
+    ]
+    cm = np.zeros((h, w), dtype=np.float32)
+    hm = np.zeros((h, w), dtype=np.float32)
+    for i in range(len(pts) - 1):
+        cm = np.maximum(cm, draw_aa_segment(cm, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], width=0.85))
+        hm = np.maximum(hm, draw_aa_segment(hm, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], width=2.2))
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.45)), hm, 0.55)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.95)), cm, 0.95)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.92)), cm)
+    return make_rgba(rgb), glow
+
+
+def paint_brushed_iron(w, h, iron_r, inset=False):
+    """Acero forjado industrial limpio para Golem (cero ruido, degradado suave y biseles nitidos)."""
+    base_rgba, glow = paint_metal_plate(w, h, iron_r, sheen=True, bevel=True, inset=inset, wear=True)
+    if w >= 10 and h >= 10:
+        rgb = base_rgba[..., :3].astype(np.float32)
+        xx, yy, fx, fy = _coords(w, h)
+        # Ligera direccion de cepillado horizontal muy sutil (no ruido!)
+        brush = 0.025 * np.sin(yy * 1.4)
+        rgb = np.clip(rgb + brush[..., None] * 255.0, 0, 255)
+        base_rgba = make_rgba(rgb)
+    return base_rgba, glow
+
+
+def paint_gem_on_plate(base_rgba, glow, cx, cy, rx, ry, glow_r, bezel_r=None):
+    """Agrega una gema/nucleo facetado limpio con bisel metalico y glowmask SOLO en el nucleo."""
+    h, w = base_rgba.shape[:2]
+    xx, yy = np.mgrid[0:h, 0:w].astype(np.float32)
+    rgb = base_rgba[..., :3].astype(np.float32)
+    dx = (xx - cx) / max(0.8, rx)
+    dy = (yy - cy) / max(0.8, ry)
+    d = np.hypot(dx, dy)
+    if bezel_r is not None:
+        bez = (d >= 0.95) & (d <= 1.48)
+        bval = np.clip(0.75 - 0.35 * dy - 0.20 * dx, 0.1, 0.95)
+        brgb = sample_ramp(bezel_r, bval)
+        rgb[bez] = brgb[bez]
+    inside = d <= 1.0
+    gval = np.clip(0.95 - 0.65 * d - 0.18 * (dx + dy), 0.15, 1.0)
+    grgb = sample_ramp(glow_r, gval)
+    rgb[inside] = grgb[inside]
+    # Brillo especular fino arriba-izq
+    spec = np.exp(-(((dx + 0.32) ** 2 + (dy + 0.32) ** 2) / 0.12)) * inside
+    blend_over(rgb, np.array([255.0, 255.0, 255.0]), spec, 0.9)
+    # Glowmask solo en el centro brillante (no un bloque grande!)
+    g_core = np.clip((0.72 - d) / 0.45, 0.0, 1.0)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.88)), g_core)
+    return make_rgba(rgb, base_rgba[..., 3].astype(np.float32) / 255.0), glow
+
+
+def paint_slit_eyes(base_rgba, glow, glow_r, ey_frac=0.52, sep_frac=0.22,
+                    len_frac=0.20, tilt=0.28, dark_void=True, void_bounds=None):
+    """Pinta ojos rasgados feroces y FINOS en sombra profunda (estilo Destructor / Manto Mortal)."""
+    h, w = base_rgba.shape[:2]
+    rgb = base_rgba[..., :3].astype(np.float32)
+    xx, yy = np.mgrid[0:h, 0:w].astype(np.float32)
+    cx, cy = w * 0.5, h * ey_frac
+    if dark_void:
+        if void_bounds is None:
+            x0, y0, x1, y1 = int(w * 0.16), int(h * (ey_frac - 0.14)), int(w * 0.84), int(h * (ey_frac + 0.14))
+        else:
+            x0, y0, x1, y1 = void_bounds
+        rgb[max(0, y0):min(h, y1), max(0, x0):min(w, x1)] = np.array([7.0, 7.0, 11.0])
+    em = np.zeros((h, w), dtype=np.float32)
+    hm = np.zeros((h, w), dtype=np.float32)
+    for side in (-1.0, 1.0):
+        ix = cx + side * w * (sep_frac - len_frac * 0.45)
+        ox = cx + side * w * (sep_frac + len_frac * 0.55)
+        iy = cy + h * 0.025
+        oy = cy - h * (0.045 * tilt)
+        em = np.maximum(em, draw_aa_segment(em, ix, iy, ox, oy, width=max(1.0, h * 0.048)))
+        hm = np.maximum(hm, draw_aa_segment(hm, ix, iy, ox, oy, width=max(2.0, h * 0.10)))
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.28)), hm, 0.55)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.88)), em, 0.98)
+    hot = np.clip((em - 0.55) / 0.45, 0.0, 1.0)
+    blend_over(rgb, sample_ramp(glow_r, np.array(0.98)), hot, 0.95)
+    add_glow_px(glow, sample_ramp(glow_r, np.array(0.92)), em)
+    return make_rgba(rgb, base_rgba[..., 3].astype(np.float32) / 255.0), glow
+
+
+def paint_void_face(w, h, dark_col=(6, 7, 11)):
+    rgb = np.zeros((h, w, 3), dtype=np.float32)
+    rgb[:] = np.array(dark_col, dtype=np.float32)
+    return make_rgba(rgb), empty_glow(w, h)
 
 
 # ---------------------------------------------------------------------------
-# Constructor GeckoLib (.geo.json) + empacador de atlas 256x256 + glowmask
+# Constructor GeckoLib (.geo.json) con empaquetador diferido inteligente 256x256
 # ---------------------------------------------------------------------------
 class ArmorModelBuilder:
     def __init__(self, set_info):
         self.s = set_info
-        self.tex = Image.new("RGBA", (TEX_W, TEX_H), (0, 0, 0, 0))
-        self.glow = Image.new("RGBA", (TEX_W, TEX_H), (0, 0, 0, 0))
-        self.cx = 1
-        self.cy = 1
-        self.row_h = 0
         self.bones = {}
         self.bone_order = []
+        self.tiles = []          # lista de dicts: key, rgba, glow, hero
+        self.tile_by_key = {}    # hash -> index en self.tiles
+        self.uv_refs = []        # lista de (uv_dict_entry, tile_idx, flip_x)
+        self.tex = None
+        self.glow = None
+
         self.add_bone("bipedHead", None, [0, 24, 0])
         self.add_bone("armorHead", "bipedHead", [0, 24, 0])
         self.add_bone("bipedBody", None, [0, 24, 0])
@@ -623,57 +780,57 @@ class ArmorModelBuilder:
             self.bones[name] = b
             self.bone_order.append(name)
 
-    def _alloc(self, w, h):
-        w = max(1, min(64, int(w)))
-        h = max(1, min(64, int(h)))
-        if self.cx + w + 1 > TEX_W:
-            self.cx = 1
-            self.cy += self.row_h + 1
-            self.row_h = 0
-        if self.cy + h + 1 > TEX_H:
-            raise RuntimeError(f"Atlas 256x256 lleno en {self.s['id']} ({w}x{h} en y={self.cy})")
-        u, v = self.cx, self.cy
-        self.cx += w + 1
-        self.row_h = max(self.row_h, h)
-        return u, v
-
-    def _put_face(self, tile, glow_tile=None):
-        w, h = tile.size
-        u, v = self._alloc(w, h)
-        self.tex.paste(tile, (u, v))
-        if glow_tile is not None:
-            self.glow.paste(glow_tile, (u, v))
-        return {"uv": [u, v], "uv_size": [w, h]}
+    def _register_tile(self, rgba, glow, hero=False):
+        h, w = rgba.shape[:2]
+        digest = hashlib.blake2b(
+            f"{w}x{h}:".encode() + rgba.tobytes() + glow.tobytes(), digest_size=12
+        ).digest()
+        idx = self.tile_by_key.get(digest)
+        if idx is not None:
+            if hero:
+                self.tiles[idx]["hero"] = True
+            return idx
+        idx = len(self.tiles)
+        self.tiles.append({"rgba": rgba, "glow": glow, "w": w, "h": h, "hero": hero})
+        self.tile_by_key[digest] = idx
+        return idx
 
     def add_cube(self, bone, origin, size, painter, rot=None, pivot=None, inflate=0.0,
-                 faces=("north", "south", "east", "west", "up", "down"), share_sides=False, ppu=PPU):
+                 faces=("north", "south", "east", "west", "up", "down"),
+                 share_sides=False, ppu=PPU_HERO, hero=None):
+        if hero is None:
+            hero = (bone == "armorHead")
         sx, sy, sz = size
         dims = {
-            "north": (max(2, int(round(sx * ppu))), max(2, int(round(sy * ppu)))),
-            "south": (max(2, int(round(sx * ppu))), max(2, int(round(sy * ppu)))),
-            "east":  (max(2, int(round(sz * ppu))), max(2, int(round(sy * ppu)))),
-            "west":  (max(2, int(round(sz * ppu))), max(2, int(round(sy * ppu)))),
-            "up":    (max(2, int(round(sx * ppu))), max(2, int(round(sz * ppu)))),
-            "down":  (max(2, int(round(sx * ppu))), max(2, int(round(sz * ppu)))),
+            "north": (max(2, min(48, int(round(sx * ppu)))), max(2, min(56, int(round(sy * ppu))))),
+            "south": (max(2, min(48, int(round(sx * ppu)))), max(2, min(56, int(round(sy * ppu))))),
+            "east":  (max(2, min(48, int(round(sz * ppu)))), max(2, min(56, int(round(sy * ppu))))),
+            "west":  (max(2, min(48, int(round(sz * ppu)))), max(2, min(56, int(round(sy * ppu))))),
+            "up":    (max(2, min(48, int(round(sx * ppu)))), max(2, min(48, int(round(sz * ppu))))),
+            "down":  (max(2, min(48, int(round(sx * ppu)))), max(2, min(48, int(round(sz * ppu))))),
         }
         uv = {}
-        cached = {}
+        cached_idx = {}
         for f in faces:
             fw, fh = dims[f]
-            if share_sides and f in ("west", "south") and "north" in cached and dims["north"] == (fw, fh):
-                uv[f] = cached["north"]
-                continue
-            if share_sides and f == "west" and "east" in cached and dims["east"] == (fw, fh):
-                uv[f] = cached["east"]
-                continue
-            if share_sides and f == "down" and "up" in cached and dims["up"] == (fw, fh):
-                uv[f] = cached["up"]
-                continue
-            tile = new_tile(fw, fh)
-            gtile = new_tile(fw, fh)
-            painter(f, tile, gtile)
-            uv[f] = self._put_face(tile, gtile)
-            cached[f] = uv[f]
+            if share_sides:
+                if f in ("south", "east", "west") and "north" in cached_idx and dims["north"] == (fw, fh):
+                    tidx = cached_idx["north"]
+                elif f == "west" and "east" in cached_idx and dims["east"] == (fw, fh):
+                    tidx = cached_idx["east"]
+                elif f == "down" and "up" in cached_idx and dims["up"] == (fw, fh):
+                    tidx = cached_idx["up"]
+                else:
+                    rgba, glow = painter(f, fw, fh)
+                    tidx = self._register_tile(rgba, glow, hero=hero)
+                    cached_idx[f] = tidx
+            else:
+                rgba, glow = painter(f, fw, fh)
+                tidx = self._register_tile(rgba, glow, hero=hero)
+                cached_idx[f] = tidx
+            entry = {"uv": [0, 0], "uv_size": [fw, fh], "_tidx": tidx}
+            uv[f] = entry
+            self.uv_refs.append((entry, tidx, False))
 
         cube = {
             "origin": [round(float(x), 3) for x in origin],
@@ -691,22 +848,19 @@ class ArmorModelBuilder:
 
     def add_sym_cube(self, bone_r, bone_l, origin_r, size, painter, rot=None, pivot=None,
                      inflate=0.0, faces=("north", "south", "east", "west", "up", "down"),
-                     share_sides=False, ppu=PPU):
+                     share_sides=False, ppu=PPU_HERO, hero=None):
         cr = self.add_cube(bone_r, origin_r, size, painter, rot=rot, pivot=pivot,
-                           inflate=inflate, faces=faces, share_sides=share_sides, ppu=ppu)
+                           inflate=inflate, faces=faces, share_sides=share_sides, ppu=ppu, hero=hero)
         ox, oy, oz = origin_r
         sx, sy, sz = size
         origin_l = [-(ox + sx), oy, oz]
         uv_l = {}
         for f, fd in cr["uv"].items():
-            u, v = fd["uv"]
-            uw, uh = fd["uv_size"]
-            if f == "east":
-                uv_l["west"] = {"uv": [u + uw, v], "uv_size": [-uw, uh]}
-            elif f == "west":
-                uv_l["east"] = {"uv": [u + uw, v], "uv_size": [-uw, uh]}
-            elif f in ("north", "south", "up", "down"):
-                uv_l[f] = {"uv": [u + uw, v], "uv_size": [-uw, uh]}
+            tidx = fd["_tidx"]
+            target_f = "west" if f == "east" else "east" if f == "west" else f
+            entry = {"uv": [0, 0], "uv_size": [0, 0], "_tidx": tidx}
+            uv_l[target_f] = entry
+            self.uv_refs.append((entry, tidx, True))
         cl = {
             "origin": [round(float(x), 3) for x in origin_l],
             "size": [round(float(x), 3) for x in size],
@@ -722,28 +876,95 @@ class ArmorModelBuilder:
         self.bones[bone_l]["cubes"].append(cl)
         return cr, cl
 
-    def add_sym_limb(self, bone_r, bone_l, p0, p1, thickness, painter):
-        """Conecta dos puntos 3D exactos p0 -> p1 en espacio geo sin separaciones ni huecos."""
+    def add_sym_limb(self, bone_r, bone_l, p0, p1, thickness, painter, ppu=PPU_DET, overlap=0.22):
+        """Conecta dos puntos 3D exactos p0 -> p1 con solape limpio (cero huecos)."""
         v = np.array(p1, float) - np.array(p0, float)
         L = float(np.linalg.norm(v))
         if L < 1e-4:
             return
-        # Construir cubo alineado con +Y desde p0 hacia p1 y rotar exactamente
-        # Direccion en espacio bb (donde _to_bb niega X):
         vb = np.array([-v[0], v[1], v[2]], float) / L
-        # Queremos R @ [0,1,0] = vb. En armaduras_geo: _rot_of([rx,ry,rz]) = rot_matrix(-rx,-ry,rz) = Rz(rz) Ry(-ry) Rx(-rx)
-        # Si ry=0: Rz(rz) Rx(-rx) [0,1,0] = [-sin(rz)*cos(-rx), cos(rz)*cos(-rx), sin(-rx)]
-        # => -rx = asin(vb[2]) => rx = -deg(asin(vb[2]))
-        # => rz = atan2(-vb[0], vb[1])
         rx = -math.degrees(math.asin(max(-1.0, min(1.0, float(vb[2])))))
         rz = math.degrees(math.atan2(float(-vb[0]), float(vb[1])))
         t = thickness
-        origin = [p0[0] - t / 2, p0[1], p0[2] - t / 2]
-        self.add_sym_cube(bone_r, bone_l, origin, [t, L + t * 0.25, t], painter,
-                          rot=[rx, 0.0, rz], pivot=list(p0), share_sides=True)
+        ext = t * overlap
+        origin = [p0[0] - t / 2, p0[1] - ext * 0.5, p0[2] - t / 2]
+        self.add_sym_cube(bone_r, bone_l, origin, [t, L + ext, t], painter,
+                          rot=[rx, 0.0, rz], pivot=list(p0), share_sides=True, ppu=ppu)
 
-    def to_geo(self):
-        return {
+    def add_curved_horn(self, bone_r, bone_l, points, thicknesses, painters, ppu=PPU_DET):
+        """Cuerno/antena/colmillo curvo continuo de N segmentos (sin escalones ni huecos)."""
+        n = len(points) - 1
+        for i in range(n):
+            p = painters[i] if isinstance(painters, (list, tuple)) else painters
+            self.add_sym_limb(bone_r, bone_l, points[i], points[i + 1], thicknesses[i], p, ppu=ppu, overlap=0.32)
+
+    def _try_pack(self, tiles_scaled, pad):
+        order = sorted(range(len(tiles_scaled)),
+                       key=lambda i: (-tiles_scaled[i][1], -tiles_scaled[i][0]))
+        cx, cy, row_h = pad, pad, 0
+        pos = [None] * len(tiles_scaled)
+        for i in order:
+            w, h, _, _ = tiles_scaled[i]
+            if cx + w + pad > TEX_W:
+                cx = pad
+                cy += row_h + pad
+                row_h = 0
+            if cy + h + pad > TEX_H:
+                return None
+            pos[i] = (cx, cy, w, h)
+            cx += w + pad
+            row_h = max(row_h, h)
+        return pos
+
+    def finalize(self):
+        """Empaqueta todas las caras unicas con maxima resolucion dentro de 256x256."""
+        def scale_tile(t, sc):
+            if sc >= 0.999:
+                return t["w"], t["h"], t["rgba"], t["glow"]
+            nw = max(2, int(round(t["w"] * sc)))
+            nh = max(2, int(round(t["h"] * sc)))
+            im = Image.fromarray(t["rgba"], "RGBA").resize((nw, nh), Image.Resampling.LANCZOS)
+            gm = Image.fromarray(t["glow"], "RGBA").resize((nw, nh), Image.Resampling.NEAREST)
+            return nw, nh, np.array(im, dtype=np.uint8), np.array(gm, dtype=np.uint8)
+
+        chosen = None
+        chosen_tiles = None
+        for pad in (1, 0):
+            for non_hero_sc, hero_sc in (
+                (1.0, 1.0), (0.85, 1.0), (0.75, 1.0), (0.65, 1.0),
+                (0.65, 0.85), (0.55, 0.80), (0.50, 0.72),
+            ):
+                scaled = [scale_tile(t, hero_sc if t["hero"] else non_hero_sc) for t in self.tiles]
+                pos = self._try_pack(scaled, pad)
+                if pos is not None:
+                    chosen = pos
+                    chosen_tiles = scaled
+                    break
+            if chosen is not None:
+                break
+
+        if chosen is None:
+            raise RuntimeError(f"Atlas 256x256 lleno en {self.s['id']} ({len(self.tiles)} tiles unicos)")
+
+        tex_arr = np.zeros((TEX_H, TEX_W, 4), dtype=np.uint8)
+        glow_arr = np.zeros((TEX_H, TEX_W, 4), dtype=np.uint8)
+        for (u, v, w, h), (_, _, rgba, glow) in zip(chosen, chosen_tiles):
+            tex_arr[v:v + h, u:u + w] = rgba
+            glow_arr[v:v + h, u:u + w] = glow
+
+        for entry, tidx, flip_x in self.uv_refs:
+            u, v, w, h = chosen[tidx]
+            if flip_x:
+                entry["uv"] = [u + w, v]
+                entry["uv_size"] = [-w, h]
+            else:
+                entry["uv"] = [u, v]
+                entry["uv_size"] = [w, h]
+            entry.pop("_tidx", None)
+
+        self.tex = Image.fromarray(tex_arr, "RGBA")
+        self.glow = Image.fromarray(glow_arr, "RGBA")
+        geo = {
             "format_version": "1.12.0",
             "minecraft:geometry": [{
                 "description": {
@@ -757,524 +978,163 @@ class ArmorModelBuilder:
                 "bones": [self.bones[name] for name in self.bone_order],
             }],
         }
+        return geo, self.tex, self.glow
 
 
 # ---------------------------------------------------------------------------
-# Pintores especializados por parte (torso, casco, hombreras, piernas, botas)
+# Helpers de escultura 3D reutilizables (hombreras en capas, calaveras 3D, peto en V)
 # ---------------------------------------------------------------------------
-def _visor_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-    gld = s.get("gold", trm)
-
-    def paint(face, im, gim):
-        w, h = im.size
-        if sid in ("nigromante", "espectro"):
-            paint_cloth(im, pri, folds=3, smoke_r=(trm if sid == "espectro" else None))
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=(face != "north"), moss=True)
-        elif sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=(face != "north"))
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=False)
-        elif sid == "eclipse":
-            paint_fur(im, trm)
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True)
-        elif sid in ("tormenta", "paladin_solar"):
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top", "bottom"))
-        elif sid == "escarcha":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top",))
-        else:
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("bottom",))
-
-        if face != "north":
-            return
-
-        cx, cy = w // 2, h // 2
-        if sid == "colmena":
-            paint_beveled_plate(im, pri, border=True, sheen=True)
-            fill_rect(im, 2, cy - 3, w - 2, h - 3, sec[0])
-            # 6 ojos rubi facetados brillantes
-            eyes = [(cx - 4, cy, 3, 2), (cx + 1, cy, 3, 2),
-                    (cx - 7, cy - 2, 2, 2), (cx + 5, cy - 2, 2, 2),
-                    (cx - 3, cy - 4, 2, 1), (cx + 1, cy - 4, 2, 1)]
-            for ex, ey, ew, eh in eyes:
-                fill_rect(im, ex, ey, ex + ew, ey + eh, glw[2])
-                fill_rect(gim, ex, ey, ex + ew, ey + eh, glw[3])
-                put_px(im, ex, ey, glw[4])
-                put_px(gim, ex, ey, glw[4])
-            fill_rect(im, 2, 2, w - 2, 4, trm[3])
-            fill_rect(im, 2, 4, w - 2, 5, pri[0])
-        elif sid == "eclipse":
-            # Abertura profunda de capucha de lobo + ojos ambar feroces rasgados
-            fill_rect(im, 3, 5, w - 3, h - 2, (7, 8, 13, 255))
-            # Colmillos blancos en borde superior
-            for fx in (4, w - 6):
-                fill_rect(im, fx, 5, fx + 2, 8, trm[-1])
-                put_px(im, fx, 8, trm[-2])
-            # Ojos ambar rasgados (agresivos, estrechos!)
-            for side in (-1, 1):
-                ex = cx + 2 if side > 0 else cx - 5
-                fill_rect(im, ex, cy + 1, ex + 3, cy + 2, glw[3])
-                fill_rect(gim, ex, cy + 1, ex + 3, cy + 2, glw[4])
-                put_px(im, ex + (2 if side > 0 else 0), cy, glw[2])
-                put_px(gim, ex + (2 if side > 0 else 0), cy, glw[3])
-            fill_rect(im, 2, 3, w - 2, 5, trm[-1])
-        elif sid == "brasas":
-            paint_fierce_visor(im, gim, pri, sec, glw, brow_h=7)
-            # Grieta volcanica en puente nasal y frente
-            fill_rect(im, cx - 1, 2, cx + 1, 7, glw[2])
-            fill_rect(gim, cx - 1, 2, cx + 1, 7, glw[3])
-            fill_rect(im, cx - 1, cy + 4, cx + 1, h - 2, glw[2])
-            fill_rect(gim, cx - 1, cy + 4, cx + 1, h - 2, glw[3])
-        elif sid == "vacio":
-            paint_beveled_plate(im, pri, trim_r=trm, trim_edges=("frame",))
-            paint_fierce_visor(im, gim, pri, trm, glw, brow_h=7)
-            paint_glow_gem(im, gim, cx, 4, 2, 2, glw, trm)
-        elif sid == "escarcha":
-            paint_beveled_plate(im, pri, trim_r=trm, trim_edges=("frame",))
-            paint_fierce_visor(im, gim, pri, trm, glw, brow_h=7)
-            paint_glow_gem(im, gim, cx, 4, 2, 2, glw, trm)
-        elif sid == "tormenta":
-            paint_beveled_plate(im, pri, trim_r=trm, trim_edges=("frame",))
-            paint_fierce_visor(im, gim, pri, trm, glw, brow_h=7)
-            paint_glow_gem(im, gim, cx, 4, 2, 2, glw, trm)
-        elif sid == "paladin_solar":
-            paint_beveled_plate(im, pri, trim_r=trm, trim_edges=("frame",))
-            paint_fierce_visor(im, gim, pri, trm, glw, brow_h=7)
-            # Cruz templaria dorada sobre frente y nariz
-            fill_rect(im, cx - 1, 2, cx + 1, h - 2, trm[4])
-            fill_rect(im, cx - 1, 2, cx, h - 2, trm[5])
-        elif sid == "nigromante":
-            # Abertura ojival de capucha negra (no un cuadrado!) + ojos esmeralda feroces
-            for y in range(4, h - 1):
-                inset = max(2, 6 - (y - 4) // 2) if y < 10 else 3
-                fill_rect(im, inset, y, w - inset, y + 1, (5, 7, 10, 255))
-                put_px(im, inset - 1, y, pri[4])
-                put_px(im, w - inset, y, pri[3])
-            for side in (-1, 1):
-                ex = cx + 2 if side > 0 else cx - 5
-                fill_rect(im, ex - 1, cy - 1, ex + 4, cy + 3, glw[0])
-                fill_rect(im, ex, cy, ex + 3, cy + 2, glw[3])
-                fill_rect(gim, ex, cy, ex + 3, cy + 2, glw[4])
-                put_px(im, ex + (0 if side > 0 else 2), cy, glw[4])
-        elif sid == "reliquia_antigua":
-            paint_fierce_visor(im, gim, pri, pri, glw, brow_h=7)
-            # Runa dorada en la frente + musgo cayendo sobre la visera
-            fill_rect(im, cx - 1, 2, cx + 1, 6, glw[3])
-            fill_rect(gim, cx - 1, 2, cx + 1, 6, glw[4])
-            fill_rect(im, 2, 1, 5, 7, trm[3])
-            fill_rect(im, 3, 2, 5, 9, trm[4])
-        elif sid == "golem_hierro":
-            fill_rect(im, 2, cy - 2, w - 2, cy + 2, (16, 10, 12, 255))
-            fill_rect(im, 3, cy - 1, w - 3, cy + 1, glw[3])
-            fill_rect(gim, 3, cy - 1, w - 3, cy + 1, glw[4])
-            fill_rect(im, cx - 1, cy + 1, cx + 1, h - 1, pri[5])
-            fill_rect(im, cx - 2, cy + 1, cx - 1, h - 1, pri[1])
-            fill_rect(im, cx + 1, cy + 1, cx + 2, h - 1, pri[1])
-        elif sid == "espectro":
-            fill_rect(im, 2, 3, w - 2, h - 1, (5, 5, 9, 255))
-        elif sid == "dragon_estelar":
-            fill_rect(im, 2, cy - 2, w - 2, cy + 2, pri[0])
-            for side in (-1, 1):
-                ex = cx + 2 if side > 0 else cx - 5
-                fill_rect(im, ex, cy - 1, ex + 3, cy + 1, glw[3])
-                fill_rect(gim, ex, cy - 1, ex + 3, cy + 1, glw[4])
-                put_px(im, ex + (2 if side > 0 else 0), cy - 2, glw[2])
-                put_px(gim, ex + (2 if side > 0 else 0), cy - 2, glw[3])
-    return paint
+def _solid(r, sheen=True, bevel=True, trim_r=None, trim_edges=(), wear=True):
+    return lambda f, w, h: paint_metal_plate(w, h, r, sheen=sheen, bevel=bevel,
+                                             trim_r=trim_r, trim_edges=trim_edges, wear=wear)
 
 
-def _body_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-    gld = s.get("gold", trm)
-
-    def paint(face, im, gim):
-        w, h = im.size
-        cx = w // 2
-        if sid == "colmena":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top", "bottom"))
-            if face == "north":
-                fill_rect(im, 1, 2, w - 1, 4, trm[3])
-                draw_line(im, 2, 4, cx, 10, pri[0])
-                draw_line(im, w - 3, 4, cx, 10, pri[0])
-                draw_line(im, 2, 3, cx, 9, trm[4])
-                draw_line(im, w - 3, 3, cx, 9, trm[4])
-                paint_glow_gem(im, gim, cx, 9, 2, 2, glw, trm)
-                for ay in (14, 17):
-                    fill_rect(im, 3, ay, w - 3, ay + 1, pri[0])
-                    fill_rect(im, 4, ay + 1, w - 4, ay + 2, pri[5])
-            elif face == "south":
-                fill_rect(im, cx - 2, 3, cx + 2, h - 5, pri[4])
-                fill_rect(im, cx - 1, 4, cx + 1, h - 6, trm[3])
-                for sy in (6, 11, 16):
-                    paint_glow_gem(im, gim, cx - 4, sy, 1, 1, glw, trm)
-                    paint_glow_gem(im, gim, cx + 4, sy, 1, 1, glw, trm)
-        elif sid == "eclipse":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("bottom",))
-            if face == "north":
-                fur = new_tile(w, 6)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-                fill_rect(im, 0, 6, w, 7, pri[0])
-                fill_rect(im, cx - 1, 7, cx + 1, 18, pri[0])
-                for y in range(8, 16):
-                    for x in range(cx - 4, cx + 4):
-                        d1 = (x - cx) ** 2 + (y - 12) ** 2
-                        d2 = (x - (cx + 1.8)) ** 2 + (y - 12) ** 2
-                        if d1 <= 10.5 and d2 >= 6.5:
-                            put_px(im, x, y, gld[4])
-                            put_px(gim, x, y, glw[3])
-                        elif d1 <= 12.5:
-                            put_px(im, x, y, pri[0])
-            elif face == "south":
-                paint_cloth(im, sec, trim_r=trm, folds=4)
-                fur = new_tile(w, 5)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-        elif sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=True)
-            if face == "north":
-                paint_glow_gem(im, gim, cx, 9, 3, 3, glw, pri)
-                for ay in (14, 17):
-                    fill_rect(im, 2, ay, w - 2, ay + 1, glw[2])
-                    fill_rect(gim, 2, ay, w - 2, ay + 1, glw[3])
-        elif sid == "vacio":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-            if face in ("north", "south"):
-                draw_line(im, 2, 2, w - 3, 16, trm[4])
-                draw_line(im, w - 3, 2, 2, 16, trm[4])
-                draw_line(im, 2, 3, w - 3, 17, trm[1])
-                draw_line(im, w - 3, 3, 2, 17, trm[1])
-                paint_glow_gem(im, gim, cx, 9, 2, 3, glw, trm)
-                for rx in (4, w - 5):
-                    fill_rect(im, rx, 7, rx + 1, 12, glw[3])
-                    fill_rect(gim, rx, 7, rx + 1, 12, glw[4])
-                    put_px(im, rx + (1 if rx < cx else -1), 9, glw[3])
-                    put_px(gim, rx + (1 if rx < cx else -1), 9, glw[4])
-        elif sid == "escarcha":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-            if face == "north":
-                fur = new_tile(w, 5)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-                paint_glow_gem(im, gim, cx, 10, 3, 3, glw, trm)
-                fill_rect(im, 2, 15, w - 2, 16, trm[4])
-            elif face == "south":
-                fur = new_tile(w, 5)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-                paint_glow_gem(im, gim, cx, 11, 2, 4, glw, trm)
-        elif sid == "tormenta":
-            paint_lightning_plate(im, gim, pri, trm, glw)
-            if face == "north":
-                draw_line(im, 2, 3, cx, 11, trm[4])
-                draw_line(im, w - 3, 3, cx, 11, trm[4])
-                draw_line(im, 2, 4, cx, 12, trm[1])
-                draw_line(im, w - 3, 4, cx, 12, trm[1])
-                paint_glow_gem(im, gim, cx, 8, 2, 2, glw, trm)
-        elif sid == "paladin_solar":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-            if face == "north":
-                paint_glow_gem(im, gim, cx, 10, 3, 3, glw, trm)
-                for dx, dy in ((0, -5), (0, 5), (-5, 0), (5, 0), (-4, -4), (4, -4), (-4, 4), (4, 4)):
-                    draw_line(im, cx + dx // 2, 10 + dy // 2, cx + dx, 10 + dy, trm[4])
-                    put_px(gim, cx + dx, 10 + dy, glw[3])
-            elif face == "south":
-                fill_rect(im, cx - 1, 4, cx + 1, 18, trm[4])
-                fill_rect(im, 4, 8, w - 4, 10, trm[4])
-                paint_glow_gem(im, gim, cx, 9, 2, 2, glw, trm)
-        elif sid == "nigromante":
-            paint_cloth(im, pri, folds=3)
-            if face == "north":
-                fill_rect(im, cx - 1, 3, cx + 1, 19, trm[4])
-                fill_rect(im, cx, 3, cx + 1, 19, trm[2])
-                for ry in (5, 8, 11, 14):
-                    rw = 7 if ry < 14 else 5
-                    fill_rect(im, cx - rw, ry, cx - 1, ry + 2, trm[4])
-                    fill_rect(im, cx + 1, ry, cx + rw, ry + 2, trm[4])
-                    fill_rect(im, cx - rw, ry + 1, cx - 1, ry + 2, trm[2])
-                    fill_rect(im, cx + 1, ry + 1, cx + rw, ry + 2, trm[2])
-                    put_px(im, cx - rw, ry, trm[5])
-                    put_px(im, cx + rw - 1, ry, trm[5])
-                paint_glow_gem(im, gim, cx, 10, 2, 2, glw, None)
-            elif face == "south":
-                for vy in range(4, 19, 3):
-                    fill_rect(im, cx - 2, vy, cx + 2, vy + 2, trm[4])
-                    fill_rect(im, cx - 1, vy + 1, cx + 1, vy + 2, trm[1])
-                paint_glow_gem(im, gim, cx, 10, 1, 2, glw, None)
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=False, moss=True)
-            if face in ("north", "south"):
-                fill_rect(im, 2, 6, w - 2, 13, pri[1])
-                fill_rect(im, 3, 7, w - 3, 12, pri[2])
-                for gx in (5, cx - 2, cx + 1, w - 6):
-                    fill_rect(im, gx, 8, gx + 1, 11, glw[3])
-                    fill_rect(gim, gx, 8, gx + 1, 11, glw[4])
-                    put_px(im, gx + 1, 8, glw[2])
-                    put_px(gim, gx + 1, 8, glw[3])
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True, inset_panel=True)
-            if face == "north":
-                paint_glow_gem(im, gim, cx, 10, 3, 3, glw, trm)
-                for rx, ry in ((cx - 4, 6), (cx + 4, 6), (cx - 4, 14), (cx + 4, 14)):
-                    put_px(im, rx, ry, trm[-1])
-                    put_px(im, rx, ry + 1, pri[0])
-            elif face == "south":
-                for vy in (6, 10, 14):
-                    fill_rect(im, 4, vy, w - 4, vy + 2, pri[0])
-                    fill_rect(im, 5, vy, w - 5, vy + 1, glw[2])
-                    fill_rect(gim, 5, vy, w - 5, vy + 1, glw[3])
-        elif sid == "espectro":
-            paint_cloth(im, pri, folds=4, smoke_r=trm)
-            if face in ("north", "south"):
-                # Bandas cruzadas de sudario gris-azulado + brillo espectral tenue
-                draw_line(im, 2, 2, w - 3, 15, sec[5])
-                draw_line(im, w - 3, 2, 2, 15, sec[5])
-                draw_line(im, 2, 3, w - 3, 16, pri[0])
-                draw_line(im, w - 3, 3, 2, 16, pri[0])
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=(face in ("north", "south")))
-            if face == "north":
-                draw_line(im, 2, 3, cx, 11, trm[4])
-                draw_line(im, w - 3, 3, cx, 11, trm[4])
-                paint_glow_gem(im, gim, cx, 9, 2, 3, glw, trm)
-
-        # Cinturon continuo en la base del torso
-        if face in ("north", "south", "east", "west") and h >= 20:
-            by = h - 5
-            belt_r = sec if sid == "paladin_solar" else pri
-            fill_rect(im, 0, by, w, by + 4, belt_r[1])
-            fill_rect(im, 0, by, w, by + 1, pri[0])
-            fill_rect(im, 0, by + 1, w, by + 2, gld[3] if sid in ("tormenta", "paladin_solar", "vacio") else trm[2])
-            fill_rect(im, 0, by + 3, w, by + 4, pri[0])
-            if face == "north":
-                fill_rect(im, cx - 3, by - 1, cx + 3, by + 4, gld[1])
-                fill_rect(im, cx - 2, by, cx + 2, by + 3, gld[4])
-                put_px(im, cx - 1, by + 1, glw[3])
-                put_px(gim, cx - 1, by + 1, glw[4])
-                put_px(im, cx, by + 1, glw[4])
-                put_px(gim, cx, by + 1, glw[4])
-    return paint
+def _trim_bevel(r):
+    return lambda f, w, h: paint_metal_plate(w, h, r, sheen=True, bevel=False, wear=False)
 
 
-def _arm_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-    gld = s.get("gold", trm)
-
-    def paint(face, im, gim):
-        w, h = im.size
-        if sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=False)
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=(h >= 12), moss=True)
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=False)
-        elif sid == "tormenta":
-            paint_lightning_plate(im, gim, pri, trm, glw)
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True)
-        elif sid in ("nigromante", "espectro"):
-            paint_cloth(im, pri, folds=2, smoke_r=(trm if sid == "espectro" else None))
-        else:
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top", "bottom"))
-
-        if face in ("north", "south", "east", "west") and h >= 18:
-            elbow = h // 2
-            fill_rect(im, 0, elbow - 1, w, elbow + 1, pri[0])
-            fill_rect(im, 1, elbow + 1, w - 1, elbow + 3, trm[3])
-            gy = h - 7
-            fill_rect(im, 0, gy, w, gy + 1, pri[0])
-            fill_rect(im, 1, gy + 1, w - 1, gy + 2, gld[4] if sid in ("tormenta", "paladin_solar") else trm[4])
-            fill_rect(im, 1, gy + 2, w - 1, h - 1, sec[3] if sid == "paladin_solar" else pri[2])
-            fill_rect(im, 0, h - 1, w, h, pri[1])
-            if sid == "escarcha":
-                fur = new_tile(w, 3)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, gy - 1))
-            elif sid == "nigromante":
-                fill_rect(im, w // 2 - 1, elbow + 2, w // 2 + 1, h - 2, trm[4])
-            elif sid == "vacio":
-                fill_rect(im, w // 2, elbow + 2, w // 2 + 1, h - 3, glw[3])
-                fill_rect(gim, w // 2, elbow + 2, w // 2 + 1, h - 3, glw[4])
-            elif sid == "dragon_estelar":
-                put_px(im, w // 2, gy + 3, glw[3])
-                put_px(gim, w // 2, gy + 3, glw[4])
-    return paint
+def add_layered_pauldron(m, main_p, trim_p, top_crest_p=None, heavy=False, slope=16):
+    """Hombrera en 3 placas solapadas inclinadas + ribete biselado (dentro del limite CAP=4.5)."""
+    # Capa inferior (cubre deltoides con inclinacion suave)
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.7, 19.0, -3.05], [5.8, 3.6, 6.1],
+                   main_p, rot=[0, 0, -slope], pivot=[-6.4, 21.5, 0], share_sides=True, ppu=PPU_DET)
+    # Capa media solapada
+    w2 = 6.4 if heavy else 6.0
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.3 if heavy else -10.1, 21.2, -3.25], [w2, 3.3, 6.5],
+                   main_p, rot=[0, 0, -(slope + 8)], pivot=[-6.6, 22.8, 0], share_sides=True, ppu=PPU_HERO)
+    # Bisel metalico fino en el borde inferior de la hombrera
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.5 if heavy else -10.2, 20.6, -3.45], [w2 + 0.3, 0.7, 6.9],
+                   trim_p, rot=[0, 0, -(slope + 8)], pivot=[-6.6, 22.8, 0], share_sides=True, ppu=PPU_DET)
+    # Corona/cresta superior inclinada
+    if top_crest_p is not None:
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.6, 23.8, -2.5], [4.6, 1.7, 5.0],
+                       top_crest_p, rot=[0, 0, -(slope + 16)], pivot=[-7.0, 24.4, 0], share_sides=True, ppu=PPU_DET)
 
 
-def _pauldron_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-
-    def paint(face, im, gim):
-        w, h = im.size
-        if sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=True)
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=True, moss=True)
-        elif sid == "tormenta":
-            paint_lightning_plate(im, gim, pri, trm, glw)
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=(face in ("north", "east", "west")))
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True, inset_panel=True)
-        elif sid == "nigromante":
-            paint_beveled_plate(im, trm, sheen=True)
-            if face in ("east", "west", "north") and w >= 6 and h >= 6:
-                cx, cy = w // 2, h // 2
-                fill_rect(im, cx - 2, cy - 1, cx, cy + 1, pri[0])
-                fill_rect(im, cx + 1, cy - 1, cx + 3, cy + 1, pri[0])
-                put_px(im, cx - 1, cy, glw[3])
-                put_px(gim, cx - 1, cy, glw[4])
-                put_px(im, cx + 1, cy, glw[3])
-                put_px(gim, cx + 1, cy, glw[4])
-                fill_rect(im, cx - 1, cy + 2, cx + 2, h - 1, trm[1])
-        elif sid == "espectro":
-            paint_cloth(im, pri, tattered=True, folds=3, smoke_r=trm)
-        elif sid == "eclipse":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top", "bottom"))
-            if face in ("north", "east", "west") and h >= 6:
-                fur = new_tile(w, 3)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-        elif sid == "escarcha":
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-            if w >= 6 and h >= 6:
-                paint_glow_gem(im, gim, w // 2, h // 2, 1, 2, glw, trm)
-        else:
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-            if sid == "vacio" and w >= 6 and h >= 6:
-                paint_glow_gem(im, gim, w // 2, h // 2, 1, 1, glw, trm)
-    return paint
+def add_sculpted_v_cuirass(m, under_p, plate_p, trim_p, belt_p, buckle_p, back_p=None,
+                           tabard_p=None, has_gorget=True):
+    """Peto RPG en capas: cota/tela interior + pectorales angulados en V + lames + cinturon en V."""
+    # Capa base interior (cubre 100% piel sin huecos)
+    m.add_cube("armorBody", [-4.65, 11.4, -2.55], [9.3, 12.9, 5.1], under_p, ppu=PPU_HERO)
+    # Gorjal/cuello blindado en angulo
+    if has_gorget:
+        m.add_cube("armorBody", [-4.2, 22.5, -3.15], [8.4, 2.0, 6.3], plate_p, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorBody", [-3.8, 22.2, -3.45], [7.6, 0.65, 1.0], trim_p, rot=[12, 0, 0], share_sides=True, ppu=PPU_DET)
+    # Placas pectorales izquierda y derecha en angulo (formando pecho en V, no caja plana!)
+    m.add_sym_cube("armorBody", "armorBody", [-4.65, 17.6, -3.55], [4.75, 5.1, 1.35], plate_p,
+                   rot=[9, 10, -5], pivot=[0.0, 20.5, -2.8], share_sides=True, ppu=PPU_HERO)
+    # Ribete biselado en V en el borde inferior del pectoral
+    m.add_sym_cube("armorBody", "armorBody", [-4.55, 17.15, -3.80], [4.6, 0.65, 0.9], trim_p,
+                   rot=[10, 10, -14], pivot=[0.0, 17.4, -3.3], share_sides=True, ppu=PPU_DET)
+    # Lames abdominales escalonados (se estrechan hacia la cintura)
+    m.add_cube("armorBody", [-3.85, 15.1, -3.30], [7.7, 2.5, 1.1], plate_p, rot=[5, 0, 0], share_sides=True, ppu=PPU_DET)
+    m.add_cube("armorBody", [-3.35, 13.1, -3.15], [6.7, 2.1, 1.0], plate_p, rot=[3, 0, 0], share_sides=True, ppu=PPU_DET)
+    # Espalda esculpida (omoplatos en angulo + columna)
+    bp = back_p or plate_p
+    m.add_sym_cube("armorBody", "armorBody", [-4.5, 17.5, 2.15], [4.4, 5.2, 1.15], bp,
+                   rot=[-8, -10, -4], pivot=[0.0, 20.5, 2.6], share_sides=True, ppu=PPU_DET)
+    m.add_cube("armorBody", [-1.2, 13.4, 2.35], [2.4, 9.6, 1.0], trim_p, share_sides=True, ppu=PPU_DET)
+    # Cinturon en V (dos correas inclinadas que convergen en la hebilla central!)
+    m.add_cube("armorBody", [-4.9, 11.6, -2.95], [9.8, 2.1, 5.9], belt_p, share_sides=True, ppu=PPU_DET)
+    m.add_sym_cube("armorBody", "armorBody", [-4.8, 11.7, -3.40], [4.9, 1.5, 0.85], trim_p,
+                   rot=[0, 6, -10], pivot=[0.0, 12.1, -3.1], share_sides=True, ppu=PPU_DET)
+    m.add_cube("armorBody", [-1.5, 11.1, -3.75], [3.0, 2.7, 1.05], buckle_p, share_sides=True, ppu=PPU_HERO)
+    # Tabardo / faldeta en V al frente
+    if tabard_p is not None:
+        m.add_cube("armorBody", [-2.9, 7.2, -3.25], [5.8, 4.6, 0.75], tabard_p,
+                   rot=[-7, 0, 0], pivot=[0, 11.5, -2.9], share_sides=True, ppu=PPU_HERO)
 
 
-def _leg_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-    gld = s.get("gold", trm)
+def add_sculpted_arms_legs_boots(m, sleeve_p, gauntlet_p, trim_p, leg_p, knee_p, boot_p,
+                                 tasset_p=None, fur_cuff_p=None, knee_gem_p=None):
+    """Brazos, guanteletes, musleras en angulo, rodilleras facetadas y botas con puntera."""
+    # Brazos interiores (0% piel visible hasta y=11.1)
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-8.55, 11.1, -2.55], [5.0, 13.4, 5.1], sleeve_p, ppu=PPU_DET)
+    # Codera angulada
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.05, 16.4, -2.85], [5.7, 2.3, 5.7], trim_p,
+                   rot=[6, 0, -8], pivot=[-6.2, 17.5, 0], share_sides=True, ppu=PPU_DET)
+    # Guantelete acampanado con ribete superior
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-8.95, 11.15, -2.95], [5.65, 4.7, 5.9], gauntlet_p,
+                   share_sides=True, ppu=PPU_DET)
+    m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.15, 15.1, -3.15], [6.0, 0.9, 6.3],
+                   fur_cuff_p or trim_p, rot=[0, 0, -6], pivot=[-6.2, 15.5, 0], share_sides=True, ppu=PPU_DET)
 
-    def paint(face, im, gim):
-        w, h = im.size
-        if sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=False)
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=(face == "north"), moss=True)
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=False)
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True)
-        elif sid in ("nigromante", "espectro"):
-            paint_cloth(im, pri, tattered=(sid == "espectro" and h >= 18), folds=2,
-                        smoke_r=(trm if sid == "espectro" else None))
-        else:
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top", "bottom"))
+    # Piernas interiores (0% piel)
+    m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-4.45, 0.0, -2.45], [4.9, 12.2, 4.9], leg_p, ppu=PPU_DET)
+    # Musleras/faldones laterales en angulo (silueta en V hacia afuera en la cadera!)
+    if tasset_p is not None:
+        m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-4.95, 7.6, -2.95], [5.35, 4.7, 5.9], tasset_p,
+                       rot=[0, 0, -10], pivot=[-2.2, 12.0, 0], share_sides=True, ppu=PPU_DET)
+    # Rodillera 3D facetada (centro + aleta lateral en angulo)
+    m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-3.85, 4.9, -3.15], [3.5, 3.1, 1.05], knee_p,
+                   rot=[12, 0, 0], pivot=[-2.1, 6.5, -2.6], share_sides=True, ppu=PPU_DET)
+    m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-4.75, 5.3, -2.45], [1.1, 2.4, 3.2], trim_p,
+                   rot=[0, 12, -12], pivot=[-4.2, 6.5, -1.0], share_sides=True, ppu=PPU_DET)
+    if knee_gem_p is not None:
+        m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-2.75, 5.7, -3.45], [1.3, 1.5, 0.65], knee_gem_p,
+                       rot=[12, 0, 0], pivot=[-2.1, 6.5, -2.6], share_sides=True, ppu=PPU_DET)
 
-        if face in ("north", "south", "east", "west") and h >= 16:
-            ky = h // 2 - 2
-            fill_rect(im, 1, ky, w - 1, ky + 4, pri[4] if sid != "nigromante" else trm[4])
-            fill_rect(im, 1, ky, w - 1, ky + 1, gld[4] if sid in ("tormenta", "paladin_solar") else trm[4])
-            fill_rect(im, 0, ky + 4, w, ky + 5, pri[0])
-            if face == "north":
-                if sid in ("vacio", "escarcha", "tormenta", "brasas", "colmena", "dragon_estelar"):
-                    paint_glow_gem(im, gim, w // 2, ky + 2, 1, 1, glw, trm)
-                elif sid == "nigromante":
-                    put_px(im, w // 2 - 1, ky + 2, pri[0])
-                    put_px(im, w // 2 + 1, ky + 2, pri[0])
-                elif sid == "paladin_solar":
-                    fill_rect(im, w // 2 - 1, ky + 1, w // 2 + 1, ky + 3, trm[4])
-    return paint
-
-
-def _boot_painter(s):
-    sid = s["id"]
-    pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
-    gld = s.get("gold", trm)
-
-    def paint(face, im, gim):
-        w, h = im.size
-        if sid == "brasas":
-            paint_magma_cracks(im, gim, pri, glw, branches=False)
-        elif sid == "reliquia_antigua":
-            paint_carved_stone(im, gim, pri, trm, glw, rune=False, moss=False)
-        elif sid == "dragon_estelar":
-            paint_scales(im, pri, gim, glw, stars=False)
-        elif sid == "golem_hierro":
-            paint_beveled_plate(im, pri, rivets=True, sheen=True)
-        else:
-            paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("top",))
-        if face in ("north", "south", "east", "west") and h >= 6:
-            if sid == "escarcha":
-                fur = new_tile(w, 3)
-                paint_fur(fur, trm)
-                im.paste(fur, (0, 0))
-            else:
-                fill_rect(im, 0, 0, w, 2, gld[4] if sid in ("tormenta", "paladin_solar") else trm[3])
-            fill_rect(im, 0, h - 2, w, h, pri[0])
-            if face == "north" and sid in ("brasas", "vacio", "escarcha", "tormenta", "golem_hierro", "colmena"):
-                fill_rect(im, w // 2 - 1, h // 2, w // 2 + 1, h // 2 + 2, glw[3])
-                fill_rect(gim, w // 2 - 1, h // 2, w // 2 + 1, h // 2 + 2, glw[4])
-    return paint
+    # Botas esculpidas: cana + cuello biselado + espinillera en angulo + puntera blindada
+    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-4.75, -0.45, -2.75], [5.5, 5.6, 5.5], boot_p, ppu=PPU_DET)
+    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-4.95, 4.35, -3.00], [5.9, 1.25, 6.0],
+                   fur_cuff_p or trim_p, rot=[5, 0, -5], pivot=[-2.0, 5.0, 0], share_sides=True, ppu=PPU_DET)
+    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-3.65, 1.3, -3.45], [3.3, 3.7, 1.05], trim_p,
+                   rot=[14, 0, 0], pivot=[-2.0, 3.2, -2.9], share_sides=True, ppu=PPU_DET)
+    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-4.55, -0.45, -3.85], [5.1, 2.0, 1.5], boot_p,
+                   rot=[8, 0, 0], pivot=[-2.0, 0.6, -2.8], share_sides=True, ppu=PPU_DET)
 
 
-def _solid_painter(ramp_col, border=True, glow_ramp=None, glow_tip=False):
-    def paint(face, im, gim):
-        paint_beveled_plate(im, ramp_col, border=border, sheen=True)
-        w, h = im.size
-        if glow_ramp is not None:
-            if glow_tip:
-                fill_rect(im, 0, 0, w, max(1, h // 3), glow_ramp[3])
-                fill_rect(gim, 0, 0, w, max(1, h // 3), glow_ramp[4])
-            else:
-                fill_rect(im, 1, 1, max(2, w - 1), max(2, h - 1), glow_ramp[3])
-                fill_rect(gim, 1, 1, max(2, w - 1), max(2, h - 1), glow_ramp[4])
-    return paint
+def add_sculpted_skull_3d(m, bone_r, bone_l, cx, cy, cz, sc, bone_r_ramp, glow_r_ramp,
+                          yaw_deg=14.0, pitch_deg=4.0, roll_deg=-6.0):
+    """Calavera 3D REAL esculpida: craneo abovedado, arcos superciliares, cuencas profundas,
+    pomulos, fosa nasal, mandibula separada y dientes individuales 3D!"""
+    bone_p = lambda f, w, h: paint_bone(w, h, bone_r_ramp, cracks=True)
+    bone_clean = lambda f, w, h: paint_bone(w, h, bone_r_ramp, cracks=False)
+    bone_hi = lambda f, w, h: paint_bone(w, h, bone_r_ramp[1:], cracks=False)
+    void_p = lambda f, w, h: paint_void_face(w, h, (4, 5, 8))
 
+    def eye_pin_p(f, w, h):
+        rgba, glow = paint_void_face(w, h, (4, 8, 7))
+        return paint_gem_on_plate(rgba, glow, w * 0.5, h * 0.5, max(0.8, w * 0.24), max(0.8, h * 0.24), glow_r_ramp)
 
-def _mask_painter(s):
-    trm, pri = s["trim"], s["pri"]
+    def place(dx, dy, dz, sx, sy, sz, p, lrot=(0, 0, 0)):
+        ox = cx + dx * sc - sx * sc / 2.0
+        oy = cy + dy * sc - sy * sc / 2.0
+        oz = cz + dz * sc - sz * sc / 2.0
+        rot = [pitch_deg + lrot[0], yaw_deg + lrot[1], roll_deg + lrot[2]]
+        m.add_sym_cube(bone_r, bone_l, [ox, oy, oz], [sx * sc, sy * sc, sz * sc], p,
+                       rot=rot, pivot=[cx, cy, cz], share_sides=True, ppu=PPU_HERO)
 
-    def paint(face, im, gim):
-        w, h = im.size
-        if face != "north":
-            paint_beveled_plate(im, trm, border=True, sheen=False)
-            return
-        px = im.load()
-        cx = w // 2
-        for y in range(h):
-            for x in range(w):
-                dx = (x - cx + 0.5) / max(1, w * 0.48)
-                dy = (y - h * 0.44) / max(1, h * 0.52)
-                # Forma ovalada mas afilada hacia el menton (mascara de porcelana dramatica)
-                taper = 1.0 + max(0.0, dy) * 0.35
-                d = (dx * taper) ** 2 + dy * dy
-                if d > 1.02:
-                    px[x, y] = (0, 0, 0, 0)
-                elif d > 0.84:
-                    px[x, y] = trm[1]
-                elif y > h * 0.66 or abs(dx) > 0.62:
-                    px[x, y] = trm[3]
-                elif abs(dx) < 0.22 and y < h * 0.55:
-                    px[x, y] = trm[5]
-                else:
-                    px[x, y] = trm[4]
-        # Ojos almendrados huecos + sombra nasal + boca fina solemne
-        ey = int(h * 0.36)
-        for side in (-1, 1):
-            ex = cx + 2 if side > 0 else cx - 5
-            fill_rect(im, ex, ey, ex + 3, ey + 2, pri[0])
-            put_px(im, ex + (1 if side > 0 else 1), ey + 2, pri[0])
-            put_px(im, ex + (2 if side > 0 else 0), ey - 1, trm[1])
-        fill_rect(im, cx - 1, ey + 2, cx + 1, ey + 5, trm[2])
-        fill_rect(im, cx - 2, int(h * 0.72), cx + 2, int(h * 0.72) + 1, pri[1])
-    return paint
+    # 1. Craneo principal + boveda superior redondeada
+    place(0.0, 0.70, 0.45, 4.3, 3.1, 3.8, bone_p)
+    place(0.0, 2.35, 0.45, 3.4, 1.0, 3.2, bone_hi)
+    # 2. Arco superciliar saliente en V feroz sobre las cuencas
+    place(-1.00, 1.15, -1.65, 1.9, 0.85, 0.95, bone_hi, lrot=(8, 0, -10))
+    place(1.00, 1.15, -1.65, 1.9, 0.85, 0.95, bone_hi, lrot=(8, 0, 10))
+    # 3. Fondo negro profundo de cuencas oculares + ojos esmeralda finos adentro
+    place(-1.00, 0.10, -1.45, 1.55, 1.35, 0.65, void_p)
+    place(1.00, 0.10, -1.45, 1.55, 1.35, 0.65, void_p)
+    place(-1.00, 0.12, -1.65, 0.65, 0.55, 0.40, eye_pin_p)
+    place(1.00, 0.12, -1.65, 0.65, 0.55, 0.40, eye_pin_p)
+    # 4. Puente nasal saliente + fosa nasal triangular negra
+    place(0.0, 0.25, -1.80, 0.75, 1.35, 0.85, bone_hi)
+    place(0.0, -0.70, -1.65, 0.85, 0.85, 0.60, void_p)
+    # 5. Pomulos salientes (arcos cigomaticos esculpidos)
+    place(-1.85, -0.55, -1.15, 1.25, 1.15, 1.7, bone_hi, lrot=(0, -12, 8))
+    place(1.85, -0.55, -1.15, 1.25, 1.15, 1.7, bone_hi, lrot=(0, 12, -8))
+    # 6. Maxilar superior + 4 dientes superiores 3D individuales
+    place(0.0, -1.25, -1.45, 2.9, 0.60, 1.2, bone_clean)
+    for tx in (-1.05, -0.35, 0.35, 1.05):
+        place(tx, -1.78, -1.90, 0.46, 0.56, 0.46, bone_hi)
+    # 7. Boca oscura entreabierta + mandibula inferior separada con 3 dientes
+    place(0.0, -2.05, -1.25, 2.5, 0.72, 1.1, void_p)
+    place(0.0, -2.65, -1.15, 2.9, 0.72, 2.0, bone_p, lrot=(10, 0, 0))
+    for tx in (-0.82, 0.0, 0.82):
+        place(tx, -2.28, -1.85, 0.44, 0.44, 0.44, bone_hi, lrot=(10, 0, 0))
 
 
 # ---------------------------------------------------------------------------
-# Construccion 3D completa de cada uno de los 12 sets (.geo.json + 256x256)
+# Construccion 3D completa y unica de cada uno de los 12 sets
 # ---------------------------------------------------------------------------
 def build_armor_3d(s):
     m = ArmorModelBuilder(s)
@@ -1282,271 +1142,796 @@ def build_armor_3d(s):
     pri, sec, trm, glw = s["pri"], s["sec"], s["trim"], s["glow"]
     gld = s.get("gold", trm)
 
-    # ===== 1. BASE ANATOMICA BLINDADA (0% piel visible en munecas, torso, piernas ni pies) =====
-    m.add_cube("armorHead", [-4.8, 23.4, -4.8], [9.6, 9.6, 9.6], _visor_painter(s))
-    m.add_cube("armorBody", [-4.8, 11.4, -2.7], [9.6, 13.0, 5.4], _body_painter(s))
-    m.add_cube("armorBody", [-4.5, 16.0, -3.55], [9.0, 7.6, 1.4], _body_painter(s),
-               rot=[10, 0, 0], pivot=[0, 20.0, -2.7], share_sides=True)
-    m.add_cube("armorBody", [-5.0, 11.5, -3.15], [10.0, 2.4, 6.3],
-               _solid_painter(gld if sid in ("tormenta", "paladin_solar", "vacio") else pri),
-               share_sides=True)
-    m.add_cube("armorBody", [-1.6, 11.2, -3.6], [3.2, 2.9, 1.0],
-               _solid_painter(gld, glow_ramp=glw if sid in ("brasas", "vacio", "golem_hierro", "escarcha", "eclipse") else None, glow_tip=False),
-               share_sides=True)
+    chain_p = lambda f, w, h: paint_chainmail(w, h, sec)
+    pri_p = _solid(pri, sheen=True, bevel=True)
+    sec_p = _solid(sec, sheen=True, bevel=True)
+    trm_p = _solid(trm, sheen=True, bevel=True)
+    gld_p = _solid(gld, sheen=True, bevel=True)
+    bevel_trm = _trim_bevel(trm)
+    bevel_gld = _trim_bevel(gld)
+    void_p = lambda f, w, h: paint_void_face(w, h, (6, 7, 11))
 
-    m.add_sym_cube("armorRightArm", "armorLeftArm", [-8.65, 11.1, -2.65], [5.2, 13.5, 5.3], _arm_painter(s))
-    m.add_sym_cube("armorRightArm", "armorLeftArm", [-8.95, 11.15, -2.95], [5.6, 4.4, 5.9],
-                   _solid_painter(pri, border=True), share_sides=True)
-
-    m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-4.45, 0.0, -2.5], [4.9, 12.2, 5.0], _leg_painter(s))
-    m.add_sym_cube("armorRightLeg", "armorLeftLeg", [-3.9, 5.1, -3.1], [3.4, 3.0, 1.0],
-                   _solid_painter(gld if sid in ("tormenta", "paladin_solar") else trm if sid == "nigromante" else pri),
-                   rot=[8, 0, 0], share_sides=True)
-
-    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-4.75, -0.5, -2.75], [5.5, 5.8, 5.5], _boot_painter(s))
-    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-4.65, -0.5, -3.75], [5.3, 2.2, 1.4],
-                   _solid_painter(pri), share_sides=True)
-    m.add_sym_cube("armorRightBoot", "armorLeftBoot", [-3.6, 1.4, -3.55], [3.2, 3.8, 1.0],
-                   _solid_painter(gld if sid in ("tormenta", "paladin_solar") else trm),
-                   rot=[12, 0, 0], share_sides=True)
-
-    # ===== 2. PIEZAS 3D ESCULPIDAS Y UNICAS POR SET =====
-    pauld_p = _pauldron_painter(s)
-    cloth_p = lambda f, im, gim: paint_cloth(im, pri,
-                                             trim_r=gld if sid in ("paladin_solar", "tormenta", "eclipse") else trm,
-                                             tattered=(sid in ("nigromante", "espectro")), folds=3,
-                                             smoke_r=(trm if sid == "espectro" else None))
-
+    # =========================================================================
+    # 1. SET DE LA COLMENA — Quitina violacea, 6 ojos rubi 3D, colmillos y patas
+    # =========================================================================
     if sid == "colmena":
-        # Casco 3D: mandibulas/colmillos curvos + cejas quitinosas + 2 antenas/cuernos de quitina arqueados + ojos salientes
-        m.add_sym_cube("armorHead", "armorHead", [-3.6, 22.4, -6.1], [1.7, 3.8, 1.8],
-                       _solid_painter(trm), rot=[16, 0, -14], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-2.9, 21.0, -6.4], [1.1, 2.2, 1.2],
-                       _solid_painter(trm), rot=[28, 0, -24], share_sides=True)
-        m.add_cube("armorHead", [-4.6, 31.4, -5.5], [9.2, 2.2, 2.4], _solid_painter(pri), share_sides=True)
-        # Antenas/crestas de quitina conectadas saliendo de la frente hacia arriba y atras
-        m.add_sym_limb("armorHead", "armorHead", [-4.2, 32.2, -3.2], [-7.2, 36.2, -1.2], 1.8, _solid_painter(pri))
-        m.add_sym_limb("armorHead", "armorHead", [-7.2, 36.2, -1.2], [-6.2, 39.2, 1.8], 1.3, _solid_painter(trm, glow_ramp=glw, glow_tip=True))
-        # Ojos rubi salientes en relieve 3D
-        m.add_sym_cube("armorHead", "armorHead", [-3.2, 27.4, -5.35], [2.0, 1.8, 0.8],
-                       _solid_painter(glw, glow_ramp=glw), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-4.7, 29.2, -5.15], [1.2, 1.2, 0.7],
-                       _solid_painter(glw, glow_ramp=glw), share_sides=True)
-        # Hombreras de quitina escalonadas + aristas lavanda
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.2, 19.6, -3.3], [6.4, 5.4, 6.6],
-                       pauld_p, rot=[0, 0, -16], pivot=[-6.5, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.8, 23.6, -2.5], [4.2, 2.2, 5.0],
-                       _solid_painter(trm), rot=[0, 0, -28], pivot=[-8.5, 24.0, 0], share_sides=True)
-        m.add_cube("armorBody", [-3.2, 7.2, -3.2], [6.4, 4.8, 1.0],
-                   _solid_painter(pri), rot=[-8, 0, 0], pivot=[0, 11.5, -2.8], share_sides=True)
-        # 6 patas de arana CONTINUAS y articuladas (add_sym_limb une cada segmento al exacto punto final!)
-        leg_specs = [
-            ([-3.6, 22.4, 2.6], [-10.8, 28.0, 4.2], [-15.2, 22.0, 3.0]),
-            ([-3.8, 19.8, 2.8], [-11.8, 22.4, 4.6], [-15.6, 14.8, 3.2]),
-            ([-3.6, 17.2, 2.6], [-10.6, 17.2, 4.4], [-14.2, 9.6, 2.8]),
-        ]
-        for idx, (p0, p1, p2) in enumerate(leg_specs):
-            m.add_sym_limb("armorDecor", "armorDecor", p0, p1, 1.6, _solid_painter(pri))
-            m.add_sym_limb("armorDecor", "armorDecor", p1, p2, 1.25,
-                           _solid_painter(trm, glow_ramp=glw if idx == 0 else None, glow_tip=True))
+        chitin_p = lambda f, w, h: paint_chitin(w, h, pri, trm)
+        chitin_dk = lambda f, w, h: paint_chitin(w, h, sec, pri)
+        eye_p = lambda f, w, h: paint_gem_on_plate(paint_void_face(w, h, (16, 4, 10))[0],
+                                                   empty_glow(w, h), w * 0.5, h * 0.5, w * 0.44, h * 0.44, glw, trm)
+        # Casco 3D aracnido esculpido (boveda quitinosa facetada, NO cubo recto!)
+        m.add_cube("armorHead", [-4.3, 24.0, -4.3], [8.6, 8.2, 8.6], chitin_dk, ppu=PPU_HERO)
+        # Boveda craneal superior biselada (caparazon en 3 placas inclinadas)
+        m.add_cube("armorHead", [-4.6, 31.2, -4.8], [9.2, 1.8, 9.6], chitin_p, rot=[5, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-3.4, 32.5, -3.4], [6.8, 1.3, 7.6], chitin_p, rot=[8, 0, 0], share_sides=True)
+        # Cejas quitinosas en V agresiva + carrilleras anguladas
+        m.add_sym_cube("armorHead", "armorHead", [-4.9, 29.8, -5.6], [5.1, 2.0, 2.2], chitin_p,
+                       rot=[14, 10, -14], pivot=[0.0, 30.2, -5.0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.2, 24.2, -4.6], [1.6, 6.2, 7.4], chitin_p,
+                       rot=[0, 8, -8], pivot=[-4.4, 27.5, -1.0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.9, 29.6, -5.85], [4.9, 0.55, 0.9], bevel_trm,
+                       rot=[14, 10, -14], pivot=[0.0, 30.2, -5.0], share_sides=True, ppu=PPU_DET)
+        # Fondo oscuro de visera + 6 ojos rubi 3D en relieve (3 por lado en arco aracnido)
+        m.add_cube("armorHead", [-3.8, 25.6, -4.75], [7.6, 4.2, 0.9], void_p, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-2.75, 27.1, -5.45], [1.85, 1.45, 0.95], eye_p,
+                       rot=[4, 8, -8], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-4.35, 28.4, -5.15], [1.2, 1.05, 0.85], eye_p,
+                       rot=[6, 18, -14], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-1.55, 29.1, -5.25], [0.95, 0.85, 0.75], eye_p,
+                       rot=[10, 4, -6], share_sides=True, ppu=PPU_DET)
+        # Mandibulas / colmillos curvos articulados (3 segmentos por lado!)
+        m.add_curved_horn("armorHead", "armorHead",
+                          [[-3.6, 25.4, -4.7], [-4.2, 23.8, -6.2], [-3.0, 22.4, -6.8], [-1.7, 22.1, -6.4]],
+                          [1.45, 1.15, 0.80], [chitin_p, trm_p, bevel_trm])
+        # Antenas/cuernos quitinosos curvos de 5 segmentos barriendo hacia arriba y atras
+        m.add_curved_horn("armorHead", "armorHead",
+                          [[-3.8, 31.8, -3.2], [-6.0, 34.0, -2.5], [-7.5, 36.6, -1.0],
+                           [-7.3, 39.2, 1.2], [-5.8, 40.8, 3.2]],
+                          [1.75, 1.45, 1.20, 0.90], [chitin_p, chitin_p, trm_p, bevel_trm])
 
+        # Cuerpo: peto aracnido con nucleo rubi + anclajes dorsales
+        def colmena_buckle(f, w, h):
+            ba, gl = paint_chitin(w, h, pri, trm)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.30, h * 0.30, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, chitin_p, bevel_trm, chitin_dk, colmena_buckle,
+                               back_p=chitin_dk, tabard_p=chitin_p)
+        m.add_cube("armorBody", [-1.35, 18.2, -4.05], [2.7, 2.7, 0.85], colmena_buckle,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Anclajes dorsales rubi (visibles incluso horneados en espalda)
+        for sy in (21.0, 18.2, 15.4):
+            m.add_sym_cube("armorBody", "armorBody", [-3.4, sy, 2.65], [1.4, 1.4, 0.85], eye_p,
+                           share_sides=True, ppu=PPU_DET)
+        # Hombreras de quitina en 3 capas + espina lavanda
+        add_layered_pauldron(m, chitin_p, bevel_trm, top_crest_p=trm_p, slope=18)
+        m.add_curved_horn("armorRightArm", "armorLeftArm",
+                          [[-9.5, 23.6, -0.4], [-11.2, 25.8, 0.2], [-11.5, 27.4, 1.0]],
+                          [1.4, 0.95], [chitin_p, trm_p])
+        # 6 patas de arana articuladas de 3 segmentos en armorDecor (modelo 3D + icono pechera)
+        for idx, pts in enumerate([
+            [[-3.4, 21.8, 2.6], [-8.4, 26.8, 4.2], [-13.4, 25.2, 4.4], [-15.8, 19.6, 2.8]],
+            [[-3.6, 19.2, 2.8], [-9.4, 22.0, 4.8], [-14.2, 18.8, 4.5], [-15.6, 12.6, 2.6]],
+            [[-3.4, 16.6, 2.6], [-8.6, 17.6, 4.6], [-12.8, 13.4, 4.2], [-14.0, 7.6, 2.2]],
+        ]):
+            m.add_curved_horn("armorDecor", "armorDecor", pts, [1.45, 1.15, 0.80],
+                              [chitin_dk, chitin_p, trm_p])
+        add_sculpted_arms_legs_boots(m, chain_p, chitin_p, bevel_trm, chitin_dk, chitin_p, chitin_p,
+                                     tasset_p=chitin_p, knee_gem_p=eye_p)
+
+    # =========================================================================
+    # 2. SET DEL ECLIPSE — Capucha de lobo 3D esculpida, acero nocturno y luna
+    # =========================================================================
     elif sid == "eclipse":
-        fur_p = lambda f, im, gim: paint_fur(im, trm)
-        # Hocico de lobo esculpido + nariz oscura + cejas de lobo con ojos dorados en la capucha
-        m.add_cube("armorHead", [-3.2, 31.0, -7.8], [6.4, 3.2, 4.4], fur_p, share_sides=True)
-        m.add_cube("armorHead", [-1.5, 31.8, -8.5], [3.0, 1.7, 1.2], _solid_painter(sec), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-3.3, 32.8, -5.6], [1.4, 1.0, 0.8],
-                       _solid_painter(glw, glow_ramp=glw), share_sides=True)  # ojos de la piel de lobo
-        m.add_cube("armorHead", [-5.2, 23.0, -5.1], [10.4, 10.2, 10.4], fur_p, faces=("up", "south", "east", "west"))
-        # Orejas puntiagudas conectadas limpiamente
-        m.add_sym_limb("armorHead", "armorHead", [-3.8, 32.4, -1.2], [-4.8, 36.2, -1.2], 2.2, fur_p)
-        m.add_sym_limb("armorHead", "armorHead", [-4.6, 35.6, -1.2], [-5.2, 38.4, -1.2], 1.3, _solid_painter(trm))
-        # Colmillos blancos sobre la abertura
-        m.add_sym_cube("armorHead", "armorHead", [-3.1, 29.0, -6.2], [1.0, 2.4, 1.0],
-                       _solid_painter(trm), share_sides=True)
-        m.add_cube("armorBody", [-5.6, 21.6, -3.8], [11.2, 3.4, 7.6], fur_p)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.0, 19.8, -3.2], [6.2, 5.2, 6.4],
-                       pauld_p, rot=[0, 0, -14], pivot=[-6.5, 22.0, 0])
-        m.add_cube("armorBody", [-5.2, 11.4, 2.6], [10.4, 12.6, 1.2], cloth_p, rot=[6, 0, 0], pivot=[0, 23.5, 2.8])
-        m.add_cube("armorDecor", [-6.2, 3.0, 3.3], [12.4, 9.2, 1.0], cloth_p, rot=[10, 0, 0], pivot=[0, 12.0, 3.3])
-        m.add_cube("armorBody", [-2.8, 6.8, -3.1], [5.6, 5.0, 0.9], cloth_p, rot=[-6, 0, 0], pivot=[0, 11.5, -2.8])
+        fur_p = lambda f, w, h: paint_fur(w, h, trm)
+        fur_dk = lambda f, w, h: paint_fur(w, h, sec)
+        cloak_p = lambda f, w, h: paint_cloth(w, h, sec, trim_r=trm, folds=4, v_taper=True)
+        steel_p = _solid(pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("bottom",))
 
+        def wolf_face_p(f, w, h):
+            if f != "north":
+                return paint_fur(w, h, trm)
+            ba, gl = paint_void_face(w, h, (6, 8, 14))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.52, sep_frac=0.22, len_frac=0.22, tilt=0.35, dark_void=False)
+
+        def wolf_eye_p(f, w, h):
+            ba, gl = paint_void_face(w, h, (14, 10, 6))
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.42, h * 0.40, glw, sec)
+
+        # Base de capucha + rostro sombreado con ojos ambar
+        m.add_cube("armorHead", [-4.5, 23.6, -4.4], [9.0, 8.8, 8.8], wolf_face_p, ppu=PPU_HERO)
+        # Melena/pelaje envolvente de la capucha de lobo + mejillas peludas en angulo (perfil lupino!)
+        m.add_sym_cube("armorHead", "armorHead", [-5.4, 23.8, -4.9], [1.8, 8.6, 9.6], fur_p,
+                       rot=[0, 5, -7], pivot=[-4.5, 28.0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.9, 25.0, -6.2], [2.1, 4.6, 2.4], fur_p,
+                       rot=[8, 22, -12], pivot=[-4.0, 27.2, -5.2], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.8, 31.4, -4.8], [9.6, 1.8, 9.6], fur_p, rot=[5, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-4.5, 25.0, 3.9], [9.0, 7.6, 2.0], fur_p, rot=[-12, 0, 0],
+                   pivot=[0, 31.8, 4.3], share_sides=True)
+        # HOCICO DE LOBO 3D ESCULPIDO integrado suavemente con la frente (no repisa suelta!)
+        m.add_cube("armorHead", [-3.3, 30.1, -7.0], [6.6, 2.8, 3.6], fur_p, rot=[12, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-2.3, 29.8, -8.8], [4.6, 2.1, 2.5], fur_p, rot=[16, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-1.3, 30.1, -9.45], [2.6, 1.3, 1.2], sec_p, rot=[16, 0, 0], share_sides=True)
+        # Cejas de lobo + ojos ambar de la piel de lobo
+        m.add_sym_cube("armorHead", "armorHead", [-3.7, 32.0, -6.0], [2.0, 1.1, 2.4], fur_p,
+                       rot=[12, 10, -14], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-3.2, 31.6, -6.35], [1.25, 0.85, 0.7], wolf_eye_p,
+                       rot=[12, 16, -12], share_sides=True, ppu=PPU_DET)
+        # Colmillos blancos curvos bajo el hocico
+        m.add_sym_cube("armorHead", "armorHead", [-2.75, 28.4, -6.6], [0.85, 2.0, 0.85], bevel_trm,
+                       rot=[12, 0, -10], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-1.50, 28.8, -7.3], [0.65, 1.35, 0.65], bevel_trm,
+                       rot=[14, 0, -6], share_sides=True, ppu=PPU_DET)
+        # OREJAS DE LOBO 3D MODELADAS (triangulares en 3 piezas + interior oscuro bien marcado!)
+        m.add_sym_cube("armorHead", "armorHead", [-4.6, 32.4, -2.5], [2.5, 3.2, 2.2], fur_p,
+                       rot=[-8, -14, -14], pivot=[-3.5, 32.8, -1.5], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 34.9, -2.1], [1.7, 2.4, 1.6], fur_p,
+                       rot=[-12, -14, -18], pivot=[-4.1, 35.2, -1.3], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.2, 36.8, -1.8], [1.0, 1.6, 1.0], fur_dk,
+                       rot=[-14, -14, -20], pivot=[-4.6, 37.0, -1.3], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-4.15, 33.0, -2.95], [1.3, 2.6, 0.75], void_p,
+                       rot=[-8, -14, -14], pivot=[-3.5, 32.8, -1.5], share_sides=True, ppu=PPU_DET)
+
+        # Pecho con cuello de piel + media luna dorada esculpida bien nitida
+        def moon_emblem(f, w, h):
+            ba, gl = paint_metal_plate(w, h, sec, sheen=True, bevel=True)
+            if f != "north":
+                return ba, gl
+            rgb = ba[..., :3].astype(np.float32)
+            xx, yy = np.mgrid[0:h, 0:w].astype(np.float32)
+            cx, cy = w * 0.5, h * 0.5
+            rad = min(w, h) * 0.40
+            d1 = np.hypot(xx - cx, yy - cy)
+            d2 = np.hypot(xx - (cx + rad * 0.44), yy - (cy - rad * 0.06))
+            cres = (d1 <= rad) & (d2 >= rad * 0.74)
+            rgb[cres] = sample_ramp(gld, np.array(0.92))
+            add_glow_px(gl, sample_ramp(glw, np.array(0.90)), cres.astype(np.float32))
+            return make_rgba(rgb), gl
+
+        add_sculpted_v_cuirass(m, chain_p, steel_p, bevel_trm, sec_p, gld_p,
+                               back_p=cloak_p, tabard_p=cloak_p, has_gorget=False)
+        # Cuello de pelaje grueso y organico rodeando los hombros
+        m.add_cube("armorBody", [-5.5, 21.5, -3.7], [11.0, 3.2, 7.4], fur_p, share_sides=True, ppu=PPU_HERO)
+        m.add_cube("armorBody", [-2.2, 17.6, -4.05], [4.4, 4.2, 0.8], moon_emblem,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Capa oscura con borde plateado cayendo en V
+        m.add_cube("armorBody", [-5.1, 11.4, 2.55], [10.2, 11.4, 1.0], cloak_p,
+                   rot=[6, 0, 0], pivot=[0, 22.5, 2.7], ppu=PPU_HERO)
+        m.add_cube("armorDecor", [-5.8, 3.2, 3.2], [11.6, 9.2, 0.85], cloak_p,
+                   rot=[10, 0, 0], pivot=[0, 12.0, 3.2], ppu=PPU_DET)
+        add_layered_pauldron(m, steel_p, bevel_trm, top_crest_p=fur_p, slope=16)
+        add_sculpted_arms_legs_boots(m, chain_p, steel_p, bevel_trm, sec_p, steel_p, steel_p,
+                                     tasset_p=steel_p, fur_cuff_p=fur_p)
+
+    # =========================================================================
+    # 3. SET DE LAS BRASAS — Obsidiana biselada, cuernos 5 seg, fisuras magma
+    # =========================================================================
     elif sid == "brasas":
-        # Cuernos curvos gigantes CONTINUOS de 3 segmentos (sin huecos! estilo Destructor!)
-        m.add_sym_limb("armorHead", "armorHead", [-4.4, 29.6, -1.0], [-8.6, 31.6, -0.8], 2.9, _solid_painter(pri))
-        m.add_sym_limb("armorHead", "armorHead", [-8.4, 31.4, -0.8], [-10.2, 36.2, -1.8], 2.3, _solid_painter(sec))
-        m.add_sym_limb("armorHead", "armorHead", [-10.0, 35.8, -1.8], [-8.0, 39.8, -3.0], 1.6,
-                       _solid_painter(glw, glow_ramp=glw, glow_tip=True))
-        # Cresta volcanica central + ceja pesada
-        m.add_cube("armorHead", [-1.3, 31.0, -5.5], [2.6, 4.0, 3.4], _solid_painter(pri), share_sides=True)
-        m.add_cube("armorHead", [-5.2, 30.2, -5.3], [10.4, 2.2, 1.8], _solid_painter(pri), share_sides=True)
-        # Hombreras volcanicas con picos de obsidiana y magma
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.5, 19.5, -3.5], [6.8, 5.8, 7.0],
-                       pauld_p, rot=[0, 0, -18], pivot=[-6.8, 22.0, 0])
-        m.add_sym_limb("armorRightArm", "armorLeftArm", [-9.6, 24.0, 0.0], [-12.2, 28.4, 0.0], 2.2,
-                       _solid_painter(sec, glow_ramp=glw, glow_tip=True))
-        for sy in (21.0, 17.5, 14.0):
-            m.add_cube("armorBody", [-1.4, sy, 2.6], [2.8, 2.6, 1.6],
-                       _solid_painter(pri, glow_ramp=glw, glow_tip=True), rot=[-18, 0, 0], share_sides=True)
+        obs_p = lambda f, w, h: paint_obsidian_magma(w, h, pri, glw, veins=True, branches=True)
+        obs_sm = lambda f, w, h: paint_obsidian_magma(w, h, pri, glw, veins=True, branches=False)
+        obs_clean = _solid(pri, sheen=True, bevel=True)
+        ember_tip = lambda f, w, h: paint_obsidian_magma(w, h, sec, glw, veins=True, branches=False)
 
+        def brasas_face(f, w, h):
+            if f != "north":
+                return paint_obsidian_magma(w, h, pri, glw, veins=(f != "down"), branches=False)
+            ba, gl = paint_void_face(w, h, (10, 5, 6))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.23, tilt=0.45, dark_void=False)
+
+        # Yelmo de guerra volcanico esculpido (boveda + ceja en V + carrilleras + mentonera!)
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], brasas_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-4.6, 31.4, -4.8], [9.2, 1.9, 9.6], obs_sm, rot=[5, 0, 0], share_sides=True)
+        # Cresta dorsal volcanica sobre el yelmo
+        m.add_cube("armorHead", [-1.15, 32.0, -5.2], [2.3, 3.0, 9.4], obs_clean, rot=[8, 0, 0], share_sides=True)
+        # Ceja blindada pesada en V feroz + puente nasal
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.6], [5.2, 2.2, 2.2], obs_sm,
+                       rot=[14, 10, -14], pivot=[0.0, 29.8, -5.0], share_sides=True)
+        m.add_cube("armorHead", [-0.85, 25.8, -5.35], [1.7, 5.2, 1.2], trm_p, share_sides=True, ppu=PPU_DET)
+        # Carrilleras y mentonera blindadas en angulo
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 23.8, -5.1], [2.4, 5.4, 6.4], obs_sm,
+                       rot=[0, 12, -8], pivot=[-4.0, 26.5, -2.5], share_sides=True)
+        m.add_cube("armorHead", [-3.0, 23.4, -5.35], [6.0, 2.6, 1.8], obs_clean, rot=[10, 0, 0], share_sides=True)
+        # CUERNOS DEMONIACOS CURVOS DE 5 SEGMENTOS (salen, suben, se afinan y curvan hacia adelante!)
+        m.add_curved_horn("armorHead", "armorHead",
+                          [[-4.2, 29.8, -1.2], [-7.4, 30.8, -0.6], [-9.8, 33.4, -0.8],
+                           [-10.6, 36.8, -1.8], [-9.4, 39.8, -3.2], [-7.5, 41.2, -4.2]],
+                          [2.6, 2.25, 1.85, 1.45, 1.0],
+                          [obs_clean, obs_clean, sec_p, trm_p, ember_tip])
+
+        def lava_core(f, w, h):
+            ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.34, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, obs_p, trm_p, obs_clean, lava_core, back_p=obs_p, tabard_p=obs_sm)
+        m.add_cube("armorBody", [-1.6, 18.2, -4.15], [3.2, 3.2, 0.9], lava_core,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Espinas dorsales de obsidiana en espalda
+        for sy in (21.5, 18.2, 14.9):
+            m.add_cube("armorBody", [-1.1, sy, 2.55], [2.2, 2.3, 1.55], ember_tip,
+                       rot=[-24, 0, 0], share_sides=True, ppu=PPU_DET)
+        add_layered_pauldron(m, obs_p, trm_p, top_crest_p=sec_p, heavy=True, slope=18)
+        m.add_curved_horn("armorRightArm", "armorLeftArm",
+                          [[-9.2, 23.8, -0.2], [-11.0, 26.2, -0.2], [-11.4, 28.4, -0.6]],
+                          [1.8, 1.15], [obs_clean, ember_tip])
+        add_sculpted_arms_legs_boots(m, chain_p, obs_sm, trm_p, obs_sm, obs_clean, obs_sm,
+                                     tasset_p=obs_sm, knee_gem_p=lava_core)
+
+    # =========================================================================
+    # 4. SET DEL VACIO — Corona gotica amatista, cristales y runas finas cian
+    # =========================================================================
     elif sid == "vacio":
-        # Corona amatista almenada + cristal central cian brillante + puntas laterales
-        m.add_cube("armorHead", [-5.2, 31.6, -5.2], [10.4, 2.6, 10.4], _solid_painter(trm), share_sides=True)
-        m.add_cube("armorHead", [-1.4, 33.4, -4.2], [2.8, 5.8, 2.8],
-                   _solid_painter(glw, glow_ramp=glw), share_sides=True)
-        for ax in (-4.8, 3.2):
-            m.add_cube("armorHead", [ax, 33.6, -5.0], [1.6, 3.4, 1.6], _solid_painter(trm), share_sides=True)
-            m.add_cube("armorHead", [ax, 33.4, 3.4], [1.6, 3.0, 1.6], _solid_painter(trm), share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.2, 19.6, -3.3], [6.4, 5.4, 6.6],
-                       pauld_p, rot=[0, 0, -14], pivot=[-6.6, 22.0, 0])
-        crys_p = lambda f, im, gim: paint_ice_crystal(im, gim, trm, glw)
-        m.add_sym_cube("armorDecor", "armorDecor", [-13.2, 24.4, -0.8], [2.4, 4.4, 2.2],
-                       crys_p, rot=[10, 15, -26], pivot=[-12.0, 26.6, 0.3], share_sides=True)
-        m.add_sym_cube("armorDecor", "armorDecor", [-13.8, 20.8, 1.8], [1.8, 3.2, 1.8],
-                       crys_p, rot=[-12, 20, -40], pivot=[-12.9, 22.4, 2.7], share_sides=True)
-        m.add_cube("armorBody", [-2.8, 6.8, -3.1], [5.6, 4.8, 0.9],
-                   _solid_painter(pri), rot=[-6, 0, 0], pivot=[0, 11.5, -2.8])
+        crys_p = lambda f, w, h: paint_crystal(w, h, trm, glw)
 
+        def vacio_plate(f, w, h):
+            ba, gl = paint_metal_plate(w, h, sec, sheen=True, bevel=True, trim_r=trm[:5], trim_edges=("bottom",))
+            if f in ("north", "south") and w >= 12 and h >= 14:
+                rgb = ba[..., :3].astype(np.float32)
+                # Runas finas cian verticales simetricas brillando sobre obsidiana profunda!
+                rm = np.zeros((h, w), dtype=np.float32)
+                for rx in (w * 0.24, w * 0.76):
+                    rm = np.maximum(rm, draw_aa_segment(rm, rx, h * 0.24, rx, h * 0.76, width=0.75))
+                    rm = np.maximum(rm, draw_aa_segment(rm, rx, h * 0.40, rx + (w * 0.11 if rx < w * 0.5 else -w * 0.11), h * 0.28, width=0.7))
+                    rm = np.maximum(rm, draw_aa_segment(rm, rx, h * 0.60, rx + (w * 0.11 if rx < w * 0.5 else -w * 0.11), h * 0.72, width=0.7))
+                blend_over(rgb, sample_ramp(glw, np.array(0.90)), rm, 0.95)
+                add_glow_px(gl, sample_ramp(glw, np.array(0.94)), rm)
+                return make_rgba(rgb), gl
+            return ba, gl
+
+        def vacio_face(f, w, h):
+            if f != "north":
+                return paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            ba, gl = paint_void_face(w, h, (6, 5, 14))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.22, tilt=0.38, dark_void=False)
+
+        # Casco 3D eldritch: visera facetada + carrilleras amatista + corona gotica de 7 puntas!
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], vacio_face, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 2.0, 2.0], pri_p,
+                       rot=[12, 10, -14], pivot=[0.0, 29.8, -4.8], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 24.0, -4.9], [2.2, 5.8, 6.6], pri_p,
+                       rot=[0, 12, -7], pivot=[-4.0, 26.8, -2.0], share_sides=True)
+        m.add_cube("armorHead", [-0.75, 25.4, -5.25], [1.5, 5.2, 1.1], bevel_trm, share_sides=True, ppu=PPU_DET)
+        # Diadema amatista inclinada + 7 puntas goticas en abanico + cristal cian central
+        m.add_cube("armorHead", [-5.0, 31.2, -5.1], [10.0, 1.8, 10.2], trm_p, share_sides=True)
+        m.add_cube("armorHead", [-1.35, 32.8, -4.5], [2.7, 5.8, 2.3], crys_p, rot=[10, 0, 0], share_sides=True)
+        # Puntas frontales, laterales y traseras inclinadas hacia afuera (silueta de corona real!)
+        m.add_sym_cube("armorHead", "armorHead", [-4.1, 32.4, -4.9], [1.4, 4.6, 1.5], trm_p,
+                       rot=[12, 0, -18], pivot=[-3.4, 32.6, -4.2], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 32.2, -1.0], [1.3, 4.2, 1.6], crys_p,
+                       rot=[0, 0, -24], pivot=[-4.5, 32.4, -0.2], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-4.2, 32.0, 3.2], [1.4, 3.8, 1.5], trm_p,
+                       rot=[-14, 0, -16], pivot=[-3.5, 32.2, 3.8], share_sides=True, ppu=PPU_DET)
+
+        def void_gem(f, w, h):
+            ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.32, h * 0.38, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, vacio_plate, bevel_trm, sec_p, void_gem,
+                               back_p=vacio_plate, tabard_p=vacio_plate)
+        # Arnes en X fino en relieve sobre el peto + cristal central
+        m.add_sym_cube("armorBody", "armorBody", [-3.8, 17.0, -3.9], [1.1, 6.2, 0.65], bevel_trm,
+                       rot=[8, 6, -32], pivot=[-1.8, 19.8, -3.6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorBody", [-1.35, 17.8, -4.15], [2.7, 3.6, 0.9], void_gem,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        add_layered_pauldron(m, vacio_plate, bevel_trm, top_crest_p=crys_p, slope=16)
+        # Cristales interiores dentro de CAP + cristales flotantes en armorDecor
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.8, 24.4, -0.8], [1.7, 3.6, 1.7], crys_p,
+                       rot=[8, 14, -26], pivot=[-10.0, 24.8, 0.0], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorDecor", "armorDecor", [-13.4, 25.0, -0.6], [2.1, 4.4, 2.0], crys_p,
+                       rot=[12, 18, -30], pivot=[-12.4, 27.0, 0.4], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorDecor", "armorDecor", [-14.0, 20.6, 1.8], [1.6, 3.2, 1.6], crys_p,
+                       rot=[-14, 20, -42], pivot=[-13.2, 22.2, 2.6], share_sides=True, ppu=PPU_DET)
+        add_sculpted_arms_legs_boots(m, chain_p, pri_p, bevel_trm, sec_p, pri_p, pri_p,
+                                     tasset_p=vacio_plate, knee_gem_p=void_gem)
+
+    # =========================================================================
+    # 5. ESCARCHA ETERNA — Acero glacial, corona de hielo facetado y pelaje
+    # =========================================================================
     elif sid == "escarcha":
-        ice_p = lambda f, im, gim: paint_ice_crystal(im, gim, pri, glw)
-        fur_p = lambda f, im, gim: paint_fur(im, trm)
-        m.add_cube("armorHead", [-5.2, 31.6, -5.2], [10.4, 2.2, 10.4], _solid_painter(pri), share_sides=True)
-        m.add_cube("armorHead", [-1.5, 33.2, -4.8], [3.0, 5.8, 2.4], ice_p, share_sides=True)
-        m.add_sym_limb("armorHead", "armorHead", [-3.8, 32.8, -2.4], [-5.2, 37.6, -2.4], 2.0, ice_p)
-        m.add_sym_limb("armorHead", "armorHead", [-3.6, 32.8, 2.0], [-4.6, 36.8, 2.6], 1.8, ice_p)
-        m.add_cube("armorBody", [-5.5, 22.0, -3.5], [11.0, 2.8, 7.0], fur_p)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.2, 19.6, -3.3], [6.4, 5.4, 6.6],
-                       pauld_p, rot=[0, 0, -15], pivot=[-6.6, 22.0, 0])
-        m.add_sym_limb("armorRightArm", "armorLeftArm", [-9.4, 23.6, -0.4], [-13.2, 28.8, -0.4], 2.2, ice_p)
-        m.add_sym_limb("armorRightArm", "armorLeftArm", [-9.0, 24.0, 1.8], [-11.4, 27.6, 2.8], 1.7, ice_p)
-        m.add_cube("armorBody", [-1.6, 17.5, 2.6], [3.2, 5.2, 1.8], ice_p, rot=[-16, 0, 0], share_sides=True)
+        ice_p = lambda f, w, h: paint_crystal(w, h, pri, glw)
+        snow_fur_r = ramp_rgb(["#7A90A6", "#A4BBD1", "#C9DDF0", "#E5F2FC", "#F5FAFF", "#FFFFFF"])
+        fur_p = lambda f, w, h: paint_fur(w, h, snow_fur_r)
+        frost_p = _solid(pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("top",))
 
+        def frost_face(f, w, h):
+            if f != "north":
+                return paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            ba, gl = paint_void_face(w, h, (7, 13, 24))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.22, tilt=0.35, dark_void=False)
+
+        # Yelmo del Rey Helado: carrilleras de acero glacial + corona de 7 agujas de hielo en abanico!
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], frost_face, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 2.0, 2.0], frost_p,
+                       rot=[12, 10, -14], pivot=[0.0, 29.8, -4.8], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 24.0, -4.9], [2.2, 5.8, 6.6], frost_p,
+                       rot=[0, 12, -7], pivot=[-4.0, 26.8, -2.0], share_sides=True)
+        m.add_cube("armorHead", [-0.75, 25.6, -5.25], [1.5, 5.2, 1.1], bevel_trm, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.9, 31.3, -5.0], [9.8, 1.7, 10.0], frost_p, share_sides=True)
+        # Agujas de hielo facetadas inclinadas hacia afuera y atras (silueta majestuosa)
+        m.add_cube("armorHead", [-1.3, 32.6, -4.6], [2.6, 6.4, 2.2], ice_p, rot=[10, 0, 0], share_sides=True)
+        m.add_sym_limb("armorHead", "armorHead", [-3.3, 32.2, -3.6], [-4.8, 38.0, -4.0], 1.75, ice_p)
+        m.add_sym_limb("armorHead", "armorHead", [-4.6, 32.0, -0.4], [-6.6, 37.2, 0.4], 1.65, ice_p)
+        m.add_sym_limb("armorHead", "armorHead", [-3.4, 32.0, 3.0], [-4.6, 36.8, 4.4], 1.55, ice_p)
+
+        def frost_gem(f, w, h):
+            ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.38, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, frost_p, bevel_trm, sec_p, frost_gem,
+                               back_p=frost_p, tabard_p=frost_p, has_gorget=False)
+        # Cuello de piel helada mullida + corazon de cristal en el pecho
+        m.add_cube("armorBody", [-5.4, 21.8, -3.6], [10.8, 2.9, 7.2], fur_p, share_sides=True, ppu=PPU_HERO)
+        m.add_cube("armorBody", [-1.6, 17.8, -4.15], [3.2, 3.6, 0.95], frost_gem,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Cristal dorsal en la espalda
+        m.add_cube("armorBody", [-1.5, 17.4, 2.6], [3.0, 5.2, 1.5], ice_p, rot=[-16, 0, 0], share_sides=True, ppu=PPU_DET)
+        add_layered_pauldron(m, frost_p, bevel_trm, top_crest_p=ice_p, slope=16)
+        m.add_sym_limb("armorRightArm", "armorLeftArm", [-9.0, 23.6, -0.4], [-11.8, 27.6, -0.4], 1.85, ice_p)
+        m.add_sym_limb("armorRightArm", "armorLeftArm", [-8.6, 23.8, 1.6], [-10.8, 26.8, 2.6], 1.45, ice_p)
+        add_sculpted_arms_legs_boots(m, chain_p, frost_p, bevel_trm, sec_p, frost_p, frost_p,
+                                     tasset_p=frost_p, fur_cuff_p=fur_p, knee_gem_p=frost_gem)
+
+    # =========================================================================
+    # 6. TORMENTA — Cobalto y oro, alas de 5 plumas en casco, rayos finos
+    # =========================================================================
     elif sid == "tormenta":
-        wing_gold = lambda f, im, gim: paint_wing_feather(im, trm, trm, glw)
-        wing_cyan = lambda f, im, gim: paint_wing_feather(im, glw, trm, glw)
-        # Cresta central dorada + alas de rayo planas anchas y solapadas (silueta de ala real!)
-        m.add_cube("armorHead", [-1.1, 32.2, -4.6], [2.2, 4.4, 8.8],
-                   _solid_painter(trm, glow_ramp=glw, glow_tip=True), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.4, 27.6, -2.0], [1.2, 4.0, 4.2],
-                       _solid_painter(trm), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.6, 28.4, -1.6], [1.0, 6.2, 3.6],
-                       wing_gold, rot=[-18, -14, -18], pivot=[-4.8, 28.6, 0.2], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.8, 30.2, 0.2], [0.9, 7.2, 3.8],
-                       wing_cyan, rot=[-28, -16, -24], pivot=[-4.9, 30.4, 1.8], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.5, 27.2, 0.8], [0.9, 5.2, 3.4],
-                       wing_gold, rot=[-38, -12, -14], pivot=[-4.8, 27.6, 2.2], share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.3, 19.6, -3.4], [6.6, 5.6, 6.8],
-                       pauld_p, rot=[0, 0, -15], pivot=[-6.6, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.6, 24.2, -2.8], [3.2, 1.8, 5.6],
-                       _solid_painter(trm), rot=[0, 0, -28], pivot=[-9.0, 24.6, 0], share_sides=True)
-        m.add_cube("armorBody", [-3.0, 6.6, -3.15], [6.0, 5.2, 0.9],
-                   lambda f, im, gim: paint_beveled_plate(im, pri, trim_r=trm, trim_edges=("frame",)),
-                   rot=[-6, 0, 0], pivot=[0, 11.5, -2.8])
+        bolt_p = lambda f, w, h: paint_lightning_metal(w, h, pri, trm, glw)
+        cobalt_p = _solid(pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("bottom",))
+        wing_gold = lambda f, w, h: paint_feather(w, h, trm, trm, glw)
+        wing_cyan = lambda f, w, h: paint_feather(w, h, glw, trm, glw)
 
+        def storm_face(f, w, h):
+            if f != "north":
+                return paint_metal_plate(w, h, pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("top", "bottom"))
+            ba, gl = paint_void_face(w, h, (6, 11, 24))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.22, tilt=0.42, dark_void=False)
+
+        # Yelmo de Valquiria / Senor de la Tormenta con perfil aerodinamico
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], storm_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-4.5, 31.6, -4.6], [9.0, 1.5, 9.2], cobalt_p, rot=[4, 0, 0], share_sides=True)
+        # Ceja dorada en V + protector nasal dorado + carrilleras cobalto/oro
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 1.9, 2.0], trm_p,
+                       rot=[12, 10, -14], pivot=[0.0, 29.8, -4.8], share_sides=True)
+        m.add_cube("armorHead", [-0.75, 25.0, -5.35], [1.5, 5.8, 1.15], trm_p, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 23.8, -4.9], [2.2, 5.8, 6.4], cobalt_p,
+                       rot=[0, 12, -7], pivot=[-4.0, 26.6, -2.0], share_sides=True)
+        # Cresta dorada curva en 3 segmentos sobre el casco
+        m.add_cube("armorHead", [-0.95, 32.4, -4.8], [1.9, 3.0, 4.0], trm_p, rot=[18, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.90, 33.2, -1.6], [1.8, 3.4, 4.2], wing_gold, rot=[-8, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.85, 31.8, 1.8], [1.7, 3.0, 3.6], wing_cyan, rot=[-28, 0, 0], share_sides=True, ppu=PPU_DET)
+        # ALAS DE TORMENTA DE 5 PLUMAS ESCALONADAS POR LADO (abanico fluido!)
+        m.add_sym_cube("armorHead", "armorHead", [-5.3, 27.6, -1.6], [1.1, 3.2, 3.6], trm_p, share_sides=True, ppu=PPU_DET)
+        wing_specs = [
+            (-5.5, 29.0, -1.4, 0.85, 5.6, 2.4, [-12, -14, -18], wing_gold),
+            (-5.7, 30.2, -0.1, 0.80, 6.8, 2.6, [-22, -16, -24], wing_cyan),
+            (-5.8, 30.6,  1.2, 0.80, 7.2, 2.6, [-32, -16, -26], wing_gold),
+            (-5.6, 29.2,  2.2, 0.75, 5.8, 2.4, [-42, -14, -20], wing_cyan),
+            (-5.4, 27.4,  2.6, 0.75, 4.4, 2.1, [-52, -12, -14], wing_gold),
+        ]
+        for wx, wy, wz, sx, sy, sz, rot, wp in wing_specs:
+            m.add_sym_cube("armorHead", "armorHead", [wx, wy, wz], [sx, sy, sz], wp,
+                           rot=rot, pivot=[-4.8, wy + 0.4, wz + 0.8], share_sides=True, ppu=PPU_DET)
+
+        def storm_gem(f, w, h):
+            ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.34, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, bolt_p, bevel_trm, sec_p, storm_gem,
+                               back_p=bolt_p, tabard_p=cobalt_p)
+        m.add_cube("armorBody", [-1.45, 18.2, -4.1], [2.9, 2.9, 0.85], storm_gem,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        add_layered_pauldron(m, bolt_p, bevel_trm, top_crest_p=wing_gold, slope=16)
+        add_sculpted_arms_legs_boots(m, chain_p, cobalt_p, bevel_trm, sec_p, trm_p, cobalt_p,
+                                     tasset_p=cobalt_p, knee_gem_p=storm_gem)
+
+    # =========================================================================
+    # 7. PALADIN SOLAR — Yelmo serafico marfil/oro, alas 5 plumas, sol y tabardo
+    # =========================================================================
     elif sid == "paladin_solar":
-        wing_iv = lambda f, im, gim: paint_wing_feather(im, pri, trm)
-        wing_gd = lambda f, im, gim: paint_wing_feather(im, trm, pri, glw)
-        # Corona solar frontal + alas de Valquiria planas anchas y solapadas!
-        m.add_cube("armorHead", [-1.2, 31.8, -5.5], [2.4, 3.6, 2.2],
-                   _solid_painter(trm, glow_ramp=glw, glow_tip=True), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.4, 27.8, -1.8], [1.2, 3.8, 4.0],
-                       _solid_painter(trm), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.6, 28.6, -1.4], [1.0, 6.2, 3.6],
-                       wing_gd, rot=[-18, -14, -18], pivot=[-4.8, 28.8, 0.4], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.8, 30.4, 0.4], [0.9, 7.2, 3.8],
-                       wing_iv, rot=[-28, -16, -24], pivot=[-4.9, 30.6, 2.0], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.5, 27.4, 1.0], [0.9, 5.2, 3.4],
-                       wing_iv, rot=[-38, -12, -14], pivot=[-4.8, 27.8, 2.4], share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.2, 19.6, -3.4], [6.4, 5.4, 6.8],
-                       pauld_p, rot=[0, 0, -14], pivot=[-6.6, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.6, 24.0, -3.0], [4.6, 1.8, 6.0],
-                       _solid_painter(trm), rot=[0, 0, -18], pivot=[-7.3, 24.6, 0], share_sides=True)
-        tab_p = lambda f, im, gim: paint_beveled_plate(im, pri, sheen=True, trim_r=trm, trim_edges=("frame",))
-        m.add_cube("armorBody", [-3.0, 6.4, -3.15], [6.0, 5.4, 0.9], tab_p, rot=[-6, 0, 0], pivot=[0, 11.5, -2.8])
-        m.add_cube("armorBody", [-3.8, 6.4, 2.6], [7.6, 16.5, 1.0], tab_p, rot=[6, 0, 0], pivot=[0, 23.0, 2.8])
+        ivory_p = _solid(pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("bottom",))
+        ivory_frame = _solid(pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("frame",))
+        wing_iv = lambda f, w, h: paint_feather(w, h, pri, trm)
+        wing_gd = lambda f, w, h: paint_feather(w, h, trm, pri, glw)
+        tab_cloth = lambda f, w, h: paint_cloth(w, h, pri, trim_r=trm, folds=3, v_taper=True)
 
+        def paladin_face(f, w, h):
+            if f != "north":
+                return paint_metal_plate(w, h, pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("top",))
+            ba, gl = paint_void_face(w, h, (18, 12, 8))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.22, tilt=0.22, dark_void=False)
+
+        # Yelmo templario/serafico biselado (caras en angulo convergiendo a la cruz dorada!)
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], paladin_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-4.5, 31.6, -4.5], [9.0, 1.5, 9.0], ivory_p, rot=[4, 0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.9, 29.5, -5.5], [5.0, 1.9, 2.0], ivory_p,
+                       rot=[12, 10, -10], pivot=[0.0, 29.8, -4.8], share_sides=True)
+        # Carrilleras biseladas en V + cruz solar dorada en relieve
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 23.8, -5.0], [2.4, 5.8, 6.4], ivory_p,
+                       rot=[0, 14, -6], pivot=[-4.0, 26.6, -2.0], share_sides=True)
+        m.add_cube("armorHead", [-0.70, 24.0, -5.45], [1.4, 7.6, 1.15], trm_p, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.5, 29.3, -5.55], [9.0, 0.9, 1.1], trm_p, share_sides=True, ppu=PPU_DET)
+        # Diadema solar radiante (5 rayos dorados en abanico sobre la frente)
+        m.add_cube("armorHead", [-0.95, 32.0, -5.1], [1.9, 4.4, 1.5], wing_gd, rot=[10, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-2.9, 32.0, -4.9], [1.2, 3.4, 1.3], trm_p,
+                       rot=[10, 0, -24], pivot=[-2.3, 32.2, -4.3], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-4.4, 31.6, -4.4], [1.0, 2.5, 1.2], trm_p,
+                       rot=[8, 0, -42], pivot=[-3.8, 31.8, -3.8], share_sides=True, ppu=PPU_DET)
+        # ALAS SERAFICAS DE 5 PLUMAS ESCALONADAS POR LADO
+        m.add_sym_cube("armorHead", "armorHead", [-5.3, 27.6, -1.6], [1.1, 3.2, 3.6], trm_p, share_sides=True, ppu=PPU_DET)
+        for wx, wy, wz, sx, sy, sz, rot, wp in [
+            (-5.5, 29.0, -1.4, 0.85, 5.6, 2.4, [-12, -14, -18], wing_gd),
+            (-5.7, 30.2, -0.1, 0.80, 6.8, 2.6, [-22, -16, -24], wing_iv),
+            (-5.8, 30.6,  1.2, 0.80, 7.2, 2.6, [-32, -16, -26], wing_iv),
+            (-5.6, 29.2,  2.2, 0.75, 5.8, 2.4, [-42, -14, -20], wing_gd),
+            (-5.4, 27.4,  2.6, 0.75, 4.4, 2.1, [-52, -12, -14], wing_iv),
+        ]:
+            m.add_sym_cube("armorHead", "armorHead", [wx, wy, wz], [sx, sy, sz], wp,
+                           rot=rot, pivot=[-4.8, wy + 0.4, wz + 0.8], share_sides=True, ppu=PPU_DET)
+
+        def sun_medallion(f, w, h):
+            ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True, trim_r=trm, trim_edges=("frame",))
+            if f != "north":
+                return ba, gl
+            rgb = ba[..., :3].astype(np.float32)
+            cx, cy = w * 0.5, h * 0.5
+            rad = min(w, h) * 0.44
+            rm = np.zeros((h, w), dtype=np.float32)
+            for ang in range(0, 360, 45):
+                ar = math.radians(ang)
+                rm = np.maximum(rm, draw_aa_segment(rm, cx, cy, cx + math.cos(ar) * rad, cy + math.sin(ar) * rad, width=0.85))
+            blend_over(rgb, sample_ramp(trm, np.array(0.88)), rm, 0.95)
+            ba2 = make_rgba(rgb)
+            return paint_gem_on_plate(ba2, gl, cx, cy, w * 0.24, h * 0.24, glw, trm)
+
+        add_sculpted_v_cuirass(m, sec_p, ivory_frame, bevel_trm, sec_p, trm_p,
+                               back_p=ivory_frame, tabard_p=tab_cloth)
+        m.add_cube("armorBody", [-2.2, 17.5, -4.1], [4.4, 4.4, 0.85], sun_medallion,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Tabardo dorsal elegante en V
+        m.add_cube("armorBody", [-3.6, 11.4, 2.65], [7.2, 11.2, 0.9], tab_cloth,
+                   rot=[5, 0, 0], pivot=[0, 22.4, 2.8], ppu=PPU_HERO)
+        m.add_cube("armorDecor", [-4.0, 4.2, 3.2], [8.0, 7.6, 0.8], tab_cloth,
+                   rot=[8, 0, 0], pivot=[0, 12.0, 3.2], ppu=PPU_DET)
+        add_layered_pauldron(m, ivory_frame, bevel_trm, top_crest_p=trm_p, slope=15)
+        add_sculpted_arms_legs_boots(m, sec_p, ivory_p, bevel_trm, sec_p, trm_p, ivory_p,
+                                     tasset_p=ivory_frame)
+
+    # =========================================================================
+    # 8. NIGROMANTE — Capucha 3D, CALAVERAS 3D REALES, costillas 3D y jirones
+    # =========================================================================
     elif sid == "nigromante":
-        # Capucha oscura 3D con copa suave y caida trasera pegada a la nuca (sin hueco!)
-        m.add_cube("armorHead", [-5.4, 23.2, -5.6], [10.8, 10.4, 11.0], cloth_p, faces=("up", "south", "east", "west"))
-        m.add_cube("armorHead", [-4.6, 33.0, -4.6], [9.2, 1.6, 9.6], cloth_p, share_sides=True)
-        m.add_cube("armorHead", [-5.4, 31.2, -6.2], [10.8, 2.2, 2.0], cloth_p, share_sides=True)
-        m.add_cube("armorHead", [-4.6, 26.2, 4.2], [9.2, 6.8, 2.8], cloth_p, rot=[-18, 0, 0], pivot=[0, 32.8, 4.6], share_sides=True)
-        m.add_cube("armorHead", [-3.2, 24.2, 5.8], [6.4, 4.4, 2.4], cloth_p, rot=[-32, 0, 0], pivot=[0, 28.4, 6.0], share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.2, 20.0, -3.2], [6.2, 5.6, 6.4],
-                       pauld_p, rot=[0, 0, -12], pivot=[-6.6, 22.0, 0])
-        m.add_cube("armorBody", [-5.0, 11.4, 2.6], [10.0, 12.6, 1.1], cloth_p, rot=[6, 0, 0], pivot=[0, 23.5, 2.8])
-        m.add_cube("armorDecor", [-6.2, 2.6, 3.3], [12.4, 9.6, 0.9], cloth_p, rot=[11, 0, 0], pivot=[0, 12.0, 3.3])
-        m.add_cube("armorBody", [-2.8, 6.6, -3.1], [5.6, 5.2, 0.8], cloth_p, rot=[-5, 0, 0], pivot=[0, 11.5, -2.8])
+        robe_p = lambda f, w, h: paint_cloth(w, h, pri, folds=4, tattered=False)
+        tat_p = lambda f, w, h: paint_cloth(w, h, pri, folds=4, tattered=True)
+        bone_p = lambda f, w, h: paint_bone(w, h, trm, cracks=True)
+        bone_sm = lambda f, w, h: paint_bone(w, h, trm, cracks=False)
 
+        def necro_face(f, w, h):
+            if f != "north":
+                return paint_cloth(w, h, pri, folds=3)
+            ba, gl = paint_void_face(w, h, (4, 6, 9))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.18, tilt=0.30, dark_void=False)
+
+        # Capucha 3D profunda de 7 piezas anguladas (arco ojival + caida fluida a la nuca!)
+        m.add_cube("armorHead", [-4.3, 23.6, -4.3], [8.6, 8.6, 8.6], necro_face, ppu=PPU_HERO)
+        # Borde delantero de la capucha formando un arco ojival (3 piezas inclinadas!)
+        m.add_sym_cube("armorHead", "armorHead", [-5.4, 24.0, -5.6], [2.0, 8.4, 10.6], robe_p,
+                       rot=[0, 8, -7], pivot=[-4.4, 28.0, -0.5], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.8, 31.2, -6.2], [5.0, 2.2, 2.4], robe_p,
+                       rot=[16, 8, -14], pivot=[0.0, 32.8, -5.6], share_sides=True)
+        m.add_cube("armorHead", [-4.6, 32.4, -4.8], [9.2, 1.9, 9.6], robe_p, rot=[-6, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-3.4, 33.4, -2.0], [6.8, 1.6, 7.2], robe_p, rot=[-14, 0, 0], share_sides=True)
+        # Caida trasera suave pegada a la nuca (solapada, cero huecos en costado!)
+        m.add_cube("armorHead", [-4.4, 26.8, 3.0], [8.8, 6.2, 2.8], robe_p,
+                   rot=[-12, 0, 0], pivot=[0, 32.6, 3.6], share_sides=True)
+        m.add_cube("armorHead", [-3.2, 24.4, 4.4], [6.4, 4.8, 2.4], robe_p,
+                   rot=[-22, 0, 0], pivot=[0, 28.8, 4.8], share_sides=True)
+
+        # Cuerpo: tunica oscura + CAJA TORACICA DE HUESO 3D EN RELIEVE (esternon + 4 pares de costillas curvas!)
+        m.add_cube("armorBody", [-4.65, 11.4, -2.55], [9.3, 12.9, 5.1], robe_p, ppu=PPU_HERO)
+        # Collar oseo en V
+        m.add_sym_cube("armorBody", "armorBody", [-4.4, 22.4, -3.35], [4.5, 1.35, 1.1], bone_p,
+                       rot=[10, 12, -16], pivot=[0.0, 22.2, -3.0], share_sides=True, ppu=PPU_DET)
+        # Esternon central + 4 pares de costillas 3D sobresaliendo en curva!
+        m.add_cube("armorBody", [-0.75, 14.8, -3.65], [1.5, 7.6, 1.15], bone_p, rot=[5, 0, 0], share_sides=True, ppu=PPU_DET)
+        for ry, rw, dz in ((20.6, 3.8, -3.55), (18.8, 4.0, -3.65), (17.0, 3.6, -3.50), (15.2, 2.9, -3.30)):
+            m.add_sym_cube("armorBody", "armorBody", [-0.7 - rw, ry, dz], [rw, 1.05, 1.05], bone_sm,
+                           rot=[6, 14, -8], pivot=[-0.7, ry + 0.5, dz + 0.4], share_sides=True, ppu=PPU_DET)
+        # Nucleo de alma esmeralda fino detras de las costillas
+        def soul_core(f, w, h):
+            ba, gl = paint_void_face(w, h, (5, 10, 8))
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.36, glw, trm)
+        m.add_cube("armorBody", [-1.35, 17.4, -3.95], [2.7, 2.9, 0.7], soul_core,
+                   rot=[5, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Vertebras 3D en la espalda
+        for vy in (21.4, 19.2, 17.0, 14.8):
+            m.add_cube("armorBody", [-1.15, vy, 2.35], [2.3, 1.35, 1.05], bone_sm, share_sides=True, ppu=PPU_DET)
+
+        # Cinturon oscuro + CALAVERA 3D MINI con cuencas en la hebilla!
+        m.add_cube("armorBody", [-4.9, 11.5, -2.95], [9.8, 2.0, 5.9], sec_p, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorBody", [-1.45, 11.6, -3.75], [2.9, 2.0, 1.1], bone_p, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorBody", "armorBody", [-0.95, 12.1, -3.95], [0.65, 0.65, 0.4], void_p, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorBody", [-1.05, 10.7, -3.85], [2.1, 0.75, 1.0], bone_sm, share_sides=True, ppu=PPU_DET)
+        # Capa rota con JIRONES 3D cayendo en V
+        m.add_cube("armorBody", [-5.0, 11.4, 2.55], [10.0, 12.2, 0.95], tat_p,
+                   rot=[6, 0, 0], pivot=[0, 23.2, 2.7], ppu=PPU_HERO)
+        m.add_cube("armorDecor", [-5.8, 2.4, 3.2], [11.6, 9.8, 0.85], tat_p,
+                   rot=[11, 0, 0], pivot=[0, 12.0, 3.2], ppu=PPU_HERO)
+        # Tiras/jirones 3D frontales y laterales
+        m.add_cube("armorBody", [-2.4, 6.2, -3.15], [4.8, 5.6, 0.7], tat_p,
+                   rot=[-6, 0, 0], pivot=[0, 11.5, -2.8], ppu=PPU_HERO)
+        m.add_sym_cube("armorDecor", "armorDecor", [-5.6, 4.2, 1.8], [1.6, 8.2, 0.75], tat_p,
+                       rot=[10, 14, -12], pivot=[-4.8, 12.0, 2.2], share_sides=True, ppu=PPU_DET)
+
+        # HOMBRERAS DE CALAVERA 3D REALES (craneo, cuencas, mandibula separada y dientes 100% VISIBLES!)
+        # Manto oscuro DETRAS de la calavera para que no tape la cara ni los dientes!
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.5, 19.6, -1.6], [5.7, 4.6, 4.6], robe_p,
+                       rot=[0, 0, -12], pivot=[-6.4, 22.0, 0.6], share_sides=True, ppu=PPU_DET)
+        add_sculpted_skull_3d(m, "armorRightArm", "armorLeftArm",
+                              cx=-7.5, cy=22.4, cz=-2.05, sc=0.98,
+                              bone_r_ramp=trm, glow_r_ramp=glw,
+                              yaw_deg=14.0, pitch_deg=4.0, roll_deg=-6.0)
+
+        # Brazos, piernas y botas con rodilleras de hueso esculpidas
+        add_sculpted_arms_legs_boots(m, robe_p, sec_p, bone_sm, robe_p, bone_p, sec_p,
+                                     tasset_p=tat_p, knee_gem_p=soul_core)
+
+    # =========================================================================
+    # 9. RELIQUIA ANTIGUA — Piedra tallada agrietada, runas doradas y musgo 3D
+    # =========================================================================
     elif sid == "reliquia_antigua":
-        stone_p = lambda f, im, gim: paint_carved_stone(im, gim, pri, trm, glw, rune=True, moss=True)
-        moss_p = _solid_painter(trm, border=True)
-        m.add_cube("armorHead", [-4.4, 32.8, -4.4], [8.8, 2.4, 8.8], stone_p, share_sides=True)
-        m.add_cube("armorHead", [-2.6, 35.0, -2.6], [5.2, 2.6, 5.2], stone_p, share_sides=True)
-        m.add_cube("armorHead", [-4.9, 25.0, -5.2], [1.6, 7.6, 0.8], moss_p, share_sides=True)
-        m.add_cube("armorHead", [3.0, 27.0, -5.2], [1.4, 5.8, 0.8], moss_p, share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.5, 19.6, -3.5], [6.8, 5.8, 7.0],
-                       pauld_p, rot=[0, 0, -8], pivot=[-6.8, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.7, 15.6, -2.0], [1.2, 5.0, 1.4],
-                       moss_p, share_sides=True)
-        m.add_cube("armorBody", [-2.6, 6.4, -3.2], [5.2, 5.4, 1.0], stone_p, rot=[-5, 0, 0], pivot=[0, 11.5, -2.8])
+        stone_p = lambda f, w, h: paint_stone_carved(w, h, pri, trm, glw, rune=False, moss=True)
+        stone_rune = lambda f, w, h: paint_stone_carved(w, h, pri, trm, glw, rune=True, moss=True)
+        stone_clean = lambda f, w, h: paint_stone_carved(w, h, pri, trm, glw, rune=False, moss=False)
+        moss_p = _solid(trm, sheen=False, bevel=True)
+        moss_dk = _solid(trm[:4], sheen=False, bevel=False)
 
+        def relic_face(f, w, h):
+            if f != "north":
+                return paint_stone_carved(w, h, pri, trm, glw, rune=(f == "south"), moss=True)
+            ba, gl = paint_void_face(w, h, (11, 13, 12))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.20, tilt=0.22, dark_void=False)
+
+        # Casco 3D de templo antiguo: mascaron tallado en capas + corona escalonada biselada + hilos de musgo 3D!
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], relic_face, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 2.1, 2.1], stone_p,
+                       rot=[10, 8, -8], pivot=[0.0, 29.8, -4.8], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 24.0, -4.9], [2.2, 5.8, 6.8], stone_p,
+                       rot=[0, 10, -5], pivot=[-4.0, 26.8, -2.0], share_sides=True)
+        m.add_cube("armorHead", [-0.85, 25.4, -5.3], [1.7, 5.6, 1.15], stone_clean, share_sides=True, ppu=PPU_DET)
+        # Templo escalonado superior con biseles y piedra angular dorada
+        m.add_cube("armorHead", [-4.8, 31.6, -4.8], [9.6, 1.9, 9.6], stone_p, share_sides=True)
+        m.add_cube("armorHead", [-3.6, 33.4, -3.6], [7.2, 1.8, 7.2], stone_rune, share_sides=True)
+        m.add_cube("armorHead", [-2.1, 35.1, -2.1], [4.2, 1.5, 4.2], stone_clean, share_sides=True)
+        # Hilos/lianas de musgo 3D finas enmarcando la visera sin tapar los ojos
+        m.add_cube("armorHead", [-5.15, 25.8, -5.35], [0.60, 6.2, 0.55], moss_p, rot=[5, 0, -4], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.35, 29.0, -5.55], [0.50, 3.2, 0.50], moss_dk, rot=[6, 0, 2], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [4.45, 26.6, -5.35], [0.60, 5.4, 0.55], moss_p, rot=[4, 0, 5], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [4.75, 25.4, -2.2], [0.55, 6.2, 0.65], moss_p, rot=[0, 0, 6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.85, 25.8, 1.8], [0.60, 5.8, 0.65], moss_dk, rot=[-4, 0, -5], share_sides=True, ppu=PPU_DET)
+
+        gold_relic = _trim_bevel(glw[:4])
+
+        def relic_buckle(f, w, h):
+            ba, gl = paint_stone_carved(w, h, pri, trm, glw, rune=False, moss=False)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.32, h * 0.32, glw, glw[:4])
+
+        add_sculpted_v_cuirass(m, stone_clean, stone_rune, gold_relic, sec_p, relic_buckle,
+                               back_p=stone_rune, tabard_p=stone_rune)
+        add_layered_pauldron(m, stone_rune, stone_clean, top_crest_p=moss_p, heavy=True, slope=10)
+        # Hilos de musgo 3D colgando de las hombreras y del peto
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.5, 16.2, -2.2], [0.65, 4.8, 0.65], moss_p,
+                       rot=[4, 0, -6], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.1, 17.6, 1.4], [0.55, 3.8, 0.55], moss_dk,
+                       rot=[-5, 0, -8], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorBody", [-3.4, 14.5, -3.75], [0.65, 4.4, 0.50], moss_p, rot=[6, 0, 3], share_sides=True, ppu=PPU_DET)
+        add_sculpted_arms_legs_boots(m, stone_clean, stone_p, stone_clean, stone_clean, stone_p, stone_clean,
+                                     tasset_p=stone_p)
+
+    # =========================================================================
+    # 10. GOLEM DE HIERRO — Acero limpio, placas apiladas y remaches 3D reales
+    # =========================================================================
     elif sid == "golem_hierro":
-        m.add_cube("armorHead", [-5.4, 29.8, -5.8], [10.8, 3.0, 2.8], _solid_painter(pri), share_sides=True)
-        m.add_cube("armorHead", [-2.6, 32.6, -4.6], [5.2, 1.8, 9.2], _solid_painter(trm), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-6.0, 26.2, -1.8], [1.4, 3.6, 3.6],
-                       _solid_painter(trm), share_sides=True)
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-11.0, 19.0, -3.8], [7.4, 6.4, 7.6],
-                       pauld_p, rot=[0, 0, -6], pivot=[-7.0, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-11.9, 21.0, -1.5], [1.2, 2.6, 3.0],
-                       _solid_painter(trm), share_sides=True)
-        m.add_cube("armorBody", [-4.2, 16.5, -3.8], [8.4, 6.6, 1.2], _body_painter(s), share_sides=True)
+        iron_p = lambda f, w, h: paint_brushed_iron(w, h, pri, inset=False)
+        iron_in = lambda f, w, h: paint_brushed_iron(w, h, pri, inset=True)
+        iron_trm = lambda f, w, h: paint_brushed_iron(w, h, trm, inset=False)
+        brass_r = ramp_rgb(["#362412", "#614221", "#8F6535", "#BA8A4E", "#DEB478", "#F7DCB0"])
+        brass_p = _trim_bevel(brass_r)
+        rivet_p = _solid(trm[2:], sheen=True, bevel=True, wear=False)
 
+        def golem_face(f, w, h):
+            if f != "north":
+                return paint_brushed_iron(w, h, pri)
+            ba, gl = paint_void_face(w, h, (14, 9, 10))
+            rgb = ba[..., :3].astype(np.float32)
+            # Rendija de horno estrecha y feroz (fina, brillante, con sombra industrial)
+            cy = h * 0.50
+            slit = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.16, cy, w * 0.84, cy, width=max(1.2, h * 0.055))
+            halo = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.16, cy, w * 0.84, cy, width=max(2.6, h * 0.13))
+            blend_over(rgb, sample_ramp(glw, np.array(0.32)), halo, 0.6)
+            blend_over(rgb, sample_ramp(glw, np.array(0.92)), slit, 0.98)
+            add_glow_px(gl, sample_ramp(glw, np.array(0.94)), slit)
+            return make_rgba(rgb), gl
+
+        # Yelmo industrial biselado (boveda + ceja inclinada + mandibula acorazada + pernos 3D + remaches!)
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], golem_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-4.7, 31.4, -4.8], [9.4, 1.8, 9.6], iron_p, rot=[4, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-2.2, 32.8, -4.6], [4.4, 1.4, 9.2], iron_trm, share_sides=True, ppu=PPU_DET)
+        # Ceja pesada biselada sobre la rendija roja + mandibula blindada con rejilla
+        m.add_cube("armorHead", [-5.2, 29.3, -5.85], [10.4, 2.3, 2.3], iron_p, rot=[12, 0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.1, 23.6, -5.1], [2.6, 5.4, 6.4], iron_p,
+                       rot=[0, 10, -5], pivot=[-4.0, 26.2, -2.0], share_sides=True)
+        m.add_cube("armorHead", [-3.2, 23.4, -5.45], [6.4, 2.7, 1.8], iron_trm, rot=[8, 0, 0], share_sides=True)
+        # Pernos laterales hexagonales + remaches 3D en la frente
+        m.add_sym_cube("armorHead", "armorHead", [-6.0, 26.4, -1.6], [1.4, 3.2, 3.2], iron_trm, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-6.4, 27.1, -0.9], [0.7, 1.8, 1.8], rivet_p, share_sides=True, ppu=PPU_DET)
+        for rx in (-3.6, 0.0, 3.6):
+            m.add_cube("armorHead", [rx - 0.35, 30.1, -6.1], [0.7, 0.7, 0.5], rivet_p, share_sides=True, ppu=PPU_DET)
+
+        def golem_core(f, w, h):
+            ba, gl = paint_brushed_iron(w, h, trm)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.36, h * 0.36, glw, brass_r)
+
+        add_sculpted_v_cuirass(m, sec_p, iron_in, brass_p, sec_p, brass_p, back_p=iron_in, has_gorget=True)
+        # Placa pectoral acorazada adicional con 4 remaches 3D reales y nucleo de horno rojo
+        m.add_cube("armorBody", [-3.9, 16.8, -3.9], [7.8, 5.4, 1.0], iron_p, rot=[7, 0, 0], share_sides=True, ppu=PPU_HERO)
+        m.add_cube("armorBody", [-1.6, 17.9, -4.3], [3.2, 3.2, 0.85], golem_core, rot=[7, 0, 0], share_sides=True, ppu=PPU_HERO)
+        for rx, ry in ((-3.2, 21.1), (3.2, 21.1), (-3.2, 17.4), (3.2, 17.4)):
+            m.add_cube("armorBody", [rx - 0.35, ry - 0.35, -4.3], [0.7, 0.7, 0.5], rivet_p, share_sides=True, ppu=PPU_DET)
+        # Rejillas de calor rojas finas en la espalda
+        def vent_p(f, w, h):
+            ba, gl = paint_void_face(w, h, (16, 8, 8))
+            rgb = ba[..., :3].astype(np.float32)
+            sl = draw_aa_segment(np.zeros((h, w), np.float32), w * 0.12, h * 0.5, w * 0.88, h * 0.5, width=max(1.0, h * 0.28))
+            blend_over(rgb, sample_ramp(glw, np.array(0.85)), sl, 0.95)
+            add_glow_px(gl, sample_ramp(glw, np.array(0.88)), sl)
+            return make_rgba(rgb), gl
+        for vy in (20.6, 18.2, 15.8):
+            m.add_cube("armorBody", [-2.6, vy, 2.55], [5.2, 1.15, 0.85], vent_p, share_sides=True, ppu=PPU_DET)
+
+        # HOMBRERAS EN 3 PLACAS APILADAS CON REMACHES 3D EN RELIEVE!
+        add_layered_pauldron(m, iron_in, iron_trm, top_crest_p=iron_p, heavy=True, slope=10)
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-11.3, 21.6, -1.6], [1.1, 2.4, 3.2], iron_trm, share_sides=True, ppu=PPU_DET)
+        for ry, rz_off in ((22.4, -2.5), (22.4, 2.1), (20.0, -2.2), (20.0, 1.8)):
+            m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.9, ry, rz_off], [0.65, 0.65, 0.65], rivet_p,
+                           share_sides=True, ppu=PPU_DET)
+        add_sculpted_arms_legs_boots(m, sec_p, iron_p, iron_trm, sec_p, iron_trm, iron_p,
+                                     tasset_p=iron_in)
+
+    # =========================================================================
+    # 11. ESPECTRO — Mascara 3D de porcelana esculpida, capucha curva y tiras
+    # =========================================================================
     elif sid == "espectro":
-        # Capucha picuda profunda pegada a la nuca + mascara blanca de porcelana
-        m.add_cube("armorHead", [-5.4, 23.0, -5.6], [10.8, 10.6, 11.0], cloth_p, faces=("up", "south", "east", "west"))
-        m.add_cube("armorHead", [-4.6, 33.0, -4.6], [9.2, 1.6, 9.6], cloth_p, share_sides=True)
-        m.add_cube("armorHead", [-5.4, 31.4, -6.3], [10.8, 2.2, 2.2], cloth_p, share_sides=True)
-        m.add_cube("armorHead", [-4.4, 26.0, 4.2], [8.8, 7.0, 2.8], cloth_p, rot=[-18, 0, 0], pivot=[0, 32.8, 4.6], share_sides=True)
-        m.add_cube("armorHead", [-2.8, 24.0, 5.8], [5.6, 4.6, 2.4], cloth_p, rot=[-32, 0, 0], pivot=[0, 28.4, 6.0], share_sides=True)
-        m.add_cube("armorHead", [-3.8, 24.0, -5.45], [7.6, 7.6, 1.1], _mask_painter(s))
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-9.8, 19.2, -3.2], [6.0, 5.6, 6.4],
-                       pauld_p, rot=[0, 0, -14], pivot=[-6.4, 22.0, 0])
-        m.add_cube("armorBody", [-5.2, 11.4, 2.6], [10.4, 12.6, 1.1], cloth_p, rot=[6, 0, 0], pivot=[0, 23.5, 2.8])
-        m.add_cube("armorDecor", [-6.0, 2.2, 3.2], [12.0, 10.0, 0.9], cloth_p, rot=[10, 0, 0], pivot=[0, 12.0, 3.2])
-        # Tiras de humo espectral flotando a los lados
-        m.add_sym_cube("armorDecor", "armorDecor", [-10.8, 9.0, 1.0], [1.4, 9.5, 1.4],
-                       _solid_painter(trm), rot=[12, 0, -16], pivot=[-9.8, 18.0, 1.7], share_sides=True)
-        m.add_cube("armorBody", [-3.2, 6.0, -3.1], [6.4, 5.8, 0.8], cloth_p, rot=[-5, 0, 0], pivot=[0, 11.5, -2.8])
+        shroud_p = lambda f, w, h: paint_cloth(w, h, pri, folds=4, tattered=False, wisp_glow=glw)
+        strip_p = lambda f, w, h: paint_cloth(w, h, pri, folds=2, tattered=True, wisp_glow=glw)
+        porc_p = _solid(trm, sheen=True, bevel=False, wear=False)
+        porc_sh = _solid(trm[:5], sheen=False, bevel=False, wear=False)
 
+        def ghost_eye(f, w, h):
+            ba, gl = paint_void_face(w, h, (5, 6, 12))
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.24, h * 0.24, glw)
+
+        # Interior oscuro de capucha
+        m.add_cube("armorHead", [-4.3, 23.6, -4.3], [8.6, 8.6, 8.6], void_p, ppu=PPU_DET)
+        # CAPUCHA CURVA PICUDA SIN HUECOS (segmentos solapados continuos hacia la punta!)
+        m.add_sym_cube("armorHead", "armorHead", [-5.4, 23.8, -5.6], [2.0, 8.8, 10.6], shroud_p,
+                       rot=[0, 8, -7], pivot=[-4.4, 28.0, -0.5], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.8, 31.4, -6.3], [5.0, 2.2, 2.4], shroud_p,
+                       rot=[18, 8, -16], pivot=[0.0, 33.0, -5.6], share_sides=True)
+        m.add_cube("armorHead", [-4.6, 32.3, -4.8], [9.2, 2.1, 9.6], shroud_p, rot=[-6, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-4.3, 26.6, 3.0], [8.6, 6.8, 3.2], shroud_p,
+                   rot=[-16, 0, 0], pivot=[0, 32.8, 3.8], share_sides=True)
+        m.add_cube("armorHead", [-3.0, 25.0, 5.0], [6.0, 5.2, 3.0], shroud_p,
+                   rot=[-28, 0, 0], pivot=[0, 29.8, 5.4], share_sides=True)
+        m.add_cube("armorHead", [-1.6, 23.8, 6.8], [3.2, 3.2, 2.8], shroud_p,
+                   rot=[-42, 0, 0], pivot=[0, 26.8, 7.2], share_sides=True)
+
+        # MASCARA 3D DE PORCELANA ESCULPIDA (simetrica, elegante, cuencas hundidas tras pomulos y cejas!)
+        m.add_cube("armorHead", [-3.1, 28.8, -5.60], [6.2, 2.3, 1.0], porc_p, rot=[10, 0, 0], share_sides=True, ppu=PPU_HERO)
+        # Fondo oscuro de cuencas oculares ligeramente hundido DETRAS de pomulos/cejas
+        m.add_cube("armorHead", [-2.9, 26.8, -5.25], [5.8, 2.1, 0.7], void_p, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-2.35, 27.3, -5.45], [1.35, 0.95, 0.45], ghost_eye,
+                       rot=[0, 6, -8], pivot=[-1.7, 27.8, -5.3], share_sides=True, ppu=PPU_DET)
+        # Pomulos altos en angulo + puente nasal + menton afinado en V
+        m.add_sym_cube("armorHead", "armorHead", [-3.55, 25.2, -5.50], [2.35, 2.15, 1.05], porc_p,
+                       rot=[4, 16, -10], pivot=[-2.0, 26.2, -5.3], share_sides=True, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-3.65, 27.0, -5.45], [0.85, 2.2, 0.95], porc_sh,
+                       rot=[4, 18, -6], pivot=[-3.2, 28.0, -5.2], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.60, 25.7, -5.85], [1.2, 3.6, 0.95], porc_p, rot=[6, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-2.3, 24.3, -5.45], [4.6, 1.8, 0.95], porc_sh, rot=[-8, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.3, 23.6, -5.30], [2.6, 1.1, 0.85], porc_sh, rot=[-12, 0, 0], share_sides=True, ppu=PPU_DET)
+
+        # Sudario con tiras colgantes 3D en V (pecho, espalda y hombros!)
+        m.add_cube("armorBody", [-4.65, 11.4, -2.55], [9.3, 12.9, 5.1], shroud_p, ppu=PPU_HERO)
+        # Estola/bandas cruzadas en relieve sobre el torso (geometria 3D, no lineas ruidosas)
+        m.add_sym_cube("armorBody", "armorBody", [-4.2, 15.6, -3.35], [2.1, 8.2, 0.75], shroud_p,
+                       rot=[7, 6, -24], pivot=[-2.0, 19.6, -3.0], share_sides=True, ppu=PPU_DET)
+        # Tiras de tela colgando en V en cintura y espalda
+        for tx, th, tz, rot in (
+            (-1.2, 6.2, -3.25, [-8, 0, 0]),
+            (-3.4, 5.2, -3.10, [-6, 8, -10]),
+            (1.6, 5.0, -3.10, [-6, -8, 10]),
+        ):
+            m.add_cube("armorBody", [tx, 11.5 - th, tz], [1.9, th, 0.65], strip_p,
+                       rot=rot, pivot=[tx + 0.9, 11.5, tz], ppu=PPU_DET)
+        m.add_cube("armorBody", [-5.0, 11.4, 2.55], [10.0, 12.2, 0.95], strip_p,
+                   rot=[7, 0, 0], pivot=[0, 23.2, 2.7], ppu=PPU_HERO)
+        m.add_cube("armorDecor", [-5.6, 2.2, 3.2], [11.2, 9.8, 0.85], strip_p,
+                   rot=[11, 0, 0], pivot=[0, 12.0, 3.2], ppu=PPU_HERO)
+        # Tiras espectrales cayendo de los hombros (drapeado gotico!)
+        add_layered_pauldron(m, shroud_p, sec_p, slope=20)
+        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.0, 14.0, -1.6], [1.3, 6.8, 1.1], strip_p,
+                       rot=[8, 0, -12], pivot=[-9.4, 20.4, -1.0], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorDecor", "armorDecor", [-11.2, 8.6, 1.4], [1.5, 10.2, 0.9], strip_p,
+                       rot=[12, 12, -16], pivot=[-10.2, 18.6, 1.8], share_sides=True, ppu=PPU_DET)
+        add_sculpted_arms_legs_boots(m, shroud_p, sec_p, sec_p, shroud_p, sec_p, sec_p,
+                                     tasset_p=strip_p)
+
+    # =========================================================================
+    # 12. DRAGON ESTELAR — Cabeza de dragon 3D, escamas suaves y constelaciones
+    # =========================================================================
     elif sid == "dragon_estelar":
-        scale_clean = lambda f, im, gim: paint_scales(im, pri, gim, glw, stars=False)
-        scale_star = lambda f, im, gim: paint_scales(im, pri, gim, glw, stars=True)
-        # Cabeza de dragon 3D esculpida: hocico elegante + mandibula + cuernos curvos continuos
-        m.add_cube("armorHead", [-3.4, 26.8, -8.8], [6.8, 3.0, 4.4], scale_clean, share_sides=True)
-        m.add_cube("armorHead", [-2.8, 25.2, -8.0], [5.6, 1.6, 3.4], _solid_painter(sec), share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-2.5, 29.4, -8.5], [1.1, 0.9, 1.2],
-                       _solid_painter(trm), share_sides=True)
-        # Cuernos curvos de dragon continuos (add_sym_limb)
-        m.add_sym_limb("armorHead", "armorHead", [-3.4, 32.0, -0.6], [-5.2, 35.8, 2.6], 2.1, _solid_painter(sec))
-        m.add_sym_limb("armorHead", "armorHead", [-5.1, 35.6, 2.5], [-6.0, 38.8, 6.0], 1.4,
-                       _solid_painter(trm, glow_ramp=glw, glow_tip=True))
-        m.add_sym_limb("armorHead", "armorHead", [-4.6, 28.8, 0.4], [-6.6, 30.8, 3.6], 1.4, _solid_painter(trm))
-        # Hombreras de escamas en capas
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-10.4, 19.6, -3.4], [6.6, 5.4, 6.8],
-                       pauld_p, rot=[0, 0, -18], pivot=[-6.8, 22.0, 0])
-        m.add_sym_cube("armorRightArm", "armorLeftArm", [-11.2, 23.6, -2.4], [4.2, 2.2, 4.8],
-                       _solid_painter(trm), rot=[0, 0, -30], pivot=[-8.8, 24.2, 0], share_sides=True)
-        # Alas chicas de dragon estelar en la espalda (base en armorBody + membrana estrellada en armorDecor)
-        m.add_sym_cube("armorBody", "armorBody", [-4.2, 16.0, 2.6], [3.2, 6.6, 1.0],
-                       scale_star, rot=[8, -16, -12], pivot=[-1.5, 20.5, 3.0], share_sides=True)
-        m.add_sym_cube("armorDecor", "armorDecor", [-12.6, 14.5, 3.6], [8.8, 9.2, 0.9],
-                       scale_star, rot=[12, -26, -18], pivot=[-4.0, 21.0, 3.6], share_sides=True)
-        m.add_sym_cube("armorDecor", "armorDecor", [-13.4, 22.4, 3.8], [9.6, 1.6, 1.4],
-                       _solid_painter(trm), rot=[12, -26, -18], pivot=[-4.0, 22.8, 3.8], share_sides=True)
-        m.add_cube("armorBody", [-2.8, 6.8, -3.15], [5.6, 4.8, 0.9], scale_clean, rot=[-6, 0, 0], pivot=[0, 11.5, -2.8])
+        scale_p = lambda f, w, h: paint_scales_smooth(w, h, pri, glw, constellations=False)
+        scale_star = lambda f, w, h: paint_scales_smooth(w, h, pri, glw, constellations=True)
+        scale_sec = lambda f, w, h: paint_scales_smooth(w, h, sec, glw, constellations=False)
 
-    return m.to_geo(), m.tex, m.glow
+        def dragon_face(f, w, h):
+            if f != "north":
+                return paint_scales_smooth(w, h, pri, glw, constellations=False)
+            ba, gl = paint_void_face(w, h, (8, 6, 22))
+            return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.24, len_frac=0.22, tilt=0.45, dark_void=False)
+
+        def dragon_eye_3d(f, w, h):
+            ba, gl = paint_void_face(w, h, (8, 6, 22))
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.44, h * 0.34, glw, trm)
+
+        # CABEZA DE DRAGON 3D ESCULPIDA (ojos cian 3D nitidos bajo cejas draconicas + hocico ahusado!)
+        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], dragon_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-4.4, 31.6, -4.6], [8.8, 1.5, 9.2], scale_p, rot=[5, 0, 0], share_sides=True)
+        # Cejas draconicas prominentes en V + ojos de dragon 3D brillantes debajo!
+        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.8, -5.8], [5.0, 1.6, 2.8], trm_p,
+                       rot=[14, 14, -14], pivot=[0.0, 30.0, -4.8], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-4.65, 28.4, -5.55], [2.05, 1.25, 1.3], dragon_eye_3d,
+                       rot=[4, 24, -12], pivot=[-3.6, 29.0, -5.0], share_sides=True, ppu=PPU_DET)
+        # Hocico superior estilizado (mas angosto para que luzcan los ojos!) + fosas nasales
+        m.add_cube("armorHead", [-2.7, 27.1, -7.8], [5.4, 2.5, 3.8], scale_p, rot=[8, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-2.0, 26.8, -10.0], [4.0, 1.9, 2.6], scale_p, rot=[12, 0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-1.9, 28.4, -9.6], [0.85, 0.75, 1.0], trm_p,
+                       rot=[12, 0, -10], share_sides=True, ppu=PPU_DET)
+        # Mandibula inferior separada + colmillos blancos estelares
+        m.add_cube("armorHead", [-2.2, 24.8, -8.8], [4.4, 1.35, 4.4], scale_sec, rot=[14, 0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-1.85, 25.9, -9.1], [0.65, 1.3, 0.65], bevel_trm,
+                       rot=[10, 0, -6], share_sides=True, ppu=PPU_DET)
+        # Cresta dorsal de espinas astrales sobre la cabeza
+        for cz_s, ch_s in ((-2.2, 1.9), (0.5, 2.4), (3.0, 2.1)):
+            m.add_cube("armorHead", [-0.65, 32.5, cz_s], [1.3, ch_s, 1.6], trm_p, rot=[-22, 0, 0], share_sides=True, ppu=PPU_DET)
+        # CUERNOS DE DRAGON CURVOS DE 5 SEGMENTOS + cuernos de mejilla
+        m.add_curved_horn("armorHead", "armorHead",
+                          [[-3.2, 31.8, -0.6], [-4.8, 34.4, 1.4], [-6.0, 37.2, 3.8],
+                           [-6.6, 39.6, 6.4], [-6.2, 41.4, 8.8]],
+                          [2.05, 1.75, 1.45, 1.10], [scale_sec, scale_sec, trm_p, bevel_trm])
+        m.add_curved_horn("armorHead", "armorHead",
+                          [[-4.4, 27.8, 0.2], [-6.2, 29.0, 2.4], [-7.2, 30.2, 4.8]],
+                          [1.3, 0.85], [trm_p, bevel_trm])
+
+        def star_core(f, w, h):
+            ba, gl = paint_scales_smooth(w, h, pri, glw, constellations=False)
+            return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.38, glw, trm)
+
+        add_sculpted_v_cuirass(m, chain_p, scale_star, bevel_trm, scale_sec, star_core,
+                               back_p=scale_star, tabard_p=scale_p)
+        m.add_cube("armorBody", [-1.4, 18.0, -4.1], [2.8, 3.4, 0.85], star_core,
+                   rot=[8, 0, 0], share_sides=True, ppu=PPU_HERO)
+        add_layered_pauldron(m, scale_star, bevel_trm, top_crest_p=trm_p, slope=18)
+        # Alas chicas de dragon estelar (anclaje dorsal + huesos de ala curvos + membrana estrellada)
+        m.add_sym_cube("armorBody", "armorBody", [-3.8, 16.4, 2.5], [2.8, 6.0, 0.9], scale_star,
+                       rot=[8, -16, -12], pivot=[-1.4, 20.5, 2.8], share_sides=True, ppu=PPU_DET)
+        m.add_curved_horn("armorDecor", "armorDecor",
+                          [[-3.0, 21.8, 3.0], [-7.8, 25.0, 4.4], [-13.6, 24.4, 5.4]],
+                          [1.3, 0.95], [trm_p, bevel_trm])
+        m.add_sym_cube("armorDecor", "armorDecor", [-12.8, 14.8, 3.8], [9.2, 9.2, 0.75], scale_star,
+                       rot=[12, -26, -16], pivot=[-3.6, 21.6, 3.8], share_sides=True, ppu=PPU_HERO)
+        add_sculpted_arms_legs_boots(m, chain_p, scale_p, bevel_trm, scale_sec, scale_p, scale_p,
+                                     tasset_p=scale_p, knee_gem_p=star_core)
+
+    return m.finalize()
 
 
 # ---------------------------------------------------------------------------
@@ -1591,7 +1976,7 @@ def _piece_quads(geo, tex_size, piece):
 
 
 def render_volumetric_icon(geo, tex_arr, glow_arr, tex_size, piece, outline_col):
-    """Icono 72x72 con volumen 3D real, iluminacion heroica, brillo y contorno nitido."""
+    """Icono 72x72 con volumen 3D real, iluminacion heroica, glow fino y contorno nitido."""
     quads, core_pts = _piece_quads(geo, tex_size, piece)
     if not quads:
         return Image.new("RGBA", (72, 72), (0, 0, 0, 0))
@@ -1607,7 +1992,6 @@ def render_volumetric_icon(geo, tex_arr, glow_arr, tex_size, piece, outline_col)
     lo, hi = pts_all.min(0), pts_all.max(0)
     clo, chi = pts_core.min(0), pts_core.max(0)
     ctr = (clo + chi) / 2.0
-    # Usar span intermedio entre core y total para que pecheras con alas/patas no se encojan demasiado
     span_all = float(np.linalg.norm(hi - lo))
     span_core = float(np.linalg.norm(chi - clo))
     span = max(min(span_all, span_core * 1.25), 1.0)
@@ -1616,7 +2000,7 @@ def render_volumetric_icon(geo, tex_arr, glow_arr, tex_size, piece, outline_col)
         "helmet": (26, 12),
         "chestplate": (20, 10),
         "leggings": (18, 10),
-        "boots": (28, -22),  # pitch negativo inclina la camara mirando desde ARRIBA hacia las punteras!
+        "boots": (30, -8),
     }
     yaw, pitch = angles[piece]
     sz = 216
@@ -1736,6 +2120,45 @@ def render_baked_views(mq, mt, hq, lq, hum_img, leg_img, helm_model, helm_tex_ar
     ]
 
 
+def load_server_ref_layers(mq, mt, hq, lq, sid):
+    """Carga capas horneadas de una armadura actual (desde FINAL_ZIP o armaduras-t6-10)."""
+    t6_dir = PRIV / "build" / "entregas" / "armaduras-t6-10" / "pack" / "assets" / "astral"
+    if FINAL_ZIP.exists():
+        with zipfile.ZipFile(FINAL_ZIP) as z:
+            names = set(z.namelist())
+            hp = f"assets/astral/textures/entity/equipment/humanoid/{sid}.png"
+            lp = f"assets/astral/textures/entity/equipment/humanoid_leggings/{sid}.png"
+            mp = f"assets/astral/models/item/{sid}_casco_3d.json"
+            tp = f"assets/astral/textures/item/{sid}_casco.png"
+            if hp in names and lp in names:
+                ht = np.asarray(Image.open(io.BytesIO(z.read(hp))).convert("RGBA"), np.float32) / 255.0
+                lt = np.asarray(Image.open(io.BytesIO(z.read(lp))).convert("RGBA"), np.float32) / 255.0
+                layers = [(mq, mt), (lq, lt), (hq, ht)]
+                if mp in names and tp in names:
+                    hm = json.loads(z.read(mp))
+                    if hm.get("elements"):
+                        hm_q = T.helmet_quads(hm, None)
+                        hm_t = np.asarray(Image.open(io.BytesIO(z.read(tp))).convert("RGBA"), np.float32) / 255.0
+                        layers.append((hm_q, hm_t))
+                return layers
+    hp = t6_dir / f"textures/entity/equipment/humanoid/{sid}.png"
+    lp = t6_dir / f"textures/entity/equipment/humanoid_leggings/{sid}.png"
+    mp = t6_dir / f"models/item/{sid}_casco_3d.json"
+    tp = t6_dir / f"textures/item/{sid}_casco.png"
+    if hp.exists() and lp.exists():
+        ht = np.asarray(Image.open(hp).convert("RGBA"), np.float32) / 255.0
+        lt = np.asarray(Image.open(lp).convert("RGBA"), np.float32) / 255.0
+        layers = [(mq, mt), (lq, lt), (hq, ht)]
+        if mp.exists() and tp.exists():
+            hm = json.loads(mp.read_text(encoding="utf-8"))
+            if hm.get("elements"):
+                hm_q = T.helmet_quads(hm, None)
+                hm_t = np.asarray(Image.open(tp).convert("RGBA"), np.float32) / 255.0
+                layers.append((hm_q, hm_t))
+        return layers
+    return None
+
+
 def make_baked_sheet(items, mq, mt, hq, lq, title, out_path):
     cols, rows = 2, 3
     cw, ch = 820, 505
@@ -1791,7 +2214,7 @@ def make_model_sheet(items, mq, mt, out_path):
     f_lbl = load_font(13, bold=True)
 
     d.rectangle((0, 0, sheet.width, hdr_h), fill=(24, 28, 38, 255))
-    d.text((26, 18), "AstralRPG — 12 Modelos 3D Originales sin Hornear (GeckoLib .geo.json)", fill=(242, 244, 248), font=f_title)
+    d.text((26, 18), "AstralRPG — 12 Modelos 3D Originales sin Hornear (E3d, GeckoLib .geo.json)", fill=(242, 244, 248), font=f_title)
 
     for idx, it in enumerate(items):
         s = it["s"]
@@ -1814,28 +2237,15 @@ def make_model_sheet(items, mq, mt, out_path):
     sheet.save(out_path)
 
 
-def render_server_refs(mq, mt, hq, lq):
-    refs = []
-    if FINAL_ZIP.exists():
-        with zipfile.ZipFile(FINAL_ZIP) as z:
-            for sid, label in REF_ARMORS:
-                hp = f"assets/astral/textures/entity/equipment/humanoid/{sid}.png"
-                lp = f"assets/astral/textures/entity/equipment/humanoid_leggings/{sid}.png"
-                mp = f"assets/astral/models/item/{sid}_casco_3d.json"
-                tp = f"assets/astral/textures/item/{sid}_casco.png"
-                ht = np.asarray(Image.open(io.BytesIO(z.read(hp))).convert("RGBA"), np.float32) / 255.0
-                lt = np.asarray(Image.open(io.BytesIO(z.read(lp))).convert("RGBA"), np.float32) / 255.0
-                hm = json.loads(z.read(mp))
-                hm_q = T.helmet_quads(hm, None)
-                hm_t = np.asarray(Image.open(io.BytesIO(z.read(tp))).convert("RGBA"), np.float32) / 255.0
-                layers = [(mq, mt), (lq, lt), (hq, ht), (hm_q, hm_t)]
-                refs.append((label, G.render_view(layers, 24, pitch=10, w=240, h=370, scale=7.6, y_shift=2.4)))
-    return refs
-
-
 def make_comparison_sheet(items, mq, mt, hq, lq, out_path):
-    refs = render_server_refs(mq, mt, hq, lq)
-    cards = [(label, im, True) for label, im in refs]
+    """Comparativa directa (mismo render y tamano): 13 actuales vs 12 nuevas en grilla 5x5."""
+    cards = []
+    for sid, label in REF_ARMORS:
+        layers = load_server_ref_layers(mq, mt, hq, lq, sid)
+        if layers is not None:
+            im = G.render_view(layers, 24, pitch=10, w=240, h=370, scale=7.6, y_shift=2.4)
+            cards.append((label, im, True))
+
     for it in items:
         s = it["s"]
         ht = np.asarray(it["hum"], np.float32) / 255.0
@@ -1845,28 +2255,78 @@ def make_comparison_sheet(items, mq, mt, hq, lq, out_path):
         im = G.render_view(layers, 24, pitch=10, w=240, h=370, scale=7.6, y_shift=2.4)
         cards.append((f"{s['num']}. {s['name']}", im, False))
 
-    cols, rows = 5, 3
+    cols = 5
+    rows = (len(cards) + cols - 1) // cols
     cw, ch = 256, 425
-    pad = 18
-    hdr_h = 68
+    pad = 16
+    hdr_h = 70
     sheet = Image.new("RGBA", (cols * cw + (cols + 1) * pad, hdr_h + rows * ch + (rows + 1) * pad), (232, 235, 240, 255))
     d = ImageDraw.Draw(sheet)
-    f_title = load_font(26, bold=True)
-    f_lbl = load_font(16, bold=True)
+    f_title = load_font(25, bold=True)
+    f_lbl = load_font(15, bold=True)
 
     d.rectangle((0, 0, sheet.width, hdr_h), fill=(24, 28, 38, 255))
-    d.text((24, 18), "Comparativa directa (mismo pipeline K=4): T10 Actuales vs 12 Sets Nuevos (E3c)", fill=(242, 244, 248), font=f_title)
+    d.text((24, 19), "Comparativa directa (mismo render y tamano, K=4): 13 Armaduras Actuales vs 12 Nuevas (E3d)",
+           fill=(242, 244, 248), font=f_title)
 
     for idx, (label, im, is_ref) in enumerate(cards):
         c, r = idx % cols, idx // cols
         x0 = pad + c * (cw + pad)
         y0 = hdr_h + pad + r * (ch + pad)
-        outline = (212, 160, 45, 255) if is_ref else (192, 198, 212, 255)
-        fill = (248, 245, 236, 255) if is_ref else (242, 244, 248, 255)
+        outline = (212, 160, 45, 255) if is_ref else (142, 162, 196, 255)
+        fill = (248, 245, 236, 255) if is_ref else (242, 245, 250, 255)
         d.rounded_rectangle((x0, y0, x0 + cw, y0 + ch), radius=10, fill=fill, outline=outline, width=3 if is_ref else 2)
-        d.rectangle((x0 + 2, y0 + 2, x0 + cw - 2, y0 + 42), fill=(62, 46, 20, 255) if is_ref else (34, 39, 52, 255))
-        d.text((x0 + 12, y0 + 11), label, fill=(250, 246, 230) if is_ref else (242, 244, 248), font=f_lbl)
-        sheet.alpha_composite(im, (x0 + (cw - im.width) // 2, y0 + 48))
+        d.rectangle((x0 + 2, y0 + 2, x0 + cw - 2, y0 + 40), fill=(62, 46, 20, 255) if is_ref else (30, 38, 54, 255))
+        d.text((x0 + 11, y0 + 11), label, fill=(250, 246, 230) if is_ref else (242, 245, 250), font=f_lbl)
+        sheet.alpha_composite(im, (x0 + (cw - im.width) // 2, y0 + 46))
+
+    sheet.save(out_path)
+
+
+def make_detail_zoom_sheet(items, mq, mt, hq, lq, out_path):
+    """Zoom cercano de casco y pechera de cada una de las 12 nuevas al lado de Destructor."""
+    dest_layers = load_server_ref_layers(mq, mt, hq, lq, "armadura_destroyer_armor")
+    zw, zh = 270, 320
+    zoom_kw = dict(yaw=22, pitch=10, w=zw, h=zh, scale=12.6, center=(0.0, 26.2, 0.0), y_shift=0.2)
+    dest_im = G.render_view(dest_layers, **zoom_kw) if dest_layers is not None else Image.new("RGBA", (zw, zh))
+
+    # 4 filas x 4 columnas: columna 0 = Destructor (Ref. T10), columnas 1-3 = 3 sets nuevos por fila
+    cols, rows = 4, 4
+    cw, ch = 286, 372
+    pad = 16
+    hdr_h = 70
+    sheet = Image.new("RGBA", (cols * cw + (cols + 1) * pad, hdr_h + rows * ch + (rows + 1) * pad), (232, 235, 240, 255))
+    d = ImageDraw.Draw(sheet)
+    f_title = load_font(24, bold=True)
+    f_lbl = load_font(16, bold=True)
+    f_sub = load_font(12, bold=False)
+
+    d.rectangle((0, 0, sheet.width, hdr_h), fill=(24, 28, 38, 255))
+    d.text((24, 19), "Zoom Casco y Pechera (E3d): Destructor (Ref. T10) al lado de las 12 Armaduras Nuevas",
+           fill=(242, 244, 248), font=f_title)
+
+    for r in range(rows):
+        row_items = items[r * 3:(r + 1) * 3]
+        entries = [("Destructor (Ref. T10)", "Referencia T10", dest_im, True)]
+        for it in row_items:
+            s = it["s"]
+            ht = np.asarray(it["hum"], np.float32) / 255.0
+            lt = np.asarray(it["leg"], np.float32) / 255.0
+            hm_q = T.helmet_quads(it["helm"], None)
+            layers = [(mq, mt), (lq, lt), (hq, ht), (hm_q, it["tex_comp"])]
+            im = G.render_view(layers, **zoom_kw)
+            entries.append((f"{s['num']}. {s['name']}", f"{it['cubes']} cubos | atlas {it['used']:.0f}%", im, False))
+
+        for c, (label, sub, im, is_ref) in enumerate(entries):
+            x0 = pad + c * (cw + pad)
+            y0 = hdr_h + pad + r * (ch + pad)
+            outline = (212, 160, 45, 255) if is_ref else (142, 162, 196, 255)
+            fill = (248, 245, 236, 255) if is_ref else (242, 245, 250, 255)
+            d.rounded_rectangle((x0, y0, x0 + cw, y0 + ch), radius=10, fill=fill, outline=outline, width=3 if is_ref else 2)
+            d.rectangle((x0 + 2, y0 + 2, x0 + cw - 2, y0 + 48), fill=(62, 46, 20, 255) if is_ref else (30, 38, 54, 255))
+            d.text((x0 + 12, y0 + 7), label, fill=(250, 246, 230) if is_ref else (242, 245, 250), font=f_lbl)
+            d.text((x0 + 12, y0 + 28), sub, fill=(220, 200, 155) if is_ref else (170, 184, 208), font=f_sub)
+            sheet.alpha_composite(im, (x0 + (cw - im.width) // 2, y0 + 50))
 
     sheet.save(out_path)
 
@@ -1884,7 +2344,7 @@ def make_icons_sheet(items, out_path):
     f_col = load_font(17, bold=True)
 
     d.rectangle((0, 0, sheet.width, hdr_h), fill=(15, 17, 24, 255))
-    d.text((24, 14), "AstralRPG — 48 Iconos Volumetricos 72x72 de las 12 Armaduras Nuevas (E3c)", fill=(242, 245, 250), font=f_title)
+    d.text((24, 14), "AstralRPG — 48 Iconos Volumetricos 72x72 de las 12 Armaduras Nuevas (E3d)", fill=(242, 245, 250), font=f_title)
     d.line([(16, 52), (sheet.width - 16, 52)], fill=(45, 52, 70, 255), width=2)
     for ci, piece in enumerate(PIECES):
         d.text((left_w + ci * cw + 58, 60), PIECE_ES[piece], fill=(180, 194, 220), font=f_col)
@@ -1935,16 +2395,18 @@ def build_one(s):
     helm_model = T.helmet_model(cubes, f"astral:item/{sid}_helmet_3d", tex_size)
     helm_tex_img = Image.fromarray((np.clip(tex_comp, 0, 1) * 255).astype(np.uint8), "RGBA")
 
-    outline_col = s["pri"][0]
+    outline_col = s["outline"]
     icons = {
         piece: render_volumetric_icon(geo, tex_base, glow_arr, tex_size, piece, outline_col)
         for piece in PIECES
     }
 
     write_all_sources(s, geo_full, raw_tex, raw_glow, hum_img, leg_img, helm_model, helm_tex_img, icons)
+    used_pct = float((np.asarray(raw_tex)[..., 3] > 0).mean() * 100.0)
     return {
         "s": s, "geo": geo, "tex_comp": tex_comp,
         "hum": hum_img, "leg": leg_img, "helm": helm_model, "icons": icons,
+        "cubes": len(cubes), "used": used_pct,
     }
 
 
@@ -1960,21 +2422,23 @@ def main(argv=None):
             continue
         it = build_one(s)
         items.append(it)
-        print(f"ok {s['num']:02d} {s['id']} (hum={it['hum'].size}, cubes={len(G.collect_cubes(it['geo']))})")
+        print(f"ok {s['num']:02d} {s['id']:18s} hum={it['hum'].size} cubes={it['cubes']:3d} atlas={it['used']:4.1f}%")
 
     if not only:
         make_baked_sheet(items[:6], mq, mt, hq, lq,
-                         "AstralRPG — 12 Armaduras Nuevas Horneadas (1-6, pipeline K=4)",
+                         "AstralRPG — 12 Armaduras Nuevas Horneadas (1-6, E3d, pipeline K=4)",
                          OUT_PREV / "armaduras-nuevas-1.png")
         make_baked_sheet(items[6:], mq, mt, hq, lq,
-                         "AstralRPG — 12 Armaduras Nuevas Horneadas (7-12, pipeline K=4)",
+                         "AstralRPG — 12 Armaduras Nuevas Horneadas (7-12, E3d, pipeline K=4)",
                          OUT_PREV / "armaduras-nuevas-2.png")
         make_comparison_sheet(items, mq, mt, hq, lq,
                               OUT_PREV / "armaduras-nuevas-vs-actuales.png")
+        make_detail_zoom_sheet(items, mq, mt, hq, lq,
+                               OUT_PREV / "armaduras-nuevas-detalle.png")
         make_model_sheet(items, mq, mt,
                          OUT_PREV / "armaduras-nuevas-modelo.png")
         make_icons_sheet(items, OUT_PREV / "armaduras-nuevas-iconos.png")
-        print(f"Listo: {len(items)} modelos 3D originales, {len(items) * 4} iconos 72px y 5 vistas previas.")
+        print(f"Listo: {len(items)} modelos 3D originales, {len(items) * 4} iconos 72px y 6 vistas previas.")
 
 
 if __name__ == "__main__":
