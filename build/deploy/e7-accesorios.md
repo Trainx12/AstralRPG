@@ -4,10 +4,10 @@ Preparado local. Privado, sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `dfd03187e1ccd1401394d1d63c96cff57658e475a7bbcdf52f7c612a5993d4cc` |
-| build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `37163e14ddd5b0db53749bb2e7c0227a096de8680df909dd2fdf535950c290f6` |
-| build/accesorios/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `ea293571addf8012a6429bcb2043b3cad050299c18403a8a7b7bde5f2182a78c` |
-| build/accesorios/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `886fa2b0ce1bec678a012ba5161a1b12f213f54659995049dc1ae12ad94514db` |
+| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `15249bf003f186c6f15eafd3e22aba4e500ea417a74ad2931e9f58cdaf2e096b` |
+| build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `145404a5dbf97379180d2f4bc66df1bb742737cdf3784a53aff03e8687e2dcc6` |
+| build/accesorios/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `69ade04117da617a2bd71014a0fa74fe87437bc2a4aa62927e3e92a30f97a9bd` |
+| build/accesorios/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `3df6d94b4b7f3a2eac88c3a7da434722f3f7a10f0ddb749a968e08c145cbaa72` |
 | build/accesorios/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `6a8b9434226c8246cd29dd95c6b2c359c8c51ac614f2174b8760307ed3e2e262` |
 
 ## Dependencias y pack

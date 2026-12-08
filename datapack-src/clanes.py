@@ -43,7 +43,7 @@ def economy_hook(body):
 def existing_art():
     with zipfile.ZipFile(ROOT/'build/AstralRPG-Textures.zip') as z:
         ids=['clan_estandarte','clan_cofre','clan_banco','clan_misiones','clan_nivel','clan_ranking','clan_anterior','clan_siguiente','clan_cerrar']
-        delta={n:z.read(n) for n in z.namelist() if '/clanes_' in n or any(n.endswith('/'+i+ext) for i in ids for ext in ('.json','.png'))}
+        delta={n:z.read(n) for n in z.namelist() if '/arte_sistemas/clanes_' in n or any(n.endswith('/'+i+ext) for i in ids for ext in ('.json','.png'))}
         providers=[]
         for p in json.loads(z.read('assets/minecraft/font/default.json'))['providers']:
             if '/clanes_' in p.get('file',''):providers.append(p)

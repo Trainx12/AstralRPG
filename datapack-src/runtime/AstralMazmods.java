@@ -272,31 +272,57 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     @EventHandler public void quit(PlayerQuitEvent e){permissions.remove(e.getPlayer().getUniqueId());}
     @EventHandler public void worldLoaded(WorldLoadEvent e){if(sign==null&&e.getWorld().getName().equals(getConfig().getString("sign.world")))makeSign();}
     @EventHandler public void change(PlayerChangedWorldEvent e){Player p=e.getPlayer();p.removeScoreboardTag("astral.e8.enjambre");Run r=runs.get(p.getWorld().getName());if(r!=null){if(!enabled(p))abort(r);else if(r.members.contains(p.getUniqueId()))entry(p,r);}}
-    ItemStack icon(String id,String name,String... lore){ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();m.setItemModel(NamespacedKey.fromString("astral:items_expansion/menu/"+id));m.displayName(Component.text(name));m.lore(Arrays.stream(lore).map(Component::text).toList());item.setItemMeta(m);return item;}
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    static final class RankView implements InventoryHolder{public Inventory getInventory(){return null;}}
+    ItemStack uiBtn(String model,String name,String... lore){ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();var ser=net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection();m.setItemModel(NamespacedKey.fromString(model));m.displayName(ser.deserialize(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.lore(Arrays.stream(lore).map(s->ser.deserialize(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());item.setItemMeta(m);return item;}
+    ItemStack icon(String id,String name,String... lore){return uiBtn("astral:items_expansion/menu/"+id,"§e§l"+name,lore);}
     void open(Player p){
-        Inventory inv=Bukkit.createInventory(new View(),54,ChatColor.translateAlternateColorCodes('&',getConfig().getString("title")));
-        inv.setItem(10,icon("mod_"+affix,label(affix),"Afijo de la semana"));inv.setItem(19,icon("mod_"+bless,label(bless),"Bendición de la semana"));
-        inv.setItem(28,icon("mod_prisa","Rotación: "+week,"Lunes 05:00, hora Argentina","Infinita mantiene su ritmo propio"));
-        inv.setItem(37,icon("nota_s","Ranking semanal","Clic: mejores notas y tiempos"));
-        String path="reports."+p.getUniqueId();if(state.contains(path)){
+        Inventory inv=Bukkit.createInventory(new View(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mazmorras_semana")));
+        // Ref 07-mazmorras-semana: Fila 1 Modificadores (10,12,14,16), Fila 3 Secretos(29), Acertijos(31), Ranking(33), Fila 5 Volver(45), Cerrar(53)
+        inv.setItem(10,icon("mod_"+bless,"Bendición: "+label(bless),"§7Bendición activa esta semana en todas","§7las mazmorras (salvo Infinita)."));
+        inv.setItem(12,icon("mod_"+affix,"Afijo: "+label(affix),"§7Desafío activo esta semana.","§7Rotación cada lunes 05:00 AR ("+week+")."));
+        String path="reports."+p.getUniqueId();
+        if(state.contains(path)){
             int g=state.getInt(path+".grade");String id=g==4?"s_plus":GRADES[g].toLowerCase(Locale.ROOT);
-            inv.setItem(15,icon("nota_"+id,"Nota "+GRADES[g],state.getInt(path+".points")+" puntos",state.getString(path+".key")));
-            inv.setItem(22,icon("mod_prisa","Tiempo",state.getLong(path+".millis")/1000+" segundos"));
-            inv.setItem(23,icon("mod_sangrientos","Caídas",state.getInt(path+".falls")+""));
-            inv.setItem(24,icon("nota_s","Secretos",state.getInt(path+".secrets")+"/3"));
-            inv.setItem(25,icon("mod_enjambre","Mobs",state.getInt(path+".mobs")+""));
-            inv.setItem(31,icon("mod_escudados","Daño recibido",String.format(Locale.ROOT,"%.2f vidas máximas por integrante",state.getDouble(path+".damage"))));
-        }else inv.setItem(15,icon("nota_c","Todavía no hay reporte","Terminá una mazmorra para ver tu nota"));
-        inv.setItem(49,icon("nota_a","Guía","Tiempo + caídas + secretos + daño + mobs","S+ 95 · S 85 · A 70 · B 50 · C menos de 50"));
-        inv.setItem(53,icon("nota_c","Cerrar"));p.openInventory(inv);
+            inv.setItem(14,icon("nota_"+id,"Tu Nota: "+GRADES[g],"§f"+state.getInt(path+".points")+" puntos · "+state.getString(path+".key"),
+                "§7Tiempo: §f"+state.getLong(path+".millis")/1000+" s · Caídas: §f"+state.getInt(path+".falls"),
+                "§7Secretos: §f"+state.getInt(path+".secrets")+"/3 · Mobs: §f"+state.getInt(path+".mobs"),
+                "§7Daño recibido: §f"+String.format(Locale.ROOT,"%.2f",state.getDouble(path+".damage"))+" vidas"));
+        }else inv.setItem(14,icon("nota_c","Sin reporte todavía","§7Terminá una mazmorra esta semana","§7para ver tu nota S+ a C."));
+        inv.setItem(16,uiBtn("astral:ui_r/furia_jefe","§d§lPuntaje y Notas","§7S+ ≥ 95 · S ≥ 85 · A ≥ 70 · B ≥ 50","§7Cuenta tiempo, caídas, secretos, daño y mobs."));
+        inv.setItem(29,uiBtn("astral:ui_r/secretos","§6§lSecretos","§7Cada mazmorra esconde 3 secretos:","§7palanca escondida, pared falsa y cofre parkour.","§7Sumarlos mejora tu nota final."));
+        inv.setItem(31,uiBtn("astral:ui_r/acertijos","§b§lAcertijos","§7Salas de acertijo: palancas en orden,","§7placas simultáneas, memoria y piso prohibido."));
+        inv.setItem(33,uiBtn("astral:ui_r/ranking","§e§lRanking Semanal","§7Mejores notas y tiempos por mazmorra.","§e» Clic para ver el ranking"));
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al Menú Astral"));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
+    }
+    void openRanking(Player p){
+        Inventory inv=Bukkit.createInventory(new RankView(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mazmorras_semana")));
+        int idx=0;
+        for(String key:getConfig().getConfigurationSection("dungeons").getKeys(false)){
+            List<String> lore=new ArrayList<>();int n=0;
+            for(String id:top(week,key)){if(++n>3)break;String path="rank."+week+"."+key+"."+id;
+                lore.add("§e#"+n+" §f"+state.getString(path+".name")+" §7· §a"+GRADES[state.getInt(path+".grade")]+" §7· "+state.getLong(path+".millis")/1000+"s");}
+            if(lore.isEmpty())lore.add("§7Sin registros esta semana todavía.");
+            int slot=10+(idx/7)*9+(idx%7);idx++;
+            inv.setItem(slot,uiBtn("astral:ui_r/ranking","§6§l"+getConfig().getString("dungeons."+key+".name"),lore.toArray(String[]::new)));
+        }
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver a Mazmorras de la Semana"));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
     }
     void ranking(Player p){for(String key:getConfig().getConfigurationSection("dungeons").getKeys(false)){
         p.sendMessage("§6"+getConfig().getString("dungeons."+key+".name"));int n=0;
         for(String id:top(week,key)){if(++n>3)break;String path="rank."+week+"."+key+"."+id;
             p.sendMessage("§e"+n+". §f"+state.getString(path+".name")+" · "+GRADES[state.getInt(path+".grade")]+" · "+state.getLong(path+".millis")/1000+" s");}
     }}
-    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(e.getWhoClicked() instanceof Player p&&enabled(p)){if(e.getRawSlot()==37)ranking(p);if(e.getRawSlot()==53)p.closeInventory();}}
-    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
+    @EventHandler public void click(InventoryClickEvent e){
+        if(e.getView().getTopInventory().getHolder() instanceof RankView){e.setCancelled(true);if(e.getWhoClicked() instanceof Player p&&enabled(p)){if(e.getRawSlot()==45)open(p);else if(e.getRawSlot()==53)p.closeInventory();}return;}
+        if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);
+        if(e.getWhoClicked() instanceof Player p&&enabled(p)){int s=e.getRawSlot();if(s==33)openRanking(p);else if(s==45){p.closeInventory();p.performCommand("menu");}else if(s==53)p.closeInventory();}
+    }
+    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View||e.getView().getTopInventory().getHolder() instanceof RankView)e.setCancelled(true);}
     @Override public boolean onCommand(CommandSender s,Command c,String label,String[] a){
         if(c.getName().equals("mazmodsinternal")){
             if(!(s instanceof ConsoleCommandSender))return true;

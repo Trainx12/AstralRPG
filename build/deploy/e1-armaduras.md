@@ -4,9 +4,9 @@ Preparado, OCULTO. No desplegado. No necesita cambiar pack ni R2 ni reemplazar m
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/sets-armadura/AstralSets.jar | plugins/AstralSets.jar | `db1ab82432449589476ff62eedf75d4afdad186a36b832f00b7bc77f1a8887c2` |
+| build/sets-armadura/AstralSets.jar | plugins/AstralSets.jar | `4c108f4df565a4ddc352f5568917863e5288c1558e84dfe1dedd999db31806a1` |
 | build/sets-armadura/zzzzz-AstralRPG-Sets.zip | world/datapacks/zzzzz-AstralRPG-Sets.zip | `843c75e096e20ea6db22fa074966be56c1208619e32799793d56d25ebfaaa217` |
-| build/sets-armadura/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `dd7d99d7761691ce3ad3bf6e75fd277291180f79016cfcfbf1637e42505eb4e5` |
+| build/sets-armadura/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `d23d941b7ce510279a9f391420d6a60499b5971abf05ef794c251fcbff183e2c` |
 | build/sets-armadura/astral_servicios.sk | plugins/Skript/scripts/astral_servicios.sk | `ced4e17c0c5543fb05810139e3d362f2f49eea04056a7bbdb2f90d003dbe22b8` |
 
 Requiere apagado y reinicio completo coordinado por el dueño (reinicio diario; no reiniciar automáticamente). Copiar solo los cuatro archivos; no copiar configuraciones privadas ni plugins de prueba. Mantener los complementos existentes. El ZIP debe cargar **después** de Stellarity-Compat, ForjarTodo y ReqArmadura: comprobar `datapack list enabled`; si ya existe lista explícita, habilitar este al final con `datapack enable "file/zzzzz-AstralRPG-Sets.zip" last` y reiniciar. No usar Worlds > Upload.

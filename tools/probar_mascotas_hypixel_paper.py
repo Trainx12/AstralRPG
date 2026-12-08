@@ -45,10 +45,10 @@ public final class PetsProbe extends JavaPlugin {
      check(curve.size()==99&&curve.getFirst()==100,"curva 99 pasos 1 a 100");
      for(String rarity:new String[]{"common","rare","epic","legendary"})getLogger().info("PETS TOTAL "+rarity+"="+total*pets.getConfig().getDouble("rareza-xp."+rarity));
      p.getInventory().setItem(0,item);check(pets.deposit(p,0),"depositar");check(p.getInventory().getItem(0)==null,"deposito retira item");
-     pets.menu(p,0);var view=p.getOpenInventory();ItemStack shown=view.getTopInventory().getItem(1);
+     pets.menu(p,0);var view=p.getOpenInventory();ItemStack shown=view.getTopInventory().getItem(20);
      check(pets.pet(shown),"menu muestra mascota almacenada");
      // El inventario visual nunca contiene la propiedad real.
-     var event=new InventoryClickEvent(view,InventoryType.SlotType.CONTAINER,1,ClickType.NUMBER_KEY,InventoryAction.HOTBAR_SWAP,0);
+     var event=new InventoryClickEvent(view,InventoryType.SlotType.CONTAINER,20,ClickType.NUMBER_KEY,InventoryAction.HOTBAR_SWAP,0);
      Bukkit.getPluginManager().callEvent(event);check(event.isCancelled(),"tecla numerica no roba item visual");p.closeInventory();
      double hp=p.getAttribute(Attribute.MAX_HEALTH).getValue(),speed=p.getAttribute(Attribute.MOVEMENT_SPEED).getValue();
      pets.select(p,pets.str(migrated,"uuid"));near(p.getAttribute(Attribute.MAX_HEALTH).getValue(),hp*1.0092,"vida porcentual al invocar");

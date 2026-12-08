@@ -1553,3 +1553,33 @@
     file: g_guia_novedad_alas.yml
   g_guia_materiales_t6:
     file: g_guia_materiales_t6.yml
+  guia_astral_exp:
+    file: guia_astral_exp.yml
+  guia_astral_exp_2:
+    file: guia_astral_exp_2.yml
+  guia_astral_exp_3:
+    file: guia_astral_exp_3.yml
+  guia_astral_exp_4:
+    file: guia_astral_exp_4.yml
+  g_guia_exp_sets:
+    file: g_guia_exp_sets.yml
+  g_guia_exp_armaduras:
+    file: g_guia_exp_armaduras.yml
+  g_guia_exp_cocina:
+    file: g_guia_exp_cocina.yml
+  g_guia_exp_accesorios:
+    file: g_guia_exp_accesorios.yml
+  g_guia_exp_arbol:
+    file: g_guia_exp_arbol.yml
+  g_guia_exp_pesca:
+    file: g_guia_exp_pesca.yml
+  g_guia_exp_colecciones:
+    file: g_guia_exp_colecciones.yml
+  g_guia_exp_cazas:
+    file: g_guia_exp_cazas.yml
+  g_guia_exp_mazmods:
+    file: g_guia_exp_mazmods.yml
+  g_guia_exp_clanes:
+    file: g_guia_exp_clanes.yml
+  g_guia_exp_lore:
+    file: g_guia_exp_lore.yml

@@ -1,0 +1,242 @@
+menu_title: '&f'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'que_es_0':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:ui_r/que_es'
+    lore:
+    - '&742 accesorios (14 lineas x 3 etapas)'
+    - '&7que van en tu Bolsa y suman Poder'
+    - '&7Magico y stats.'
+    - '&7No ocupan tu inventario y no se'
+    - '&7pierden al morir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'que_es_1':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&742 accesorios (14 lineas x 3 etapas)'
+    - '&7que van en tu Bolsa y suman Poder'
+    - '&7Magico y stats.'
+    - '&7No ocupan tu inventario y no se'
+    - '&7pierden al morir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'que_es_2':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&742 accesorios (14 lineas x 3 etapas)'
+    - '&7que van en tu Bolsa y suman Poder'
+    - '&7Magico y stats.'
+    - '&7No ocupan tu inventario y no se'
+    - '&7pierden al morir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_0':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:ui_r/como_consigue'
+    lore:
+    - '&7Caen de mobs, cofres, colecciones y'
+    - '&7drops raros.'
+    - '&7Combina 3 iguales en la ventana'
+    - '&7Mejorar Accesorio para subir de etapa.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_1':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Caen de mobs, cofres, colecciones y'
+    - '&7drops raros.'
+    - '&7Combina 3 iguales en la ventana'
+    - '&7Mejorar Accesorio para subir de etapa.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_2':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Caen de mobs, cofres, colecciones y'
+    - '&7drops raros.'
+    - '&7Combina 3 iguales en la ventana'
+    - '&7Mejorar Accesorio para subir de etapa.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_0':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:ui_r/como_usa'
+    lore:
+    - '&7Abre tu Bolsa desde Menu Astral ->'
+    - '&7Accesorios: clic para guardar/sacar,'
+    - '&7botones interactivos para Ampliar,'
+    - '&7Afinacion, Mejorar, Catalogo y Drops'
+    - '&7Raros.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_1':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Abre tu Bolsa desde Menu Astral ->'
+    - '&7Accesorios: clic para guardar/sacar,'
+    - '&7botones interactivos para Ampliar,'
+    - '&7Afinacion, Mejorar, Catalogo y Drops'
+    - '&7Raros.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_2':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Abre tu Bolsa desde Menu Astral ->'
+    - '&7Accesorios: clic para guardar/sacar,'
+    - '&7botones interactivos para Ampliar,'
+    - '&7Afinacion, Mejorar, Catalogo y Drops'
+    - '&7Raros.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'abrir_sistema':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&a&lAbrir Accesorios y Raros'
+    item_model: 'astral:ui_r/abrir_sistema'
+    lore:
+    - '&7Abre la ventana de este sistema ahora.'
+    - ''
+    - '&e» Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] accesorios<delay=3>'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Vuelve al indice de la Guia.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_exp_2'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&b&lAnterior'
+    item_model: 'astral:ui_r/anterior'
+    lore:
+    - '&7Ver: &fCocina y Alquimia'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cocina'
+  'pagina':
+    material: NETHER_STAR
+    slot: 49
+    amount: 1
+    display_name: '&d&l4/11 · Accesorios y Raros'
+    lore:
+    - '&7Usa Anterior / Siguiente para recorrer'
+    - '&7los 11 sistemas de la Expansion.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&b&lSiguiente'
+    item_model: 'astral:ui_r/siguiente'
+    lore:
+    - '&7Ver: &fArbol Minero'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_arbol'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

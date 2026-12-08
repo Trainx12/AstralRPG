@@ -4,11 +4,11 @@ Preparado OCULTO, sin desplegar ni R2. Paper 26.1.2 / Java 25.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `1bddfc8755d854446feceae621094e7dbcc99a9991ca6af22979de87be3c583b` |
-| `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `b8e1685d343601ce6b24dd6fe08c4985e06c7bb3fcf368e1ff109b169395d6b5` |
-| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `d5344886ef587f9fc144e609a421c0d7720c4cb4ff372f024db8382ee1e20fec` |
-| `build/armaduras-nuevas/AstralRaros.jar` | `plugins/AstralRaros.jar` | `d2c420345099e18e22d9a08de407072302a6841c361639b334c5669a19e09d28` |
-| `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `86de1d7c64f248e141985bb2d8245c1775a862bd79a217ebf90c38b9c2dc3f7c` |
+| `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `6e07dea786c904b1b987a09feaeaec904946cd4260f66b3c42340107c91bbf3c` |
+| `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
+| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `d44aa88797943087c32e1be0b61cd04968554d2565ded0bc57e4d21b97f6893a` |
+| `build/armaduras-nuevas/AstralRaros.jar` | `plugins/AstralRaros.jar` | `2ee2399743e3ba72314b5d5e473132073ba1718abc9bdb2883daf2f42fec5436` |
+| `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `acbacfd90700c87df8071c87de96e7b30eeca11012dd52fbacc1c2bc2775f95d` |
 | `build/armaduras-nuevas/config.yml` | `plugins/AstralArmadurasNuevas/config.yml (sólo primera instalación)` | `2a2c92fee158577bbbda76ef5d9c93b8889f5abfc937e474f7d8fda0c1f23798` |
 | `build/armaduras-nuevas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `9b2d77d1292501c8c11f83a3ba2cfa636acae0d6cb29e6223c1ff0b212b4fc9e` |
 | `build/armaduras-nuevas/pack-delta.zip` | `DELTA: combinar con FINAL verificado; nunca instalar solo` | `3154f6ed3c248a5c6f2707d19ad11065d0526e15c098867452ad32e390e62e2e` |

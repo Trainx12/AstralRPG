@@ -163,18 +163,59 @@ public final class AstralCocina extends JavaPlugin implements Listener {
         List<ItemStack> returns=new ArrayList<>();for(var e:r.ingredients.entrySet())if(e.getKey().equals("MILK_BUCKET")||e.getKey().equals("HONEY_BOTTLE"))returns.add(new ItemStack(e.getKey().equals("MILK_BUCKET")?Material.BUCKET:Material.GLASS_BOTTLE,e.getValue()));
         returns.add(item(id));for(ItemStack result:returns)if(!copy.addItem(result).isEmpty())return false;p.getInventory().setStorageContents(copy.getContents());return true;
     }
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    private static final int[] OLLA_SLOTS={10,11,19,20,28,29, 15,16,24,25,33,34};
+    private static final int[] ALQ_SLOTS={10,11,12,13,14,15,16, 19,20,24,25,28,29,33,34};
     void open(Player p,String station,boolean guide){
         if(!enabled(p)){p.sendMessage("§7Cocina y Alquimia sigue en prueba privada o estás en una arena.");return;}
-        View view=new View(station,guide);Inventory inv=Bukkit.createInventory(view,54,Component.text("\uea00\uea01\uea02\uea03\uea05").font(Key.key("astral:e6_"+station)));
+        View view=new View(station,guide);
+        String fk=station.equals("alquimia")?"r_alquimia":"r_cocina";
+        Inventory inv=Bukkit.createInventory(view,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral",fk)));
+        int[] grid=station.equals("alquimia")?ALQ_SLOTS:OLLA_SLOTS;
         int n=0;for(Recipe r:recipes.values())if(r.station.equals(station)){
-            int slot=10+(n/7)*9+n%7;n++;ItemStack i=item(r.id);var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore());
+            int slot=n<grid.length?grid[n]:10+n;n++;ItemStack i=item(r.id);var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore());
             for(var e:r.ingredients.entrySet())lore.add(text("§7"+e.getValue()+" × "+getConfig().getString("ingredients."+e.getKey(),e.getKey())));
             if(!r.collection.isEmpty()){int cur=AstralColecciones.level(p,r.collection);lore.add(text((unlocked(p,r)?"§a":"§c")+"Colección "+getConfig().getString("ingredients."+r.collection,r.collection)+" Nv "+r.level+(unlocked(p,r)?" ✓":" (tenés Nv "+cur+")")));}
-            lore.add(text(guide?"§eRecetario: prepará esto en el mueble.":"§aClic para preparar una unidad."));m.lore(lore);i.setItemMeta(m);inv.setItem(slot,i);view.actions.put(slot,r.id);
+            lore.add(text(guide?"§eRecetario: prepará esto en el mueble.":"§a» Clic para preparar una unidad."));m.lore(lore);i.setItemMeta(m);inv.setItem(slot,i);view.actions.put(slot,r.id);
         }
-        inv.setItem(45,item(station.equals("olla")?"alquimia":"olla"));inv.setItem(49,button("§e/buffs · Tus efectos",summary(p)));inv.setItem(53,button("§eVolver a /menu","§7Las recetas usan materiales exactos."));p.openInventory(inv);
+        inv.setItem(40,buttonModel(station.equals("olla")?"§6§lCocinar en Olla":"§d§lPreparar en Alquimia",
+            List.of(guide?"§7Colocá la Olla/Mesa en el suelo y hacé clic derecho para preparar.":"§aHacé clic en cualquier receta arriba para prepararla."),
+            station.equals("olla")?"astral:ui_r/cocinar":"astral:ui_r/preparar"));
+        inv.setItem(42,buttonModel(station.equals("olla")?"§d§lVer Alquimia":"§6§lVer Cocina",
+            List.of("§7Cambiar entre recetas de Cocina y Alquimia.","§e» Clic para cambiar"),
+            station.equals("olla")?"astral:ui_r/formulas":"astral:ui_r/recetas"));
+        inv.setItem(45,buttonModel("§e§lVolver",List.of("§7Volver al Menú Astral"),"astral:ui_r/volver"));
+        inv.setItem(49,buttonModel("§b§lEfectos Activos",List.of(summary(p).isEmpty()?"§7Ningún efecto activo ahora.":"§a"+summary(p),"","§e» Clic para ver tiempos y detalles"),"astral:ui_r/efectos"));
+        inv.setItem(53,buttonModel("§c§lCerrar",List.of(),"astral:ui_r/cerrar"));
+        p.openInventory(inv);
     }
-    ItemStack button(String title,String lore){ItemStack i=new ItemStack(Material.BOOK);var m=i.getItemMeta();m.displayName(text(title));m.lore(List.of(text(lore)));i.setItemMeta(m);return i;}
+    void openBuffs(Player p){
+        if(!enabled(p)){p.sendMessage("§7Cocina y Alquimia sigue en prueba privada o estás en una arena.");return;}
+        View view=new View("buffs",true);
+        Inventory inv=Bukkit.createInventory(view,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_efectos_activos")));
+        long now=System.currentTimeMillis();
+        int[] slots={10,12,14,16,28,30,32,34};
+        int idx=0;
+        for(Buff b:states.getOrDefault(p.getUniqueId(),Map.of()).values()){
+            if(b.until<=now||idx>=slots.length)continue;
+            Recipe r=recipes.get(b.id);if(r==null)continue;
+            long sec=(b.until-now+999)/1000;
+            String mmss=String.format("%02d:%02d",sec/60,sec%60);
+            ItemStack i=item(r.id);var m=i.getItemMeta();
+            List<Component> lore=new ArrayList<>(m.lore()==null?List.of():m.lore());
+            lore.add(text("§a⏱ Tiempo restante: §f"+mmss));
+            lore.add(text("§7Origen: "+(r.station.equals("olla")?"Comida (Olla)":"Poción (Alquimia)")));
+            m.lore(lore);i.setItemMeta(m);inv.setItem(slots[idx++],i);
+        }
+        if(idx==0){
+            inv.setItem(22,buttonModel("§7Sin efectos activos",List.of("§7Consumí comidas de Cocina o pociones de Alquimia","§7para ver tus bonus y cronómetros acá."),"astral:ui_r/efectos"));
+        }
+        inv.setItem(45,buttonModel("§e§lVolver",List.of("§7Volver a Cocina"),"astral:ui_r/volver"));
+        inv.setItem(53,buttonModel("§c§lCerrar",List.of(),"astral:ui_r/cerrar"));
+        p.openInventory(inv);
+    }
+    ItemStack buttonModel(String title,List<String> lore,String model){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text(title).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.lore(lore.stream().map(s->text(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;}
+    ItemStack button(String title,String lore){return buttonModel(title,List.of(lore),"astral:ui_r/efectos");}
     public String summary(Player p){
         if(!enabled(p))return "";List<String> lines=new ArrayList<>();long now=System.currentTimeMillis();
         for(Buff b:states.get(p.getUniqueId()).values())if(b.until>now)lines.add(recipes.get(b.id).name+" "+(b.until-now+59999)/60000+"m");Collections.sort(lines);return String.join(" · ",lines);
@@ -225,7 +266,12 @@ public final class AstralCocina extends JavaPlugin implements Listener {
     }
     @EventHandler public void click(InventoryClickEvent e){
         if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}
-        int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==45){open(p,v.station.equals("olla")?"alquimia":"olla",v.guide);return;}
+        int slot=e.getRawSlot();
+        if(slot==53){p.closeInventory();return;}
+        if(v.station.equals("buffs")){if(slot==45)open(p,"olla",true);return;}
+        if(slot==45){p.closeInventory();p.performCommand("menu");return;}
+        if(slot==42){open(p,v.station.equals("olla")?"alquimia":"olla",v.guide);return;}
+        if(slot==49){openBuffs(p);return;}
         String id=v.actions.get(slot);if(id!=null&&!v.guide)p.sendMessage(craft(p,id)?"§aPreparaste "+recipes.get(id).name+". Usá clic derecho para consumirlo.":craftFailReason(p,id));
     }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
@@ -285,7 +331,7 @@ public final class AstralCocina extends JavaPlugin implements Listener {
         }
         if(args.length==3&&args[0].equals("dar")&&sender.hasPermission("astral.cocina.admin")){Player target=Bukkit.getPlayerExact(args[2]);if(target!=null&&allowed(target)&&(recipes.containsKey(args[1])||Set.of("olla","alquimia").contains(args[1])))target.getInventory().addItem(item(args[1])).values().forEach(i->target.getWorld().dropItem(target.getLocation(),i));return true;}
         if(!(sender instanceof Player p))return true;if(!enabled(p)){p.sendMessage("§7Cocina sigue en prueba privada o estás en una arena.");return true;}
-        if(cmd.getName().equals("buffs")){p.sendMessage("§6Efectos: §f"+(summary(p).isEmpty()?"Ninguno activo.":summary(p)));return true;}
+        if(cmd.getName().equals("buffs")){openBuffs(p);return true;}
         open(p,cmd.getName().equals("alquimia")?"alquimia":"olla",true);return true;
     }
     public void onDisable(){for(Player p:Bukkit.getOnlinePlayers()){save(p);clear(p);clamp(p);}access.values().forEach(PermissionAttachment::remove);book.forEach(Bukkit::removeRecipe);}

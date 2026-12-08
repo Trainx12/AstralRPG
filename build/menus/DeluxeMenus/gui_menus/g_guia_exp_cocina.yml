@@ -1,0 +1,242 @@
+menu_title: '&f'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'que_es_0':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:ui_r/que_es'
+    lore:
+    - '&7Comidas con bonus de 30 minutos y'
+    - '&7pociones de combate para mazmorras y'
+    - '&7jefes.'
+    - '&7Puedes ver todos tus bonus activos en'
+    - '&7la ventana de Efectos Activos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'que_es_1':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Comidas con bonus de 30 minutos y'
+    - '&7pociones de combate para mazmorras y'
+    - '&7jefes.'
+    - '&7Puedes ver todos tus bonus activos en'
+    - '&7la ventana de Efectos Activos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'que_es_2':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&6&lQue es'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Comidas con bonus de 30 minutos y'
+    - '&7pociones de combate para mazmorras y'
+    - '&7jefes.'
+    - '&7Puedes ver todos tus bonus activos en'
+    - '&7la ventana de Efectos Activos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_0':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:ui_r/como_consigue'
+    lore:
+    - '&7Fabrica la Olla o la Mesa de Alquimia'
+    - '&7y colocala en el suelo.'
+    - '&7Cada receta pide ingredientes y un'
+    - '&7nivel de coleccion.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_1':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Fabrica la Olla o la Mesa de Alquimia'
+    - '&7y colocala en el suelo.'
+    - '&7Cada receta pide ingredientes y un'
+    - '&7nivel de coleccion.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'consigue_2':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Fabrica la Olla o la Mesa de Alquimia'
+    - '&7y colocala en el suelo.'
+    - '&7Cada receta pide ingredientes y un'
+    - '&7nivel de coleccion.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_0':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:ui_r/como_usa'
+    lore:
+    - '&7Clic derecho en la Olla o Mesa de'
+    - '&7Alquimia para cocinar/preparar con un'
+    - '&7clic.'
+    - '&7Abre recetas o Efectos Activos directo'
+    - '&7desde el Menu Astral sin comandos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_1':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic derecho en la Olla o Mesa de'
+    - '&7Alquimia para cocinar/preparar con un'
+    - '&7clic.'
+    - '&7Abre recetas o Efectos Activos directo'
+    - '&7desde el Menu Astral sin comandos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'usa_2':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&6&lComo se usa'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Clic derecho en la Olla o Mesa de'
+    - '&7Alquimia para cocinar/preparar con un'
+    - '&7clic.'
+    - '&7Abre recetas o Efectos Activos directo'
+    - '&7desde el Menu Astral sin comandos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'abrir_sistema':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&a&lAbrir Cocina y Alquimia'
+    item_model: 'astral:ui_r/abrir_sistema'
+    lore:
+    - '&7Abre la ventana de este sistema ahora.'
+    - ''
+    - '&e» Clic para abrir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] cocina<delay=3>'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Vuelve al indice de la Guia.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_exp'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&b&lAnterior'
+    item_model: 'astral:ui_r/anterior'
+    lore:
+    - '&7Ver: &fArmaduras Especiales'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_armaduras'
+  'pagina':
+    material: NETHER_STAR
+    slot: 49
+    amount: 1
+    display_name: '&d&l3/11 · Cocina y Alquimia'
+    lore:
+    - '&7Usa Anterior / Siguiente para recorrer'
+    - '&7los 11 sistemas de la Expansion.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&b&lSiguiente'
+    item_model: 'astral:ui_r/siguiente'
+    lore:
+    - '&7Ver: &fAccesorios y Raros'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_accesorios'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

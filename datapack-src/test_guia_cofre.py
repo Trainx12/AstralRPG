@@ -16,8 +16,11 @@ class GuiaCofreTest(unittest.TestCase):
 
     def test_every_link_opens_an_existing_menu(self):
         self.assertEqual(self.menus['guia_astral']['open_command'], 'guiaastral')
+        import rediseno_menus as R
         for name, menu in self.menus.items():
-            self.assertTrue(menu['menu_title'].startswith('&f' + START), name)
+            ok_start = menu['menu_title'].startswith('&f' + START) or (
+                name.startswith('g_guia_exp_') and menu['menu_title'].startswith('&f' + R.GUIA_START))
+            self.assertTrue(ok_start, name)
             for it in menu['items'].values():
                 for cmd in it.get('click_commands', []):
                     self.assertNotIn('dialog show', cmd, name)
@@ -55,9 +58,13 @@ class GuiaCofreTest(unittest.TestCase):
             self.assertIn(name, self.menus)
             self.assertLessEqual(text_width(SHORT[key][0]), 53)
         import guia_nuevo as N
+        import guia_expansion as X
         privados = set(N.PRIVADOS) | {N.menu_id(p) for p in range(3)}
+        if not X.PUBLICA:
+            privados |= {'guia_astral', X.EXP_INDEX, *(f'{X.EXP_INDEX}_{p}' for p in range(2, 5)),
+                         *(f'g_guia_exp_{s[0]}' for s in X.SISTEMAS)}
         for name, menu in self.menus.items():
-            if N.PUBLICO or name not in privados | {'guia_astral', 'g_atlas_seccion_materiales'}:
+            if (N.PUBLICO and X.PUBLICA) or name not in privados | {'guia_astral', 'g_atlas_seccion_materiales'}:
                 self.assertNotIn('open_requirement', menu, name)
                 for key_item, item in menu['items'].items():
                     if key_item.endswith('_nuevo'):  # Forjar sin cerrar (oculto, guia_cofre.forge_items)

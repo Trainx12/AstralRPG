@@ -60,7 +60,7 @@ public final class E7Probe implements org.bukkit.command.CommandExecutor {
    double before=money;check(c.expand(p)&&s.rows==3&&money==before-250000,"ampliación cobra exacto");money=0;check(!c.expand(p)&&s.rows==3,"saldo insuficiente");money=1000000;
    for(int n=0;n<3;n++)p.getInventory().setItem(n,c.item("coral_1"));p.getInventory().setHeldItemSlot(0);check(c.upgrade(p)&&"coral_2".equals(c.identify(p.getInventory().getItem(0)))&&p.getInventory().getItem(1)==null,"tres iguales a etapa siguiente");check(!c.upgrade(p),"sin tres no combina");
    p.getInventory().clear();check(c.reward(p,"exploracion:prueba","cronista_3")&&!c.reward(p,"exploracion:prueba","cronista_3"),"API de hitos idempotente");check(!c.reward(other,"exploracion:prueba","cronista_3"),"API privada");
-   c.open(p,false);check(p.getOpenInventory().getTopInventory().getSize()==27,"Bolsa 3 filas");
+   c.open(p,false);check(p.getOpenInventory().getTopInventory().getSize()==54&&s.rows==3,"Bolsa ilustrada 6 filas con 3 filas desbloqueadas");
    var click=new InventoryClickEvent(p.getOpenInventory(),org.bukkit.event.inventory.InventoryType.SlotType.CONTAINER,0,ClickType.NUMBER_KEY,InventoryAction.HOTBAR_SWAP,0);Bukkit.getPluginManager().callEvent(click);check(click.isCancelled(),"números bloqueados");
    var drag=new InventoryDragEvent(p.getOpenInventory(),c.item("hierro_1"),c.item("hierro_1"),false,Map.of(0,c.item("hierro_1")));Bukkit.getPluginManager().callEvent(drag);check(drag.isCancelled(),"arrastre bloqueado");p.closeInventory();
    double luck=c.bonus(p,"luck");check(Math.abs(r.chance(p,5000)-(1+luck/100)/5000)<1e-10,"suerte compone probabilidad");

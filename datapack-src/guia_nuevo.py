@@ -74,7 +74,7 @@ def entradas(data):
     out.append(dict(terrenos, caption='Terrenos', short='Terrenos'))
     out.append(dict(caption='Gemas y sus mundos', short='Gemas', command=f'[openguimenu] {GEMAS}',
                     icon=_icono('astral:gemas/rubi_5')))
-    out.append(dict(caption='Novedades', short='Novedades', command=f'[openguimenu] {NOVEDADES}',
+    out.append(dict(caption='Vacio y Alas', short='Vacio', command=f'[openguimenu] {NOVEDADES}',
                     icon=_icono('astral:autoventa')))
     return out
 
@@ -374,8 +374,8 @@ def novedades(data):
     nvac = item('&dNucleo del Vacio', 'astral:nucleo_vacio', ['Material de la Nave del Vacio.',
                                              'Sale al ganar la Nave del Vacio (con nota S, dos).',
                                              'Se usa para las Alas del Vacio y el Nucleo de Venta.'], material='ECHO_SHARD')
-    out[NOVEDADES] = pagina(NOVEDADES, 'Novedades', [
-        card('Novedades', ['Lo ultimo que se agrego a AstralRPG.', 'Clic en cada objeto para ver como se fabrica.']),
+    out[NOVEDADES] = pagina(NOVEDADES, 'Vacio y Alas', [
+        card('Vacio y Alas', ['Objetos especiales de la Nave del Vacio y las Minas.', 'Clic en cada objeto para ver como se fabrica.']),
         boton(nucleo, 'g_guia_novedad_autoventa'), boton(dict(alas, nave=True), 'g_guia_novedad_alas'),
         dict(nvac, nave=True)], g.MENU)
     for name, caption, res, rec, info in [

@@ -3,10 +3,9 @@
   "output_checks": 12,
   "skript_checks": 1,
   "failures": 0,
-  "artifact_copy_verified": true,
   "sha256": {
-    "AstralClanes.jar": "e0858fdba4ae79ea58466c8af5bc2b49f849e6fb310aae78aaec57a2f84e7f41",
-    "AstralColecciones.jar": "a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d",
-    "AstralEstadisticas.jar": "999ec959418cbb28e652b870f6e42c3019bc5fe30366764e34d67aebdf5de986"
+    "AstralClanes.jar": "39201684a226b7a74255ce3ecb4bf470f1aba3c37c6b6869abc34b929cc61eef",
+    "AstralColecciones.jar": "fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8",
+    "AstralEstadisticas.jar": "28d3f0e1ab29bb7a4a8bd3e90eab68557dde2d9301dd5bffffacaabf161b01e8"
   }
 }

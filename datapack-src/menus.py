@@ -412,7 +412,7 @@ def principal_menu():
         ('parkour', 'FEATHER', '&a&lMini juegos', ['&7Parkour, droppers y Color Escape.'], ['[openguimenu] parkour']),
         ('arenas', 'IRON_SWORD', '&c&lArenas PvP', ['&7Pelea sin perder tu equipo.'], ['[openguimenu] arenas']),
         ('misiones', 'WRITABLE_BOOK', '&e&lEl Cronista', ['&7Misiones, historia y recompensas.'], ['[console] execute as %player_name% at @s run function astral:quest/gui/page/0', '[openguimenu] misiones']),
-        ('mascotas', 'BONE', '&6&lMascotas', ['&7Coleccion de 23 companeros en 3 paginas.', '&7Invoca, entrena o guarda a tu mascota.'], ['[openguimenu] mascotas']),
+        ('mascotas', 'BONE', '&6&lMascotas', ['&7Tus mascotas: invoca, sube de nivel', '&7y mejora a tu companero.'], ['[close]', '[player] mascotas<delay=3>']),
         ('cosmeticos', 'NAME_TAG', '&d&lCosmeticos y titulos', ['&7Elegi tus titulos y gorros.'], ['[openguimenu] cosmeticos']),
         ('skills', 'EXPERIENCE_BOTTLE', '&a&lHabilidades', ['&7Consulta tus niveles y habilidades.'], ['[close]', '[player] skills<delay=3>']),
         ('guia', 'BOOK', '&b&lGuia', ['&7Clases, equipo, recetas y Forja.'], ['[close]', '[openguimenu] guia_astral']),
@@ -445,14 +445,83 @@ def principal_menu():
     items += item('configuraciones', 'COMPARATOR', EFFECTS_SLOT, '&d&lEfectos', ['&7Efectos visuales: Bajo, Medio o Alto.'],
                   extra={'item_model': 'astral:menu/icon_configuraciones',
                          'click_commands': ['[sound] UI_BUTTON_CLICK', '[openguimenu] configuraciones']})
-    from cocina import menu_access as cocina_access
-    from accesorios import menu_access as accesorios_access
-    from mazmods import menu_access as mazmods_access
-    from clanes import menu_access as clanes_access
-    from lore_exploracion import menu_access as lore_access
-    from cazas import menu_access as cazas_access
-    from pesca import menu_access as pesca_access
-    return pesca_access(cazas_access(lore_access(clanes_access(mazmods_access(accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True))))))))
+    # Rediseño 08/12 (ref 01-menu-astral.webp): botones de la Expansión en filas 3, 4 y 5.
+    # Ocultos (view_requirement solo ByTrainx) hasta que el dueño abra cada sistema al público.
+    dueno_req = (
+        "    view_requirement:\n"
+        "      requirements:\n"
+        "        dueno:\n"
+        "          type: string equals\n"
+        "          input: '%player_name%'\n"
+        "          output: 'ByTrainx'"
+    )
+    exp_buttons = [
+        # Fila 3 (exacto ref 01-menu-astral): Equipo (28), Clanes (29), [30..32 existentes], Cazas (33), Pesca (34)
+        ('e_equipo', 'DIAMOND_CHESTPLATE', 28, '&d&lEquipo y Sets',
+         ['&7Sets de armadura, bonus y Ascender.', '&7Clic izq.: &eSets y Ascender', '&7Clic der.: &eArmaduras Especiales'],
+         'astral:menu/icon_equipo',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] sets<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] armadurasnuevas<delay=3>']),
+        ('e_clanes', 'GREEN_BANNER', 29, '&a&lClanes',
+         ['&7Tu clan, banco, cofre, misiones', '&7y lista de clanes del servidor.'],
+         'astral:menu/icon_clanes',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] clan menu<delay=3>'], None),
+        ('e_cazas', 'GOAT_HORN', 33, '&6&lGremio de Cazadores',
+         ['&7Contratos de caza, 4 jefes nuevos', '&7y ranking semanal de cazadores.'],
+         'astral:menu/icon_cazas',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] cazas<delay=3>'], None),
+        ('e_pesca', 'FISHING_ROD', 34, '&b&lPesca Astral',
+         ['&7Cañas, carnadas, criaturas marinas,', '&7peces trofeo y fabricación.'],
+         'astral:menu/icon_pesca',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] pesca<delay=3>'], None),
+        # Fila 4 (ref 01-menu-astral: Árbol minero col 2=38, Cocina col 4=40, Alquimia col 6=42 + accesos directos en cols 1,3,5,7 y 45)
+        ('e_colecciones', 'BOOK', 37, '&a&lColecciones y Bestiario',
+         ['&7Progreso de recolección y bestiario', '&7de criaturas hostiles.'],
+         'astral:menu/icon_colecciones',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] colecciones<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] bestiario<delay=3>']),
+        ('e_arbol_minero', 'DIAMOND_PICKAXE', 38, '&b&lÁrbol Minero',
+         ['&721 mejoras mineras y Corazón Astral.', '&7Usa los puntos de tus minerales.'],
+         'astral:menu/icon_arbol_minero',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] arbolminero<delay=3>'], None),
+        ('e_accesorios', 'AMETHYST_CLUSTER', 39, '&d&lAccesorios',
+         ['&7Bolsa, catálogo y mejoras de', '&7accesorios y drops raros.'],
+         'astral:menu/icon_accesorios',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] accesorios<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] raros<delay=3>']),
+        ('e_cocina', 'CAULDRON', 40, '&6&lCocina',
+         ['&7Comidas con bonus de 30 minutos.', '&7Clic der.: &eEfectos activos'],
+         'astral:menu/icon_cocina',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] cocina<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] buffs<delay=3>']),
+        ('e_mazmods', 'END_PORTAL_FRAME', 41, '&5&lMazmorras de la Semana',
+         ['&7Modificadores semanales, secretos,', '&7acertijos y reporte de mazmorra.'],
+         'astral:menu/icon_mazmods',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] mazmods<delay=3>'], None),
+        ('e_alquimia', 'BREWING_STAND', 42, '&d&lAlquimia',
+         ['&7Pociones y elixires de combate.', '&7Clic der.: &eEfectos activos'],
+         'astral:menu/icon_alquimia',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] alquimia<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] buffs<delay=3>']),
+        ('e_lore', 'WRITABLE_BOOK', 43, '&e&lLibro del Cronista',
+         ['&740 páginas, Atlas de 6 ruinas,', '&7misiones y decisiones de historia.'],
+         'astral:menu/icon_cronista',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] lore<delay=3>'],
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] lore atlas<delay=3>']),
+        ('e_armaduras', 'NETHERITE_CHESTPLATE', 45, '&b&lArmaduras Especiales',
+         ['&7Los 8 sets especiales con bonus', '&7de 2 y 4 piezas adaptables.'],
+         'astral:menu/icon_armaduras',
+         ['[sound] UI_BUTTON_CLICK', '[close]', '[player] armadurasnuevas<delay=3>'], None),
+    ]
+    for bid, mat, slot, nm, lore, mod, lcmds, rcmds in exp_buttons:
+        ex = {'item_model': mod, 'left_click_commands': lcmds}
+        if rcmds:
+            ex['right_click_commands'] = rcmds
+        else:
+            ex['right_click_commands'] = lcmds
+        block = item(bid, mat, slot, nm, lore, extra=ex)
+        items += block + [dueno_req]
+    return menu(menu_title(), 'menu', 54, items, update=True)
 
 
 EFECTOS_NIVELES = [
@@ -519,7 +588,7 @@ COMANDOS = [
     ]),
     ('Personaje', 'LIGHT_BLUE_STAINED_GLASS_PANE', [
         ('skills', 'EXPERIENCE_BOTTLE', '/skills', ['Tus habilidades (Forja, Hechiceria,', 'Arqueria, Combate...) y sus niveles.'], '/skills', ['[close]', '[player] skills<delay=3>']),
-        ('mascotas', 'BONE', '/mascotas', ['Invoca o guarda a tu mascota.', 'Sube de nivel matando mobs con ella.'], '/mascotas', ['[openguimenu] mascotas']),
+        ('mascotas', 'BONE', '/mascotas', ['Invoca o guarda a tu mascota.', 'Sube de nivel matando mobs con ella.'], '/mascotas', ['[close]', '[player] mascotas<delay=3>']),
         ('cosmeticos', 'NAME_TAG', '/cosmeticos', ['Elegi tu titulo para el chat entre', 'los que desbloqueaste. Tambien /titulos.'], '/cosmeticos', ['[openguimenu] cosmeticos']),
         ('titulo', 'PAPER', '/titulo quitar', ['Saca el titulo que tenes puesto.', 'No pierde los que desbloqueaste.'], '/titulo quitar', ['[close]', '[player] titulo quitar']),
         ('sb', 'ITEM_FRAME', '/sb', ['Muestra u oculta el panel de la', 'derecha (vida, oro, poder, nivel).'], '/sb', ['[close]', '[player] sb']),

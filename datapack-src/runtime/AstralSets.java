@@ -251,6 +251,176 @@ public final class AstralSets extends JavaPlugin implements Listener {
             viewer.spawnParticle(Particle.ENCHANT, p.getLocation().add(0, 1, 0), fx == 2 ? 14 : 6, .35, .5, .35, .05);
         }
     }
+    private static final String R_TITLE = "\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    private static final class SetsView implements InventoryHolder {
+        final String mode;
+        Inventory inv;
+        SetsView(String mode) { this.mode = mode; }
+        @Override public Inventory getInventory() { return inv; }
+    }
+    private ItemStack uiIcon(Material mat, String model, String name, List<String> lore) {
+        ItemStack it = new ItemStack(mat);
+        var m = it.getItemMeta();
+        m.displayName(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(name).decoration(TextDecoration.ITALIC, false));
+        m.lore(lore.stream().map(s -> net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(s).decoration(TextDecoration.ITALIC, false)).toList());
+        if (model != null) m.setItemModel(NamespacedKey.fromString(model));
+        it.setItemMeta(m);
+        return it;
+    }
+    private Inventory rInv(SetsView v, String fontKey) {
+        v.inv = Bukkit.createInventory(v, 54, Component.text(R_TITLE, NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral", fontKey)));
+        return v.inv;
+    }
+    public void openHub(Player p) {
+        refresh(p); State s = states.get(p.getUniqueId());
+        SetsView v = new SetsView("hub"); Inventory inv = rInv(v, "r_sets_ascender");
+        ItemStack[] eq = p.getInventory().getArmorContents();
+        int[] order = {3, 2, 1, 0}; // casco, pechera, pantalones, botas
+        String[] labels = {"Casco", "Pechera", "Pantalones", "Botas"};
+        for (int i = 0; i < 4; i++) {
+            ItemStack piece = eq[order[i]];
+            if (piece != null && !piece.getType().isAir()) {
+                inv.setItem(10 + i, piece.clone());
+            } else {
+                inv.setItem(10 + i, uiIcon(Material.GRAY_STAINED_GLASS_PANE, null, "§7Sin " + labels[i], List.of("§8Equipá una pieza de set para activar bonus.")));
+            }
+        }
+        String dom = s == null ? null : s.counts.entrySet().stream().max(Map.Entry.comparingByValue()).map(Map.Entry::getKey).orElse(null);
+        int domCount = dom == null ? 0 : s.counts.getOrDefault(dom, 0);
+        String domName = dom == null ? "Ningún set activo" : getConfig().getString("sets." + dom + ".name", dom);
+        inv.setItem(20, uiIcon(Material.PAPER, domCount >= 2 ? "astral:ui_r/confirmar" : "astral:ui_r/candado",
+            (domCount >= 2 ? "§a✦ Bonus 2 piezas · ACTIVO" : "§7Bonus 2 piezas · Inactivo"),
+            List.of("§fSet actual: §d" + domName + " §7(" + domCount + "/4)",
+                dom == null ? "§7Equipá 2 piezas del mismo set." : "§7" + getConfig().getString("sets." + dom + ".two", ""))));
+        inv.setItem(24, uiIcon(Material.PAPER, domCount >= 4 ? "astral:ui_r/confirmar" : "astral:ui_r/candado",
+            (domCount >= 4 ? "§a✦ Bonus 4 piezas · ACTIVO" : "§7Bonus 4 piezas · Inactivo"),
+            List.of("§fSet actual: §d" + domName + " §7(" + domCount + "/4)",
+                dom == null ? "§7Equipá 4 piezas del mismo set." : "§7" + getConfig().getString("sets." + dom + ".four", ""))));
+        inv.setItem(38, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets", "§b§lTabla de sets",
+            List.of("§7Mirá todos los bonus de 2 y 4 piezas", "§7de clases y armaduras especiales.", "", "§e» Clic para ver")));
+        inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/ascender", "§d§lAscender armadura",
+            List.of("§7Sube de tier una pieza común", "§7conservando encantamientos y desgaste.", "", "§e» Clic para abrir")));
+        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver al Menú Astral")));
+        inv.setItem(53, uiIcon(Material.PAPER, "astral:ui_r/cerrar", "§c§lCerrar", List.of()));
+        p.openInventory(inv);
+    }
+    public void openAscender(Player p) {
+        refresh(p);
+        SetsView v = new SetsView("ascender"); Inventory inv = rInv(v, "r_ascender");
+        ItemStack held = p.getInventory().getItemInMainHand();
+        String iid = id(held);
+        var recipe = getConfig().getConfigurationSection("ascensions." + iid);
+        if (recipe != null) {
+            int targetTier = recipe.getInt("tier");
+            String targetId = recipe.getString("target", "");
+            Armor cur = armor.get(iid), nxt = armor.get(targetId);
+            double price = recipe.getDouble("price");
+            quotes.put(p.getUniqueId(), new Quote(held.serializeAsBytes(), iid, System.currentTimeMillis() + 60000));
+            inv.setItem(11, held.clone());
+            Material nextMat = nxt == null ? held.getType() : Material.matchMaterial(getConfig().getString("armor." + targetId + ".base", held.getType().name()));
+            ItemStack preview = held.clone().withType(nextMat == null ? held.getType() : nextMat);
+            var pm = preview.getItemMeta();
+            pm.displayName(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§d§lTier " + targetTier + " · " + (nxt == null ? targetId : getConfig().getString("sets." + nxt.set + ".name", nxt.set))).decoration(TextDecoration.ITALIC, false));
+            preview.setItemMeta(pm);
+            inv.setItem(15, preview);
+            inv.setItem(20, uiIcon(Material.IRON_CHESTPLATE, null, "§f§lAhora · Tier " + (cur == null ? "?" : cur.tier),
+                List.of("§7Defensa base: §f" + (cur == null ? "?" : cur.defense), "§7Vida base: §f+" + (cur == null ? "?" : cur.health), "§7Mejoras y desgaste actuales.")));
+            inv.setItem(24, uiIcon(Material.DIAMOND_CHESTPLATE, null, "§a§lDespués · Tier " + targetTier,
+                List.of("§7Defensa base: §a" + (nxt == null ? "?" : nxt.defense), "§7Vida base: §a+" + (nxt == null ? "?" : nxt.health), "§aConserva tus encantamientos y mejoras.")));
+            List<String> matLore = new ArrayList<>();
+            boolean hasMats = true;
+            int handSlot = p.getInventory().getHeldItemSlot();
+            ItemStack[] storage = p.getInventory().getStorageContents();
+            for (var ing : recipe.getMapList("ingredients")) {
+                int need = ((Number)ing.get("count")).intValue();
+                String ingId = String.valueOf(ing.get("id"));
+                boolean isC = "c".equals(ing.get("kind"));
+                int have = 0;
+                for (int i = 0; i < storage.length; i++) {
+                    ItemStack it = storage[i]; if (it == null || i == handSlot) continue;
+                    boolean m = isC ? id(it).equals(ingId) : it.getType().getKey().toString().equals(ingId) && id(it).isEmpty();
+                    if (m) have += it.getAmount();
+                }
+                if (have < need) hasMats = false;
+                matLore.add((have >= need ? "§a✓ " : "§c✗ ") + ingId + " §7(" + have + "/" + need + ")");
+            }
+            inv.setItem(29, uiIcon(Material.AMETHYST_SHARD, null, "§b§lMateriales", matLore));
+            String sid = cur == null ? "" : cur.set;
+            inv.setItem(31, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets", "§6§lBonus del Set",
+                List.of("§72p: " + getConfig().getString("sets." + sid + ".two", ""), "§74p: " + getConfig().getString("sets." + sid + ".four", ""))));
+            inv.setItem(33, uiIcon(Material.GOLD_INGOT, "astral:ui_r/banco", "§6§lCosto: " + String.format(Locale.GERMAN, "%,d", (long)price) + "$",
+                List.of(targetTier >= 6 ? "§7T6+ exige Renacimiento y Santuario." : "§7Se cobra al confirmar.")));
+            inv.setItem(38, uiIcon(Material.PAPER, hasMats ? "astral:ui_r/confirmar" : "astral:ui_r/candado",
+                hasMats ? "§a§lConfirmar ascenso" : "§c§lFaltan materiales",
+                List.of(hasMats ? "§e» Clic para ascender a Tier " + targetTier : "§7Reuní los materiales requeridos.")));
+            inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/cancelar", "§c§lCancelar", List.of("§7Volver sin gastar nada.")));
+        } else {
+            inv.setItem(11, uiIcon(Material.GRAY_STAINED_GLASS_PANE, null, "§eSostené una armadura común",
+                List.of("§7Poné en tu mano principal una pieza común", "§7con tier siguiente disponible.", "§7O hacé clic en una pieza de tu inventario abajo.")));
+            inv.setItem(38, uiIcon(Material.PAPER, "astral:ui_r/candado", "§7Confirmar ascenso", List.of("§7Primero elegí una armadura válida.")));
+            inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/cancelar", "§c§lCancelar", List.of("§7Volver a Sets y Ascender.")));
+        }
+        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver a Sets y Ascender")));
+        inv.setItem(53, uiIcon(Material.PAPER, "astral:ui_r/cerrar", "§c§lCerrar", List.of()));
+        p.openInventory(inv);
+    }
+    public void openTabla(Player p, boolean especiales) {
+        SetsView v = new SetsView(especiales ? "tabla_especiales" : "tabla_clases");
+        Inventory inv = rInv(v, especiales ? "r_bonus_sets_especiales" : "r_bonus_sets_clases");
+        List<String> list = especiales
+            ? List.of("escarcha", "tormenta", "paladin_solar", "nigromante", "reliquia_antigua", "golem_hierro", "espectro", "dragon_estelar")
+            : List.of("berserker", "mago", "arquero", "segador", "invocador", "asesino", "agua", "carnivora", "minero", "talador");
+        for (int i = 0; i < list.size() && i < 10; i++) {
+            String sid = list.get(i);
+            String nm = getConfig().getString("sets." + sid + ".name", sid);
+            String two = getConfig().getString("sets." + sid + ".two", "");
+            String four = getConfig().getString("sets." + sid + ".four", "");
+            int row = i / 2; int colBase = (i % 2) * 4;
+            for (int c = 0; c < 4 && colBase + c < 9; c++) {
+                inv.setItem(row * 9 + colBase + c, uiIcon(Material.PAPER, "astral:viajes/blank", "§6§l" + nm,
+                    List.of("§e2 piezas: §f" + two, "§d4 piezas: §f" + four)));
+            }
+        }
+        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver a Sets y Ascender")));
+        inv.setItem(49, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets",
+            especiales ? "§b§lVer Sets de Clases" : "§d§lVer Armaduras Especiales",
+            List.of("§e» Clic para cambiar de tabla")));
+        inv.setItem(53, uiIcon(Material.PAPER, "astral:ui_r/cerrar", "§c§lCerrar", List.of()));
+        p.openInventory(inv);
+    }
+    @EventHandler public void guiClick(InventoryClickEvent e) {
+        if (!(e.getView().getTopInventory().getHolder() instanceof SetsView v)) return;
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player p)) return;
+        int raw = e.getRawSlot();
+        if (v.mode.equals("ascender") && raw >= 54 && e.getCurrentItem() != null && !e.getCurrentItem().getType().isAir()) {
+            // Permitir elegir pieza desde el inventario del jugador poniéndola en la mano principal
+            String cid = id(e.getCurrentItem());
+            if (getConfig().getConfigurationSection("ascensions." + cid) != null) {
+                int invSlot = e.getSlot();
+                ItemStack prev = p.getInventory().getItemInMainHand();
+                p.getInventory().setItemInMainHand(e.getCurrentItem().clone());
+                p.getInventory().setItem(invSlot, prev);
+                openAscender(p);
+            }
+            return;
+        }
+        if (raw == 53) { p.closeInventory(); return; }
+        if (v.mode.equals("hub")) {
+            if (raw == 38) openTabla(p, false);
+            else if (raw == 42) openAscender(p);
+            else if (raw == 45) { p.closeInventory(); p.performCommand("menu"); }
+        } else if (v.mode.equals("ascender")) {
+            if (raw == 38) { ascend(p, true); openAscender(p); }
+            else if (raw == 42 || raw == 45) openHub(p);
+        } else {
+            if (raw == 45) openHub(p);
+            else if (raw == 49) openTabla(p, !v.mode.equals("tabla_especiales"));
+        }
+    }
+    @EventHandler public void guiDrag(InventoryDragEvent e) {
+        if (e.getView().getTopInventory().getHolder() instanceof SetsView) e.setCancelled(true);
+    }
     @EventHandler public void join(PlayerJoinEvent e) { queue(e.getPlayer()); }
     @EventHandler public void commands(PlayerCommandSendEvent e) {
         Player p = e.getPlayer();
@@ -451,15 +621,22 @@ public final class AstralSets extends JavaPlugin implements Listener {
         if (asc) {
             if (!canAscend(p)) { p.sendMessage("Este sistema todavía no está disponible."); return true; }
             boolean confirm = args.length == 1 && args[0].equalsIgnoreCase("confirmar");
-            // Los comandos nativos anidados en 26.1 se encolan hasta salir del contexto actual.
-            // Transaccion completa fuera de ese contexto para verificar /item antes de cobrar.
             Bukkit.getScheduler().runTask(this, () -> {
-                if (p.isOnline() && canAscend(p)) ascend(p, confirm);
+                if (!p.isOnline() || !canAscend(p)) return;
+                if (confirm) ascend(p, true);
+                else {
+                    ascend(p, false);
+                    openAscender(p);
+                }
             }); return true;
         }
         if (!(publico || ascPublico || owner(p)) || excluded(p)) { p.sendMessage("Este sistema todavía no está disponible."); return true; }
         if (args.length == 0) {
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "dialog show " + p.getName() + " astral_sets:inicio");
+            openHub(p);
+            return true;
+        }
+        if (args[0].equalsIgnoreCase("tabla")) {
+            openTabla(p, args.length > 1 && args[1].equalsIgnoreCase("especiales"));
             return true;
         }
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "dialog clear " + p.getName());

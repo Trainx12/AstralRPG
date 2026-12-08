@@ -36,8 +36,8 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         int rows=2,power;String tuning="equilibrada";
     }
     static final class View implements InventoryHolder {
-        final boolean catalog;final Map<Integer,String> actions=new HashMap<>();
-        View(boolean c){catalog=c;}public Inventory getInventory(){return null;}
+        final String mode;final int page;final String selected;final Map<Integer,String> actions=new HashMap<>();
+        View(String m,int pg,String sel){mode=m;page=pg;selected=sel;}public Inventory getInventory(){return null;}
     }
     final Map<String,Accessory> catalog=new LinkedHashMap<>();
     final Map<UUID,State> states=new HashMap<>();
@@ -176,36 +176,126 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         if(AstralColecciones.level(p,a.source)<new int[]{0,3,6,10}[a.stage])return false;
         return reward(p,"collection:"+id,id);
     }
-    ItemStack button(String title,String lore){ItemStack i=new ItemStack(Material.BOOK);var m=i.getItemMeta();m.displayName(text(title));m.lore(List.of(text(lore)));i.setItemMeta(m);return i;}
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    ItemStack uiBtn(String model,String title,String... lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text(title).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.lore(Arrays.stream(lore).map(s->text(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());if(model!=null)m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;}
+    ItemStack button(String title,String lore){return uiBtn("astral:ui_r/catalogo",title,lore);}
     public boolean isPublic(){return publico;}
-    public Component title(String kind,String caption){return Component.text("\uec00\uec01\uec02\uec03\uec05 "+caption).font(Key.key("astral:e7_"+kind));}
-    public void open(Player p,boolean guide){
-        if(!enabled(p))return;State s=states.get(p.getUniqueId());View view=new View(guide);int rows=guide?6:s.rows;Inventory inv=Bukkit.createInventory(view,rows*9,title("bolsa_"+rows,"Bolsa · PM "+s.power+" · "+s.tuning));
-        if(guide){int n=0;for(Accessory a:catalog.values()){inv.setItem(n,item(a.id));view.actions.put(n++,a.id);}inv.setItem(49,button("§eVolver a la Bolsa","§7Clic en una pieza de colección para reclamarla."));}
-        else{
-            for(int n=0;n<s.bag.size();n++)inv.setItem(n,s.bag.get(n).clone());
-            int bottom=(rows-1)*9;inv.setItem(bottom,button("§eAmpliar Bolsa",s.rows==6?"§aMáxima capacidad":"§7"+fmt(getConfig().getIntegerList("expansion_cost").get(s.rows))+"$ · "+getConfig().getIntegerList("collection_levels").get(s.rows)+" niveles de colección (tenés "+collectionTotal(p)+")"));
-            inv.setItem(bottom+2,button("§dAfinación: "+s.tuning,"§7Clic para cambiar: ofensiva, defensiva, equilibrada."));
-            inv.setItem(bottom+4,button("§eCombinar tres iguales","§7Sostené una pieza; usa tres del inventario."));
-            inv.setItem(bottom+6,button("§eCatálogo y obtención","§7Colecciones 3 / 6 / 10. Fuentes futuras indicadas."));inv.setItem(bottom+8,button("§dDrops raros","§7Ver tablas y probabilidades."));
-        }p.openInventory(inv);
+    public Component title(String kind,String caption){return Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral",kind.startsWith("r_")?kind:"r_accesorios_bolsa"));}
+    public boolean upgradeById(Player p,String id){
+        if(!enabled(p)||id==null)return false;Accessory a=catalog.get(id);if(a==null||a.stage>=3)return false;
+        List<Integer> slots=new ArrayList<>();for(int n=0;n<36;n++)if(id.equals(identify(p.getInventory().getItem(n))))slots.add(n);
+        if(slots.size()<3)return false;
+        ItemStack result=item(a.line+"_"+(a.stage+1));for(int n:slots.subList(0,3))p.getInventory().setItem(n,null);p.getInventory().addItem(result);return true;
+    }
+    public void open(Player p,boolean guide){if(guide)openCatalog(p,0);else openBag(p);}
+    public void openBag(Player p){
+        if(!enabled(p))return;State s=states.get(p.getUniqueId());View view=new View("bolsa",0,null);
+        Inventory inv=Bukkit.createInventory(view,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_accesorios_bolsa")));
+        int cap=Math.min(36,(s.rows-1)*9);
+        for(int n=0;n<cap;n++){
+            if(n<s.bag.size())inv.setItem(n,s.bag.get(n).clone());
+        }
+        for(int n=cap;n<36;n++){
+            inv.setItem(n,uiBtn("astral:ui_r/candado","§8Espacio bloqueado","§7Usá §eAmpliar Bolsa §7abajo para desbloquear más lugares."));
+        }
+        // Fila 4 (ref 09-accesorios-bolsa): Mejorar (38), Info/Afinación (40), Catálogo (42)
+        inv.setItem(38,uiBtn("astral:ui_r/mejorar","§d§lMejorar accesorio","§7Combiná 3 copias iguales a la etapa siguiente.","§e» Clic para abrir mesa de mejora"));
+        inv.setItem(40,uiBtn("astral:ui_r/efectos","§b§lBolsa · "+s.bag.size()+"/"+cap+" · PM "+s.power,"§7Afinación actual: §d"+s.tuning,"§7Clic en tu inventario abajo para guardar.","§7Clic en un accesorio arriba para sacar.","§e» Clic para cambiar afinación"));
+        inv.setItem(42,uiBtn("astral:ui_r/catalogo","§e§lCatálogo","§7Ver los 42 accesorios y reclamar los de colección.","§e» Clic para abrir"));
+        // Fila 5: Volver (45), Ampliar (47), Drops raros (51), Cerrar (53)
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al Menú Astral"));
+        inv.setItem(47,uiBtn("astral:ui_r/banco","§a§lAmpliar Bolsa",s.rows==6?"§aMáxima capacidad alcanzada":"§7Costo: §6"+fmt(getConfig().getIntegerList("expansion_cost").get(s.rows))+"$","§7Requiere §e"+getConfig().getIntegerList("collection_levels").get(s.rows)+" §7niveles de colección (tenés "+collectionTotal(p)+")"));
+        inv.setItem(51,uiBtn("astral:ui_r/filtros","§d§lDrops Raros","§7Ver tablas de drops raros y tus probabilidades."));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
+    }
+    public void openCatalog(Player p,int page){
+        if(!enabled(p))return;
+        List<Accessory> all=new ArrayList<>(catalog.values());
+        int totalPages=Math.max(1,(all.size()+20)/21);page=Math.max(0,Math.min(page,totalPages-1));
+        View view=new View("catalogo",page,null);
+        Inventory inv=Bukkit.createInventory(view,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_catalogo_accesorios")));
+        State s=states.get(p.getUniqueId());
+        for(int i=0;i<21&&page*21+i<all.size();i++){
+            Accessory a=all.get(page*21+i);int slot=10+(i/7)*9+(i%7);
+            ItemStack it=item(a.id);var m=it.getItemMeta();
+            List<Component> ls=new ArrayList<>(m.lore()==null?List.of():m.lore());
+            boolean owned=s.bag.stream().anyMatch(x->a.id.equals(identify(x)))||s.claims.contains("collection:"+a.id);
+            ls.add(text(owned?"§a✓ Desbloqueado / en colección":"§7Clic para reclamar si cumplís la colección"));
+            m.lore(ls);it.setItemMeta(m);inv.setItem(slot,it);view.actions.put(slot,a.id);
+        }
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver a tu Bolsa"));
+        if(page>0)inv.setItem(47,uiBtn("astral:ui_r/anterior","§b§lAnterior","§7Página "+page+"/"+totalPages));
+        inv.setItem(49,uiBtn("astral:ui_r/catalogo","§f§lPágina "+(page+1)+"/"+totalPages,"§7Catálogo completo de 42 accesorios."));
+        if(page+1<totalPages)inv.setItem(51,uiBtn("astral:ui_r/siguiente","§b§lSiguiente","§7Página "+(page+2)+"/"+totalPages));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
+    }
+    public void openUpgrade(Player p,String sel){
+        if(!enabled(p))return;
+        if(sel==null){
+            String handId=identify(p.getInventory().getItemInMainHand());
+            if(catalog.containsKey(handId)&&catalog.get(handId).stage<3)sel=handId;
+            else for(int n=0;n<36;n++){String cid=identify(p.getInventory().getItem(n));if(catalog.containsKey(cid)&&catalog.get(cid).stage<3){sel=cid;break;}}
+        }
+        View view=new View("mejorar",0,sel);
+        Inventory inv=Bukkit.createInventory(view,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_mejorar_accesorio")));
+        Accessory a=sel==null?null:catalog.get(sel);
+        if(a!=null&&a.stage<3){
+            String nextId=a.line+"_"+(a.stage+1);
+            int have=0;for(int n=0;n<36;n++)if(a.id.equals(identify(p.getInventory().getItem(n))))have++;
+            inv.setItem(11,item(a.id));
+            inv.setItem(15,item(nextId));
+            for(int i=0;i<3;i++){
+                ItemStack req=item(a.id);var rm=req.getItemMeta();
+                rm.displayName(text((have>i?"§a✓ Copia "+(i+1)+"/3":"§c✗ Falta copia "+(i+1)+"/3")+" · "+a.name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
+                req.setItemMeta(rm);inv.setItem(29+i,req);
+            }
+            boolean ok=have>=3;
+            inv.setItem(41,uiBtn(ok?"astral:ui_r/mejorar":"astral:ui_r/candado",ok?"§a§lMejorar a "+catalog.get(nextId).name:"§c§lFaltan copias ("+have+"/3)",ok?"§e» Clic para combinar 3 copias ahora":"§7Necesitás 3 copias iguales en tu inventario.","§7(Sacalas de la Bolsa si están guardadas)"));
+        }else{
+            inv.setItem(11,uiBtn("astral:ui_r/candado","§eElegí un accesorio","§7Hacé clic en cualquier accesorio etapa I o II","§7de tu inventario abajo para seleccionarlo."));
+            inv.setItem(41,uiBtn("astral:ui_r/candado","§7Mejorar","§7Seleccioná un accesorio mejorable."));
+        }
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver a tu Bolsa"));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
     }
     @EventHandler public void click(InventoryClickEvent e){
         if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);Player p=(Player)e.getWhoClicked();
         if(!enabled(p)){p.closeInventory();return;}
-        // Sólo clic izquierdo/derecho simple: no shift, números, doble clic ni offhand.
         if(e.getClick()!=ClickType.LEFT&&e.getClick()!=ClickType.RIGHT)return;
         int raw=e.getRawSlot(),size=e.getView().getTopInventory().getSize();
-        if(v.catalog){if(raw==49)open(p,false);else if(v.actions.containsKey(raw)){String id=v.actions.get(raw);if(claim(p,id)){p.sendMessage("§a¡Reclamaste "+catalog.get(id).name+"!");open(p,true);}else p.sendMessage(claimFailReason(p,id));}return;}
-        if(raw>=size){if(e.getClickedInventory()==p.getInventory())deposit(p,e.getSlot());open(p,false);return;}
-        State s=states.get(p.getUniqueId());int bottom=(s.rows-1)*9;
-        if(raw>=0&&raw<bottom)withdraw(p,raw);
-        else if(raw==bottom)expand(p);
-        else if(raw==bottom+2){List<String> modes=List.of("ofensiva","defensiva","equilibrada");s.tuning=modes.get((modes.indexOf(s.tuning)+1)%3);recalculate(p);}
-        else if(raw==bottom+4){if(!upgrade(p))p.sendMessage(upgradeFailReason(p));else p.sendMessage("§a¡Accesorio mejorado a la siguiente etapa!");}
-        else if(raw==bottom+6){open(p,true);return;}
-        else if(raw==bottom+8){p.closeInventory();p.performCommand("raros");return;}
-        open(p,false);
+        if(raw==53){p.closeInventory();return;}
+        if(v.mode.equals("catalogo")){
+            if(raw==45)openBag(p);
+            else if(raw==47&&v.page>0)openCatalog(p,v.page-1);
+            else if(raw==51)openCatalog(p,v.page+1);
+            else if(v.actions.containsKey(raw)){String id=v.actions.get(raw);if(claim(p,id)){p.sendMessage("§a¡Reclamaste "+catalog.get(id).name+"!");openCatalog(p,v.page);}else p.sendMessage(claimFailReason(p,id));}
+            return;
+        }
+        if(v.mode.equals("mejorar")){
+            if(raw>=size&&e.getClickedInventory()==p.getInventory()){
+                String cid=identify(e.getCurrentItem());
+                if(catalog.containsKey(cid)&&catalog.get(cid).stage<3)openUpgrade(p,cid);
+                return;
+            }
+            if(raw==45){openBag(p);return;}
+            if(raw==41&&v.selected!=null){
+                if(upgradeById(p,v.selected)){p.sendMessage("§a¡Accesorio mejorado a la siguiente etapa!");openUpgrade(p,null);}
+                else p.sendMessage("§cNecesitás 3 copias iguales de "+catalog.get(v.selected).name+" en tu inventario.");
+            }
+            return;
+        }
+        if(raw>=size){if(e.getClickedInventory()==p.getInventory())deposit(p,e.getSlot());openBag(p);return;}
+        State s=states.get(p.getUniqueId());int cap=Math.min(36,(s.rows-1)*9);
+        if(raw>=0&&raw<cap){withdraw(p,raw);openBag(p);}
+        else if(raw==38)openUpgrade(p,null);
+        else if(raw==40){List<String> modes=List.of("ofensiva","defensiva","equilibrada");s.tuning=modes.get((modes.indexOf(s.tuning)+1)%3);recalculate(p);openBag(p);}
+        else if(raw==42)openCatalog(p,0);
+        else if(raw==45){p.closeInventory();p.performCommand("menu");}
+        else if(raw==47){expand(p);openBag(p);}
+        else if(raw==51){p.closeInventory();p.performCommand("raros");}
     }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     @EventHandler public void join(PlayerJoinEvent e){load(e.getPlayer());}
@@ -242,7 +332,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         }
         if(a.length==3&&a[0].equals("dar")&&sender.hasPermission("astral.accesorios.admin")){Player target=Bukkit.getPlayerExact(a[2]);ItemStack i=item(a[1]);if(target!=null&&enabled(target)&&i!=null&&target.getInventory().firstEmpty()>=0)target.getInventory().addItem(i);return true;}
         if(!(sender instanceof Player p)||!enabled(p)){sender.sendMessage("§7Este sistema todavía está en preparación.");return true;}
-        if(a.length==1&&a[0].equals("mejorar")){p.sendMessage(upgrade(p)?"§aAccesorio mejorado.":upgradeFailReason(p));return true;}
+        if(a.length==1&&a[0].equals("mejorar")){openUpgrade(p,null);return true;}
         open(p,a.length>0&&a[0].equals("catalogo"));return true;
     }
     /** E10 registra secretos descubiertos mediante entidades marcadoras etiquetadas. No carga chunks. */

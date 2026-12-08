@@ -246,15 +246,45 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             save(p);p.saveData();finishJournal(p);
         }catch(Exception ex){throw new IllegalStateException("Recuperacion pendiente: "+path,ex);}
     }
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    private static final int[] PET_SLOTS={19,20,21,22,23,24,25, 28,29,30,31,32,33,34};
     public void menu(Player p,int page){
         if(!enabled(p))return;migrate(p);State s=state(p);
-        page=Math.max(0,Math.min(1,page));View v=new View(p,page);v.inv=Bukkit.createInventory(v,54,color(getConfig().getString("titulo"))+" "+(page+1)+"/2");
-        for(int n=0;n<45 && n+page*45<s.pets.size();n++){
-            ItemStack i=s.pets.get(n+page*45);refresh(i);ItemStack shown=i.clone();
-            if(str(i,"uuid").equals(s.active)){var m=shown.getItemMeta();m.setEnchantmentGlintOverride(true);var lore=m.getLore();lore.add(color("&a&lACTIVA"));m.setLore(lore);shown.setItemMeta(m);}
-            v.inv.setItem(n,shown);
+        int totalPages=Math.max(1,(s.pets.size()+13)/14);
+        page=Math.max(0,Math.min(totalPages-1,page));
+        View v=new View(p,page);
+        v.inv=Bukkit.createInventory(v,54,net.kyori.adventure.text.Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mascotas")));
+        // Ref 18-mascotas: Mascota activa destacada arriba al centro (slot 13)
+        ItemStack act=active(p);
+        if(act!=null){
+            refresh(act);ItemStack shown=act.clone();var m=shown.getItemMeta();
+            m.setEnchantmentGlintOverride(true);var lore=m.getLore()==null?new ArrayList<String>():new ArrayList<>(m.getLore());
+            lore.add(color("&6&l✦ ACTIVA · Nv. "+level(act)));lore.add(color("&7Clic para guardar"));m.setLore(lore);shown.setItemMeta(m);
+            v.inv.setItem(13,shown);
+        }else{
+            v.inv.setItem(13,uiBtn("astral:ui_r/guardar","&7Sin mascota activa","&7Elegí una mascota de las filas de abajo."));
         }
-        v.inv.setItem(45,button(Material.ARROW,"&eAnterior"));v.inv.setItem(49,button(Material.BONE,"&eIzq: invocar/guardar | Der/Shift: sacar"));v.inv.setItem(53,button(Material.ARROW,"&eSiguiente"));p.openInventory(v.inv);
+        // Dos filas de 7 mascotas (slots 19..25 y 28..34)
+        for(int n=0;n<PET_SLOTS.length && n+page*14<s.pets.size();n++){
+            ItemStack i=s.pets.get(n+page*14);refresh(i);ItemStack shown=i.clone();
+            var m=shown.getItemMeta();var lore=m.getLore()==null?new ArrayList<String>():new ArrayList<>(m.getLore());
+            if(str(i,"uuid").equals(s.active)){m.setEnchantmentGlintOverride(true);lore.add(color("&a&lACTIVA"));}
+            lore.add(color("&7Izq: invocar/guardar · Der/Shift: sacar"));m.setLore(lore);shown.setItemMeta(m);
+            v.inv.setItem(PET_SLOTS[n],shown);
+        }
+        v.inv.setItem(45,uiBtn("astral:ui_r/volver","&e&lVolver","&7Volver al Menú Astral"));
+        v.inv.setItem(47,uiBtn("astral:ui_r/guardar","&6&lGuardar","&7Guarda tu mascota activa."));
+        v.inv.setItem(49,uiBtn("astral:ui_r/gacha","&d&lGacha de Monturas","&7Conseguí nuevas mascotas y monturas."));
+        if(page>0)v.inv.setItem(50,uiBtn("astral:ui_r/anterior","&b&lAnterior","&7Página "+page+"/"+totalPages));
+        if(page+1<totalPages)v.inv.setItem(51,uiBtn("astral:ui_r/siguiente","&b&lSiguiente","&7Página "+(page+2)+"/"+totalPages));
+        v.inv.setItem(53,uiBtn("astral:ui_r/cerrar","&c&lCerrar"));
+        p.openInventory(v.inv);
+    }
+    private ItemStack uiBtn(String model,String text,String... lore){
+        var i=new ItemStack(Material.PAPER);var m=i.getItemMeta();
+        m.setDisplayName(color(text));m.setItemModel(NamespacedKey.fromString(model));
+        if(lore.length>0)m.setLore(Arrays.stream(lore).map(AstralMascotas::color).toList());
+        i.setItemMeta(m);return i;
     }
     private ItemStack button(Material mat,String text){var i=new ItemStack(mat);var m=i.getItemMeta();m.setDisplayName(color(text));i.setItemMeta(m);return i;}
     @EventHandler(priority=EventPriority.LOWEST) public void click(InventoryClickEvent e){
@@ -264,8 +294,16 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         int raw=e.getRawSlot();
         if(raw<0)return;
         if(raw>=54){if(e.getClickedInventory()==p.getInventory())deposit(p,e.getSlot());}
-        else if(raw==45 || raw==53){Bukkit.getScheduler().runTask(this,()->menu(p,raw==45?0:1));return;}
-        else if(raw<45){int n=raw+v.page*45;State s=state(p);if(n<s.pets.size()){if(e.isRightClick()||e.isShiftClick())withdraw(p,n);else select(p,str(s.pets.get(n),"uuid"));}}
+        else if(raw==53){p.closeInventory();return;}
+        else if(raw==45){p.closeInventory();p.performCommand("menu");return;}
+        else if(raw==47||(raw==13&&!state(p).active.isEmpty())){State s=state(p);if(!s.active.isEmpty())select(p,s.active);}
+        else if(raw==49){p.closeInventory();Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"dm open gacha_monturas_mas "+p.getName());return;}
+        else if(raw==50){Bukkit.getScheduler().runTask(this,()->menu(p,Math.max(0,v.page-1)));return;}
+        else if(raw==51){Bukkit.getScheduler().runTask(this,()->menu(p,v.page+1));return;}
+        else{
+            int idx=-1;for(int k=0;k<PET_SLOTS.length;k++)if(PET_SLOTS[k]==raw){idx=k;break;}
+            if(idx>=0){int n=idx+v.page*14;State s=state(p);if(n<s.pets.size()){if(e.isRightClick()||e.isShiftClick())withdraw(p,n);else select(p,str(s.pets.get(n),"uuid"));}}
+        }
         Bukkit.getScheduler().runTask(this,()->menu(p,v.page));
     }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}

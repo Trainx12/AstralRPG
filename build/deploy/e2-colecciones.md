@@ -4,9 +4,9 @@ Preparado, privado por defecto. Sin despliegue remoto ni publicación en R2.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/colecciones/AstralColecciones.jar | plugins/AstralColecciones.jar | `1b87f794d0be445dec24d8a5c39b8f0a2f47f92e081737295331c977026ef909` |
-| build/colecciones/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `00a797be227e82bcbe85fb3977ea54210231482bf8a4fb0ce7eb228d1c330c48` |
-| build/colecciones/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `41b44c69088b35adac89befb6e4dffb5757a3ec5167b9a9514c3c02cc5888985` |
+| build/colecciones/AstralColecciones.jar | plugins/AstralColecciones.jar | `61d5482b74ff22cf0f79d47c2fd078b9ca93def1d7b22d89e99c51adefe61a65` |
+| build/colecciones/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `ad52e52299d0dd96050bd5354147965078efc3e70b54a59ebf1ee6a87701c156` |
+| build/colecciones/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `89f825c7d339006b9d7f2e60d9af4f32d82a25d5d2f3d9825cf9fe649ddae08d` |
 | build/colecciones/astral_rankings.sk | plugins/Skript/scripts/astral_rankings.sk | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
 | build/colecciones/astral_colecciones.sk | plugins/Skript/scripts/astral_colecciones.sk | `ba50f375506263c5e7edb368b294ddc80cf833b3fd0f165bac30de06d7fd6de7` |
 

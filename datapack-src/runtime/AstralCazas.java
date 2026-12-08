@@ -44,7 +44,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         Hunt(UUID u,String k,int l,int t,int r,int n){owner=u;kind=k;level=l;tier=t;renac=r;kills=n;fighters.add(u);}
     }
     static final class View implements InventoryHolder {
-        int level=1; Inventory inv; public Inventory getInventory(){return inv;}
+        int level=1; String mode="gremio",kind=""; Inventory inv; public Inventory getInventory(){return inv;}
     }
     NamespacedKey key(String s){return new NamespacedKey(this,s);}
     String path(UUID u){return "players."+u+".";}
@@ -262,9 +262,83 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     }
     void craft(Player p,String kind,String piece){piece=Map.of("casco","helmet","pechera","chestplate","pantalones","leggings","botas","boots").getOrDefault(piece,piece);if(!eligible(p)||!Arrays.asList(IDS).contains(kind)||!Arrays.asList(PIECES).contains(piece))return;if(p.getInventory().firstEmpty()<0){p.sendMessage("§cDejá al menos 1 lugar libre en tu inventario para fabricar esa pieza.");return;}int have=0;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING)))have+=i.getAmount();if(have<32){p.sendMessage("§cTe faltan §f"+(32-have)+" × "+cfg(kind,"material-name")+" §c(tenés "+have+"/32).");return;}int need=32;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING))){int n=Math.min(need,i.getAmount());i.setAmount(i.getAmount()-n);need-=n;if(need==0)break;}p.getInventory().addItem(armor(kind,piece));p.sendMessage("§a¡Fabricaste una pieza de "+cfg(kind,"set-name")+"!");}
     void rank(Player p){p.sendMessage("§6Cazas semanales · "+week());var rows=data.getConfigurationSection("weeks."+week());if(rows!=null)rows.getKeys(false).stream().sorted(Comparator.comparingInt((String u)->rows.getInt(u)).reversed().thenComparing(u->u)).limit(10).forEach(u->p.sendMessage("§e"+data.getString("players."+u+".name","Cazador")+": "+rows.getInt(u)));}
-    Component title(){String raw=getConfig().getString("title");return LegacyComponentSerializer.legacyAmpersand().deserialize(raw).font(NamespacedKey.fromString("astral:e4"));}
-    ItemStack button(String name,String icon,String... lines){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(Component.text(name));m.setItemModel(NamespacedKey.fromString("astral:items_expansion/"+icon));m.lore(Arrays.stream(lines).map(Component::text).toList());i.setItemMeta(m);return i;}
-    void open(Player p,int level){View v=new View();v.level=level;v.inv=Bukkit.createInventory(v,54,title());for(int n=0;n<4;n++){String k=IDS[n];v.inv.setItem(10+n*2,button(cfg(k,"name"),cfg(k,"material"),"Tu Cazador: "+hunter(p),"/cazas fabricar "+k+" <casco|pechera|pantalones|botas>","Cada pieza: 32 materiales de caza"));var c=getConfig().getConfigurationSection("levels."+level);v.inv.setItem(19+n*2,button("Nivel "+level,cfg(k,"rare"),"Plata: "+c.getInt("price"),"Bajas: "+c.getInt("kills"),"Requiere Cazador "+c.getInt("hunter")+" · T"+c.getInt("tier")));v.inv.setItem(28+n*2,button("Aceptar encargo", "contrato_caza","Clic: paga e inicia en su Survival correspondiente"));v.inv.setItem(37+n*2,button("Set "+cfg(k,"set-name"),cfg(k,"rare"),cfg(k,"two"),cfg(k,"four")));}v.inv.setItem(4,button("Gremio de Cazadores","contrato_caza","Cazador Nv "+hunter(p)+" · XP "+data.getLong(path(p)+"xp")));v.inv.setItem(45,button("Nivel anterior","contrato_caza"));v.inv.setItem(53,button("Nivel siguiente","contrato_caza"));v.inv.setItem(49,button("Cobrar botín","contrato_caza"));v.inv.setItem(51,button("Ranking semanal","contrato_caza"));p.openInventory(v.inv);}
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    private static final String[] ROMAN={"","I","II","III","IV","V"};
+    Component rTitle(String fontKey){return Component.text(R_TITLE,NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral",fontKey));}
+    ItemStack uiItem(String name,String model,String... lines){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();var ser=LegacyComponentSerializer.legacySection();m.displayName(ser.deserialize(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.setItemModel(NamespacedKey.fromString(model));m.lore(Arrays.stream(lines).map(s->ser.deserialize(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());i.setItemMeta(m);return i;}
+    ItemStack button(String name,String icon,String... lines){return uiItem("§e"+name,"astral:items_expansion/"+icon,lines);}
+    void open(Player p,int level){
+        View v=new View();v.level=level;v.mode="gremio";v.inv=Bukkit.createInventory(v,54,rTitle("r_gremio_cazadores"));
+        for(int n=0;n<4;n++){
+            String k=IDS[n];var c=getConfig().getConfigurationSection("levels."+level);
+            v.inv.setItem(10+n*2,uiItem("§6§l"+cfg(k,"name"),"astral:ui_r/"+k,"§7Tu Cazador: §eNv "+hunter(p),"§7Cada pieza de set: §f32 materiales","§e» Clic para fabricar armadura de caza"));
+            v.inv.setItem(19+n*2,button("Nivel "+ROMAN[level],cfg(k,"rare"),"§7Plata: §6"+c.getInt("price")+"$","§7Bajas requeridas: §f"+c.getInt("kills"),"§7Requiere Cazador §e"+c.getInt("hunter")+" §7· Tier §b"+c.getInt("tier")));
+            v.inv.setItem(28+n*2,button("Aceptar "+cfg(k,"name")+" "+ROMAN[level],"contrato_caza","§a» Clic para aceptar este contrato","§7(Paga e inicia en su Survival correspondiente)"));
+            ItemStack arm=armor(k,"helmet");var am=arm.getItemMeta();am.displayName(LegacyComponentSerializer.legacySection().deserialize("§d§lSet "+cfg(k,"set-name")).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));am.lore(List.of(Component.text(cfg(k,"two")),Component.text(cfg(k,"four")),Component.text("§e» Clic para fabricar piezas")));arm.setItemMeta(am);v.inv.setItem(37+n*2,arm);
+        }
+        Hunt active=hunts.get(p.getUniqueId());
+        v.inv.setItem(4,button("Gremio de Cazadores","contrato_caza","§7Cazador §eNv "+hunter(p)+" §7· XP §f"+data.getLong(path(p)+"xp"),active!=null?"§aContrato activo: "+cfg(active.kind,"name")+" "+ROMAN[active.level]+" (Clic para gestionar)":"§7Sin contrato activo"));
+        v.inv.setItem(38,uiItem("§e§l− Nivel","astral:ui_r/menos","§7Bajar nivel seleccionado"));
+        v.inv.setItem(40,uiItem("§6§lNivel "+ROMAN[level],"astral:ui_r/bajas","§7Nivel elegido: §e"+level+"/5","§7Usá − y + para cambiar."));
+        v.inv.setItem(42,uiItem("§e§l+ Nivel","astral:ui_r/mas","§7Subir nivel seleccionado"));
+        v.inv.setItem(45,uiItem("§e§lVolver","astral:ui_r/volver","§7Volver al Menú Astral"));
+        v.inv.setItem(48,uiItem("§6§lCobrar botín","astral:ui_r/cobrar","§7Retirá las recompensas de contratos ganados."));
+        if(active!=null)v.inv.setItem(49,uiItem("§a§lMi Contrato","astral:items_expansion/contrato_caza","§7Activo: §e"+cfg(active.kind,"name")+" "+ROMAN[active.level],"§fBajas: "+active.kills+"/"+goal(active),"§e» Clic para Invocar / Cobrar / Cancelar"));
+        v.inv.setItem(50,uiItem("§e§lRanking semanal","astral:ui_r/ranking","§7Ver top 10 cazadores de esta semana."));
+        v.inv.setItem(53,uiItem("§c§lCerrar","astral:ui_r/cerrar"));
+        p.openInventory(v.inv);
+    }
+    @SuppressWarnings("unchecked") void openContract(Player p){
+        View v=new View();v.mode="contrato";v.inv=Bukkit.createInventory(v,54,rTitle("r_contrato_caza"));
+        Hunt h=hunts.get(p.getUniqueId());
+        List<ItemStack> rew=(List<ItemStack>)(List<?>)data.getList(path(p)+"rewards",List.of());
+        if(h!=null){
+            int g=goal(h);boolean ready=h.kills>=g;
+            v.inv.setItem(13,uiItem("§6§l"+cfg(h.kind,"name")+" "+ROMAN[h.level],"astral:ui_r/"+h.kind,"§7Nivel de contrato: §e"+ROMAN[h.level],"§7Estado: "+(h.boss!=null?"§cJefe en combate":ready?"§a¡Listo para invocar!":"§fEn progreso")));
+            v.inv.setItem(20,uiItem("§e§lBajas "+h.kills+"/"+g,"astral:ui_r/bajas","§7Matá los objetivos del contrato.","§7Con party las bajas se comparten."));
+            int filled=(int)Math.round(Math.min(1.0,(double)h.kills/Math.max(1,g))*3);
+            for(int i=0;i<3;i++){ItemStack bar=new ItemStack(i<filled?Material.ORANGE_STAINED_GLASS_PANE:Material.GRAY_STAINED_GLASS_PANE);var bm=bar.getItemMeta();bm.displayName(Component.text("Progreso: "+h.kills+"/"+g));bar.setItemMeta(bm);v.inv.setItem(23+i,bar);}
+            v.inv.setItem(29,uiItem(ready?"§a§lInvocar jefe":"§7Invocar jefe (bloqueado)",ready?"astral:ui_r/invocar":"astral:ui_r/candado",ready?"§e» Clic para invocar al jefe ahora":"§7Completá "+g+" bajas primero."));
+            v.inv.setItem(31,uiItem(!rew.isEmpty()?"§6§lCobrar botín":"§7Cobrar (sin botín)",!rew.isEmpty()?"astral:ui_r/cobrar":"astral:ui_r/candado",!rew.isEmpty()?"§a» Clic para retirar "+rew.size()+" premio(s)":"§7Derrotá al jefe para cobrar."));
+            v.inv.setItem(33,uiItem("§c§lCancelar contrato","astral:ui_r/cancelar_sello","§7Abandoná el contrato activo."));
+        }else{
+            v.inv.setItem(13,uiItem("§7Sin contrato activo","astral:items_expansion/contrato_caza","§7Elegí un encargo en el Gremio de Cazadores."));
+            if(!rew.isEmpty())v.inv.setItem(31,uiItem("§6§lCobrar botín pendiente","astral:ui_r/cobrar","§a» Clic para retirar "+rew.size()+" premio(s)"));
+        }
+        v.inv.setItem(45,uiItem("§e§lVolver","astral:ui_r/volver","§7Volver al Gremio de Cazadores"));
+        v.inv.setItem(53,uiItem("§c§lCerrar","astral:ui_r/cerrar"));
+        p.openInventory(v.inv);
+    }
+    void openCraft(Player p,String kind){
+        View v=new View();v.mode="fabricar";v.kind=kind;v.inv=Bukkit.createInventory(v,54,rTitle("r_gremio_cazadores"));
+        int have=0;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&i.hasItemMeta()&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING)))have+=i.getAmount();
+        v.inv.setItem(4,uiItem("§6§lForjar Set "+cfg(kind,"set-name"),"astral:ui_r/"+kind,"§7Tenés: §e"+have+" §7× "+cfg(kind,"material-name"),"§7Cada pieza cuesta §f32 §7materiales."));
+        int[] slots={20,21,23,24};
+        for(int i=0;i<4;i++){
+            ItemStack arm=armor(kind,PIECES[i]);var m=arm.getItemMeta();
+            List<Component> ls=new ArrayList<>(m.lore()==null?List.of():m.lore());
+            ls.add(Component.text(have>=32?"§a✓ Tenés "+have+"/32 materiales · Clic para fabricar":"§c✗ Te faltan "+(32-have)+" materiales ("+have+"/32)"));
+            m.lore(ls);arm.setItemMeta(m);v.inv.setItem(slots[i],arm);
+        }
+        v.inv.setItem(45,uiItem("§e§lVolver","astral:ui_r/volver","§7Volver al Gremio"));
+        v.inv.setItem(53,uiItem("§c§lCerrar","astral:ui_r/cerrar"));
+        p.openInventory(v.inv);
+    }
+    void openRank(Player p){
+        View v=new View();v.mode="ranking";v.inv=Bukkit.createInventory(v,54,rTitle("r_gremio_cazadores"));
+        v.inv.setItem(4,uiItem("§6§lRanking Semanal · "+week(),"astral:ui_r/ranking","§7Top cazadores de la semana actual."));
+        var rows=data.getConfigurationSection("weeks."+week());
+        if(rows!=null){
+            List<String> top=rows.getKeys(false).stream().sorted(Comparator.comparingInt((String u)->rows.getInt(u)).reversed().thenComparing(u->u)).limit(14).toList();
+            for(int i=0;i<top.size();i++){
+                String u=top.get(i);int slot=10+(i/7)*9+(i%7);
+                v.inv.setItem(slot,uiItem("§e#"+(i+1)+" §f"+data.getString("players."+u+".name","Cazador"),"astral:ui_r/ranking","§7Contratos completados: §a"+rows.getInt(u)));
+            }
+        }
+        v.inv.setItem(45,uiItem("§e§lVolver","astral:ui_r/volver","§7Volver al Gremio"));
+        v.inv.setItem(53,uiItem("§c§lCerrar","astral:ui_r/cerrar"));
+        p.openInventory(v.inv);
+    }
     int pieces(Player p,String k){return ((AstralSets)Bukkit.getPluginManager().getPlugin("AstralSets")).huntPieces(p,k);}
     boolean ready(Player p,String k,long ms){String id=path(p)+"cooldowns."+k;long now=System.currentTimeMillis();if(data.getLong(id)>now)return false;data.set(id,now+ms);dirty=true;return true;}
     void heal(Player p,double amount){if(!p.isDead()){var e=new EntityRegainHealthEvent(p,p.getAttribute(Attribute.MAX_HEALTH).getValue()*amount,EntityRegainHealthEvent.RegainReason.CUSTOM);Bukkit.getPluginManager().callEvent(e);if(!e.isCancelled())p.setHealth(Math.min(p.getAttribute(Attribute.MAX_HEALTH).getValue(),p.getHealth()+e.getAmount()));}}
@@ -287,7 +361,36 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void phoenix(EntityDamageEvent e){if(e.getEntity() instanceof Player p&&eligible(p)&&pieces(p,"brasas")==4&&e.getFinalDamage()>=p.getHealth()&&e.getCause()!=EntityDamageEvent.DamageCause.VOID&&ready(p,"fenix",300000)){e.setCancelled(true);p.setHealth(p.getAttribute(Attribute.MAX_HEALTH).getValue()*.3);p.sendMessage("§6¡Fénix te devuelve a la pelea! (5 min de recarga)");}}
     @EventHandler public void npc(PlayerInteractEntityEvent e){if(e.getHand()==EquipmentSlot.HAND&&e.getRightClicked().getUniqueId().toString().equals(getConfig().getString("npc"))){e.setCancelled(true);if(enabled(e.getPlayer()))open(e.getPlayer(),1);}}
-    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)||e.getClickedInventory()!=v.inv||!e.getClick().isLeftClick())return;int s=e.getRawSlot();if(s==45)open(p,Math.max(1,v.level-1));else if(s==53)open(p,Math.min(5,v.level+1));else if(s==49)claim(p);else if(s==51)rank(p);else for(int i=0;i<4;i++)if(s==28+i*2){p.closeInventory();accept(p,IDS[i],v.level);}}
+    @EventHandler public void click(InventoryClickEvent e){
+        if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;
+        e.setCancelled(true);
+        if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)||e.getClickedInventory()!=v.inv||!e.getClick().isLeftClick())return;
+        int s=e.getRawSlot();
+        if(s==53){p.closeInventory();return;}
+        if("gremio".equals(v.mode)){
+            if(s==45){p.closeInventory();p.performCommand("menu");return;}
+            if(s==38)open(p,Math.max(1,v.level-1));
+            else if(s==42)open(p,Math.min(5,v.level+1));
+            else if(s==48){claim(p);open(p,v.level);}
+            else if(s==49||(s==4&&hunts.containsKey(p.getUniqueId())))openContract(p);
+            else if(s==50)openRank(p);
+            else for(int i=0;i<4;i++){
+                if(s==28+i*2){accept(p,IDS[i],v.level);if(hunts.containsKey(p.getUniqueId()))openContract(p);else p.closeInventory();return;}
+                if(s==10+i*2||s==37+i*2){openCraft(p,IDS[i]);return;}
+            }
+        }else if("contrato".equals(v.mode)){
+            if(s==45){open(p,1);return;}
+            if(s==29){Hunt h=hunts.get(p.getUniqueId());if(h!=null&&h.boss==null&&h.kills>=goal(h)&&eligible(p)&&survival(p,h.kind)){p.closeInventory();summon(p,h);}else p.sendMessage("§eTodavía no podés invocar al jefe (completá las bajas en su mundo).");}
+            else if(s==31){claim(p);openContract(p);}
+            else if(s==33){cancel(p);open(p,1);}
+        }else if("fabricar".equals(v.mode)){
+            if(s==45){open(p,1);return;}
+            int[] slots={20,21,23,24};
+            for(int i=0;i<4;i++)if(s==slots[i]){craft(p,v.kind,PIECES[i]);openCraft(p,v.kind);return;}
+        }else{
+            if(s==45)open(p,1);
+        }
+    }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     void visibility(Player p){
         String npcId=getConfig().getString("npc");if(npcId!=null)try{Entity npc=Bukkit.getEntity(UUID.fromString(npcId));if(npc!=null){if(enabled(p))p.showEntity(this,npc);else p.hideEntity(this,npc);}}catch(IllegalArgumentException ex){getLogger().warning("UUID de Maestra inválido");}

@@ -2,6 +2,14 @@ menu_title: '&f�
 size: 54
 open_command: guiaastral
 register_command: true
+open_requirement:
+  requirements:
+    no_dueno:
+      type: '!string equals'
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral_exp'
 items:
   'b0_0':
     material: PAPER

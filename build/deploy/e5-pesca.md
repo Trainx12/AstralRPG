@@ -4,13 +4,13 @@ Preparado local; no instalado ni anunciado. Paper 26.1.2 / Java 25.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `6c2177318922e7dd1f75894f76784d678e25296d183f16869cdfeaec3c85c696` |
-| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `b8e1685d343601ce6b24dd6fe08c4985e06c7bb3fcf368e1ff109b169395d6b5` |
-| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `85fcbd5235ec8b9a713473e4b210e091bb54d64155a13ab28fbcb380663c398f` |
+| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `e3d60cb7afbb5f587dd438fbe8fa4e45e2443844ba36b3be1a0b0a6530752818` |
+| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
+| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `b71a16645d2732b21812978e41642b6882a8f6ebcc07911f2d138a24d4fdd9ed` |
 | `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `adf6dd88827ca0b4325c34b48cb49053f7913c460ec206684098035094a58f08` |
 | `build/pesca/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `35ec7eba06df689dced0c05c4df12f8102e4e84bacac5174eaefc2cd89a525ef` |
 | `build/pesca/model-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `c1bc5cc71c899dfca4bfa5c59bac65c69c545059032fe224b9a0a525b1dbe2b8` |
-| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `1eee8ac3509122a9193ff69f9b1e394f733afb6f497b0f38ede6f72efd499cf0` |
+| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `9291f14aedb9fbcfa9b66de8575cd6726ea32aa1042e91dd43f0a7b615a2f56a` |
 | `build/pesca/pesca-skills.yml` | `plugins/MythicMobs/Skills/pesca-skills.yml` | `68a33dd893a74366fb80591e9e8fcfed568c3b1fdf8e062edb8ef1b43da05899` |
 | `build/pesca/pesca.yml` | `plugins/MythicMobs/Mobs/pesca.yml` | `dad24073ce1a9105809c568ef6cea9d90805a75de2bbf527843cbfb47d59d2c6` |
 | `build/pesca/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `2ef26df8bc592898dcb6a490c199489a669b2c644e978c3fdabe132b64e703aa` |

@@ -41,7 +41,7 @@ public final class AstralRaros extends JavaPlugin implements Listener {
                 awardStack(p,x.items.apply(d.item),d.denominator,at,false);won=true;
             }return won;
     }
-    static final class View implements InventoryHolder{public Inventory getInventory(){return null;}}
+    static final class View implements InventoryHolder{final int filter,page;View(int f,int pg){filter=f;page=pg;}public Inventory getInventory(){return null;}}
     NamespacedKey key(String s){return new NamespacedKey(this,s);}
     public void onEnable(){
         saveDefaultConfig();publico=getConfig().getBoolean("publico",false);accessories=(AstralAccesorios)Bukkit.getPluginManager().getPlugin("AstralAccesorios");
@@ -85,13 +85,50 @@ public final class AstralRaros extends JavaPlugin implements Listener {
         }return e.getType().name();
     }
     @EventHandler(priority=EventPriority.MONITOR) public void death(EntityDeathEvent e){Player p=e.getEntity().getKiller();if(p!=null)roll(p,mobId(e.getEntity()),e.getEntity().getLocation());}
-    void open(Player p){
-        Inventory inv=Bukkit.createInventory(new View(),54,accessories.title("bolsa_6","Guía · Drops raros"));int n=0;
-        for(var row:tables.entrySet())for(Drop d:row.getValue()){
-            ItemStack i=accessories.item(d.item);var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore());lore.add(Component.text("Origen: "+row.getKey()));lore.add(Component.text("Base: 1/"+d.denominator+" · Con tu suerte: "+String.format(Locale.ROOT,"%.4f%%",chance(p,d.denominator)*100)));m.lore(lore);i.setItemMeta(m);inv.setItem(n++,i);
-        }p.openInventory(inv);
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    ItemStack uiBtn(String model,String name,String... lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();var ser=net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection();m.displayName(ser.deserialize(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.lore(Arrays.stream(lore).map(s->ser.deserialize(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;}
+    void open(Player p){open(p,0,0);}
+    void open(Player p,int filter,int page){
+        List<ItemStack> entries=new ArrayList<>();
+        if(filter==0||filter==1){
+            for(var row:tables.entrySet())for(Drop d:row.getValue()){
+                ItemStack i=accessories.item(d.item);var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore()==null?List.of():m.lore());
+                lore.add(Component.text("§7Origen: §f"+row.getKey()));lore.add(Component.text("§eProbabilidad: 1/"+d.denominator+" §7(con suerte: §a"+String.format(Locale.ROOT,"%.4f%%",chance(p,d.denominator)*100)+"§7)"));
+                m.lore(lore);i.setItemMeta(m);entries.add(i);
+            }
+        }
+        if(filter==0||filter==2){
+            for(var ext:external.values())if(ext.access.test(p)){
+                for(var row:ext.tables.entrySet())for(Drop d:row.getValue()){
+                    ItemStack i=ext.items.apply(d.item);if(i==null)continue;var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore()==null?List.of():m.lore());
+                    lore.add(Component.text("§7Origen: §d"+row.getKey()));lore.add(Component.text("§eProbabilidad: 1/"+d.denominator+" §7(con suerte: §a"+String.format(Locale.ROOT,"%.4f%%",chance(p,d.denominator)*100)+"§7)"));
+                    m.lore(lore);i.setItemMeta(m);entries.add(i);
+                }
+            }
+        }
+        int totalPages=Math.max(1,(entries.size()+20)/21);page=Math.max(0,Math.min(page,totalPages-1));
+        Inventory inv=Bukkit.createInventory(new View(filter,page),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_drops_raros")));
+        for(int i=0;i<21&&page*21+i<entries.size();i++){
+            inv.setItem(10+(i/7)*9+(i%7),entries.get(page*21+i));
+        }
+        String[] fNames={"Todos","Sólo Accesorios","Sólo Armaduras"};
+        inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver a Accesorios"));
+        inv.setItem(47,uiBtn("astral:ui_r/filtros","§b§lFiltros: "+fNames[filter],"§7Clic para cambiar filtro."));
+        inv.setItem(49,uiBtn("astral:ui_r/catalogo","§f§l"+(page+1)+"/"+totalPages,"§7Drops raros del servidor."));
+        if(page+1<totalPages)inv.setItem(51,uiBtn("astral:ui_r/siguiente","§b§lSiguiente","§7Página "+(page+2)+"/"+totalPages));
+        else if(page>0)inv.setItem(51,uiBtn("astral:ui_r/anterior","§b§lPrimera página","§7Volver a página 1"));
+        inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
+        p.openInventory(inv);
     }
-    @EventHandler public void click(InventoryClickEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
+    @EventHandler public void click(InventoryClickEvent e){
+        if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);
+        if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;
+        int raw=e.getRawSlot();
+        if(raw==53)p.closeInventory();
+        else if(raw==45){p.closeInventory();p.performCommand("accesorios");}
+        else if(raw==47)open(p,(v.filter+1)%3,0);
+        else if(raw==51)open(p,v.filter,v.page+1);
+    }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     public boolean onCommand(CommandSender sender,Command cmd,String label,String[] a){
         if(a.length==1&&a[0].equals("armaduras")&&sender instanceof Player p){

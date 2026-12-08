@@ -531,7 +531,9 @@ def assets(source=None):
     tiles(receta_panel(), BG_CHARS['receta'], 'receta', files, providers)
     tiles(receta_panel('METODO'), BG_CHARS['receta_stellarity'], 'receta_stellarity', files, providers)
     import guia_nuevo
-    guia_nuevo.assets(files, providers)    # indice nuevo (28/11)
+    guia_nuevo.assets(files, providers)    # indice publico (sin "Novedades")
+    import guia_expansion
+    guia_expansion.assets(files, providers, data)  # indice expandido 4 pags (0xE380..0xE3FF)
     providers.append({'type': 'space', 'advances': advances})
     for name in sorted(set(data['ilustraciones'].values())):
         path = GEMINI / (name + '.png')
@@ -1058,20 +1060,9 @@ def menus(data=None):
     out.update(N.novedades(data))
     out.update(N.materiales_altos())
     N.agregar_botones(out)
-    from colecciones import guide_access
-    for name in ('guia_astral', 'guia_astral_n'):
-        if name in out:
-            from cocina import menu_access as cocina_access
-            from accesorios import menu_access as accesorios_access
-            from mazmods import menu_access as mazmods_access
-            from clanes import menu_access as clanes_access
-            out[name] = clanes_access(mazmods_access(accesorios_access(cocina_access(guide_access(out[name]), guide=True))))
-    from lore_exploracion import menu_access as lore_access
-    for name in ('guia_astral', 'guia_astral_n'):
-        if name in out:
-            from cazas import menu_access as cazas_access
-            from pesca import menu_access as pesca_access
-            out[name] = pesca_access(cazas_access(lore_access(out[name])))
+    import guia_expansion as X       # 08/12: 11 sistemas repartidos en el indice expandido (oculto hasta X.PUBLICA)
+    out.update(X.menus(data))
+    X.redirigir_dueno(out)
     return out
 
 

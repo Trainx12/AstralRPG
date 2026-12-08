@@ -542,6 +542,11 @@ _as_files, _as_providers = arte_sistemas_assets()
 files.update(_as_files)
 _default = json.loads(files["assets/minecraft/font/default.json"])
 _default["providers"].extend(_as_providers)
+# Rediseño HD 2x de menús de la Expansión + Guía Astral + íconos 72x72 (rediseno_menus.py, 0xF500..0xF5FF + fuentes dedicadas r_*)
+from rediseno_menus import assets as rediseno_assets
+_rm_files, _rm_providers = rediseno_assets()
+files.update(_rm_files)
+_default["providers"].extend(_rm_providers)
 files["assets/minecraft/font/default.json"] = json.dumps(_default).encode()
 relocate_model_textures(files)
 from cascos_planos import normalize as normalize_helmets

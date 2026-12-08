@@ -189,30 +189,91 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         used.forEach((s,n)->p.getInventory().getItem(s).subtract(n));give(p,externalItem(id));p.sendMessage("§a¡Fabricaste "+recipeDisplayName(id)+"!");return true;
     }
     ItemStack externalItem(String id){if(!id.equals("arpon_abisal")&&!id.equals("cana_batalla"))return item(id);var e7=Bukkit.getPluginManager().getPlugin("AstralAccesorios");try{return (ItemStack)e7.getClass().getMethod("item",String.class).invoke(e7,id);}catch(ReflectiveOperationException ex){throw new IllegalStateException("Falta arma E7 "+id,ex);}}
-    void open(Player p,String tab){if(!enabled(p))return;View v=new View();String title=getConfig().getString("title").replace("&f","");v.inventory=Bukkit.createInventory(v,54,Component.text(title).font(Key.key("astral:e5")));int n=9;
-        Collection<String> ids=tab.equals("peces")?getConfig().getConfigurationSection("fish").getKeys(false):tab.equals("criaturas")?getConfig().getConfigurationSection("creatures").getKeys(false):getConfig().getConfigurationSection("recipes").getKeys(false);
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    ItemStack uiBtn(String model,String name,String... lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text(name).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));m.setItemModel(NamespacedKey.fromString(model));m.lore(Arrays.stream(lore).map(s->text(s).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false)).toList());i.setItemMeta(m);return i;}
+    List<String> recipesByCat(String cat){
+        List<String> out=new ArrayList<>();
+        for(String id:getConfig().getConfigurationSection("recipes").getKeys(false)){
+            boolean isCana=rod(id)||id.contains("cana");
+            boolean isCarnada=id.contains("carnada");
+            boolean isArpon=id.contains("arpon");
+            if(cat.equals("cana")&&isCana&&!isArpon)out.add(id);
+            else if(cat.equals("carnada")&&isCarnada)out.add(id);
+            else if(cat.equals("arpon")&&(!isCana&&!isCarnada||isArpon))out.add(id);
+        }
+        return out;
+    }
+    void openCraft(Player p,String cat,String sel){
+        if(!enabled(p))return;
+        View v=new View();
+        v.inventory=Bukkit.createInventory(v,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_fabricar_pesca")));
+        v.inventory.setItem(2,uiBtn("astral:ui_r/canas",(cat.equals("cana")?"§b§l✦ Cañas":"§7Cañas"),"§7Fabricar cañas por tier y caña de lava."));v.actions.put(2,"cat:cana");
+        v.inventory.setItem(4,uiBtn("astral:ui_r/carnadas",(cat.equals("carnada")?"§b§l✦ Carnadas":"§7Carnadas"),"§7Fabricar carnadas rápidas, criaturas y trofeos."));v.actions.put(4,"cat:carnada");
+        v.inventory.setItem(6,uiBtn("astral:ui_r/arpon",(cat.equals("arpon")?"§b§l✦ Arpón y Armas":"§7Arpón y Armas"),"§7Fabricar Arpón Abisal y armas marinas."));v.actions.put(6,"cat:arpon");
+        List<String> list=recipesByCat(cat);
+        if(sel==null||!list.contains(sel))sel=list.isEmpty()?null:list.get(0);
+        for(int i=0;i<list.size()&&i<7;i++){
+            String rid=list.get(i);ItemStack icon=externalItem(rid);var m=icon.getItemMeta();
+            List<Component> lore=new ArrayList<>(m.lore()==null?List.of():m.lore());
+            lore.add(text(rid.equals(sel)?"§a✦ Seleccionada · mirá los materiales abajo":"§e» Clic para ver receta"));
+            m.lore(lore);icon.setItemMeta(m);v.inventory.setItem(10+i,icon);v.actions.put(10+i,"sel:"+cat+":"+rid);
+        }
+        if(sel!=null&&getConfig().isConfigurationSection("recipes."+sel)){
+            int idx=0;boolean ok=canRod(p,sel);
+            for(String mat:getConfig().getConfigurationSection("recipes."+sel).getKeys(false)){
+                int need=getConfig().getInt("recipes."+sel+"."+mat),have=countIngredient(p,mat);
+                if(have<need)ok=false;
+                ItemStack ing;
+                if(mat.startsWith("e5_"))ing=item(mat.substring(3));
+                else{Material mm=Material.matchMaterial(mat);ing=new ItemStack(mm==null?Material.PAPER:mm);}
+                ing.setAmount(Math.max(1,Math.min(64,need)));
+                var im=ing.getItemMeta();im.displayName(text((have>=need?"§a✓ ":"§c✗ ")+matName(mat)+" §7("+have+"/"+need+")").decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false));
+                ing.setItemMeta(im);if(idx<4)v.inventory.setItem(19+idx++,ing);
+            }
+            ItemStack res=externalItem(sel);var rm=res.getItemMeta();List<Component> rl=new ArrayList<>(rm.lore()==null?List.of():rm.lore());
+            if(rod(sel)){int req=getConfig().getInt("rods."+sel+".tier",1);rl.add(text(tier(p)>=req?"§aRequiere Tier "+req+" ✓":"§cRequiere Tier "+req+" (sos Tier "+tier(p)+")"));}
+            rm.lore(rl);res.setItemMeta(rm);v.inventory.setItem(24,res);
+            v.inventory.setItem(40,uiBtn(ok?"astral:ui_r/fabricar":"astral:ui_r/candado",ok?"§a§lFabricar "+recipeDisplayName(sel):"§c§lFaltan requisitos",ok?"§e» Clic para fabricar ahora":"§7Revisá materiales o tier arriba."));
+            v.actions.put(40,"craft:"+cat+":"+sel);
+        }
+        v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al menú de Pesca"));v.actions.put(45,"inicio");
+        v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
+        p.openInventory(v.inventory);
+    }
+    void open(Player p,String tab){
+        if(!enabled(p))return;
+        if(tab.equals("equipo")){openCraft(p,"cana",null);return;}
+        View v=new View();
+        v.inventory=Bukkit.createInventory(v,54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_pesca")));
+        ItemStack day=item(dayFish());var dm=day.getItemMeta();dm.lore(List.of(text("§6Pez del día"),text("§7Pescalo hoy para ganar 3 carnadas de trofeo.")));day.setItemMeta(dm);v.inventory.setItem(4,day);
+        if(tab.equals("inicio")){
+            // Ref 05-pesca: Fila 1 Cañas(10), Carnadas(12), Arpón(14), Fabricar(16) · Fila 3 Peces(29), Criaturas(31), Trofeos(33)
+            v.inventory.setItem(10,uiBtn("astral:ui_r/canas","§b§lCañas","§7Cañas Astrales por tier y caña de lava.","§e» Clic para fabricar"));v.actions.put(10,"cat:cana");
+            v.inventory.setItem(12,uiBtn("astral:ui_r/carnadas","§e§lCarnadas","§7Carnada rápida, de criaturas y de trofeos.","§e» Clic para fabricar"));v.actions.put(12,"cat:carnada");
+            v.inventory.setItem(14,uiBtn("astral:ui_r/arpon","§3§lArpón y Armas","§7Arpón Abisal y Caña de Batalla.","§e» Clic para fabricar"));v.actions.put(14,"cat:arpon");
+            v.inventory.setItem(16,uiBtn("astral:ui_r/fabricar","§a§lFabricar","§7Mesa de fabricación de Pesca.","§e» Clic para abrir"));v.actions.put(16,"equipo");
+            v.inventory.setItem(29,uiBtn("astral:ui_r/peces","§b§lPeces","§7Los 12 peces del Océano y ríos.","§e» Clic para ver"));v.actions.put(29,"peces");
+            v.inventory.setItem(31,uiBtn("astral:ui_r/criaturas","§d§lCriaturas Marinas","§711 criaturas marinas (incluido el Leviatán).","§e» Clic para ver"));v.actions.put(31,"criaturas");
+            v.inventory.setItem(33,uiBtn("astral:ui_r/trofeos","§6§lTrofeos","§7Tus récords Bronce, Plata, Oro y Diamante.","§e» Clic para ver"));v.actions.put(33,"peces");
+            v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al Menú Astral"));v.actions.put(45,"salir");
+            v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
+            p.openInventory(v.inventory);return;
+        }
+        int n=9;
+        Collection<String> ids=tab.equals("peces")?getConfig().getConfigurationSection("fish").getKeys(false):getConfig().getConfigurationSection("creatures").getKeys(false);
         for(String id:ids){if(n>35)break;ItemStack icon=tab.equals("criaturas")?item(getConfig().getString("creatures."+id+".drop")):externalItem(id);var m=icon.getItemMeta();List<Component> lore=new ArrayList<>();
             if(tab.equals("peces"))for(int q=0;q<4;q++)lore.add(text("§7"+QUALITY[q]+": "+p.getPersistentDataContainer().getOrDefault(key("trofeo_"+id+"_"+q),PersistentDataType.INTEGER,0)));
-            else if(tab.equals("criaturas")){m.displayName(text("§b"+getConfig().getString("creatures."+id+".name")));lore.add(text("§7Rareza: "+getConfig().getString("creatures."+id+".rarity")));lore.add(text("§7Drop: "+matName("e5_"+getConfig().getString("creatures."+id+".drop"))));}
-            else{
-                if(m.lore()!=null)lore.addAll(m.lore());
-                lore.add(text("§6Materiales necesarios:"));
-                for(String mat:getConfig().getConfigurationSection("recipes."+id).getKeys(false)){
-                    int need=getConfig().getInt("recipes."+id+"."+mat),have=countIngredient(p,mat);
-                    lore.add(text((have>=need?"§a✓ ":"§c✗ ")+have+"/"+need+" × "+matName(mat)));
-                }
-                if(rod(id)){int req=getConfig().getInt("rods."+id+".tier",1);lore.add(text(tier(p)>=req?"§aRequiere Tier "+req+" ✓":"§cRequiere Tier "+req+" (sos Tier "+tier(p)+")"));}
-                lore.add(text("§eClic para fabricar"));
-                v.actions.put(n,"craft:"+id);
-            }
+            else{m.displayName(text("§b"+getConfig().getString("creatures."+id+".name")));lore.add(text("§7Rareza: "+getConfig().getString("creatures."+id+".rarity")));lore.add(text("§7Drop: "+matName("e5_"+getConfig().getString("creatures."+id+".drop"))));}
             m.lore(lore);icon.setItemMeta(m);v.inventory.setItem(n++,icon);
         }
-        ItemStack day=item(dayFish());var dm=day.getItemMeta();dm.lore(List.of(text("§6Pez del día"),text("§7Pescalo hoy para ganar 3 carnadas de trofeo.")));day.setItemMeta(dm);v.inventory.setItem(4,day);
-        Map<Integer,String[]> tabs=Map.of(37,new String[]{"peces","§bPeces Trofeo","§7Ver tus 12 peces trofeo y calidades"},39,new String[]{"criaturas","§dCriaturas Marinas","§7Ver criaturas marinas y sus drops"},41,new String[]{"equipo","§eEquipo y Fabricación","§7Fabricá cañas, carnadas y armas con un clic"});
-        for(var e:tabs.entrySet()){ItemStack icon=new ItemStack(Material.BOOK);var m=icon.getItemMeta();m.displayName(text(e.getValue()[1]));m.lore(List.of(text(e.getValue()[2])));icon.setItemMeta(m);v.inventory.setItem(e.getKey(),icon);v.actions.put(e.getKey(),e.getValue()[0]);}
-        ItemStack back=new ItemStack(Material.ARROW);var bm=back.getItemMeta();bm.displayName(text("§eVolver al menú"));back.setItemMeta(bm);v.inventory.setItem(49,back);v.actions.put(49,"salir");p.openInventory(v.inventory);
+        v.inventory.setItem(37,uiBtn("astral:ui_r/peces","§b§lPeces y Trofeos","§7Ver tus 12 peces trofeo y calidades"));v.actions.put(37,"peces");
+        v.inventory.setItem(39,uiBtn("astral:ui_r/criaturas","§d§lCriaturas Marinas","§7Ver criaturas marinas y sus drops"));v.actions.put(39,"criaturas");
+        v.inventory.setItem(41,uiBtn("astral:ui_r/fabricar","§e§lFabricar Equipo","§7Fabricá cañas, carnadas y armas con un clic"));v.actions.put(41,"equipo");
+        v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al menú de Pesca"));v.actions.put(45,"inicio");
+        v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
+        p.openInventory(v.inventory);
     }
-    @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;String a=v.actions.get(e.getRawSlot());if(a==null)return;if(a.startsWith("craft:")){craft(p,a.substring(6));open(p,"equipo");}else if(a.equals("salir")){p.closeInventory();p.performCommand("menu");}else open(p,a);}
+    @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;String a=v.actions.get(e.getRawSlot());if(a==null)return;if(a.equals("cerrar")){p.closeInventory();return;}if(a.startsWith("craft:")){String[] parts=a.split(":");if(parts.length==3){craft(p,parts[2]);openCraft(p,parts[1],parts[2]);}else{craft(p,a.substring(6));openCraft(p,"cana",null);}}else if(a.startsWith("cat:")){openCraft(p,a.substring(4),null);}else if(a.startsWith("sel:")){String[] parts=a.split(":");if(parts.length==3)openCraft(p,parts[1],parts[2]);}else if(a.equals("salir")){p.closeInventory();p.performCommand("menu");}else open(p,a);}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     public boolean onCommand(CommandSender s,Command c,String label,String[] a){if(a.length>0&&a[0].equalsIgnoreCase("publico")){if(!s.hasPermission("astral.pesca.admin"))return true;if(a.length!=2||!Set.of("si","no").contains(a[1])){s.sendMessage("/pesca publico si|no");return true;}publico=a[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(this::permission);for(UUID owner:new HashSet<>(creatures.values())){Player player=Bukkit.getPlayer(owner);if(player==null||!enabled(player))retire(owner);}for(UUID id:new ArrayList<>(casts.keySet())){Player p=Bukkit.getPlayer(id);if(p==null||!enabled(p))clear(id);}s.sendMessage("Pesca pública: "+publico);return true;}
         if(s instanceof Player p&&enabled(p)){
@@ -220,7 +281,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
                 if(a.length==2&&getConfig().isConfigurationSection("recipes."+a[1]))craft(p,a[1]);
                 else open(p,"equipo");
             }else if(a.length==1&&(a[0].equalsIgnoreCase("equipo")||a[0].equalsIgnoreCase("criaturas")||a[0].equalsIgnoreCase("peces")))open(p,a[0].toLowerCase(Locale.ROOT));
-            else open(p,"peces");
+            else open(p,"inicio");
         }else s.sendMessage("Pesca todavía está en prueba privada.");return true;}
     @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());}
     @EventHandler public void world(PlayerChangedWorldEvent e){clear(e.getPlayer().getUniqueId());retire(e.getPlayer().getUniqueId());permission(e.getPlayer());}

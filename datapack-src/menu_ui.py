@@ -10,8 +10,9 @@ ROOT = Path(__file__).resolve().parent
 FRAME = ('menu2', (214, 640, 1582, 2147))
 FILL, EDGE, ACCENT = '#1c1526', '#c9a14f', '#b48cf0'
 TITLE_Y = 35
-START, END = '', ''
+START, END, ADV112 = '\uea00', '\uea01', '\uea02'
 GLYPHS = tuple(chr(0xea10 + i) for i in range(4))
+HD_BASE = 0xea20  # 6 tiles HD 2x (0xEA20..0xEA25) + rewinds (0xEA28..0xEA2D), 100% libres en FINAL
 # Mismo orden que menus.principal_menu: casillas 10-16 y 19-25.
 KEYS = ('bazar', 'minas', 'mazmorras', 'expediciones', 'portales', 'parkour', 'arenas',
         'misiones', 'mascotas', 'cosmeticos', 'skills', 'guia', 'comandos', 'spawn',
@@ -35,7 +36,34 @@ EXTRA_KEYS += tuple(f'dropper_{kind}_{n}' for kind,count in (('facil',6),('h4rs'
 NEW_KEYS = ('fragmentos','duelos','cosmeticos','party',*EXTRA_KEYS)
 
 
+def _menu_hd_panel():
+    p = ROOT / 'pack-source' / 'rediseno_menus' / 'paneles' / 'menu_astral.png'
+    if p.exists():
+        return Image.open(p).convert('RGBA')
+    return None
+
+
+def _menu_hd_tiles(im):
+    """Divide menu_astral HD 2x (448x560) en 6 tiles <= 224x224 en 0xEA20..0xEA2D."""
+    k = 2
+    alto = im.height // k
+    out, t = [], 0
+    for y0, y1 in ((0, 56), (56, 168), (168, alto)):
+        for x0 in (0, 112):
+            pieza = im.crop((x0 * k, y0 * k, (x0 + 112) * k, y1 * k))
+            caja = pieza.getbbox()
+            if caja:
+                avance = -(-caja[2] // k) + 1
+                out.append((chr(HD_BASE + t), chr(HD_BASE + 8 + t), pieza, y1 - y0, 53 - y0, x0, avance))
+            t += 1
+    return out
+
+
 def title():
+    hd = _menu_hd_panel()
+    if hd is not None:
+        s = ''.join((ADV112 if x0 else '') + g + v for g, v, _, _, _, x0, _ in _menu_hd_tiles(hd))
+        return '&f' + START + s + END
     return '&f' + START + ''.join(GLYPHS) + END
 
 
@@ -320,7 +348,14 @@ def assets():
     from tanda_xp import assets as provisional_assets
     from botones_provisorios import KEYS as provisional_buttons
     files.update({k:v for k,v in provisional_assets(provisional_buttons).items() if '/boton_' in k})
-    advances = {START: -32, END: 32}
+    advances = {START: -32, END: 32, ADV112: 112}
+    hd = _menu_hd_panel()
+    if hd is not None:
+        for n, (g, v, pieza, alto, ascent, x0, avance) in enumerate(_menu_hd_tiles(hd)):
+            resource = f'font/menu/principal_hd_{n}.png'
+            files['assets/astral/textures/' + resource] = png(pieza)
+            providers.append({'type': 'bitmap', 'file': 'astral:' + resource, 'height': alto, 'ascent': ascent, 'chars': [g]})
+            advances[v] = -(avance + x0)
     a, b, c, d = GLYPHS
     im = panel()
     for n, (part, ascent, char, rewind) in enumerate(((im.crop((0, 0, 224, SPLIT)), 53, a, b), (im.crop((0, SPLIT, 224, 280)), -3, c, d))):

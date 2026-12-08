@@ -156,11 +156,16 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
         if(bal<price)return "§cTe faltan §f"+fmt((long)Math.ceil(price-bal))+"$ §cpara reiniciar el árbol (cuesta "+fmt((long)price)+"$, tenés "+fmt((long)bal)+"$).";
         return "§cNo se pudo reiniciar el árbol.";
     }
+    private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
+    private static final int[] TREE_SLOTS={9,10,11,12,13,14,15,16,17, 19,20,21,22,23,24,25, 29,33};
+    private int uiSlot(Node n,int passiveIdx){return n.branch.equals("Activas")?n.slot:TREE_SLOTS[Math.min(passiveIdx,TREE_SLOTS.length-1)];}
     public void open(Player p){
         if(!enabled(p)){p.sendMessage("§eEl Árbol Minero todavía está en prueba privada, o las colecciones están cargando.");return;}refresh(p);
         State s=states.get(p.getUniqueId());int lv=level(p),pts=points(p);
-        Inventory inv=Bukkit.createInventory(new View(),54,Component.text("\ue900\ue901\ue902\ue903\ue905").font(Key.key("astral:e3")));
+        Inventory inv=Bukkit.createInventory(new View(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_arbol_minero")));
+        int pi=0;
         for(Node n:nodes){
+            int slot=uiSlot(n,n.branch.equals("Activas")?0:pi++);
             int r=rank(p,n.id);long cost=100L*(r+1)*(r+1);
             ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();m.setItemModel(new NamespacedKey("astral","e3/"+n.id));
             m.displayName(text("§6"+n.name+" §e"+r+"/"+n.max));
@@ -183,7 +188,7 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
                 lore.add(text("§bCosto: "+fmt(cost)+" polvo + 1 punto §7(tenés "+fmt(s.powder)+" polvo, "+pts+" pts)"));
                 lore.add(text(n.branch.equals("Activas")?"§aIzq: aprender · Der: elegir (sólo 1 activa)":"§aClic para mejorar"));
             }
-            m.lore(lore);item.setItemMeta(m);inv.setItem(n.slot,item);
+            m.lore(lore);item.setItemMeta(m);inv.setItem(slot,item);
         }
         List<String> heartLore=new ArrayList<>();
         heartLore.add("§7Es tu nivel del Árbol Minero (+3 puntos por nivel).");
@@ -194,15 +199,18 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
         }else heartLore.add("§a¡Corazón Astral al máximo (Nv 10/10)!");
         heartLore.add("§bPolvo de Minas: §f"+fmt(s.powder)+" §7(ganás al minar bloques)");
         heartLore.add("§ePuntos libres: §f"+pts+" / "+(3*lv));
-        inv.setItem(45,button("Corazón Astral · Nv "+lv+"/10", heartLore));
-        inv.setItem(49,button("Reiniciar árbol", List.of("§7Devuelve "+fmt(s.spent)+" polvo y libera todos tus puntos.","§6Costo: "+fmt(1000L*lv)+"$","§eShift + clic para confirmar.")));
         Node act=s.active.isEmpty()?null:node(s.active);
-        inv.setItem(53,button("Volver al menú", List.of("§7Habilidad activa: §e"+(act==null?"Ninguna elegida":act.name),"§7Usala agachándote + clic derecho con un pico.")));
+        heartLore.add("§7Habilidad activa: §e"+(act==null?"Ninguna elegida":act.name));
+        inv.setItem(31,buttonModel("§d§lCorazón Astral · Nv "+lv+"/10", heartLore, "astral:ui_r/corazon"));
+        inv.setItem(45,buttonModel("§e§lVolver", List.of("§7Volver al Menú Astral"), "astral:ui_r/volver"));
+        inv.setItem(49,buttonModel("§b§lReiniciar árbol", List.of("§7Devuelve "+fmt(s.spent)+" polvo y libera todos tus puntos.","§6Costo: "+fmt(1000L*lv)+"$","§eShift + clic para confirmar."), "astral:ui_r/reiniciar"));
+        inv.setItem(53,buttonModel("§c§lCerrar", List.of(), "astral:ui_r/cerrar"));
         p.openInventory(inv);
     }
-    Component text(String value){return LegacyComponentSerializer.legacySection().deserialize(value);}
-    ItemStack button(String name,List<String> lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text("§e"+name));m.lore(lore.stream().map(this::text).toList());m.setItemModel(new NamespacedKey("astral","e3/info"));i.setItemMeta(m);return i;}
-    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==49&&e.isShiftClick()){p.sendMessage(reset(p)?"§aÁrbol reiniciado. Recuperaste todo tu polvo y puntos.":resetFailReason(p));open(p);return;}if(slot==49){p.sendMessage("§eHacé Shift + clic en Reiniciar árbol para confirmar ("+fmt(1000L*level(p))+"$).");return;}for(Node n:nodes)if(n.slot==slot){if(e.isRightClick()&&n.branch.equals("Activas")&&rank(p,n.id)>0){states.get(p.getUniqueId()).active=n.id;states.get(p.getUniqueId()).until=0;save(p.getUniqueId());p.sendMessage("§aElegiste como habilidad activa: §e"+n.name);}else if(!buy(p,n.id))p.sendMessage(buyFailReason(p,n));else p.sendMessage("§aMejoraste §6"+n.name+" §aa nivel "+rank(p,n.id)+"/"+n.max+".");open(p);break;}}
+    Component text(String value){return LegacyComponentSerializer.legacySection().deserialize(value).decoration(net.kyori.adventure.text.format.TextDecoration.ITALIC,false);}
+    ItemStack buttonModel(String name,List<String> lore,String model){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text(name));m.lore(lore.stream().map(this::text).toList());m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;}
+    ItemStack button(String name,List<String> lore){return buttonModel("§e"+name,lore,"astral:e3/info");}
+    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}int slot=e.getRawSlot();if(slot==53){p.closeInventory();return;}if(slot==45){p.closeInventory();p.performCommand("menu");return;}if(slot==49&&e.isShiftClick()){p.sendMessage(reset(p)?"§aÁrbol reiniciado. Recuperaste todo tu polvo y puntos.":resetFailReason(p));open(p);return;}if(slot==49){p.sendMessage("§eHacé Shift + clic en Reiniciar árbol para confirmar ("+fmt(1000L*level(p))+"$).");return;}int pi=0;for(Node n:nodes){int ns=uiSlot(n,n.branch.equals("Activas")?0:pi++);if(ns==slot){if(e.isRightClick()&&n.branch.equals("Activas")&&rank(p,n.id)>0){states.get(p.getUniqueId()).active=n.id;states.get(p.getUniqueId()).until=0;save(p.getUniqueId());p.sendMessage("§aElegiste como habilidad activa: §e"+n.name);}else if(!buy(p,n.id))p.sendMessage(buyFailReason(p,n));else p.sendMessage("§aMejoraste §6"+n.name+" §aa nivel "+rank(p,n.id)+"/"+n.max+".");open(p);break;}}}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     @EventHandler public void join(PlayerJoinEvent e){load(e.getPlayer());}
     @EventHandler public void quit(PlayerQuitEvent e){UUID id=e.getPlayer().getUniqueId();save(id);states.remove(id);access.remove(id);}
