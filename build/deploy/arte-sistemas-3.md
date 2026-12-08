@@ -119,3 +119,35 @@ Sobre el commit `0b49d46e` (y respetando todos los cambios posteriores de Codex 
 1. **Modelos BetterModel:** subir los 6 `.bbmodel` a `plugins/BetterModel/models/` y correr `bettermodel reload` (para compilar también los assets de cliente en Paper local con `pack.use-obfuscation: false` y sumarlos al pack FINAL privado según `docs/TERCEROS.md`).
 2. **Resource pack FINAL (R2):** combinar estos assets + `BetterModel/build/assets` sobre el FINAL privado verificado contra el `resource-pack-sha1` remoto, subir el FINAL a R2 con `python tools/subir_pack_r2.py <FINAL.zip>`, verificar descarga pública y actualizar `resource-pack-sha1` en `server.properties` **con el servidor apagado**.
 3. **Reinicio:** **sí requiere apagar y reiniciar** para aplicar el nuevo `resource-pack-sha1` del pack FINAL (y cuando Codex conecte E5/E9/E10/E13, instalar sus entregas juntas en el reinicio autorizado/diario; no reiniciar por cuenta propia).
+
+---
+
+## 5. Actualización puntual: Eco del Primer Guardián (`astral_eco_primer_guardian`) fiel a `eco-guardian.png` — 08/12/2026
+
+Rehecho **solo** `astral_eco_primer_guardian` en `datapack-src/arte_sistemas_mobs.py` (`eco_primer_guardian`) siguiendo al detalle la referencia `.local/coordination/ref-items/eco-guardian.png` enviada por el dueño. Ningún otro modelo fue modificado.
+
+- **Antes -> Ahora:** `94 -> 143` cubos (`144` elementos con `astral_hitbox`, textura `128x128`).
+- **Dimensiones (`s=1.0`):** `1.97 x 3.38 x 0.71 b` (~3.0 bloques de cuerpo + arco flotante arriba de la cabeza).
+- **Hitbox (`b_astral_hitbox`):** `1.38 x 3.00 x 1.12 b` (`[-11, 0, -9] -> [11, 48, 9]`, sin cambios) y `mtag_nombre` conservado.
+- **Animaciones (100% conservadas):** `idle`, `walk`, `attack`, `eco_astral`, `death` (el arco flotante sobre la cabeza ahora flota/oscila en `idle`/`walk` y gira sobre el eje Y en `eco_astral` sin cruzarse por el pecho).
+- **Cambios visuales aplicados:**
+  - Paleta muestreada directo de `eco-guardian.png` (`#363647` / `#5e617a` / `#a0a0ad` piedra gris oscura con degradados y biseles, `#b78032` / `#f0b74d` oro, `#09c8dc` / `#7ff6fd` cian brillante, `#103448` azul petróleo).
+  - Espirales cuadradas talladas (meandros geométricos en relieve) en hombreras cuadradas grandes, antebrazos y espinillas.
+  - Casco cuadrado de piedra con banda dorada envolvente, cresta dorada con gema cian arriba y visor negro profundo con 2 ojos cian rectangulares brillantes.
+  - Hombreras cuadradas grandes con borde dorado escalonado y almenas doradas arriba, más luz cian debajo.
+  - Pecho con rombo central en capas (borde cian -> marco dorado -> gema cian brillante) y barras cian verticales con dobles cruces (`╪`) a ambos lados en frente y espalda.
+  - Cinturón dorado con hebilla cian brillante, acentos cian/oro en la parte superior interna de los muslos, y **tabardo/faldón largo azul petróleo** adelante (con barra cian vertical y punta escalonada) y atrás (ancho, con borde y símbolo geométrico).
+  - Brazaletes dorados con anillo cian fino, rodilleras y tobilleras doradas, y **pies espectrales** que se disuelven hacia abajo en luz cian.
+  - **Espada grande dorada con hoja cian brillante** apuntando hacia abajo en la mano derecha (`arm_r`) y **mano izquierda abierta** (`arm_l`) con dedos articulados y palma cian brillante.
+  - **Arco flotante** de 5 cubos (dorados y cian rotados 45°) con segmentos de arco cian sobre la cabeza.
+- **Preview comparativo (frente / 3/4 / espalda al lado de la referencia):** `build/previews/arte-eco-guardian.png`.
+
+### Despliegue pendiente de esta actualización (para Claude; nada subido todavía)
+
+| Archivo local | Destino en servidor / pipeline | SHA-256 |
+|---|---|---|
+| `build/models/astral_eco_primer_guardian.bbmodel` | `plugins/BetterModel/models/astral_eco_primer_guardian.bbmodel` | `5085a7b5cd5b9e36db7cf842211f8b7b0bf5649cf9c02da3f6efb02ef1d3e7d7` |
+
+- **Recarga / compilación:** reemplazar `plugins/BetterModel/models/astral_eco_primer_guardian.bbmodel`, correr `bettermodel reload` (y compilar sus assets de cliente en Paper local para incorporarlos al pack **FINAL privado** junto con el resto de modelos pendientes, subir el FINAL a R2 con `python tools/subir_pack_r2.py <FINAL.zip>` y actualizar `resource-pack-sha1` en `server.properties` con el servidor apagado).
+- **Reinicio:** **sí requiere apagar y reiniciar** al actualizar el `resource-pack-sha1` del pack FINAL (para solo recargar el `.bbmodel` en el servidor antes del pack se usa `bettermodel reload`, pero los clientes necesitan el pack FINAL nuevo + reinicio para ver la geometría y textura actualizadas).
+

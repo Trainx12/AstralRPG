@@ -138,18 +138,18 @@
         "death"
       ],
       "dimensiones_bloques": {
-        "ancho_x": 1.9,
-        "alto_y": 3.16,
-        "largo_z": 0.82
+        "ancho_x": 1.97,
+        "alto_y": 3.38,
+        "largo_z": 0.71
       },
       "hitbox_bloques": {
         "ancho_x": 1.38,
         "alto_y": 3.0,
         "largo_z": 1.12
       },
-      "cubos": 94,
+      "cubos": 143,
       "huesos": 10,
-      "notas": "E10 pelea de memoria del Cronista (guardian espectral piedra + oro/cian); habilidades: eco_astral; usar s=1.0 (~2.9b alto)."
+      "notas": "E10 pelea de memoria del Cronista (fiel a eco-guardian.png: piedra con espirales, oro, cian, tabardo petroleo, espada dorada/cian, pies espectrales y arco de cubos); habilidades: eco_astral; usar s=1.0 (~3.3b con arco)."
     }
   ],
   "criaturas_marinas": [

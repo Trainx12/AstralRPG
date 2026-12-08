@@ -1423,145 +1423,455 @@ def maestra_gremio():
 
 
 # ==============================================================================
-# 6. ECO DEL PRIMER GUARDIAN (E10 Lore — pelea de memoria del Cronista)
+# 6. ECO DEL PRIMER GUARDIAN (E10 Lore — fiel a ref-items/eco-guardian.png)
 # ==============================================================================
+def _draw_square_spiral(f, groove, lip):
+    """Dibuja una espiral cuadrada tallada (meandro) nitida y centrada para caras >= 5x5."""
+    w, h = f.w, f.h
+    if w < 5 or h < 5:
+        return
+    # Patrones pixel-perfect para los tamanos mas comunes (hombros, piernas, brazos)
+    cx, cy = w // 2, h // 2
+    pts = set()
+    # Borde exterior de la espiral dejando 1px de piedra limpia alrededor
+    x0, x1 = 1, w - 2
+    y0, y1 = 1, h - 2
+    # 1) Borde superior completo (izq -> der)
+    for x in range(x0, x1 + 1):
+        pts.add((x, y0))
+    # 2) Borde derecho completo (arriba -> abajo)
+    for y in range(y0, y1 + 1):
+        pts.add((x1, y))
+    # 3) Borde inferior completo (der -> izq)
+    for x in range(x1, x0 - 1, -1):
+        pts.add((x, y1))
+    # 4) Borde izquierdo subiendo hasta y0+2
+    for y in range(y1, y0 + 1, -1):
+        pts.add((x0, y))
+    # 5) Vuelta interior hacia la derecha (hasta x1-2)
+    ix1 = x1 - 2
+    iy0 = y0 + 2
+    if ix1 >= x0:
+        for x in range(x0, ix1 + 1):
+            pts.add((x, iy0))
+    # 6) Si hay alto suficiente, baja por dentro hasta y1-2 y cierra el caracol
+    iy1 = y1 - 2
+    if iy1 > iy0 and ix1 >= x0 + 1:
+        for y in range(iy0, iy1 + 1):
+            pts.add((ix1, y))
+        ix0 = x0 + 2
+        if ix1 >= ix0:
+            for x in range(ix1, ix0 - 1, -1):
+                pts.add((x, iy1))
+    # Sutil bisel de luz justo debajo de cada trazo horizontal (relieve tallado)
+    for (px, py) in pts:
+        if (px, py + 1) not in pts and 1 <= py + 1 <= h - 2:
+            f.set(px, py + 1, lip)
+    for (px, py) in pts:
+        f.set(px, py, groove)
+
+
+def _eco_stone_block(top='#666982', mid='#484a5f', bot='#2b2c3b', hi='#a0a0ad', rim='#1b1c26',
+                     spiral_faces=(), seed='eg'):
+    """Piedra gris-pizarra oscura con bisel claro y espirales cuadradas talladas (estilo eco-guardian.png)."""
+    def fn(f):
+        rng = random.Random(f'egs/{seed}/{f.cube["from"]}/{f.face}')
+        k0 = FK[f.face]
+        for y in range(f.h):
+            t = y / max(1, f.h - 1) if f.face in SIDES else (0.14 if f.face == 'up' else 0.90)
+            row_c = ramp3(top, mid, bot, t)
+            for x in range(f.w):
+                c = row_c
+                if f.w >= 3 and f.h >= 3:
+                    if y == 0 or (f.face == 'up' and x == 0):
+                        c = lerp_rgb(c, hi, 0.50)
+                    elif y == f.h - 1 or x == 0 or x == f.w - 1:
+                        c = lerp_rgb(c, rim, 0.52)
+                    elif x == 1 and y == 1:
+                        c = lerp_rgb(c, hi, 0.25)
+                n = 1.0 + rng.uniform(-0.012, 0.012)
+                f.set(x, y, shade(c, k0 * n))
+
+        # Espiral cuadrada tallada (meandro geometrico) en caras principales
+        if f.face in spiral_faces and f.w >= 5 and f.h >= 5:
+            groove = shade(_rgb('#1a1b28'), k0)
+            lip = shade(_rgb('#8e91ab'), k0)
+            _draw_square_spiral(f, groove, lip)
+    return fn
+
+
+def _eco_spectral_foot():
+    """Pie espectral que se disuelve hacia abajo en luz cian brillante (paleta #09c8dc / #7ff6fd)."""
+    def fn(f):
+        rng = random.Random(f'egft/{f.cube["from"]}/{f.face}')
+        if f.face == 'down':
+            f.fill('#b8fcff')
+            return
+        if f.face == 'up':
+            f.fill('#164b63')
+            return
+        for y in range(f.h):
+            t = y / max(1, f.h - 1)  # 0 arriba (piedra/petroleo) -> 1 abajo (luz cian pura)
+            for x in range(f.w):
+                # Estelas verticales espectrales
+                streak = 0.14 if (x % 2 == 1) else -0.06
+                tt = max(0.0, min(1.0, t + streak * (1.0 - abs(t - 0.5))))
+                if tt < 0.28:
+                    c = lerp_rgb('#173b4f', '#099ab8', tt / 0.28)
+                elif tt < 0.68:
+                    c = lerp_rgb('#099ab8', '#1de2f0', (tt - 0.28) / 0.40)
+                else:
+                    c = lerp_rgb('#1de2f0', '#b5fdff', (tt - 0.68) / 0.32)
+                if f.w >= 4 and (x == 0 or x == f.w - 1) and t < 0.65:
+                    c = lerp_rgb(c, '#0b4a66', 0.35)
+                if y == f.h - 1:
+                    c = lerp_rgb(c, '#e6ffff', 0.55)
+                n = 1.0 + rng.uniform(-0.02, 0.02)
+                f.set(x, y, shade(c, n))
+    return fn
+
+
+def _eco_tabard(is_back=False):
+    """Tabardo/faldon azul petroleo (#103448) con borde tejido y simbolo/meandro cian."""
+    def fn(f):
+        k0 = FK[f.face]
+        for y in range(f.h):
+            t = y / max(1, f.h - 1) if f.face in SIDES else 0.4
+            row_c = ramp3('#194d68', '#103448', '#091f2e', t)
+            for x in range(f.w):
+                c = row_c
+                # Borde tejido azul-petroleo claro en los costados y bajo
+                if f.face in ('north', 'south') and f.w >= 4 and f.h >= 6:
+                    if x == 0 or x == f.w - 1 or y == f.h - 1:
+                        c = '#1f5e7a'
+                    elif x == 1 or x == f.w - 2 or y == f.h - 2:
+                        c = '#0b2638'
+                f.set(x, y, shade(c, k0))
+
+        # Simbolo en cara trasera (meandro geometrico limpio en petroleo claro) o delantera (chevron cian)
+        if is_back and f.face == 'south' and f.w >= 7 and f.h >= 10:
+            sym = shade(_rgb('#2a6c87'), k0)
+            sym_hi = shade(_rgb('#459ab8'), k0)
+            sym_dk = shade(_rgb('#0a2233'), k0)
+            # Marco interior vertical elegante + meandro geometrico simetrico abajo (como espalda de la ref)
+            for y in range(2, f.h - 2):
+                f.set(1, y, sym_dk)
+                f.set(f.w - 2, y, sym_dk)
+            by0 = f.h - 6
+            by1 = f.h - 3
+            for x in range(2, f.w - 2):
+                f.set(x, by0, sym)
+                f.set(x, by1, sym)
+            for y in range(by0, by1 + 1):
+                f.set(2, y, sym)
+                f.set(f.w - 3, y, sym)
+            # Detalle interior simetrico del meandro
+            cx = f.w // 2
+            f.set(cx, by0 + 1, sym_hi)
+            f.set(cx - 1, by0 + 1, sym_dk)
+            f.set(cx + 1, by0 + 1, sym_dk)
+            f.set(cx, by0 + 2, sym_hi)
+        elif not is_back and f.face == 'north' and f.w >= 4 and f.h >= 8:
+            cx = f.w // 2
+            # Borde cian fino en el tercio inferior del tabardo frontal
+            for y in range(f.h - 4, f.h - 1):
+                f.set(1, y, '#1d829e')
+                f.set(f.w - 2, y, '#1d829e')
+            f.set(cx, f.h - 2, '#62f2ff')
+            if f.w % 2 == 0:
+                f.set(cx - 1, f.h - 2, '#62f2ff')
+    return fn
+
+
 def eco_primer_guardian():
-    """Guardian antiguo espectral (piedra tallada + oro viejo + energia espectral cian/dorada)."""
+    """Eco del Primer Guardian (fiel a ref-items/eco-guardian.png, ~3 bloques, anims intactas)."""
     m = PixelModel('astral_eco_primer_guardian', hitbox=((-11, 0, -9), (11, 48, 9)))
-    stone = p_grad('#8b93a6', '#5c6478', '#313745', hi='#bcc5d9', rim='#1e222c', jitter=0.014, seed='eg_st')
-    stone_d = p_grad('#626a7d', '#3e4454', '#212530', hi='#8d96ab', rim='#14171f', jitter=0.014, seed='eg_sd')
-    stone_rune = p_void_block('#687085', '#42495c', '#232733', '#9aa4bd',
-                              rune='double', faces=SIDES,
-                              glow_mid='#4aefff', glow_core='#e8ffff', glow_halo='#127e9e')
-    gold = p_grad('#ffea8a', '#dba42c', '#82570e', hi='#fff9d6', rim='#4d3105', jitter=0.01, seed='eg_gd')
-    cyan = p_glow('#48f4ff', '#e8ffff', '#0e8cb5')
-    gold_glow = p_glow('#ffd44a', '#fffbe0', '#b56a08')
-    spectral = p_grad('#7cf8ff', '#28b8d6', '#0d5478', hi='#d8ffff', rim='#072c45', jitter=0.01, seed='eg_sp')
-    cloak = p_grad('#2d5973', '#19374d', '#0b1c2b', hi='#4f92b3', rim='#06101a', jitter=0.012, seed='eg_ck')
-    visor = p_grad('#181d2b', '#0d101a', '#06080e')
+
+    # Paleta exacta muestreada de eco-guardian.png
+    stone = _eco_stone_block('#686b85', '#4a4d64', '#2c2d3d', hi='#a0a0ad', rim='#1a1b26', seed='eg_st')
+    stone_d = _eco_stone_block('#4f526b', '#363647', '#20212e', hi='#7c7f99', rim='#14151f', seed='eg_sd')
+    stone_sp_all = _eco_stone_block('#6c6f8a', '#4e5169', '#2e2f40', hi='#a8a9b8', rim='#1b1c28',
+                                    spiral_faces=SIDES, seed='eg_spa')
+    stone_sp_fb = _eco_stone_block('#626580', '#45485e', '#282938', hi='#9d9fae', rim='#181924',
+                                   spiral_faces=('north', 'south', 'east', 'west'), seed='eg_spb')
+    gold = p_grad('#f7ce63', '#e0a53c', '#9c6920', hi='#fff1ad', rim='#5e3b0d', jitter=0.009, seed='eg_gd')
+    gold_d = p_grad('#dca038', '#b78032', '#754b14', hi='#f7d16c', rim='#472b09', jitter=0.009, seed='eg_gdd')
+    cyan = p_glow('#09c8dc', '#d8ffff', '#06758f')
+    cyan_hot = p_glow('#5ff2fc', '#f2ffff', '#09a8c4')
+    cyan_arc = p_grad('#9cfcff', '#2be2f2', '#09b8d4', hi='#e8ffff', rim='#099eb8', jitter=0.005, seed='eg_arc')
+    gold_cube = p_glow('#f0b74d', '#fff8cc', '#a86c1c')
+    visor = p_grad('#141722', '#0a0c14', '#05060b', jitter=0.004, seed='eg_vs')
+    foot_spec = _eco_spectral_foot()
+    tab_front = _eco_tabard(is_back=False)
+    tab_back = _eco_tabard(is_back=True)
 
     m.bone('death_root', (0, 0, 0))
-    m.bone('body', (0, 20, 0), 'death_root')
+    m.bone('body', (0, 22, 0), 'death_root')
 
-    # --- Base espectral semi-flotante + grebas de piedra tallada con estelas de energia cian
-    for bn, lx in (('leg_l', 4.0), ('leg_r', -4.0)):
-        m.bone(bn, (lx, 17.5, 0), 'body')
-        # Estela espectral tocando el piso + greba de piedra flotante encima
-        cbox(m, bn, (lx - 1.6, 0.2, -1.8), (lx + 1.6, 6.2, 1.8), spectral)
-        rbox(m, bn, (lx - 2.6, 5.2, -2.8), (lx + 2.6, 17.2, 2.8), stone_d, r=0.6)
-        # Rodillera dorada + sello cian
-        cbox(m, bn, (lx - 2.9, 11.2, -3.4), (lx + 2.9, 14.4, -2.0), gold)
-        cbox(m, bn, (lx - 1.1, 12.0, -3.8), (lx + 1.1, 13.6, -2.9), cyan)
-        cbox(m, bn, (lx - 2.8, 5.6, -3.2), (lx + 2.8, 7.6, 3.0), gold)
+    # ==========================================================================
+    # 1. PIERNAS DE PIEDRA CON ESPIRALES, RODILLERAS DORADAS Y PIES ESPECTRALES
+    # ==========================================================================
+    for bn, lx in (('leg_l', -4.2), ('leg_r', 4.2)):
+        m.bone(bn, (lx, 21.8, 0), 'body')
+        sx_out = 1 if lx > 0 else -1
+        # Pie espectral que se disuelve en luz cian brillante en la base (y=0..5.2)
+        cbox(m, bn, (lx - 2.6, 0.2, -3.1), (lx + 2.6, 5.2, 2.9), foot_spec)
+        # Halo fino / destello base espectral (punta + borde inferior brillante)
+        cbox(m, bn, (lx - 2.9, 0.0, -3.5), (lx + 2.9, 1.6, 2.8), cyan)
+        cbox(m, bn, (lx - 1.6, 0.0, -3.7), (lx + 1.6, 3.1, -2.7), cyan_hot)
+        # Estelas espectrales subiendo levemente por el costado externo del tobillo
+        cbox(m, bn, (min(lx + 2.4 * sx_out, lx + 3.1 * sx_out), 0.6, -1.6),
+             (max(lx + 2.4 * sx_out, lx + 3.1 * sx_out), 4.0, 1.4), cyan)
+        # Collarin/tobillo dorado encima del pie espectral (y=5.1..6.9)
+        cbox(m, bn, (lx - 3.0, 5.1, -3.3), (lx + 3.0, 6.9, 3.2), gold)
+        # Espinilla de piedra con espirales talladas (y=6.9..14.0)
+        cbox(m, bn, (lx - 2.65, 6.9, -2.8), (lx + 2.65, 14.0, 2.8), stone_sp_fb)
+        # Rodillera dorada gruesa envolviendo la rodilla (y=13.8..16.2)
+        cbox(m, bn, (lx - 3.15, 13.8, -3.3), (lx + 3.15, 16.2, 3.2), gold)
+        cbox(m, bn, (lx - 2.85, 13.5, -3.1), (lx + 2.85, 14.0, 3.0), gold_d)
+        # Muslo superior de piedra oscura tallada (y=16.2..21.8)
+        cbox(m, bn, (lx - 2.7, 16.2, -2.9), (lx + 2.7, 21.8, 2.9), stone_d)
+        # Acento interno de muslo junto al tabardo (cuadro cian + ribete dorado corto, fiel a la ref!)
+        ix0, ix1 = sorted((lx - 2.65 * sx_out, lx - 0.1 * sx_out))
+        cbox(m, bn, (ix0, 19.3, -3.32), (ix1, 21.2, -2.5), cyan_hot)
+        gx0, gx1 = sorted((lx - 2.85 * sx_out, lx + 0.7 * sx_out))
+        cbox(m, bn, (gx0, 17.8, -3.28), (gx1, 19.3, -2.45), gold)
 
-    # Tiras de manto espectral antiguo colgando detras y a los costados (efecto memoria/fantasma)
-    cbox(m, 'body', (-6.0, 4.5, 4.2), (6.0, 20.0, 5.8), cloak, rotation=(10, 0, 0), origin=(0, 19.5, 4.8))
-    cbox(m, 'body', (-4.2, 1.8, 5.2), (4.2, 6.2, 6.4), spectral, rotation=(16, 0, 0), origin=(0, 6.0, 5.6))
-    cmirror(m, 'body', (5.0, 6.5, -2.2), (6.8, 18.8, 3.8), cloak, rotation=(0, 0, -10), origin=(5.8, 18.5, 0.8))
-    cmirror(m, 'body', (5.4, 3.8, -1.4), (6.8, 7.4, 2.6), spectral, rotation=(0, 0, -14), origin=(6.0, 7.0, 0.6))
-    # Tabardo delantero de templo con borde dorado
-    cbox(m, 'body', (-3.2, 7.2, -4.6), (3.2, 17.6, -3.4), cloak)
-    cbox(m, 'body', (-3.4, 6.8, -4.8), (3.4, 8.2, -3.2), gold)
-    cbox(m, 'body', (-1.0, 10.5, -5.0), (1.0, 15.8, -4.1), cyan)
+    # ==========================================================================
+    # 2. CINTURON DORADO CON HEBILLA CIAN + TABARDO LARGO AZUL PETROLEO (ADELANTE Y ATRAS)
+    # ==========================================================================
+    # Pelvis oscura debajo del cinturon
+    cbox(m, 'body', (-6.6, 19.8, -3.9), (6.6, 22.4, 3.9), stone_d)
+    # Cinturon dorado robusto envolviendo toda la cintura (y=21.8..24.6)
+    cbox(m, 'body', (-7.3, 21.8, -4.6), (7.3, 24.6, 4.6), gold)
+    cbox(m, 'body', (-7.4, 21.5, -4.7), (7.4, 22.1, 4.7), gold_d)
+    # Hebilla central con gema cian brillante + marco dorado
+    cbox(m, 'body', (-2.2, 21.4, -5.0), (2.2, 25.0, -4.1), gold)
+    cbox(m, 'body', (-1.5, 22.0, -5.3), (1.5, 24.4, -4.5), cyan_hot)
 
-    # --- Torso de piedra ancestral agrietado con nucleo espectral dorado-cian brillante
-    rbox(m, 'body', (-6.8, 17.0, -4.2), (6.8, 33.8, 4.4), stone_d, r=0.9)
-    # Coraza pectoral en dos placas dejando ver el nucleo espectral
-    rmirror(m, 'body', (2.6, 22.0, -5.2), (7.6, 33.4, 4.8), stone_rune, r=0.7)
-    cbox(m, 'body', (-6.4, 31.4, -5.4), (6.4, 34.4, 4.8), gold)
-    cbox(m, 'body', (-6.6, 16.6, -4.8), (6.6, 19.4, 4.8), gold)   # cinturon de bronce/oro
-    cbox(m, 'body', (-2.0, 16.2, -5.3), (2.0, 19.8, -4.2), cyan)
-    # Nucleo de memoria pulsante en el pecho
-    m.bone('core', (0, 26.8, -4.8), 'body')
-    cbox(m, 'core', (-2.6, 24.2, -5.8), (2.6, 29.4, -3.8), cyan, rotation=(0, 0, 45), origin=(0, 26.8, -4.8))
-    cbox(m, 'core', (-1.5, 25.3, -6.3), (1.5, 28.3, -4.2), gold_glow, rotation=(0, 0, 45), origin=(0, 26.8, -5.2))
-    # Hombreras flotantes de piedra esculpida con marco dorado y luz espectral debajo
-    rmirror(m, 'body', (7.4, 28.2, -5.4), (13.4, 35.0, 5.4), stone, r=0.8)
-    cmirror(m, 'body', (7.8, 34.2, -4.8), (13.0, 36.2, 4.8), gold)
-    cmirror(m, 'body', (8.2, 27.0, -4.2), (12.4, 28.4, 4.2), cyan)
-    cmirror(m, 'body', (10.6, 35.6, -1.8), (12.8, 39.2, 1.8), gold, rotation=(0, 0, -18), origin=(11.6, 36.0, 0))
+    # TABARDO DELANTERO azul petroleo colgando largo entre las piernas (y=7.2..21.6)
+    cbox(m, 'body', (-2.25, 8.8, -4.8), (2.25, 21.6, -3.8), tab_front)
+    # Punta escalonada inferior del tabardo delantero
+    cbox(m, 'body', (-1.5, 7.2, -4.75), (1.5, 9.0, -3.85), tab_front)
+    # Barra vertical cian brillante central del tabardo delantero (exacta a la ref)
+    cbox(m, 'body', (-0.72, 14.0, -5.08), (0.72, 21.2, -4.55), cyan_hot)
+    cbox(m, 'body', (-1.02, 13.8, -4.96), (1.02, 21.3, -4.5), cyan)
 
-    # --- Cabeza: yelmo de piedra tallada con visor oscuro, ojos cian-oro y halo runico flotante
-    m.bone('head', (0, 34.5, 0), 'body')
-    cbox(m, 'head', (-2.2, 33.4, -2.2), (2.2, 35.6, 2.2), spectral)  # cuello espectral
-    rbox(m, 'head', (-4.6, 35.2, -4.6), (4.6, 44.2, 4.6), stone, r=0.7)
-    cbox(m, 'head', (-4.2, 37.6, -5.0), (4.2, 40.8, -4.0), visor)
-    cmirror(m, 'head', (1.0, 38.4, -5.3), (3.4, 40.0, -4.5), cyan)
-    cbox(m, 'head', (-5.0, 40.8, -5.2), (5.0, 42.6, 5.0), gold)   # diadema dorada
-    cbox(m, 'head', (-1.2, 42.4, -5.4), (1.2, 46.8, -3.4), gold)  # cresta frontal
-    cbox(m, 'head', (-0.7, 43.4, -5.7), (0.7, 45.6, -4.6), cyan)
-    cmirror(m, 'head', (4.2, 39.5, -2.5), (5.8, 45.8, 2.2), stone_d, rotation=(-14, 0, -14), origin=(4.8, 40.0, 0))
+    # FALDON TRASERO largo y ancho azul petroleo con borde y meandro geometrico (vista espalda)
+    cbox(m, 'body', (-4.6, 7.0, 3.8), (4.6, 21.8, 4.8), tab_back)
+    cbox(m, 'body', (-4.8, 20.8, 3.7), (4.8, 22.0, 4.9), stone_d)
 
-    # Halo astral segmentado flotando detras de la cabeza (oro + cian)
-    m.bone('halo', (0, 41.0, 5.8), 'head')
-    for ang in range(0, 360, 45):
-        rad = math.radians(ang)
-        hx = math.cos(rad) * 8.4
-        hy = 41.0 + math.sin(rad) * 8.4
-        pnt = gold_glow if (ang % 90 == 0) else cyan
-        cbox(m, 'halo', (hx - 1.3, hy - 1.3, 5.0), (hx + 1.3, hy + 1.3, 6.6), pnt,
-             rotation=(0, 0, ang), origin=(hx, hy, 5.8))
+    # ==========================================================================
+    # 3. TORSO DE PIEDRA OSCURA + ROMBO DORADO CON GEMA + BARRAS CIAN VERTICALES (FRENTE Y ESPALDA)
+    # ==========================================================================
+    # Bloque principal del torso (piedra gris oscura con degradado y juntas)
+    cbox(m, 'body', (-7.2, 24.6, -4.4), (7.2, 36.6, 4.4), stone_d)
+    # Collar / marco dorado superior del pecho (envuelve frente y espalda como en las dos vistas)
+    cbox(m, 'body', (-7.6, 34.8, -4.9), (7.6, 37.2, 4.9), gold)
+    cbox(m, 'body', (-7.7, 34.4, -5.0), (7.7, 35.1, 5.0), gold_d)
+    # Costados del pecho + brillo cian horizontal bajo los brazos (visible en 3/4)
+    cmirror(m, 'body', (6.7, 25.0, -3.4), (7.4, 34.6, 3.4), stone)
+    cmirror(m, 'body', (6.9, 26.8, -3.8), (7.55, 28.0, 2.2), cyan)
 
-    # --- Brazo derecho + Espadon/Alabarda Runica de Piedra y Luz Cian-Dorada
-    m.bone('arm_r', (11.2, 31.5, 0), 'body', rotation=(16, 0, 18))
-    rbox(m, 'arm_r', (8.4, 23.0, -2.5), (13.2, 31.8, 2.5), stone_d, r=0.5)
-    cbox(m, 'arm_r', (8.8, 21.6, -2.0), (12.8, 23.4, 2.0), spectral)  # articulacion espectral
-    rbox(m, 'arm_r', (8.2, 13.5, -2.7), (13.4, 22.0, 2.7), stone, r=0.5)
-    cbox(m, 'arm_r', (7.9, 15.2, -3.0), (13.7, 17.6, 3.0), gold)
-    # Espadon runico astral sostenido limpiamente al costado derecho
-    cbox(m, 'arm_r', (11.0, 8.0, -5.2), (12.8, 17.5, -3.4), gold)   # empunadura + pomo
-    cbox(m, 'arm_r', (8.4, 16.6, -6.0), (15.4, 19.2, -2.6), gold)   # guarda dorada ancha
-    cbox(m, 'arm_r', (11.0, 17.2, -6.3), (12.8, 18.8, -2.3), cyan)  # gema de la guarda
-    # Hoja tallada de piedra + filo luminoso cian-dorado
-    cbox(m, 'arm_r', (10.8, 19.0, -5.0), (13.0, 41.0, -3.6), stone)
-    cbox(m, 'arm_r', (9.8, 19.2, -4.6), (14.0, 39.5, -4.0), cyan)
-    cbox(m, 'arm_r', (10.6, 39.5, -4.7), (13.2, 46.5, -3.9), cyan)
-    cbox(m, 'arm_r', (11.3, 21.0, -5.2), (12.5, 44.0, -3.4), gold_glow)
+    # BARRAS CIAN VERTICALES CON CRUCES HORIZONTALES A LOS LADOS DEL PECHO (FRENTE — separadas del rombo!)
+    for sx in (-1, 1):
+        bx = 5.2 * sx
+        # Halo cian exterior + nucleo blanco-cian fino
+        cbox(m, 'body', (bx - 0.58, 25.8, -4.75), (bx + 0.58, 34.2, -4.25), cyan)
+        cbox(m, 'body', (bx - 0.28, 26.1, -4.92), (bx + 0.28, 33.9, -4.45), cyan_hot)
+        # 2 barras transversales cortas formando el glifo ╪ limpio
+        for cy in (32.0, 28.0):
+            cbox(m, 'body', (bx - 1.25, cy - 0.45, -4.75), (bx + 1.25, cy + 0.45, -4.25), cyan)
+            cbox(m, 'body', (bx - 0.95, cy - 0.22, -4.90), (bx + 0.95, cy + 0.22, -4.45), cyan_hot)
 
-    # --- Brazo izquierdo + Sello/Orbe espectral de la Memoria flotando
-    m.bone('arm_l', (-10.8, 31.5, 0), 'body', rotation=(12, 0, -12))
-    rbox(m, 'arm_l', (-13.0, 23.0, -2.5), (-8.2, 31.8, 2.5), stone_d, r=0.5)
-    cbox(m, 'arm_l', (-12.6, 21.6, -2.0), (-8.6, 23.4, 2.0), spectral)
-    rbox(m, 'arm_l', (-13.2, 13.5, -2.7), (-8.0, 22.0, 2.7), stone, r=0.5)
-    cbox(m, 'arm_l', (-13.5, 15.2, -3.0), (-7.7, 17.6, 3.0), gold)
-    # Sello runico flotante junto al antebrazo izquierdo
-    cbox(m, 'arm_l', (-15.0, 14.0, -6.2), (-11.0, 18.0, -2.2), cyan, rotation=(0, 0, 45), origin=(-13.0, 16.0, -4.2))
-    cbox(m, 'arm_l', (-14.0, 15.0, -6.6), (-12.0, 17.0, -1.8), gold_glow, rotation=(0, 0, 45), origin=(-13.0, 16.0, -4.2))
+    # BARRAS CIAN VERTICALES EN LA ESPALDA (identicas a la vista trasera de eco-guardian.png!)
+    cbox(m, 'body', (-1.4, 25.2, 4.2), (1.4, 34.6, 4.8), stone)  # columna vertebral de piedra
+    for sx in (-1, 1):
+        bx = 4.4 * sx
+        cbox(m, 'body', (bx - 0.58, 26.2, 4.25), (bx + 0.58, 34.0, 4.75), cyan)
+        cbox(m, 'body', (bx - 0.28, 26.5, 4.45), (bx + 0.28, 33.7, 4.92), cyan_hot)
+        for cy in (31.8, 28.2):
+            cbox(m, 'body', (bx - 1.25, cy - 0.44, 4.25), (bx + 1.25, cy + 0.44, 4.75), cyan)
+            cbox(m, 'body', (bx - 0.95, cy - 0.22, 4.45), (bx + 0.95, cy + 0.22, 4.90), cyan_hot)
 
+    # ROMBO CENTRAL DEL PECHO (borde cian -> marco dorado -> gema central cian-blanca, con aire oscuro a los lados)
+    m.bone('core', (0, 30.2, -4.8), 'body')
+    cbox(m, 'core', (-2.65, 27.55, -5.22), (2.65, 32.85, -4.3), cyan,
+         rotation=(0, 0, 45), origin=(0, 30.2, -4.8))
+    cbox(m, 'core', (-1.95, 28.25, -5.52), (1.95, 32.15, -4.55), gold,
+         rotation=(0, 0, 45), origin=(0, 30.2, -5.0))
+    cbox(m, 'core', (-0.98, 29.22, -5.82), (0.98, 31.18, -4.85), cyan_hot,
+         rotation=(0, 0, 45), origin=(0, 30.2, -5.3))
+
+    # ==========================================================================
+    # 4. HOMBRERAS GRANDES CUADRADAS CON ESPIRALES TALLADAS Y BORDE DORADO ESCALONADO
+    # ==========================================================================
+    # Bloque cuadrado grande de piedra con espiral tallada (8x7 px de frente para espiral completa!)
+    cmirror(m, 'body', (7.6, 30.4, -5.2), (15.2, 37.4, 5.2), stone_sp_all)
+    # Borde superior dorado macizo + ribete inferior bronce
+    cmirror(m, 'body', (7.3, 37.0, -5.5), (15.5, 38.4, 5.5), gold)
+    cmirror(m, 'body', (7.4, 36.6, -5.55), (15.4, 37.1, 5.55), gold_d)
+    # Almenas doradas finas en Z arriba de cada hombrera (silueta afilada igual a la ref!)
+    cmirror(m, 'body', (7.5, 38.2, -2.4), (9.6, 39.5, 2.4), gold)
+    cmirror(m, 'body', (12.6, 38.2, -1.7), (15.1, 39.8, 1.7), gold)
+    cmirror(m, 'body', (13.3, 39.6, -1.1), (14.9, 40.7, 1.1), gold_d)
+    # Luz cian horizontal debajo de las hombreras
+    cmirror(m, 'body', (8.2, 29.2, -3.6), (14.0, 30.4, 3.6), cyan)
+
+    # ==========================================================================
+    # 5. CASCO CUADRADO CON CRESTA DORADA, GEMA CIAN ARRIBA Y VISOR NEGRO CON 2 OJOS CIAN
+    # ==========================================================================
+    m.bone('head', (0, 37.6, 0), 'body')
+    # Cuello oscuro con ribete luminoso cian sutil en los costados
+    cbox(m, 'head', (-3.2, 36.6, -3.0), (3.2, 38.4, 3.0), stone_d)
+    cmirror(m, 'head', (3.1, 37.0, -2.8), (3.7, 38.1, 1.6), cyan)
+    # Casco cuadrado de piedra oscura (limpio, sin "orejas" largas)
+    cbox(m, 'head', (-4.5, 38.2, -4.5), (4.5, 45.2, 4.5), stone)
+    # Placas laterales talladas en el casco
+    cmirror(m, 'head', (4.3, 39.0, -3.8), (5.0, 44.6, 3.8), stone_d)
+    # Visor rectangular negro profundo
+    cbox(m, 'head', (-3.8, 39.6, -4.8), (3.8, 42.4, -4.0), visor)
+    # 2 ojos cian rectangulares brillantes (nucleo casi blanco + halo cian fino)
+    cmirror(m, 'head', (1.05, 40.25, -4.96), (2.85, 41.75, -4.5), cyan_hot)
+    # Banda / diadema dorada horizontal sobre el visor (rodea frente, lados y espalda)
+    cbox(m, 'head', (-4.9, 42.4, -4.95), (4.9, 43.9, 4.85), gold)
+    cbox(m, 'head', (-4.95, 42.1, -5.0), (4.95, 42.6, 4.9), gold_d)
+    # Cresta dorada superior central (corre frente -> atras) + montura frontal con gema cian
+    cbox(m, 'head', (-1.5, 44.8, -4.4), (1.5, 46.5, 3.8), gold_d)
+    cbox(m, 'head', (-1.75, 43.7, -5.2), (1.75, 47.0, -2.6), gold)
+    cbox(m, 'head', (-0.95, 44.5, -5.48), (0.95, 46.3, -4.5), cyan_hot)
+
+    # ==========================================================================
+    # 6. ARCO FLOTANTE DE 5 CUBOS DORADOS Y CIAN + TRAZOS DE ARCO CIAN SOBRE LA CABEZA
+    # ==========================================================================
+    m.bone('halo', (0, 45.0, 0), 'head')
+    # Cubo dorado central arriba
+    cbox(m, 'halo', (-1.4, 51.3, -1.4), (1.4, 54.1, 1.4), gold_cube)
+    # 2 cubos cian rotados 45° (rombos) a izquierda y derecha superiores
+    for sx in (-1, 1):
+        cx, cy = 6.5 * sx, 49.9
+        cbox(m, 'halo', (cx - 1.3, cy - 1.3, -1.3), (cx + 1.3, cy + 1.3, 1.3), cyan,
+             rotation=(0, 0, 45), origin=(cx, cy, 0))
+        cbox(m, 'halo', (cx - 0.76, cy - 0.76, -1.42), (cx + 0.76, cy + 0.76, 1.42), cyan_hot,
+             rotation=(0, 0, 45), origin=(cx, cy, 0))
+    # 2 cubos dorados mas bajos a izquierda y derecha siguiendo el arco circular
+    for sx in (-1, 1):
+        cx, cy = 9.7 * sx, 45.4
+        cbox(m, 'halo', (cx - 1.15, cy - 1.15, -1.15), (cx + 1.15, cy + 1.15, 1.15), gold_cube)
+    # 2 segmentos luminosos de arco cian conectando el cubo central con los 2 cubos cian
+    for sx in (-1, 1):
+        ax, ay = 3.45 * sx, 51.85
+        cbox(m, 'halo', (ax - 1.45, ay - 0.36, -0.36), (ax + 1.45, ay + 0.36, 0.36), cyan_arc,
+             rotation=(0, 0, -21 * sx), origin=(ax, ay, 0))
+
+    # ==========================================================================
+    # 7. BRAZO DERECHO (+X) + ESPADA GRANDE DORADA CON HOJA CIAN BRILLANTE
+    # ==========================================================================
+    m.bone('arm_r', (11.4, 31.6, 0), 'body', rotation=(10, 0, 12))
+    # Brazo superior de piedra + banda cian bajo hombrera + codo cian
+    cbox(m, 'arm_r', (9.0, 25.4, -2.5), (13.6, 30.6, 2.5), stone_d)
+    cbox(m, 'arm_r', (8.8, 29.0, -2.65), (13.8, 30.2, 2.65), cyan)
+    cbox(m, 'arm_r', (9.2, 24.6, -2.2), (13.4, 25.6, 2.2), cyan)
+    # Antebrazo de piedra con espirales talladas (y=19.8..24.8)
+    cbox(m, 'arm_r', (8.8, 19.8, -2.7), (13.8, 24.8, 2.7), stone_sp_fb)
+    # Anillo cian fino justo arriba del brazalete dorado
+    cbox(m, 'arm_r', (8.7, 20.6, -2.85), (13.9, 21.4, 2.85), cyan)
+    # Brazalete dorado ancho en la muneca (y=18.4..20.6)
+    cbox(m, 'arm_r', (8.4, 18.4, -3.1), (14.2, 20.6, 3.1), gold)
+    cbox(m, 'arm_r', (8.5, 18.2, -3.15), (14.1, 18.7, 3.15), gold_d)
+    # Puno de piedra cerrado sujetando la empunadura
+    cbox(m, 'arm_r', (9.1, 15.8, -2.5), (13.5, 18.6, 2.1), stone)
+
+    # ESPADA GRANDE DORADA CON HOJA CIAN BRILLANTE (larga y majestuosa, apuntando abajo/adelante!)
+    sx_s, sz_s = 11.7, -2.3
+    # Pomo dorado bien visible arriba del puno
+    cbox(m, 'arm_r', (sx_s - 1.15, 19.6, sz_s - 1.15), (sx_s + 1.15, 21.8, sz_s + 1.15), gold)
+    cbox(m, 'arm_r', (sx_s - 0.85, 21.5, sz_s - 0.85), (sx_s + 0.85, 22.3, sz_s + 0.85), gold_d)
+    # Empunadura oscura dentro del puno
+    cbox(m, 'arm_r', (sx_s - 0.72, 16.0, sz_s - 0.72), (sx_s + 0.72, 19.8, sz_s + 0.72), stone_d)
+    # Guarda dorada ancha escalonada + gema cian central
+    cbox(m, 'arm_r', (sx_s - 3.9, 14.4, sz_s - 1.25), (sx_s + 3.9, 16.2, sz_s + 1.25), gold)
+    cbox(m, 'arm_r', (sx_s - 4.3, 14.8, sz_s - 1.05), (sx_s - 2.8, 16.7, sz_s + 1.05), gold_d)
+    cbox(m, 'arm_r', (sx_s + 2.8, 14.8, sz_s - 1.05), (sx_s + 4.3, 16.7, sz_s + 1.05), gold_d)
+    cbox(m, 'arm_r', (sx_s - 1.0, 14.5, sz_s - 1.5), (sx_s + 1.0, 16.1, sz_s + 1.5), cyan_hot)
+    # Hoja grande larga (14.4u): bordes gruesos dorados + nucleo/filo cian brillante en 4 escalones limpios
+    cbox(m, 'arm_r', (sx_s - 2.2, 6.2, sz_s - 0.65), (sx_s + 2.2, 14.4, sz_s + 0.65), gold)
+    cbox(m, 'arm_r', (sx_s - 1.18, 5.8, sz_s - 0.85), (sx_s + 1.18, 14.2, sz_s + 0.85), cyan)
+    cbox(m, 'arm_r', (sx_s - 0.55, 5.2, sz_s - 0.98), (sx_s + 0.55, 14.0, sz_s + 0.98), cyan_hot)
+    # Tramo medio-bajo afinado
+    cbox(m, 'arm_r', (sx_s - 1.65, 3.6, sz_s - 0.60), (sx_s + 1.65, 6.4, sz_s + 0.60), gold)
+    cbox(m, 'arm_r', (sx_s - 0.88, 3.1, sz_s - 0.80), (sx_s + 0.88, 6.0, sz_s + 0.80), cyan)
+    cbox(m, 'arm_r', (sx_s - 0.42, 2.7, sz_s - 0.90), (sx_s + 0.42, 5.5, sz_s + 0.90), cyan_hot)
+    # Punta afilada dorada con filo cian brillante
+    cbox(m, 'arm_r', (sx_s - 1.05, 1.6, sz_s - 0.50), (sx_s + 1.05, 3.8, sz_s + 0.50), gold)
+    cbox(m, 'arm_r', (sx_s - 0.55, 0.9, sz_s - 0.68), (sx_s + 0.55, 3.3, sz_s + 0.68), cyan_hot)
+    cbox(m, 'arm_r', (sx_s - 0.35, 0.3, sz_s - 0.48), (sx_s + 0.35, 1.7, sz_s + 0.48), gold)
+
+    # ==========================================================================
+    # 8. BRAZO IZQUIERDO (-X) + MANO IZQUIERDA ABIERTA CON PALMA CIAN BRILLANTE
+    # ==========================================================================
+    m.bone('arm_l', (-11.4, 31.6, 0), 'body', rotation=(12, 0, -12))
+    # Brazo superior + banda cian + codo cian
+    cbox(m, 'arm_l', (-13.6, 25.4, -2.5), (-9.0, 30.6, 2.5), stone_d)
+    cbox(m, 'arm_l', (-13.8, 29.0, -2.65), (-8.8, 30.2, 2.65), cyan)
+    cbox(m, 'arm_l', (-13.4, 24.6, -2.2), (-9.2, 25.6, 2.2), cyan)
+    # Antebrazo de piedra con espirales talladas
+    cbox(m, 'arm_l', (-13.8, 19.8, -2.7), (-8.8, 24.8, 2.7), stone_sp_fb)
+    # Anillo cian fino + brazalete dorado ancho
+    cbox(m, 'arm_l', (-13.9, 20.6, -2.85), (-8.7, 21.4, 2.85), cyan)
+    cbox(m, 'arm_l', (-14.2, 18.4, -3.1), (-8.4, 20.6, 3.1), gold)
+    cbox(m, 'arm_l', (-14.1, 18.2, -3.15), (-8.5, 18.7, 3.15), gold_d)
+    # Mano izquierda abierta (palma de piedra + gema cian en palma + 3 dedos + pulgar)
+    cbox(m, 'arm_l', (-13.4, 15.6, -2.2), (-9.4, 18.5, 1.8), stone)
+    # Energia cian brillando en la palma abierta (visible en 3/4 y frente)
+    cbox(m, 'arm_l', (-12.4, 16.0, -2.48), (-10.4, 17.8, -1.6), cyan_hot)
+    cbox(m, 'arm_l', (-9.6, 16.1, -1.2), (-9.05, 17.7, 0.8), cyan)
+    # 3 dedos articulados ligeramente abiertos
+    for dz in (-1.5, 0.0, 1.5):
+        cbox(m, 'arm_l', (-13.1, 13.5, dz - 0.55), (-11.5, 15.8, dz + 0.55), stone_d,
+             rotation=(0, 0, 14), origin=(-12.3, 15.6, dz))
+    # Pulgar interior abierto
+    cbox(m, 'arm_l', (-10.2, 14.6, -2.5), (-8.6, 17.4, -1.1), stone,
+         rotation=(12, 0, -22), origin=(-9.6, 17.0, -1.8))
+
+    # ==========================================================================
+    # ANIMACIONES (mismos 5 nombres exactos: idle, walk, attack, eco_astral, death)
+    # ==========================================================================
     idle_ch = {
-        'body': {'position': (0, wave(1.6, 0.36), 0)},
+        'body': {'position': (0, wave(1.4, 0.36), 0)},
         'head': {'rotation': (wave(3, 0.36), wave(6, 0.24), 0)},
-        'halo': {'rotation': (0, 0, 'q.anim_time * 36')},
-        'core': {'scale': ('1+math.sin(q.anim_time*200)*0.12',) * 3},
-        'arm_r': {'rotation': ('16+' + wave(4, 0.36), 0, 18)},
+        'halo': {'position': (0, wave(1.1, 0.42), 0), 'rotation': (wave(4, 0.36), wave(14, 0.26), wave(5, 0.38))},
+        'core': {'scale': ('1+math.sin(q.anim_time*200)*0.10',) * 3},
+        'arm_r': {'rotation': ('10+' + wave(4, 0.36), 0, 12)},
         'arm_l': {'rotation': ('12+' + wave(-4, 0.36), 0, -12)},
     }
     walk_ch = {
-        'body': {'position': (0, wave(1.8, 0.9), 0), 'rotation': (-10, 0, wave(3, 0.9))},
-        'leg_l': {'rotation': (wave(20, 0.9), 0, 0)},
-        'leg_r': {'rotation': (wave(-20, 0.9), 0, 0)},
-        'arm_r': {'rotation': ('24+' + wave(-14, 0.9), 0, 18)},
-        'arm_l': {'rotation': ('16+' + wave(16, 0.9), 0, -14)},
-        'halo': {'rotation': (0, 0, 'q.anim_time * 72')},
+        'body': {'position': (0, wave(1.6, 0.9), 0), 'rotation': (-8, 0, wave(3, 0.9))},
+        'leg_l': {'rotation': (wave(22, 0.9), 0, 0)},
+        'leg_r': {'rotation': (wave(-22, 0.9), 0, 0)},
+        'arm_r': {'rotation': ('16+' + wave(-16, 0.9), 0, 12)},
+        'arm_l': {'rotation': ('16+' + wave(18, 0.9), 0, -12)},
+        'halo': {'position': (0, wave(1.2, 0.9, 90), 0), 'rotation': (wave(5, 0.9), wave(18, 0.45), 0)},
     }
     attack_ch = {
-        'arm_r': {'rotation': kf((0, 16, 0, 18), (0.28, 145, 0, 22), (0.48, -22, 0, -6), (0.85, 16, 0, 18))},
-        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.28, 35, 0, -28), (0.48, -10, 0, -12), (0.85, 12, 0, -12))},
+        'arm_r': {'rotation': kf((0, 10, 0, 12), (0.28, 138, 0, 22), (0.48, -18, 0, -4), (0.85, 10, 0, 12))},
+        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.28, 36, 0, -28), (0.48, -12, 0, -12), (0.85, 12, 0, -12))},
         'body': {'rotation': kf((0, 0, 0, 0), (0.28, 12, 18, 0), (0.48, -16, -20, 0), (0.85, 0, 0, 0))},
     }
     eco_astral_ch = {
-        'body': {'position': kf((0, 0, 0, 0), (0.4, 0, 5.0, 0), (0.75, 0, -2.0, -3.0), (1.3, 0, 0, 0)),
-                 'rotation': kf((0, 0, 0, 0), (0.4, 16, 0, 0), (0.75, -18, 0, 0), (1.3, 0, 0, 0))},
-        'arm_r': {'rotation': kf((0, 16, 0, 18), (0.4, 165, 0, 30), (0.75, 20, 0, -10), (1.3, 16, 0, 18))},
-        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.4, 140, 0, -45), (0.75, 40, 0, -68), (1.3, 12, 0, -12))},
-        'halo': {'rotation': kf((0, 0, 0, 0), (0.75, 0, 0, 360), (1.3, 0, 0, 540)),
-                 'scale': kf((0, 1, 1, 1), (0.4, 1.35, 1.35, 1.35), (0.75, 1.55, 1.55, 1.55), (1.3, 1, 1, 1))},
-        'core': {'scale': kf((0, 1, 1, 1), (0.4, 1.5, 1.5, 1.5), (0.75, 1.8, 1.8, 1.8), (1.3, 1, 1, 1))},
+        'body': {'position': kf((0, 0, 0, 0), (0.4, 0, 4.5, 0), (0.75, 0, -1.5, -2.5), (1.3, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.4, 14, 0, 0), (0.75, -16, 0, 0), (1.3, 0, 0, 0))},
+        'arm_r': {'rotation': kf((0, 10, 0, 12), (0.4, 150, 0, 28), (0.75, 18, 0, -6), (1.3, 10, 0, 12))},
+        'arm_l': {'rotation': kf((0, 12, 0, -12), (0.4, 132, 0, -42), (0.75, 42, 0, -64), (1.3, 12, 0, -12))},
+        'halo': {'position': kf((0, 0, 0, 0), (0.4, 0, 3.0, 0), (0.75, 0, 4.5, 0), (1.3, 0, 0, 0)),
+                 'rotation': kf((0, 0, 0, 0), (0.75, 0, 360, 0), (1.3, 0, 720, 0)),
+                 'scale': kf((0, 1, 1, 1), (0.4, 1.25, 1.25, 1.25), (0.75, 1.4, 1.4, 1.4), (1.3, 1, 1, 1))},
+        'core': {'scale': kf((0, 1, 1, 1), (0.4, 1.45, 1.45, 1.45), (0.75, 1.75, 1.75, 1.75), (1.3, 1, 1, 1))},
     }
     death_ch = {
         'death_root': {'rotation': kf((0, 0, 0, 0), (0.5, -28, 0, 15), (1.1, -86, 0, 22)),
                        'position': kf((0, 0, 0, 0), (0.5, 0, -4, -4), (1.1, 0, 4, -12))},
-        'halo': {'position': kf((0, 0, 0, 0), (1.1, 0, -18, 8)), 'scale': kf((0, 1, 1, 1), (1.1, 0.3, 0.3, 0.3))},
+        'halo': {'position': kf((0, 0, 0, 0), (1.1, 0, -16, 6)), 'scale': kf((0, 1, 1, 1), (1.1, 0.3, 0.3, 0.3))},
     }
 
     m.anim('idle', 2.8, idle_ch)
@@ -1748,24 +2058,44 @@ def build_previews(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' 
 
     msheet.save(out_dir / 'arte-maestra.png')
 
-    # --- Preview 3: Eco del Primer Guardian (E10 Lore)
+    # --- Preview 3: Eco del Primer Guardian (E10 Lore) — Frente / 3/4 / Espalda al lado de eco-guardian.png
+    build_eco_preview(out_dir=out_dir, ref_dir=ref_dir)
+
+
+def build_eco_preview(out_dir=ROOT / 'build' / 'previews', ref_dir=ROOT / '.local' / 'coordination' / 'ref-items'):
+    """Genera SOLO build/previews/arte-eco-guardian.png (frente / 3/4 / espalda al lado de eco-guardian.png)."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
     eg = eco_primer_guardian()
     eg_img = eg.export()[1]
     eg_meta = model_metadata(eg, 'E10', 'jefe_memoria')
     eg_dims = eg_meta['dimensiones_bloques']
-    esheet = Image.new('RGBA', (1260, 520), (14, 18, 28, 255))
+
+    ref_path = Path(ref_dir) / 'eco-guardian.png'
+    has_ref = ref_path.exists()
+    W = 1920 if has_ref else 1260
+    H = 560
+    esheet = Image.new('RGBA', (W, H), (14, 18, 28, 255))
     ed = ImageDraw.Draw(esheet)
-    ed.text((24, 14), f"ASTRALRPG — ECO DEL PRIMER GUARDIAN (E10 Lore) | {eg_dims['ancho_x']}x{eg_dims['alto_y']}x{eg_dims['largo_z']}b | {eg_meta['cubos']} cubos",
-            font=_font(20), fill=(150, 242, 255, 255))
-    ed.text((24, 42), f"Guardian antiguo espectral (piedra tallada + oro + luz cian/dorada) | Anims: {', '.join(eg_meta['animaciones'])}",
-            font=_font(13), fill=(255, 232, 150, 255))
-    for idx, (lbl, yaw, pitch) in enumerate((('FRENTE', 0, 8), ('3/4', 34, 18), ('ESPALDA', 200, 18))):
-        vim = preview3d(eg, eg_img, yaw, pitch, 6, background=(22, 26, 38, 255))
-        x0 = 24 + idx * 408
-        ed.rectangle((x0, 74, x0 + 396, 496), fill=(22, 26, 38, 255), outline=(92, 165, 195, 255), width=2)
-        ed.text((x0 + 12, 82), lbl, font=_font(14), fill=(200, 245, 255, 255))
-        esheet.alpha_composite(_fit(vim, 380, 384, bg=(22, 26, 38, 255)), (x0 + 8, 104))
+    ed.text((24, 12), f"ASTRALRPG — ECO DEL PRIMER GUARDIAN (E10 Lore) | {eg_dims['ancho_x']}x{eg_dims['alto_y']}x{eg_dims['largo_z']}b | {eg_meta['cubos']} cubos",
+            font=_font(21), fill=(127, 246, 253, 255))
+    ed.text((24, 40), f"Fiel a eco-guardian.png (piedra con espirales + oro + cian + tabardo petroleo + pies espectrales) | Anims: {', '.join(eg_meta['animaciones'])}",
+            font=_font(13), fill=(240, 183, 77, 255))
+    for idx, (lbl, yaw, pitch) in enumerate((('FRENTE (yaw 0)', 0, 6), ('3/4 (yaw 32)', 32, 15), ('ESPALDA (yaw 195)', 195, 14))):
+        vim = preview3d(eg, eg_img, yaw, pitch, 6, background=(20, 24, 36, 255))
+        x0 = 24 + idx * 392
+        ed.rectangle((x0, 72, x0 + 380, 536), fill=(20, 24, 36, 255), outline=(92, 165, 195, 255), width=2)
+        ed.text((x0 + 12, 80), lbl, font=_font(14), fill=(200, 245, 255, 255))
+        esheet.alpha_composite(_fit(vim, 364, 422, bg=(20, 24, 36, 255)), (x0 + 8, 106))
+    if has_ref:
+        rim = Image.open(ref_path).convert('RGBA')
+        rx0 = 24 + 3 * 392 + 12
+        rw = W - rx0 - 24
+        ed.rectangle((rx0, 72, rx0 + rw, 536), fill=(15, 20, 30, 255), outline=(240, 183, 77, 255), width=2)
+        ed.text((rx0 + 12, 80), 'REFERENCIA DEL DUENO (eco-guardian.png)', font=_font(14), fill=(240, 183, 77, 255))
+        esheet.alpha_composite(_fit(rim, rw - 16, 422, bg=(15, 20, 30, 255)), (rx0 + 8, 106))
     esheet.save(out_dir / 'arte-eco-guardian.png')
+    return eg_meta
 
 
 def export_all(out_models=ROOT / 'build' / 'models'):
@@ -1778,7 +2108,7 @@ def export_all(out_models=ROOT / 'build' / 'models'):
         'astral_senor_brasas': 'Jefe E4 Nether; habilidades: golpe_magma (impacto 0.75s), escudo_brasas; usar s=1.0 (~4.8b alto).',
         'astral_coloso_vacio': 'Jefe E4 End (fiel a coloso-vacio.png, proporciones mas robustas ~5.0b alto); habilidades: pulso_vacio, clones_vacio; usar s=1.0.',
         'astral_npc_maestra_gremio': 'NPC lobby Gremio de Cazadores (VILLAGER NoAI + BetterModel model{m=astral_npc_maestra_gremio} + state{s=saludo} en ~onInteract).',
-        'astral_eco_primer_guardian': 'E10 pelea de memoria del Cronista (guardian espectral piedra + oro/cian); habilidades: eco_astral; usar s=1.0 (~2.9b alto).',
+        'astral_eco_primer_guardian': 'E10 pelea de memoria del Cronista (fiel a eco-guardian.png: piedra con espirales, oro, cian, tabardo petroleo, espada dorada/cian, pies espectrales y arco de cubos); habilidades: eco_astral; usar s=1.0 (~3.3b con arco).',
     }
     for fn in HUNT_BOSSES:
         m = fn()
