@@ -57,7 +57,7 @@ public final class E7Probe implements org.bukkit.command.CommandExecutor {
    p.getInventory().clear();check(c.withdraw(p,1),"retira item real");check(s.power==12,"duplicado mejor sigue contando una vez");check(c.withdraw(p,2)&&s.power==8,"PM recalcula tras retirar ambas mejores");p.getInventory().clear();
    for(int n=0;n<36;n++)p.getInventory().setItem(n,new ItemStack(Material.STONE,64));int size=s.bag.size();check(!c.withdraw(p,0)&&s.bag.size()==size,"inventario lleno no pierde");p.getInventory().clear();
    while(s.bag.size()<9)put(p,"roble_1",0);p.getInventory().setItem(0,c.item("coral_1"));check(!c.deposit(p,0)&&c.identify(p.getInventory().getItem(0)).equals("coral_1"),"Bolsa llena no consume");p.getInventory().clear();
-   double before=money;check(c.expand(p)&&s.rows==3&&money==before-2500,"ampliación cobra exacto");money=0;check(!c.expand(p)&&s.rows==3,"saldo insuficiente");money=1000000;
+   double before=money;check(c.expand(p)&&s.rows==3&&money==before-250000,"ampliación cobra exacto");money=0;check(!c.expand(p)&&s.rows==3,"saldo insuficiente");money=1000000;
    for(int n=0;n<3;n++)p.getInventory().setItem(n,c.item("coral_1"));p.getInventory().setHeldItemSlot(0);check(c.upgrade(p)&&"coral_2".equals(c.identify(p.getInventory().getItem(0)))&&p.getInventory().getItem(1)==null,"tres iguales a etapa siguiente");check(!c.upgrade(p),"sin tres no combina");
    p.getInventory().clear();check(c.reward(p,"exploracion:prueba","cronista_3")&&!c.reward(p,"exploracion:prueba","cronista_3"),"API de hitos idempotente");check(!c.reward(other,"exploracion:prueba","cronista_3"),"API privada");
    c.open(p,false);check(p.getOpenInventory().getTopInventory().getSize()==27,"Bolsa 3 filas");

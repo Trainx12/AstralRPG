@@ -12,90 +12,47 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/colecciones'
 THRESHOLDS = [50, 100, 250, 1000, 2500, 5000, 10000, 25000, 50000, 100000]
 BEST = [1, 10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 15000, 25000, 50000, 75000, 100000]
-VANILLA_NAMES = dict(line.split('=',1) for line in '''ALLAY=Allay
-ARMADILLO=Armadillo
-AXOLOTL=Ajolote
-BAT=Murciélago
-BEE=Abeja
-BLAZE=Blaze
+# Sólo mobs hostiles (y jefes) para el Bestiario; sin pasivos ni neutrales que no atacan.
+VANILLA_NAMES = dict(line.split('=',1) for line in '''BLAZE=Blaze
 BOGGED=Esqueleto pantanoso
 BREEZE=Breeze
-CAMEL=Camello
-CAT=Gato
 CAVE_SPIDER=Araña de cueva
-CHICKEN=Gallina
-COD=Bacalao
-COPPER_GOLEM=Gólem de cobre
-COW=Vaca
 CREAKING=Crujidor
 CREEPER=Creeper
-DOLPHIN=Delfín
-DONKEY=Burro
 DROWNED=Ahogado
 ELDER_GUARDIAN=Guardián anciano
 ENDER_DRAGON=Dragón del End
 ENDERMAN=Enderman
 ENDERMITE=Endermite
 EVOKER=Evocador
-FOX=Zorro
-FROG=Rana
 GHAST=Ghast
-GLOW_SQUID=Calamar brillante
-GOAT=Cabra
 GUARDIAN=Guardián
-HAPPY_GHAST=Ghast feliz
 HOGLIN=Hoglin
-HORSE=Caballo
 HUSK=Zombi momificado
 ILLUSIONER=Ilusionista
-IRON_GOLEM=Gólem de hierro
-LLAMA=Llama
 MAGMA_CUBE=Cubo de magma
-MOOSHROOM=Vaca hongo
-MULE=Mula
-OCELOT=Ocelote
-PANDA=Panda
-PARROT=Loro
 PHANTOM=Fantasma
-PIG=Cerdo
 PIGLIN=Piglin
 PIGLIN_BRUTE=Piglin bruto
 PILLAGER=Saqueador
-POLAR_BEAR=Oso polar
-PUFFERFISH=Pez globo
-RABBIT=Conejo
 RAVAGER=Devastador
-SALMON=Salmón
-SHEEP=Oveja
 SHULKER=Shulker
 SILVERFISH=Lepisma
 SKELETON=Esqueleto
-SKELETON_HORSE=Caballo esqueleto
 SLIME=Slime
-SNIFFER=Rastreador
-SNOW_GOLEM=Gólem de nieve
 SPIDER=Araña
-SQUID=Calamar
 STRAY=Esqueleto glacial
-STRIDER=Lavagante
-TADPOLE=Renacuajo
-TRADER_LLAMA=Llama de mercader
-TROPICAL_FISH=Pez tropical
-TURTLE=Tortuga
 VEX=Ánima
-VILLAGER=Aldeano
 VINDICATOR=Vindicador
-WANDERING_TRADER=Mercader ambulante
 WARDEN=Warden
 WITCH=Bruja
 WITHER=Wither
 WITHER_SKELETON=Esqueleto Wither
-WOLF=Lobo
 ZOGLIN=Zoglin
 ZOMBIE=Zombi
-ZOMBIE_HORSE=Caballo zombi
 ZOMBIE_VILLAGER=Aldeano zombi
 ZOMBIFIED_PIGLIN=Piglin zombificado'''.splitlines())
+MYTHIC_NON_HOSTILE = {'astral_grillo','astral_chocobo','astral_escarabajo','astral_lagarto','astral_ave','astral_pterodactilo'}
 
 
 def catalog():
@@ -132,8 +89,8 @@ def catalog():
     mobs = {}
     for file in sorted((ROOT / 'build/mythicmobs/mobs').glob('*.yml')):
         for mid, row in (yaml.safe_load(file.read_text(encoding='utf8')) or {}).items():
-            if not isinstance(row,dict) or any(x in mid for x in ('pet_','npc_','vendedor','estatua','montura','invocacion')): continue
-            if row.get('Options',{}).get('Invincible') or row.get('Type') in ('VILLAGER','ARMOR_STAND','ITEM_DISPLAY'): continue
+            if not isinstance(row,dict) or mid in MYTHIC_NON_HOSTILE or any(x in mid for x in ('pet_','npc_','vendedor','estatua','montura','invocacion')): continue
+            if row.get('Options',{}).get('Invincible') or row.get('Type') in ('VILLAGER','ARMOR_STAND','ITEM_DISPLAY','HORSE','SKELETON_HORSE','PARROT'): continue
             mobs['mythic_'+mid] = dict(name=mid.replace('astral_','').replace('_',' ').capitalize(), internal=mid)
     return rows, mobs
 

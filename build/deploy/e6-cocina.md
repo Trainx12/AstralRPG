@@ -4,9 +4,9 @@ Preparado local, privado por defecto. Sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/cocina/AstralCocina.jar | plugins/AstralCocina.jar | `93160fe2c82b20392c37d62ce142d92b630d94ef85ca840af5b4f5e61cb8af8e` |
-| build/cocina/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `7b8d87f5827d1bfbdc5e179a55a0d10a992827a10596e150878003aa5f52fb21` |
-| build/cocina/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `44ac21277269c878e478645021ef45d704dbbb48d8e7a529b84678b8325ad8ba` |
+| build/cocina/AstralCocina.jar | plugins/AstralCocina.jar | `df0b68449a4d8b014442315c198410535623466d01a64a441d9d5b7d2838f1d6` |
+| build/cocina/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `4368afd5d2f0ef5824e23b6ef44bc8e028391bc2791e4462fbc0084055392e30` |
+| build/cocina/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `7b57f2fa82354f2d891ed82e28ac7bf65f1bc50fb111ec66c9125db20809e577` |
 | build/cocina/astral_economia.sk | plugins/Skript/scripts/astral_economia.sk | `d8b5bef03af723ad9116fabbb0919898e3f0972a5fe7643fc4ef5d127c7d5b06` |
 | build/cocina/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `93eb056b8763a4f9c85cedab2a7c58827aaa77c81c290d18cbf6071c1ffb0f03` |
 | build/cocina/tab.yml | plugins/TAB/config.yml | `e55d6705329fbbcc0db53cdc0396f55d040d5ae78375fd4c5b74be36a1f3f904` |
@@ -77,5 +77,3 @@ tablas de drops: ingredientes actuales de pesca/cultivos/drops, API canónica E5
 `magicLuck` para E7 preparadas. Conectar los IDs reales al implementar esas tandas.
 Revisión visual con cliente y conjunto remoto de plugins pendiente.
 Balance, persistencia y API: `docs/COCINA.md`. Ensayo: `build/cocina/pruebas.json`.
-
-Verificado con este JAR: 86 controles de runtime, 10 de entrega y 2 de Skript sin fallas. Muerte real, consumo desde cliente, reconexión y reinicio completos. Proveedor Vault y boya de pesca simulados; revisión visual y conjunto remoto pendientes.

@@ -52,7 +52,7 @@ final class AstralExpansionCombat implements Listener {
     };}
     void ring(Fight f,Location at,double radius){Particle pt=particle(f.id);for(int i=0;i<32;i++){double a=i*Math.PI/16;f.owner.spawnParticle(pt,at.clone().add(Math.cos(a)*radius,.2,Math.sin(a)*radius),1,0,0,0,0);}}
     void warn(Fight f,Location at,double radius,String name){
-        f.owner.sendActionBar(Component.text("¡"+name+"! Salí del círculo."));f.owner.playSound(at,Sound.BLOCK_NOTE_BLOCK_CHIME,.8f,.7f);
+        f.owner.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§e¡"+name+"! §cSalí del círculo"));f.owner.playSound(at,Sound.BLOCK_NOTE_BLOCK_CHIME,.8f,.7f);
         ring(f,at,radius);later(f,5,()->ring(f,at,radius));
     }
     static void impactFx(org.bukkit.plugin.java.JavaPlugin host,Location at,double radius,Collection<UUID> viewers){impactFx(host,at,radius,Color.AQUA,viewers);}

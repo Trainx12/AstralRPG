@@ -3,14 +3,14 @@
   "output_checks": 9,
   "failures": 0,
   "sha256": {
-    "AstralArmadurasNuevas.jar": "131144d91c73852f763fffaec70982088bd2b03c8f7dc3fb3aeaafa39b2987f8",
-    "AstralColecciones.jar": "a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d",
-    "AstralLore.jar": "4972a5154ee7445fb9b4a024ebc9e7f517e2d66db06be09262bb1c7c32fb131f",
-    "AstralRaros.jar": "8d6dc5cd527f53daf88c4682156b533e3ace13a7de1547d9c7bf9dbb84dda59a",
-    "AstralSets.jar": "a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62",
-    "config.yml": "bca912bd3e63d3cae4c956ec4a5bceb22702b9b7290c30e2ecca9c9aecf217c7",
+    "AstralArmadurasNuevas.jar": "1bddfc8755d854446feceae621094e7dbcc99a9991ca6af22979de87be3c583b",
+    "AstralColecciones.jar": "b8e1685d343601ce6b24dd6fe08c4985e06c7bb3fcf368e1ff109b169395d6b5",
+    "AstralLore.jar": "d5344886ef587f9fc144e609a421c0d7720c4cb4ff372f024db8382ee1e20fec",
+    "AstralRaros.jar": "d2c420345099e18e22d9a08de407072302a6841c361639b334c5669a19e09d28",
+    "AstralSets.jar": "86de1d7c64f248e141985bb2d8245c1775a862bd79a217ebf90c38b9c2dc3f7c",
+    "config.yml": "2a2c92fee158577bbbda76ef5d9c93b8889f5abfc937e474f7d8fda0c1f23798",
     "guia_astral.yml": "9b2d77d1292501c8c11f83a3ba2cfa636acae0d6cb29e6223c1ff0b212b4fc9e",
-    "pack-delta.zip": "7427e43bf6da59d8ace1ad8eda59901d4fb781732c8733a721c0fa172fdba888",
+    "pack-delta.zip": "3154f6ed3c248a5c6f2707d19ad11065d0526e15c098867452ad32e390e62e2e",
     "principal.yml": "37e5d9246f2adaacde655e8876b67d0d28459a7e1c4ef81210f75de0edf7e8a0"
   }
 }

@@ -7,13 +7,13 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `4972a5154ee7445fb9b4a024ebc9e7f517e2d66db06be09262bb1c7c32fb131f` |
+| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `d5344886ef587f9fc144e609a421c0d7720c4cb4ff372f024db8382ee1e20fec` |
 | `build/lore/config.yml` | `plugins/AstralLore/config.yml (sólo primera instalación)` | `d50cb4f89303ce85e923e1fc131104b92744ccb46c3682e6417d01f3e6fecd31` |
 | `build/lore/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `ec725c4e6ce3a4ace01b4958696350615e941254bd05531a3c4d3ef09bd984dd` |
 | `build/lore/lore-skills.yml` | `plugins/MythicMobs/Skills/lore-skills.yml` | `99d4874d5de9e4e52b066e6aea6e60bd783f58c6b176603b9e4b08ec7104c6e0` |
 | `build/lore/misiones.yml` | `plugins/DeluxeMenus/gui_menus/misiones.yml` | `13ee27fa17d9b2d859efae386f3a8260a14b65272439bb2d6af703294bf2bea6` |
 | `build/lore/model-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `10172877f31aacd54a6b5048f68364d76ad715689588227a09f736d88d03d053` |
-| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `b809ea730413c0eab78ec04c01c3b11f7121ab77377d3358a7fe75134624f745` |
+| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `d0327a445ff45bd8a8527832ad58f4d9cdb1c6a2d3716bd1f8746ce39ebb4a57` |
 | `build/lore/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `1aac70f9ecc3207d594ab8d8de6d3f86cfbc1c34e5f082929c8eaf8dc3d8d058` |
 | `build/models/astral_eco_primer_guardian.bbmodel` | `plugins/BetterModel/models/astral_eco_primer_guardian.bbmodel` | `e0bf8b608580ef67b470fdb43b08b1ec9b68dd76b5b360bc9e26a59ca6c64dde` |
 | `datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem` | `plugins/WorldEdit/schematics/observatorio.schem` | `3d22415fcad3c0a476ee58e08c5ddea0c0e8fbed62fdd0473bf5a5ba3ad63241` |

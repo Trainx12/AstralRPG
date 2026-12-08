@@ -61,7 +61,7 @@ sets:
     four: '4p: aliento en cono cada 40 s (80% espada); +10% estadísticas en el End.'
 items:
   escarcha_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_escarcha_helmet",type:"armor",set:"escarcha",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:escarcha"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Escarcha Eterna","italic":false,"color":"light_purple"},minecraft:item_model="astral:escarcha_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_escarcha_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
@@ -81,7 +81,7 @@ items:
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Yeti de la Cumbre","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   tormenta_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_tormenta_helmet",type:"armor",set:"tormenta",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:tormenta"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Tormenta","italic":false,"color":"light_purple"},minecraft:item_model="astral:tormenta_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_tormenta_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival con
@@ -105,7 +105,7 @@ items:
     puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival con
     lluvia","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   paladin_solar_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_paladin_solar_helmet",type:"armor",set:"paladin_solar",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:paladin_solar"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Paladín Solar","italic":false,"color":"light_purple"},minecraft:item_model="astral:paladin_solar_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_paladin_solar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
@@ -127,7 +127,7 @@ items:
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Trainx, jefe del Santuario","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   nigromante_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_nigromante_helmet",type:"armor",set:"nigromante",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:nigromante"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Nigromante","italic":false,"color":"light_purple"},minecraft:item_model="astral:nigromante_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_nigromante_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba / Coloso
@@ -151,7 +151,7 @@ items:
     puede ascender.","italic":false,"color":"gray"},{"text":"Momia de la Tumba / Coloso
     de Minas Olvidadas","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   reliquia_antigua_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_reliquia_antigua_helmet",type:"armor",set:"reliquia_antigua",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:reliquia_antigua"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Reliquia Antigua","italic":false,"color":"light_purple"},minecraft:item_model="astral:reliquia_antigua_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_reliquia_antigua_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
@@ -175,7 +175,7 @@ items:
     puede ascender.","italic":false,"color":"gray"},{"text":"Páginas 10/20/30/40;
     ruinas resueltas: 1/8 por pieza, una tirada por ruina","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   golem_hierro_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_golem_hierro_helmet",type:"armor",set:"golem_hierro",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:golem_hierro"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Gólem de Hierro","italic":false,"color":"light_purple"},minecraft:item_model="astral:golem_hierro_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_golem_hierro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro: niveles
@@ -199,7 +199,7 @@ items:
     puede ascender.","italic":false,"color":"gray"},{"text":"Colección Hierro: niveles
     3/5/7/10","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   espectro_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_espectro_helmet",type:"armor",set:"espectro",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:espectro"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Espectro","italic":false,"color":"light_purple"},minecraft:item_model="astral:espectro_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_espectro_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival de
@@ -223,7 +223,7 @@ items:
     puede ascender.","italic":false,"color":"gray"},{"text":"Mobs del Survival de
     noche","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   dragon_estelar_helmet: 'minecraft:leather_helmet[minecraft:custom_data={astral:{id:"e13_dragon_estelar_helmet",type:"armor",set:"dragon_estelar",tier:1,piece:"helmet",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Casco
-    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_helmet",minecraft:equippable={"slot":"head","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
+    · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: no se
     puede ascender.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'

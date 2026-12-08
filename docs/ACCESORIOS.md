@@ -29,10 +29,10 @@ para combinar o vender, sin aumentar stats.
 
 | Ampliación | Plata | Niveles de colección sumados |
 |---|---:|---:|
-| 2 → 3 | 2.500 | 5 |
-| 3 → 4 | 10.000 | 15 |
-| 4 → 5 | 40.000 | 30 |
-| 5 → 6 | 150.000 | 50 |
+| 2 → 3 | 250.000 | 5 |
+| 3 → 4 | 1.000.000 | 15 |
+| 4 → 5 | 3.000.000 | 30 |
+| 5 → 6 | 8.000.000 | 50 |
 
 Suma niveles E2 de `oak`, `iron`, `amethyst`, `wheat`, `cod`, `vanilla_zombie`.
 El pago usa Vault y sólo amplía después de una transacción exitosa.

@@ -52,6 +52,15 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     String cfg(String kind,String field){return getConfig().getString("hunts."+kind+"."+field);}
     @Override public void onEnable(){
         saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        boolean migrated=false;
+        for(String k:IDS){
+            String path="armor."+k+".helmet",v=getConfig().getString(path,"");
+            if(v.contains("\"asset_id\":\"astral:"+k+"\"")){
+                getConfig().set(path,v.replace(",\"asset_id\":\"astral:"+k+"\"",",\"equip_sound\":\"minecraft:item.armor.equip_leather\""));
+                migrated=true;
+            }
+        }
+        if(migrated)saveConfig();
         try {data=new YamlConfiguration();File f=new File(getDataFolder(),"data.yml");if(f.exists())data.load(f);}
         catch(Exception ex){healthy=false;getLogger().severe("Datos de cazas inválidos: no se sobrescriben. "+ex.getMessage());}
         var sets=(AstralSets)Bukkit.getPluginManager().getPlugin("AstralSets");
@@ -81,11 +90,29 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     boolean nearby(Player a,Player b,double range){return a.getWorld()==b.getWorld()&&a.getLocation().distanceSquared(b.getLocation())<=range*range;}
     boolean eligible(Player p){return enabled(p)&&!p.isDead()&&(p.getGameMode()==GameMode.SURVIVAL||p.getGameMode()==GameMode.ADVENTURE);}
     void store(Hunt h){if(h.trial)return;dirty=true;String r=path(h.owner)+"contract.";data.set(r+"kind",h.kind);data.set(r+"level",h.level);data.set(r+"tier",h.tier);data.set(r+"renac",h.renac);data.set(r+"kills",h.kills);}
+    static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
+    void fixHelmets(Player p){
+        for(ItemStack it:p.getInventory().getContents()){
+            if(it==null||it.getType()!=Material.LEATHER_HELMET||!it.hasItemMeta())continue;
+            var m=it.getItemMeta();String cs=m.getAsComponentString();
+            if(!cs.contains("caza_")||!cs.contains("_helmet"))continue;
+            if(m.hasEquippable()){var eq=m.getEquippable();if(eq.getModel()!=null){eq.setModel(null);m.setEquippable(eq);it.setItemMeta(m);}}
+        }
+    }
     boolean accept(Player p,String kind,int level){
-        if(!eligible(p)||!Arrays.asList(IDS).contains(kind)||level<1||level>5||hunts.containsKey(p.getUniqueId())||!survival(p,kind)||!data.getList(path(p)+"rewards",List.of()).isEmpty())return false;
-        if(hunter(p)<getConfig().getInt("levels."+level+".hunter")||tier(p)<getConfig().getInt("levels."+level+".tier")){p.sendMessage("§cTodavía no desbloqueaste ese nivel de encargo.");return false;}
+        if(!eligible(p)||!Arrays.asList(IDS).contains(kind)||level<1||level>5)return false;
+        if(hunts.containsKey(p.getUniqueId())){p.sendMessage("§cYa tenés un encargo activo ("+cfg(hunts.get(p.getUniqueId()).kind,"name")+"). Terminalo o usá /cazas cancelar.");return false;}
+        if(!data.getList(path(p)+"rewards",List.of()).isEmpty()){p.sendMessage("§cPrimero cobrá tu botín pendiente con /cazas cobrar.");return false;}
+        if(!survival(p,kind)){p.sendMessage("§cEsta caza se inicia en: §f"+String.join(", ",getConfig().getStringList("hunts."+kind+".worlds"))+"§c.");return false;}
+        int reqHunter=getConfig().getInt("levels."+level+".hunter"),reqTier=getConfig().getInt("levels."+level+".tier");
+        if(hunter(p)<reqHunter||tier(p)<reqTier){
+            List<String> faltan=new ArrayList<>();
+            if(hunter(p)<reqHunter)faltan.add("Cazador Nv "+reqHunter+" (sos Nv "+hunter(p)+")");
+            if(tier(p)<reqTier)faltan.add("Tier "+reqTier+" (sos T"+tier(p)+")");
+            p.sendMessage("§cPara encargo Nivel "+level+" necesitás: §f"+String.join(" y ",faltan)+"§c.");return false;
+        }
         double cost=getConfig().getDouble("levels."+level+".price");
-        if(!pay(p,cost)){p.sendMessage("§cNo alcanza la plata o falta la economía.");return false;}
+        if(!pay(p,cost)){p.sendMessage("§cNecesitás §f"+fmt((long)cost)+"$ §cpara aceptar este encargo (o falta economía).");return false;}
         Hunt h=new Hunt(p.getUniqueId(),kind,level,tier(p),Math.clamp(score(p,"astral.renac",0),0,100),0);hunts.put(h.owner,h);store(h);
         if(!save()){refund(p,cost);hunts.remove(h.owner);return false;}
         p.sendMessage("§aEncargo aceptado: "+cfg(kind,"name")+". /cazas cancelar para abandonarlo sin devolución.");return true;
@@ -124,7 +151,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         m.setPersistent(false);m.setRemoveWhenFarAway(false);m.addScoreboardTag("astral.jefe");m.addScoreboardTag("astral.sinestados");m.addScoreboardTag("clearlag_exclude");m.getPersistentDataContainer().set(key("encounter"),PersistentDataType.STRING,h.owner.toString());
         m.setTarget(p);h.fighters.clear();h.fighters.add(h.owner);for(Player ally:party(p))if(eligible(ally)&&nearby(p,ally,48))h.fighters.add(ally.getUniqueId());
         for(Player viewer:m.getWorld().getPlayers())if(!h.fighters.contains(viewer.getUniqueId()))viewer.hideEntity(this,m);
-        p.showTitle(Title.title(Component.text(cfg(h.kind,"name")),Component.text("¡El encargo empieza ahora!")));return true;
+        p.showTitle(Title.title(Component.empty(),LegacyComponentSerializer.legacySection().deserialize("§d"+cfg(h.kind,"name")+" §7· ¡El encargo empieza ahora!"),Title.Times.times(Duration.ofMillis(150),Duration.ofMillis(1500),Duration.ofMillis(250))));return true;
     }
     double hit(Hunt h){return getConfig().getDouble("damage."+h.tier)*getConfig().getDouble("levels."+h.level+".damage")*(1+.15*h.phaseLevel)*(Bukkit.getPluginManager().isPluginEnabled("AstralProgression")?1:1+.5*h.renac);}
     LivingEntity boss(Hunt h){return h.boss==null?null:Bukkit.getEntity(h.boss) instanceof LivingEntity l?l:null;}
@@ -144,7 +171,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     void ring(Hunt h,Location at,Particle particle,double radius){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48))for(int i=0;i<40;i++){double a=i*Math.PI/20;p.spawnParticle(particle,at.clone().add(Math.cos(a)*radius,.2,Math.sin(a)*radius),1,0,0,0,0);}}}
     void warn(Hunt h,Location at,String msg,Particle particle){warn(h,at,msg,particle,4,true);}
     void warn(Hunt h,Location at,String msg,Particle particle,double radius){warn(h,at,msg,particle,radius,true);}
-    void warn(Hunt h,Location at,String msg,Particle particle,double radius,boolean showTitle){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48)){if(showTitle)p.showTitle(Title.title(Component.text(msg),Component.text("¡Movete de la zona marcada!")));else p.sendActionBar(Component.text(msg+" Salí del círculo."));p.playSound(at,Sound.BLOCK_NOTE_BLOCK_CHIME,.8f,.6f);}}ring(h,at,particle,radius);if(showTitle)later(h,6,()->ring(h,at,particle,radius));}
+    void warn(Hunt h,Location at,String msg,Particle particle,double radius,boolean showTitle){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48)){p.sendActionBar(LegacyComponentSerializer.legacySection().deserialize(showTitle?"§e"+msg+" §7· §cMovete de la zona marcada":"§e"+msg+" §cSalí del círculo"));p.playSound(at,Sound.BLOCK_NOTE_BLOCK_CHIME,.8f,.6f);}}ring(h,at,particle,radius);if(showTitle)later(h,6,()->ring(h,at,particle,radius));}
     void later(Hunt h,int ticks,Runnable action){UUID id=h.boss;Bukkit.getScheduler().runTaskLater(this,()->{if(healthy&&id!=null&&id.equals(h.boss)&&boss(h)!=null&&hunts.get(h.owner)==h)action.run();},ticks);}
     void animate(Hunt h,String state){LivingEntity m=boss(h);if(m!=null)MythicBukkit.inst().getAPIHelper().castSkill(m,"e4_"+state);}
     void area(Hunt h,Location at,double radius,double factor,PotionEffectType effect,boolean pull){LivingEntity m=boss(h);if(m==null)return;AstralExpansionCombat.impactFx(this,at,radius,bossColor(h.kind),h.fighters);for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p==null||!eligible(p)||p.getWorld()!=at.getWorld()||p.getLocation().distanceSquared(at)>radius*radius)continue;
@@ -233,7 +260,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         // Guardar retiro antes de entregar evita duplicación por reconexión; revisar respaldo ante caída justo aquí.
         data.set(path(p)+"rewards",null);if(save())for(ItemStack i:rewards)p.getInventory().addItem(i);
     }
-    void craft(Player p,String kind,String piece){piece=Map.of("casco","helmet","pechera","chestplate","pantalones","leggings","botas","boots").getOrDefault(piece,piece);if(!eligible(p)||!Arrays.asList(IDS).contains(kind)||!Arrays.asList(PIECES).contains(piece)||p.getInventory().firstEmpty()<0)return;int need=32;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING)))need-=i.getAmount();if(need>0){p.sendMessage("§cNecesitás 32 materiales de esa caza.");return;}need=32;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING))){int n=Math.min(need,i.getAmount());i.setAmount(i.getAmount()-n);need-=n;if(need==0)break;}p.getInventory().addItem(armor(kind,piece));}
+    void craft(Player p,String kind,String piece){piece=Map.of("casco","helmet","pechera","chestplate","pantalones","leggings","botas","boots").getOrDefault(piece,piece);if(!eligible(p)||!Arrays.asList(IDS).contains(kind)||!Arrays.asList(PIECES).contains(piece))return;if(p.getInventory().firstEmpty()<0){p.sendMessage("§cDejá al menos 1 lugar libre en tu inventario para fabricar esa pieza.");return;}int have=0;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING)))have+=i.getAmount();if(have<32){p.sendMessage("§cTe faltan §f"+(32-have)+" × "+cfg(kind,"material-name")+" §c(tenés "+have+"/32).");return;}int need=32;for(ItemStack i:p.getInventory().getStorageContents())if(i!=null&&kind.equals(i.getItemMeta().getPersistentDataContainer().get(key("material"),PersistentDataType.STRING))){int n=Math.min(need,i.getAmount());i.setAmount(i.getAmount()-n);need-=n;if(need==0)break;}p.getInventory().addItem(armor(kind,piece));p.sendMessage("§a¡Fabricaste una pieza de "+cfg(kind,"set-name")+"!");}
     void rank(Player p){p.sendMessage("§6Cazas semanales · "+week());var rows=data.getConfigurationSection("weeks."+week());if(rows!=null)rows.getKeys(false).stream().sorted(Comparator.comparingInt((String u)->rows.getInt(u)).reversed().thenComparing(u->u)).limit(10).forEach(u->p.sendMessage("§e"+data.getString("players."+u+".name","Cazador")+": "+rows.getInt(u)));}
     Component title(){String raw=getConfig().getString("title");return LegacyComponentSerializer.legacyAmpersand().deserialize(raw).font(NamespacedKey.fromString("astral:e4"));}
     ItemStack button(String name,String icon,String... lines){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(Component.text(name));m.setItemModel(NamespacedKey.fromString("astral:items_expansion/"+icon));m.lore(Arrays.stream(lines).map(Component::text).toList());i.setItemMeta(m);return i;}
@@ -260,7 +287,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void phoenix(EntityDamageEvent e){if(e.getEntity() instanceof Player p&&eligible(p)&&pieces(p,"brasas")==4&&e.getFinalDamage()>=p.getHealth()&&e.getCause()!=EntityDamageEvent.DamageCause.VOID&&ready(p,"fenix",300000)){e.setCancelled(true);p.setHealth(p.getAttribute(Attribute.MAX_HEALTH).getValue()*.3);p.sendMessage("§6¡Fénix te devuelve a la pelea! (5 min de recarga)");}}
     @EventHandler public void npc(PlayerInteractEntityEvent e){if(e.getHand()==EquipmentSlot.HAND&&e.getRightClicked().getUniqueId().toString().equals(getConfig().getString("npc"))){e.setCancelled(true);if(enabled(e.getPlayer()))open(e.getPlayer(),1);}}
-    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)||e.getClickedInventory()!=v.inv||!e.getClick().isLeftClick())return;int s=e.getRawSlot();if(s==45)open(p,Math.max(1,v.level-1));else if(s==53)open(p,Math.min(5,v.level+1));else if(s==49)claim(p);else if(s==51)rank(p);else for(int i=0;i<4;i++)if(s==28+i*2){p.closeInventory();if(!accept(p,IDS[i],v.level))p.sendMessage("§7No se pudo aceptar: revisá mundo, nivel, encargo activo y botín pendiente.");}}
+    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)||e.getClickedInventory()!=v.inv||!e.getClick().isLeftClick())return;int s=e.getRawSlot();if(s==45)open(p,Math.max(1,v.level-1));else if(s==53)open(p,Math.min(5,v.level+1));else if(s==49)claim(p);else if(s==51)rank(p);else for(int i=0;i<4;i++)if(s==28+i*2){p.closeInventory();accept(p,IDS[i],v.level);}}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     void visibility(Player p){
         String npcId=getConfig().getString("npc");if(npcId!=null)try{Entity npc=Bukkit.getEntity(UUID.fromString(npcId));if(npc!=null){if(enabled(p))p.showEntity(this,npc);else p.hideEntity(this,npc);}}catch(IllegalArgumentException ex){getLogger().warning("UUID de Maestra inválido");}
@@ -269,7 +296,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
             for(UUID id:ids){Entity entity=Bukkit.getEntity(id);if(entity!=null){if(enabled(p)&&h.fighters.contains(p.getUniqueId()))p.showEntity(this,entity);else p.hideEntity(this,entity);}}
         }
     }
-    @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());visibility(e.getPlayer());}
+    @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());visibility(e.getPlayer());if(enabled(e.getPlayer()))fixHelmets(e.getPlayer());}
     @EventHandler public void quit(PlayerQuitEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);var a=access.remove(e.getPlayer().getUniqueId());if(a!=null)e.getPlayer().removeAttachment(a);}
     @EventHandler public void world(PlayerChangedWorldEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);e.getPlayer().resetPlayerTime();visibility(e.getPlayer());}
     @EventHandler public void died(PlayerDeathEvent e){Hunt h=hunts.get(e.getEntity().getUniqueId());if(h!=null)retreat(h);}
@@ -279,7 +306,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         if(a.length==2&&a[0].equals("publico")&&s.hasPermission("astral.cazas.admin")){if(!Set.of("si","no").contains(a[1]))return true;publico=a[1].equals("si");getConfig().set("publico",publico);saveConfig();for(Player p:Bukkit.getOnlinePlayers()){permission(p);visibility(p);if(!enabled(p)){Hunt h=hunts.get(p.getUniqueId());if(h!=null)retreat(h);if(p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}}s.sendMessage("Cazas público: "+publico);return true;}
         if(!(s instanceof Player p)||!enabled(p)){s.sendMessage("Este sistema todavía está en preparación.");return true;}
         try{if(a.length==0)open(p,1);else switch(a[0]){
-            case "aceptar"->{if(a.length==3&&!accept(p,a[1],Integer.parseInt(a[2])))p.sendMessage("§cRevisá requisitos, mundo, encargo y botín pendiente.");}
+            case "aceptar"->{if(a.length==3)accept(p,a[1],Integer.parseInt(a[2]));else p.sendMessage("§7Uso: /cazas aceptar <colmena|eclipse|brasas|vacio> <1..5>");}
             case "prueba"->{if(a.length==3&&owner(p)&&p.hasPermission("astral.cazas.admin")&&p.getWorld().getName().equals("sala_dueno")&&eligible(p)&&!hunts.containsKey(p.getUniqueId())&&Arrays.asList(IDS).contains(a[1])){int level=Integer.parseInt(a[2]);if(level>=1&&level<=5){Hunt h=new Hunt(p.getUniqueId(),a[1],level,tier(p),Math.clamp(score(p,"astral.renac",0),0,100),0);h.trial=true;h.kills=goal(h);hunts.put(h.owner,h);if(!summon(p,h))hunts.remove(h.owner);}}}
             case "equipo"->{if(a.length==2&&owner(p)&&p.hasPermission("astral.cazas.admin")&&Arrays.asList(IDS).contains(a[1])&&p.getWorld().getName().equals("sala_dueno")){for(String piece:PIECES)p.getInventory().addItem(armor(a[1],piece)).values().forEach(i->p.getWorld().dropItem(p.getLocation(),i));}}
             case "cancelar"->cancel(p);case "cobrar"->claim(p);case "ranking"->rank(p);

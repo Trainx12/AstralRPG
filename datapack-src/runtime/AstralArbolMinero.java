@@ -133,17 +133,76 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
         double price=1000d*level(p);if(!reg.getProvider().withdrawPlayer(p,price).transactionSuccess())return false;
         s.powder+=s.spent;s.spent=0;s.levels.clear();s.active="";s.until=0;save(p.getUniqueId());return true;
     }
+    static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
+    long missingForHeart(State s,int targetHeart){
+        if(targetHeart<=1||targetHeart>THRESHOLDS.length)return 0;
+        return Math.max(0L,THRESHOLDS[targetHeart-1]-(long)s.progress);
+    }
+    String buyFailReason(Player p,Node n){
+        State s=states.get(p.getUniqueId());int r=rank(p,n.id);long cost=100L*(r+1)*(r+1);
+        if(r>=n.max)return "§e"+n.name+" ya está en su nivel máximo ("+n.max+"/"+n.max+").";
+        if(level(p)<n.unlock){long miss=missingForHeart(s,n.unlock);return "§cNecesitás Corazón Astral nivel "+n.unlock+" (sos nivel "+level(p)+"). Subilo minando: te faltan §f"+fmt(miss)+" §cpuntos de progreso.";}
+        if(!n.parent.isEmpty()&&rank(p,n.parent)==0)return "§cPrimero tenés que aprender el nodo anterior: §f"+node(n.parent).name+"§c.";
+        if(points(p)<1)return "§cTe falta 1 punto de árbol (tenés 0 libres). Subí tu Corazón Astral minando para ganar +3 puntos por nivel.";
+        if(s.powder<cost)return "§cTe faltan §f"+fmt(cost-s.powder)+" §cde Polvo de Minas para mejorar "+n.name+" (tenés "+fmt(s.powder)+"/"+fmt(cost)+").";
+        return "§cNo se pudo mejorar "+n.name+".";
+    }
+    String resetFailReason(Player p){
+        State s=states.get(p.getUniqueId());
+        if(s.levels.isEmpty())return "§eTodavía no aprendiste ningún nodo para reiniciar.";
+        var reg=Bukkit.getServicesManager().getRegistration(Economy.class);
+        if(reg==null)return "§cLa economía del servidor no está disponible en este momento.";
+        double price=1000d*level(p);double bal=reg.getProvider().getBalance(p);
+        if(bal<price)return "§cTe faltan §f"+fmt((long)Math.ceil(price-bal))+"$ §cpara reiniciar el árbol (cuesta "+fmt((long)price)+"$, tenés "+fmt((long)bal)+"$).";
+        return "§cNo se pudo reiniciar el árbol.";
+    }
     public void open(Player p){
         if(!enabled(p)){p.sendMessage("§eEl Árbol Minero todavía está en prueba privada, o las colecciones están cargando.");return;}refresh(p);
-        State s=states.get(p.getUniqueId());Inventory inv=Bukkit.createInventory(new View(),54,Component.text("\ue900\ue901\ue902\ue903\ue905").font(Key.key("astral:e3")));
-        for(Node n:nodes){int r=rank(p,n.id);ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();m.setItemModel(new NamespacedKey("astral","e3/"+n.id));m.displayName(text("§6"+n.name+" §e"+r+"/"+n.max));m.lore(List.of(text("§7"+n.effect),text("§7Corazón "+n.unlock+" · "+(n.parent.isEmpty()?"Raíz":"Requiere "+node(n.parent).name)),text("§bCosto: "+100L*(r+1)*(r+1)+" polvo + 1 punto"),text(n.branch.equals("Activas")?"§aIzq: aprender · Der: elegir (una activa)":"§aClic para mejorar")));item.setItemMeta(m);inv.setItem(n.slot,item);}
-        inv.setItem(45,button("Corazón Astral "+level(p)+" · "+points(p)+" puntos", "Polvo: "+s.powder+" · Progreso: "+(long)s.progress));
-        inv.setItem(49,button("Reiniciar árbol", "Devuelve "+s.spent+" polvo · "+1000*level(p)+" plata. Shift + clic para confirmar."));
-        inv.setItem(53,button("Volver al menú", "Activa: "+s.active+" · Agachate y hacé clic derecho con un pico."));p.openInventory(inv);
+        State s=states.get(p.getUniqueId());int lv=level(p),pts=points(p);
+        Inventory inv=Bukkit.createInventory(new View(),54,Component.text("\ue900\ue901\ue902\ue903\ue905").font(Key.key("astral:e3")));
+        for(Node n:nodes){
+            int r=rank(p,n.id);long cost=100L*(r+1)*(r+1);
+            ItemStack item=new ItemStack(Material.PAPER);var m=item.getItemMeta();m.setItemModel(new NamespacedKey("astral","e3/"+n.id));
+            m.displayName(text("§6"+n.name+" §e"+r+"/"+n.max));
+            List<Component> lore=new ArrayList<>();
+            lore.add(text("§7"+n.effect));
+            if(lv<n.unlock){
+                long miss=missingForHeart(s,n.unlock);
+                lore.add(text("§cNecesita Corazón Astral Nv "+n.unlock+" (nivel del árbol)"));
+                lore.add(text("§7Se sube minando: te faltan §f"+fmt(miss)+" §7puntos"));
+            }else{
+                lore.add(text("§aCorazón Astral Nv "+n.unlock+" desbloqueado ✓"));
+            }
+            if(n.parent.isEmpty())lore.add(text("§7Nodo inicial de la rama "+n.branch));
+            else if(rank(p,n.parent)>0)lore.add(text("§aRequiere "+node(n.parent).name+" ✓"));
+            else lore.add(text("§cRequiere aprender antes: "+node(n.parent).name));
+            if(r>=n.max){
+                lore.add(text("§a¡Nivel máximo alcanzado!"));
+                if(n.branch.equals("Activas"))lore.add(text(s.active.equals(n.id)?"§6Activa seleccionada ✓":"§eClic derecho: seleccionar como habilidad activa"));
+            }else{
+                lore.add(text("§bCosto: "+fmt(cost)+" polvo + 1 punto §7(tenés "+fmt(s.powder)+" polvo, "+pts+" pts)"));
+                lore.add(text(n.branch.equals("Activas")?"§aIzq: aprender · Der: elegir (sólo 1 activa)":"§aClic para mejorar"));
+            }
+            m.lore(lore);item.setItemMeta(m);inv.setItem(n.slot,item);
+        }
+        List<String> heartLore=new ArrayList<>();
+        heartLore.add("§7Es tu nivel del Árbol Minero (+3 puntos por nivel).");
+        heartLore.add("§7Se sube minando minerales, en Minas Astrales y con XP de Minería.");
+        if(lv<THRESHOLDS.length){
+            long missNext=missingForHeart(s,lv+1);
+            heartLore.add("§fProgreso: "+fmt((long)s.progress)+" / "+fmt(THRESHOLDS[lv])+" §7(faltan "+fmt(missNext)+" para Nv "+(lv+1)+")");
+        }else heartLore.add("§a¡Corazón Astral al máximo (Nv 10/10)!");
+        heartLore.add("§bPolvo de Minas: §f"+fmt(s.powder)+" §7(ganás al minar bloques)");
+        heartLore.add("§ePuntos libres: §f"+pts+" / "+(3*lv));
+        inv.setItem(45,button("Corazón Astral · Nv "+lv+"/10", heartLore));
+        inv.setItem(49,button("Reiniciar árbol", List.of("§7Devuelve "+fmt(s.spent)+" polvo y libera todos tus puntos.","§6Costo: "+fmt(1000L*lv)+"$","§eShift + clic para confirmar.")));
+        Node act=s.active.isEmpty()?null:node(s.active);
+        inv.setItem(53,button("Volver al menú", List.of("§7Habilidad activa: §e"+(act==null?"Ninguna elegida":act.name),"§7Usala agachándote + clic derecho con un pico.")));
+        p.openInventory(inv);
     }
     Component text(String value){return LegacyComponentSerializer.legacySection().deserialize(value);}
-    ItemStack button(String name,String lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text("§e"+name));m.lore(List.of(text("§7"+lore)));m.setItemModel(new NamespacedKey("astral","e3/info"));i.setItemMeta(m);return i;}
-    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==49&&e.isShiftClick()){p.sendMessage(reset(p)?"§aÁrbol reiniciado. Recuperaste tu polvo.":"§cNo se pudo reiniciar. Revisá tu plata.");open(p);return;}for(Node n:nodes)if(n.slot==slot){if(e.isRightClick()&&n.branch.equals("Activas")&&rank(p,n.id)>0){states.get(p.getUniqueId()).active=n.id;states.get(p.getUniqueId()).until=0;save(p.getUniqueId());}else if(!buy(p,n.id))p.sendMessage("§eRevisá nivel, nodo anterior, puntos y polvo.");open(p);break;}}
+    ItemStack button(String name,List<String> lore){ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text("§e"+name));m.lore(lore.stream().map(this::text).toList());m.setItemModel(new NamespacedKey("astral","e3/info"));i.setItemMeta(m);return i;}
+    @EventHandler public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==49&&e.isShiftClick()){p.sendMessage(reset(p)?"§aÁrbol reiniciado. Recuperaste todo tu polvo y puntos.":resetFailReason(p));open(p);return;}if(slot==49){p.sendMessage("§eHacé Shift + clic en Reiniciar árbol para confirmar ("+fmt(1000L*level(p))+"$).");return;}for(Node n:nodes)if(n.slot==slot){if(e.isRightClick()&&n.branch.equals("Activas")&&rank(p,n.id)>0){states.get(p.getUniqueId()).active=n.id;states.get(p.getUniqueId()).until=0;save(p.getUniqueId());p.sendMessage("§aElegiste como habilidad activa: §e"+n.name);}else if(!buy(p,n.id))p.sendMessage(buyFailReason(p,n));else p.sendMessage("§aMejoraste §6"+n.name+" §aa nivel "+rank(p,n.id)+"/"+n.max+".");open(p);break;}}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     @EventHandler public void join(PlayerJoinEvent e){load(e.getPlayer());}
     @EventHandler public void quit(PlayerQuitEvent e){UUID id=e.getPlayer().getUniqueId();save(id);states.remove(id);access.remove(id);}

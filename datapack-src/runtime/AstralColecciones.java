@@ -59,6 +59,15 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         final Map<Integer,String> actions=new HashMap<>();
         View(String c,int p){category=c;page=p;} public Inventory getInventory(){return inventory;}
     }
+    private static final Set<String> HOSTILE_VANILLA=Set.of(
+        "BLAZE","BOGGED","BREEZE","CAVE_SPIDER","CREAKING","CREEPER","DROWNED","ELDER_GUARDIAN",
+        "ENDER_DRAGON","ENDERMAN","ENDERMITE","EVOKER","GHAST","GUARDIAN","HOGLIN","HUSK",
+        "ILLUSIONER","MAGMA_CUBE","PHANTOM","PIGLIN","PIGLIN_BRUTE","PILLAGER","RAVAGER",
+        "SHULKER","SILVERFISH","SKELETON","SLIME","SPIDER","STRAY","VEX","VINDICATOR",
+        "WARDEN","WITCH","WITHER","WITHER_SKELETON","ZOGLIN","ZOMBIE","ZOMBIE_VILLAGER","ZOMBIFIED_PIGLIN");
+    private static final Set<String> EXCLUDED_MYTHIC=Set.of(
+        "mythic_astral_grillo","mythic_astral_chocobo","mythic_astral_escarabajo",
+        "mythic_astral_lagarto","mythic_astral_ave","mythic_astral_pterodactilo");
     @Override public void onEnable(){
         instance=this;saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         players=getDataFolder().toPath().resolve("players");
@@ -69,11 +78,11 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
             for(String name:c.getStringList("materials")){Material m=Material.matchMaterial(name);if(m==null)throw new IllegalStateException(name);mats.add(m);}
             register(new Entry(id,c.getString("name"),c.getString("category"),c.getString("statistic"),mats,c.getIntegerList("thresholds")));
         }
-        for(EntityType type:EntityType.values())if(type.isAlive()&&type!=EntityType.PLAYER&&type!=EntityType.ARMOR_STAND){
+        for(EntityType type:EntityType.values())if(HOSTILE_VANILLA.contains(type.name())){
             register(new Entry("vanilla_"+type.name().toLowerCase(Locale.ROOT),getConfig().getString("vanilla_names."+type.name(),type.name().toLowerCase(Locale.ROOT).replace('_',' ')),"bestiario","KILL_ENTITY",List.of(),getConfig().getIntegerList("best_thresholds")));
         }
         section=getConfig().getConfigurationSection("bestiary");
-        if(section!=null)for(String id:section.getKeys(false))register(new Entry(id,section.getString(id+".name"),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+        if(section!=null)for(String id:section.getKeys(false))if(!EXCLUDED_MYTHIC.contains(id))register(new Entry(id,section.getString(id+".name"),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
         for(String id:List.of("in.hovering_inferno","stellarity.empress_of_light","stellarity.shulking.body"))
             register(new Entry("external_"+id.replace('.','_'),id.replace('.',' '),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
         Bukkit.getPluginManager().registerEvents(this,this);
@@ -152,7 +161,7 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         if(now<=old)return;
         if(!e.category.equals("bestiario"))for(int l=old+1;l<=now;l++)s.pendingMoney+=100L*l;
         for(int l=old+1;l<=now;l++)Bukkit.getPluginManager().callEvent(new UnlockEvent(p,e.id,l));
-        if(notify){p.showTitle(Title.title(Component.text("✦ "+e.name),Component.text("Nivel "+now),Title.Times.times(Duration.ofMillis(200),Duration.ofSeconds(2),Duration.ofMillis(300))));p.playSound(p.getLocation(),Sound.ENTITY_PLAYER_LEVELUP,.5f,1.3f);p.sendMessage("§a✦ "+e.name+" llegó a nivel "+now+". Mirá tus premios en /colecciones.");}
+        if(notify){p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§a✦ "+e.name+" · Nivel "+now));p.playSound(p.getLocation(),Sound.ENTITY_PLAYER_LEVELUP,.5f,1.3f);p.sendMessage("§a✦ "+e.name+" llegó a Nivel "+now+". Mirá tus premios en /colecciones.");}
     }
     private void pay(Player p){
         State s=states.get(p.getUniqueId());if(s==null||s.pendingMoney<=0||!Bukkit.getPluginManager().isPluginEnabled("Vault"))return;
@@ -239,6 +248,19 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
     private ItemStack item(String name,List<String> lore,String model){
         var i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(Component.text(name));m.lore(lore.stream().map(Component::text).toList());if(model!=null)m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;
     }
+    private static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
+    public static long missing(Player p,String id,int targetLevel){
+        if(instance==null)return 0;Entry e=instance.entries.get(id);if(e==null||targetLevel<=0||targetLevel>e.thresholds.size())return 0;
+        return Math.max(0,e.thresholds.get(targetLevel-1)-count(p,id));
+    }
+    private String howToRaise(Entry e){
+        if(e.category.equals("bestiario"))return "matando "+e.name;
+        if(e.category.equals("mineria"))return "minando "+e.name;
+        if(e.category.equals("bosque"))return "talando "+e.name;
+        if(e.category.equals("pesca"))return "pescando "+e.name;
+        if(e.category.equals("cultivos"))return "cosechando "+e.name;
+        return "juntando "+e.name;
+    }
     public void open(Player p,String category,int page){
         if(!enabled(p))return;View v=new View(category,page);
         v.inventory=Bukkit.createInventory(v,54,Component.text("\ue900\ue901\ue902\ue903\ue905\ue904").font(Key.key("astral:e2")));
@@ -253,20 +275,34 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
             page=Math.max(0,Math.min(page,(rows.size()-1)/36));
             for(int n=page*36;n<Math.min(rows.size(),(page+1)*36);n++){
                 Entry e=rows.get(n);long count=count(p,e.id);int l=lvl(e,count);long goal=l==e.thresholds.size()?e.thresholds.getLast():e.thresholds.get(l);
-                int bars=(int)Math.min(10,count*10d/goal);List<String> lore=new ArrayList<>(List.of("§7"+category+" · nivel "+l+"/"+e.thresholds.size(),"§a"+"▰".repeat(bars)+"§8"+"▱".repeat(10-bars),"§f"+count+" / "+goal));
-                lore.add(e.category.equals("bestiario")?"§b+"+l+"% daño y Defensa contra este tipo":"§6Plata por nivel: 100 × nivel");
+                long miss=Math.max(0,goal-count);
+                int bars=(int)Math.min(10,count*10d/goal);
+                List<String> lore=new ArrayList<>(List.of(
+                    "§7"+category+" · Nivel "+l+"/"+e.thresholds.size(),
+                    "§a"+"▰".repeat(bars)+"§8"+"▱".repeat(10-bars),
+                    l>=e.thresholds.size()?"§a¡Nivel máximo! ("+fmt(count)+")":"§f"+fmt(count)+" / "+fmt(goal)+" §7(faltan "+fmt(miss)+" para Nv "+(l+1)+")"
+                ));
+                lore.add(e.category.equals("bestiario")?"§b+"+l+"% daño y Defensa contra este mob":"§6Plata por nivel: 100 × nivel");
                 if(p.hasPermission("astral.armadurasnuevas.ver")&&armorSources.containsKey(e.id))lore.add("§d"+armorSources.get(e.id));
-                if(!e.category.equals("bestiario"))lore.add("§7Recetas futuras: hook de nivel para E5–E7");
-                lore.add("§eAl máximo: "+title(e));if(l==e.thresholds.size())lore.add("§aClic para equipar título");
+                if(l<e.thresholds.size())lore.add("§7Sube solo "+howToRaise(e)+" (no se compra).");
+                lore.add("§eAl máximo (Nv "+e.thresholds.size()+"): título «"+title(e)+"»");
+                if(l==e.thresholds.size())lore.add("§aClic para equipar título");
                 v.inventory.setItem(9+n%36,item(e.name,lore,null));v.actions.put(9+n%36,"titulo:"+e.id);
             }
             if(page>0){v.actions.put(45,"prev");v.inventory.setItem(45,item("§eAnterior",List.of(),null));}
             if((page+1)*36<rows.size()){v.actions.put(53,"next");v.inventory.setItem(53,item("§eSiguiente",List.of(),null));}
         }
-        v.inventory.setItem(49,item("§eColecciones y Bestiario",List.of("§7Volver a las categorías","§7Pesca: criaturas nuevas llegan en E5"),null));v.actions.put(49,"inicio");p.openInventory(v.inventory);
+        v.inventory.setItem(49,item("§eColecciones y Bestiario",List.of("§7Volver a las categorías","§7Las colecciones suben solas al jugar."),null));v.actions.put(49,"inicio");p.openInventory(v.inventory);
     }
     private String title(Entry e){return (e.category.equals("bestiario")?"Azote de ":"Coleccionista de ")+e.name;}
-    private void equip(Player p,String id){Entry e=entries.get(id);if(e==null||level(p,id)<e.thresholds.size())return;
+    private void equip(Player p,String id){
+        Entry e=entries.get(id);if(e==null){p.sendMessage("§cNo se encontró esa colección.");return;}
+        long count=count(p,e.id);int l=lvl(e,count);
+        if(l<e.thresholds.size()){
+            long goal=e.thresholds.get(l);long miss=Math.max(0,goal-count);
+            p.sendMessage("§e"+e.name+" §7sube automático "+howToRaise(e)+". Te faltan §f"+fmt(miss)+" §7para Nivel "+(l+1)+" (llevás "+fmt(count)+"/"+fmt(goal)+"). El título se desbloquea al Nivel "+e.thresholds.size()+".");
+            return;
+        }
         if(!Bukkit.getPluginManager().isPluginEnabled("LuckPerms")){p.sendMessage("§7Falta LuckPerms para equipar el título.");return;}
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"e2titulolimpiar "+p.getName());
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"lp user "+p.getUniqueId()+" meta setprefix 100 \"&6«"+title(e)+"»\"");Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"lp user "+p.getUniqueId()+" meta removeprefix 110");p.sendMessage("§aTítulo equipado: "+title(e));

@@ -494,7 +494,10 @@ public final class AstralSets extends JavaPlugin implements Listener {
         if (recipe == null) { p.sendMessage("Sostené una armadura común con tier siguiente existente. Las especiales no se ascienden."); return; }
         int targetTier = recipe.getInt("tier");
         if (targetTier >= 6 && (score(p, "astral.renac", 0) < 1 || score(p, "astral.santuario", 0) < 1)) {
-            p.sendMessage("Para ascender a T6 o más necesitás renacer y vencer el Santuario."); return;
+            List<String> falta = new ArrayList<>();
+            if (score(p, "astral.renac", 0) < 1) falta.add("Renacimiento (al menos 1)");
+            if (score(p, "astral.santuario", 0) < 1) falta.add("vencer el Santuario");
+            p.sendMessage("§cPara ascender a T" + targetTier + " te falta: " + String.join(" y ", falta) + "."); return;
         }
         double price = recipe.getDouble("price");
         if (!confirm) {
@@ -521,7 +524,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
                 int take = Math.min(needed, it.getAmount()); needed -= take;
                 it.setAmount(it.getAmount() - take); if (it.getAmount() == 0) remaining[i] = null;
             }
-            if (needed != 0) { p.sendMessage("Te faltan materiales: " + ing.get("id")); return; }
+            if (needed != 0) { p.sendMessage("§cTe faltan " + needed + " × " + ing.get("id") + " para ascender a T" + targetTier + "."); return; }
         }
         try {
             economy(); // Fallar antes de tocar objetos si Vault no está disponible.
@@ -549,7 +552,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
             if (meta instanceof Damageable d && oldMeta instanceof Damageable old) d.setDamage(old.getDamage());
             after.setItemMeta(meta); remaining[handSlot] = after;
             // Un solo hilo: la cotización y toda la validación se completan antes del cobro final.
-            if (!withdraw(p, price)) { p.getInventory().setItemInMainHand(before); p.sendMessage("No te alcanza la plata. No se consumió nada."); return; }
+            if (!withdraw(p, price)) { p.sendMessage("§cNecesitás " + String.format(Locale.GERMAN, "%,d", (long)price) + "$ para ascender a T" + targetTier + ". No se consumió nada."); p.getInventory().setItemInMainHand(before); return; }
             p.getInventory().setStorageContents(remaining);
             quotes.remove(p.getUniqueId()); refresh(p);
             p.sendMessage("Listo: ascendiste a T" + targetTier + " y conservaste tus mejoras.");

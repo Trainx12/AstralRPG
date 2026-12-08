@@ -32,10 +32,11 @@ def config():
         armor[k]={}
         for piece,slot in PIECES.items():
             defense=round(DEFENSA_SET[1]*DEF_REPARTO[piece]*.9)
+            equippable=dict(slot=slot,equip_sound='minecraft:item.armor.equip_leather') if piece=='helmet' else dict(slot=slot,asset_id='astral:'+k)
             components={'minecraft:custom_data':f'{{astral:{{id:"caza_{k}_{piece}",type:"armor",set:"{k}",tier:1,piece:"{piece}",def:{defense}}}}}',
                 'minecraft:custom_name':{'text':{'helmet':'Casco','chestplate':'Pechera','leggings':'Pantalones','boots':'Botas'}[piece]+' de '+k.title(),'italic':False,'color':'light_purple'},
                 'minecraft:item_model':'astral:'+k+'_'+piece,
-                'minecraft:equippable':dict(slot=slot,asset_id='astral:'+k),
+                'minecraft:equippable':equippable,
                 'minecraft:attribute_modifiers':[dict(id=f'astral:caza_{k}_{piece}_vida',type='minecraft:max_health',amount=VIDA_PIEZA[1]*.9,operation='add_value',slot=slot)],
                 'minecraft:unbreakable':{}}
             # JSON is valid SNBT for structured values; custom_data retains the canonical ID format.

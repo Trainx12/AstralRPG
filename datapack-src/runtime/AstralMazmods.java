@@ -131,7 +131,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     }
     void entry(Player p,Run r){
         if(r.affix.equals("enjambre"))p.addScoreboardTag("astral.e8.enjambre");
-        p.sendTitle("§6Mazmorras de la semana","§f"+label(r.affix)+" §7+ §a"+label(r.bless),10,80,20);
+        p.sendTitle("","§6Semana: §f"+label(r.affix)+" §7+ §a"+label(r.bless),5,35,10);
         p.sendMessage("§7Esta copia: §e"+label(r.affix)+" §7+ §a"+label(r.bless)+"§7. /mazmods para ver el reporte.");
     }
     static String label(String id){return switch(id){case "botin_doble"->"Raros x2";case "curacion_matar"->"Curación al matar";
@@ -161,7 +161,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
                 state.set(rank+".grade",g);state.set(rank+".millis",millis);state.set(rank+".name",p.getName());
             }
             p.sendMessage("§6Reporte E8: §f"+GRADES[g]+" §7· "+pts+" puntos · "+r.secrets.size()+"/3 secretos · "+mobs+" mobs · /mazmods");
-            Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p))p.sendTitle("§6Nota "+GRADES[g],"§e"+pts+" puntos §7· "+r.secrets.size()+"/3 secretos",10,80,20);},65);
+            Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p))p.sendTitle("","§6Nota "+GRADES[g]+" §7· §e"+pts+" pts §7· "+r.secrets.size()+"/3 secretos",5,40,10);},65);
         }
         save();abort(r);
     }

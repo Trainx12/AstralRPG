@@ -28,7 +28,10 @@ final class AstralAccesoriosWeapons implements Listener {
         if(id.isEmpty()&&m.getPersistentDataContainer().has(plugin.key("weapon"),PersistentDataType.BOOLEAN)
             &&new NamespacedKey("astral","e7/brujula_astral").equals(m.getItemModel()))id="brujula_astral";
         String old=switch(id){case "aguijon_colmena"->"Aguijón de la Colmena";case "colmillo_eclipse"->"Colmillo Eclipse";case "martillo_brasas"->"Martillo de las Brasas";case "daga_vacio"->"Daga del Vacío";case "arpon_abisal"->"Arpón Abisal";default->"";};
-        if(!old.isEmpty()&&plugin.text("§d"+old).equals(m.displayName())){m.displayName(plugin.text("§d"+name(id)));item.setItemMeta(m);}
+        boolean changed=false;
+        if(!old.isEmpty()&&plugin.text("§d"+old).equals(m.displayName())){m.displayName(plugin.text("§d"+name(id)));changed=true;}
+        if(id.equals("brujula_astral")&&m.lore()!=null&&m.lore().stream().anyMatch(c->net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c).contains("Derecho: estrella"))){m.lore(plugin.compassLore());changed=true;}
+        if(changed)item.setItemMeta(m);
     }
     void renameInventory(Player p){if(plugin.allowed(p))for(ItemStack i:p.getInventory().getContents())rename(i);}
     @EventHandler public void joined(PlayerJoinEvent e){renameInventory(e.getPlayer());}
@@ -57,9 +60,11 @@ final class AstralAccesoriosWeapons implements Listener {
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
         if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick()||e.useItemInHand()==Event.Result.DENY)return;Player p=e.getPlayer();String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;e.setCancelled(true);
-        if(!plugin.enabled(p)||!fishingAllowed(p,id)||cooldown.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())return;
+        if(!plugin.enabled(p)||!fishingAllowed(p,id))return;
+        long cdLeft=cooldown.getOrDefault(p.getUniqueId(),0L)-System.currentTimeMillis();
+        if(cdLeft>0){p.sendActionBar(plugin.text("§eHabilidad en recarga: "+((cdLeft+999)/1000)+" s"));return;}
         var hit=p.getWorld().rayTrace(p.getEyeLocation(),p.getEyeLocation().getDirection(),16,FluidCollisionMode.NEVER,true,.5,AstralAccesoriosWeapons::enemy);LivingEntity target=hit!=null&&hit.getHitEntity() instanceof LivingEntity entity?entity:null;if(target==null&&!id.equals("arpon_abisal"))return;
-        var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cNecesitás 20 de maná.");return;}
+        var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cTe faltan "+(user==null||!user.isLoaded()?20:(int)Math.ceil(20-user.getMana()))+" de maná (necesitás 20).");return;}
         user.setMana(user.getMana()-20);cooldown.put(p.getUniqueId(),System.currentTimeMillis()+8000);
         if(id.equals("arpon_abisal")){
             Snowball spear=p.launchProjectile(Snowball.class,p.getEyeLocation().getDirection().multiply(1.6));

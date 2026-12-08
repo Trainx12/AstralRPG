@@ -4,16 +4,11 @@
   "output_checks": 3,
   "skript_checks": 3,
   "failures": 0,
-  "events_1000_ms": 5,
+  "events_1000_ms": 22,
   "skript": "Minas completo, AstralMinasLimite real y doble drop",
   "economy": "Vault real, proveedor simulado",
   "limits": [
     "Cliente real, reinicio remoto y protecciones del servidor pendientes"
   ],
-  "sha256": "2ede35e782a4692cb372a9feea0ea223f9ee8e49aabc7c4621c46c60d2baf305",
-  "regresiones": {
-    "ejecutadas": 27,
-    "correctas": 26,
-    "fallo_previo": "test_economia.Skript.test_generado_al_dia: salida de economia difiere del generador; ambos archivos ajenos sin cambios E3"
-  }
+  "sha256": "bc0b9fb8fbea3d58f17669012e15d1122605b029696670c7784dfae2b4f82562"
 }

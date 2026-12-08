@@ -71,7 +71,7 @@ public final class AstralRaros extends JavaPlugin implements Listener {
         Component message=Component.text("¡"+p.getName()+" consiguió ").append(result.displayName().hoverEvent(result.asHoverEvent())).append(Component.text(" (1/"+denominator+")!"));
         // El piloto nunca revela contenido al público aunque un OP pruebe comandos.
         if(announce)Bukkit.broadcast(message);else p.sendMessage(message);
-        p.showTitle(Title.title(Component.text("¡Drop raro!"),result.displayName()));p.playSound(p.getLocation(),Sound.UI_TOAST_CHALLENGE_COMPLETE,.7f,1.2f);
+        p.showTitle(Title.title(Component.empty(),net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§6✦ Drop raro: ").append(result.displayName()),Title.Times.times(java.time.Duration.ofMillis(150),java.time.Duration.ofMillis(1800),java.time.Duration.ofMillis(250))));p.playSound(p.getLocation(),Sound.UI_TOAST_CHALLENGE_COMPLETE,.7f,1.2f);
         int fx=AstralAccesorios.fx(p);if(fx>0)p.spawnParticle(Particle.END_ROD,p.getLocation().add(0,1,0),fx==1?8:24,.5,.8,.5,.03);return item;
     }
     public boolean protectedItem(Item item){return item.getPersistentDataContainer().getOrDefault(key("until"),PersistentDataType.LONG,0L)>System.currentTimeMillis();}

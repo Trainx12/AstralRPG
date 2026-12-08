@@ -35,6 +35,9 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     static final class View implements InventoryHolder {
         final int page; View(int p){page=p;} public Inventory getInventory(){return null;}
     }
+    static final class DecisionView implements InventoryHolder {
+        final int step; DecisionView(int s){step=s;} public Inventory getInventory(){return null;}
+    }
     NamespacedKey bossKey(){return new NamespacedKey(this,"guardian");}
     String path(Player p){return "players."+p.getUniqueId()+".";}
     int quest(Player p){return state.getInt(path(p)+"quest");}
@@ -101,7 +104,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     void discover(Player p,String id){
         Set<String> all=found(p);if(!all.add(id))return;state.set(path(p)+"ruins",new ArrayList<>(all));if(!save())return;
         String title=all.size()==6?"Cartógrafo Astral":"Explorador";
-        p.showTitle(net.kyori.adventure.title.Title.title(Component.text(title),Component.text(getConfig().getString("ruins."+id+".name"))));
+        p.showTitle(net.kyori.adventure.title.Title.title(Component.empty(),text("§6✦ "+title+" §7· §f"+getConfig().getString("ruins."+id+".name")),net.kyori.adventure.title.Title.Times.times(java.time.Duration.ofMillis(150),java.time.Duration.ofMillis(1500),java.time.Duration.ofMillis(250))));
         message(p,"Atlas: "+all.size()+"/6 ruinas. /lore atlas");
     }
     boolean solved(Player p,String id){return state.getBoolean(path(p)+"puzzles."+id+".solved");}
@@ -150,7 +153,8 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             message(p,ok?"El Cronista te entrega una reliquia.":"Premio ya cobrado, Bolsa deshabilitada o inventario lleno. Podés volver a comprobarlo.");return ok;
         }catch(ReflectiveOperationException e){getLogger().warning("API E7 no disponible: "+e);message(p,"La Bolsa de Accesorios no está disponible. Conservás tu progreso.");return false;}
     }
-    ItemStack icon(String name,List<String> lines,String model){var i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(Component.text(name));m.lore(lines.stream().map(Component::text).toList());m.setItemModel(new NamespacedKey("astral","items_expansion/"+model));i.setItemMeta(m);return i;}
+    Component text(String s){return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(s);}
+    ItemStack icon(String name,List<String> lines,String model){var i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text(name));m.lore(lines.stream().map(this::text).toList());m.setItemModel(new NamespacedKey("astral","items_expansion/"+model));i.setItemMeta(m);return i;}
     static final int[] PAGE_SLOTS={14,15,16,23,24,25,32,33,34};
     void open(Player p,int page){
         if(!enabled(p))return;page=Math.max(0,Math.min(4,page));
@@ -171,15 +175,73 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         m.addPages(Component.text(pages(p).contains(n)?getConfig().getString("pages."+n+".titulo")+"\n\n"+getConfig().getString("pages."+n+".texto"):"???\n\n"+getConfig().getString("pages."+n+".pista")));i.setItemMeta(m);p.openBook(i);
     }
     void atlas(Player p){message(p,"Atlas · "+found(p).size()+"/6");for(String id:getConfig().getConfigurationSection("ruins").getKeys(false))message(p,(found(p).contains(id)?"✓ ":"? ")+getConfig().getString("ruins."+id+".name")+(solved(p,id)?" · sello abierto":" · "+getConfig().getString("ruins."+id+".hint")));}
+    void openDecision(Player p,int step){
+        if(!enabled(p))return;
+        Inventory inv=Bukkit.createInventory(new DecisionView(step),54,Component.text(getConfig().getString("title").replace("&f","")).font(Key.key("astral:e10")));
+        if(step==0){
+            inv.setItem(5,icon("§6El margen sin firma",List.of("§7El Cronista encontró una página arrancada de la historia.","§7Elegí cómo encarar esta cadena de 5 misiones.","§7Tu decisión cambia diálogos y el cierre de la historia."),"libro_cronista"));
+            inv.setItem(23,icon("§e✦ Recordar lo perdido",List.of(
+                "§7Camino de la memoria: reconstruir la historia",
+                "§7completa del primer Guardián.",
+                "§f¿Qué ganás?",
+                "§a• Inicia la cadena de 5 misiones del Cronista",
+                "§a• Diálogos propios enfocados en los recuerdos",
+                "§a• Duelo del Eco y cierre propio al completarla",
+                "§7(Los premios de páginas/ruinas no cambian.)",
+                "§eClic para elegir Recordar"
+            ),"pagina_cronista"));
+            inv.setItem(25,icon("§b✦ Proteger lo que queda",List.of(
+                "§7Camino del resguardo: cuidar el mundo actual",
+                "§7antes que revivir errores del pasado.",
+                "§f¿Qué ganás?",
+                "§a• Inicia la cadena de 5 misiones del Cronista",
+                "§a• Diálogos propios enfocados en el presente",
+                "§a• Duelo del Eco y cierre propio al completarla",
+                "§7(Los premios de páginas/ruinas no cambian.)",
+                "§eClic para elegir Proteger"
+            ),"menu/lore_atlas"));
+        }else{
+            inv.setItem(5,icon("§6La página que sigue",List.of("§7Venciste al Eco del primer Guardián.","§7Elegí el destino de la página original del Cronista."),"libro_cronista"));
+            inv.setItem(23,icon("§6✦ Guardar el original",List.of(
+                "§7El Cronista resguarda la página única en secreto.",
+                "§f¿Qué ganás?",
+                "§a• Cierra la cadena de 5 misiones del Cronista",
+                "§a• Final exclusivo: sólo vos llevás su memoria",
+                "§eClic para elegir Guardar"
+            ),"libro_cronista"));
+            inv.setItem(25,icon("§b✦ Compartir copias",List.of(
+                "§7El Cronista deja copias abiertas para futuros viajeros.",
+                "§f¿Qué ganás?",
+                "§a• Cierra la cadena de 5 misiones del Cronista",
+                "§a• Final exclusivo: el relato queda abierto para todos",
+                "§eClic para elegir Compartir"
+            ),"pagina_cronista"));
+        }
+        inv.setItem(49,icon("§eVolver al Libro",List.of(),"libro_cronista"));
+        inv.setItem(53,icon("§cCerrar",List.of(),"menu/lore_cerrar"));
+        p.openInventory(inv);
+    }
     void story(Player p){
-        String[] texts={"El Cronista: Encontré un margen sin firma. ¿Querés recordar lo perdido o proteger lo que queda? /lore elegir recordar|proteger",
-            "1 · Tinta dispersa: encontrá tres páginas y volvé a comprobar.","2 · La voz de las piedras: resolvé una ruina y volvé a comprobar.",
-            "3 · Metal con memoria: hablá con el Herrero sobre el margen sin firma.","4 · El primer Guardián: andá al lugar de la memoria y usá /lore duelo. Podés retirarte sin perder tu historia.",
-            "5 · La página que sigue: volvé con el Cronista y elegí /lore final guardar|compartir.","El Cronista guardó tu decisión. La historia sigue abierta."};
-        message(p,texts[Math.min(6,quest(p))]);
-        if(quest(p)==0)p.sendMessage(Component.text("[Recordar]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore elegir recordar")).append(Component.text("  [Proteger]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore elegir proteger"))));
-        if(quest(p)==5)p.sendMessage(Component.text("[Guardar el original]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore final guardar")).append(Component.text("  [Compartir copias]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore final compartir"))));
-        if(quest(p)>0)message(p,"Tu decisión: "+state.getString(path(p)+"choice","recordar")+". /lore comprobar");
+        int q=quest(p);
+        if(q==0){
+            p.sendMessage(text("§6El Cronista: §fEncontré una página sin firma. ")
+                .append(text("§e[Elegir camino]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore decision"))));
+            return;
+        }
+        if(q==5){
+            p.sendMessage(text("§6El Cronista: §fEl Eco cedió. ¿Qué hacemos con la página original? ")
+                .append(text("§e[Elegir final]").clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/lore decision"))));
+            return;
+        }
+        String[] texts={"",
+            "1 · Tinta dispersa: encontrá 3 páginas (llevás "+pages(p).size()+"/3) y volvé a comprobar.",
+            "2 · La voz de las piedras: resolvé 1 ruina (llevás "+solvedRuins(p).size()+"/1) y volvé a comprobar.",
+            "3 · Metal con memoria: hablá con el Herrero sobre el margen sin firma.",
+            "4 · El primer Guardián: andá al lugar de la memoria y usá /lore duelo. Podés retirarte sin perder tu historia.",
+            "",
+            "El Cronista guardó tu decisión. La historia sigue abierta."};
+        message(p,texts[Math.min(6,q)]);
+        if(q>0)message(p,"Tu decisión: "+state.getString(path(p)+"choice","recordar")+". /lore comprobar");
     }
     void advance(Player p,int q){state.set(path(p)+"quest",q);if(save())story(p);}
     int score(Player p,String id,int fallback){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(id);return o==null||!o.getScore(p.getName()).isScoreSet()?fallback:o.getScore(p.getName()).getScore();}
@@ -240,14 +302,44 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         // El Cronista original conserva su interacción y su GUI; E10 añade solamente el diálogo por chat.
         if(u.equals(getConfig().getString("npcs.cronista")))story(p);
     }
-    @EventHandler public void inventory(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);
+    @EventHandler public void inventory(InventoryClickEvent e){
+        if(e.getView().getTopInventory().getHolder() instanceof DecisionView dv){
+            e.setCancelled(true);
+            if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}
+            if(e.getClick()!=ClickType.LEFT)return;
+            int s=e.getRawSlot();
+            if(s==49){open(p,0);return;}
+            if(s==53){p.closeInventory();return;}
+            if(dv.step==0&&quest(p)==0&&(s==23||s==25)){
+                String choice=s==23?"recordar":"proteger";
+                state.set(path(p)+"choice",choice);p.closeInventory();advance(p,1);
+                p.sendMessage("§aElegiste §e"+(choice.equals("recordar")?"Recordar lo perdido":"Proteger lo que queda")+"§a.");
+                return;
+            }
+            if(dv.step==5&&quest(p)==5&&(s==23||s==25)){
+                p.closeInventory();
+                chooseEnding(p,s==23?"guardar":"compartir");
+            }
+            return;
+        }
+        if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);
         if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}if(e.getClick()!=ClickType.LEFT||e.getRawSlot()<0||e.getRawSlot()>=54)return;
         int s=e.getRawSlot();if(s==45)open(p,v.page-1);else if(s==46)open(p,v.page+1);else if(s==53)p.closeInventory();else if(s==49){p.closeInventory();p.performCommand("menu");}
-        else if(s==6){p.closeInventory();atlas(p);}else if(s==7){p.closeInventory();story(p);}else if(s==8)claim(p,40);else if(s>=41&&s<=43)claim(p,(s-40)*10);
+        else if(s==6){p.closeInventory();atlas(p);}else if(s==7){if(quest(p)==0||quest(p)==5)openDecision(p,quest(p));else{p.closeInventory();story(p);}}else if(s==8)claim(p,40);else if(s>=41&&s<=43)claim(p,(s-40)*10);
         else for(int i=0;i<PAGE_SLOTS.length;i++)if(s==PAGE_SLOTS[i]&&v.page*9+i<40){read(p,v.page*9+i+1);break;}
     }
-    void claim(Player p,int n){if(pages(p).size()<n){message(p,"Todavía faltan páginas para este premio.");return;}reward(p,"paginas:"+n,"cronista_"+(n==10?1:n==40?3:2));}
-    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
+    void chooseEnding(Player p,String ending){
+        String npc=getConfig().getString("npcs.cronista");Entity e=npc==null?null:Bukkit.getEntity(UUID.fromString(npc));
+        if(quest(p)==5&&Set.of("guardar","compartir").contains(ending)&&e!=null&&e.getWorld().equals(p.getWorld())&&e.getLocation().distanceSquared(p.getLocation())<=36){
+            state.set(path(p)+"ending",ending);advance(p,6);
+            message(p,ending.equals("compartir")?"El Cronista: Voy a dejar copias para quienes lleguen mañana.":"El Cronista: Guardaré el original. Vos llevás su memoria.");
+        }else{
+            if(e==null||!e.getWorld().equals(p.getWorld())||e.getLocation().distanceSquared(p.getLocation())>36)message(p,"Acercate al Cronista (a 6 bloques o menos) para cerrar la historia.");
+            else story(p);
+        }
+    }
+    void claim(Player p,int n){int have=pages(p).size();if(have<n){message(p,"Te faltan "+(n-have)+" páginas para este premio (llevás "+have+"/"+n+").");return;}reward(p,"paginas:"+n,"cronista_"+(n==10?1:n==40?3:2));}
+    @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View||e.getView().getTopInventory().getHolder() instanceof DecisionView)e.setCancelled(true);}
     @EventHandler public void breakBlock(BlockBreakEvent e){if(points.containsKey(key(e.getBlock().getLocation())))e.setCancelled(true);}
     @EventHandler public void explode(EntityExplodeEvent e){e.blockList().removeIf(b->points.containsKey(key(b.getLocation())));}
     @EventHandler public void blockExplode(BlockExplodeEvent e){e.blockList().removeIf(b->points.containsKey(key(b.getLocation())));}
@@ -257,7 +349,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         try{
             if(args.length>0&&Set.of("publico","poner","quitar","ruina","npc","arena").contains(args[0])){
                 if(!sender.hasPermission("astral.lore.admin")){sender.sendMessage("Sólo administración.");return true;}
-                if(args[0].equals("publico")&&args.length==2&&Set.of("si","no").contains(args[1])){publico=args[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(p->{attach(p);if(!enabled(p)){displays.clear(p.getUniqueId());clearBoss(p.getUniqueId());if(p.getOpenInventory().getTopInventory().getHolder() instanceof View)p.closeInventory();}});sender.sendMessage("Lore público: "+publico);return true;}
+                if(args[0].equals("publico")&&args.length==2&&Set.of("si","no").contains(args[1])){publico=args[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(p->{attach(p);if(!enabled(p)){displays.clear(p.getUniqueId());clearBoss(p.getUniqueId());var h=p.getOpenInventory().getTopInventory().getHolder();if(h instanceof View||h instanceof DecisionView)p.closeInventory();}});sender.sendMessage("Lore público: "+publico);return true;}
                 if(!(sender instanceof Player p)){sender.sendMessage("Este registro requiere estar en el lugar.");return true;}
                 if(args[0].equals("poner")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");Block b=p.getTargetBlockExact(5);if(b==null||!(b.getType()==Material.LECTERN||b.getState() instanceof org.bukkit.block.Sign||b.getState() instanceof org.bukkit.block.Skull))throw new IllegalArgumentException("Mirá un atril, cartel o cabeza a menos de cinco bloques");Point old=points.get(key(b.getLocation()));if(old!=null&&!(old.kind.equals("page")&&old.id.equals(""+n)))throw new IllegalArgumentException("Ese bloque ya tiene un marcador");position("markers."+n,b.getLocation());message(p,"Página "+n+" registrada. No se consumirá ni cambiará el bloque.");return true;}
                 if(args[0].equals("quitar")&&args.length==2){int n=Integer.parseInt(args[1]);if(n<1||n>40)throw new IllegalArgumentException("Página entre 1 y 40");getConfig().set("markers."+n,null);saveConfig();index();return true;}
@@ -273,11 +365,12 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             switch(args[0]){
                 case "atlas"->atlas(p);
                 case "historia"->story(p);
+                case "decision"->{if(quest(p)==0||quest(p)==5)openDecision(p,quest(p));else story(p);}
                 case "premios"->{for(int n:new int[]{10,20,30,40})claim(p,n);}
-                case "elegir"->{if(quest(p)==0&&args.length==2&&Set.of("recordar","proteger").contains(args[1])){state.set(path(p)+"choice",args[1]);advance(p,1);}else story(p);}
+                case "elegir"->{if(quest(p)==0&&args.length==2&&Set.of("recordar","proteger").contains(args[1])){state.set(path(p)+"choice",args[1]);advance(p,1);}else if(quest(p)==0)openDecision(p,0);else story(p);}
                 case "comprobar"->{if(quest(p)==1&&pages(p).size()>=3)advance(p,2);else if(quest(p)==2&&found(p).stream().anyMatch(id->solved(p,id)))advance(p,3);else story(p);}
                 case "duelo"->duel(p);
-                case "final"->{String npc=getConfig().getString("npcs.cronista");Entity e=npc==null?null:Bukkit.getEntity(UUID.fromString(npc));if(quest(p)==5&&args.length==2&&Set.of("guardar","compartir").contains(args[1])&&e!=null&&e.getWorld().equals(p.getWorld())&&e.getLocation().distanceSquared(p.getLocation())<=36){state.set(path(p)+"ending",args[1]);advance(p,6);message(p,args[1].equals("compartir")?"El Cronista: Voy a dejar copias para quienes lleguen mañana.":"El Cronista: Guardaré el original. Vos llevás su memoria.");}else story(p);}
+                case "final"->{if(args.length==2)chooseEnding(p,args[1]);else if(quest(p)==5)openDecision(p,5);else story(p);}
                 default->message(p,"/lore · atlas · historia · comprobar · premios");
             }
         }catch(IllegalArgumentException e){sender.sendMessage(e.getMessage());}return true;

@@ -29,6 +29,29 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     final Map<UUID,UUID> creatures=new HashMap<>();
     final Map<UUID,PermissionAttachment> access=new HashMap<>();
     static final String[] QUALITY={"Bronce","Plata","Oro","Diamante"};
+    static final Map<String,String> MAT_NAMES=Map.ofEntries(
+        Map.entry("FISHING_ROD","Caña común"),Map.entry("IRON_INGOT","Lingote de hierro"),
+        Map.entry("COPPER_INGOT","Lingote de cobre"),Map.entry("GOLD_INGOT","Lingote de oro"),
+        Map.entry("DIAMOND","Diamante"),Map.entry("NETHERITE_INGOT","Lingote de netherita"),
+        Map.entry("STRING","Hilo"),Map.entry("BLAZE_ROD","Vara de blaze"),
+        Map.entry("OBSIDIAN","Obsidiana"),Map.entry("WHEAT","Trigo"),
+        Map.entry("SUGAR","Azúcar"),Map.entry("ROTTEN_FLESH","Carne podrida"),
+        Map.entry("SPIDER_EYE","Ojo de araña"),Map.entry("COD","Bacalao"),
+        Map.entry("GOLD_NUGGET","Pepita de oro"));
+    String matName(String key){
+        if(key.startsWith("e5_")){String raw=key.substring(3);return getConfig().getString("items."+raw+".name",raw.replace('_',' '));}
+        return MAT_NAMES.getOrDefault(key,key.toLowerCase(Locale.ROOT).replace('_',' '));
+    }
+    String recipeDisplayName(String id){
+        if(id.equals("arpon_abisal"))return "Arpón Astral";
+        if(id.equals("cana_batalla"))return "Caña de Batalla";
+        return getConfig().getString("items."+id+".name",id.replace('_',' '));
+    }
+    int countIngredient(Player p,String ingredient){
+        int have=0;
+        for(int s=0;s<36;s++){ItemStack it=p.getInventory().getItem(s);if(it==null)continue;boolean match=ingredient.startsWith("e5_")?id(it).equals(ingredient.substring(3)):id(it).isEmpty()&&it.getType().name().equals(ingredient);if(match)have+=it.getAmount();}
+        return have;
+    }
     static final class Cast { FishHook hook; String rod,bait,zone; boolean ready,completing; int ticks; BukkitTask task; EquipmentSlot hand=EquipmentSlot.HAND; }
     static final class View implements InventoryHolder {
         Inventory inventory; final Map<Integer,String> actions=new HashMap<>();
@@ -75,7 +98,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void fish(PlayerFishEvent e){
         Player p=e.getPlayer();String id=id(e.getHand()==EquipmentSlot.OFF_HAND?p.getInventory().getItemInOffHand():p.getInventory().getItemInMainHand());
         if(e.getState()==PlayerFishEvent.State.FISHING){
-            if(rod(id)&&(!enabled(p)||!canRod(p,id))){e.setCancelled(true);p.sendMessage("§cEsa caña todavía no está disponible para vos.");return;}
+            if(rod(id)&&(!enabled(p)||!canRod(p,id))){e.setCancelled(true);int req=getConfig().getInt("rods."+id+".tier",1);p.sendMessage(!enabled(p)?"§cPesca todavía está en prueba privada.":"§cNecesitás Tier "+req+" para usar "+recipeDisplayName(id)+" (sos Tier "+tier(p)+").");return;}
             if(!enabled(p))return;clear(p.getUniqueId());Cast c=new Cast();c.hook=e.getHook();c.rod=id;c.bait="";c.hand=e.getHand();casts.put(p.getUniqueId(),c);
             // Al tick siguiente E6, E7 y AstralMesa ya aplicaron sus propios bonus/PDC.
             Bukkit.getScheduler().runTask(this,()->{if(casts.get(p.getUniqueId())!=c||!c.hook.isValid())return;double speed=getConfig().getDouble("rods."+id+".speed");c.hook.setMinWaitTime(Math.max(1,(int)(c.hook.getMinWaitTime()/(1+speed/100))));c.hook.setMaxWaitTime(Math.max(c.hook.getMinWaitTime(),(int)(c.hook.getMaxWaitTime()/(1+speed/100))));});
@@ -106,7 +129,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
             c.hook.setWaitTime(1200);
             c.hook.setFireTicks(0);c.hook.setInvulnerable(true);
             int wait=(int)(300/(1+getConfig().getDouble("rods."+c.rod+".speed")/100+(c.bait.equals("carnada_rapida")?.5:0)+AstralAccesorios.externalBonus("AstralAccesorios",p,"fishing")/100+AstralAccesorios.externalBonus("AstralCocina",p,"fishing")/100));
-            if(!c.ready&&c.ticks>=wait){c.ready=true;p.sendMessage("§b¡Picó! Recogé la caña.");p.playSound(p.getLocation(),Sound.ENTITY_FISHING_BOBBER_SPLASH,1,1);}
+            if(!c.ready&&c.ticks>=wait){c.ready=true;p.sendActionBar(text("§b¡Picó! Recogé la caña."));p.playSound(p.getLocation(),Sound.ENTITY_FISHING_BOBBER_SPLASH,1,1);}
             if(c.ticks>wait+80)clear(p.getUniqueId());
         }
     }
@@ -157,27 +180,48 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     void give(Player p,ItemStack i){p.getInventory().addItem(i).values().forEach(x->{Item d=p.getWorld().dropItem(p.getLocation(),x);d.setOwner(p.getUniqueId());});}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void smith(PlayerInteractEvent e){if(e.getHand()==EquipmentSlot.HAND&&e.getAction().isRightClick()&&e.getClickedBlock()!=null&&e.getClickedBlock().getType()==Material.SMITHING_TABLE&&enabled(e.getPlayer())&&e.getPlayer().getInventory().getItemInMainHand().getType()==Material.FISHING_ROD){e.setCancelled(true);open(e.getPlayer(),"equipo");}}
     boolean craft(Player p,String id){
-        if(!enabled(p)||!getConfig().isConfigurationSection("recipes."+id)||!canRod(p,id))return false;
-        if(p.getInventory().firstEmpty()<0){p.sendMessage("§cDejá un lugar libre en el inventario.");return false;}
-        var recipe=getConfig().getConfigurationSection("recipes."+id);Map<Integer,Integer> used=new HashMap<>();
-        for(String ingredient:recipe.getKeys(false)){int need=recipe.getInt(ingredient);for(int s=0;s<36&&need>0;s++){ItemStack it=p.getInventory().getItem(s);if(it==null)continue;boolean match=ingredient.startsWith("e5_")?id(it).equals(ingredient.substring(3)):id(it).isEmpty()&&it.getType().name().equals(ingredient);if(!match)continue;int n=Math.min(need,it.getAmount()-used.getOrDefault(s,0));if(n>0){used.merge(s,n,Integer::sum);need-=n;}}if(need>0){p.sendMessage("§cTe faltan materiales. Mirá la receta en /pesca.");return false;}}
-        used.forEach((s,n)->p.getInventory().getItem(s).subtract(n));give(p,externalItem(id));return true;
+        if(!enabled(p)||!getConfig().isConfigurationSection("recipes."+id))return false;
+        if(!canRod(p,id)){int req=getConfig().getInt("rods."+id+".tier",1);p.sendMessage("§cNecesitás Tier "+req+" para fabricar "+recipeDisplayName(id)+" (sos Tier "+tier(p)+").");return false;}
+        if(p.getInventory().firstEmpty()<0){p.sendMessage("§cDejá al menos 1 lugar libre en tu inventario para fabricar "+recipeDisplayName(id)+".");return false;}
+        var recipe=getConfig().getConfigurationSection("recipes."+id);Map<Integer,Integer> used=new HashMap<>();List<String> missing=new ArrayList<>();
+        for(String ingredient:recipe.getKeys(false)){int need=recipe.getInt(ingredient);for(int s=0;s<36&&need>0;s++){ItemStack it=p.getInventory().getItem(s);if(it==null)continue;boolean match=ingredient.startsWith("e5_")?id(it).equals(ingredient.substring(3)):id(it).isEmpty()&&it.getType().name().equals(ingredient);if(!match)continue;int n=Math.min(need,it.getAmount()-used.getOrDefault(s,0));if(n>0){used.merge(s,n,Integer::sum);need-=n;}}if(need>0)missing.add(need+" × "+matName(ingredient));}
+        if(!missing.isEmpty()){p.sendMessage("§cTe faltan materiales para "+recipeDisplayName(id)+": §f"+String.join(", ",missing)+"§c.");return false;}
+        used.forEach((s,n)->p.getInventory().getItem(s).subtract(n));give(p,externalItem(id));p.sendMessage("§a¡Fabricaste "+recipeDisplayName(id)+"!");return true;
     }
     ItemStack externalItem(String id){if(!id.equals("arpon_abisal")&&!id.equals("cana_batalla"))return item(id);var e7=Bukkit.getPluginManager().getPlugin("AstralAccesorios");try{return (ItemStack)e7.getClass().getMethod("item",String.class).invoke(e7,id);}catch(ReflectiveOperationException ex){throw new IllegalStateException("Falta arma E7 "+id,ex);}}
     void open(Player p,String tab){if(!enabled(p))return;View v=new View();String title=getConfig().getString("title").replace("&f","");v.inventory=Bukkit.createInventory(v,54,Component.text(title).font(Key.key("astral:e5")));int n=9;
         Collection<String> ids=tab.equals("peces")?getConfig().getConfigurationSection("fish").getKeys(false):tab.equals("criaturas")?getConfig().getConfigurationSection("creatures").getKeys(false):getConfig().getConfigurationSection("recipes").getKeys(false);
         for(String id:ids){if(n>35)break;ItemStack icon=tab.equals("criaturas")?item(getConfig().getString("creatures."+id+".drop")):externalItem(id);var m=icon.getItemMeta();List<Component> lore=new ArrayList<>();
             if(tab.equals("peces"))for(int q=0;q<4;q++)lore.add(text("§7"+QUALITY[q]+": "+p.getPersistentDataContainer().getOrDefault(key("trofeo_"+id+"_"+q),PersistentDataType.INTEGER,0)));
-            else if(tab.equals("criaturas")){m.displayName(text("§b"+getConfig().getString("creatures."+id+".name")));lore.add(text("§7"+getConfig().getString("creatures."+id+".rarity")));}
-            else{for(String mat:getConfig().getConfigurationSection("recipes."+id).getKeys(false))lore.add(text("§7"+getConfig().getInt("recipes."+id+"."+mat)+" × "+mat.replace("e5_","").toLowerCase(Locale.ROOT).replace('_',' ')));lore.add(text("§eClic para fabricar · requiere T"+getConfig().getInt("rods."+id+".tier",1)));v.actions.put(n,"craft:"+id);}
+            else if(tab.equals("criaturas")){m.displayName(text("§b"+getConfig().getString("creatures."+id+".name")));lore.add(text("§7Rareza: "+getConfig().getString("creatures."+id+".rarity")));lore.add(text("§7Drop: "+matName("e5_"+getConfig().getString("creatures."+id+".drop"))));}
+            else{
+                if(m.lore()!=null)lore.addAll(m.lore());
+                lore.add(text("§6Materiales necesarios:"));
+                for(String mat:getConfig().getConfigurationSection("recipes."+id).getKeys(false)){
+                    int need=getConfig().getInt("recipes."+id+"."+mat),have=countIngredient(p,mat);
+                    lore.add(text((have>=need?"§a✓ ":"§c✗ ")+have+"/"+need+" × "+matName(mat)));
+                }
+                if(rod(id)){int req=getConfig().getInt("rods."+id+".tier",1);lore.add(text(tier(p)>=req?"§aRequiere Tier "+req+" ✓":"§cRequiere Tier "+req+" (sos Tier "+tier(p)+")"));}
+                lore.add(text("§eClic para fabricar"));
+                v.actions.put(n,"craft:"+id);
+            }
             m.lore(lore);icon.setItemMeta(m);v.inventory.setItem(n++,icon);
         }
-        v.inventory.setItem(4,item(dayFish()));for(var e:Map.of(37,"peces",39,"criaturas",41,"equipo").entrySet()){ItemStack icon=new ItemStack(Material.BOOK);var m=icon.getItemMeta();m.displayName(text("§e"+e.getValue()));icon.setItemMeta(m);v.inventory.setItem(e.getKey(),icon);v.actions.put(e.getKey(),e.getValue());}v.inventory.setItem(49,new ItemStack(Material.ARROW));v.actions.put(49,"salir");p.openInventory(v.inventory);
+        ItemStack day=item(dayFish());var dm=day.getItemMeta();dm.lore(List.of(text("§6Pez del día"),text("§7Pescalo hoy para ganar 3 carnadas de trofeo.")));day.setItemMeta(dm);v.inventory.setItem(4,day);
+        Map<Integer,String[]> tabs=Map.of(37,new String[]{"peces","§bPeces Trofeo","§7Ver tus 12 peces trofeo y calidades"},39,new String[]{"criaturas","§dCriaturas Marinas","§7Ver criaturas marinas y sus drops"},41,new String[]{"equipo","§eEquipo y Fabricación","§7Fabricá cañas, carnadas y armas con un clic"});
+        for(var e:tabs.entrySet()){ItemStack icon=new ItemStack(Material.BOOK);var m=icon.getItemMeta();m.displayName(text(e.getValue()[1]));m.lore(List.of(text(e.getValue()[2])));icon.setItemMeta(m);v.inventory.setItem(e.getKey(),icon);v.actions.put(e.getKey(),e.getValue()[0]);}
+        ItemStack back=new ItemStack(Material.ARROW);var bm=back.getItemMeta();bm.displayName(text("§eVolver al menú"));back.setItemMeta(bm);v.inventory.setItem(49,back);v.actions.put(49,"salir");p.openInventory(v.inventory);
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;String a=v.actions.get(e.getRawSlot());if(a==null)return;if(a.startsWith("craft:")){craft(p,a.substring(6));open(p,"equipo");}else if(a.equals("salir")){p.closeInventory();p.performCommand("menu");}else open(p,a);}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     public boolean onCommand(CommandSender s,Command c,String label,String[] a){if(a.length>0&&a[0].equalsIgnoreCase("publico")){if(!s.hasPermission("astral.pesca.admin"))return true;if(a.length!=2||!Set.of("si","no").contains(a[1])){s.sendMessage("/pesca publico si|no");return true;}publico=a[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(this::permission);for(UUID owner:new HashSet<>(creatures.values())){Player player=Bukkit.getPlayer(owner);if(player==null||!enabled(player))retire(owner);}for(UUID id:new ArrayList<>(casts.keySet())){Player p=Bukkit.getPlayer(id);if(p==null||!enabled(p))clear(id);}s.sendMessage("Pesca pública: "+publico);return true;}
-        if(s instanceof Player p&&enabled(p)){if(a.length==2&&a[0].equals("fabricar"))craft(p,a[1]);else open(p,"peces");}else s.sendMessage("Pesca todavía está en prueba privada.");return true;}
+        if(s instanceof Player p&&enabled(p)){
+            if(a.length>=1&&a[0].equalsIgnoreCase("fabricar")){
+                if(a.length==2&&getConfig().isConfigurationSection("recipes."+a[1]))craft(p,a[1]);
+                else open(p,"equipo");
+            }else if(a.length==1&&(a[0].equalsIgnoreCase("equipo")||a[0].equalsIgnoreCase("criaturas")||a[0].equalsIgnoreCase("peces")))open(p,a[0].toLowerCase(Locale.ROOT));
+            else open(p,"peces");
+        }else s.sendMessage("Pesca todavía está en prueba privada.");return true;}
     @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());}
     @EventHandler public void world(PlayerChangedWorldEvent e){clear(e.getPlayer().getUniqueId());retire(e.getPlayer().getUniqueId());permission(e.getPlayer());}
     @EventHandler public void die(PlayerDeathEvent e){clear(e.getEntity().getUniqueId());retire(e.getEntity().getUniqueId());}

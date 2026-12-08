@@ -40,7 +40,7 @@ def config():
       'daga_vacio':dict(name='Fragmento del Vacío',material='DIAMOND_SWORD',source='caza:vacio',ability='Corte vacío: golpe x1,8 a distancia',factor=.9),
       'arpon_abisal':dict(name='Arpón Astral',material='TRIDENT',source='pesca:criaturas',ability='Ancla: golpe y lentitud 3 s',factor=1.1),
       'cana_batalla':dict(name='Caña de Batalla',material='CARROT_ON_A_STICK',source='pesca:trofeos',ability='Latigazo: golpe y debilidad 3 s',factor=.95)},
-      expansion_cost=[0,0,2500,10000,40000,150000],collection_levels=[0,0,5,15,30,50],
+      expansion_cost=[0,0,250000,1000000,3000000,8000000],collection_levels=[0,0,5,15,30,50],
       tuning={'ofensiva':dict(damage=.06,mana=.04),'defensiva':dict(defense=.08,health=.04),'equilibrada':dict(damage=.025,defense=.035,health=.025,mana=.025)},
       labels=dict(health='Vida',defense='Defensa',mana='Maná',fortune='Fortuna',fishing='Velocidad de pesca',luck='Suerte Mágica',speed='Velocidad',damage='Daño contra mobs',vs_arthropod='Daño a artrópodos',vs_nether='Daño al Nether',vs_undead='Daño a no muertos'))
 

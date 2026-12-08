@@ -4,10 +4,10 @@ Preparado, privado por defecto. Sin despliegue remoto ni publicación en R2.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/colecciones/AstralColecciones.jar | plugins/AstralColecciones.jar | `74b9a53c61bb7a8b6bc3a1b32096c3b9661fbe9db21f1376ffcc0f2b4722f1d2` |
-| build/colecciones/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `cd2b8ce014671c0f251f3211f5639ce689299908fb36614e2e958238d05b1d5d` |
-| build/colecciones/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `da436ef8a47f6a756ff2df93f6f0caf6679481cc5dd63ef57d7b51f390d2ea3a` |
-| build/colecciones/astral_rankings.sk | plugins/Skript/scripts/astral_rankings.sk | `bc41c1aab2b233ee49902c841a2ea1c17659d530aa68dcc261e4e9db60138434` |
+| build/colecciones/AstralColecciones.jar | plugins/AstralColecciones.jar | `1b87f794d0be445dec24d8a5c39b8f0a2f47f92e081737295331c977026ef909` |
+| build/colecciones/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `00a797be227e82bcbe85fb3977ea54210231482bf8a4fb0ce7eb228d1c330c48` |
+| build/colecciones/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `41b44c69088b35adac89befb6e4dffb5757a3ec5167b9a9514c3c02cc5888985` |
+| build/colecciones/astral_rankings.sk | plugins/Skript/scripts/astral_rankings.sk | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
 | build/colecciones/astral_colecciones.sk | plugins/Skript/scripts/astral_colecciones.sk | `ba50f375506263c5e7edb368b294ddc80cf833b3fd0f165bac30de06d7fd6de7` |
 
 El JAR incluye catálogo/config inicial. No instalar `catalogo.yml` como config sobre un estado existente:

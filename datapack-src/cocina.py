@@ -109,6 +109,101 @@ def merge_pack(base,sha1,delta):
     previous.update(delta);return previous
 
 
+def _clean_icon(cell):
+    """Recorta sin halos, sombras semitransparentes ni píxeles sueltos para item/generated."""
+    from PIL import Image
+    from collections import deque
+    w, h = cell.size
+    px = cell.load()
+    # 1. Cortar sombra/fondo débil en alta resolución y premultiplicar RGB para evitar halos al achicar.
+    mask = [[False] * w for _ in range(h)]
+    for y in range(h):
+        for x in range(w):
+            r, g, b, a = px[x, y]
+            if a >= 185:
+                mask[y][x] = True
+    # Quitar motas sueltas pequeñas (<24 px) y recortes de la celda vecina que tocan el borde superior/inferior.
+    visited = [[False] * w for _ in range(h)]
+    comps = []
+    for y in range(h):
+        for x in range(w):
+            if mask[y][x] and not visited[y][x]:
+                comp = []
+                q = deque([(x, y)])
+                visited[y][x] = True
+                while q:
+                    cx, cy = q.popleft()
+                    comp.append((cx, cy))
+                    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        nx, ny = cx + dx, cy + dy
+                        if 0 <= nx < w and 0 <= ny < h and mask[ny][nx] and not visited[ny][nx]:
+                            visited[ny][nx] = True
+                            q.append((nx, ny))
+                comps.append(comp)
+    biggest = max((len(c) for c in comps), default=0)
+    for comp in comps:
+        touches_v_edge = any(cy <= 2 or cy >= h - 3 for _, cy in comp)
+        if len(comp) < 24 or (touches_v_edge and len(comp) < biggest * 0.05):
+            for cx, cy in comp:
+                mask[cy][cx] = False
+    clean = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    cpx = clean.load()
+    for y in range(h):
+        for x in range(w):
+            if mask[y][x]:
+                r, g, b, a = px[x, y]
+                cpx[x, y] = (r, g, b, 255)
+    box = clean.getbbox()
+    art = clean.crop(box) if box else clean
+    # 2. Reducir con BOX (sin anillos negativos de Lanczos) sobre canales premultiplicados.
+    scale = min(68 / max(1, art.width), 68 / max(1, art.height))
+    nw, nh = max(1, round(art.width * scale)), max(1, round(art.height * scale))
+    # Premultiplicar RGB por alpha antes de BOX para no mezclar negro del fondo transparente en bordes.
+    pre = Image.new('RGBA', art.size, (0, 0, 0, 0))
+    apx, ppx = art.load(), pre.load()
+    for y in range(art.height):
+        for x in range(art.width):
+            r, g, b, a = apx[x, y]
+            ppx[x, y] = (r, g, b, 255) if a == 255 else (0, 0, 0, 0)
+    resized = pre.resize((nw, nh), Image.Resampling.BOX)
+    rpx = resized.load()
+    # 3. Binarizar alfa (0 o 255) y des-premultiplicar color; así Minecraft nunca extruye halos ni bordes sucios.
+    out_art = Image.new('RGBA', (nw, nh), (0, 0, 0, 0))
+    opx = out_art.load()
+    omask = [[False] * nw for _ in range(nh)]
+    for y in range(nh):
+        for x in range(nw):
+            r, g, b, a = rpx[x, y]
+            if a >= 140:
+                omask[y][x] = True
+                ur = min(255, round(r * 255 / a))
+                ug = min(255, round(g * 255 / a))
+                ub = min(255, round(b * 255 / a))
+                opx[x, y] = (ur, ug, ub, 255)
+    # Quitar cualquier píxel suelto aislado en 72x72 (componentes < 3 px).
+    ov = [[False] * nw for _ in range(nh)]
+    for y in range(nh):
+        for x in range(nw):
+            if omask[y][x] and not ov[y][x]:
+                comp = []
+                q = deque([(x, y)])
+                ov[y][x] = True
+                while q:
+                    cx, cy = q.popleft()
+                    comp.append((cx, cy))
+                    for dx, dy in ((-1, 0), (1, 0), (0, -1), (0, 1)):
+                        nx, ny = cx + dx, cy + dy
+                        if 0 <= nx < nw and 0 <= ny < nh and omask[ny][nx] and not ov[ny][nx]:
+                            ov[ny][nx] = True
+                            q.append((nx, ny))
+                if len(comp) < 3:
+                    for cx, cy in comp:
+                        opx[cx, cy] = (0, 0, 0, 0)
+    icon = Image.new('RGBA', (72, 72), (0, 0, 0, 0))
+    icon.alpha_composite(out_art, ((72 - nw) // 2, (72 - nh) // 2))
+    return icon
+
+
 def assets(cfg):
     from PIL import Image,ImageDraw,ImageOps
     from adventure_ui import panel
@@ -118,8 +213,7 @@ def assets(cfg):
     ids=[*cfg['recipes'],'olla','alquimia']
     for n,id in enumerate(ids):
         x=n%6;y=n//6;art=atlas.crop((round(x*atlas.width/6),round(y*atlas.height/4),round((x+1)*atlas.width/6),round((y+1)*atlas.height/4)))
-        box=art.getbbox();art=art.crop(box) if box else art
-        art=ImageOps.contain(art,(68,68),Image.Resampling.LANCZOS);icon=Image.new('RGBA',(72,72));icon.alpha_composite(art,((72-art.width)//2,(72-art.height)//2));icons[id]=icon
+        icon=_clean_icon(art);icons[id]=icon
         files[f'assets/astral/textures/item/e6/{id}.png']=png(icon)
         files[f'assets/astral/models/item/e6/{id}.json']=json.dumps(dict(parent='minecraft:item/generated',textures={'layer0':f'astral:item/e6/{id}'})).encode()
         files[f'assets/astral/items/e6/{id}.json']=json.dumps({'model':{'type':'minecraft:model','model':f'astral:item/e6/{id}'}}).encode()

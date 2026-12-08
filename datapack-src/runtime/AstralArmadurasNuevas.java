@@ -36,6 +36,15 @@ public final class AstralArmadurasNuevas extends JavaPlugin implements Listener 
     NamespacedKey key(String s){return new NamespacedKey(this,s);}
     public void onEnable(){
         saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        boolean migrated=false;
+        for(String id:IDS){
+            String k="items."+id+"_helmet",v=getConfig().getString(k,"");
+            if(v.contains("\"asset_id\":\"astral:"+id+"\"")){
+                getConfig().set(k,v.replace(",\"asset_id\":\"astral:"+id+"\"",",\"equip_sound\":\"minecraft:item.armor.equip_leather\""));
+                migrated=true;
+            }
+        }
+        if(migrated)saveConfig();
         sets=(AstralSets)Bukkit.getPluginManager().getPlugin("AstralSets");raros=(AstralRaros)Bukkit.getPluginManager().getPlugin("AstralRaros");
         for(String id:IDS)sets.registerSpecialArmor(id,"e13_"+id+"_",cfg(id,"name"),cfg(id,"two"),cfg(id,"four"),this::enabled);
         Map<String,Map<String,Integer>> tables=new LinkedHashMap<>();
@@ -62,7 +71,16 @@ public final class AstralArmadurasNuevas extends JavaPlugin implements Listener 
     public boolean enabled(Player p){return (publico||owner(p))&&!getConfig().getStringList("excluded-worlds").stream().anyMatch(n->p.getWorld().getName().equals(n)||p.getWorld().getKey().getKey().equals(n)||p.getWorld().getName().equals("world_minecraft_"+n));}
     void attach(Player p){breaths.putIfAbsent(p.getUniqueId(),p.getPersistentDataContainer().getOrDefault(key("aliento_hasta"),PersistentDataType.LONG,0L));var a=access.computeIfAbsent(p.getUniqueId(),k->p.addAttachment(this));a.setPermission("astral.armadurasnuevas.ver",enabled(p));refresh(p);}
     void queue(Player p){Bukkit.getScheduler().runTask(this,()->{if(p.isOnline())refresh(p);});}
+    void fixHelmets(Player p){
+        for(ItemStack it:p.getInventory().getContents()){
+            if(it==null||it.getType()!=Material.LEATHER_HELMET||!it.hasItemMeta())continue;
+            var m=it.getItemMeta();String cs=m.getAsComponentString();
+            if(!cs.contains("e13_")||!cs.contains("_helmet"))continue;
+            if(m.hasEquippable()){var eq=m.getEquippable();if(eq.getModel()!=null){eq.setModel(null);m.setEquippable(eq);it.setItemMeta(m);}}
+        }
+    }
     void refresh(Player p){
+        if(enabled(p))fixHelmets(p);
         Map<String,Integer> pieces=new HashMap<>();if(enabled(p))for(String id:IDS){int n=sets.huntPieces(p,id);if(n>0)pieces.put(id,n);}
         State s=states.get(p.getUniqueId());if(pieces.isEmpty()){clear(p);return;}
         if(s==null){s=new State();s.breath=breaths.getOrDefault(p.getUniqueId(),0L);states.put(p.getUniqueId(),s);}if(!s.pieces.equals(pieces)){

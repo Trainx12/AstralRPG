@@ -4,13 +4,13 @@ Preparado local; no instalado ni anunciado. Paper 26.1.2 / Java 25.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `cf67e1af27c5410ce7b2c14af7d0abf424e2e3b09ee87d4d10ab6a590e13d9e1` |
-| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
-| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `a49e870a1fa3089641af1d03c03977a63408209de03cb9af2f8d218a99da4775` |
+| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `6c2177318922e7dd1f75894f76784d678e25296d183f16869cdfeaec3c85c696` |
+| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `b8e1685d343601ce6b24dd6fe08c4985e06c7bb3fcf368e1ff109b169395d6b5` |
+| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `85fcbd5235ec8b9a713473e4b210e091bb54d64155a13ab28fbcb380663c398f` |
 | `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `adf6dd88827ca0b4325c34b48cb49053f7913c460ec206684098035094a58f08` |
 | `build/pesca/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `35ec7eba06df689dced0c05c4df12f8102e4e84bacac5174eaefc2cd89a525ef` |
 | `build/pesca/model-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `c1bc5cc71c899dfca4bfa5c59bac65c69c545059032fe224b9a0a525b1dbe2b8` |
-| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `e2db9afb6a6cd70f8c438ddaab05f03ccb61b37bed1225ddaee21801a8b3f0c5` |
+| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `1eee8ac3509122a9193ff69f9b1e394f733afb6f497b0f38ede6f72efd499cf0` |
 | `build/pesca/pesca-skills.yml` | `plugins/MythicMobs/Skills/pesca-skills.yml` | `68a33dd893a74366fb80591e9e8fcfed568c3b1fdf8e062edb8ef1b43da05899` |
 | `build/pesca/pesca.yml` | `plugins/MythicMobs/Mobs/pesca.yml` | `dad24073ce1a9105809c568ef6cea9d90805a75de2bbf527843cbfb47d59d2c6` |
 | `build/pesca/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `2ef26df8bc592898dcb6a490c199489a669b2c644e978c3fdabe132b64e703aa` |
@@ -160,5 +160,3 @@ Pasaron también la validación de accesos desde los generadores de `/menu` y Gu
 la auditoría de referencias del delta y `tools/verificar_terceros.py` sobre los archivos
 versionados/ZIP. AstralMesa se conserva mediante sus eventos; el premio específico de
 Pescador Astral con el conjunto remoto de plugins sigue en la lista de prueba del dueño.
-
-Paper local: 218 controles runtime y 12 de entrega, sin fallas.

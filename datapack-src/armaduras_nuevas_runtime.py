@@ -41,8 +41,9 @@ def config():
         for piece,slot in PIECES.items():
             aid=f'e13_{sid}_{piece}';defense=round(DEFENSA_SET[1]*DEF_REPARTO[piece]*.9);req=ARMOR_LEVEL_SIN_CLASE[1]
             cd=f'{{astral:{{id:"{aid}",type:"armor",set:"{sid}",tier:1,piece:"{piece}",def:{defense}}},PublicBukkitValues:{{"auraskills:armor_requirements":{{"auraskills:fighting":{req}}}}}}}'
+            equippable=dict(slot=slot,equip_sound='minecraft:item.armor.equip_leather') if piece=='helmet' else dict(slot=slot,asset_id='astral:'+sid)
             components={'minecraft:custom_data':cd,'minecraft:custom_name':{'text':{'helmet':'Casco','chestplate':'Pechera','leggings':'Pantalones','boots':'Botas'}[piece]+' · '+name,'italic':False,'color':'light_purple'},
-                'minecraft:item_model':'astral:'+sid+'_'+piece,'minecraft:equippable':dict(slot=slot,asset_id='astral:'+sid),
+                'minecraft:item_model':'astral:'+sid+'_'+piece,'minecraft:equippable':equippable,
                 'minecraft:attribute_modifiers':[dict(id='astral:'+aid+'_vida',type='minecraft:max_health',amount=VIDA_PIEZA[1]*.9,operation='add_value',slot=slot)],
                 'minecraft:lore':[dict(text=t,italic=False,color='gray') for t in [f'Defensa: {defense} · Vida: {VIDA_PIEZA[1]*.9:g}',f'Requiere Combate {req}. Se adapta al tier (90%).','Pieza especial: no se puede ascender.',origin]],'minecraft:unbreakable':{}}
             items[sid+'_'+piece]='minecraft:leather_'+piece+'['+','.join(k+'='+(v if k=='minecraft:custom_data' else json.dumps(v,ensure_ascii=False,separators=(',',':'))) for k,v in components.items())+']'

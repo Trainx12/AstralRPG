@@ -169,7 +169,7 @@ public final class AstralCocina extends JavaPlugin implements Listener {
         int n=0;for(Recipe r:recipes.values())if(r.station.equals(station)){
             int slot=10+(n/7)*9+n%7;n++;ItemStack i=item(r.id);var m=i.getItemMeta();List<Component> lore=new ArrayList<>(m.lore());
             for(var e:r.ingredients.entrySet())lore.add(text("§7"+e.getValue()+" × "+getConfig().getString("ingredients."+e.getKey(),e.getKey())));
-            if(!r.collection.isEmpty())lore.add(text("§eColección "+getConfig().getString("ingredients."+r.collection,r.collection)+" nivel "+r.level+(unlocked(p,r)?" ✓":" (pendiente)")));
+            if(!r.collection.isEmpty()){int cur=AstralColecciones.level(p,r.collection);lore.add(text((unlocked(p,r)?"§a":"§c")+"Colección "+getConfig().getString("ingredients."+r.collection,r.collection)+" Nv "+r.level+(unlocked(p,r)?" ✓":" (tenés Nv "+cur+")")));}
             lore.add(text(guide?"§eRecetario: prepará esto en el mueble.":"§aClic para preparar una unidad."));m.lore(lore);i.setItemMeta(m);inv.setItem(slot,i);view.actions.put(slot,r.id);
         }
         inv.setItem(45,item(station.equals("olla")?"alquimia":"olla"));inv.setItem(49,button("§e/buffs · Tus efectos",summary(p)));inv.setItem(53,button("§eVolver a /menu","§7Las recetas usan materiales exactos."));p.openInventory(inv);
@@ -206,10 +206,27 @@ public final class AstralCocina extends JavaPlugin implements Listener {
     @EventHandler public void death(PlayerDeathEvent e){clear(e.getEntity());signatures.remove(e.getEntity().getUniqueId());}
     @EventHandler public void respawn(PlayerRespawnEvent e){Bukkit.getScheduler().runTask(this,()->{signatures.remove(e.getPlayer().getUniqueId());refresh(e.getPlayer());});}
     @EventHandler public void world(PlayerChangedWorldEvent e){refresh(e.getPlayer());visibility(e.getPlayer());if(arena(e.getPlayer())&&e.getPlayer().getOpenInventory().getTopInventory().getHolder() instanceof View)e.getPlayer().closeInventory();}
+    String craftFailReason(Player p,String id){
+        Recipe r=recipes.get(id);if(r==null)return "§cEsa receta no existe.";
+        if(!unlocked(p,r)){
+            String col=getConfig().getString("ingredients."+r.collection,r.collection);
+            int cur=AstralColecciones.level(p,r.collection);
+            long miss=AstralColecciones.missing(p,r.collection,r.level);
+            return "§cNecesitás Colección "+col+" nivel "+r.level+" (tenés nivel "+cur+(miss>0?", te faltan "+String.format(Locale.GERMAN,"%,d",miss):"")+").";
+        }
+        List<String> missing=new ArrayList<>();
+        for(var e:r.ingredients.entrySet()){
+            ItemStack wanted=ingredient(e.getKey());if(wanted==null){missing.add(e.getValue()+" × "+getConfig().getString("ingredients."+e.getKey(),e.getKey()));continue;}
+            int have=0;for(int n=0;n<36;n++){ItemStack stack=p.getInventory().getItem(n);if(stack!=null&&stack.isSimilar(wanted))have+=stack.getAmount();}
+            if(have<e.getValue())missing.add((e.getValue()-have)+" × "+getConfig().getString("ingredients."+e.getKey(),e.getKey()));
+        }
+        if(!missing.isEmpty())return "§cTe faltan ingredientes para "+r.name+": §f"+String.join(", ",missing)+"§c.";
+        return "§cNo tenés espacio libre en el inventario para recibir "+r.name+".";
+    }
     @EventHandler public void click(InventoryClickEvent e){
         if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}
         int slot=e.getRawSlot();if(slot==53){p.closeInventory();p.performCommand("menu");return;}if(slot==45){open(p,v.station.equals("olla")?"alquimia":"olla",v.guide);return;}
-        String id=v.actions.get(slot);if(id!=null&&!v.guide)p.sendMessage(craft(p,id)?"§aListo. Usá clic derecho con el resultado para consumirlo.":"§eRevisá los ingredientes, la colección y el espacio en tu inventario.");
+        String id=v.actions.get(slot);if(id!=null&&!v.guide)p.sendMessage(craft(p,id)?"§aPreparaste "+recipes.get(id).name+". Usá clic derecho para consumirlo.":craftFailReason(p,id));
     }
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     void stationRecipe(String id,Material center,Material base,Material metal){

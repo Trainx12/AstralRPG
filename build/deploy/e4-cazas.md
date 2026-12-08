@@ -5,23 +5,21 @@ Preparado local. Privado por defecto; sin despliegue ni anuncios. Paper 26.1.2 /
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/cazas/astral_rankings.sk` | `plugins/Skript/scripts/astral_rankings.sk` | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
-| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `8a6f3419b50335a53b15152b566a1af82c844ecdd0c3f659a24751a5e015900f` |
-| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `a846f2a3d63b5f2da89b4d3ef09c1212ee2800402269396a1971daea92c9949d` |
-| `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `a88d43c00c508495f8bde28c0140ad5a7c4e563986ea01bbe280dd0ba23a0e62` |
+| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `a9256fb395ccb1508bc72a04c4b847a44fa02069ad3fedf9d3f59e2be433aec9` |
+| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `b8e1685d343601ce6b24dd6fe08c4985e06c7bb3fcf368e1ff109b169395d6b5` |
+| `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `86de1d7c64f248e141985bb2d8245c1775a862bd79a217ebf90c38b9c2dc3f7c` |
 | `build/cazas/cazas-skills.yml` | `plugins/MythicMobs/Skills/cazas-skills.yml` | `42e1e0542b6f21b7973172ffc755927036f6ccf707b0699405c77ddd351b6d86` |
 | `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `92f5d7ac2c582837ef75cdd3758650143496a964301b12b90b0046f1cc9216dd` |
-| `build/cazas/config.yml` | `plugins/AstralCazas/config.yml (primera instalación)` | `abed42c44679e40d83f86442d7e7e317977f8561091a15ff6b6b984ced094f30` |
+| `build/cazas/config.yml` | `plugins/AstralCazas/config.yml (primera instalación)` | `652fd138fabd4ad5ec34f81681816b51498a39bcf835013d5d500b4c62fbc22f` |
 | `build/cazas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `051eda2d8b6c0b48c6c01fe1caf938ac661202ff156dd6a1ff15a06330f91230` |
 | `build/cazas/model-delta.zip` | `DELTA, no instalar como pack completo` | `f47e25aa3e6acd1c3fd7660d1c00cb65e3c087c37b5aa403187835f8c76a0e2f` |
-| `build/cazas/pack-delta.zip` | `DELTA, no instalar como pack completo` | `be049f94b5f04a3f4022185bd5e955bd276354bf2501c78fb71d334c299e76b7` |
+| `build/cazas/pack-delta.zip` | `DELTA, no instalar como pack completo` | `5dcf1c45173718448419d86fcedaef44c7fc8bb5c95b94f4d2753b2cda4c60dc` |
 | `build/cazas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `fe8ebbf431f4b25e8f9faf785cf57ae1f159a4755afc328e1abf45cc054d8747` |
-| `build/models/astral_rey_colmena.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_rey_colmena.bbmodel` | `273364ebbe09da74ddf83171a1e23366f756148880d5c2938252ca7500589640` |
+| `build/models/astral_rey_colmena.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_rey_colmena.bbmodel` | `5412fc3edf0a9a087833b5846bbdf9fe7c8a89dbc0585464b45f3231b9fefc88` |
 | `build/models/astral_lobo_eclipse.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_lobo_eclipse.bbmodel` | `ce72b097f75164f474f035529bcaed0da9550e81f4d4680ddf6dcee5d5727aba` |
 | `build/models/astral_senor_brasas.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_senor_brasas.bbmodel` | `152de215b363708a7bd936e36fda3988a8221715c575961cf1de59ce2493fd47` |
 | `build/models/astral_coloso_vacio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_coloso_vacio.bbmodel` | `5389e093b2ea15231443ae3bfdf5fd874f7a65b2a00a477933c5f3f1fd28255b` |
 | `build/models/astral_npc_maestra_gremio.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_npc_maestra_gremio.bbmodel` | `0655a7a5a053990b81d4e82ff5ee72f5c670ff76f6c3c07f0492e4138126d628` |
-
-Ensayo de este JAR: 166 controles de runtime y 13 de entrega, sin fallas.
 
 ## Instalación y dependencias
 

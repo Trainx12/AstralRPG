@@ -1145,24 +1145,6 @@ bestiary:
   mythic_astral_cara:
     name: Cara
     internal: astral_cara
-  mythic_astral_grillo:
-    name: Grillo
-    internal: astral_grillo
-  mythic_astral_chocobo:
-    name: Chocobo
-    internal: astral_chocobo
-  mythic_astral_escarabajo:
-    name: Escarabajo
-    internal: astral_escarabajo
-  mythic_astral_lagarto:
-    name: Lagarto
-    internal: astral_lagarto
-  mythic_astral_ave:
-    name: Ave
-    internal: astral_ave
-  mythic_astral_pterodactilo:
-    name: Pterodactilo
-    internal: astral_pterodactilo
   mythic_astral_momia:
     name: Momia
     internal: astral_momia
@@ -1519,88 +1501,43 @@ best_thresholds:
 - 75000
 - 100000
 vanilla_names:
-  ALLAY: Allay
-  ARMADILLO: Armadillo
-  AXOLOTL: Ajolote
-  BAT: Murciélago
-  BEE: Abeja
   BLAZE: Blaze
   BOGGED: Esqueleto pantanoso
   BREEZE: Breeze
-  CAMEL: Camello
-  CAT: Gato
   CAVE_SPIDER: Araña de cueva
-  CHICKEN: Gallina
-  COD: Bacalao
-  COPPER_GOLEM: Gólem de cobre
-  COW: Vaca
   CREAKING: Crujidor
   CREEPER: Creeper
-  DOLPHIN: Delfín
-  DONKEY: Burro
   DROWNED: Ahogado
   ELDER_GUARDIAN: Guardián anciano
   ENDER_DRAGON: Dragón del End
   ENDERMAN: Enderman
   ENDERMITE: Endermite
   EVOKER: Evocador
-  FOX: Zorro
-  FROG: Rana
   GHAST: Ghast
-  GLOW_SQUID: Calamar brillante
-  GOAT: Cabra
   GUARDIAN: Guardián
-  HAPPY_GHAST: Ghast feliz
   HOGLIN: Hoglin
-  HORSE: Caballo
   HUSK: Zombi momificado
   ILLUSIONER: Ilusionista
-  IRON_GOLEM: Gólem de hierro
-  LLAMA: Llama
   MAGMA_CUBE: Cubo de magma
-  MOOSHROOM: Vaca hongo
-  MULE: Mula
-  OCELOT: Ocelote
-  PANDA: Panda
-  PARROT: Loro
   PHANTOM: Fantasma
-  PIG: Cerdo
   PIGLIN: Piglin
   PIGLIN_BRUTE: Piglin bruto
   PILLAGER: Saqueador
-  POLAR_BEAR: Oso polar
-  PUFFERFISH: Pez globo
-  RABBIT: Conejo
   RAVAGER: Devastador
-  SALMON: Salmón
-  SHEEP: Oveja
   SHULKER: Shulker
   SILVERFISH: Lepisma
   SKELETON: Esqueleto
-  SKELETON_HORSE: Caballo esqueleto
   SLIME: Slime
-  SNIFFER: Rastreador
-  SNOW_GOLEM: Gólem de nieve
   SPIDER: Araña
-  SQUID: Calamar
   STRAY: Esqueleto glacial
-  STRIDER: Lavagante
-  TADPOLE: Renacuajo
-  TRADER_LLAMA: Llama de mercader
-  TROPICAL_FISH: Pez tropical
-  TURTLE: Tortuga
   VEX: Ánima
-  VILLAGER: Aldeano
   VINDICATOR: Vindicador
-  WANDERING_TRADER: Mercader ambulante
   WARDEN: Warden
   WITCH: Bruja
   WITHER: Wither
   WITHER_SKELETON: Esqueleto Wither
-  WOLF: Lobo
   ZOGLIN: Zoglin
   ZOMBIE: Zombi
-  ZOMBIE_HORSE: Caballo zombi
   ZOMBIE_VILLAGER: Aldeano zombi
   ZOMBIFIED_PIGLIN: Piglin zombificado
 excluded_worlds:

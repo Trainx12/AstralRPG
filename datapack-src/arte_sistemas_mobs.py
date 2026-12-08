@@ -448,31 +448,29 @@ def rey_colmena():
     # Hileras traseras (spinnerets de arana)
     cmirror(m, 'abdomen', (1.8, 20.5, 40.5), (4.2, 23.2, 44.5), chitin_d, rotation=(-12, 12, 0), origin=(3.0, 21.8, 41.0))
 
-    # --- Cabeza aracnida feroz con 8 ojos verde esmeralda, pedipalpos y queliceros venenosos
-    m.bone('head', (0, 18.0, -12.0), 'body')
-    rbox(m, 'head', (-8.6, 12.8, -22.5), (8.6, 23.6, -11.0), chitin, r=1.5)
-    rbox(m, 'head', (-6.8, 22.5, -20.5), (6.8, 26.2, -12.5), chitin_d, r=1.0)
-    # Placa frontal de miel y cejas quitinosas
-    cbox(m, 'head', (-4.2, 25.4, -19.2), (4.2, 27.6, -14.2), amber)
-    cmirror(m, 'head', (1.4, 21.4, -23.4), (6.4, 23.2, -21.2), chitin_d, rotation=(10, 0, -14), origin=(3.8, 22.2, -22.2))
-    # 8 ojos verdes brillantes en cuencas oscuras (2 grandes centrales + 2 medios + 4 chicos)
-    cmirror(m, 'head', (1.6, 17.4, -23.1), (5.2, 21.0, -21.8), chitin_d)
-    cmirror(m, 'head', (2.1, 17.9, -23.6), (4.7, 20.5, -22.2), eye_g)
-    cmirror(m, 'head', (5.6, 18.6, -22.9), (7.8, 20.8, -21.6), eye_g)
-    cmirror(m, 'head', (1.0, 21.4, -23.0), (2.7, 23.0, -21.8), eye_g)
-    cmirror(m, 'head', (6.4, 15.8, -22.4), (8.1, 17.5, -21.2), eye_g)
-    # Pedipalpos articulados a los lados de la boca
-    cmirror(m, 'head', (6.8, 12.5, -26.5), (9.6, 15.5, -20.5), chitin_d, rotation=(14, -18, 0), origin=(8.0, 14.0, -21.0))
-    cmirror(m, 'head', (6.2, 9.5, -30.5), (8.6, 12.8, -25.5), chitin_hi, rotation=(28, -8, 0), origin=(7.5, 11.5, -26.0))
-    # Queliceros articulados + colmillos venenosos brillantes
+    # --- Cabeza aracnida compacta y proporcional con 8 ojos esmeralda, pedipalpos y queliceros
+    m.bone('head', (0, 17.6, -11.6), 'body')
+    rbox(m, 'head', (-5.4, 14.4, -17.4), (5.4, 20.6, -11.0), chitin, r=1.0)
+    rbox(m, 'head', (-4.4, 20.0, -16.4), (4.4, 22.0, -11.8), chitin_d, r=0.7)
+    # Cejas quitinosas finas sobre los ojos
+    cmirror(m, 'head', (0.8, 19.3, -17.9), (4.0, 20.4, -16.7), chitin_d, rotation=(8, 0, -12), origin=(2.4, 19.8, -17.2))
+    # 8 ojos verdes brillantes proporcionales (2 centrales + 2 medios + 4 chicos)
+    cmirror(m, 'head', (0.9, 17.0, -17.7), (2.9, 19.0, -16.9), chitin_d)
+    cmirror(m, 'head', (1.2, 17.3, -18.0), (2.6, 18.7, -17.1), eye_g)
+    cmirror(m, 'head', (3.2, 17.6, -17.6), (4.4, 18.8, -16.8), eye_g)
+    cmirror(m, 'head', (0.6, 19.1, -17.7), (1.6, 20.0, -16.9), eye_g)
+    cmirror(m, 'head', (3.6, 16.0, -17.3), (4.7, 17.0, -16.6), eye_g)
+    # Pedipalpos compactos a los lados de la boca
+    cmirror(m, 'head', (4.4, 14.0, -19.8), (6.0, 15.8, -16.2), chitin_d, rotation=(12, -16, 0), origin=(5.1, 14.9, -16.6))
+    cmirror(m, 'head', (4.0, 12.2, -21.8), (5.4, 14.0, -19.0), chitin_hi, rotation=(24, -8, 0), origin=(4.7, 13.2, -19.4))
+    # Queliceros articulados compactos + colmillos venenosos
     for b, sx in (('mand_l', 1), ('mand_r', -1)):
-        m.bone(b, (3.8 * sx, 14.0, -21.5), 'head')
-        x0, x1 = sorted((1.4 * sx, 5.4 * sx))
-        rbox(m, b, (x0, 9.6, -26.8), (x1, 15.2, -21.0), chitin_d, r=0.6)
-        fx0, fx1 = sorted((2.0 * sx, 4.2 * sx))
-        cbox(m, b, (fx0, 6.2, -28.0), (fx1, 10.6, -25.4), chitin_hi, rotation=(16, 0, -10 * sx), origin=(3.1 * sx, 10.0, -26.4))
-        cbox(m, b, (min(1.6 * sx, 3.2 * sx), 4.8, -28.4), (max(1.6 * sx, 3.2 * sx), 7.2, -26.6), venom)
-    cbox(m, 'head', (-0.8, 6.2, -24.4), (0.8, 12.2, -23.0), venom)  # gota de veneno verde
+        m.bone(b, (2.2 * sx, 14.8, -16.8), 'head')
+        x0, x1 = sorted((0.7 * sx, 3.1 * sx))
+        rbox(m, b, (x0, 12.2, -19.6), (x1, 15.6, -16.4), chitin_d, r=0.4)
+        fx0, fx1 = sorted((1.1 * sx, 2.5 * sx))
+        cbox(m, b, (fx0, 10.2, -20.3), (fx1, 12.6, -18.6), chitin_hi, rotation=(14, 0, -10 * sx), origin=(1.8 * sx, 12.3, -19.2))
+        cbox(m, b, (min(0.9 * sx, 1.9 * sx), 9.4, -20.5), (max(0.9 * sx, 1.9 * sx), 10.8, -19.4), venom)
 
     # --- 8 PATAS ARTICULADAS EN 3 TRAMOS (coxa -> femur espinoso -> rodilla miel -> tibia -> garra tarsal)
     leg_specs = [

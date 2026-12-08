@@ -46,8 +46,12 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     AstralAccesoriosWeapons weapons;
     NamespacedKey key(String s){return new NamespacedKey(this,s);}
     Component text(String s){return net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(s);}
+    static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
     public void onEnable(){
         instance=this;saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        if(List.of(0,0,2500,10000,40000,150000).equals(getConfig().getIntegerList("expansion_cost"))){
+            getConfig().set("expansion_cost",List.of(0,0,250000,1000000,3000000,8000000));saveConfig();
+        }
         var all=getConfig().getConfigurationSection("items");
         for(String id:all.getKeys(false)){
             var c=all.getConfigurationSection(id);Map<String,Double> b=new HashMap<>();var bs=c.getConfigurationSection("bonuses");
@@ -79,10 +83,19 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         states.put(p.getUniqueId(),s);recalculate(p);
     }
     void save(Player p){State s=states.get(p.getUniqueId());if(s==null)return;var d=p.getPersistentDataContainer();StringJoiner raw=new StringJoiner(";");for(ItemStack i:s.bag)raw.add(Base64.getEncoder().encodeToString(i.serializeAsBytes()));d.set(key("bag"),PersistentDataType.STRING,raw.toString());d.set(key("rows"),PersistentDataType.INTEGER,s.rows);d.set(key("tuning"),PersistentDataType.STRING,s.tuning);d.set(key("claims"),PersistentDataType.STRING,String.join(";",new TreeSet<>(s.claims)));}
+    List<Component> compassLore(){
+        return List.of(
+            text("§7Bastón de exploración · su daño se adapta a tu tier"),
+            text("§eClic derecho: §7dispara un rayo estelar (24 bloques, daño x1,2)"),
+            text("§7  Costo: 20 maná · recarga 2 s"),
+            text("§eAgachado + clic derecho: §7revela secretos/páginas a 24 bloques"),
+            text("§7  Costo: 20 maná · recarga 10 s")
+        );
+    }
     public ItemStack item(String id){
         if(getConfig().isConfigurationSection("weapons."+id))return weapons.item(id);
         if(id.equals("brujula_astral")){
-            ItemStack i=new ItemStack(Material.CARROT_ON_A_STICK);var m=i.getItemMeta();m.displayName(text("§dBrújula Astral"));m.setItemModel(new NamespacedKey("astral","e7/brujula_astral"));m.getPersistentDataContainer().set(key("weapon"),PersistentDataType.BOOLEAN,true);m.getPersistentDataContainer().set(key("serial"),PersistentDataType.STRING,UUID.randomUUID().toString());m.lore(List.of(text("§7Bastón de exploración · se adapta a tu tier"),text("§eDerecho: estrella · 20 maná · 2 s"),text("§eAgachado + derecho: revelar secretos · 10 s")));i.setItemMeta(m);return i;
+            ItemStack i=new ItemStack(Material.CARROT_ON_A_STICK);var m=i.getItemMeta();m.displayName(text("§dBrújula Astral"));m.setItemModel(new NamespacedKey("astral","e7/brujula_astral"));m.getPersistentDataContainer().set(key("weapon"),PersistentDataType.BOOLEAN,true);m.getPersistentDataContainer().set(key("serial"),PersistentDataType.STRING,UUID.randomUUID().toString());m.lore(compassLore());i.setItemMeta(m);return i;
         }
         Accessory a=catalog.get(id);if(a==null)return null;
         ItemStack i=new ItemStack(Material.PAPER);var m=i.getItemMeta();m.displayName(text("§d"+a.name));m.setMaxStackSize(1);m.setItemModel(new NamespacedKey("astral","e7/"+id));
@@ -119,11 +132,32 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     public boolean withdraw(Player p,int slot){if(!enabled(p))return false;State s=states.get(p.getUniqueId());if(slot<0||slot>=s.bag.size()||p.getInventory().firstEmpty()<0)return false;p.getInventory().addItem(s.bag.remove(slot));recalculate(p);return true;}
     int collectionTotal(Player p){int n=0;for(String id:List.of("oak","iron","amethyst","wheat","cod","vanilla_zombie"))n+=AstralColecciones.level(p,id);return n;}
     public boolean expand(Player p){
-        if(!enabled(p))return false;State s=states.get(p.getUniqueId());if(s.rows>=6)return false;
+        if(!enabled(p))return false;State s=states.get(p.getUniqueId());if(s.rows>=6){p.sendMessage("§eTu Bolsa ya está al máximo (6 filas).");return false;}
         double price=getConfig().getIntegerList("expansion_cost").get(s.rows);int required=getConfig().getIntegerList("collection_levels").get(s.rows);
-        if(collectionTotal(p)<required){p.sendMessage("§cNecesitás "+required+" niveles sumados de las seis colecciones de la Bolsa.");return false;}
-        var reg=Bukkit.getServicesManager().getRegistration(net.milkbowl.vault.economy.Economy.class);if(reg==null||!reg.getProvider().withdrawPlayer(p,price).transactionSuccess()){p.sendMessage("§cNecesitás "+price+" de plata.");return false;}
-        s.rows++;save(p);return true;
+        int haveLevels=collectionTotal(p);
+        if(haveLevels<required){p.sendMessage("§cTe faltan §f"+(required-haveLevels)+" §cniveles de colección para ampliar (tenés "+haveLevels+"/"+required+" sumando Roble, Hierro, Amatista, Trigo, Bacalao y Zombi).");return false;}
+        var reg=Bukkit.getServicesManager().getRegistration(net.milkbowl.vault.economy.Economy.class);
+        if(reg==null){p.sendMessage("§cLa economía del servidor no está disponible.");return false;}
+        double bal=reg.getProvider().getBalance(p);
+        if(!reg.getProvider().withdrawPlayer(p,price).transactionSuccess()){p.sendMessage("§cTe faltan §f"+fmt((long)Math.max(0,Math.ceil(price-bal)))+"$ §cpara ampliar la Bolsa (cuesta "+fmt((long)price)+"$, tenés "+fmt((long)bal)+"$).");return false;}
+        s.rows++;save(p);p.sendMessage("§a¡Bolsa ampliada a "+s.rows+" filas ("+((s.rows-1)*9)+" espacios)!");return true;
+    }
+    String upgradeFailReason(Player p){
+        String id=identify(p.getInventory().getItemInMainHand());Accessory a=catalog.get(id);
+        if(a==null)return "§cSostené en tu mano principal el accesorio que querés combinar.";
+        if(a.stage>=3)return "§e"+a.name+" ya está en su etapa máxima (Reliquia).";
+        int have=0;for(int n=0;n<36;n++)if(id.equals(identify(p.getInventory().getItem(n))))have++;
+        if(have<3)return "§cTe faltan §f"+(3-have)+" §ccopias más de "+a.name+" en tu inventario (tenés "+have+"/3; sacalas de la Bolsa primero).";
+        return "§cNo se pudo combinar "+a.name+".";
+    }
+    String claimFailReason(Player p,String id){
+        Accessory a=catalog.get(id);if(a==null)return "§cAccesorio desconocido.";
+        if(a.source.contains(":"))return "§e"+a.name+" no se reclama acá: se consigue en §f"+a.source+"§e.";
+        if(states.get(p.getUniqueId()).claims.contains("collection:"+id))return "§eYa reclamaste "+a.name+" anteriormente.";
+        int need=new int[]{0,3,6,10}[a.stage],have=AstralColecciones.level(p,a.source);
+        if(have<need){long miss=AstralColecciones.missing(p,a.source,need);return "§cNecesitás Colección "+a.source+" nivel "+need+" para reclamar "+a.name+" (tenés Nv "+have+(miss>0?", te faltan "+fmt(miss):"")+").";}
+        if(p.getInventory().firstEmpty()<0)return "§cLiberá al menos 1 lugar en tu inventario para reclamar "+a.name+".";
+        return "§cNo se pudo reclamar "+a.name+".";
     }
     public boolean upgrade(Player p){
         if(!enabled(p))return false;String id=identify(p.getInventory().getItemInMainHand());Accessory a=catalog.get(id);if(a==null||a.stage>=3)return false;
@@ -150,7 +184,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         if(guide){int n=0;for(Accessory a:catalog.values()){inv.setItem(n,item(a.id));view.actions.put(n++,a.id);}inv.setItem(49,button("§eVolver a la Bolsa","§7Clic en una pieza de colección para reclamarla."));}
         else{
             for(int n=0;n<s.bag.size();n++)inv.setItem(n,s.bag.get(n).clone());
-            int bottom=(rows-1)*9;inv.setItem(bottom,button("§eAmpliar Bolsa",s.rows==6?"§aMáxima capacidad":"§7"+getConfig().getIntegerList("expansion_cost").get(s.rows)+" plata · "+getConfig().getIntegerList("collection_levels").get(s.rows)+" niveles de colección"));
+            int bottom=(rows-1)*9;inv.setItem(bottom,button("§eAmpliar Bolsa",s.rows==6?"§aMáxima capacidad":"§7"+fmt(getConfig().getIntegerList("expansion_cost").get(s.rows))+"$ · "+getConfig().getIntegerList("collection_levels").get(s.rows)+" niveles de colección (tenés "+collectionTotal(p)+")"));
             inv.setItem(bottom+2,button("§dAfinación: "+s.tuning,"§7Clic para cambiar: ofensiva, defensiva, equilibrada."));
             inv.setItem(bottom+4,button("§eCombinar tres iguales","§7Sostené una pieza; usa tres del inventario."));
             inv.setItem(bottom+6,button("§eCatálogo y obtención","§7Colecciones 3 / 6 / 10. Fuentes futuras indicadas."));inv.setItem(bottom+8,button("§dDrops raros","§7Ver tablas y probabilidades."));
@@ -162,13 +196,13 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         // Sólo clic izquierdo/derecho simple: no shift, números, doble clic ni offhand.
         if(e.getClick()!=ClickType.LEFT&&e.getClick()!=ClickType.RIGHT)return;
         int raw=e.getRawSlot(),size=e.getView().getTopInventory().getSize();
-        if(v.catalog){if(raw==49)open(p,false);else if(v.actions.containsKey(raw)&&claim(p,v.actions.get(raw)))open(p,true);return;}
+        if(v.catalog){if(raw==49)open(p,false);else if(v.actions.containsKey(raw)){String id=v.actions.get(raw);if(claim(p,id)){p.sendMessage("§a¡Reclamaste "+catalog.get(id).name+"!");open(p,true);}else p.sendMessage(claimFailReason(p,id));}return;}
         if(raw>=size){if(e.getClickedInventory()==p.getInventory())deposit(p,e.getSlot());open(p,false);return;}
         State s=states.get(p.getUniqueId());int bottom=(s.rows-1)*9;
         if(raw>=0&&raw<bottom)withdraw(p,raw);
         else if(raw==bottom)expand(p);
         else if(raw==bottom+2){List<String> modes=List.of("ofensiva","defensiva","equilibrada");s.tuning=modes.get((modes.indexOf(s.tuning)+1)%3);recalculate(p);}
-        else if(raw==bottom+4){if(!upgrade(p))p.sendMessage("§cNecesitás tres iguales en el inventario y sostener uno.");}
+        else if(raw==bottom+4){if(!upgrade(p))p.sendMessage(upgradeFailReason(p));else p.sendMessage("§a¡Accesorio mejorado a la siguiente etapa!");}
         else if(raw==bottom+6){open(p,true);return;}
         else if(raw==bottom+8){p.closeInventory();p.performCommand("raros");return;}
         open(p,false);
@@ -208,14 +242,16 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         }
         if(a.length==3&&a[0].equals("dar")&&sender.hasPermission("astral.accesorios.admin")){Player target=Bukkit.getPlayerExact(a[2]);ItemStack i=item(a[1]);if(target!=null&&enabled(target)&&i!=null&&target.getInventory().firstEmpty()>=0)target.getInventory().addItem(i);return true;}
         if(!(sender instanceof Player p)||!enabled(p)){sender.sendMessage("§7Este sistema todavía está en preparación.");return true;}
-        if(a.length==1&&a[0].equals("mejorar")){p.sendMessage(upgrade(p)?"§aAccesorio mejorado.":"§cSostené uno de tres accesorios iguales.");return true;}
+        if(a.length==1&&a[0].equals("mejorar")){p.sendMessage(upgrade(p)?"§aAccesorio mejorado.":upgradeFailReason(p));return true;}
         open(p,a.length>0&&a[0].equals("catalogo"));return true;
     }
     /** E10 registra secretos descubiertos mediante entidades marcadoras etiquetadas. No carga chunks. */
     @EventHandler(priority=EventPriority.HIGHEST) public void wand(PlayerInteractEvent e){
         if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick()||e.useItemInHand()==Event.Result.DENY)return;Player p=e.getPlayer();ItemStack i=p.getInventory().getItemInMainHand();if(!i.hasItemMeta()||!i.getItemMeta().getPersistentDataContainer().has(key("weapon")))return;e.setCancelled(true);
-        if(!enabled(p)||p.isDead()||cooldown.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())return;
-        var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cNecesitás 20 de maná.");return;}
+        if(!enabled(p)||p.isDead())return;
+        long cdLeft=cooldown.getOrDefault(p.getUniqueId(),0L)-System.currentTimeMillis();
+        if(cdLeft>0){p.sendActionBar(text("§eBrújula en recarga: "+((cdLeft+999)/1000)+" s"));return;}
+        var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cTe faltan "+(user==null||!user.isLoaded()?20:(int)Math.ceil(20-user.getMana()))+" de maná (necesitás 20).");return;}
         user.setMana(user.getMana()-20);cooldown.put(p.getUniqueId(),System.currentTimeMillis()+(p.isSneaking()?10000:2000));
         if(p.isSneaking()){
             List<Entity> secrets=p.getNearbyEntities(24,24,24).stream().filter(x->x.getScoreboardTags().contains("astral.secreto")&&x.getScoreboardTags().contains("astral.secreto.descubrible")).sorted(Comparator.comparingDouble(x->x.getLocation().distanceSquared(p.getLocation()))).limit(3).toList();
