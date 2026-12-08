@@ -1,0 +1,469 @@
+publico: false
+arenas:
+- arena
+- arenas_tft
+items:
+  roble_1:
+    name: Talismán de Roble
+    line: roble
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      health: 1
+    source: oak
+  roble_2:
+    name: Anillo de Roble
+    line: roble
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      health: 2
+    source: oak
+  roble_3:
+    name: Reliquia de Roble
+    line: roble
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      health: 3
+    source: oak
+  hierro_1:
+    name: Talismán de Hierro
+    line: hierro
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      defense: 1
+    source: iron
+  hierro_2:
+    name: Anillo de Hierro
+    line: hierro
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      defense: 2
+    source: iron
+  hierro_3:
+    name: Reliquia de Hierro
+    line: hierro
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      defense: 3
+    source: iron
+  amatista_1:
+    name: Talismán de Amatista
+    line: amatista
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      mana: 1
+    source: amethyst
+  amatista_2:
+    name: Anillo de Amatista
+    line: amatista
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      mana: 2
+    source: amethyst
+  amatista_3:
+    name: Reliquia de Amatista
+    line: amatista
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      mana: 3
+    source: amethyst
+  trigo_1:
+    name: Talismán de Cosecha
+    line: trigo
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      fortune: 1
+    source: wheat
+  trigo_2:
+    name: Anillo de Cosecha
+    line: trigo
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      fortune: 2
+    source: wheat
+  trigo_3:
+    name: Reliquia de Cosecha
+    line: trigo
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      fortune: 3
+    source: wheat
+  coral_1:
+    name: Talismán de Coral
+    line: coral
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      fishing: 1
+    source: cod
+  coral_2:
+    name: Anillo de Coral
+    line: coral
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      fishing: 2
+    source: cod
+  coral_3:
+    name: Reliquia de Coral
+    line: coral
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      fishing: 3
+    source: cod
+  estrella_1:
+    name: Talismán de Estrella
+    line: estrella
+    stage: 1
+    rarity: comun
+    power: 3
+    bonuses:
+      luck: 1
+    source: vanilla_zombie
+  estrella_2:
+    name: Anillo de Estrella
+    line: estrella
+    stage: 2
+    rarity: raro
+    power: 8
+    bonuses:
+      luck: 2
+    source: vanilla_zombie
+  estrella_3:
+    name: Reliquia de Estrella
+    line: estrella
+    stage: 3
+    rarity: epico
+    power: 12
+    bonuses:
+      luck: 3
+    source: vanilla_zombie
+  colmena_1:
+    name: Talismán de Colmena
+    line: colmena
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      vs_arthropod: 2
+    source: caza:colmena
+  colmena_2:
+    name: Anillo de Colmena
+    line: colmena
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      vs_arthropod: 4
+    source: caza:colmena
+  colmena_3:
+    name: Reliquia de Colmena
+    line: colmena
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      vs_arthropod: 6
+    source: caza:colmena
+  eclipse_1:
+    name: Talismán de Eclipse
+    line: eclipse
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      damage: 0.5
+    source: caza:eclipse
+  eclipse_2:
+    name: Anillo de Eclipse
+    line: eclipse
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      damage: 1.0
+    source: caza:eclipse
+  eclipse_3:
+    name: Reliquia de Eclipse
+    line: eclipse
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      damage: 1.5
+    source: caza:eclipse
+  brasas_1:
+    name: Talismán de Brasas
+    line: brasas
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      vs_nether: 2
+    source: caza:brasas
+  brasas_2:
+    name: Anillo de Brasas
+    line: brasas
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      vs_nether: 4
+    source: caza:brasas
+  brasas_3:
+    name: Reliquia de Brasas
+    line: brasas
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      vs_nether: 6
+    source: caza:brasas
+  vacio_1:
+    name: Talismán de Vacío
+    line: vacio
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      speed: 0.5
+    source: caza:vacio
+  vacio_2:
+    name: Anillo de Vacío
+    line: vacio
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      speed: 1.0
+    source: caza:vacio
+  vacio_3:
+    name: Reliquia de Vacío
+    line: vacio
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      speed: 1.5
+    source: caza:vacio
+  perla_1:
+    name: Talismán de Perla
+    line: perla
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      fishing: 1
+    source: pesca:criaturas
+  perla_2:
+    name: Anillo de Perla
+    line: perla
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      fishing: 2
+    source: pesca:criaturas
+  perla_3:
+    name: Reliquia de Perla
+    line: perla
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      fishing: 3
+    source: pesca:criaturas
+  dragon_1:
+    name: Talismán de Dragón
+    line: dragon
+    stage: 1
+    rarity: epico
+    power: 12
+    bonuses:
+      damage: 0.5
+    source: raro:dragon
+  dragon_2:
+    name: Anillo de Dragón
+    line: dragon
+    stage: 2
+    rarity: legendario
+    power: 16
+    bonuses:
+      damage: 1.0
+    source: raro:dragon
+  dragon_3:
+    name: Reliquia de Dragón
+    line: dragon
+    stage: 3
+    rarity: mitico
+    power: 22
+    bonuses:
+      damage: 1.5
+    source: raro:dragon
+  cripta_1:
+    name: Talismán de Cripta
+    line: cripta
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      vs_undead: 2
+    source: mazmorra:tumba
+  cripta_2:
+    name: Anillo de Cripta
+    line: cripta
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      vs_undead: 4
+    source: mazmorra:tumba
+  cripta_3:
+    name: Reliquia de Cripta
+    line: cripta
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      vs_undead: 6
+    source: mazmorra:tumba
+  cronista_1:
+    name: Talismán de Cronista
+    line: cronista
+    stage: 1
+    rarity: raro
+    power: 8
+    bonuses:
+      luck: 1
+    source: exploracion:paginas
+  cronista_2:
+    name: Anillo de Cronista
+    line: cronista
+    stage: 2
+    rarity: epico
+    power: 12
+    bonuses:
+      luck: 2
+    source: exploracion:paginas
+  cronista_3:
+    name: Reliquia de Cronista
+    line: cronista
+    stage: 3
+    rarity: legendario
+    power: 16
+    bonuses:
+      luck: 3
+    source: exploracion:paginas
+damage:
+  1: 100
+  2: 500
+  3: 2500
+  4: 12500
+  5: 62500
+  6: 312500
+  7: 1562500
+  8: 7812500
+  9: 39062500
+  10: 195312500
+weapons:
+  aguijon_colmena:
+    name: Aguijón de la Colmena
+    material: DIAMOND_SWORD
+    source: caza:colmena
+    ability: 'Picadura: veneno 3 s'
+    factor: 1.05
+  colmillo_eclipse:
+    name: Colmillo Eclipse
+    material: DIAMOND_AXE
+    source: caza:eclipse
+    ability: 'Cacería: cura 2% de vida al acertar'
+    factor: 1.15
+  martillo_brasas:
+    name: Martillo de las Brasas
+    material: DIAMOND_AXE
+    source: caza:brasas
+    ability: 'Ascua: golpe x1,5 y fuego 3 s'
+    factor: 1.2
+  daga_vacio:
+    name: Daga del Vacío
+    material: DIAMOND_SWORD
+    source: caza:vacio
+    ability: 'Corte vacío: golpe x1,8 a distancia'
+    factor: 0.9
+  arpon_abisal:
+    name: Arpón Abisal
+    material: TRIDENT
+    source: pesca:criaturas
+    ability: 'Ancla: golpe y lentitud 3 s'
+    factor: 1.1
+  cana_batalla:
+    name: Caña de Batalla
+    material: CARROT_ON_A_STICK
+    source: pesca:trofeos
+    ability: 'Latigazo: golpe y debilidad 3 s'
+    factor: 0.95
+expansion_cost:
+- 0
+- 0
+- 2500
+- 10000
+- 40000
+- 150000
+collection_levels:
+- 0
+- 0
+- 5
+- 15
+- 30
+- 50
+tuning:
+  ofensiva:
+    damage: 0.06
+    mana: 0.04
+  defensiva:
+    defense: 0.08
+    health: 0.04
+  equilibrada:
+    damage: 0.025
+    defense: 0.035
+    health: 0.025
+    mana: 0.025
+labels:
+  health: Vida
+  defense: Defensa
+  mana: Maná
+  fortune: Fortuna
+  fishing: Velocidad de pesca
+  luck: Suerte Mágica
+  speed: Velocidad
+  damage: Daño contra mobs
+  vs_arthropod: Daño a artrópodos
+  vs_nether: Daño al Nether
+  vs_undead: Daño a no muertos

@@ -182,3 +182,18 @@ E5/E7 aún no existen: ingredientes actuales y APIs preparadas, conexión real p
 No desplegado ni anunciado. FINAL pendiente de confirmar base instalada.
 Balance y límites: [COCINA.md](COCINA.md). Entrega: [e6-cocina](../build/deploy/e6-cocina.md).
 Verificado localmente en Paper 26.1.2: 86 controles de runtime, diez de entrega y dos de Skript sin fallas; muerte, reconexion y reinicio conservan vencimientos. Cliente visual y conjunto remoto pendientes.
+
+## Estado E7 (08/12/2026)
+
+Preparados AstralAccesorios y AstralRaros: 42 piezas en 14 líneas, Bolsa ilustrada
+2–6 filas, combinaciones, afinaciones, Poder Mágico y recompensas únicas E2.
+Tablas raras por especie/ID Mythic con Suerte de Bolsa + Cocina, hover y protección
+de dueño 60 s. Siete armas pendientes con modelos/habilidades y escala canónica;
+fuentes E4/E5/E10 preparadas por API, aún sin esas actividades implementadas.
+Ambos interruptores apagados, sólo ByTrainx; sin anuncios globales durante piloto.
+No desplegado ni anunciado. FINAL requiere verificar la base instalada; cliente
+visual y Subasta real pendientes. Balance/API: [ACCESORIOS.md](ACCESORIOS.md).
+Entrega: [e7-accesorios](../build/deploy/e7-accesorios.md).
+Verificado en Paper 26.1.2 / Java 25: 135 controles de runtime, 12 de entrega y
+uno de Skript sin fallas. Dos clientes, muerte, reconexión y reinicio completos;
+suerte E6 y disparo de Brújula en aire, maná y recarga. Economía Vault simulada.

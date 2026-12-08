@@ -1,0 +1,32 @@
+publico: false
+tables:
+  ZOMBIE:
+  - item: estrella_1
+    denominator: 1000
+  SKELETON:
+  - item: cripta_1
+    denominator: 1500
+  SPIDER:
+  - item: colmena_1
+    denominator: 1000
+  ENDERMAN:
+  - item: vacio_1
+    denominator: 2500
+  BLAZE:
+  - item: brasas_1
+    denominator: 1500
+  GUARDIAN:
+  - item: perla_1
+    denominator: 2000
+  ELDER_GUARDIAN:
+  - item: perla_2
+    denominator: 500
+  ENDER_DRAGON:
+  - item: dragon_3
+    denominator: 10000
+  WITHER:
+  - item: dragon_1
+    denominator: 5000
+  mythic:astral_momia:
+  - item: cripta_2
+    denominator: 1000

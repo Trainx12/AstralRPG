@@ -446,7 +446,8 @@ def principal_menu():
                   extra={'item_model': 'astral:menu/icon_configuraciones',
                          'click_commands': ['[sound] UI_BUTTON_CLICK', '[openguimenu] configuraciones']})
     from cocina import menu_access as cocina_access
-    return cocina_access(menu(menu_title(), 'menu', 54, items, update=True))
+    from accesorios import menu_access as accesorios_access
+    return accesorios_access(cocina_access(menu(menu_title(), 'menu', 54, items, update=True)))
 
 
 EFECTOS_NIVELES = [
