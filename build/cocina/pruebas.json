@@ -1,0 +1,19 @@
+{
+  "paper": "26.1.2",
+  "runtime_checks": 86,
+  "output_checks": 10,
+  "skript_checks": 2,
+  "failures": 0,
+  "reconnect": true,
+  "restart": true,
+  "death": true,
+  "client_consume": true,
+  "skript": "Economía y Minas completos cargados, pago real 100→115 con proveedor Vault simulado",
+  "fortune_fixture": "Probabilidad 100% sólo en el fixture para verificar duplicación sin azar",
+  "limits": [
+    "Revisión visual en Minecraft y conjunto remoto pendientes",
+    "Boya de pesca simulada",
+    "E5/E7 aún no implementados"
+  ],
+  "sha256": "93160fe2c82b20392c37d62ce142d92b630d94ef85ca840af5b4f5e61cb8af8e"
+}

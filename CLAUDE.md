@@ -97,3 +97,4 @@ Tanda 1 (10/11): panel general de TAB con `/sb` persistente; BetterHud `default-
 ## Assets privados (tanda 4a)
 
 Leer `docs/TERCEROS.md`. `ASTRAL_PRIVADO` (por defecto `.local/terceros/AstralRPG-privado`) guarda originales y derivados. `build/AstralRPG-Textures.zip` publico nunca contiene ese arte; el pack FINAL esta en el build privado. No copiar assets de BetterModel privados a `pack-source`. Subir a R2 pasando el ZIP FINAL a `tools/subir_pack_r2.py`; auditar con `tools/verificar_terceros.py` antes del commit publico. Entrega: `build/deploy/tanda4a.md`.
+`python cocina.py --jdk <bin-java25>`  # E6: AstralCocina, privado; entrega build/deploy/e6-cocina.md y tools/probar_cocina_paper.py

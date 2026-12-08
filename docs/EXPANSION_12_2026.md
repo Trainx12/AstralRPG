@@ -170,3 +170,15 @@ Así lo resuelven otros servers:
   Uno aguanta mientras el jefe mira hacia él, otros apagan pilares de energía, si alguien muere el
   jefe se cura y hay una fase donde el grupo se divide en dos salas. Se puede hacer con un mapa
   armado por el dueño o generado con WorldEdit y schematics. Va después de E1-E10.
+
+## Estado E6 (07/12/2026)
+
+Preparado AstralCocina: 12 comidas de 30 min, 10 pociones en seis familias,
+muebles con recetas, menús ilustrados, persistencia al morir/reconectar, TAB y /buffs.
+Privado por defecto; /cocina publico si|no sólo admin, uso privado sólo ByTrainx.
+Sigue el plan E6 específico: una poción por tipo; tipos distintos se combinan.
+Integra pagos individuales, Fortuna E3, AuraSkills y Defensa Hypixel; sin otra escala de tier.
+E5/E7 aún no existen: ingredientes actuales y APIs preparadas, conexión real pendiente.
+No desplegado ni anunciado. FINAL pendiente de confirmar base instalada.
+Balance y límites: [COCINA.md](COCINA.md). Entrega: [e6-cocina](../build/deploy/e6-cocina.md).
+Verificado localmente en Paper 26.1.2: 86 controles de runtime, diez de entrega y dos de Skript sin fallas; muerte, reconexion y reinicio conservan vencimientos. Cliente visual y conjunto remoto pendientes.

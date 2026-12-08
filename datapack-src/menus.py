@@ -445,7 +445,8 @@ def principal_menu():
     items += item('configuraciones', 'COMPARATOR', EFFECTS_SLOT, '&d&lEfectos', ['&7Efectos visuales: Bajo, Medio o Alto.'],
                   extra={'item_model': 'astral:menu/icon_configuraciones',
                          'click_commands': ['[sound] UI_BUTTON_CLICK', '[openguimenu] configuraciones']})
-    return menu(menu_title(), 'menu', 54, items, update=True)
+    from cocina import menu_access as cocina_access
+    return cocina_access(menu(menu_title(), 'menu', 54, items, update=True))
 
 
 EFECTOS_NIVELES = [

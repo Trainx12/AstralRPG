@@ -1,0 +1,352 @@
+publico: false
+arenas:
+- arena
+- arenas_tft
+recipes:
+  sopa_pescado:
+    name: Sopa de pescado
+    station: olla
+    family: food
+    seconds: 1800
+    collection: cod
+    level: 1
+    ingredients:
+      COD: 4
+      CARROT: 2
+      BOWL: 1
+    bonuses:
+      health: 10
+  papa_hierbas:
+    name: Papa con hierbas
+    station: olla
+    family: food
+    seconds: 1800
+    collection: potato
+    level: 1
+    ingredients:
+      POTATO: 4
+      WHEAT_SEEDS: 2
+    bonuses:
+      mana: 10
+  tarta_bayas:
+    name: Tarta de bayas
+    station: olla
+    family: food
+    seconds: 1800
+    collection: wheat
+    level: 1
+    ingredients:
+      SWEET_BERRIES: 2
+      WHEAT: 3
+      SUGAR: 1
+    bonuses:
+      regen: 0.2
+  guiso_hongos:
+    name: Guiso de hongos
+    station: olla
+    family: food
+    seconds: 1800
+    collection: wheat
+    level: 2
+    ingredients:
+      BROWN_MUSHROOM: 3
+      RED_MUSHROOM: 3
+      BOWL: 1
+    bonuses:
+      mana_regen: 15
+  pan_campesino:
+    name: Pan campesino
+    station: olla
+    family: food
+    seconds: 1800
+    collection: wheat
+    level: 2
+    ingredients:
+      WHEAT: 5
+      CARROT: 3
+    bonuses:
+      xp: 10
+  sopa_calabaza:
+    name: Sopa de calabaza
+    station: olla
+    family: food
+    seconds: 1800
+    collection: pumpkin
+    level: 1
+    ingredients:
+      PUMPKIN: 3
+      MILK_BUCKET: 1
+      BOWL: 1
+    bonuses:
+      health: 15
+  salmon_dorado:
+    name: Salmón dorado
+    station: olla
+    family: food
+    seconds: 1800
+    collection: salmon
+    level: 2
+    ingredients:
+      SALMON: 4
+      GOLD_NUGGET: 4
+    bonuses:
+      silver: 15
+  brocheta_tropical:
+    name: Brocheta tropical
+    station: olla
+    family: food
+    seconds: 1800
+    collection: tropical_fish
+    level: 1
+    ingredients:
+      TROPICAL_FISH: 3
+      BAMBOO: 1
+      KELP: 3
+    bonuses:
+      fishing: 20
+  ensalada_raiz:
+    name: Ensalada de raíz
+    station: olla
+    family: food
+    seconds: 1800
+    collection: carrot
+    level: 2
+    ingredients:
+      BEETROOT: 4
+      CARROT: 2
+      BOWL: 1
+    bonuses:
+      fortune: 10
+  bacalao_miel:
+    name: Bacalao con miel
+    station: olla
+    family: food
+    seconds: 1800
+    collection: cod
+    level: 3
+    ingredients:
+      COD: 4
+      HONEY_BOTTLE: 2
+    bonuses:
+      luck: 15
+  caldo_abisal:
+    name: Caldo abisal
+    station: olla
+    family: food
+    seconds: 1800
+    collection: pufferfish
+    level: 2
+    ingredients:
+      PUFFERFISH: 2
+      PRISMARINE_SHARD: 4
+      BOWL: 1
+    bonuses:
+      mana: 15
+      breathing: 1
+  tarta_astral:
+    name: Tarta astral
+    station: olla
+    family: food
+    seconds: 1800
+    collection: wheat
+    level: 3
+    ingredients:
+      GOLDEN_APPLE: 1
+      WHEAT: 4
+      SUGAR: 2
+    bonuses:
+      health: 8
+      mana: 8
+      xp: 5
+  fuerza_1:
+    name: Fuerza Astral I
+    station: alquimia
+    family: fuerza
+    seconds: 600
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      BLAZE_POWDER: 1
+    bonuses:
+      strength: 10
+  fuerza_2:
+    name: Fuerza Astral II
+    station: alquimia
+    family: fuerza
+    seconds: 420
+    collection: nether_wart
+    level: 2
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      BLAZE_POWDER: 2
+      GLOWSTONE_DUST: 1
+    bonuses:
+      strength: 20
+  fuerza_3:
+    name: Fuerza Astral III
+    station: alquimia
+    family: fuerza
+    seconds: 180
+    collection: nether_wart
+    level: 3
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      BLAZE_POWDER: 3
+      GLOWSTONE_DUST: 1
+      AMETHYST_SHARD: 2
+    bonuses:
+      strength: 30
+  piel_1:
+    name: Piel de Piedra I
+    station: alquimia
+    family: piel
+    seconds: 600
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      IRON_INGOT: 1
+    bonuses:
+      defense: 10
+  piel_2:
+    name: Piel de Piedra II
+    station: alquimia
+    family: piel
+    seconds: 420
+    collection: nether_wart
+    level: 2
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      IRON_INGOT: 2
+      GLOWSTONE_DUST: 1
+    bonuses:
+      defense: 20
+  piel_3:
+    name: Piel de Piedra III
+    station: alquimia
+    family: piel
+    seconds: 180
+    collection: nether_wart
+    level: 3
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      IRON_INGOT: 3
+      GLOWSTONE_DUST: 1
+      AMETHYST_SHARD: 2
+    bonuses:
+      defense: 30
+  furia:
+    name: Furia
+    station: alquimia
+    family: furia
+    seconds: 300
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      SUGAR: 3
+      GHAST_TEAR: 1
+    bonuses:
+      fury: 20
+  regeneracion:
+    name: Regeneración Mayor
+    station: alquimia
+    family: regeneracion
+    seconds: 180
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 2
+      GHAST_TEAR: 2
+    bonuses:
+      regen: 1
+  respiracion:
+    name: Respiración Abisal
+    station: alquimia
+    family: respiracion
+    seconds: 600
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      PUFFERFISH: 2
+    bonuses:
+      breathing: 1
+  vision:
+    name: Visión Astral
+    station: alquimia
+    family: vision
+    seconds: 600
+    collection: nether_wart
+    level: 1
+    ingredients:
+      GLASS_BOTTLE: 1
+      NETHER_WART: 1
+      GOLDEN_CARROT: 2
+    bonuses:
+      vision: 1
+labels:
+  health: Vida máxima
+  mana: Maná máximo
+  regen: Vida máxima cada 2 s
+  mana_regen: Regeneración de maná
+  silver: Plata de mobs
+  fortune: Fortuna minera
+  fishing: Velocidad de pesca
+  xp: XP de habilidades
+  luck: Suerte Mágica
+  strength: Daño contra mobs
+  defense: Defensa Astral
+  fury: Velocidad de ataque
+  breathing: Respirar bajo agua
+  vision: Visión nocturna
+ingredients:
+  COD: Bacalao
+  CARROT: Zanahoria
+  BOWL: Cuenco
+  POTATO: Papa
+  WHEAT_SEEDS: Semillas de trigo
+  SWEET_BERRIES: Bayas dulces
+  WHEAT: Trigo
+  SUGAR: Azúcar
+  BROWN_MUSHROOM: Hongo marrón
+  RED_MUSHROOM: Hongo rojo
+  PUMPKIN: Calabaza
+  MILK_BUCKET: Balde de leche
+  SALMON: Salmón
+  GOLD_NUGGET: Pepita de oro
+  TROPICAL_FISH: Pez tropical
+  BAMBOO: Bambú
+  KELP: Alga
+  BEETROOT: Remolacha
+  HONEY_BOTTLE: Frasco de miel
+  PUFFERFISH: Pez globo
+  PRISMARINE_SHARD: Fragmento de prismarina
+  GOLDEN_APPLE: Manzana dorada
+  GLASS_BOTTLE: Frasco
+  NETHER_WART: Verruga del Nether
+  BLAZE_POWDER: Polvo de blaze
+  IRON_INGOT: Lingote de hierro
+  GLOWSTONE_DUST: Polvo luminoso
+  AMETHYST_SHARD: Fragmento de amatista
+  GHAST_TEAR: Lágrima de ghast
+  GOLDEN_CARROT: Zanahoria dorada
+  cod: Bacalao
+  salmon: Salmón
+  tropical_fish: Pez tropical
+  pufferfish: Pez globo
+  wheat: Trigo
+  potato: Papa
+  carrot: Zanahoria
+  pumpkin: Calabaza
+  nether_wart: Verrugas

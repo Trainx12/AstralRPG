@@ -1,0 +1,2122 @@
+header-footer:
+  enabled: true
+  designs:
+    default:
+      header:
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      - <gradient:#5268C7:#D17AFF><bold>♟ Jugador</bold></gradient> <#F0E6FF>%player%
+        <#AA96C5>· %condition:rango%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      footer:
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%  <#D6B4FF>⛃
+        <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡ <#AA96C5>Poder
+        <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>♟ <#AA96C5>Jugadores <#F0E6FF>%online%/%server_max_players%  <#D6B4FF>·
+        <#AA96C5>Ping <#F0E6FF>%ping%ms  <#D6B4FF>· <#AA96C5>TPS <#F0E6FF>%server_tps_1%
+      - <#D6B4FF>⌖ <#F0E6FF>%condition:mundo%  <#D6B4FF>· <#AA96C5>/spawn vuelve al
+        lobby
+      - <#D6B4FF>◈ <#F0E6FF>%date% %localtime_timezone_America/Argentina/Buenos_Aires,dd/MM/yy%
+        <#D6B4FF>· <#F0E6FF>%time%
+      - <#D6B4FF>103.106.58.173:7004
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - '%astral_party_linea%'
+      - '%astral_party_tab1%'
+      - '%astral_party_tab2%'
+      - '%astral_party_tab3%'
+      - '%astralcocina_linea%'
+playerlist-objective:
+  enabled: true
+  value: '%player_health_rounded%'
+  fancy-value: <#F0E6FF>%player_health_rounded% <#D6B4FF>❤
+  title: Vida
+  render-type: INTEGER
+  disable-condition: ''
+belowname-objective:
+  enabled: true
+  value: '%player_health_rounded%'
+  fancy-value: <red>❤ <white>%player_health_rounded% <dark_gray>| <aqua>⚡%auraskills_power%
+  fancy-value-default: ''
+  title: <red>❤
+  disable-condition: '%world%=lobby'
+  view-distance: 10
+scoreboard:
+  enabled: true
+  toggle-command: /sbtab
+  remember-toggle-choice: true
+  hidden-by-default: false
+  delay-on-join-milliseconds: 1500
+  scoreboards:
+    infinita:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:pm_infinita%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>☠ Mazmorra Infinita</bold></gradient>
+      - <#D6B4FF>✦ <#AA96C5>Dificultad <#F0E6FF>%condition:pm_inf_tier%
+      - <#D6B4FF>◷ <#AA96C5>Sube en <#F0E6FF>%objective_score_{inf.min}%:%condition:pm_inf_seg%
+      - <#D6B4FF>⚔ <#AA96C5>Bajas <#F0E6FF>%objective_score_{inf.kills}%
+      - <#D6B4FF>♟ <#AA96C5>/party para jugar en grupo
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    parkour:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:pm_parkour%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <#D6B4FF>◷ <#AA96C5>Tiempo jugado <#F0E6FF>%condition:playtime%
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>⛰ Mini juegos</bold></gradient>
+      - <#D6B4FF>◷ <#AA96C5>Tiempo aqui <#F0E6FF>%objective_score_{pk.min}%:%condition:pm_pk_seg%
+      - <#D6B4FF>☠ <#AA96C5>Caidas totales <#F0E6FF>%statistic_deaths%
+      - <#D6B4FF>» <#AA96C5>/spawn para salir
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    arenas:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:pm_arenas%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <#D6B4FF>◷ <#AA96C5>Tiempo jugado <#F0E6FF>%condition:playtime%
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>⚔ Arenas PvP</bold></gradient>
+      - <#D6B4FF>⚔ <#AA96C5>Jugadores vencidos <#F0E6FF>%statistic_player_kills%
+      - <#D6B4FF>☠ <#AA96C5>Muertes <#F0E6FF>%statistic_deaths%
+      - '<#D6B4FF>» <#AA96C5>Duelo: /desafiar'
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    bosque:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:pm_bosque%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>♣ Bosque Astral</bold></gradient>
+      - <#D6B4FF>◷ <#AA96C5>Cada árbol vuelve en <#F0E6FF>3 min
+      - <#D6B4FF>✂ <#AA96C5>Talados ahora <#F0E6FF>%objective_score_{ab.tal}%
+      - <#D6B4FF>↻ %condition:pm_ab_prox%
+      - <#D6B4FF>» <#AA96C5>/spawn para salir
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    survival:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:pm_survival%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <gradient:#5268C7:#D17AFF><bold>♟ Jugador</bold></gradient> <#F0E6FF>%player%
+      - <#D6B4FF>◷ <#AA96C5>Tiempo jugado <#F0E6FF>%condition:playtime%
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>⚒ Survival</bold></gradient>
+      - <#D6B4FF>✦ <#AA96C5>Nivel <#F0E6FF>%player_level%  <#D6B4FF>☠ <#AA96C5>Muertes
+        <#F0E6FF>%statistic_deaths%
+      - <#D6B4FF>» <#AA96C5>/menu · /sethome · /spawn
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    minas:
+      display-condition: '%world%=astral_minas'
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      lines:
+      - '%condition:am_location%'
+      - '%astralcocina_corto%'
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>◷ <#AA96C5>Regeneración <#F0E6FF>%objective_score_{am_regen_m}%m
+        %objective_score_{am_regen_s}%s
+      - '%condition:am_subir_row%'
+      - '%condition:am_next_row%'
+      - '%condition:am_source_row%'
+      - '%condition:am_need%'
+      - '%condition:am_pay%'
+      - '%condition:am_time%'
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    mazmorra:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      display-condition: '%condition:ad_dungeon%=true'
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <#D6B4FF>◷ <#AA96C5>Tiempo jugado <#F0E6FF>%condition:playtime%
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>Mazmorra</bold></gradient> <#F0E6FF>%condition:ad_room_1%
+      - <#D6B4FF>%condition:ad_active%
+      - <#AA96C5>Restantes <#F0E6FF>%objective_score_{ad.left}%
+      - <#D6B4FF>✎ <#AA96C5>Historia %condition:historia%
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+    astral:
+      title: <gradient:#5268C7:#D17AFF><bold>✦ ASTRAL RPG ✦</bold></gradient>
+      lines:
+      - '%condition:sidebar_world%'
+      - '%astralcocina_corto%'
+      - <gradient:#5268C7:#D17AFF><bold>✦ Stats</bold></gradient> <#D6B4FF>❤ <#F0E6FF>%player_health_rounded%/%player_max_health_rounded%
+      - <#D6B4FF>⛃ <#AA96C5>Oro <#F0E6FF>%vault_eco_balance_formatted%  <#D6B4FF>⚡
+        <#AA96C5>Poder <#F0E6FF>%auraskills_power%
+      - <#D6B4FF>☠ <#AA96C5>Monstruos <#F0E6FF>%statistic_mob_kills%
+      - <gradient:#5268C7:#D17AFF>────────────────</gradient>
+      - <gradient:#5268C7:#D17AFF><bold>✎ Diarias</bold></gradient> <#AA96C5>· 00:00
+        ARG
+      - <#D6B4FF>✦ <#AA96C5>Fácil %condition:diaria0%
+      - <#D6B4FF>✧ <#AA96C5>Media %condition:diaria1%
+      - <#D6B4FF>✶ <#AA96C5>Difícil %condition:diaria2%
+      - <#D6B4FF>✎ <#AA96C5>Historia %condition:historia%
+      - '%astral_party_titulo%'
+      - '%astral_party_fila1%'
+      - '%astral_party_fila2%'
+      - '%astral_party_fila3%'
+conditions:
+  pm_infinita:
+    type: OR
+    conditions:
+    - '%world%=infinita'
+    - '%world%=infinita_2'
+    - '%world%=infinita_3'
+    - '%world%=infinita_4'
+    - '%world%=infinita_5'
+    - '%world%=infinita_6'
+    true: 'true'
+    false: 'false'
+  pm_parkour:
+    type: OR
+    conditions:
+    - '%world%=parkour_spiral'
+    - '%world%=parkour_spiral2'
+    - '%world%=parkour_paradise3'
+    - '%world%=colorescape'
+    - '%world%=magmarun'
+    - '%world%=battleship'
+    - '%world%=dropper_facil'
+    - '%world%=dropper_h4rs'
+    true: 'true'
+    false: 'false'
+  pm_arenas:
+    type: OR
+    conditions:
+    - '%world%=arena'
+    - '%world%=arenas_tft'
+    true: 'true'
+    false: 'false'
+  pm_survival:
+    type: OR
+    conditions:
+    - '%world%=world'
+    - '%world%=world_nether'
+    - '%world%=world_the_end'
+    true: 'true'
+    false: 'false'
+  pm_bosque:
+    type: OR
+    conditions:
+    - '%world%=astral_bosque'
+    true: 'true'
+    false: 'false'
+  pm_ab_prox:
+    conditions:
+    - '%objective_score_{ab.tal}%>=1'
+    true: <#AA96C5>Próximo vuelve en <#F0E6FF>%objective_score_{ab.min}%:%condition:pm_ab_seg%
+    false: <#AA96C5>Todos los árboles en pie
+  pm_inf_tier11:
+    conditions:
+    - '%objective_score_{inf.plus}%>=1'
+    true: <#FF6B6B>Tier X+ (+%objective_score_{inf.plus}%)
+    false: Tier X+
+  pm_inf_tier10:
+    conditions:
+    - '%objective_score_{inf.tier}%<=10'
+    true: Tier X
+    false: '%condition:pm_inf_tier11%'
+  pm_inf_tier9:
+    conditions:
+    - '%objective_score_{inf.tier}%<=9'
+    true: Tier IX
+    false: '%condition:pm_inf_tier10%'
+  pm_inf_tier8:
+    conditions:
+    - '%objective_score_{inf.tier}%<=8'
+    true: Tier VIII
+    false: '%condition:pm_inf_tier9%'
+  pm_inf_tier7:
+    conditions:
+    - '%objective_score_{inf.tier}%<=7'
+    true: Tier VII
+    false: '%condition:pm_inf_tier8%'
+  pm_inf_tier6:
+    conditions:
+    - '%objective_score_{inf.tier}%<=6'
+    true: Tier VI
+    false: '%condition:pm_inf_tier7%'
+  pm_inf_tier5:
+    conditions:
+    - '%objective_score_{inf.tier}%<=5'
+    true: Tier V
+    false: '%condition:pm_inf_tier6%'
+  pm_inf_tier4:
+    conditions:
+    - '%objective_score_{inf.tier}%<=4'
+    true: Tier IV
+    false: '%condition:pm_inf_tier5%'
+  pm_inf_tier3:
+    conditions:
+    - '%objective_score_{inf.tier}%<=3'
+    true: Tier III
+    false: '%condition:pm_inf_tier4%'
+  pm_inf_tier2:
+    conditions:
+    - '%objective_score_{inf.tier}%<=2'
+    true: Tier II
+    false: '%condition:pm_inf_tier3%'
+  pm_inf_tier1:
+    conditions:
+    - '%objective_score_{inf.tier}%<=1'
+    true: Tier I
+    false: '%condition:pm_inf_tier2%'
+  pm_inf_tier:
+    conditions:
+    - '%objective_score_{inf.tier}%>=1'
+    true: '%condition:pm_inf_tier1%'
+    false: '-'
+  pm_inf_seg:
+    conditions:
+    - '%objective_score_{inf.seg}%>=10'
+    true: '%objective_score_{inf.seg}%'
+    false: 0%objective_score_{inf.seg}%
+  pm_pk_seg:
+    conditions:
+    - '%objective_score_{pk.seg}%>=10'
+    true: '%objective_score_{pk.seg}%'
+    false: 0%objective_score_{pk.seg}%
+  pm_ab_seg:
+    conditions:
+    - '%objective_score_{ab.seg}%>=10'
+    true: '%objective_score_{ab.seg}%'
+    false: 0%objective_score_{ab.seg}%
+  am_bar_1:
+    conditions:
+    - '%objective_score_{am_segments}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■
+    false: <#665477>■■■■■■■■
+  am_bar_2:
+    conditions:
+    - '%objective_score_{am_segments}%>=2'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■
+    false: '%condition:am_bar_1%'
+  am_bar_3:
+    conditions:
+    - '%objective_score_{am_segments}%>=3'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■
+    false: '%condition:am_bar_2%'
+  am_bar_4:
+    conditions:
+    - '%objective_score_{am_segments}%>=4'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■
+    false: '%condition:am_bar_3%'
+  am_bar_5:
+    conditions:
+    - '%objective_score_{am_segments}%>=5'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■
+    false: '%condition:am_bar_4%'
+  am_bar_6:
+    conditions:
+    - '%objective_score_{am_segments}%>=6'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■
+    false: '%condition:am_bar_5%'
+  am_bar_7:
+    conditions:
+    - '%objective_score_{am_segments}%>=7'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■
+    false: '%condition:am_bar_6%'
+  am_bar:
+    conditions:
+    - '%objective_score_{am_segments}%>=8'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477>
+    false: '%condition:am_bar_7%'
+  am_time_bar_1:
+    conditions:
+    - '%objective_score_{am_minutes}%>=30'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240 min
+  am_time_bar_2:
+    conditions:
+    - '%objective_score_{am_minutes}%>=60'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_1%'
+  am_time_bar_3:
+    conditions:
+    - '%objective_score_{am_minutes}%>=90'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_2%'
+  am_time_bar_4:
+    conditions:
+    - '%objective_score_{am_minutes}%>=120'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_3%'
+  am_time_bar_5:
+    conditions:
+    - '%objective_score_{am_minutes}%>=150'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_4%'
+  am_time_bar_6:
+    conditions:
+    - '%objective_score_{am_minutes}%>=180'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_5%'
+  am_time_bar_7:
+    conditions:
+    - '%objective_score_{am_minutes}%>=210'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{am_minutes}%/240
+      min
+    false: '%condition:am_time_bar_6%'
+  am_time_bar:
+    conditions:
+    - '%objective_score_{am_minutes}%>=240'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>240/240
+      min
+    false: '%condition:am_time_bar_7%'
+  am_location:
+    conditions:
+    - '%objective_score_{am_here}%>0'
+    true: '%condition:am_here%'
+    false: '           <#F0E6FF>Minas Astrales'
+  am_subir_row:
+    conditions:
+    - '%objective_score_{am_subir}%=1'
+    true: <#D6B4FF>⬆ <#AA96C5>Salir del pozo <#F0E6FF>/subir
+    false: ''
+  am_next_row:
+    conditions:
+    - '%objective_score_{am_rank}%<20'
+    true: <#D6B4FF>» <#AA96C5>Siguiente %condition:am_next%
+    false: ''
+  am_source_row:
+    conditions:
+    - '%objective_score_{am_rank}%<20'
+    true: <#D6B4FF>⛏ <#AA96C5>Picar en %condition:am_current%
+    false: ''
+  am_need:
+    conditions:
+    - '%objective_score_{am_rank}%<20'
+    true: <#D6B4FF>⛏ <#AA96C5>Faltan <#F0E6FF>%objective_score_{am_left}%  %condition:am_bar%
+      <#F0E6FF>%objective_score_{am_blocks}%/%objective_score_{am_goal}%
+    false: <#D6B4FF>✓ Todas abiertas
+  am_pay:
+    conditions:
+    - '%objective_score_{am_rank}%<20'
+    true: <#D6B4FF>⛃ <#AA96C5>Costo <#F0E6FF>%objective_score_{am_cost}% oro
+    false: ''
+  am_time:
+    conditions:
+    - '%objective_score_{am_rank}%=19'
+    true: <#D6B4FF>◷ <#AA96C5>Activa %condition:am_time_bar%
+    false: ''
+  am_here1_2:
+    conditions:
+    - '%objective_score_{am_here}%<=1'
+    true: '       <#F0E6FF>Mina · Carbón Tier 1'
+    false: '        <#F0E6FF>Mina · Cobre Tier 1'
+  am_here1_3:
+    conditions:
+    - '%objective_score_{am_here}%<=2'
+    true: '%condition:am_here1_2%'
+    false: '        <#F0E6FF>Mina · Hierro Tier 1'
+  am_here4_5:
+    conditions:
+    - '%objective_score_{am_here}%<=4'
+    true: '         <#F0E6FF>Mina · Oro Tier 1'
+    false: '     <#F0E6FF>Mina · Esmeralda Tier 1'
+  am_here1_5:
+    conditions:
+    - '%objective_score_{am_here}%<=3'
+    true: '%condition:am_here1_3%'
+    false: '%condition:am_here4_5%'
+  am_here6_7:
+    conditions:
+    - '%objective_score_{am_here}%<=6'
+    true: '      <#F0E6FF>Mina · Diamante Tier 1'
+    false: '       <#F0E6FF>Mina · Carbón Tier 2'
+  am_here6_8:
+    conditions:
+    - '%objective_score_{am_here}%<=7'
+    true: '%condition:am_here6_7%'
+    false: '        <#F0E6FF>Mina · Cobre Tier 2'
+  am_here9_10:
+    conditions:
+    - '%objective_score_{am_here}%<=9'
+    true: '        <#F0E6FF>Mina · Hierro Tier 2'
+    false: '         <#F0E6FF>Mina · Oro Tier 2'
+  am_here6_10:
+    conditions:
+    - '%objective_score_{am_here}%<=8'
+    true: '%condition:am_here6_8%'
+    false: '%condition:am_here9_10%'
+  am_here1_10:
+    conditions:
+    - '%objective_score_{am_here}%<=5'
+    true: '%condition:am_here1_5%'
+    false: '%condition:am_here6_10%'
+  am_here11_12:
+    conditions:
+    - '%objective_score_{am_here}%<=11'
+    true: '     <#F0E6FF>Mina · Esmeralda Tier 2'
+    false: '      <#F0E6FF>Mina · Diamante Tier 2'
+  am_here11_13:
+    conditions:
+    - '%objective_score_{am_here}%<=12'
+    true: '%condition:am_here11_12%'
+    false: <#F0E6FF>Mina · Restos ancestrales Tier 2
+  am_here14_15:
+    conditions:
+    - '%objective_score_{am_here}%<=14'
+    true: '       <#F0E6FF>Mina · Carbón Tier 3'
+    false: '        <#F0E6FF>Mina · Cobre Tier 3'
+  am_here11_15:
+    conditions:
+    - '%objective_score_{am_here}%<=13'
+    true: '%condition:am_here11_13%'
+    false: '%condition:am_here14_15%'
+  am_here16_17:
+    conditions:
+    - '%objective_score_{am_here}%<=16'
+    true: '        <#F0E6FF>Mina · Hierro Tier 3'
+    false: '         <#F0E6FF>Mina · Oro Tier 3'
+  am_here16_18:
+    conditions:
+    - '%objective_score_{am_here}%<=17'
+    true: '%condition:am_here16_17%'
+    false: '     <#F0E6FF>Mina · Esmeralda Tier 3'
+  am_here19_20:
+    conditions:
+    - '%objective_score_{am_here}%<=19'
+    true: '      <#F0E6FF>Mina · Diamante Tier 3'
+    false: '      <#F0E6FF>Mina · Netherita Tier 3'
+  am_here16_20:
+    conditions:
+    - '%objective_score_{am_here}%<=18'
+    true: '%condition:am_here16_18%'
+    false: '%condition:am_here19_20%'
+  am_here11_20:
+    conditions:
+    - '%objective_score_{am_here}%<=15'
+    true: '%condition:am_here11_15%'
+    false: '%condition:am_here16_20%'
+  am_here:
+    conditions:
+    - '%objective_score_{am_here}%<=10'
+    true: '%condition:am_here1_10%'
+    false: '%condition:am_here11_20%'
+  am_current1_2:
+    conditions:
+    - '%objective_score_{am_rank}%<=1'
+    true: <white>Carbón Tier 1
+    false: <white>Cobre Tier 1
+  am_current1_3:
+    conditions:
+    - '%objective_score_{am_rank}%<=2'
+    true: '%condition:am_current1_2%'
+    false: <white>Hierro Tier 1
+  am_current4_5:
+    conditions:
+    - '%objective_score_{am_rank}%<=4'
+    true: <white>Oro Tier 1
+    false: <white>Esmeralda Tier 1
+  am_current1_5:
+    conditions:
+    - '%objective_score_{am_rank}%<=3'
+    true: '%condition:am_current1_3%'
+    false: '%condition:am_current4_5%'
+  am_current6_7:
+    conditions:
+    - '%objective_score_{am_rank}%<=6'
+    true: <white>Diamante Tier 1
+    false: <white>Carbón Tier 2
+  am_current6_8:
+    conditions:
+    - '%objective_score_{am_rank}%<=7'
+    true: '%condition:am_current6_7%'
+    false: <white>Cobre Tier 2
+  am_current9_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=9'
+    true: <white>Hierro Tier 2
+    false: <white>Oro Tier 2
+  am_current6_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=8'
+    true: '%condition:am_current6_8%'
+    false: '%condition:am_current9_10%'
+  am_current1_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=5'
+    true: '%condition:am_current1_5%'
+    false: '%condition:am_current6_10%'
+  am_current11_12:
+    conditions:
+    - '%objective_score_{am_rank}%<=11'
+    true: <white>Esmeralda Tier 2
+    false: <white>Diamante Tier 2
+  am_current11_13:
+    conditions:
+    - '%objective_score_{am_rank}%<=12'
+    true: '%condition:am_current11_12%'
+    false: <white>Restos ancestrales Tier 2
+  am_current14_15:
+    conditions:
+    - '%objective_score_{am_rank}%<=14'
+    true: <white>Carbón Tier 3
+    false: <white>Cobre Tier 3
+  am_current11_15:
+    conditions:
+    - '%objective_score_{am_rank}%<=13'
+    true: '%condition:am_current11_13%'
+    false: '%condition:am_current14_15%'
+  am_current16_17:
+    conditions:
+    - '%objective_score_{am_rank}%<=16'
+    true: <white>Hierro Tier 3
+    false: <white>Oro Tier 3
+  am_current16_18:
+    conditions:
+    - '%objective_score_{am_rank}%<=17'
+    true: '%condition:am_current16_17%'
+    false: <white>Esmeralda Tier 3
+  am_current19_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=19'
+    true: <white>Diamante Tier 3
+    false: <white>Netherita Tier 3
+  am_current16_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=18'
+    true: '%condition:am_current16_18%'
+    false: '%condition:am_current19_20%'
+  am_current11_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=15'
+    true: '%condition:am_current11_15%'
+    false: '%condition:am_current16_20%'
+  am_current:
+    conditions:
+    - '%objective_score_{am_rank}%<=10'
+    true: '%condition:am_current1_10%'
+    false: '%condition:am_current11_20%'
+  am_next1_2:
+    conditions:
+    - '%objective_score_{am_rank}%<=1'
+    true: <white>Cobre Tier 1
+    false: <white>Hierro Tier 1
+  am_next1_3:
+    conditions:
+    - '%objective_score_{am_rank}%<=2'
+    true: '%condition:am_next1_2%'
+    false: <white>Oro Tier 1
+  am_next4_5:
+    conditions:
+    - '%objective_score_{am_rank}%<=4'
+    true: <white>Esmeralda Tier 1
+    false: <white>Diamante Tier 1
+  am_next1_5:
+    conditions:
+    - '%objective_score_{am_rank}%<=3'
+    true: '%condition:am_next1_3%'
+    false: '%condition:am_next4_5%'
+  am_next6_7:
+    conditions:
+    - '%objective_score_{am_rank}%<=6'
+    true: <white>Carbón Tier 2
+    false: <white>Cobre Tier 2
+  am_next6_8:
+    conditions:
+    - '%objective_score_{am_rank}%<=7'
+    true: '%condition:am_next6_7%'
+    false: <white>Hierro Tier 2
+  am_next9_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=9'
+    true: <white>Oro Tier 2
+    false: <white>Esmeralda Tier 2
+  am_next6_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=8'
+    true: '%condition:am_next6_8%'
+    false: '%condition:am_next9_10%'
+  am_next1_10:
+    conditions:
+    - '%objective_score_{am_rank}%<=5'
+    true: '%condition:am_next1_5%'
+    false: '%condition:am_next6_10%'
+  am_next11_12:
+    conditions:
+    - '%objective_score_{am_rank}%<=11'
+    true: <white>Diamante Tier 2
+    false: <white>Restos ancestrales Tier 2
+  am_next11_13:
+    conditions:
+    - '%objective_score_{am_rank}%<=12'
+    true: '%condition:am_next11_12%'
+    false: <white>Carbón Tier 3
+  am_next14_15:
+    conditions:
+    - '%objective_score_{am_rank}%<=14'
+    true: <white>Cobre Tier 3
+    false: <white>Hierro Tier 3
+  am_next11_15:
+    conditions:
+    - '%objective_score_{am_rank}%<=13'
+    true: '%condition:am_next11_13%'
+    false: '%condition:am_next14_15%'
+  am_next16_17:
+    conditions:
+    - '%objective_score_{am_rank}%<=16'
+    true: <white>Oro Tier 3
+    false: <white>Esmeralda Tier 3
+  am_next16_18:
+    conditions:
+    - '%objective_score_{am_rank}%<=17'
+    true: '%condition:am_next16_17%'
+    false: <white>Diamante Tier 3
+  am_next19_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=19'
+    true: <white>Netherita Tier 3
+    false: <white>—
+  am_next16_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=18'
+    true: '%condition:am_next16_18%'
+    false: '%condition:am_next19_20%'
+  am_next11_20:
+    conditions:
+    - '%objective_score_{am_rank}%<=15'
+    true: '%condition:am_next11_15%'
+    false: '%condition:am_next16_20%'
+  am_next:
+    conditions:
+    - '%objective_score_{am_rank}%<=10'
+    true: '%condition:am_next1_10%'
+    false: '%condition:am_next11_20%'
+  rango:
+    conditions:
+    - '%auraskills_power%>=1500'
+    true: <gradient:#FFD24A:#FF7A2A><bold>Leyenda</bold></gradient>
+    false: '%condition:rango1%'
+  rango1:
+    conditions:
+    - '%auraskills_power%>=800'
+    true: <light_purple><bold>Heroe</bold>
+    false: '%condition:rango2%'
+  rango2:
+    conditions:
+    - '%auraskills_power%>=400'
+    true: <aqua>Veterano
+    false: '%condition:rango3%'
+  rango3:
+    conditions:
+    - '%auraskills_power%>=150'
+    true: <green>Aventurero
+    false: <gray>Novato
+  titulo:
+    conditions:
+    - '%luckperms_prefix%='
+    true: <dark_gray>ninguno
+    false: '%luckperms_prefix%'
+  ad_dungeon:
+    type: OR
+    conditions:
+    - '%world%=mina'
+    - '%world%=mina_2'
+    - '%world%=mina_3'
+    - '%world%=mina_4'
+    - '%world%=mina_5'
+    - '%world%=mina_6'
+    - '%world%=bosque'
+    - '%world%=bosque_2'
+    - '%world%=bosque_3'
+    - '%world%=bosque_4'
+    - '%world%=bosque_5'
+    - '%world%=bosque_6'
+    - '%world%=tumba'
+    - '%world%=tumba_2'
+    - '%world%=tumba_3'
+    - '%world%=tumba_4'
+    - '%world%=tumba_5'
+    - '%world%=tumba_6'
+    - '%world%=cumbre_hielo'
+    - '%world%=cumbre_hielo_2'
+    - '%world%=cumbre_hielo_3'
+    - '%world%=cumbre_hielo_4'
+    - '%world%=cumbre_hielo_5'
+    - '%world%=cumbre_hielo_6'
+    - '%world%=forja_volcano'
+    - '%world%=forja_volcano_2'
+    - '%world%=forja_volcano_3'
+    - '%world%=forja_volcano_4'
+    - '%world%=forja_volcano_5'
+    - '%world%=forja_volcano_6'
+    true: 'true'
+    false: 'false'
+  ad_room_1:
+    conditions:
+    - '%objective_score_{ad.room}%=1'
+    true: Campamento Minero
+    false: '%condition:ad_room_2%'
+  ad_room_2:
+    conditions:
+    - '%objective_score_{ad.room}%=2'
+    true: Lago Subterraneo
+    false: '%condition:ad_room_3%'
+  ad_room_3:
+    conditions:
+    - '%objective_score_{ad.room}%=3'
+    true: Tuneles de Soporte
+    false: '%condition:ad_room_4%'
+  ad_room_4:
+    conditions:
+    - '%objective_score_{ad.room}%=4'
+    true: Salon del Guardian
+    false: '%condition:ad_room_5%'
+  ad_room_5:
+    conditions:
+    - '%objective_score_{ad.room}%=5'
+    true: Claro de las raices
+    false: '%condition:ad_room_6%'
+  ad_room_6:
+    conditions:
+    - '%objective_score_{ad.room}%=6'
+    true: Altar del Chaman
+    false: '%condition:ad_room_7%'
+  ad_room_7:
+    conditions:
+    - '%objective_score_{ad.room}%=7'
+    true: Patio de los olvidados
+    false: '%condition:ad_room_8%'
+  ad_room_8:
+    conditions:
+    - '%objective_score_{ad.room}%=8'
+    true: Pasaje de los sellos
+    false: '%condition:ad_room_9%'
+  ad_room_9:
+    conditions:
+    - '%objective_score_{ad.room}%=9'
+    true: Trono del Rey de Arena
+    false: '%condition:ad_room_10%'
+  ad_room_10:
+    conditions:
+    - '%objective_score_{ad.room}%=10'
+    true: Plaza de la fuente
+    false: '%condition:ad_room_11%'
+  ad_room_11:
+    conditions:
+    - '%objective_score_{ad.room}%=11'
+    true: Trono del Yeti
+    false: '%condition:ad_room_12%'
+  ad_room_12:
+    conditions:
+    - '%objective_score_{ad.room}%=12'
+    true: Forja - sala 1
+    false: '%condition:ad_room_13%'
+  ad_room_13:
+    conditions:
+    - '%objective_score_{ad.room}%=13'
+    true: Forja - sala 2
+    false: '%condition:ad_room_14%'
+  ad_room_14:
+    conditions:
+    - '%objective_score_{ad.room}%=14'
+    true: Nucleo de la Forja
+    false: Esperando sala
+  ad_phase:
+    conditions:
+    - '%objective_score_{ad.wave}%=0'
+    true: Jefe
+    false: Oleada %objective_score_{ad.wave}%/%objective_score_{ad.total}%
+  ad_active:
+    conditions:
+    - '%objective_score_{ad.room}%>0'
+    true: '%condition:ad_phase%'
+    false: Esperando sala
+  playtime:
+    conditions:
+    - '%statistic_days_played%>=1'
+    true: '%statistic_days_played%d %statistic_time_played:hours%h %statistic_time_played:minutes%m'
+    false: '%condition:playtime_hours%'
+  playtime_hours:
+    conditions:
+    - '%statistic_hours_played%>=1'
+    true: '%statistic_time_played:hours%h %statistic_time_played:minutes%m'
+    false: '%statistic_time_played:minutes%m'
+  mundo_0:
+    conditions:
+    - '%world%=infinita_6'
+    true: Mazmorra Infinita
+    false: Exploración
+  mundo_1:
+    conditions:
+    - '%world%=infinita_5'
+    true: Mazmorra Infinita
+    false: '%condition:mundo_0%'
+  mundo_2:
+    conditions:
+    - '%world%=infinita_4'
+    true: Mazmorra Infinita
+    false: '%condition:mundo_1%'
+  mundo_3:
+    conditions:
+    - '%world%=infinita_3'
+    true: Mazmorra Infinita
+    false: '%condition:mundo_2%'
+  mundo_4:
+    conditions:
+    - '%world%=infinita_2'
+    true: Mazmorra Infinita
+    false: '%condition:mundo_3%'
+  mundo_5:
+    conditions:
+    - '%world%=infinita'
+    true: Mazmorra Infinita
+    false: '%condition:mundo_4%'
+  mundo_6:
+    conditions:
+    - '%world%=exp_santuario'
+    true: Expedición al Santuario
+    false: '%condition:mundo_5%'
+  mundo_7:
+    conditions:
+    - '%world%=exp_nieve'
+    true: Expedición a la Nieve
+    false: '%condition:mundo_6%'
+  mundo_8:
+    conditions:
+    - '%world%=exp_hielo'
+    true: Expedición al Hielo
+    false: '%condition:mundo_7%'
+  mundo_9:
+    conditions:
+    - '%world%=exp_desierto'
+    true: Expedición al Desierto
+    false: '%condition:mundo_8%'
+  mundo_10:
+    conditions:
+    - '%world%=cavernas'
+    true: Cavernas
+    false: '%condition:mundo_9%'
+  mundo_11:
+    conditions:
+    - '%world%=reino'
+    true: Reino de las Mazmorras
+    false: '%condition:mundo_10%'
+  mundo_12:
+    conditions:
+    - '%world%=santuario_freemap9'
+    true: Jardines del Santuario
+    false: '%condition:mundo_11%'
+  mundo_13:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_6'
+    true: Santuario Celestial
+    false: '%condition:mundo_12%'
+  mundo_14:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_5'
+    true: Santuario Celestial
+    false: '%condition:mundo_13%'
+  mundo_15:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_4'
+    true: Santuario Celestial
+    false: '%condition:mundo_14%'
+  mundo_16:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_3'
+    true: Santuario Celestial
+    false: '%condition:mundo_15%'
+  mundo_17:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_2'
+    true: Santuario Celestial
+    false: '%condition:mundo_16%'
+  mundo_18:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth'
+    true: Santuario Celestial
+    false: '%condition:mundo_17%'
+  mundo_19:
+    conditions:
+    - '%world%=santuario_interstellar'
+    true: Santuario Celestial
+    false: '%condition:mundo_18%'
+  mundo_20:
+    conditions:
+    - '%world%=santuario'
+    true: Santuario Celestial
+    false: '%condition:mundo_19%'
+  mundo_21:
+    conditions:
+    - '%world%=forja'
+    true: Volcán de la Forja
+    false: '%condition:mundo_20%'
+  mundo_22:
+    conditions:
+    - '%world%=cumbre'
+    true: Cumbre Nevada
+    false: '%condition:mundo_21%'
+  mundo_23:
+    conditions:
+    - '%world%=astral_minas'
+    true: Minas Astrales
+    false: '%condition:mundo_22%'
+  mundo_24:
+    conditions:
+    - '%world%=mina_6'
+    true: Minas Olvidadas
+    false: '%condition:mundo_23%'
+  mundo_25:
+    conditions:
+    - '%world%=mina_5'
+    true: Minas Olvidadas
+    false: '%condition:mundo_24%'
+  mundo_26:
+    conditions:
+    - '%world%=mina_4'
+    true: Minas Olvidadas
+    false: '%condition:mundo_25%'
+  mundo_27:
+    conditions:
+    - '%world%=mina_3'
+    true: Minas Olvidadas
+    false: '%condition:mundo_26%'
+  mundo_28:
+    conditions:
+    - '%world%=mina_2'
+    true: Minas Olvidadas
+    false: '%condition:mundo_27%'
+  mundo_29:
+    conditions:
+    - '%world%=mina'
+    true: Minas Olvidadas
+    false: '%condition:mundo_28%'
+  mundo_30:
+    conditions:
+    - '%world%=astral_bosque'
+    true: Bosque Astral
+    false: '%condition:mundo_29%'
+  mundo_31:
+    conditions:
+    - '%world%=dropper_h4rs'
+    true: Dropper H4rs
+    false: '%condition:mundo_30%'
+  mundo_32:
+    conditions:
+    - '%world%=dropper_facil'
+    true: Dropper
+    false: '%condition:mundo_31%'
+  mundo_33:
+    conditions:
+    - '%world%=colorescape'
+    true: Color Escape
+    false: '%condition:mundo_32%'
+  mundo_34:
+    conditions:
+    - '%world%=parkour_paradise3'
+    true: Parkour Paradise 3
+    false: '%condition:mundo_33%'
+  mundo_35:
+    conditions:
+    - '%world%=parkour_spiral2'
+    true: Parkour Espiral 2
+    false: '%condition:mundo_34%'
+  mundo_36:
+    conditions:
+    - '%world%=parkour_spiral'
+    true: Parkour Espiral
+    false: '%condition:mundo_35%'
+  mundo_37:
+    conditions:
+    - '%world%=arenas_tft'
+    true: Arenas PvP
+    false: '%condition:mundo_36%'
+  mundo_38:
+    conditions:
+    - '%world%=arena'
+    true: Arena Astral
+    false: '%condition:mundo_37%'
+  mundo_39:
+    conditions:
+    - '%world%=portales_astrales'
+    true: Portales Astrales
+    false: '%condition:mundo_38%'
+  mundo_40:
+    conditions:
+    - '%world%=the_end'
+    true: El End
+    false: '%condition:mundo_39%'
+  mundo_41:
+    conditions:
+    - '%world%=world_the_end'
+    true: El End
+    false: '%condition:mundo_40%'
+  mundo_42:
+    conditions:
+    - '%world%=the_nether'
+    true: El Nether
+    false: '%condition:mundo_41%'
+  mundo_43:
+    conditions:
+    - '%world%=world_nether'
+    true: El Nether
+    false: '%condition:mundo_42%'
+  mundo_44:
+    conditions:
+    - '%world%=lobby'
+    true: Refugio Astral
+    false: '%condition:mundo_43%'
+  mundo_45:
+    conditions:
+    - '%world%=overworld'
+    true: Supervivencia
+    false: '%condition:mundo_44%'
+  mundo_46:
+    conditions:
+    - '%world%=world'
+    true: Supervivencia
+    false: '%condition:mundo_45%'
+  mundo_47:
+    conditions:
+    - '%world%=santuario_azeroth_6'
+    true: Santuario Celestial
+    false: '%condition:mundo_46%'
+  mundo_48:
+    conditions:
+    - '%world%=santuario_azeroth_5'
+    true: Santuario Celestial
+    false: '%condition:mundo_47%'
+  mundo_49:
+    conditions:
+    - '%world%=santuario_azeroth_4'
+    true: Santuario Celestial
+    false: '%condition:mundo_48%'
+  mundo_50:
+    conditions:
+    - '%world%=santuario_azeroth_3'
+    true: Santuario Celestial
+    false: '%condition:mundo_49%'
+  mundo_51:
+    conditions:
+    - '%world%=santuario_azeroth_2'
+    true: Santuario Celestial
+    false: '%condition:mundo_50%'
+  mundo_52:
+    conditions:
+    - '%world%=santuario_azeroth'
+    true: Santuario Celestial
+    false: '%condition:mundo_51%'
+  mundo_53:
+    conditions:
+    - '%world%=forja_volcano_6'
+    true: Corazón de la Forja
+    false: '%condition:mundo_52%'
+  mundo_54:
+    conditions:
+    - '%world%=forja_volcano_5'
+    true: Corazón de la Forja
+    false: '%condition:mundo_53%'
+  mundo_55:
+    conditions:
+    - '%world%=forja_volcano_4'
+    true: Corazón de la Forja
+    false: '%condition:mundo_54%'
+  mundo_56:
+    conditions:
+    - '%world%=forja_volcano_3'
+    true: Corazón de la Forja
+    false: '%condition:mundo_55%'
+  mundo_57:
+    conditions:
+    - '%world%=forja_volcano_2'
+    true: Corazón de la Forja
+    false: '%condition:mundo_56%'
+  mundo_58:
+    conditions:
+    - '%world%=forja_volcano'
+    true: Corazón de la Forja
+    false: '%condition:mundo_57%'
+  mundo_59:
+    conditions:
+    - '%world%=cumbre_hielo_6'
+    true: Cumbre Helada
+    false: '%condition:mundo_58%'
+  mundo_60:
+    conditions:
+    - '%world%=cumbre_hielo_5'
+    true: Cumbre Helada
+    false: '%condition:mundo_59%'
+  mundo_61:
+    conditions:
+    - '%world%=cumbre_hielo_4'
+    true: Cumbre Helada
+    false: '%condition:mundo_60%'
+  mundo_62:
+    conditions:
+    - '%world%=cumbre_hielo_3'
+    true: Cumbre Helada
+    false: '%condition:mundo_61%'
+  mundo_63:
+    conditions:
+    - '%world%=cumbre_hielo_2'
+    true: Cumbre Helada
+    false: '%condition:mundo_62%'
+  mundo_64:
+    conditions:
+    - '%world%=cumbre_hielo'
+    true: Cumbre Helada
+    false: '%condition:mundo_63%'
+  mundo_65:
+    conditions:
+    - '%world%=tumba_6'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_64%'
+  mundo_66:
+    conditions:
+    - '%world%=tumba_5'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_65%'
+  mundo_67:
+    conditions:
+    - '%world%=tumba_4'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_66%'
+  mundo_68:
+    conditions:
+    - '%world%=tumba_3'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_67%'
+  mundo_69:
+    conditions:
+    - '%world%=tumba_2'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_68%'
+  mundo_70:
+    conditions:
+    - '%world%=tumba'
+    true: Tumba del Rey de Arena
+    false: '%condition:mundo_69%'
+  mundo_71:
+    conditions:
+    - '%world%=bosque_6'
+    true: Bosque Sombrío
+    false: '%condition:mundo_70%'
+  mundo_72:
+    conditions:
+    - '%world%=bosque_5'
+    true: Bosque Sombrío
+    false: '%condition:mundo_71%'
+  mundo_73:
+    conditions:
+    - '%world%=bosque_4'
+    true: Bosque Sombrío
+    false: '%condition:mundo_72%'
+  mundo_74:
+    conditions:
+    - '%world%=bosque_3'
+    true: Bosque Sombrío
+    false: '%condition:mundo_73%'
+  mundo_75:
+    conditions:
+    - '%world%=bosque_2'
+    true: Bosque Sombrío
+    false: '%condition:mundo_74%'
+  mundo:
+    conditions:
+    - '%world%=bosque'
+    true: Bosque Sombrío
+    false: '%condition:mundo_75%'
+  sidebar_world_0:
+    conditions:
+    - '%world%=infinita_6'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '             <#F0E6FF>Exploración'
+  sidebar_world_1:
+    conditions:
+    - '%world%=infinita_5'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '%condition:sidebar_world_0%'
+  sidebar_world_2:
+    conditions:
+    - '%world%=infinita_4'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '%condition:sidebar_world_1%'
+  sidebar_world_3:
+    conditions:
+    - '%world%=infinita_3'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '%condition:sidebar_world_2%'
+  sidebar_world_4:
+    conditions:
+    - '%world%=infinita_2'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '%condition:sidebar_world_3%'
+  sidebar_world_5:
+    conditions:
+    - '%world%=infinita'
+    true: '         <#F0E6FF>Mazmorra Infinita'
+    false: '%condition:sidebar_world_4%'
+  sidebar_world_6:
+    conditions:
+    - '%world%=exp_santuario'
+    true: '      <#F0E6FF>Expedición al Santuario'
+    false: '%condition:sidebar_world_5%'
+  sidebar_world_7:
+    conditions:
+    - '%world%=exp_nieve'
+    true: '       <#F0E6FF>Expedición a la Nieve'
+    false: '%condition:sidebar_world_6%'
+  sidebar_world_8:
+    conditions:
+    - '%world%=exp_hielo'
+    true: '         <#F0E6FF>Expedición al Hielo'
+    false: '%condition:sidebar_world_7%'
+  sidebar_world_9:
+    conditions:
+    - '%world%=exp_desierto'
+    true: '      <#F0E6FF>Expedición al Desierto'
+    false: '%condition:sidebar_world_8%'
+  sidebar_world_10:
+    conditions:
+    - '%world%=cavernas'
+    true: '              <#F0E6FF>Cavernas'
+    false: '%condition:sidebar_world_9%'
+  sidebar_world_11:
+    conditions:
+    - '%world%=reino'
+    true: '     <#F0E6FF>Reino de las Mazmorras'
+    false: '%condition:sidebar_world_10%'
+  sidebar_world_12:
+    conditions:
+    - '%world%=santuario_freemap9'
+    true: '      <#F0E6FF>Jardines del Santuario'
+    false: '%condition:sidebar_world_11%'
+  sidebar_world_13:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_6'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_12%'
+  sidebar_world_14:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_5'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_13%'
+  sidebar_world_15:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_4'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_14%'
+  sidebar_world_16:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_3'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_15%'
+  sidebar_world_17:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth_2'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_16%'
+  sidebar_world_18:
+    conditions:
+    - '%world%=world_minecraft_santuario_azeroth'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_17%'
+  sidebar_world_19:
+    conditions:
+    - '%world%=santuario_interstellar'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_18%'
+  sidebar_world_20:
+    conditions:
+    - '%world%=santuario'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_19%'
+  sidebar_world_21:
+    conditions:
+    - '%world%=forja'
+    true: '        <#F0E6FF>Volcán de la Forja'
+    false: '%condition:sidebar_world_20%'
+  sidebar_world_22:
+    conditions:
+    - '%world%=cumbre'
+    true: '          <#F0E6FF>Cumbre Nevada'
+    false: '%condition:sidebar_world_21%'
+  sidebar_world_23:
+    conditions:
+    - '%world%=astral_minas'
+    true: '           <#F0E6FF>Minas Astrales'
+    false: '%condition:sidebar_world_22%'
+  sidebar_world_24:
+    conditions:
+    - '%world%=mina_6'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_23%'
+  sidebar_world_25:
+    conditions:
+    - '%world%=mina_5'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_24%'
+  sidebar_world_26:
+    conditions:
+    - '%world%=mina_4'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_25%'
+  sidebar_world_27:
+    conditions:
+    - '%world%=mina_3'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_26%'
+  sidebar_world_28:
+    conditions:
+    - '%world%=mina_2'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_27%'
+  sidebar_world_29:
+    conditions:
+    - '%world%=mina'
+    true: '          <#F0E6FF>Minas Olvidadas'
+    false: '%condition:sidebar_world_28%'
+  sidebar_world_30:
+    conditions:
+    - '%world%=astral_bosque'
+    true: '           <#F0E6FF>Bosque Astral'
+    false: '%condition:sidebar_world_29%'
+  sidebar_world_31:
+    conditions:
+    - '%world%=dropper_h4rs'
+    true: '           <#F0E6FF>Dropper H4rs'
+    false: '%condition:sidebar_world_30%'
+  sidebar_world_32:
+    conditions:
+    - '%world%=dropper_facil'
+    true: '               <#F0E6FF>Dropper'
+    false: '%condition:sidebar_world_31%'
+  sidebar_world_33:
+    conditions:
+    - '%world%=colorescape'
+    true: '            <#F0E6FF>Color Escape'
+    false: '%condition:sidebar_world_32%'
+  sidebar_world_34:
+    conditions:
+    - '%world%=parkour_paradise3'
+    true: '        <#F0E6FF>Parkour Paradise 3'
+    false: '%condition:sidebar_world_33%'
+  sidebar_world_35:
+    conditions:
+    - '%world%=parkour_spiral2'
+    true: '         <#F0E6FF>Parkour Espiral 2'
+    false: '%condition:sidebar_world_34%'
+  sidebar_world_36:
+    conditions:
+    - '%world%=parkour_spiral'
+    true: '          <#F0E6FF>Parkour Espiral'
+    false: '%condition:sidebar_world_35%'
+  sidebar_world_37:
+    conditions:
+    - '%world%=arenas_tft'
+    true: '             <#F0E6FF>Arenas PvP'
+    false: '%condition:sidebar_world_36%'
+  sidebar_world_38:
+    conditions:
+    - '%world%=arena'
+    true: '            <#F0E6FF>Arena Astral'
+    false: '%condition:sidebar_world_37%'
+  sidebar_world_39:
+    conditions:
+    - '%world%=portales_astrales'
+    true: '         <#F0E6FF>Portales Astrales'
+    false: '%condition:sidebar_world_38%'
+  sidebar_world_40:
+    conditions:
+    - '%world%=the_end'
+    true: '                <#F0E6FF>El End'
+    false: '%condition:sidebar_world_39%'
+  sidebar_world_41:
+    conditions:
+    - '%world%=world_the_end'
+    true: '                <#F0E6FF>El End'
+    false: '%condition:sidebar_world_40%'
+  sidebar_world_42:
+    conditions:
+    - '%world%=the_nether'
+    true: '              <#F0E6FF>El Nether'
+    false: '%condition:sidebar_world_41%'
+  sidebar_world_43:
+    conditions:
+    - '%world%=world_nether'
+    true: '              <#F0E6FF>El Nether'
+    false: '%condition:sidebar_world_42%'
+  sidebar_world_44:
+    conditions:
+    - '%world%=lobby'
+    true: '           <#F0E6FF>Refugio Astral'
+    false: '%condition:sidebar_world_43%'
+  sidebar_world_45:
+    conditions:
+    - '%world%=overworld'
+    true: '           <#F0E6FF>Supervivencia'
+    false: '%condition:sidebar_world_44%'
+  sidebar_world_46:
+    conditions:
+    - '%world%=world'
+    true: '           <#F0E6FF>Supervivencia'
+    false: '%condition:sidebar_world_45%'
+  sidebar_world_47:
+    conditions:
+    - '%world%=santuario_azeroth_6'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_46%'
+  sidebar_world_48:
+    conditions:
+    - '%world%=santuario_azeroth_5'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_47%'
+  sidebar_world_49:
+    conditions:
+    - '%world%=santuario_azeroth_4'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_48%'
+  sidebar_world_50:
+    conditions:
+    - '%world%=santuario_azeroth_3'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_49%'
+  sidebar_world_51:
+    conditions:
+    - '%world%=santuario_azeroth_2'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_50%'
+  sidebar_world_52:
+    conditions:
+    - '%world%=santuario_azeroth'
+    true: '        <#F0E6FF>Santuario Celestial'
+    false: '%condition:sidebar_world_51%'
+  sidebar_world_53:
+    conditions:
+    - '%world%=forja_volcano_6'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_52%'
+  sidebar_world_54:
+    conditions:
+    - '%world%=forja_volcano_5'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_53%'
+  sidebar_world_55:
+    conditions:
+    - '%world%=forja_volcano_4'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_54%'
+  sidebar_world_56:
+    conditions:
+    - '%world%=forja_volcano_3'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_55%'
+  sidebar_world_57:
+    conditions:
+    - '%world%=forja_volcano_2'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_56%'
+  sidebar_world_58:
+    conditions:
+    - '%world%=forja_volcano'
+    true: '       <#F0E6FF>Corazón de la Forja'
+    false: '%condition:sidebar_world_57%'
+  sidebar_world_59:
+    conditions:
+    - '%world%=cumbre_hielo_6'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_58%'
+  sidebar_world_60:
+    conditions:
+    - '%world%=cumbre_hielo_5'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_59%'
+  sidebar_world_61:
+    conditions:
+    - '%world%=cumbre_hielo_4'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_60%'
+  sidebar_world_62:
+    conditions:
+    - '%world%=cumbre_hielo_3'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_61%'
+  sidebar_world_63:
+    conditions:
+    - '%world%=cumbre_hielo_2'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_62%'
+  sidebar_world_64:
+    conditions:
+    - '%world%=cumbre_hielo'
+    true: '           <#F0E6FF>Cumbre Helada'
+    false: '%condition:sidebar_world_63%'
+  sidebar_world_65:
+    conditions:
+    - '%world%=tumba_6'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_64%'
+  sidebar_world_66:
+    conditions:
+    - '%world%=tumba_5'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_65%'
+  sidebar_world_67:
+    conditions:
+    - '%world%=tumba_4'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_66%'
+  sidebar_world_68:
+    conditions:
+    - '%world%=tumba_3'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_67%'
+  sidebar_world_69:
+    conditions:
+    - '%world%=tumba_2'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_68%'
+  sidebar_world_70:
+    conditions:
+    - '%world%=tumba'
+    true: '     <#F0E6FF>Tumba del Rey de Arena'
+    false: '%condition:sidebar_world_69%'
+  sidebar_world_71:
+    conditions:
+    - '%world%=bosque_6'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_70%'
+  sidebar_world_72:
+    conditions:
+    - '%world%=bosque_5'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_71%'
+  sidebar_world_73:
+    conditions:
+    - '%world%=bosque_4'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_72%'
+  sidebar_world_74:
+    conditions:
+    - '%world%=bosque_3'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_73%'
+  sidebar_world_75:
+    conditions:
+    - '%world%=bosque_2'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_74%'
+  sidebar_world:
+    conditions:
+    - '%world%=bosque'
+    true: '          <#F0E6FF>Bosque Sombrío'
+    false: '%condition:sidebar_world_75%'
+  daily_count_0:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%<1'
+    - '%objective_score_{aq.done1}%<1'
+    - '%objective_score_{aq.done2}%<1'
+    true: 0/3
+    false: '%condition:daily_count_1%'
+  daily_count_1:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%>=1'
+    - '%objective_score_{aq.done1}%<1'
+    - '%objective_score_{aq.done2}%<1'
+    true: 1/3
+    false: '%condition:daily_count_2%'
+  daily_count_2:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%<1'
+    - '%objective_score_{aq.done1}%>=1'
+    - '%objective_score_{aq.done2}%<1'
+    true: 1/3
+    false: '%condition:daily_count_3%'
+  daily_count_3:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%>=1'
+    - '%objective_score_{aq.done1}%>=1'
+    - '%objective_score_{aq.done2}%<1'
+    true: 2/3
+    false: '%condition:daily_count_4%'
+  daily_count_4:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%<1'
+    - '%objective_score_{aq.done1}%<1'
+    - '%objective_score_{aq.done2}%>=1'
+    true: 1/3
+    false: '%condition:daily_count_5%'
+  daily_count_5:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%>=1'
+    - '%objective_score_{aq.done1}%<1'
+    - '%objective_score_{aq.done2}%>=1'
+    true: 2/3
+    false: '%condition:daily_count_6%'
+  daily_count_6:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%<1'
+    - '%objective_score_{aq.done1}%>=1'
+    - '%objective_score_{aq.done2}%>=1'
+    true: 2/3
+    false: '%condition:daily_count_7%'
+  daily_count_7:
+    type: AND
+    conditions:
+    - '%objective_score_{aq.done0}%>=1'
+    - '%objective_score_{aq.done1}%>=1'
+    - '%objective_score_{aq.done2}%>=1'
+    true: 3/3
+    false: 0/3
+  diaria0:
+    conditions:
+    - '%objective_score_{aq.done0}%=1'
+    true: <#D6B4FF>✓ Cobrada
+    false: '%condition:diaria0_activa%'
+  diaria0_activa:
+    conditions:
+    - '%objective_score_{aq.active0}%=1'
+    true: '%condition:diaria0_id1%'
+    false: <#AA96C5>Sin aceptar
+  diaria0_lista1_1:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=2'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+  diaria0_lista1_2:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=4'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_1%'
+  diaria0_lista1_3:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=6'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_2%'
+  diaria0_lista1_4:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=8'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_3%'
+  diaria0_lista1_5:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=10'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_4%'
+  diaria0_lista1_6:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=12'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_5%'
+  diaria0_lista1_7:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=14'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{aq.hostil}%/15
+    false: '%condition:diaria0_lista1_6%'
+  diaria0_lista1:
+    conditions:
+    - '%objective_score_{aq.hostil}%>=15'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>15/15 <#D6B4FF>·
+      Por cobrar
+    false: '%condition:diaria0_lista1_7%'
+  diaria0_id1:
+    conditions:
+    - '%objective_score_{aq.d0}%=1'
+    true: '%condition:diaria0_lista1%'
+    false: '%condition:diaria0_id2%'
+  diaria0_id2:
+    conditions:
+    - '%objective_score_{aq.d0}%=2'
+    true: '<#D6B4FF>Activa: entrega'
+    false: '%condition:diaria0_id3%'
+  diaria0_id3:
+    conditions:
+    - '%objective_score_{aq.d0}%=3'
+    true: '<#D6B4FF>Activa: entrega'
+    false: '%condition:diaria0_id4%'
+  diaria0_id4:
+    conditions:
+    - '%objective_score_{aq.d0}%=4'
+    true: '<#D6B4FF>Activa: entrega'
+    false: '%condition:diaria0_id5%'
+  diaria0_lista5_1:
+    conditions:
+    - '%objective_score_{aq.spider}%>=2'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+  diaria0_lista5_2:
+    conditions:
+    - '%objective_score_{aq.spider}%>=3'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_1%'
+  diaria0_lista5_3:
+    conditions:
+    - '%objective_score_{aq.spider}%>=4'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_2%'
+  diaria0_lista5_4:
+    conditions:
+    - '%objective_score_{aq.spider}%>=5'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_3%'
+  diaria0_lista5_5:
+    conditions:
+    - '%objective_score_{aq.spider}%>=7'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_4%'
+  diaria0_lista5_6:
+    conditions:
+    - '%objective_score_{aq.spider}%>=8'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_5%'
+  diaria0_lista5_7:
+    conditions:
+    - '%objective_score_{aq.spider}%>=9'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{aq.spider}%/10
+    false: '%condition:diaria0_lista5_6%'
+  diaria0_lista5:
+    conditions:
+    - '%objective_score_{aq.spider}%>=10'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>10/10 <#D6B4FF>·
+      Por cobrar
+    false: '%condition:diaria0_lista5_7%'
+  diaria0_id5:
+    conditions:
+    - '%objective_score_{aq.d0}%=5'
+    true: '%condition:diaria0_lista5%'
+    false: <#D6B4FF>Activa
+  diaria1:
+    conditions:
+    - '%objective_score_{aq.done1}%=1'
+    true: <#D6B4FF>✓ Cobrada
+    false: '%condition:diaria1_activa%'
+  diaria1_activa:
+    conditions:
+    - '%objective_score_{aq.active1}%=1'
+    true: '%condition:diaria1_id6%'
+    false: <#AA96C5>Sin aceptar
+  diaria1_lista6_1:
+    conditions:
+    - '%objective_score_{aq.elite}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.elite}%/3
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.elite}%/3
+  diaria1_lista6_2:
+    conditions:
+    - '%objective_score_{aq.elite}%>=2'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.elite}%/3
+    false: '%condition:diaria1_lista6_1%'
+  diaria1_lista6:
+    conditions:
+    - '%objective_score_{aq.elite}%>=3'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>3/3 <#D6B4FF>·
+      Por cobrar
+    false: '%condition:diaria1_lista6_2%'
+  diaria1_id6:
+    conditions:
+    - '%objective_score_{aq.d1}%=6'
+    true: '%condition:diaria1_lista6%'
+    false: '%condition:diaria1_id7%'
+  diaria1_id7:
+    conditions:
+    - '%objective_score_{aq.d1}%=7'
+    true: '<#D6B4FF>Activa: entrega'
+    false: '%condition:diaria1_id8%'
+  diaria1_lista8_1:
+    conditions:
+    - '%objective_score_{aq.biomes}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.biomes}%/3
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.biomes}%/3
+  diaria1_lista8_2:
+    conditions:
+    - '%objective_score_{aq.biomes}%>=2'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.biomes}%/3
+    false: '%condition:diaria1_lista8_1%'
+  diaria1_lista8:
+    conditions:
+    - '%objective_score_{aq.biomes}%>=3'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>3/3 <#D6B4FF>·
+      Por cobrar
+    false: '%condition:diaria1_lista8_2%'
+  diaria1_id8:
+    conditions:
+    - '%objective_score_{aq.d1}%=8'
+    true: '%condition:diaria1_lista8%'
+    false: '%condition:diaria1_id9%'
+  diaria1_lista9_1:
+    conditions:
+    - '%objective_score_{aq.pet}%>=4'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+  diaria1_lista9_2:
+    conditions:
+    - '%objective_score_{aq.pet}%>=7'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_1%'
+  diaria1_lista9_3:
+    conditions:
+    - '%objective_score_{aq.pet}%>=10'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_2%'
+  diaria1_lista9_4:
+    conditions:
+    - '%objective_score_{aq.pet}%>=13'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_3%'
+  diaria1_lista9_5:
+    conditions:
+    - '%objective_score_{aq.pet}%>=16'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_4%'
+  diaria1_lista9_6:
+    conditions:
+    - '%objective_score_{aq.pet}%>=19'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_5%'
+  diaria1_lista9_7:
+    conditions:
+    - '%objective_score_{aq.pet}%>=22'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{aq.pet}%/25
+    false: '%condition:diaria1_lista9_6%'
+  diaria1_lista9:
+    conditions:
+    - '%objective_score_{aq.pet}%>=25'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>25/25 <#D6B4FF>·
+      Por cobrar
+    false: '%condition:diaria1_lista9_7%'
+  diaria1_id9:
+    conditions:
+    - '%objective_score_{aq.d1}%=9'
+    true: '%condition:diaria1_lista9%'
+    false: '%condition:diaria1_id10%'
+  diaria1_lista10_1:
+    conditions:
+    - '%objective_score_{aq.ride}%>=12500'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000 cm
+  diaria1_lista10_2:
+    conditions:
+    - '%objective_score_{aq.ride}%>=25000'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_1%'
+  diaria1_lista10_3:
+    conditions:
+    - '%objective_score_{aq.ride}%>=37500'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_2%'
+  diaria1_lista10_4:
+    conditions:
+    - '%objective_score_{aq.ride}%>=50000'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_3%'
+  diaria1_lista10_5:
+    conditions:
+    - '%objective_score_{aq.ride}%>=62500'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_4%'
+  diaria1_lista10_6:
+    conditions:
+    - '%objective_score_{aq.ride}%>=75000'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_5%'
+  diaria1_lista10_7:
+    conditions:
+    - '%objective_score_{aq.ride}%>=87500'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>%objective_score_{aq.ride}%/100000
+      cm
+    false: '%condition:diaria1_lista10_6%'
+  diaria1_lista10:
+    conditions:
+    - '%objective_score_{aq.ride}%>=100000'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>100000/100000
+      cm <#D6B4FF>· Por cobrar
+    false: '%condition:diaria1_lista10_7%'
+  diaria1_id10:
+    conditions:
+    - '%objective_score_{aq.d1}%=10'
+    true: '%condition:diaria1_lista10%'
+    false: <#D6B4FF>Activa
+  diaria2:
+    conditions:
+    - '%objective_score_{aq.done2}%=1'
+    true: <#D6B4FF>✓ Cobrada
+    false: '%condition:diaria2_activa%'
+  diaria2_activa:
+    conditions:
+    - '%objective_score_{aq.active2}%=1'
+    true: '%condition:diaria2_id11%'
+    false: <#AA96C5>Sin aceptar
+  diaria2_lista11:
+    conditions:
+    - '%objective_score_{aq.mine}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>1/1 <#D6B4FF>·
+      Por cobrar
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.mine}%/1
+  diaria2_id11:
+    conditions:
+    - '%objective_score_{aq.d2}%=11'
+    true: '%condition:diaria2_lista11%'
+    false: '%condition:diaria2_id12%'
+  diaria2_lista12:
+    conditions:
+    - '%objective_score_{aq.boss}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>1/1 <#D6B4FF>·
+      Por cobrar
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.boss}%/1
+  diaria2_id12:
+    conditions:
+    - '%objective_score_{aq.d2}%=12'
+    true: '%condition:diaria2_lista12%'
+    false: '%condition:diaria2_id13%'
+  diaria2_lista13:
+    conditions:
+    - '%objective_score_{aq.nightmare}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>1/1 <#D6B4FF>·
+      Por cobrar
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.nightmare}%/1
+  diaria2_id13:
+    conditions:
+    - '%objective_score_{aq.d2}%=13'
+    true: '%condition:diaria2_lista13%'
+    false: '%condition:diaria2_id14%'
+  diaria2_lista14:
+    conditions:
+    - '%objective_score_{aq.upgrade}%>=1'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>1/1 <#D6B4FF>·
+      Por cobrar
+    false: <#665477>■■■■■■■■ <#F0E6FF>%objective_score_{aq.upgrade}%/1
+  diaria2_id14:
+    conditions:
+    - '%objective_score_{aq.d2}%=14'
+    true: '%condition:diaria2_lista14%'
+    false: <#D6B4FF>Activa
+  historia_1:
+    conditions:
+    - '%objective_score_{aq.state}%>=2'
+    true: <#665477>■■■■■■■■ <#F0E6FF>1/9
+    false: <#665477>■■■■■■■■ <#F0E6FF>0/9
+  historia_2:
+    conditions:
+    - '%objective_score_{aq.state}%>=3'
+    true: <gradient:#5268C7:#D17AFF>■</gradient><#665477>■■■■■■■ <#F0E6FF>2/9
+    false: '%condition:historia_1%'
+  historia_3:
+    conditions:
+    - '%objective_score_{aq.state}%>=4'
+    true: <gradient:#5268C7:#D17AFF>■■</gradient><#665477>■■■■■■ <#F0E6FF>3/9
+    false: '%condition:historia_2%'
+  historia_4:
+    conditions:
+    - '%objective_score_{aq.state}%>=5'
+    true: <gradient:#5268C7:#D17AFF>■■■</gradient><#665477>■■■■■ <#F0E6FF>4/9
+    false: '%condition:historia_3%'
+  historia_5:
+    conditions:
+    - '%objective_score_{aq.state}%>=6'
+    true: <gradient:#5268C7:#D17AFF>■■■■</gradient><#665477>■■■■ <#F0E6FF>5/9
+    false: '%condition:historia_4%'
+  historia_6:
+    conditions:
+    - '%objective_score_{aq.state}%>=7'
+    true: <gradient:#5268C7:#D17AFF>■■■■■</gradient><#665477>■■■ <#F0E6FF>6/9
+    false: '%condition:historia_5%'
+  historia_7:
+    conditions:
+    - '%objective_score_{aq.state}%>=8'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■</gradient><#665477>■■ <#F0E6FF>7/9
+    false: '%condition:historia_6%'
+  historia_8:
+    conditions:
+    - '%objective_score_{aq.state}%>=9'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■</gradient><#665477>■ <#F0E6FF>8/9
+    false: '%condition:historia_7%'
+  historia:
+    conditions:
+    - '%objective_score_{aq.state}%>=10'
+    true: <gradient:#5268C7:#D17AFF>■■■■■■■■</gradient><#665477> <#F0E6FF>9/9
+    false: '%condition:historia_8%'
+placeholder-output-replacements:
+  '%date%':
+    lunes: Lunes
+    martes: Martes
+    miércoles: Miércoles
+    jueves: Jueves
+    viernes: Viernes
+    sábado: Sábado
+    domingo: Domingo
+  '%localtime_timezone_America/Argentina/Buenos_Aires,dd/MM/yy%':
+    '%localtime_timezone_America/Argentina/Buenos_Aires,dd/MM/yy%': ''
+placeholders:
+  date-format: EEEE
+  time-format: HH:mm
+  time-offset: -3
+  locale: es-AR
+placeholder-refresh-intervals:
+  '%astralcocina_linea%': 2000
+  '%astralcocina_corto%': 2000

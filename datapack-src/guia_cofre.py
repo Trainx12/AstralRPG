@@ -1061,7 +1061,8 @@ def menus(data=None):
     from colecciones import guide_access
     for name in ('guia_astral', 'guia_astral_n'):
         if name in out:
-            out[name] = guide_access(out[name])
+            from cocina import menu_access as cocina_access
+            out[name] = cocina_access(guide_access(out[name]), guide=True)
     return out
 
 
