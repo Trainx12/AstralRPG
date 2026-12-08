@@ -1,0 +1,73 @@
+# E3e — Autoevaluación honesta: 12 Armaduras Nuevas (Cuarta Vuelta)
+
+## Qué cambió de raíz respecto a E3d
+Tomando el feedback puntual del dueño sobre E3d (*"Eclipse, Brasas, Tormenta, Nigromante, Espectro, Colmena, Gólem y Reliquia gustan; Escarcha, Vacío y Paladín Solar se parecen demasiado entre sí en el casco; Escarcha, Vacío, Paladín y Colmena con cara del jugador visible; Dragón Estelar muy fea — sacar intento de cara de dragón; Espectro mejorar la calavera 3D"*), se actualizó únicamente `datapack-src/armaduras_nuevas.py` (sin tocar `datapack-src/armaduras_geo.py` ni alterar el pipeline T6–T10):
+
+1. **Cascos abiertos reales (`add_open_helm_shell`) en Colmena, Vacío, Escarcha Eterna y Paladín Solar:**
+   - Se eliminó la pantalla negra con ojos brillantes y el bloque frontal en los 4 sets. Ahora el casco es una cáscara hueca que enmarca frente, sienes, costados y nuca dejando el frente `8×8` de la skin del jugador completamente libre y visible (como *Absolución*, *Portador de Luz*, *Justiciero* y *Archievocador*), con interior oscurecido para que el icono `72×72` conserve profundidad 3D real.
+2. **Diferenciación total de siluetas entre Vacío, Escarcha Eterna y Paladín Solar (casco, hombreras y pechera):**
+   - **Set del Vacío:** cero corona de pinchos. Nueva capucha abierta arqueada con diadema frontal fracturada con grietas cian luminosas + **anillo orbital roto inclinado** formado por 9 cubos sueltos rotados flotando y 3 arcos quebrados alrededor de la cabeza; pechera de manto místico con cuello alto trasero y placas fracturadas separadas por una fisura vertical cian; hombreras partidas con esquirlas flotantes.
+   - **Escarcha Eterna:** cero corona simétrica. Tiara/diadema plateada fina con gema glacial + **crecimiento asimétrico de cristales de hielo afilados en 2 segmentos** saliendo hacia atrás y a un solo costado (`-x`, visible de frente, 3/4 y perfil); pechera nórdica asimétrica con **banda/manto diagonal de pelaje nevado** sujeto con broche glacial; hombreras redondeadas con ribete de piel blanca y cristales barridos atrás.
+   - **Paladín Solar:** cero corona de pinchos ni visor. Casco abierto marfil y oro con **aureola/disco solar radiante detrás de la cabeza** (anillo octogonal dorado + 9 rayos solares afinados en abanico) y **alas chicas de 3 plumas** en los costados; pechera real de catedral (esclavina dorada ancha, coraza lisa con filigrana solar, faja carmesí/oro y tabardo ceremonial); hombreras abovedadas de catedral con guarda alta hacia el cuello.
+3. **Rediseño integral de Dragón Estelar:**
+   - Se eliminó por completo el intento de cara de dragón (hocico, boca, fosas nasales y ojos caricaturescos).
+   - Nuevo **yelmo elegante de caballero dragón**: bóveda escamada pulida, cresta baja aerodinámica en 3 láminas barridas atrás, visera en V fina, carrilleras escamadas que convergen a una mentonera estilizada y **cuernos largos elegantes en curva S hacia atrás** (5 segmentos) + aletas de sien.
+   - Cuerpo renovado con jerarquía clara: **placas grandes pulidas** (`paint_celestial_plate`) con constelaciones cian finas sobre el pecho, hombreras y extremidades, reservando las **escamas grandes refinadas y suaves** (`paint_scales_refined`) para capa base y faldones (eliminando el efecto repetitivo/ruidoso de E3d).
+4. **Cráneo 3D real en Espectro (`add_face_skull_3d`):**
+   - Se reemplazó la máscara plana de porcelana por un **cráneo esculpido en 3D** con `paint_skull_surface` (sombreado esférico suave continuo sin biseles duros): bóveda craneal ancha redondeada en múltiples cubos, arcos superciliares en V, **cuencas oculares profundamente hundidas** (`~1 u` detrás del pómulo/ceja) con luz espectral tenue en el fondo, puente y **cavidad nasal triangular oscura**, pómulos prominentes, maxilar superior con **4 dientes individuales 3D**, boca oscura entreabierta y **mandíbula inferior separada con 3 dientes individuales 3D**, manteniendo la capucha picuda curva y las tiras colgantes.
+5. **Pulido adicional en los 8 sets que ya gustaban + nueva grilla de 12 cascos:**
+   - Detalles puntuales en Eclipse, Brasas, Tormenta, Nigromante, Reliquia Antigua y Gólem de Hierro conservando intactas sus siluetas aprobadas.
+   - Nueva hoja `build/previews/armaduras-nuevas-cascos.png`: los 12 cascos aislados con la cabeza `8×8` del maniquí, grandes, de **Frente** y **Perfil**, para comparar de un vistazo que no se repite ninguno.
+
+## Iteración y correcciones aplicadas tras la primera inspección visual de E3e
+En la primera corrida de las 7 vistas previas de E3e se detectaron y corrigieron 7 puntos antes de cerrar:
+- **Iconos de cascos abiertos (Escarcha y Paladín):** el interior se veía claro en el icono `72×72`; se oscureció la cara interna (`lining_p`) para que los 4 cascos abiertos muestren hueco oscuro limpio igual que Colmena y Vacío.
+- **Paladín Solar:** el rayo superior de la aureola rozaba el borde superior en el zoom `armaduras-nuevas-detalle.png` y la nuca se veía lisa de espalda; se ajustó el centro del halo (`y=30.15`), se afinaron los rayos largos en 2 segmentos y se agregó filigrana solar dorada en la nuca.
+- **Vacío:** la parte superior de la capucha quedaba algo plana y se asomaba piel en el borde inferior de perfil; se añadió bóveda arqueada en la capucha, se cerró el perfil lateral (`y0=23.9, z0=-4.25`) y se sumaron 3 arcos finos rotos en la órbita para reforzar la lectura de anillo quebrado.
+- **Escarcha Eterna:** los cristales largos asimétricos tenían punta cuadrada; se dividieron los 3 cristales principales en 2 segmentos afinados hasta punta cristalina y se remató la gema de la tiara.
+- **Espectro:** se ensanchó ligeramente la frente redondeada del cráneo (`4.9 u`), se suavizó el escalón superior, se marcó mejor el triángulo nasal oscuro y se afinó la separación de los 7 dientes 3D.
+- **Dragón Estelar:** la cresta central competía en vista frontal con los cuernos; se rebajó a una aleta aerodinámica barrida atrás y se moldearon los cuernos principales en una curva S larga y fluida.
+- **Eclipse:** el marco dorado de prueba en el emblema lunar restaba claridad a la media luna; se retiró ese marco dejando la media luna dorada limpia sobre acero oscuro.
+
+---
+
+## Autoevaluación honesta set por set (cambios respecto a E3d y comparación con actuales)
+Evaluadas en `build/previews/armaduras-nuevas-vs-actuales.png` contra las 13 armaduras actuales (en especial **Destructor, Absolución, Justiciero y Portador de Luz**), en `build/previews/armaduras-nuevas-detalle.png` y en `build/previews/armaduras-nuevas-cascos.png`:
+
+| # | Set | Cubos | Cambios respecto a E3d | Evaluación honesta (fortalezas y límites en vanilla) |
+|---|---|---|---|---|
+| 1 | **Set de la Colmena** | 110 | Casco reconvertido a **casco abierto** (cara del jugador libre); los 6 ocelos rubí pasaron arriba a la frente quitinosa como diadema aracnida y las mandíbulas enmarcan la quijada lateral; conserva antenas curvas de 5 seg, quitina y patas. | **Al nivel de las mejores actuales.** Mantiene 100 % su identidad de colmena/araña mientras deja ver la skin del jugador con total claridad. *Límite vanilla:* las 6 patas largas lucen completas en modelo 3D e icono de pechera; horneado conserva los anclajes rubí dorsales. |
+| 2 | **Set del Eclipse** | 78 | Se conservó intacta la idea y silueta aprobada (capucha de lobo 3D, hocico, orejas, colmillos y luna). Pulido: caída trasera de pelaje más fluida en perfil, ribetes dorados en hombreras y hebilla lunar. | **Muy sólido.** Compite sin problema frente a *Verdugo Dorado* y *Señor Oscuro*; la cabeza de lobo y la media luna dorada se leen al instante desde lejos. |
+| 3 | **Set de las Brasas** | 81 | Se conservó intacta la silueta aprobada. Pulido: anillos forjados de bronce volcánico en la raíz de los cuernos y remate incandescente en la cresta dorsal del yelmo. | **Al nivel de Destructor.** Cuernos curvos de 5 seg, biseles limpios de obsidiana y magma fino sin ruido; uno de los cascos cerrados más fuertes del set. |
+| 4 | **Set del Vacío** | 77 | **Rehecho completo:** casco abierto con capucha arqueada + media diadema frontal fracturada cian + **anillo orbital inclinado con 9 cubos rotados flotando y 3 arcos rotos**; pechera de placas fracturadas con cuello alto trasero y fisura central; hombreras partidas con esquirlas flotantes. | **Cambio radical positivo.** Cero parecido con Escarcha ni Paladín; el anillo orbital flotante se lee de lejos tanto de frente como de perfil y compite de igual a igual con *Nebulosa* y *Absolución*. *Límite vanilla:* los fragmentos exteriores de hombro quedan en 3D/icono; las esquirlas cercanas sí se hornean bien. |
+| 5 | **Escarcha Eterna** | 68 | **Rehecho completo:** casco abierto con tiara plateada fina + **cristales asimétricos afilados en 2 segmentos** creciendo hacia atrás y a un solo costado; pechera nórdica con **manto diagonal asimétrico de piel nevada** y broche glacial; hombreras con ribete de piel y cristales barridos atrás. | **Identidad propia muy clara.** Totalmente distinta de Vacío y Paladín tanto en casco como en torso; el crecimiento asimétrico de hielo se distingue de lejos en frente, 3/4 y perfil. *Límite vanilla:* los brazos horneados en Minecraft espejan la misma textura en ambos lados, pero el casco 3D y el pecho sí conservan asimetría real completa. |
+| 6 | **Tormenta** | 76 | Se conservó la silueta valquiria aprobada (alas de 5 plumas oro/cian, cresta y rayos). Pulido: ribete dorado en las carrilleras y perfil de cresta ligeramente más nítido. | **Muy sólido.** Supera en lectura y volumen a *Portador de Luz*; las alas grandes y el contraste cobalto/oro/rayo cian funcionan desde cualquier distancia. |
+| 7 | **Paladín Solar** | 88 | **Rehecho completo:** casco abierto marfil/oro + **aureola/disco solar detrás de la cabeza con 9 rayos afinados en abanico** + **alas chicas de 3 plumas**; pechera real de catedral (esclavina dorada, coraza solar lisa, faja carmesí y tabardo); hombreras abovedadas de catedral. | **Uno de los mejores de la tanda.** La aureola solar detrás de la cabeza y la cara visible compiten directo con *Absolución* y *Justiciero* con silueta propia inconfundible desde lejos. |
+| 8 | **Nigromante** | 110 | Se conservó intacta la estrella de E3d (capucha profunda, calaveras 3D en hombros con mandíbula y dientes, costillas 3D y jirones). Pulido: borde óseo fino enmarcando la boca de la capucha para mayor lectura a distancia. | **Estrella junto a Manto Mortal.** Las calaveras 3D de hombro y la caja torácica siguen luciendo nítidas incluso horneadas a `K=4`. |
+| 9 | **Reliquia Antigua** | 69 | Se conservó intacta la silueta de templo tallado con musgo 3D y runas. Pulido: piedra angular/sello dorado luminoso al frente de la corona escalonada como punto focal de lejos. | **Muy personal.** Textura de sillares tallados limpia sin ruido y lianas de musgo finas que no tapan los ojos; no se parece a ninguna otra armadura del servidor. |
+| 10 | **Gólem de Hierro** | 82 | Se conservó intacta la silueta forjada limpia con remaches 3D y núcleo rojo. Pulido: filo de bronce industrial bajo el visor de horno y acentos de bronce en el bloque lateral de hombreras. | **Sólido y limpio.** A la altura de *Embestida* y *Redentor* en peso arquitectónico, con acero cepillado sin ruido y remaches bien legibles. |
+| 11 | **Espectro** | 86 | Se conservaron la capucha curva picuda, sudario y tiras colgantes. **Rostro rehecho con cráneo 3D real:** bóveda redondeada multicubo, cejas en V, cuencas profundamente hundidas oscuras con brillo tenue, nariz triangular, pómulos, maxilar con 4 dientes y mandíbula separada con 3 dientes, todo con sombreado esférico suave. | **Salto enorme en el rostro.** Ya no se ve plano ni pixelado: en el zoom y en la grilla de cascos se distingue claramente una calavera 3D anatómica bajo la capucha oscura. *Límite vanilla:* las tiras laterales más alejadas lucen completas en el modelo 3D. |
+| 12 | **Dragón Estelar** | 91 | **Rediseño total:** se quitó toda cara/hocico/boca de dragón; nuevo yelmo elegante de caballero dragón escamado con cresta baja aerodinámica y **cuernos largos en curva S hacia atrás** + aletas de sien; cuerpo pasado a **placas grandes pulidas con constelaciones finas** + escamas grandes suaves solo en zonas secundarias. | **Rescate completo.** Pasó de ser la más floja de E3d a competir de frente con *Destructor* y *Manto Mortal*: silueta elegante, lectura limpia de placas + detalles chicos y cero aspecto "bicho" o ruidoso. *Límite vanilla:* las alas chicas abiertas lucen completas en modelo 3D e icono de pechera y plegadas en la espalda horneada. |
+
+---
+
+## Entregables generados y verificados
+- Generador único modificado: `datapack-src/armaduras_nuevas.py` (`datapack-src/armaduras_geo.py` no requirió cambios).
+- Modelos y texturas originales (`256×256`, `PPU=4` + glowmask fino): `datapack-src/pack-source/armaduras_nuevas/modelos/<id>.{geo.json,png}` y `<id>_glowmask.png` (12 sets).
+- Salidas horneadas listas para integrar (`K=4`, `256×128` humanoid/leggings + casco 3D + 48 iconos 72×72): `datapack-src/pack-source/armaduras_nuevas/{equipment,items,models,textures}/`.
+- 7 hojas de vista previa en `build/previews/`:
+  - `build/previews/armaduras-nuevas-cascos.png` (**NUEVA**: los 12 cascos aislados de Frente y Perfil, grandes, en grilla 3×4)
+  - `build/previews/armaduras-nuevas-vs-actuales.png` (comparativa 5×5: 13 actuales vs 12 nuevas, mismo render `K=4`)
+  - `build/previews/armaduras-nuevas-detalle.png` (zoom casco + pechera de las 12 nuevas junto a Destructor T10)
+  - `build/previews/armaduras-nuevas-1.png` (sets 1–6 horneados: frente, costado, espalda + 4 iconos)
+  - `build/previews/armaduras-nuevas-2.png` (sets 7–12 horneados: frente, costado, espalda + 4 iconos)
+  - `build/previews/armaduras-nuevas-modelo.png` (los 12 modelos 3D originales sin hornear: frente y espalda)
+  - `build/previews/armaduras-nuevas-iconos.png` (48 iconos volumétricos 72×72)
+
+## Verificaciones
+- `python datapack-src/armaduras_nuevas.py`: 12 sets generados sin errores (68–110 cubos por set, atlas 256×256 entre 35.9 % y 48.1 %, 48 iconos y 7 vistas previas).
+- `python datapack-src/armaduras_t6_10.py`: confirmado sin regresiones ni cambios en las armaduras actuales.
+- `python tools/verificar_terceros.py`: repo público limpio, cero arte privado o de terceros en archivos versionados.
+
+## Despliegue pendiente
+Esta entrega corresponde exclusivamente a arte original, modelos base, horneado en `datapack-src/pack-source/armaduras_nuevas/` y vistas previas para revisión del dueño. No modifica ítems, datapack, plugins, el ZIP FINAL ni R2, por lo que **no requiere subida al servidor, ni R2, ni reinicio** hasta que el dueño apruebe E3e y Claude indique la integración final.
