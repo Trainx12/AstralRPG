@@ -533,6 +533,9 @@ files.update(_vfiles)
 _default = json.loads(files["assets/minecraft/font/default.json"])
 _default["providers"].extend(_vproviders)
 files["assets/minecraft/font/default.json"] = json.dumps(_default).encode()
+# Arte de items nuevos de la Expansion 12/2026 (items_expansion.py, solo suma modelos/texturas bajo items_expansion/)
+from items_expansion import assets as items_expansion_assets
+files.update(items_expansion_assets())
 relocate_model_textures(files)
 from cascos_planos import normalize as normalize_helmets
 normalize_helmets(files)
