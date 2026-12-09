@@ -1559,6 +1559,8 @@
     file: guia_astral_exp_2.yml
   guia_astral_exp_3:
     file: guia_astral_exp_3.yml
+  guia_astral_4:
+    file: guia_astral_4.yml
   guia_astral_exp_4:
     file: guia_astral_exp_4.yml
   g_guia_exp_sets:

@@ -19,6 +19,7 @@ import io
 import json
 import sys
 import zipfile
+from collections import deque
 from pathlib import Path
 
 import numpy as np
@@ -351,26 +352,191 @@ def _warp_piecewise(src, x_src, x_dst, y_src, y_dst, size):
     return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8), 'RGBA')
 
 
-def _strip_outer_black(im, lum_thr=16):
-    """Vuelve transparente el fondo negro externo conectado al borde de la imagen."""
-    a = np.asarray(im).copy()
-    lum = a[..., :3].mean(axis=-1)
-    fuera = lum < lum_thr
-    m = Image.fromarray((fuera * 255).astype(np.uint8), 'L')
-    h, w = fuera.shape
-    seeds = (
-        [(x, 0) for x in range(0, w, 2)]
-        + [(x, h - 1) for x in range(0, w, 2)]
-        + [(0, y) for y in range(0, h, 2)]
-        + [(w - 1, y) for y in range(0, h, 2)]
+def _strip_outer_bg(im, is_menu_astral=False):
+    """Vuelve transparente el fondo externo conectado al borde (negro, marron, violeta o gris oscuro)
+    de los paneles 448x560 HD 2x sin comer el marco ilustrado ni exponer generic_54.png (48..400, 80..524)."""
+    a = np.asarray(im.convert('RGBA')).copy()
+    h, w, _ = a.shape
+    rgb = a[..., :3].astype(np.float32)
+    alpha = a[..., 3]
+
+    row_has = (alpha > 0).any(axis=1)
+    if not row_has.any():
+        return Image.fromarray(a, 'RGBA')
+    y0 = int(np.where(row_has)[0][0])
+
+    # Gradiente local solo entre vecinos opacos (evita pico artificial en y=y0)
+    op = alpha > 0
+    gx = np.zeros((h, w), dtype=np.float32)
+    gy = np.zeros((h, w), dtype=np.float32)
+    valid_x = op[:, 2:] & op[:, :-2]
+    gx[:, 1:-1] = np.where(valid_x, np.sqrt(((rgb[:, 2:] - rgb[:, :-2]) ** 2).sum(axis=-1)) * 0.5, 0.0)
+    valid_y = op[2:, :] & op[:-2, :]
+    gy[1:-1, :] = np.where(valid_y, np.sqrt(((rgb[2:, :] - rgb[:-2, :]) ** 2).sum(axis=-1)) * 0.5, 0.0)
+    grad = np.hypot(gx, gy)
+    lum = rgb.mean(axis=-1)
+
+    # Zona interior protegida: cubre completo generic_54 (48..400, 80..524) + grilla de casillas
+    prot = np.zeros((h, w), dtype=bool)
+    if is_menu_astral:
+        prot[20:h - 14, 34:w - 34] = True
+    else:
+        prot[80:524, 48:400] = True
+
+    # Muestrear solo bordes laterales (x=0, w-1) y esquinas exteriores (evitando vigas/carteles centrados)
+    perim_coords = []
+    for y in range(y0, h):
+        if alpha[y, 0] > 0:
+            perim_coords.append((y, 0))
+        if alpha[y, w - 1] > 0:
+            perim_coords.append((y, w - 1))
+    for x in list(range(0, 24)) + list(range(w - 24, w)):
+        if alpha[y0, x] > 0:
+            perim_coords.append((y0, x))
+        if alpha[h - 1, x] > 0:
+            perim_coords.append((h - 1, x))
+
+    py = np.array([p[0] for p in perim_coords])
+    px = np.array([p[1] for p in perim_coords])
+    p_rgb = rgb[py, px]
+    p_lum = lum[py, px]
+    p_grad = grad[py, px]
+
+    smooth = p_grad <= 8.0
+    if smooth.sum() < 40:
+        smooth = p_grad <= 16.0
+    s_rgb = p_rgb[smooth]
+    s_lum = p_lum[smooth]
+    lum_cut = min(50.0, float(np.percentile(s_lum, 65)) + 3.0)
+    bg_samples = s_rgb[s_lum <= lum_cut]
+    if len(bg_samples) < 20:
+        bg_samples = p_rgb[p_lum <= float(np.percentile(p_lum, 40)) + 2.0]
+
+    bg_med = np.median(bg_samples, axis=0)
+    bg_lums = bg_samples.mean(axis=-1)
+    bg_lum_med = float(np.median(bg_lums))
+    bg_lum_p80 = float(np.percentile(bg_lums, 80))
+    bg_dists = np.sqrt(((bg_samples - bg_med[None, :]) ** 2).sum(axis=-1))
+    bg_spread = float(np.percentile(bg_dists, 75))
+
+    refs = [bg_med]
+    for qv in (15, 50, 80):
+        cut = np.percentile(bg_lums, qv)
+        idx = int(np.argmin(np.abs(bg_lums - cut)))
+        refs.append(bg_samples[idx])
+    dist_min = np.min(
+        [np.sqrt(((rgb - r[None, None, :]) ** 2).sum(axis=-1)) for r in refs],
+        axis=0,
     )
-    for x, y in seeds:
-        if m.getpixel((x, y)) == 255:
-            ImageDraw.floodfill(m, (x, y), 128)
-    mask = np.asarray(m) == 128
-    # Suavizar 1 px el borde para evitar serrucho negro
+
+    if is_menu_astral:
+        tol = 16.0
+        max_lum = bg_lum_p80 + 10.0
+        cand = (alpha == 0) | ((dist_min <= tol) & (lum <= max_lum))
+    else:
+        tol = max(13.0, min(20.0, bg_spread * 1.3 + 10.0))
+        max_lum = max(20.0, min(bg_lum_med + 14.0, bg_lum_p80 + 10.0))
+        cand = (alpha == 0) | (((dist_min <= tol) | (lum < 12.0)) & (lum <= max_lum) & (grad <= 26.0))
+
+    cand[prot] = False
+
+    visited = np.zeros((h, w), dtype=bool)
+    q = deque()
+    for x in range(w):
+        for y in (0, y0, h - 1):
+            if cand[y, x] and not visited[y, x]:
+                visited[y, x] = True
+                q.append((y, x))
+    for y in range(h):
+        for x in (0, w - 1):
+            if cand[y, x] and not visited[y, x]:
+                visited[y, x] = True
+                q.append((y, x))
+
+    while q:
+        y, x = q.popleft()
+        for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+            if 0 <= ny < h and 0 <= nx < w and not visited[ny, nx] and cand[ny, nx]:
+                visited[ny, nx] = True
+                q.append((ny, nx))
+
+    # Limpieza de halo oscuro de 1 px sobre la silueta exterior (sin tocar prot)
+    dilated = visited.copy()
+    dilated[1:, :] |= visited[:-1, :]
+    dilated[:-1, :] |= visited[1:, :]
+    dilated[:, 1:] |= visited[:, :-1]
+    dilated[:, :-1] |= visited[:, 1:]
+    fringe = dilated & (~visited) & (~prot) & ((dist_min <= tol * 1.3) | (lum < 16.0)) & (lum <= max_lum + 10.0)
+
+    mask = visited | fringe
     a[mask, 3] = 0
+
+    # Quitar motas aisladas (< 150 px) desconectadas del marco principal fuera de prot
+    rem = a[..., 3] > 0
+    seen = np.zeros((h, w), dtype=bool)
+    cy, cx = h // 2, w // 2
+    if rem[cy, cx]:
+        seen[cy, cx] = True
+        mq = deque([(cy, cx)])
+        while mq:
+            y, x = mq.popleft()
+            for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                if 0 <= ny < h and 0 <= nx < w and not seen[ny, nx] and rem[ny, nx]:
+                    seen[ny, nx] = True
+                    mq.append((ny, nx))
+        detached = rem & (~seen) & (~prot)
+        if detached.any():
+            d_seen = np.zeros((h, w), dtype=bool)
+            ys, xs = np.where(detached)
+            for sy, sx in zip(ys.tolist(), xs.tolist()):
+                if d_seen[sy, sx]:
+                    continue
+                comp = [(sy, sx)]
+                d_seen[sy, sx] = True
+                cq = deque([(sy, sx)])
+                while cq:
+                    y, x = cq.popleft()
+                    for ny, nx in ((y - 1, x), (y + 1, x), (y, x - 1), (y, x + 1)):
+                        if 0 <= ny < h and 0 <= nx < w and not d_seen[ny, nx] and detached[ny, nx]:
+                            d_seen[ny, nx] = True
+                            comp.append((ny, nx))
+                            cq.append((ny, nx))
+                if len(comp) < 150:
+                    for y, x in comp:
+                        a[y, x, 3] = 0
+
     return Image.fromarray(a, 'RGBA')
+
+
+def _strip_outer_black(im, lum_thr=16):
+    """Compatibilidad: delega al recorte adaptativo de borde externo."""
+    return _strip_outer_bg(im, is_menu_astral=(lum_thr <= 12))
+
+
+def _remove_solo_bytrainx_badge(raw):
+    """Elimina la placa 'Solo ByTrainx' del encabezado de 21-guia-sets-ascender.webp
+    clonando de forma continua el muro de piedra superior y la viga de madera inferior."""
+    out = raw.copy()
+    stone_src = raw.crop((1106, 48, 1354, 84)).transpose(Image.Transpose.FLIP_TOP_BOTTOM)
+    stone_patch = stone_src.resize((1354 - 1106, 146 - 84), Image.Resampling.LANCZOS)
+    wood_src = raw.crop((1106, 151, 1354, 165))
+    sp_arr = np.asarray(stone_patch.convert('RGBA'), dtype=np.float32)
+    shade = np.linspace(1.0, 0.72, sp_arr.shape[0])[:, None, None]
+    sp_arr[..., :3] *= shade
+    stone_patch = Image.fromarray(np.clip(sp_arr, 0, 255).astype(np.uint8), 'RGBA')
+
+    patch = Image.new('RGBA', (1354 - 1106, 154 - 84), (0, 0, 0, 0))
+    patch.paste(stone_patch, (0, 0))
+    patch.paste(wood_src.resize((1354 - 1106, 12), Image.Resampling.LANCZOS), (0, 142 - 84))
+
+    mask = Image.new('L', patch.size, 255)
+    md = ImageDraw.Draw(mask)
+    for i in range(6):
+        val = int(255 * (i + 1) / 6)
+        md.rectangle((i, i, patch.width - 1 - i, patch.height - 1 - i), outline=val)
+    mask = mask.filter(ImageFilter.GaussianBlur(1.5))
+    out.paste(patch, (1106, 84), mask)
+    return out
 
 
 def _draw_slot(d, c, r, fill, edge, y_base=57, inset=0, gold=False):
@@ -474,7 +640,7 @@ def build_menu_astral():
     ys_dst = [0.0] + [(56.5 + 18 * i) * K for i in range(7)] + [516.0, float(H * K)]
 
     im = _warp_piecewise(src, xs_ref, xs_dst, ys_ref, ys_dst, (W * K, H * K))
-    im = _strip_outer_black(im, lum_thr=12)
+    im = _strip_outer_bg(im, is_menu_astral=True)
     d = ImageDraw.Draw(im)
 
     fill = (25, 18, 38, 255)
@@ -528,6 +694,8 @@ def build_window(wid):
             top_part = Image.fromarray(arr_t, 'RGBA')
         top = Image.new('RGBA', (W * K, 330), (0, 0, 0, 0))
         top.paste(top_part, (0, 0))
+        # Rellenar fondo interior de fila 5 para que nunca queden pixeles transparentes dentro de generic_54
+        ImageDraw.Draw(top).rectangle((56, 294, W * K - 56, 329), fill=(*spec['slot_fill'], 255))
         # Continuar pilares laterales sobre fila 5 (294..330)
         top.paste(top_part.crop((0, 220, 62, 290)).resize((62, 36), Image.Resampling.LANCZOS), (0, 294))
         top.paste(top_part.crop((W * K - 62, 220, W * K, 290)).resize((62, 36), Image.Resampling.LANCZOS), (W * K - 62, 294))
@@ -548,7 +716,7 @@ def build_window(wid):
         spec['inv_bar'], spec['inv_edge'],
         spec['slot_fill'], spec['slot_edge'],
     )
-    im = _strip_outer_black(im, lum_thr=16)
+    im = _strip_outer_bg(im, is_menu_astral=False)
 
     d = ImageDraw.Draw(im)
     sf, se = spec['slot_fill'], spec['slot_edge']
@@ -733,6 +901,8 @@ def build_window(wid):
 def build_guia_system_panel(sid, title_text, illus_ref):
     """Construye el fondo 448x560 HD 2x de una página de Guía Astral estilo 21-guia-sets-ascender."""
     base_raw = Image.open(REF_DIR / '21-guia-sets-ascender.webp').convert('RGBA')
+    # Quitar la placa 'Solo ByTrainx' (la Guia y los 11 sistemas ya son publicos)
+    base_raw = _remove_solo_bytrainx_badge(base_raw)
     # Parchear título principal y subtítulo EN EL ESPACIO FUENTE 1536x1024 antes del warp (alineación perfecta)
     _patch_ribbon_text(base_raw, (505, 32, 1028, 104), 'Guía Astral', (252, 232, 176), bg_override=(56, 26, 72))
     _patch_ribbon_text(base_raw, (584, 114, 952, 162), title_text, (248, 236, 204), bg_override=(48, 22, 64))
@@ -757,7 +927,7 @@ def build_guia_system_panel(sid, title_text, illus_ref):
     im.paste(top, (0, 0))
     sf, se = (28, 22, 38), (98, 82, 120)
     _draw_inventory_lower(im, top, base_blur, y1, (220, 206, 234), (108, 80, 134), sf, se)
-    im = _strip_outer_black(im, lum_thr=16)
+    im = _strip_outer_bg(im, is_menu_astral=False)
 
     d = ImageDraw.Draw(im)
     # Limpiar todas las casillas excepto el recuadro de ilustración 3x3 (filas 1..3, cols 1..3)
@@ -1167,11 +1337,38 @@ def build_final(base_zip, expected_base_sha1, out_zip):
     pack_audit.relocate_model_textures(delta)
     files.update(delta)
 
-    # 4) Inyectar providers nuevos en assets/minecraft/font/default.json verificando CERO choques PUA
+    # 4) Inyectar o actualizar en sitio los providers del rediseño en assets/minecraft/font/default.json
+    #    Si la base ya tiene nuestros mismos rangos (p.ej. FINAL-correcciones-2.zip), se reemplazan en sitio
+    #    para sincronizar los avances (space) con el ancho real tras recortar el borde externo; cualquier otro
+    #    rango PUA sigue protegido contra colisiones.
     default_path = 'assets/minecraft/font/default.json'
     font = json.loads(files[default_path])
-    existing_cps = set()
+    managed_cps = set()
+    managed_files = set()
+    new_providers = list(r_providers) + list(m_hd_providers) + list(g_providers)
+    for p in new_providers:
+        if p.get('file'):
+            managed_files.add(p['file'])
+        for row in p.get('chars', []):
+            for ch in row:
+                managed_cps.add(ord(ch))
+        for k in p.get('advances', {}):
+            if len(k) == 1:
+                managed_cps.add(ord(k))
+
+    cleaned_providers = []
     for p in font.get('providers', []):
+        if p.get('type') == 'bitmap' and p.get('file') in managed_files:
+            continue
+        if p.get('type') == 'space' and p.get('advances'):
+            rem_adv = {k: v for k, v in p['advances'].items() if not (len(k) == 1 and ord(k) in managed_cps)}
+            if not rem_adv:
+                continue
+            p = dict(p, advances=rem_adv)
+        cleaned_providers.append(p)
+
+    existing_cps = set()
+    for p in cleaned_providers:
         for row in p.get('chars', []):
             for ch in row:
                 existing_cps.add(ord(ch))
@@ -1179,7 +1376,6 @@ def build_final(base_zip, expected_base_sha1, out_zip):
             if len(k) == 1:
                 existing_cps.add(ord(k))
 
-    new_providers = list(r_providers) + list(m_hd_providers) + list(g_providers)
     new_cps = set()
     for p in new_providers:
         for row in p.get('chars', []):
@@ -1195,7 +1391,8 @@ def build_final(base_zip, expected_base_sha1, out_zip):
                     raise ValueError(f'Colisión space PUA detectada en default.json: 0x{cp:04X}')
                 new_cps.add(cp)
 
-    font['providers'].extend(new_providers)
+    cleaned_providers.extend(new_providers)
+    font['providers'] = cleaned_providers
     files[default_path] = (json.dumps(font, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
 
     changed = set(delta) | {default_path}
@@ -1232,8 +1429,15 @@ def build_final(base_zip, expected_base_sha1, out_zip):
 
 if __name__ == '__main__':
     if len(sys.argv) > 1 and sys.argv[1] == '--final':
-        base = ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-correcciones-1.zip'
-        out = ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-rediseno-menus.zip'
-        build_final(base, 'cb04c36c9ff279b87301e173f078a78419457608', out)
+        base = Path(sys.argv[2]) if len(sys.argv) > 2 else (
+            ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-correcciones-2.zip'
+        )
+        out = Path(sys.argv[3]) if len(sys.argv) > 3 else (
+            ROOT / '.local/terceros/AstralRPG-privado/build/entregas/expansion-final/FINAL-borde-ventanas-09-12.zip'
+        )
+        expected = sys.argv[4] if len(sys.argv) > 4 else (
+            'da6500442b69cbfc20f780db807cfa3514c3d80d' if base.name == 'FINAL-correcciones-2.zip' else None
+        )
+        build_final(base, expected, out)
     else:
         export_all(build_previews_flag=True)

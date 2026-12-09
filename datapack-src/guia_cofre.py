@@ -1046,8 +1046,10 @@ def menus(data=None):
     from guia_ampliacion import extend_source, menus as extension_menus
     data = extend_source(data)
     import guia_nuevo as N
+    import guia_expansion as X       # 09/12: 11 sistemas repartidos en el indice expandido publico (4 paginas)
     out = index_menus(data)
     out.update(N.indice(data))          # antes de dialog_menus: arma PAGINA_DE (Volver a su pagina)
+    X.registrar_paginas_volver(data)    # con X.PUBLICA=True, Volver apunta a la pagina real de guia_astral..4
     out.update(dialog_menus(data))
     # Boton "Mochilas" dentro de Terrenos y mochilas (sin tocar el indice: su fondo trae los nombres dibujados).
     sec = menu_name('atlas/seccion/proteccion')
@@ -1060,7 +1062,6 @@ def menus(data=None):
     out.update(N.novedades(data))
     out.update(N.materiales_altos())
     N.agregar_botones(out)
-    import guia_expansion as X       # 08/12: 11 sistemas repartidos en el indice expandido (oculto hasta X.PUBLICA)
     out.update(X.menus(data))
     X.redirigir_dueno(out)
     return out

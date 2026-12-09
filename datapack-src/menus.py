@@ -402,7 +402,7 @@ def bazar_menu():
     return menu(title('bazar'),'astralmenu_bazar',54,lines,update=True)
 
 
-MENU_NUEVO_PUBLICO = False
+MENU_NUEVO_PUBLICO = True
 DUENO_MENU = 'ByTrainx'
 
 
@@ -454,7 +454,7 @@ def _principal_base_items():
 
 def _principal_expansion_items():
     # Rediseño 08/12 (ref 01-menu-astral.webp): botones de la Expansión en filas 3, 4 y 5.
-    # Ocultos (view_requirement solo ByTrainx) hasta que el dueño abra cada sistema al público.
+    # Publico desde 09/12 cuando MENU_NUEVO_PUBLICO es True (sin view_requirement de ByTrainx).
     dueno_req = (
         "    view_requirement:\n"
         "      requirements:\n"
@@ -526,7 +526,7 @@ def _principal_expansion_items():
         ex = {'item_model': mod, 'left_click_commands': lcmds}
         ex['right_click_commands'] = rcmds if rcmds else lcmds
         block = item(bid, mat, slot, nm, lore, extra=ex)
-        items += block + [dueno_req]
+        items += block + ([] if MENU_NUEVO_PUBLICO else [dueno_req])
     return items
 
 

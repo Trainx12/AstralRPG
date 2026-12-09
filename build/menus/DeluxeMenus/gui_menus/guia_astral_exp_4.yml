@@ -1,13 +1,5 @@
 menu_title: '&f'
 size: 54
-open_requirement:
-  requirements:
-    dueno:
-      type: string equals
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] guia_astral'
 items:
   'b0_0':
     material: PAPER
@@ -619,7 +611,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] guia_astral_exp_3'
+    - '[openguimenu] guia_astral_3'
   'cerrar_0':
     material: PAPER
     slot: 48

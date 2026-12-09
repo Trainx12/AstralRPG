@@ -8,7 +8,7 @@ Mientras PUBLICA sea False:
 - ByTrainx es redirigido automaticamente al indice expandido (guia_astral_exp..4, 40 entradas en 4 paginas
   con fondos propios en PUA libre 0xE380..0xE3FF) donde no existe "Novedades" (pasa a "Vacio y Alas") y
   los 11 sistemas aparecen como categorias propias.
-- Cada pagina g_guia_exp_<sid> usa su fondo ilustrado HD 2x (PUA libre 0xF500..0xF5FF) con "Solo ByTrainx",
+- Cada pagina g_guia_exp_<sid> usa su fondo ilustrado HD 2x (PUA libre 0xF500..0xF5FF),
   Que es, Como se consigue, Como se usa, acceso a Crafteos y Recetas con items reales (cuando aplica) y
   boton "Abrir sistema" (en Clanes: Crear clan, Mi clan y Ver clanes sin comandos).
 """
@@ -18,7 +18,7 @@ import guia_cofre as g
 import guia_nuevo as N
 import rediseno_menus as R
 
-PUBLICA = False
+PUBLICA = True
 DUENO = 'ByTrainx'
 EXP_INDEX = 'guia_astral_exp'
 INDICE = 'g_guia_exp'
@@ -473,8 +473,23 @@ def pagina_sistema(idx, entry_data, back_menu):
     return name, '\n'.join(lines) + '\n'
 
 
+def registrar_paginas_volver(data):
+    """Con PUBLICA=True, actualiza PAGINA_DE con las 4 paginas del indice expandido antes de dialog_menus()."""
+    if not PUBLICA:
+        return
+    g.PAGINA_DE.clear()
+    for page, chunk in enumerate(grupos_expansion(data)):
+        mid = _exp_menu_id(page)
+        for entry in chunk:
+            if entry['command'].startswith('[openguimenu] '):
+                dest = entry['command'].split('[openguimenu] ', 1)[-1].strip()
+                if page > 0 or dest in N.PRIVADOS:
+                    g.PAGINA_DE[dest] = mid
+
+
 def menus(data=None):
-    """Genera las 4 paginas del indice expandido (guia_astral_exp..4), las 11 paginas de sistemas y sus recetas reales."""
+    """Genera las 4 paginas del indice expandido (guia_astral..4 cuando PUBLICA=True, o guia_astral_exp..4),
+    las 11 paginas de sistemas y sus recetas reales."""
     data = g.load() if data is None else data
     groups = grupos_expansion(data)
     if len(groups) > len(EXP_PAGE_CHARS):
@@ -507,7 +522,13 @@ def menus(data=None):
                                  ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {_exp_menu_id(page + 1)}'])
         for k, slot in enumerate((48, 49, 50)):
             lines += g.yaml_item(f'cerrar_{k}', slot, dict(name='&cCerrar', model='astral:viajes/blank'), ['[close]'])
-        out[mid] = '\n'.join(lines) + '\n'
+        body = '\n'.join(lines) + '\n'
+        out[mid] = body
+        # Alias publico guia_astral_exp..4 (sin open_command duplicado ni requisito ByTrainx) para compatibilidad
+        if PUBLICA:
+            alias_id = EXP_INDEX if page == 0 else f'{EXP_INDEX}_{page + 1}'
+            alias_lines = [l for l in lines if not l.startswith(('open_command:', 'register_command:'))]
+            out[alias_id] = '\n'.join(alias_lines) + '\n'
 
     for idx, entry_data in enumerate(SISTEMAS):
         sid, titulo = entry_data[0], entry_data[1]

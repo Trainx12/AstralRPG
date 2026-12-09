@@ -2,14 +2,6 @@ menu_title: '&f'
 open_command: astralmenu_principal_nuevo
 size: 54
 update_interval: 1
-open_requirement:
-  requirements:
-    dueno:
-      type: string equals
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] principal'
 items:
   'bazar':
     material: EMERALD
@@ -366,12 +358,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] armadurasnuevas<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_clanes':
     material: GREEN_BANNER
     slot: 29
@@ -391,12 +377,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan menu<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_cazas':
     material: GOAT_HORN
     slot: 33
@@ -416,12 +396,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] cazas<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_pesca':
     material: FISHING_ROD
     slot: 34
@@ -441,12 +415,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] pesca<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_colecciones':
     material: BOOK
     slot: 37
@@ -466,12 +434,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] bestiario<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_arbol_minero':
     material: DIAMOND_PICKAXE
     slot: 38
@@ -491,12 +453,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] arbolminero<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_accesorios':
     material: AMETHYST_CLUSTER
     slot: 39
@@ -516,12 +472,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] raros<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_cocina':
     material: CAULDRON
     slot: 40
@@ -541,12 +491,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] buffs<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_mazmods':
     material: END_PORTAL_FRAME
     slot: 41
@@ -566,12 +510,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] mazmods<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_alquimia':
     material: BREWING_STAND
     slot: 42
@@ -591,12 +529,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] buffs<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_lore':
     material: WRITABLE_BOOK
     slot: 43
@@ -616,12 +548,6 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] lore atlas<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'
   'e_armaduras':
     material: NETHERITE_CHESTPLATE
     slot: 45
@@ -641,9 +567,3 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] armadurasnuevas<delay=3>'
-    view_requirement:
-      requirements:
-        dueno:
-          type: string equals
-          input: '%player_name%'
-          output: 'ByTrainx'

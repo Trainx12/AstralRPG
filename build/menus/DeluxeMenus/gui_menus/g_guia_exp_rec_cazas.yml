@@ -1,13 +1,5 @@
 menu_title: '&f&#ffe9a8Recetas - Gremio de Cazadores'
 size: 54
-open_requirement:
-  requirements:
-    dueno:
-      type: string equals
-      input: '%player_name%'
-      output: 'ByTrainx'
-  deny_commands:
-  - '[openguimenu] guia_astral'
 items:
   'rec_0':
     material: LEATHER_HELMET
