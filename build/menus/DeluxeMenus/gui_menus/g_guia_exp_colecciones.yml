@@ -1,11 +1,11 @@
-menu_title: '&f&#ffe9a8Colecciones y Bestiario'
+menu_title: '&f&#ffe9a8Colecciones y Bestiario 1/2'
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Todo lo que picas, talas, pescas,'
@@ -14,31 +14,11 @@ items:
     - '&7El Bestiario registra mobs hostiles'
     - '&7(unificando variantes de mazmorra) hasta'
     - '&7+15% dano/defensa.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Suben solas jugando; cada nivel'
     - '&7desbloquea premios, titulos y recetas'
     - '&7nuevas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre Colecciones o Bestiario desde Menu'
     - '&7Astral: navega categorias y paginas,'
     - '&7y haz clic en una coleccion completa'
@@ -47,39 +27,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
-    material: BOOK
-    slot: 4
-    amount: 1
-    display_name: '&a&lColecciones Retroactivas'
-    item_model: 'astral:menu/icon_colecciones'
-    lore:
-    - '&7Suben solas picando, talando y pescando.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
+  'c1':
     material: PAPER
-    slot: 5
-    amount: 1
-    display_name: '&c&lBestiario Hostil'
-    item_model: 'astral:ui_r/bestiario'
-    lore:
-    - '&7Hasta +15% dano y defensa por mob.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Colecciones y Bestiario'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -91,6 +47,503 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] colecciones<delay=3>'
+  'c2':
+    material: KNOWLEDGE_BOOK
+    slot: 3
+    amount: 1
+    display_name: '&b&lComo suben'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Suben solas jugando: picar, talar,'
+    - '&7cosechar, pescar y cazar.'
+    - '&7Cuenta lo que ya hiciste antes'
+    - '&7(retroactivo).'
+    - '&7Cada nivel da plata; al máximo ganás el'
+    - '&7título «Coleccionista de ...».'
+    - '&7El Bestiario (mobs hostiles) da hasta'
+    - '&7+15% daño y defensa contra ese mob.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: COAL_ORE
+    slot: 4
+    amount: 1
+    display_name: '&aCarbón'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: COPPER_ORE
+    slot: 5
+    amount: 1
+    display_name: '&aCobre'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: IRON_ORE
+    slot: 6
+    amount: 1
+    display_name: '&aHierro'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 3: Talismán de Hierro'
+    - '&fNv 6: Anillo de Hierro'
+    - '&fNv 10: Reliquia de Hierro'
+    - '&fNv 3/5/7/10: piezas del set Gólem de'
+    - '&fHierro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: GOLD_ORE
+    slot: 7
+    amount: 1
+    display_name: '&aOro'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: REDSTONE_ORE
+    slot: 10
+    amount: 1
+    display_name: '&aRedstone'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: LAPIS_ORE
+    slot: 11
+    amount: 1
+    display_name: '&aLapislázuli'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: DIAMOND_ORE
+    slot: 12
+    amount: 1
+    display_name: '&aDiamante'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: EMERALD_ORE
+    slot: 13
+    amount: 1
+    display_name: '&aEsmeralda'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: NETHER_QUARTZ_ORE
+    slot: 14
+    amount: 1
+    display_name: '&aCuarzo'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: ANCIENT_DEBRIS
+    slot: 15
+    amount: 1
+    display_name: '&aEscombros ancestrales'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 1 · 2 · 5 · 20 · 50'
+    - '&7… 100 · 200 · 500 · 1.000 · 2.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: AMETHYST_CLUSTER
+    slot: 16
+    amount: 1
+    display_name: '&aAmatista'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 3: Talismán de Amatista'
+    - '&fNv 6: Anillo de Amatista'
+    - '&fNv 10: Reliquia de Amatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: OBSIDIAN
+    slot: 19
+    amount: 1
+    display_name: '&aObsidiana'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&aMinas Astrales'
+    lore:
+    - '&6Categoría: &fMinería'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: OAK_LOG
+    slot: 21
+    amount: 1
+    display_name: '&aRoble'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 3: Talismán de Roble'
+    - '&fNv 6: Anillo de Roble'
+    - '&fNv 10: Reliquia de Roble'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: SPRUCE_LOG
+    slot: 22
+    amount: 1
+    display_name: '&aAbeto'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: BIRCH_LOG
+    slot: 23
+    amount: 1
+    display_name: '&aAbedul'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: JUNGLE_LOG
+    slot: 24
+    amount: 1
+    display_name: '&aJungla'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: ACACIA_LOG
+    slot: 25
+    amount: 1
+    display_name: '&aAcacia'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: DARK_OAK_LOG
+    slot: 28
+    amount: 1
+    display_name: '&aRoble oscuro'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: MANGROVE_LOG
+    slot: 29
+    amount: 1
+    display_name: '&aMangle'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: CHERRY_LOG
+    slot: 30
+    amount: 1
+    display_name: '&aCerezo'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c24':
+    material: PALE_OAK_LOG
+    slot: 31
+    amount: 1
+    display_name: '&aRoble pálido'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: CRIMSON_STEM
+    slot: 32
+    amount: 1
+    display_name: '&aCarmesí'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: WARPED_STEM
+    slot: 33
+    amount: 1
+    display_name: '&aDistorsionada'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c27':
+    material: BAMBOO_BLOCK
+    slot: 34
+    amount: 1
+    display_name: '&aBambú'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c28':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&aBosque Astral'
+    lore:
+    - '&6Categoría: &fBosque'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c29':
+    material: COD
+    slot: 38
+    amount: 1
+    display_name: '&aBacalao'
+    lore:
+    - '&6Categoría: &fPesca'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 3: Talismán de Coral'
+    - '&fNv 6: Anillo de Coral'
+    - '&fNv 10: Reliquia de Coral'
+    - '&fNv 1: receta Sopa de pescado'
+    - '&fNv 3: receta Bacalao con miel'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c30':
+    material: SALMON
+    slot: 39
+    amount: 1
+    display_name: '&aSalmón'
+    lore:
+    - '&6Categoría: &fPesca'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 2: receta Salmón dorado'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c31':
+    material: TROPICAL_FISH
+    slot: 40
+    amount: 1
+    display_name: '&aPez tropical'
+    lore:
+    - '&6Categoría: &fPesca'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 1: receta Brocheta tropical'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c32':
+    material: PUFFERFISH
+    slot: 41
+    amount: 1
+    display_name: '&aPez globo'
+    lore:
+    - '&6Categoría: &fPesca'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 2: receta Caldo abisal'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c33':
+    material: PAPER
+    slot: 42
+    amount: 1
+    display_name: '&aCapturas con caña'
+    lore:
+    - '&6Categoría: &fPesca'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c34':
+    material: ROTTEN_FLESH
+    slot: 43
+    amount: 1
+    display_name: '&aCarne podrida'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45
@@ -129,7 +582,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_cazas'
+    - '[openguimenu] g_guia_exp_colecciones_2'
   'indice':
     material: PAPER
     slot: 49

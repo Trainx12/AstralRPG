@@ -4,7 +4,7 @@ Preparado local. Privado, sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `59629124915ee68dcfbe42e2ad3d2271e1c225fa2e80236448433eb2f8779105` |
+| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `5a5676b3d488eb5abed9e723c25b5f4371df7646076bc6fe68aa5ed89650c22e` |
 | build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `145404a5dbf97379180d2f4bc66df1bb742737cdf3784a53aff03e8687e2dcc6` |
 | build/accesorios/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `3d6fffcdb4fc706488e7897d5a6a514a654213b82d59548baa7ae010ac278022` |
 | build/accesorios/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `3df6d94b4b7f3a2eac88c3a7da434722f3f7a10f0ddb749a968e08c145cbaa72` |

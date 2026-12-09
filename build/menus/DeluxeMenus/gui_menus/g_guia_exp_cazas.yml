@@ -2,41 +2,21 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Contratos de caza nivel I a V contra 4'
     - '&7jefes: Rey de la Colmena, Lobo Eclipse,'
     - '&7Senor de las Brasas y Coloso del Vacio.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Elige un contrato en el Gremio, completa'
     - '&7las bajas y derrota al jefe para ganar'
     - '&7plata, materiales de caza (32 por pieza'
     - '&7de armadura), armas raras y trofeos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Todo desde ventanas: elige nivel con - /'
     - '&7+, acepta el contrato, y en Contrato de'
     - '&7Caza'
@@ -46,56 +26,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
-    amount: 1
-    display_name: '&6&lContrato de Caza'
-    item_model: 'astral:items_expansion/contrato_caza'
-    lore:
-    - '&7Niveles I a V contra 4 jefes nuevos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: LEATHER_HELMET
-    slot: 5
-    amount: 1
-    display_name: '&a&lArmaduras de Caza'
-    item_model: 'astral:colmena_helmet'
-    lore:
-    - '&7Forjables con 32 materiales de caza.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: CRAFTING_TABLE
-    slot: 6
-    amount: 1
-    display_name: '&e&lCrafteos y Recetas'
-    item_model: 'astral:ui_r/recetas'
-    lore:
-    - '&7Ingredientes reales y como se fabrica.'
-    - ''
-    - '&e» Clic para ver recetas'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_rec_cazas'
-  'c6':
-    material: PAPER
-    slot: 7
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Gremio de Cazadores'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -107,6 +46,611 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] cazas<delay=3>'
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&6&lRey de la Colmena'
+    item_model: 'astral:items_expansion/corona_reina_arana'
+    lore:
+    - '&7Contrato de caza en el Survival: matá'
+    - '&7spider, cave spider'
+    - '&7y después invocá y vencé al jefe.'
+    - '&6Niveles:'
+    - '&f1: 2.500$ · 15 bajas · Cazador 1 · Tier'
+    - '&f1'
+    - '&f2: 10.000$ · 30 bajas · Cazador 3 · Tier'
+    - '&f3'
+    - '&f3: 40.000$ · 50 bajas · Cazador 5 · Tier'
+    - '&f5'
+    - '&f4: 150.000$ · 75 bajas · Cazador 7 ·'
+    - '&fTier 7'
+    - '&f5: 600.000$ · 100 bajas · Cazador 9 ·'
+    - '&fTier 8'
+    - '&e2p: +5% daño contra arañas.'
+    - '&e4p Plaga: 3 pulsos de 15% espada del'
+    - '&etier (8 s).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&fQuitina de araña'
+    item_model: 'astral:items_expansion/quitina_arana'
+    lore:
+    - '&7Cae del Rey de la Colmena al ganar el'
+    - '&7contrato.'
+    - '&7Se usa para forjar su set (32 por'
+    - '&7pieza).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: LEATHER_HELMET
+    slot: 5
+    amount: 1
+    display_name: '&dCasco de Colmena'
+    item_model: 'astral:colmena_helmet'
+    lore:
+    - '&7Set Colmena: 2p: +5% daño contra arañas.'
+    - '&74p Plaga: 3 pulsos de 15% espada del'
+    - '&7tier (8 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_colmena_helmet'
+  'c5':
+    material: LEATHER_CHESTPLATE
+    slot: 6
+    amount: 1
+    display_name: '&dPechera de Colmena'
+    item_model: 'astral:colmena_chestplate'
+    lore:
+    - '&7Set Colmena: 2p: +5% daño contra arañas.'
+    - '&74p Plaga: 3 pulsos de 15% espada del'
+    - '&7tier (8 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_colmena_chestplate'
+  'c6':
+    material: LEATHER_LEGGINGS
+    slot: 7
+    amount: 1
+    display_name: '&dPantalones de Colmena'
+    item_model: 'astral:colmena_leggings'
+    lore:
+    - '&7Set Colmena: 2p: +5% daño contra arañas.'
+    - '&74p Plaga: 3 pulsos de 15% espada del'
+    - '&7tier (8 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_colmena_leggings'
+  'c7':
+    material: LEATHER_BOOTS
+    slot: 10
+    amount: 1
+    display_name: '&dBotas de Colmena'
+    item_model: 'astral:colmena_boots'
+    lore:
+    - '&7Set Colmena: 2p: +5% daño contra arañas.'
+    - '&74p Plaga: 3 pulsos de 15% espada del'
+    - '&7tier (8 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_colmena_boots'
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&5Colmillo de la Colmena'
+    item_model: 'astral:e7/aguijon_colmena'
+    lore:
+    - '&7Arma rara del contrato.'
+    - '&7Sale en el botín al ganar: 5% + 1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&dCorona de la Colmena'
+    item_model: 'astral:items_expansion/corona_reina_arana'
+    lore:
+    - '&7Material legendario del jefe: 0,1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&6&lLobo Eclipse'
+    item_model: 'astral:items_expansion/ojo_eclipse'
+    lore:
+    - '&7Contrato de caza en el Survival: matá'
+    - '&7wolf, zombie'
+    - '&7y después invocá y vencé al jefe.'
+    - '&6Niveles:'
+    - '&f1: 2.500$ · 15 bajas · Cazador 1 · Tier'
+    - '&f1'
+    - '&f2: 10.000$ · 30 bajas · Cazador 3 · Tier'
+    - '&f3'
+    - '&f3: 40.000$ · 50 bajas · Cazador 5 · Tier'
+    - '&f5'
+    - '&f4: 150.000$ · 75 bajas · Cazador 7 ·'
+    - '&fTier 7'
+    - '&f5: 600.000$ · 100 bajas · Cazador 9 ·'
+    - '&fTier 8'
+    - '&e2p: +5% daño a enemigos con menos de 50%'
+    - '&ede vida.'
+    - '&e4p Sed de sangre: los golpes curan 2% de'
+    - '&evida (1 s).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&fColmillo lunar'
+    item_model: 'astral:items_expansion/colmillo_lunar'
+    lore:
+    - '&7Cae del Lobo Eclipse al ganar el'
+    - '&7contrato.'
+    - '&7Se usa para forjar su set (32 por'
+    - '&7pieza).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: LEATHER_HELMET
+    slot: 15
+    amount: 1
+    display_name: '&dCasco de Eclipse'
+    item_model: 'astral:eclipse_helmet'
+    lore:
+    - '&7Set Eclipse: 2p: +5% daño a enemigos con'
+    - '&7menos de 50% de vida.'
+    - '&74p Sed de sangre: los golpes curan 2% de'
+    - '&7vida (1 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_eclipse_helmet'
+  'c13':
+    material: LEATHER_CHESTPLATE
+    slot: 16
+    amount: 1
+    display_name: '&dPechera de Eclipse'
+    item_model: 'astral:eclipse_chestplate'
+    lore:
+    - '&7Set Eclipse: 2p: +5% daño a enemigos con'
+    - '&7menos de 50% de vida.'
+    - '&74p Sed de sangre: los golpes curan 2% de'
+    - '&7vida (1 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_eclipse_chestplate'
+  'c14':
+    material: LEATHER_LEGGINGS
+    slot: 19
+    amount: 1
+    display_name: '&dPantalones de Eclipse'
+    item_model: 'astral:eclipse_leggings'
+    lore:
+    - '&7Set Eclipse: 2p: +5% daño a enemigos con'
+    - '&7menos de 50% de vida.'
+    - '&74p Sed de sangre: los golpes curan 2% de'
+    - '&7vida (1 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_eclipse_leggings'
+  'c15':
+    material: LEATHER_BOOTS
+    slot: 20
+    amount: 1
+    display_name: '&dBotas de Eclipse'
+    item_model: 'astral:eclipse_boots'
+    lore:
+    - '&7Set Eclipse: 2p: +5% daño a enemigos con'
+    - '&7menos de 50% de vida.'
+    - '&74p Sed de sangre: los golpes curan 2% de'
+    - '&7vida (1 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_eclipse_boots'
+  'c16':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&5Garra del Eclipse'
+    item_model: 'astral:e7/colmillo_eclipse'
+    lore:
+    - '&7Arma rara del contrato.'
+    - '&7Sale en el botín al ganar: 5% + 1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&dOjo del Eclipse'
+    item_model: 'astral:items_expansion/ojo_eclipse'
+    lore:
+    - '&7Material legendario del jefe: 0,1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&6&lSeñor de las Brasas'
+    item_model: 'astral:items_expansion/cuerno_brasa'
+    lore:
+    - '&7Contrato de caza en el Nether: matá'
+    - '&7blaze, magma cube, wither skeleton'
+    - '&7y después invocá y vencé al jefe.'
+    - '&6Niveles:'
+    - '&f1: 2.500$ · 15 bajas · Cazador 1 · Tier'
+    - '&f1'
+    - '&f2: 10.000$ · 30 bajas · Cazador 3 · Tier'
+    - '&f3'
+    - '&f3: 40.000$ · 50 bajas · Cazador 5 · Tier'
+    - '&f5'
+    - '&f4: 150.000$ · 75 bajas · Cazador 7 ·'
+    - '&fTier 7'
+    - '&f5: 600.000$ · 100 bajas · Cazador 9 ·'
+    - '&fTier 8'
+    - '&e2p: +5% daño en el Nether.'
+    - '&e4p Fénix: evita daño letal y vuelve con'
+    - '&e30% vida (5 min).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&fNúcleo de brasa'
+    item_model: 'astral:items_expansion/nucleo_brasa'
+    lore:
+    - '&7Cae del Señor de las Brasas al ganar el'
+    - '&7contrato.'
+    - '&7Se usa para forjar su set (32 por'
+    - '&7pieza).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: LEATHER_HELMET
+    slot: 25
+    amount: 1
+    display_name: '&dCasco de Brasas'
+    item_model: 'astral:brasas_helmet'
+    lore:
+    - '&7Set Brasas: 2p: +5% daño en el Nether.'
+    - '&74p Fénix: evita daño letal y vuelve con'
+    - '&730% vida (5 min).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_brasas_helmet'
+  'c21':
+    material: LEATHER_CHESTPLATE
+    slot: 28
+    amount: 1
+    display_name: '&dPechera de Brasas'
+    item_model: 'astral:brasas_chestplate'
+    lore:
+    - '&7Set Brasas: 2p: +5% daño en el Nether.'
+    - '&74p Fénix: evita daño letal y vuelve con'
+    - '&730% vida (5 min).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_brasas_chestplate'
+  'c22':
+    material: LEATHER_LEGGINGS
+    slot: 29
+    amount: 1
+    display_name: '&dPantalones de Brasas'
+    item_model: 'astral:brasas_leggings'
+    lore:
+    - '&7Set Brasas: 2p: +5% daño en el Nether.'
+    - '&74p Fénix: evita daño letal y vuelve con'
+    - '&730% vida (5 min).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_brasas_leggings'
+  'c23':
+    material: LEATHER_BOOTS
+    slot: 30
+    amount: 1
+    display_name: '&dBotas de Brasas'
+    item_model: 'astral:brasas_boots'
+    lore:
+    - '&7Set Brasas: 2p: +5% daño en el Nether.'
+    - '&74p Fénix: evita daño letal y vuelve con'
+    - '&730% vida (5 min).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_brasas_boots'
+  'c24':
+    material: PAPER
+    slot: 31
+    amount: 1
+    display_name: '&5Brasa Eterna'
+    item_model: 'astral:e7/martillo_brasas'
+    lore:
+    - '&7Arma rara del contrato.'
+    - '&7Sale en el botín al ganar: 5% + 1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&dCuerno de Brasa'
+    item_model: 'astral:items_expansion/cuerno_brasa'
+    lore:
+    - '&7Material legendario del jefe: 0,1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&6&lColoso Vacío'
+    item_model: 'astral:items_expansion/corazon_vacio'
+    lore:
+    - '&7Contrato de caza en el End: matá'
+    - '&7enderman, endermite, shulker'
+    - '&7y después invocá y vencé al jefe.'
+    - '&6Niveles:'
+    - '&f1: 2.500$ · 15 bajas · Cazador 1 · Tier'
+    - '&f1'
+    - '&f2: 10.000$ · 30 bajas · Cazador 3 · Tier'
+    - '&f3'
+    - '&f3: 40.000$ · 50 bajas · Cazador 5 · Tier'
+    - '&f5'
+    - '&f4: 150.000$ · 75 bajas · Cazador 7 ·'
+    - '&fTier 7'
+    - '&f5: 600.000$ · 100 bajas · Cazador 9 ·'
+    - '&fTier 8'
+    - '&e2p: +5% daño en el End.'
+    - '&e4p Agujero negro: atrae hasta 6'
+    - '&eenemigos, 25% espada (20 s).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c27':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&fEsencia del vacío'
+    item_model: 'astral:items_expansion/esencia_vacio'
+    lore:
+    - '&7Cae del Coloso Vacío al ganar el'
+    - '&7contrato.'
+    - '&7Se usa para forjar su set (32 por'
+    - '&7pieza).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c28':
+    material: LEATHER_HELMET
+    slot: 37
+    amount: 1
+    display_name: '&dCasco de Vacio'
+    item_model: 'astral:vacio_helmet'
+    lore:
+    - '&7Set Vacio: 2p: +5% daño en el End.'
+    - '&74p Agujero negro: atrae hasta 6'
+    - '&7enemigos, 25% espada (20 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_vacio_helmet'
+  'c29':
+    material: LEATHER_CHESTPLATE
+    slot: 38
+    amount: 1
+    display_name: '&dPechera de Vacio'
+    item_model: 'astral:vacio_chestplate'
+    lore:
+    - '&7Set Vacio: 2p: +5% daño en el End.'
+    - '&74p Agujero negro: atrae hasta 6'
+    - '&7enemigos, 25% espada (20 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_vacio_chestplate'
+  'c30':
+    material: LEATHER_LEGGINGS
+    slot: 39
+    amount: 1
+    display_name: '&dPantalones de Vacio'
+    item_model: 'astral:vacio_leggings'
+    lore:
+    - '&7Set Vacio: 2p: +5% daño en el End.'
+    - '&74p Agujero negro: atrae hasta 6'
+    - '&7enemigos, 25% espada (20 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_vacio_leggings'
+  'c31':
+    material: LEATHER_BOOTS
+    slot: 40
+    amount: 1
+    display_name: '&dBotas de Vacio'
+    item_model: 'astral:vacio_boots'
+    lore:
+    - '&7Set Vacio: 2p: +5% daño en el End.'
+    - '&74p Agujero negro: atrae hasta 6'
+    - '&7enemigos, 25% espada (20 s).'
+    - '&7Se adapta a tu tier.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cazas_vacio_boots'
+  'c32':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&5Fragmento del Vacío'
+    item_model: 'astral:e7/daga_vacio'
+    lore:
+    - '&7Arma rara del contrato.'
+    - '&7Sale en el botín al ganar: 5% + 1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c33':
+    material: PAPER
+    slot: 42
+    amount: 1
+    display_name: '&dCorazón del Vacío'
+    item_model: 'astral:items_expansion/corazon_vacio'
+    lore:
+    - '&7Material legendario del jefe: 0,1% por'
+    - '&7nivel del contrato.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45

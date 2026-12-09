@@ -1471,6 +1471,16 @@ function am_sell_value(p: player, sell: boolean) :: number:
         set {_total} to {_total} * am_mult({_p})
         if am_renacer_enabled({_p}) is true:
             set {_total} to {_total} * (1 + 0.25 * am_renac({_p}))
+        # Esporas de oro (Honguito, balance nuevo 2b): +X% al vender minerales de minas (manual y Nucleo de Venta).
+        set {_pmv} to 0
+        set {_pmb} to 1
+        loop 6 times:
+            set {_pmt} to "astral.pmv%loop-number - 1%"
+            if {_p} has the scoreboard tag {_pmt}:
+                add {_pmb} to {_pmv}
+            set {_pmb} to {_pmb} * 2
+        if {_pmv} > 0:
+            set {_total} to {_total} * (1 + {_pmv} / 100)
     # E3: conserva recorte y renacer; Bosque no recibe este bonus.
     if name of world of {_p} is "astral_minas":
         set {_total} to {_total} * (1 + (astral mining "silver" of {_p}) / 100)

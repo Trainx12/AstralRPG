@@ -1,0 +1,157 @@
+menu_title: '&f&#ffe9a8Brujula Astral'
+size: 54
+items:
+  'resultado':
+    material: CARROT_ON_A_STICK
+    slot: 20
+    amount: 1
+    display_name: '&d&lBrújula Astral'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Herramienta de exploración (no pega).'
+    - '&eClic derecho: marca el secreto o la'
+    - '&eruina más cercana.'
+    - '&eAgachado + clic derecho: 3 secretos'
+    - '&ecercanos.'
+    - '&7Apunta a las ruinas del Cronista sin'
+    - '&7resolver.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material1':
+    material: DIAMOND
+    slot: 15
+    amount: 1
+    display_name: '&f1x Diamante'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material3':
+    material: AMETHYST_SHARD
+    slot: 23
+    amount: 1
+    display_name: '&f1x Fragmento de amatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material4':
+    material: COMPASS
+    slot: 24
+    amount: 1
+    display_name: '&f1x Brújula'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material5':
+    material: AMETHYST_SHARD
+    slot: 25
+    amount: 1
+    display_name: '&f1x Fragmento de amatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material7':
+    material: GOLD_INGOT
+    slot: 33
+    amount: 1
+    display_name: '&f1x Lingote de oro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo0':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&71 Diamante arriba, Brújula al centro,'
+    - '&72 Fragmentos de amatista a los'
+    - '&7costados'
+    - '&7y 1 Lingote de oro abajo.'
+    - '&7Crafteala de a una (sin Shift).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo1':
+    material: KNOWLEDGE_BOOK
+    slot: 40
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&71 Diamante arriba, Brújula al centro,'
+    - '&72 Fragmentos de amatista a los'
+    - '&7costados'
+    - '&7y 1 Lingote de oro abajo.'
+    - '&7Crafteala de a una (sin Shift).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&71 Diamante arriba, Brújula al centro,'
+    - '&72 Fragmentos de amatista a los'
+    - '&7costados'
+    - '&7y 1 Lingote de oro abajo.'
+    - '&7Crafteala de a una (sin Shift).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_accesorios'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

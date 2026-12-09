@@ -1,11 +1,11 @@
-menu_title: '&f&#ffe9a8Sets de Armadura'
+menu_title: '&f&#ffe9a8Sets de Armadura 1/2'
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Usar 2 o 4 piezas del mismo set activa'
@@ -14,32 +14,12 @@ items:
     - '&7Los sets de clase piden mismo tier; los'
     - '&7especiales se adaptan automaticamente a'
     - '&7tu tier (90%).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Forja sets de clase en la Forja Astral'
     - '&7(que sube de tier conservando mejoras).'
     - '&7Consigue sets especiales jugando en'
     - '&7bosses, eventos, colecciones y ruinas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre Sets de Armadura desde Menu Astral'
     - '&7o el boton de abajo.'
     - '&7Consulta tus 4 piezas equipadas, los'
@@ -49,41 +29,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
-    material: DIAMOND_CHESTPLATE
-    slot: 4
-    amount: 1
-    display_name: '&b&lSets de Clase (T1-T10)'
-    item_model: 'astral:menu/icon_equipo'
-    lore:
-    - '&7Forja y sube de tier en la Forja Astral'
-    - '&7conservando mejoras y encantamientos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: LEATHER_HELMET
-    slot: 5
-    amount: 1
-    display_name: '&d&lSets Especiales (Adaptables)'
-    item_model: 'astral:dragon_estelar_helmet'
-    lore:
-    - '&7Se adaptan automaticamente a tu tier'
-    - '&7con bonus unicos de 2 y 4 piezas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
+  'c1':
     material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Sets de Armadura'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -95,6 +49,831 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] sets<delay=3>'
+  'c2':
+    material: CHAINMAIL_HELMET
+    slot: 3
+    amount: 1
+    display_name: '&fYelmo del Saqueador'
+    item_model: 'astral:berserker_1_helmet'
+    lore:
+    - '&6Set Berserker &8(Tiers 1 a 10)'
+    - '&e2p: +5% de daño cuerpo a cuerpo.'
+    - '&e4p: cada 8 golpes, onda de 20% de espada'
+    - '&edel tier, inmoviliza 1 s; +20% daño por'
+    - '&e3 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_receta_16'
+  'c3':
+    material: CHAINMAIL_CHESTPLATE
+    slot: 4
+    amount: 1
+    display_name: '&fCoraza del Saqueador'
+    item_model: 'astral:berserker_1_chestplate'
+    lore:
+    - '&6Set Berserker &8(Tiers 1 a 10)'
+    - '&e2p: +5% de daño cuerpo a cuerpo.'
+    - '&e4p: cada 8 golpes, onda de 20% de espada'
+    - '&edel tier, inmoviliza 1 s; +20% daño por'
+    - '&e3 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_receta_17'
+  'c4':
+    material: CHAINMAIL_LEGGINGS
+    slot: 5
+    amount: 1
+    display_name: '&fGrebas del Saqueador'
+    item_model: 'astral:berserker_1_leggings'
+    lore:
+    - '&6Set Berserker &8(Tiers 1 a 10)'
+    - '&e2p: +5% de daño cuerpo a cuerpo.'
+    - '&e4p: cada 8 golpes, onda de 20% de espada'
+    - '&edel tier, inmoviliza 1 s; +20% daño por'
+    - '&e3 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_receta_18'
+  'c5':
+    material: CHAINMAIL_BOOTS
+    slot: 6
+    amount: 1
+    display_name: '&fBotas del Saqueador'
+    item_model: 'astral:berserker_1_boots'
+    lore:
+    - '&6Set Berserker &8(Tiers 1 a 10)'
+    - '&e2p: +5% de daño cuerpo a cuerpo.'
+    - '&e4p: cada 8 golpes, onda de 20% de espada'
+    - '&edel tier, inmoviliza 1 s; +20% daño por'
+    - '&e3 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_atlas_receta_19'
+  'c6':
+    material: LEATHER_HELMET
+    slot: 7
+    amount: 1
+    display_name: '&fCapucha del Aprendiz'
+    item_model: 'astral:mago_1_helmet'
+    lore:
+    - '&6Set Mago &8(Tiers 1 a 10)'
+    - '&e2p: hechizos +5% de daño.'
+    - '&e4p: matar con hechizo devuelve 30% del'
+    - '&ecosto del bastón del tier (máximo una'
+    - '&evez por segundo).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_56'
+  'c7':
+    material: LEATHER_CHESTPLATE
+    slot: 10
+    amount: 1
+    display_name: '&fTunica del Aprendiz'
+    item_model: 'astral:mago_1_chestplate'
+    lore:
+    - '&6Set Mago &8(Tiers 1 a 10)'
+    - '&e2p: hechizos +5% de daño.'
+    - '&e4p: matar con hechizo devuelve 30% del'
+    - '&ecosto del bastón del tier (máximo una'
+    - '&evez por segundo).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_57'
+  'c8':
+    material: LEATHER_LEGGINGS
+    slot: 11
+    amount: 1
+    display_name: '&fFaldones del Aprendiz'
+    item_model: 'astral:mago_1_leggings'
+    lore:
+    - '&6Set Mago &8(Tiers 1 a 10)'
+    - '&e2p: hechizos +5% de daño.'
+    - '&e4p: matar con hechizo devuelve 30% del'
+    - '&ecosto del bastón del tier (máximo una'
+    - '&evez por segundo).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_58'
+  'c9':
+    material: LEATHER_BOOTS
+    slot: 12
+    amount: 1
+    display_name: '&fSandalias del Aprendiz'
+    item_model: 'astral:mago_1_boots'
+    lore:
+    - '&6Set Mago &8(Tiers 1 a 10)'
+    - '&e2p: hechizos +5% de daño.'
+    - '&e4p: matar con hechizo devuelve 30% del'
+    - '&ecosto del bastón del tier (máximo una'
+    - '&evez por segundo).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_59'
+  'c10':
+    material: LEATHER_HELMET
+    slot: 13
+    amount: 1
+    display_name: '&fCapucha del Rastreador'
+    item_model: 'astral:arquero_1_helmet'
+    lore:
+    - '&6Set Arquero &8(Tiers 1 a 10)'
+    - '&e2p: flechas +5% de daño.'
+    - '&e4p: cada quinta flecha perfora hasta 3'
+    - '&eenemigos y detona al primer impacto: 20%'
+    - '&ede espada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_96'
+  'c11':
+    material: LEATHER_CHESTPLATE
+    slot: 14
+    amount: 1
+    display_name: '&fChaqueta del Rastreador'
+    item_model: 'astral:arquero_1_chestplate'
+    lore:
+    - '&6Set Arquero &8(Tiers 1 a 10)'
+    - '&e2p: flechas +5% de daño.'
+    - '&e4p: cada quinta flecha perfora hasta 3'
+    - '&eenemigos y detona al primer impacto: 20%'
+    - '&ede espada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_97'
+  'c12':
+    material: LEATHER_LEGGINGS
+    slot: 15
+    amount: 1
+    display_name: '&fPantalones del Rastreador'
+    item_model: 'astral:arquero_1_leggings'
+    lore:
+    - '&6Set Arquero &8(Tiers 1 a 10)'
+    - '&e2p: flechas +5% de daño.'
+    - '&e4p: cada quinta flecha perfora hasta 3'
+    - '&eenemigos y detona al primer impacto: 20%'
+    - '&ede espada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_98'
+  'c13':
+    material: LEATHER_BOOTS
+    slot: 16
+    amount: 1
+    display_name: '&fBotas del Rastreador'
+    item_model: 'astral:arquero_1_boots'
+    lore:
+    - '&6Set Arquero &8(Tiers 1 a 10)'
+    - '&e2p: flechas +5% de daño.'
+    - '&e4p: cada quinta flecha perfora hasta 3'
+    - '&eenemigos y detona al primer impacto: 20%'
+    - '&ede espada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_99'
+  'c14':
+    material: IRON_HELMET
+    slot: 19
+    amount: 1
+    display_name: '&fCapucha del Picaro'
+    item_model: 'astral:segador_1_helmet'
+    lore:
+    - '&6Set Segador &8(Tiers 1 a 10)'
+    - '&e2p: al matar un enemigo recuperás 1% de'
+    - '&evida.'
+    - '&e4p: cada 5 golpes, cosecha de 25% de'
+    - '&eespada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_277'
+  'c15':
+    material: IRON_CHESTPLATE
+    slot: 20
+    amount: 1
+    display_name: '&fManto del Picaro'
+    item_model: 'astral:segador_1_chestplate'
+    lore:
+    - '&6Set Segador &8(Tiers 1 a 10)'
+    - '&e2p: al matar un enemigo recuperás 1% de'
+    - '&evida.'
+    - '&e4p: cada 5 golpes, cosecha de 25% de'
+    - '&eespada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_278'
+  'c16':
+    material: IRON_LEGGINGS
+    slot: 21
+    amount: 1
+    display_name: '&fFaldar del Picaro'
+    item_model: 'astral:segador_1_leggings'
+    lore:
+    - '&6Set Segador &8(Tiers 1 a 10)'
+    - '&e2p: al matar un enemigo recuperás 1% de'
+    - '&evida.'
+    - '&e4p: cada 5 golpes, cosecha de 25% de'
+    - '&eespada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_279'
+  'c17':
+    material: IRON_BOOTS
+    slot: 22
+    amount: 1
+    display_name: '&fBotas del Picaro'
+    item_model: 'astral:segador_1_boots'
+    lore:
+    - '&6Set Segador &8(Tiers 1 a 10)'
+    - '&e2p: al matar un enemigo recuperás 1% de'
+    - '&evida.'
+    - '&e4p: cada 5 golpes, cosecha de 25% de'
+    - '&eespada del tier, radio 3.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_280'
+  'c18':
+    material: IRON_HELMET
+    slot: 23
+    amount: 1
+    display_name: '&fCapucha del Prior Oscuro'
+    item_model: 'astral:invocador_1_helmet'
+    lore:
+    - '&6Set Invocador &8(Tiers 1 a 10)'
+    - '&e2p: tus invocaciones hacen +10% de daño.'
+    - '&e4p: al matar tu invocación, recuperás 2%'
+    - '&ede vida y 5% de maná máximo (recarga 1'
+    - '&es).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_297'
+  'c19':
+    material: IRON_CHESTPLATE
+    slot: 24
+    amount: 1
+    display_name: '&fTunica del Prior Oscuro'
+    item_model: 'astral:invocador_1_chestplate'
+    lore:
+    - '&6Set Invocador &8(Tiers 1 a 10)'
+    - '&e2p: tus invocaciones hacen +10% de daño.'
+    - '&e4p: al matar tu invocación, recuperás 2%'
+    - '&ede vida y 5% de maná máximo (recarga 1'
+    - '&es).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_298'
+  'c20':
+    material: IRON_LEGGINGS
+    slot: 25
+    amount: 1
+    display_name: '&fFaldones del Prior Oscuro'
+    item_model: 'astral:invocador_1_leggings'
+    lore:
+    - '&6Set Invocador &8(Tiers 1 a 10)'
+    - '&e2p: tus invocaciones hacen +10% de daño.'
+    - '&e4p: al matar tu invocación, recuperás 2%'
+    - '&ede vida y 5% de maná máximo (recarga 1'
+    - '&es).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_299'
+  'c21':
+    material: IRON_BOOTS
+    slot: 28
+    amount: 1
+    display_name: '&fSandalias del Prior Oscuro'
+    item_model: 'astral:invocador_1_boots'
+    lore:
+    - '&6Set Invocador &8(Tiers 1 a 10)'
+    - '&e2p: tus invocaciones hacen +10% de daño.'
+    - '&e4p: al matar tu invocación, recuperás 2%'
+    - '&ede vida y 5% de maná máximo (recarga 1'
+    - '&es).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_300'
+  'c22':
+    material: IRON_HELMET
+    slot: 29
+    amount: 1
+    display_name: '&fCapucha del Asesino'
+    item_model: 'astral:asesino_1_helmet'
+    lore:
+    - '&6Set Asesino &8(Tiers 1 a 10)'
+    - '&e2p: ataques por la espalda +10% de daño.'
+    - '&e4p: matar por la espalda te da una'
+    - '&ecarga: próximo ataque +25% y velocidad'
+    - '&epor 3 s (recarga 5 s).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_321'
+  'c23':
+    material: IRON_CHESTPLATE
+    slot: 30
+    amount: 1
+    display_name: '&fJubon del Asesino'
+    item_model: 'astral:asesino_1_chestplate'
+    lore:
+    - '&6Set Asesino &8(Tiers 1 a 10)'
+    - '&e2p: ataques por la espalda +10% de daño.'
+    - '&e4p: matar por la espalda te da una'
+    - '&ecarga: próximo ataque +25% y velocidad'
+    - '&epor 3 s (recarga 5 s).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_322'
+  'c24':
+    material: IRON_LEGGINGS
+    slot: 31
+    amount: 1
+    display_name: '&fCalzas del Asesino'
+    item_model: 'astral:asesino_1_leggings'
+    lore:
+    - '&6Set Asesino &8(Tiers 1 a 10)'
+    - '&e2p: ataques por la espalda +10% de daño.'
+    - '&e4p: matar por la espalda te da una'
+    - '&ecarga: próximo ataque +25% y velocidad'
+    - '&epor 3 s (recarga 5 s).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_323'
+  'c25':
+    material: IRON_BOOTS
+    slot: 32
+    amount: 1
+    display_name: '&fBotas del Asesino'
+    item_model: 'astral:asesino_1_boots'
+    lore:
+    - '&6Set Asesino &8(Tiers 1 a 10)'
+    - '&e2p: ataques por la espalda +10% de daño.'
+    - '&e4p: matar por la espalda te da una'
+    - '&ecarga: próximo ataque +25% y velocidad'
+    - '&epor 3 s (recarga 5 s).'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_324'
+  'c26':
+    material: DIAMOND_HELMET
+    slot: 33
+    amount: 1
+    display_name: '&#5555FFCasco de Agua'
+    item_model: 'astral:agua_helmet'
+    lore:
+    - '&6Set Mareas &8(Set especial)'
+    - '&e2p: bajo agua o lluvia, +10% de daño.'
+    - '&e4p: bajo agua o lluvia, +25% de daño'
+    - '&etotal y recuperás aire al atacar o'
+    - '&erecibir un golpe.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_264'
+  'c27':
+    material: DIAMOND_CHESTPLATE
+    slot: 34
+    amount: 1
+    display_name: '&#5555FFPechera de Agua'
+    item_model: 'astral:agua_chestplate'
+    lore:
+    - '&6Set Mareas &8(Set especial)'
+    - '&e2p: bajo agua o lluvia, +10% de daño.'
+    - '&e4p: bajo agua o lluvia, +25% de daño'
+    - '&etotal y recuperás aire al atacar o'
+    - '&erecibir un golpe.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_265'
+  'c28':
+    material: DIAMOND_LEGGINGS
+    slot: 37
+    amount: 1
+    display_name: '&#5555FFGrebas de Agua'
+    item_model: 'astral:agua_leggings'
+    lore:
+    - '&6Set Mareas &8(Set especial)'
+    - '&e2p: bajo agua o lluvia, +10% de daño.'
+    - '&e4p: bajo agua o lluvia, +25% de daño'
+    - '&etotal y recuperás aire al atacar o'
+    - '&erecibir un golpe.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_266'
+  'c29':
+    material: DIAMOND_BOOTS
+    slot: 38
+    amount: 1
+    display_name: '&#5555FFBotas de Agua'
+    item_model: 'astral:agua_boots'
+    lore:
+    - '&6Set Mareas &8(Set especial)'
+    - '&e2p: bajo agua o lluvia, +10% de daño.'
+    - '&e4p: bajo agua o lluvia, +25% de daño'
+    - '&etotal y recuperás aire al atacar o'
+    - '&erecibir un golpe.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_267'
+  'c30':
+    material: DIAMOND_HELMET
+    slot: 39
+    amount: 1
+    display_name: '&#5555FFCasco Carnivora'
+    item_model: 'astral:carnivora_helmet'
+    lore:
+    - '&6Set Carnívora &8(Set especial)'
+    - '&e2p: +10% de daño contra enemigos con'
+    - '&emenos de 35% de vida.'
+    - '&e4p: al matar un enemigo recuperás 2% de'
+    - '&evida.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_251'
+  'c31':
+    material: DIAMOND_CHESTPLATE
+    slot: 40
+    amount: 1
+    display_name: '&#5555FFPechera Carnivora'
+    item_model: 'astral:carnivora_chestplate'
+    lore:
+    - '&6Set Carnívora &8(Set especial)'
+    - '&e2p: +10% de daño contra enemigos con'
+    - '&emenos de 35% de vida.'
+    - '&e4p: al matar un enemigo recuperás 2% de'
+    - '&evida.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_252'
+  'c32':
+    material: DIAMOND_LEGGINGS
+    slot: 41
+    amount: 1
+    display_name: '&#5555FFGrebas Carnivora'
+    item_model: 'astral:carnivora_leggings'
+    lore:
+    - '&6Set Carnívora &8(Set especial)'
+    - '&e2p: +10% de daño contra enemigos con'
+    - '&emenos de 35% de vida.'
+    - '&e4p: al matar un enemigo recuperás 2% de'
+    - '&evida.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_253'
+  'c33':
+    material: DIAMOND_BOOTS
+    slot: 42
+    amount: 1
+    display_name: '&#5555FFBotas Carnivora'
+    item_model: 'astral:carnivora_boots'
+    lore:
+    - '&6Set Carnívora &8(Set especial)'
+    - '&e2p: +10% de daño contra enemigos con'
+    - '&emenos de 35% de vida.'
+    - '&e4p: al matar un enemigo recuperás 2% de'
+    - '&evida.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_254'
+  'c34':
+    material: IRON_HELMET
+    slot: 43
+    amount: 1
+    display_name: '&fCasco de Minero'
+    item_model: 'astral:minero_helmet'
+    lore:
+    - '&6Set Minero &8(Set especial)'
+    - '&e2p: al romper una mena, 10% de recuperar'
+    - '&e1% de vida (recarga 2 s).'
+    - '&e4p: romper una mena te da Prisa I por 5'
+    - '&es.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_269'
   'volver':
     material: PAPER
     slot: 45
@@ -133,7 +912,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_armaduras'
+    - '[openguimenu] g_guia_exp_sets_2'
   'indice':
     material: PAPER
     slot: 49

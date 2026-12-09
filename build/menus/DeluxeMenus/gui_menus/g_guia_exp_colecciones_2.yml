@@ -1,0 +1,566 @@
+menu_title: '&f&#ffe9a8Colecciones y Bestiario 2/2'
+size: 54
+items:
+  'c0':
+    material: BONE
+    slot: 1
+    amount: 1
+    display_name: '&aHuesos'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c1':
+    material: STRING
+    slot: 2
+    amount: 1
+    display_name: '&aHilo'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c2':
+    material: GUNPOWDER
+    slot: 3
+    amount: 1
+    display_name: '&aPólvora'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: ENDER_PEARL
+    slot: 4
+    amount: 1
+    display_name: '&aPerlas de Ender'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: BLAZE_ROD
+    slot: 5
+    amount: 1
+    display_name: '&aVaras de blaze'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: SLIME_BALL
+    slot: 6
+    amount: 1
+    display_name: '&aSlime'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 10 · 20 · 50 · 200 · 500'
+    - '&7… 1.000 · 2.000 · 5.000 · 10.000 ·'
+    - '&720.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: WHEAT
+    slot: 7
+    amount: 1
+    display_name: '&aTrigo'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 3: Talismán de Cosecha'
+    - '&fNv 6: Anillo de Cosecha'
+    - '&fNv 10: Reliquia de Cosecha'
+    - '&fNv 1: receta Tarta de bayas'
+    - '&fNv 2: receta Guiso de hongos'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: CARROT
+    slot: 10
+    amount: 1
+    display_name: '&aZanahoria'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 2: receta Ensalada de raíz'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: POTATO
+    slot: 11
+    amount: 1
+    display_name: '&aPapa'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 1: receta Papa con hierbas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PUMPKIN
+    slot: 12
+    amount: 1
+    display_name: '&aCalabaza'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 1: receta Sopa de calabaza'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: MELON_SLICE
+    slot: 13
+    amount: 1
+    display_name: '&aMelón'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: SUGAR_CANE
+    slot: 14
+    amount: 1
+    display_name: '&aCaña'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: NETHER_WART
+    slot: 15
+    amount: 1
+    display_name: '&aVerrugas'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    - '&7'
+    - '&aDesbloquea:'
+    - '&fNv 1: receta Fuerza Astral I'
+    - '&fNv 2: receta Fuerza Astral II'
+    - '&fNv 3: receta Fuerza Astral III'
+    - '&fNv 1: receta Piel de Piedra I'
+    - '&fNv 2: receta Piel de Piedra II'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: COCOA_BEANS
+    slot: 16
+    amount: 1
+    display_name: '&aCacao'
+    lore:
+    - '&6Categoría: &fCultivos'
+    - '&7Niveles: 50 · 100 · 250 · 1.000 · 2.500'
+    - '&7… 5.000 · 10.000 · 25.000 · 50.000 ·'
+    - '&7100.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&aNucleo vacio'
+    item_model: 'astral:nucleo_vacio'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&aEsencia nether'
+    item_model: 'astral:esencia_nether'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&aFragmento cristal'
+    item_model: 'astral:fragmento_cristal'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&aFragmento umbrio'
+    item_model: 'astral:fragmento_umbrio'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&aFragmento astral'
+    item_model: 'astral:fragmento_astral'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&aNucleo astral'
+    item_model: 'astral:nucleo_astral'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&aNucleo furia'
+    item_model: 'astral:nucleo_furia'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: PAPER
+    slot: 28
+    amount: 1
+    display_name: '&aNucleo furia pura'
+    item_model: 'astral:nucleo_furia_pura'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&aNucleo eolico'
+    item_model: 'astral:nucleo_eolico'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&aEsencia elite'
+    item_model: 'astral:esencia_elite'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c24':
+    material: PAPER
+    slot: 31
+    amount: 1
+    display_name: '&aFragmento ocaso'
+    item_model: 'astral:fragmento_ocaso'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&aNucleo supernova'
+    item_model: 'astral:nucleo_supernova'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&aEsencia vacio'
+    item_model: 'astral:esencia_vacio'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c27':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&aFragmento estelar'
+    item_model: 'astral:vacio/fragmento_estelar'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c28':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&aNucleo meteorito'
+    item_model: 'astral:vacio/nucleo_meteorito'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c29':
+    material: PAPER
+    slot: 38
+    amount: 1
+    display_name: '&aFragmento marea'
+    item_model: 'astral:fragmento_marea'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c30':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&aFragmento pantano'
+    item_model: 'astral:fragmento_pantano'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c31':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&aFragmento arena'
+    item_model: 'astral:fragmento_arena'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c32':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&aFragmento hielo'
+    item_model: 'astral:fragmento_hielo'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c33':
+    material: PAPER
+    slot: 42
+    amount: 1
+    display_name: '&aFragmento fuego'
+    item_model: 'astral:fragmento_fuego'
+    lore:
+    - '&6Categoría: &fCacería'
+    - '&7Niveles: 5 · 10 · 25 · 100 · 250'
+    - '&7… 500 · 1.000 · 2.500 · 5.000 · 10.000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_4'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_colecciones'
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cazas'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

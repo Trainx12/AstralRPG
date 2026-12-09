@@ -1625,3 +1625,173 @@
     file: g_guia_exp_clanes.yml
   g_guia_exp_lore:
     file: g_guia_exp_lore.yml
+  g_guia_exp_accesorios_2:
+    file: g_guia_exp_accesorios_2.yml
+  g_guia_exp_colecciones_2:
+    file: g_guia_exp_colecciones_2.yml
+  g_guia_exp_d_accesorios_amatista_2:
+    file: g_guia_exp_d_accesorios_amatista_2.yml
+  g_guia_exp_d_accesorios_amatista_3:
+    file: g_guia_exp_d_accesorios_amatista_3.yml
+  g_guia_exp_d_accesorios_brasas_2:
+    file: g_guia_exp_d_accesorios_brasas_2.yml
+  g_guia_exp_d_accesorios_brasas_3:
+    file: g_guia_exp_d_accesorios_brasas_3.yml
+  g_guia_exp_d_accesorios_brujula:
+    file: g_guia_exp_d_accesorios_brujula.yml
+  g_guia_exp_d_accesorios_colmena_2:
+    file: g_guia_exp_d_accesorios_colmena_2.yml
+  g_guia_exp_d_accesorios_colmena_3:
+    file: g_guia_exp_d_accesorios_colmena_3.yml
+  g_guia_exp_d_accesorios_coral_2:
+    file: g_guia_exp_d_accesorios_coral_2.yml
+  g_guia_exp_d_accesorios_coral_3:
+    file: g_guia_exp_d_accesorios_coral_3.yml
+  g_guia_exp_d_accesorios_cripta_2:
+    file: g_guia_exp_d_accesorios_cripta_2.yml
+  g_guia_exp_d_accesorios_cripta_3:
+    file: g_guia_exp_d_accesorios_cripta_3.yml
+  g_guia_exp_d_accesorios_cronista_2:
+    file: g_guia_exp_d_accesorios_cronista_2.yml
+  g_guia_exp_d_accesorios_cronista_3:
+    file: g_guia_exp_d_accesorios_cronista_3.yml
+  g_guia_exp_d_accesorios_dragon_2:
+    file: g_guia_exp_d_accesorios_dragon_2.yml
+  g_guia_exp_d_accesorios_dragon_3:
+    file: g_guia_exp_d_accesorios_dragon_3.yml
+  g_guia_exp_d_accesorios_eclipse_2:
+    file: g_guia_exp_d_accesorios_eclipse_2.yml
+  g_guia_exp_d_accesorios_eclipse_3:
+    file: g_guia_exp_d_accesorios_eclipse_3.yml
+  g_guia_exp_d_accesorios_estrella_2:
+    file: g_guia_exp_d_accesorios_estrella_2.yml
+  g_guia_exp_d_accesorios_estrella_3:
+    file: g_guia_exp_d_accesorios_estrella_3.yml
+  g_guia_exp_d_accesorios_hierro_2:
+    file: g_guia_exp_d_accesorios_hierro_2.yml
+  g_guia_exp_d_accesorios_hierro_3:
+    file: g_guia_exp_d_accesorios_hierro_3.yml
+  g_guia_exp_d_accesorios_perla_2:
+    file: g_guia_exp_d_accesorios_perla_2.yml
+  g_guia_exp_d_accesorios_perla_3:
+    file: g_guia_exp_d_accesorios_perla_3.yml
+  g_guia_exp_d_accesorios_roble_2:
+    file: g_guia_exp_d_accesorios_roble_2.yml
+  g_guia_exp_d_accesorios_roble_3:
+    file: g_guia_exp_d_accesorios_roble_3.yml
+  g_guia_exp_d_accesorios_trigo_2:
+    file: g_guia_exp_d_accesorios_trigo_2.yml
+  g_guia_exp_d_accesorios_trigo_3:
+    file: g_guia_exp_d_accesorios_trigo_3.yml
+  g_guia_exp_d_accesorios_vacio_2:
+    file: g_guia_exp_d_accesorios_vacio_2.yml
+  g_guia_exp_d_accesorios_vacio_3:
+    file: g_guia_exp_d_accesorios_vacio_3.yml
+  g_guia_exp_d_cazas_brasas_boots:
+    file: g_guia_exp_d_cazas_brasas_boots.yml
+  g_guia_exp_d_cazas_brasas_chestplate:
+    file: g_guia_exp_d_cazas_brasas_chestplate.yml
+  g_guia_exp_d_cazas_brasas_helmet:
+    file: g_guia_exp_d_cazas_brasas_helmet.yml
+  g_guia_exp_d_cazas_brasas_leggings:
+    file: g_guia_exp_d_cazas_brasas_leggings.yml
+  g_guia_exp_d_cazas_colmena_boots:
+    file: g_guia_exp_d_cazas_colmena_boots.yml
+  g_guia_exp_d_cazas_colmena_chestplate:
+    file: g_guia_exp_d_cazas_colmena_chestplate.yml
+  g_guia_exp_d_cazas_colmena_helmet:
+    file: g_guia_exp_d_cazas_colmena_helmet.yml
+  g_guia_exp_d_cazas_colmena_leggings:
+    file: g_guia_exp_d_cazas_colmena_leggings.yml
+  g_guia_exp_d_cazas_eclipse_boots:
+    file: g_guia_exp_d_cazas_eclipse_boots.yml
+  g_guia_exp_d_cazas_eclipse_chestplate:
+    file: g_guia_exp_d_cazas_eclipse_chestplate.yml
+  g_guia_exp_d_cazas_eclipse_helmet:
+    file: g_guia_exp_d_cazas_eclipse_helmet.yml
+  g_guia_exp_d_cazas_eclipse_leggings:
+    file: g_guia_exp_d_cazas_eclipse_leggings.yml
+  g_guia_exp_d_cazas_vacio_boots:
+    file: g_guia_exp_d_cazas_vacio_boots.yml
+  g_guia_exp_d_cazas_vacio_chestplate:
+    file: g_guia_exp_d_cazas_vacio_chestplate.yml
+  g_guia_exp_d_cazas_vacio_helmet:
+    file: g_guia_exp_d_cazas_vacio_helmet.yml
+  g_guia_exp_d_cazas_vacio_leggings:
+    file: g_guia_exp_d_cazas_vacio_leggings.yml
+  g_guia_exp_d_cocina_alquimia:
+    file: g_guia_exp_d_cocina_alquimia.yml
+  g_guia_exp_d_cocina_bacalao_miel:
+    file: g_guia_exp_d_cocina_bacalao_miel.yml
+  g_guia_exp_d_cocina_brocheta_tropical:
+    file: g_guia_exp_d_cocina_brocheta_tropical.yml
+  g_guia_exp_d_cocina_caldo_abisal:
+    file: g_guia_exp_d_cocina_caldo_abisal.yml
+  g_guia_exp_d_cocina_ensalada_raiz:
+    file: g_guia_exp_d_cocina_ensalada_raiz.yml
+  g_guia_exp_d_cocina_fuerza_1:
+    file: g_guia_exp_d_cocina_fuerza_1.yml
+  g_guia_exp_d_cocina_fuerza_2:
+    file: g_guia_exp_d_cocina_fuerza_2.yml
+  g_guia_exp_d_cocina_fuerza_3:
+    file: g_guia_exp_d_cocina_fuerza_3.yml
+  g_guia_exp_d_cocina_furia:
+    file: g_guia_exp_d_cocina_furia.yml
+  g_guia_exp_d_cocina_guiso_hongos:
+    file: g_guia_exp_d_cocina_guiso_hongos.yml
+  g_guia_exp_d_cocina_olla:
+    file: g_guia_exp_d_cocina_olla.yml
+  g_guia_exp_d_cocina_pan_campesino:
+    file: g_guia_exp_d_cocina_pan_campesino.yml
+  g_guia_exp_d_cocina_papa_hierbas:
+    file: g_guia_exp_d_cocina_papa_hierbas.yml
+  g_guia_exp_d_cocina_piel_1:
+    file: g_guia_exp_d_cocina_piel_1.yml
+  g_guia_exp_d_cocina_piel_2:
+    file: g_guia_exp_d_cocina_piel_2.yml
+  g_guia_exp_d_cocina_piel_3:
+    file: g_guia_exp_d_cocina_piel_3.yml
+  g_guia_exp_d_cocina_regeneracion:
+    file: g_guia_exp_d_cocina_regeneracion.yml
+  g_guia_exp_d_cocina_respiracion:
+    file: g_guia_exp_d_cocina_respiracion.yml
+  g_guia_exp_d_cocina_salmon_dorado:
+    file: g_guia_exp_d_cocina_salmon_dorado.yml
+  g_guia_exp_d_cocina_sopa_calabaza:
+    file: g_guia_exp_d_cocina_sopa_calabaza.yml
+  g_guia_exp_d_cocina_sopa_pescado:
+    file: g_guia_exp_d_cocina_sopa_pescado.yml
+  g_guia_exp_d_cocina_tarta_astral:
+    file: g_guia_exp_d_cocina_tarta_astral.yml
+  g_guia_exp_d_cocina_tarta_bayas:
+    file: g_guia_exp_d_cocina_tarta_bayas.yml
+  g_guia_exp_d_cocina_vision:
+    file: g_guia_exp_d_cocina_vision.yml
+  g_guia_exp_d_lore_brujula:
+    file: g_guia_exp_d_lore_brujula.yml
+  g_guia_exp_d_pesca_arpon_abisal:
+    file: g_guia_exp_d_pesca_arpon_abisal.yml
+  g_guia_exp_d_pesca_cana_batalla:
+    file: g_guia_exp_d_pesca_cana_batalla.yml
+  g_guia_exp_d_pesca_cana_lava:
+    file: g_guia_exp_d_pesca_cana_lava.yml
+  g_guia_exp_d_pesca_cana_t1_t2:
+    file: g_guia_exp_d_pesca_cana_t1_t2.yml
+  g_guia_exp_d_pesca_cana_t3_t4:
+    file: g_guia_exp_d_pesca_cana_t3_t4.yml
+  g_guia_exp_d_pesca_cana_t5_t6:
+    file: g_guia_exp_d_pesca_cana_t5_t6.yml
+  g_guia_exp_d_pesca_cana_t7_t8:
+    file: g_guia_exp_d_pesca_cana_t7_t8.yml
+  g_guia_exp_d_pesca_cana_t9_t10:
+    file: g_guia_exp_d_pesca_cana_t9_t10.yml
+  g_guia_exp_d_pesca_carnada_criaturas:
+    file: g_guia_exp_d_pesca_carnada_criaturas.yml
+  g_guia_exp_d_pesca_carnada_rapida:
+    file: g_guia_exp_d_pesca_carnada_rapida.yml
+  g_guia_exp_d_pesca_carnada_trofeos:
+    file: g_guia_exp_d_pesca_carnada_trofeos.yml
+  g_guia_exp_pesca_2:
+    file: g_guia_exp_pesca_2.yml
+  g_guia_exp_sets_2:
+    file: g_guia_exp_sets_2.yml

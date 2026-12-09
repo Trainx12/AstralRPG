@@ -1,11 +1,11 @@
-menu_title: '&f&#ffe9a8Accesorios y Raros'
+menu_title: '&f&#ffe9a8Accesorios y Raros 1/2'
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&742 accesorios (14 lineas x 3 etapas) que'
@@ -13,33 +13,13 @@ items:
     - '&7stats.'
     - '&7No ocupan tu inventario y no se pierden'
     - '&7al morir.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Caen de mobs, cofres, colecciones y'
     - '&7drops raros.'
     - '&7Combina 3 copias iguales en Mejorar'
     - '&7Accesorio para subir de etapa (I -> II'
     - '&7-> III).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre tu Bolsa desde Menu Astral ->'
     - '&7Accesorios: clic para guardar/sacar,'
     - '&7botones interactivos para Ampliar,'
@@ -49,56 +29,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
-    material: CARROT_ON_A_STICK
-    slot: 4
-    amount: 1
-    display_name: '&d&lBrujula Astral'
-    item_model: 'astral:e7/brujula_astral'
-    lore:
-    - '&7Encuentra paginas, ruinas y secretos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
+  'c1':
     material: PAPER
-    slot: 5
-    amount: 1
-    display_name: '&b&lTalisman del Cronista III'
-    item_model: 'astral:e7/cronista_3'
-    lore:
-    - '&742 accesorios en tu Bolsa permanente.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: CRAFTING_TABLE
-    slot: 6
-    amount: 1
-    display_name: '&e&lCrafteos y Recetas'
-    item_model: 'astral:ui_r/recetas'
-    lore:
-    - '&7Ingredientes reales y como se fabrica.'
-    - ''
-    - '&e» Clic para ver recetas'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_rec_accesorios'
-  'c6':
-    material: PAPER
-    slot: 7
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Accesorios y Raros'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -110,6 +49,673 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] accesorios<delay=3>'
+  'c2':
+    material: CARROT_ON_A_STICK
+    slot: 3
+    amount: 1
+    display_name: '&d&lBrújula Astral'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Herramienta de exploración (no pega).'
+    - '&eClic derecho: marca el secreto o la'
+    - '&eruina más cercana.'
+    - '&eAgachado + clic derecho: 3 secretos'
+    - '&ecercanos.'
+    - '&7Apunta a las ruinas del Cronista sin'
+    - '&7resolver.'
+    - ''
+    - '&e» Clic para ver la receta'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_brujula'
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&b&lComo mejorar un accesorio'
+    item_model: 'astral:ui_r/mejorar'
+    lore:
+    - '&7Juntá 3 copias iguales de la etapa I'
+    - '&7para hacer la II,'
+    - '&7y 3 de la II para hacer la III.'
+    - '&7Menú Astral → Accesorios → Mejorar.'
+    - '&7Solo cuenta el mejor de cada línea en tu'
+    - '&7Bolsa.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&dTalismán de Roble'
+    item_model: 'astral:e7/roble_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Vida'
+    - '&7'
+    - '&6Cómo se consigue: Colección Roble Nv 3 →'
+    - '&6reclamalo gratis en el Catálogo (1 vez).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&dAnillo de Roble'
+    item_model: 'astral:e7/roble_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Vida'
+    - '&7'
+    - '&6Cómo se consigue: Colección Roble Nv 6 →'
+    - '&6reclamalo gratis en el Catálogo (1 vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_roble_2'
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&dReliquia de Roble'
+    item_model: 'astral:e7/roble_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Vida'
+    - '&7'
+    - '&6Cómo se consigue: Colección Roble Nv 10'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_roble_3'
+  'c7':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&dTalismán de Hierro'
+    item_model: 'astral:e7/hierro_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Defensa'
+    - '&7'
+    - '&6Cómo se consigue: Colección Hierro Nv 3'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&dAnillo de Hierro'
+    item_model: 'astral:e7/hierro_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Defensa'
+    - '&7'
+    - '&6Cómo se consigue: Colección Hierro Nv 6'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_hierro_2'
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&dReliquia de Hierro'
+    item_model: 'astral:e7/hierro_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Defensa'
+    - '&7'
+    - '&6Cómo se consigue: Colección Hierro Nv 10'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_hierro_3'
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&dTalismán de Amatista'
+    item_model: 'astral:e7/amatista_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Maná'
+    - '&7'
+    - '&6Cómo se consigue: Colección Amatista Nv'
+    - '&63 → reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&dAnillo de Amatista'
+    item_model: 'astral:e7/amatista_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Maná'
+    - '&7'
+    - '&6Cómo se consigue: Colección Amatista Nv'
+    - '&66 → reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_amatista_2'
+  'c12':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&dReliquia de Amatista'
+    item_model: 'astral:e7/amatista_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Maná'
+    - '&7'
+    - '&6Cómo se consigue: Colección Amatista Nv'
+    - '&610 → reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_amatista_3'
+  'c13':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&dTalismán de Cosecha'
+    item_model: 'astral:e7/trigo_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Fortuna minera'
+    - '&7'
+    - '&6Cómo se consigue: Colección Trigo Nv 3 →'
+    - '&6reclamalo gratis en el Catálogo (1 vez).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&dAnillo de Cosecha'
+    item_model: 'astral:e7/trigo_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Fortuna minera'
+    - '&7'
+    - '&6Cómo se consigue: Colección Trigo Nv 6 →'
+    - '&6reclamalo gratis en el Catálogo (1 vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_trigo_2'
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&dReliquia de Cosecha'
+    item_model: 'astral:e7/trigo_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Fortuna minera'
+    - '&7'
+    - '&6Cómo se consigue: Colección Trigo Nv 10'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_trigo_3'
+  'c16':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&dTalismán de Coral'
+    item_model: 'astral:e7/coral_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Velocidad de pesca'
+    - '&7'
+    - '&6Cómo se consigue: Colección Bacalao Nv 3'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&dAnillo de Coral'
+    item_model: 'astral:e7/coral_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Velocidad de pesca'
+    - '&7'
+    - '&6Cómo se consigue: Colección Bacalao Nv 6'
+    - '&6→ reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_coral_2'
+  'c18':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&dReliquia de Coral'
+    item_model: 'astral:e7/coral_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Velocidad de pesca'
+    - '&7'
+    - '&6Cómo se consigue: Colección Bacalao Nv'
+    - '&610 → reclamalo gratis en el Catálogo (1'
+    - '&6vez).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_coral_3'
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&dTalismán de Estrella'
+    item_model: 'astral:e7/estrella_1'
+    lore:
+    - '&fComún &8· &7Poder Mágico 3'
+    - '&a+1% Suerte mágica'
+    - '&7'
+    - '&6Cómo se consigue: Colección Zombi'
+    - '&6(Bestiario) Nv 3 → reclamalo gratis en'
+    - '&6el Catálogo (1 vez).'
+    - '&dDrop raro: &fzombis 1/1000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&dAnillo de Estrella'
+    item_model: 'astral:e7/estrella_2'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Suerte mágica'
+    - '&7'
+    - '&6Cómo se consigue: Colección Zombi'
+    - '&6(Bestiario) Nv 6 → reclamalo gratis en'
+    - '&6el Catálogo (1 vez).'
+    - '&dDrop raro: &fzombis 1/1000'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_estrella_2'
+  'c21':
+    material: PAPER
+    slot: 28
+    amount: 1
+    display_name: '&dReliquia de Estrella'
+    item_model: 'astral:e7/estrella_3'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+3% Suerte mágica'
+    - '&7'
+    - '&6Cómo se consigue: Colección Zombi'
+    - '&6(Bestiario) Nv 10 → reclamalo gratis en'
+    - '&6el Catálogo (1 vez).'
+    - '&dDrop raro: &fzombis 1/1000'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_estrella_3'
+  'c22':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&dTalismán de Colmena'
+    item_model: 'astral:e7/colmena_1'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Daño a artrópodos'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Colmena (Gremio).'
+    - '&dDrop raro: &farañas 1/1000'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&dAnillo de Colmena'
+    item_model: 'astral:e7/colmena_2'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+4% Daño a artrópodos'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Colmena (Gremio).'
+    - '&dDrop raro: &farañas 1/1000'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_colmena_2'
+  'c24':
+    material: PAPER
+    slot: 31
+    amount: 1
+    display_name: '&dReliquia de Colmena'
+    item_model: 'astral:e7/colmena_3'
+    lore:
+    - '&6Legendario &8· &7Poder Mágico 16'
+    - '&a+6% Daño a artrópodos'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Colmena (Gremio).'
+    - '&dDrop raro: &farañas 1/1000'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_colmena_3'
+  'c25':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&dTalismán de Eclipse'
+    item_model: 'astral:e7/eclipse_1'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+0.5% Daño'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Eclipse (Gremio).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&dAnillo de Eclipse'
+    item_model: 'astral:e7/eclipse_2'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+1% Daño'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Eclipse (Gremio).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_eclipse_2'
+  'c27':
+    material: PAPER
+    slot: 34
+    amount: 1
+    display_name: '&dReliquia de Eclipse'
+    item_model: 'astral:e7/eclipse_3'
+    lore:
+    - '&6Legendario &8· &7Poder Mágico 16'
+    - '&a+1.5% Daño'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Eclipse (Gremio).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_eclipse_3'
+  'c28':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&dTalismán de Brasas'
+    item_model: 'astral:e7/brasas_1'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+2% Daño en el Nether'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Brasas (Gremio).'
+    - '&dDrop raro: &fblazes 1/1500'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c29':
+    material: PAPER
+    slot: 38
+    amount: 1
+    display_name: '&dAnillo de Brasas'
+    item_model: 'astral:e7/brasas_2'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+4% Daño en el Nether'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Brasas (Gremio).'
+    - '&dDrop raro: &fblazes 1/1500'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_brasas_2'
+  'c30':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&dReliquia de Brasas'
+    item_model: 'astral:e7/brasas_3'
+    lore:
+    - '&6Legendario &8· &7Poder Mágico 16'
+    - '&a+6% Daño en el Nether'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Brasas (Gremio).'
+    - '&dDrop raro: &fblazes 1/1500'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_brasas_3'
+  'c31':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&dTalismán de Vacío'
+    item_model: 'astral:e7/vacio_1'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+0.5% Velocidad'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Coloso Vacío (Gremio).'
+    - '&dDrop raro: &fendermans 1/2500'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c32':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&dAnillo de Vacío'
+    item_model: 'astral:e7/vacio_2'
+    lore:
+    - '&5Épico &8· &7Poder Mágico 12'
+    - '&a+1% Velocidad'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Coloso Vacío (Gremio).'
+    - '&dDrop raro: &fendermans 1/2500'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_vacio_2'
+  'c33':
+    material: PAPER
+    slot: 42
+    amount: 1
+    display_name: '&dReliquia de Vacío'
+    item_model: 'astral:e7/vacio_3'
+    lore:
+    - '&6Legendario &8· &7Poder Mágico 16'
+    - '&a+1.5% Velocidad'
+    - '&7'
+    - '&6Cómo se consigue: Botín de los contratos'
+    - '&6de caza Coloso Vacío (Gremio).'
+    - '&dDrop raro: &fendermans 1/2500'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_accesorios_vacio_3'
+  'c34':
+    material: PAPER
+    slot: 43
+    amount: 1
+    display_name: '&dTalismán de Perla'
+    item_model: 'astral:e7/perla_1'
+    lore:
+    - '&9Raro &8· &7Poder Mágico 8'
+    - '&a+1% Velocidad de pesca'
+    - '&7'
+    - '&6Cómo se consigue: Pesca: hitos de'
+    - '&6criaturas marinas y canje de trofeo de'
+    - '&6oro.'
+    - '&dDrop raro: guardianes 1/2000 · Guardián'
+    - '&danciano 1/500 (Anillo)'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45
@@ -148,7 +754,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_arbol'
+    - '[openguimenu] g_guia_exp_accesorios_2'
   'indice':
     material: PAPER
     slot: 49

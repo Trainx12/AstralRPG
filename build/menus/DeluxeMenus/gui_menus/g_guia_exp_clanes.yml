@@ -2,10 +2,10 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Funda o unete a un clan: banco'
@@ -13,31 +13,11 @@ items:
     - '&7semanales y nivel 1 a 20.'
     - '&7Subir nivel da mas cupo, cofre mas'
     - '&7grande y bonus de plata.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Crear un clan cuesta 25.000$ desde la'
     - '&7ventana Crear Clan; los miembros aportan'
     - '&7XP jugando.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Usa los botones de abajo sin comandos:'
     - '&7Crear clan, Mi clan (banco, cofre,'
     - '&7miembros,'
@@ -47,15 +27,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
+    slot: 2
     amount: 1
     display_name: '&a&lCrear Clan'
     item_model: 'astral:ui_r/crear_clan'
     lore:
-    - '&7Funda tu clan (25.000$).'
-    - ''
+    - '&7Fundá tu clan (25.000$).'
+    - '&7'
     - '&e» Clic para abrir'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -65,15 +45,15 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan crear<delay=3>'
-  'c4':
+  'c2':
     material: PAPER
-    slot: 5
+    slot: 3
     amount: 1
     display_name: '&6&lMi Clan'
     item_model: 'astral:items_expansion/menu/clan_estandarte'
     lore:
     - '&7Banco, cofre, misiones y miembros.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -83,15 +63,15 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan menu<delay=3>'
-  'c5':
+  'c3':
     material: PAPER
-    slot: 6
+    slot: 4
     amount: 1
     display_name: '&b&lVer Clanes'
     item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Lista y ranking semanal.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -101,6 +81,87 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan lista<delay=3>'
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&6&lCrear un clan'
+    item_model: 'astral:items_expansion/menu/clan_estandarte'
+    lore:
+    - '&7Cuesta 25.000$.'
+    - '&7Elegís nombre y etiqueta desde la'
+    - '&7ventana (sin comandos).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&6&lBanco del clan'
+    item_model: 'astral:items_expansion/menu/clan_banco'
+    lore:
+    - '&7Plata compartida: depositar, retirar'
+    - '&7(líder/oficiales) y registro.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&6&lCofre del clan'
+    item_model: 'astral:items_expansion/menu/clan_cofre'
+    lore:
+    - '&7Cofre compartido que crece con el nivel'
+    - '&7del clan.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&6&lMisiones semanales'
+    item_model: 'astral:items_expansion/menu/clan_misiones'
+    lore:
+    - '&7Cada misión da 2.000$ al banco y XP de'
+    - '&7clan.'
+    - '&7Se renuevan cada semana.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&6&lNivel del clan (1 a 20)'
+    item_model: 'astral:items_expansion/menu/clan_nivel'
+    lore:
+    - '&7Los miembros suman XP jugando.'
+    - '&7Más nivel: más cupo, cofre más grande y'
+    - '&7bonus de plata.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&6&lRanking semanal'
+    item_model: 'astral:items_expansion/menu/clan_ranking'
+    lore:
+    - '&7El mejor clan de la semana gana 10.000$'
+    - '&7para su banco.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45

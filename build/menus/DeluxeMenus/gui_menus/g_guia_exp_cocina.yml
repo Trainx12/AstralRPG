@@ -2,10 +2,10 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Comidas con bonus de 30 minutos y'
@@ -13,32 +13,12 @@ items:
     - '&7jefes.'
     - '&7Puedes ver todos tus bonus activos en la'
     - '&7ventana de Efectos Activos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Fabrica la Olla o la Mesa de Alquimia y'
     - '&7colocala en el suelo.'
     - '&7Cada receta pide ingredientes y un nivel'
     - '&7de coleccion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Clic derecho en la Olla o Mesa de'
     - '&7Alquimia para cocinar/preparar con un'
     - '&7clic.'
@@ -48,56 +28,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
-    amount: 1
-    display_name: '&6&lOlla de Cocina'
-    item_model: 'astral:e6/olla'
-    lore:
-    - '&7Comidas con bonus de 30 min.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: PAPER
-    slot: 5
-    amount: 1
-    display_name: '&d&lMesa de Alquimia'
-    item_model: 'astral:e6/alquimia'
-    lore:
-    - '&7Elixires y pociones de combate.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: CRAFTING_TABLE
-    slot: 6
-    amount: 1
-    display_name: '&e&lCrafteos y Recetas'
-    item_model: 'astral:ui_r/recetas'
-    lore:
-    - '&7Ingredientes reales y como se fabrica.'
-    - ''
-    - '&e» Clic para ver recetas'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_rec_cocina'
-  'c6':
-    material: PAPER
-    slot: 7
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Cocina y Alquimia'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -109,6 +48,489 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] cocina<delay=3>'
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&6&lOlla de Cocina'
+    item_model: 'astral:e6/olla'
+    lore:
+    - '&7Colocala en el suelo y hacé clic derecho'
+    - '&7para cocinar.'
+    - ''
+    - '&e» Clic para ver la receta'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_olla'
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&6&lMesa de Alquimia'
+    item_model: 'astral:e6/alquimia'
+    lore:
+    - '&7Colocala y hacé clic derecho para'
+    - '&7preparar pociones.'
+    - ''
+    - '&e» Clic para ver la receta'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_alquimia'
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&6Sopa de pescado'
+    item_model: 'astral:e6/sopa_pescado'
+    lore:
+    - '&a+10% Vida máxima'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Bacalao Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_sopa_pescado'
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&6Papa con hierbas'
+    item_model: 'astral:e6/papa_hierbas'
+    lore:
+    - '&a+10% Maná máximo'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Papa Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_papa_hierbas'
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&6Tarta de bayas'
+    item_model: 'astral:e6/tarta_bayas'
+    lore:
+    - '&a+0.2% Vida máxima cada 2 s'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Trigo Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_tarta_bayas'
+  'c7':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&6Guiso de hongos'
+    item_model: 'astral:e6/guiso_hongos'
+    lore:
+    - '&a+15% Regeneración de maná'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Trigo Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_guiso_hongos'
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&6Pan campesino'
+    item_model: 'astral:e6/pan_campesino'
+    lore:
+    - '&a+10% XP de habilidades'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Trigo Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_pan_campesino'
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&6Sopa de calabaza'
+    item_model: 'astral:e6/sopa_calabaza'
+    lore:
+    - '&a+15% Vida máxima'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Calabaza Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_sopa_calabaza'
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&6Salmón dorado'
+    item_model: 'astral:e6/salmon_dorado'
+    lore:
+    - '&a+15% Plata de mobs'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Salmón Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_salmon_dorado'
+  'c11':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&6Brocheta tropical'
+    item_model: 'astral:e6/brocheta_tropical'
+    lore:
+    - '&a+20% Velocidad de pesca'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Pez tropical Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_brocheta_tropical'
+  'c12':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&6Ensalada de raíz'
+    item_model: 'astral:e6/ensalada_raiz'
+    lore:
+    - '&a+10% Fortuna minera'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Zanahoria Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_ensalada_raiz'
+  'c13':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&6Bacalao con miel'
+    item_model: 'astral:e6/bacalao_miel'
+    lore:
+    - '&a+15% Suerte Mágica'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Bacalao Nv 3.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_bacalao_miel'
+  'c14':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&6Caldo abisal'
+    item_model: 'astral:e6/caldo_abisal'
+    lore:
+    - '&a+15% Maná máximo'
+    - '&aRespirar bajo agua'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Pez globo Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_caldo_abisal'
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&6Tarta astral'
+    item_model: 'astral:e6/tarta_astral'
+    lore:
+    - '&a+8% Vida máxima'
+    - '&a+8% Maná máximo'
+    - '&a+5% XP de habilidades'
+    - '&7Dura 30 min.'
+    - '&7Se prepara en la Olla de Cocina.'
+    - '&7Requiere Colección Trigo Nv 3.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_tarta_astral'
+  'c16':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&dFuerza Astral I'
+    item_model: 'astral:e6/fuerza_1'
+    lore:
+    - '&a+10% Daño contra mobs'
+    - '&7Dura 10 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_fuerza_1'
+  'c17':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&dFuerza Astral II'
+    item_model: 'astral:e6/fuerza_2'
+    lore:
+    - '&a+20% Daño contra mobs'
+    - '&7Dura 7 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_fuerza_2'
+  'c18':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&dFuerza Astral III'
+    item_model: 'astral:e6/fuerza_3'
+    lore:
+    - '&a+30% Daño contra mobs'
+    - '&7Dura 3 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 3.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_fuerza_3'
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&dPiel de Piedra I'
+    item_model: 'astral:e6/piel_1'
+    lore:
+    - '&a+10% Defensa Astral'
+    - '&7Dura 10 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_piel_1'
+  'c20':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&dPiel de Piedra II'
+    item_model: 'astral:e6/piel_2'
+    lore:
+    - '&a+20% Defensa Astral'
+    - '&7Dura 7 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 2.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_piel_2'
+  'c21':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&dPiel de Piedra III'
+    item_model: 'astral:e6/piel_3'
+    lore:
+    - '&a+30% Defensa Astral'
+    - '&7Dura 3 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 3.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_piel_3'
+  'c22':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&dFuria'
+    item_model: 'astral:e6/furia'
+    lore:
+    - '&a+20% Velocidad de ataque'
+    - '&7Dura 5 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_furia'
+  'c23':
+    material: PAPER
+    slot: 31
+    amount: 1
+    display_name: '&dRegeneración Mayor'
+    item_model: 'astral:e6/regeneracion'
+    lore:
+    - '&a+1% Vida máxima cada 2 s'
+    - '&7Dura 3 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_regeneracion'
+  'c24':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&dRespiración Abisal'
+    item_model: 'astral:e6/respiracion'
+    lore:
+    - '&aRespirar bajo agua'
+    - '&7Dura 10 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_respiracion'
+  'c25':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&dVisión Astral'
+    item_model: 'astral:e6/vision'
+    lore:
+    - '&aVisión nocturna'
+    - '&7Dura 10 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_cocina_vision'
   'volver':
     material: PAPER
     slot: 45

@@ -1,0 +1,161 @@
+menu_title: '&f&#ffe9a8Mesa de Alquimia'
+size: 54
+items:
+  'resultado':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&6&lMesa de Alquimia'
+    item_model: 'astral:e6/alquimia'
+    lore:
+    - '&7Colocala y hacé clic derecho para'
+    - '&7preparar pociones.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material1':
+    material: COPPER_INGOT
+    slot: 15
+    amount: 1
+    display_name: '&f1x Lingote de cobre'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material3':
+    material: COPPER_INGOT
+    slot: 23
+    amount: 1
+    display_name: '&f1x Lingote de cobre'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material4':
+    material: BREWING_STAND
+    slot: 24
+    amount: 1
+    display_name: '&f1x Soporte para pociones'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material5':
+    material: COPPER_INGOT
+    slot: 25
+    amount: 1
+    display_name: '&f1x Lingote de cobre'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material6':
+    material: OAK_PLANKS
+    slot: 32
+    amount: 1
+    display_name: '&f1x Tablones de roble'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material7':
+    material: AMETHYST_SHARD
+    slot: 33
+    amount: 1
+    display_name: '&f1x Fragmento de amatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material8':
+    material: OAK_PLANKS
+    slot: 34
+    amount: 1
+    display_name: '&f1x Tablones de roble'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo0':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&7Colocala y hacé clic derecho para'
+    - '&7preparar pociones.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo1':
+    material: KNOWLEDGE_BOOK
+    slot: 40
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&7Colocala y hacé clic derecho para'
+    - '&7preparar pociones.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de crafteo normal (3x3).'
+    - '&7Colocala y hacé clic derecho para'
+    - '&7preparar pociones.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cocina'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

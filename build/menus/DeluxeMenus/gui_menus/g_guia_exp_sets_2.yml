@@ -1,0 +1,242 @@
+menu_title: '&f&#ffe9a8Sets de Armadura 2/2'
+size: 54
+items:
+  'c0':
+    material: IRON_CHESTPLATE
+    slot: 1
+    amount: 1
+    display_name: '&fChaleco de Minero'
+    item_model: 'astral:minero_chestplate'
+    lore:
+    - '&6Set Minero &8(Set especial)'
+    - '&e2p: al romper una mena, 10% de recuperar'
+    - '&e1% de vida (recarga 2 s).'
+    - '&e4p: romper una mena te da Prisa I por 5'
+    - '&es.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_270'
+  'c1':
+    material: IRON_LEGGINGS
+    slot: 2
+    amount: 1
+    display_name: '&fPantalon de Minero'
+    item_model: 'astral:minero_leggings'
+    lore:
+    - '&6Set Minero &8(Set especial)'
+    - '&e2p: al romper una mena, 10% de recuperar'
+    - '&e1% de vida (recarga 2 s).'
+    - '&e4p: romper una mena te da Prisa I por 5'
+    - '&es.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_271'
+  'c2':
+    material: IRON_BOOTS
+    slot: 3
+    amount: 1
+    display_name: '&fBotas de Minero'
+    item_model: 'astral:minero_boots'
+    lore:
+    - '&6Set Minero &8(Set especial)'
+    - '&e2p: al romper una mena, 10% de recuperar'
+    - '&e1% de vida (recarga 2 s).'
+    - '&e4p: romper una mena te da Prisa I por 5'
+    - '&es.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_272'
+  'c3':
+    material: IRON_HELMET
+    slot: 4
+    amount: 1
+    display_name: '&fGorro de Talador'
+    item_model: 'astral:talador_helmet'
+    lore:
+    - '&6Set Talador &8(Set especial)'
+    - '&e2p: al cortar un tronco, 10% de'
+    - '&erecuperar 1% de vida (recarga 2 s).'
+    - '&e4p: cortar un tronco te da Velocidad I'
+    - '&epor 5 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_273'
+  'c4':
+    material: IRON_CHESTPLATE
+    slot: 5
+    amount: 1
+    display_name: '&fCamisa de Talador'
+    item_model: 'astral:talador_chestplate'
+    lore:
+    - '&6Set Talador &8(Set especial)'
+    - '&e2p: al cortar un tronco, 10% de'
+    - '&erecuperar 1% de vida (recarga 2 s).'
+    - '&e4p: cortar un tronco te da Velocidad I'
+    - '&epor 5 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_274'
+  'c5':
+    material: IRON_LEGGINGS
+    slot: 6
+    amount: 1
+    display_name: '&fPantalon de Talador'
+    item_model: 'astral:talador_leggings'
+    lore:
+    - '&6Set Talador &8(Set especial)'
+    - '&e2p: al cortar un tronco, 10% de'
+    - '&erecuperar 1% de vida (recarga 2 s).'
+    - '&e4p: cortar un tronco te da Velocidad I'
+    - '&epor 5 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_275'
+  'c6':
+    material: IRON_BOOTS
+    slot: 7
+    amount: 1
+    display_name: '&fBotas de Talador'
+    item_model: 'astral:talador_boots'
+    lore:
+    - '&6Set Talador &8(Set especial)'
+    - '&e2p: al cortar un tronco, 10% de'
+    - '&erecuperar 1% de vida (recarga 2 s).'
+    - '&e4p: cortar un tronco te da Velocidad I'
+    - '&epor 5 s.'
+    - '&7Se forja en la Forja Astral, al lado de'
+    - '&7una Mesa de Herrería.'
+    - '&7Las versiones de cada tier están en Guía'
+    - '&7→ Armaduras.'
+    - ''
+    - '&e» Clic para ver la receta de Forja'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_receta_276'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral_3'
+  'anterior':
+    material: PAPER
+    slot: 47
+    amount: 1
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_sets'
+  'siguiente':
+    material: PAPER
+    slot: 51
+    amount: 1
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_armaduras'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

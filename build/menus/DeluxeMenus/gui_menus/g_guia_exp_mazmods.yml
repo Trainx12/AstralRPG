@@ -2,10 +2,10 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Cada lunes 05:00 cambia un desafio y una'
@@ -13,33 +13,13 @@ items:
     - '&7Infinita).'
     - '&7Al terminar recibes una nota (S+ a C) y'
     - '&7entras al ranking semanal.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Busca secretos con pistas cercanas'
     - '&7(palancas, paredes falsas, parkour) y'
     - '&7salas de acertijo'
     - '&7en cada mazmorra para mejorar tu nota y'
     - '&7ganar premios semanales.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre Mazmorras de la Semana desde Menu'
     - '&7Astral para ver los modificadores'
     - '&7activos,'
@@ -49,39 +29,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
-    amount: 1
-    display_name: '&d&lNota S+ Semanal'
-    item_model: 'astral:items_expansion/menu/nota_s_plus'
-    lore:
-    - '&7Mejor nota por secretos y acertijos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: PAPER
-    slot: 5
-    amount: 1
-    display_name: '&e&lSecretos con Pistas'
-    item_model: 'astral:ui_r/secretos'
-    lore:
-    - '&7Pistas al acercarte + palancas Mastermind.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Mazmorras de la Semana'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -93,6 +49,364 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] mazmods<delay=3>'
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&a&lBendición: Raros x2'
+    item_model: 'astral:items_expansion/menu/mod_botin_doble'
+    lore:
+    - '&7Doble chance de objetos raros.'
+    - '&7Ayuda: una por semana en todas las'
+    - '&7mazmorras (salvo Infinita).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: PAPER
+    slot: 4
+    amount: 1
+    display_name: '&a&lBendición: Curación al matar'
+    item_model: 'astral:items_expansion/menu/mod_curacion_matar'
+    lore:
+    - '&7Cada mob que matás te cura 3% de tu'
+    - '&7vida.'
+    - '&7Ayuda: una por semana en todas las'
+    - '&7mazmorras (salvo Infinita).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&a&lBendición: Prisa'
+    item_model: 'astral:items_expansion/menu/mod_prisa'
+    lore:
+    - '&7Pegás y picás más rápido.'
+    - '&7Ayuda: una por semana en todas las'
+    - '&7mazmorras (salvo Infinita).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&c&lAfijo: Explosivos'
+    item_model: 'astral:items_expansion/menu/mod_explosivos'
+    lore:
+    - '&7Los mobs explotan al morir: alejate de'
+    - '&7la marca.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&c&lAfijo: Sangrientos'
+    item_model: 'astral:items_expansion/menu/mod_sangrientos'
+    lore:
+    - '&7Los mobs dejan un charco que daña 5 s.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&c&lAfijo: Enjambre'
+    item_model: 'astral:items_expansion/menu/mod_enjambre'
+    lore:
+    - '&730% más mobs, pero con 20% menos de'
+    - '&7vida.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&c&lAfijo: Escudados'
+    item_model: 'astral:items_expansion/menu/mod_escudados'
+    lore:
+    - '&7Los mobs casi no reciben daño hasta 3'
+    - '&7golpes seguidos.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&c&lAfijo: Tormenta'
+    item_model: 'astral:items_expansion/menu/mod_tormenta'
+    lore:
+    - '&7Cada 10 s cae una marca donde estás:'
+    - '&7movete.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&c&lAfijo: Furia del Jefe'
+    item_model: 'astral:items_expansion/menu/mod_furia_jefe'
+    lore:
+    - '&7El jefe corre 25% más rápido.'
+    - '&7Desafío: uno por semana, cambia los'
+    - '&7lunes 05:00.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&e&lNota S+'
+    item_model: 'astral:items_expansion/menu/nota_s_plus'
+    lore:
+    - '&7Puntaje: 95 o más.'
+    - '&7Base 70 + 8 por secreto (hasta 3) +'
+    - '&7mobs.'
+    - '&7Restan: tardar más que el tiempo'
+    - '&7objetivo, caídas y daño recibido.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&e&lNota S'
+    item_model: 'astral:items_expansion/menu/nota_s'
+    lore:
+    - '&7Puntaje: 85 a 94.'
+    - '&7Base 70 + 8 por secreto (hasta 3) +'
+    - '&7mobs.'
+    - '&7Restan: tardar más que el tiempo'
+    - '&7objetivo, caídas y daño recibido.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&e&lNota A'
+    item_model: 'astral:items_expansion/menu/nota_a'
+    lore:
+    - '&7Puntaje: 70 a 84.'
+    - '&7Base 70 + 8 por secreto (hasta 3) +'
+    - '&7mobs.'
+    - '&7Restan: tardar más que el tiempo'
+    - '&7objetivo, caídas y daño recibido.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&e&lNota B'
+    item_model: 'astral:items_expansion/menu/nota_b'
+    lore:
+    - '&7Puntaje: 50 a 69.'
+    - '&7Base 70 + 8 por secreto (hasta 3) +'
+    - '&7mobs.'
+    - '&7Restan: tardar más que el tiempo'
+    - '&7objetivo, caídas y daño recibido.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&e&lNota C'
+    item_model: 'astral:items_expansion/menu/nota_c'
+    lore:
+    - '&7Puntaje: menos de 50.'
+    - '&7Base 70 + 8 por secreto (hasta 3) +'
+    - '&7mobs.'
+    - '&7Restan: tardar más que el tiempo'
+    - '&7objetivo, caídas y daño recibido.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: GOLD_BLOCK
+    slot: 21
+    amount: 1
+    display_name: '&6&lPremio semanal #1'
+    lore:
+    - '&63.000.000$'
+    - '&7+ 7 cajas y materiales.'
+    - '&7Para el mejor puntaje de cada mazmorra'
+    - '&7en la semana.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: GOLD_INGOT
+    slot: 22
+    amount: 1
+    display_name: '&6&lPremio semanal #2'
+    lore:
+    - '&61.500.000$'
+    - '&7+ 4 cajas y materiales.'
+    - '&7Para el mejor puntaje de cada mazmorra'
+    - '&7en la semana.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: GOLD_INGOT
+    slot: 23
+    amount: 1
+    display_name: '&6&lPremio semanal #3'
+    lore:
+    - '&6750.000$'
+    - '&7+ 2 cajas y materiales.'
+    - '&7Para el mejor puntaje de cada mazmorra'
+    - '&7en la semana.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&bBosque Sombrio'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 12 min.'
+    - '&7Secretos: 3 · Acertijos: 1'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&bMinas Olvidadas'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 10 min.'
+    - '&7Secretos: 3 · Acertijos: 1'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&bTumba del Rey de Arena'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 14 min.'
+    - '&7Secretos: 3 · Acertijos: 1'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&bCumbre Helada'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 12 min.'
+    - '&7Secretos: 3 · Acertijos: 1'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: PAPER
+    slot: 31
+    amount: 1
+    display_name: '&bCorazon de la Forja'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 10 min.'
+    - '&7Secretos: 3 · Acertijos: 1'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c24':
+    material: PAPER
+    slot: 32
+    amount: 1
+    display_name: '&bFosa del Crustaceo'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 10 min.'
+    - '&7Secretos: 0 · Acertijos: 0'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&bNave del Vacio'
+    item_model: 'astral:ui_r/secretos'
+    lore:
+    - '&7Tiempo objetivo: 18 min.'
+    - '&7Secretos: 0 · Acertijos: 0'
+    - '&7Pistas: palancas escondidas, paredes'
+    - '&7falsas y cofres de parkour.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45

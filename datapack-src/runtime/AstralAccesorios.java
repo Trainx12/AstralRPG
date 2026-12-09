@@ -60,6 +60,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         }
         Skript.registerExpression(Value.class,Number.class,ExpressionType.COMBINED,"astral accesorios %string% of %player%");
         Bukkit.getPluginManager().registerEvents(this,this);try{registrarMythic();}catch(Throwable ex){getLogger().warning("Sin MythicMobs para Cripta: "+ex);}weapons=new AstralAccesoriosWeapons(this);Bukkit.getPluginManager().registerEvents(weapons,this);Bukkit.getOnlinePlayers().forEach(this::load);Bukkit.getOnlinePlayers().forEach(weapons::renameInventory);
+        registrarBrujula();
         // Aura puede terminar de cargar después del evento Join. Sin recorridas por tick.
         Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::attributes),100,100);
         Bukkit.getScheduler().runTaskLater(this,()->Bukkit.getPluginManager().registerEvents(new Listener(){
@@ -90,6 +91,23 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
             text("§eAgachado + clic derecho: §7muestra hasta 3 secretos cercanos (15 maná · 10 s)")
         );
     }
+    // 09/12 (dueno): la Brujula Astral se craftea en una mesa de crafteo normal (antes no salia de ningun lado).
+    static final NamespacedKey BRUJULA_RECETA=new NamespacedKey("astral","brujula_astral");
+    void registrarBrujula(){
+        Bukkit.removeRecipe(BRUJULA_RECETA);
+        ShapedRecipe r=new ShapedRecipe(BRUJULA_RECETA,item("brujula_astral"));
+        r.shape(" D ","ACA"," G ");r.setIngredient('D',Material.DIAMOND);r.setIngredient('A',Material.AMETHYST_SHARD);
+        r.setIngredient('C',Material.COMPASS);r.setIngredient('G',Material.GOLD_INGOT);
+        Bukkit.addRecipe(r);
+    }
+    @EventHandler(ignoreCancelled=true)
+    public void craftBrujula(CraftItemEvent e){
+        if(!(e.getRecipe() instanceof ShapedRecipe r)||!BRUJULA_RECETA.equals(r.getKey()))return;
+        if(e.isShiftClick()){e.setCancelled(true);e.getWhoClicked().sendMessage(text("§eCrafteá la Brújula Astral de a una (sin Shift)."));return;}
+        e.setCurrentItem(item("brujula_astral"));
+    }
+    @EventHandler
+    public void descubrirBrujula(PlayerJoinEvent e){e.getPlayer().discoverRecipe(BRUJULA_RECETA);}
     public ItemStack item(String id){
         if(getConfig().isConfigurationSection("weapons."+id))return weapons.item(id);
         if(id.equals("brujula_astral")){

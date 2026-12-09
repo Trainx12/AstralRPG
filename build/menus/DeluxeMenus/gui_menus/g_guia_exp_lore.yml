@@ -2,71 +2,51 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&7&e&lPARA QUE SIRVE:'
-    - '&7&7es la historia nueva del Cronista y una'
-    - '&7&7de las formas que mas plata da:'
-    - '&7&65 misiones = 11.000.000$ + gemas,'
-    - '&7&6cristales, Alma Corrupta, fragmentos, 6'
-    - '&7&6Chispas y llaves.'
+    - '&e&lPARA QUE SIRVE:'
+    - '&7es la historia nueva del Cronista y una'
+    - '&7de las formas que mas plata da:'
+    - '&65 misiones = 11.000.000$ + gemas,'
+    - '&6cristales, Alma Corrupta, fragmentos, 6'
+    - '&6Chispas y llaves.'
     - '&7Ademas: titulos Explorador y Cartografo'
     - '&7Astral, y los accesorios Cronista'
     - '&7I/II/III.'
-    - '&7&e&lLAS 5 MISIONES:'
-    - '&7&71) junta 3 paginas (500k)  2) resuelve 1'
-    - '&7&7ruina (1M)'
+    - '&e&lLAS 5 MISIONES:'
+    - '&71) junta 3 paginas (500k)  2) resuelve 1'
+    - '&7ruina (1M)'
     - '&73) habla con el Herrero del lobby (1,5M)'
     - '&74) vence al Eco del primer Guardian (3M)'
     - '&75) elige el destino de la pagina'
     - '&7original (5M).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
-    - '&7&e&lPAGINAS (40):'
-    - '&7&7estan en atriles escondidos: 7 en el'
-    - '&7&7lobby, 8 en el Survival, 4 en el Oceano,'
+    - '&7'
+    - '&e&lPAGINAS (40):'
+    - '&7estan en atriles escondidos: 7 en el'
+    - '&7lobby, 8 en el Survival, 4 en el Oceano,'
     - '&7y el resto en mazmorras (Bosque, Tumba,'
     - '&7Minas, Cumbre, Santuario, Forja), Nether'
     - '&7y End.'
     - '&7Clic derecho al atril para guardarla.'
     - '&7Con 10, 20, 30 y 40 paginas cobras un'
     - '&7accesorio Cronista en el Libro.'
-    - '&7&e&lRUINAS (6):'
-    - '&7&7estan en el Survival. El Atlas te da la'
-    - '&7&7zona de una ruina gratis y'
-    - '&7&7una mas cada 5 paginas. La Brujula'
-    - '&7&7Astral apunta a la ruina sin resolver'
-    - '&7&7mas cercana.'
+    - '&e&lRUINAS (6):'
+    - '&7estan en el Survival. El Atlas te da la'
+    - '&7zona de una ruina gratis y'
+    - '&7una mas cada 5 paginas. La Brujula'
+    - '&7Astral apunta a la ruina sin resolver'
+    - '&7mas cercana.'
     - '&7Al llegar te dice el acertijo;'
     - '&7resolverlo abre el cofre del sello'
     - '&7(premio + Cronista I).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
-    - '&7&e&lPASO A PASO:'
-    - '&7&71) Abre el Libro del Cronista (boton de'
-    - '&7&7abajo) y elige tu camino.'
+    - '&7'
+    - '&e&lPASO A PASO:'
+    - '&71) Abre el Libro del Cronista (boton de'
+    - '&7abajo) y elige tu camino.'
     - '&72) Busca paginas: usa la Brujula Astral'
     - '&7(clic derecho) en mazmorras y el lobby.'
     - '&73) Mira el Atlas: ahi ves zona, estado'
@@ -80,39 +60,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
-    amount: 1
-    display_name: '&e&lLibro del Cronista'
-    item_model: 'astral:items_expansion/libro_cronista'
-    lore:
-    - '&740 paginas, 6 ruinas y 5 misiones nuevas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: CHEST
-    slot: 5
-    amount: 1
-    display_name: '&6&lPremios de Misiones'
-    item_model: 'astral:ui_r/premios'
-    lore:
-    - '&7Plata, materiales, fragmentos y cajas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Cronista y Ruinas'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -124,6 +80,254 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] lore<delay=3>'
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&e&lLibro del Cronista'
+    item_model: 'astral:items_expansion/libro_cronista'
+    lore:
+    - '&740 páginas perdidas con la historia'
+    - '&7nueva.'
+    - '&7Clic derecho en un atril del Cronista'
+    - '&7para leer y guardar la página.'
+    - '&6Dónde hay páginas:'
+    - '&fRefugio (lobby): 7'
+    - '&fSurvival: 8'
+    - '&foceano: 4'
+    - '&fbosque: 3'
+    - '&ftumba: 3'
+    - '&fmina: 3'
+    - '&fcumbre_hielo: 3'
+    - '&fforja_volcano: 2'
+    - '&fNether: 2'
+    - '&fsantuario_azeroth: 3'
+    - '&fEnd: 2'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: CARROT_ON_A_STICK
+    slot: 4
+    amount: 1
+    display_name: '&d&lBrújula Astral'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Herramienta de exploración (no pega).'
+    - '&eClic derecho: marca el secreto o la'
+    - '&eruina más cercana.'
+    - '&eAgachado + clic derecho: 3 secretos'
+    - '&ecercanos.'
+    - '&7Apunta a las ruinas del Cronista sin'
+    - '&7resolver.'
+    - ''
+    - '&e» Clic para ver la receta'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_lore_brujula'
+  'c4':
+    material: PAPER
+    slot: 5
+    amount: 1
+    display_name: '&e&lPáginas perdidas'
+    item_model: 'astral:items_expansion/pagina_cronista'
+    lore:
+    - '&7Cada página faltante del Libro dice su'
+    - '&7pista y la zona aproximada.'
+    - '&6Premios: 10 / 20 / 30 páginas: Talismán,'
+    - '&6Anillo y Reliquia del Cronista.'
+    - '&f40 páginas: premio legendario. Además'
+    - '&f10/20/30/40 dan piezas Reliquia Antigua.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: PAPER
+    slot: 6
+    amount: 1
+    display_name: '&6&lMisión 1 · Tinta dispersa'
+    item_model: 'astral:ui_r/mision'
+    lore:
+    - '&7Juntá 3 páginas perdidas (atriles del'
+    - '&7Survival).'
+    - '&6Premio: 500.000$ + 2 Gemas Lumínicas + 1'
+    - '&6Cristal Refinado'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: PAPER
+    slot: 7
+    amount: 1
+    display_name: '&6&lMisión 2 · La voz de las piedras'
+    item_model: 'astral:ui_r/mision'
+    lore:
+    - '&7Resolvé el acertijo de 1 ruina.'
+    - '&6Premio: 1.000.000$ + 1 Alma Corrupta + 2'
+    - '&6Cristales Refinados'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&6&lMisión 3 · Metal con memoria'
+    item_model: 'astral:ui_r/mision'
+    lore:
+    - '&7Hablá con el Herrero (Forja) del lobby.'
+    - '&6Premio: 1.500.000$ + 1 Chispa Astral + 2'
+    - '&6Fragmentos del Ocaso'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&6&lMisión 4 · El primer Guardián'
+    item_model: 'astral:ui_r/mision'
+    lore:
+    - '&7Vencé al Eco del primer Guardián (fuera'
+    - '&7del lobby).'
+    - '&6Premio: 3.000.000$ + 2 Chispas + 1 Llave'
+    - '&6de Armas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&6&lMisión 5 · La página que sigue'
+    item_model: 'astral:ui_r/mision'
+    lore:
+    - '&7Elegí el destino de la página original.'
+    - '&6Premio: 5.000.000$ + 3 Chispas + 2'
+    - '&6Llaves de Armas + 1 Llave de Monturas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&b&lRuina: Observatorio Astral'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Alinea los 3 pedestales'
+    - '&6estelares con la misma constelacion para'
+    - '&6abrir el cofre.'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: PAPER
+    slot: 14
+    amount: 1
+    display_name: '&b&lRuina: Cripta Runica'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Activa las 3 tablillas runicas'
+    - '&6en la secuencia correcta (R -> G -> K).'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&b&lRuina: Pozo de Mareas'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Acciona las 3 compuertas para'
+    - '&6redirigir los canales de agua y llenar'
+    - '&6el pozo central.'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&b&lRuina: Santuario de Brasas'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Enciende los 3 braseros del'
+    - '&6santuario con fuego o redstone para'
+    - '&6activar el altar.'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&b&lRuina: Jardin del Eco'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Haz sonar las 4 campanas en el'
+    - '&6orden correcto de la melodia astral (1'
+    - '&6-> 2 -> 3 -> 4).'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&b&lRuina: Umbral del Vacio'
+    item_model: 'astral:items_expansion/menu/lore_atlas'
+    lore:
+    - '&6Acertijo: Rota los 3 cristales de'
+    - '&6amatista para alinear sus haces hacia el'
+    - '&6nucleo central.'
+    - '&7El Atlas te da la zona aproximada (1'
+    - '&7gratis + 1 cada 5 páginas).'
+    - '&7Al resolverla se abre su cofre: 1/8 de'
+    - '&7pieza Reliquia Antigua y premios.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45

@@ -1,0 +1,111 @@
+menu_title: '&f&#ffe9a8Pantalones de Vacio'
+size: 54
+items:
+  'resultado':
+    material: LEATHER_LEGGINGS
+    slot: 20
+    amount: 1
+    display_name: '&dPantalones de Vacio'
+    item_model: 'astral:vacio_leggings'
+    lore:
+    - '&7Set Vacio: 2p: +5% daño en el End.'
+    - '&74p Agujero negro: atrae hasta 6'
+    - '&7enemigos, 25% espada (20 s).'
+    - '&7Se adapta a tu tier.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material0':
+    material: PAPER
+    slot: 14
+    amount: 32
+    display_name: '&f32x Esencia del vacío'
+    item_model: 'astral:items_expansion/esencia_vacio'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo0':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Gremio de Cazadores → Contrato →'
+    - '&7Forjar armadura.'
+    - '&7Cada pieza cuesta 32 Esencia del'
+    - '&7vacío.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo1':
+    material: KNOWLEDGE_BOOK
+    slot: 40
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Gremio de Cazadores → Contrato →'
+    - '&7Forjar armadura.'
+    - '&7Cada pieza cuesta 32 Esencia del'
+    - '&7vacío.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Gremio de Cazadores → Contrato →'
+    - '&7Forjar armadura.'
+    - '&7Cada pieza cuesta 32 Esencia del'
+    - '&7vacío.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cazas'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

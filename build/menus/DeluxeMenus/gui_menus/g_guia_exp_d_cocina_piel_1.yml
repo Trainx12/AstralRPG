@@ -1,0 +1,131 @@
+menu_title: '&f&#ffe9a8Piel de Piedra I'
+size: 54
+items:
+  'resultado':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&dPiel de Piedra I'
+    item_model: 'astral:e6/piel_1'
+    lore:
+    - '&a+10% Defensa Astral'
+    - '&7Dura 10 min.'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - '&7Requiere Colección Verrugas Nv 1.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material0':
+    material: GLASS_BOTTLE
+    slot: 14
+    amount: 1
+    display_name: '&f1x Frasco'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material1':
+    material: NETHER_WART
+    slot: 15
+    amount: 1
+    display_name: '&f1x Verrugas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'material2':
+    material: IRON_INGOT
+    slot: 16
+    amount: 1
+    display_name: '&f1x Lingote de hierro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo0':
+    material: PAPER
+    slot: 39
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de Alquimia: clic derecho y elegí'
+    - '&7la receta.'
+    - '&7Necesitás Colección Verrugas nivel 1.'
+    - '&7Los ingredientes se sacan de tu'
+    - '&7inventario.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo1':
+    material: KNOWLEDGE_BOOK
+    slot: 40
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:menu/icon_guia'
+    lore:
+    - '&7Mesa de Alquimia: clic derecho y elegí'
+    - '&7la receta.'
+    - '&7Necesitás Colección Verrugas nivel 1.'
+    - '&7Los ingredientes se sacan de tu'
+    - '&7inventario.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&6&lComo se consigue'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de Alquimia: clic derecho y elegí'
+    - '&7la receta.'
+    - '&7Necesitás Colección Verrugas nivel 1.'
+    - '&7Los ingredientes se sacan de tu'
+    - '&7inventario.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cocina'
+  'indice':
+    material: PAPER
+    slot: 49
+    amount: 1
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[close]'

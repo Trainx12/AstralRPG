@@ -2,10 +2,10 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&78 armaduras especiales unicas con bonus'
@@ -13,33 +13,13 @@ items:
     - '&7Escarcha, Tormenta, Paladin Solar,'
     - '&7Nigromante, Reliquia, Golem, Espectro y'
     - '&7Dragon.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7No se forjan: caen jugando (Yeti,'
     - '&7Trainx, Momia, lluvia, noche, Dragon del'
     - '&7End,'
     - '&7coleccion de Hierro y paginas/ruinas del'
     - '&7Cronista).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre Armaduras Especiales desde Menu'
     - '&7Astral o el boton de abajo para ver las'
     - '&732 piezas,'
@@ -48,41 +28,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
-    material: LEATHER_HELMET
-    slot: 4
-    amount: 1
-    display_name: '&b&lSet Escarcha & Tormenta'
-    item_model: 'astral:escarcha_helmet'
-    lore:
-    - '&7Yeti, lluvia y clima de Survival.'
-    - '&78 sets unicos con 32 piezas reales.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: LEATHER_HELMET
-    slot: 5
-    amount: 1
-    display_name: '&d&lSet Dragon & Espectro'
-    item_model: 'astral:dragon_estelar_helmet'
-    lore:
-    - '&7Dragon del End, noche y colecciones.'
-    - '&7Ve todas las piezas en Armaduras Especiales.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
+  'c1':
     material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Armaduras Especiales'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -94,6 +48,686 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] armadurasnuevas<delay=3>'
+  'c2':
+    material: LEATHER_HELMET
+    slot: 3
+    amount: 1
+    display_name: '&dCasco · Escarcha Eterna'
+    item_model: 'astral:escarcha_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Yeti de la Cumbre (1/20 por'
+    - '&6pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 6 golpes congela 1,5 s; +30%'
+    - '&edaño al marcado (jefes sin congelar).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: LEATHER_CHESTPLATE
+    slot: 4
+    amount: 1
+    display_name: '&dPechera · Escarcha Eterna'
+    item_model: 'astral:escarcha_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Yeti de la Cumbre (1/20 por'
+    - '&6pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 6 golpes congela 1,5 s; +30%'
+    - '&edaño al marcado (jefes sin congelar).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: LEATHER_LEGGINGS
+    slot: 5
+    amount: 1
+    display_name: '&dPantalones · Escarcha Eterna'
+    item_model: 'astral:escarcha_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Yeti de la Cumbre (1/20 por'
+    - '&6pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 6 golpes congela 1,5 s; +30%'
+    - '&edaño al marcado (jefes sin congelar).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: LEATHER_BOOTS
+    slot: 6
+    amount: 1
+    display_name: '&dBotas · Escarcha Eterna'
+    item_model: 'astral:escarcha_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Yeti de la Cumbre (1/20 por'
+    - '&6pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 6 golpes congela 1,5 s; +30%'
+    - '&edaño al marcado (jefes sin congelar).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: LEATHER_HELMET
+    slot: 7
+    amount: 1
+    display_name: '&dCasco · Tormenta'
+    item_model: 'astral:tormenta_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival con lluvia'
+    - '&6(1/1000 por pieza)'
+    - '&e2p: +5% daño mientras llueve.'
+    - '&e4p: cada 5 golpes un rayo salta a 3'
+    - '&eenemigos; 6 con lluvia (30% espada).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: LEATHER_CHESTPLATE
+    slot: 10
+    amount: 1
+    display_name: '&dPechera · Tormenta'
+    item_model: 'astral:tormenta_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival con lluvia'
+    - '&6(1/1000 por pieza)'
+    - '&e2p: +5% daño mientras llueve.'
+    - '&e4p: cada 5 golpes un rayo salta a 3'
+    - '&eenemigos; 6 con lluvia (30% espada).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: LEATHER_LEGGINGS
+    slot: 11
+    amount: 1
+    display_name: '&dPantalones · Tormenta'
+    item_model: 'astral:tormenta_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival con lluvia'
+    - '&6(1/1000 por pieza)'
+    - '&e2p: +5% daño mientras llueve.'
+    - '&e4p: cada 5 golpes un rayo salta a 3'
+    - '&eenemigos; 6 con lluvia (30% espada).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: LEATHER_BOOTS
+    slot: 12
+    amount: 1
+    display_name: '&dBotas · Tormenta'
+    item_model: 'astral:tormenta_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival con lluvia'
+    - '&6(1/1000 por pieza)'
+    - '&e2p: +5% daño mientras llueve.'
+    - '&e4p: cada 5 golpes un rayo salta a 3'
+    - '&eenemigos; 6 con lluvia (30% espada).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: LEATHER_HELMET
+    slot: 13
+    amount: 1
+    display_name: '&dCasco · Paladín Solar'
+    item_model: 'astral:paladin_solar_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Trainx, jefe del Santuario'
+    - '&6(1/20 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada golpe cura 1% a vos y party a'
+    - '&e16 bloques; aura +10% Defensa.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: LEATHER_CHESTPLATE
+    slot: 14
+    amount: 1
+    display_name: '&dPechera · Paladín Solar'
+    item_model: 'astral:paladin_solar_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Trainx, jefe del Santuario'
+    - '&6(1/20 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada golpe cura 1% a vos y party a'
+    - '&e16 bloques; aura +10% Defensa.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: LEATHER_LEGGINGS
+    slot: 15
+    amount: 1
+    display_name: '&dPantalones · Paladín Solar'
+    item_model: 'astral:paladin_solar_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Trainx, jefe del Santuario'
+    - '&6(1/20 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada golpe cura 1% a vos y party a'
+    - '&e16 bloques; aura +10% Defensa.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: LEATHER_BOOTS
+    slot: 16
+    amount: 1
+    display_name: '&dBotas · Paladín Solar'
+    item_model: 'astral:paladin_solar_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Trainx, jefe del Santuario'
+    - '&6(1/20 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada golpe cura 1% a vos y party a'
+    - '&e16 bloques; aura +10% Defensa.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: LEATHER_HELMET
+    slot: 19
+    amount: 1
+    display_name: '&dCasco · Nigromante'
+    item_model: 'astral:nigromante_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Momia de la Tumba / Coloso'
+    - '&6de Minas Olvidadas (1/40 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 3 kills invoca un esqueleto'
+    - '&ealiado; máximo 3 durante 20 s.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: LEATHER_CHESTPLATE
+    slot: 20
+    amount: 1
+    display_name: '&dPechera · Nigromante'
+    item_model: 'astral:nigromante_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Momia de la Tumba / Coloso'
+    - '&6de Minas Olvidadas (1/40 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 3 kills invoca un esqueleto'
+    - '&ealiado; máximo 3 durante 20 s.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: LEATHER_LEGGINGS
+    slot: 21
+    amount: 1
+    display_name: '&dPantalones · Nigromante'
+    item_model: 'astral:nigromante_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Momia de la Tumba / Coloso'
+    - '&6de Minas Olvidadas (1/40 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 3 kills invoca un esqueleto'
+    - '&ealiado; máximo 3 durante 20 s.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: LEATHER_BOOTS
+    slot: 22
+    amount: 1
+    display_name: '&dBotas · Nigromante'
+    item_model: 'astral:nigromante_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Momia de la Tumba / Coloso'
+    - '&6de Minas Olvidadas (1/40 por pieza)'
+    - '&e2p: +5% Defensa.'
+    - '&e4p: cada 3 kills invoca un esqueleto'
+    - '&ealiado; máximo 3 durante 20 s.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: LEATHER_HELMET
+    slot: 23
+    amount: 1
+    display_name: '&dCasco · Reliquia Antigua'
+    item_model: 'astral:reliquia_antigua_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Páginas 10/20/30/40; ruinas'
+    - '&6resueltas: 1/8 por pieza, una tirada por'
+    - '&6ruina'
+    - '&e2p: +0,25% de estadísticas por página'
+    - '&e(máximo +5%).'
+    - '&e4p: +1% daño, Defensa, vida, velocidad y'
+    - '&emaná por página (máximo +40%).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: LEATHER_CHESTPLATE
+    slot: 24
+    amount: 1
+    display_name: '&dPechera · Reliquia Antigua'
+    item_model: 'astral:reliquia_antigua_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Páginas 10/20/30/40; ruinas'
+    - '&6resueltas: 1/8 por pieza, una tirada por'
+    - '&6ruina'
+    - '&e2p: +0,25% de estadísticas por página'
+    - '&e(máximo +5%).'
+    - '&e4p: +1% daño, Defensa, vida, velocidad y'
+    - '&emaná por página (máximo +40%).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: LEATHER_LEGGINGS
+    slot: 25
+    amount: 1
+    display_name: '&dPantalones · Reliquia Antigua'
+    item_model: 'astral:reliquia_antigua_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Páginas 10/20/30/40; ruinas'
+    - '&6resueltas: 1/8 por pieza, una tirada por'
+    - '&6ruina'
+    - '&e2p: +0,25% de estadísticas por página'
+    - '&e(máximo +5%).'
+    - '&e4p: +1% daño, Defensa, vida, velocidad y'
+    - '&emaná por página (máximo +40%).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: LEATHER_BOOTS
+    slot: 28
+    amount: 1
+    display_name: '&dBotas · Reliquia Antigua'
+    item_model: 'astral:reliquia_antigua_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Páginas 10/20/30/40; ruinas'
+    - '&6resueltas: 1/8 por pieza, una tirada por'
+    - '&6ruina'
+    - '&e2p: +0,25% de estadísticas por página'
+    - '&e(máximo +5%).'
+    - '&e4p: +1% daño, Defensa, vida, velocidad y'
+    - '&emaná por página (máximo +40%).'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: LEATHER_HELMET
+    slot: 29
+    amount: 1
+    display_name: '&dCasco · Gólem de Hierro'
+    item_model: 'astral:golem_hierro_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Colección Hierro: niveles'
+    - '&63/5/7/10'
+    - '&e2p: +10% Defensa.'
+    - '&e4p: +30% Defensa, -15% velocidad; 20% de'
+    - '&edevolver mitad del daño recibido.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: LEATHER_CHESTPLATE
+    slot: 30
+    amount: 1
+    display_name: '&dPechera · Gólem de Hierro'
+    item_model: 'astral:golem_hierro_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Colección Hierro: niveles'
+    - '&63/5/7/10'
+    - '&e2p: +10% Defensa.'
+    - '&e4p: +30% Defensa, -15% velocidad; 20% de'
+    - '&edevolver mitad del daño recibido.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c24':
+    material: LEATHER_LEGGINGS
+    slot: 31
+    amount: 1
+    display_name: '&dPantalones · Gólem de Hierro'
+    item_model: 'astral:golem_hierro_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Colección Hierro: niveles'
+    - '&63/5/7/10'
+    - '&e2p: +10% Defensa.'
+    - '&e4p: +30% Defensa, -15% velocidad; 20% de'
+    - '&edevolver mitad del daño recibido.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: LEATHER_BOOTS
+    slot: 32
+    amount: 1
+    display_name: '&dBotas · Gólem de Hierro'
+    item_model: 'astral:golem_hierro_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Colección Hierro: niveles'
+    - '&63/5/7/10'
+    - '&e2p: +10% Defensa.'
+    - '&e4p: +30% Defensa, -15% velocidad; 20% de'
+    - '&edevolver mitad del daño recibido.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: LEATHER_HELMET
+    slot: 33
+    amount: 1
+    display_name: '&dCasco · Espectro'
+    item_model: 'astral:espectro_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival de noche'
+    - '&6(1/2000 por pieza)'
+    - '&e2p: +5% velocidad.'
+    - '&e4p: invisible agachado quieto 2 s;'
+    - '&eprimer golpe x2.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c27':
+    material: LEATHER_CHESTPLATE
+    slot: 34
+    amount: 1
+    display_name: '&dPechera · Espectro'
+    item_model: 'astral:espectro_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival de noche'
+    - '&6(1/2000 por pieza)'
+    - '&e2p: +5% velocidad.'
+    - '&e4p: invisible agachado quieto 2 s;'
+    - '&eprimer golpe x2.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c28':
+    material: LEATHER_LEGGINGS
+    slot: 37
+    amount: 1
+    display_name: '&dPantalones · Espectro'
+    item_model: 'astral:espectro_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival de noche'
+    - '&6(1/2000 por pieza)'
+    - '&e2p: +5% velocidad.'
+    - '&e4p: invisible agachado quieto 2 s;'
+    - '&eprimer golpe x2.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c29':
+    material: LEATHER_BOOTS
+    slot: 38
+    amount: 1
+    display_name: '&dBotas · Espectro'
+    item_model: 'astral:espectro_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Mobs del Survival de noche'
+    - '&6(1/2000 por pieza)'
+    - '&e2p: +5% velocidad.'
+    - '&e4p: invisible agachado quieto 2 s;'
+    - '&eprimer golpe x2.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c30':
+    material: LEATHER_HELMET
+    slot: 39
+    amount: 1
+    display_name: '&dCasco · Dragón Estelar'
+    item_model: 'astral:dragon_estelar_helmet'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Dragón del End (1/200 por'
+    - '&6pieza)'
+    - '&e2p: +5% daño en el End.'
+    - '&e4p: aliento en cono cada 40 s (80%'
+    - '&eespada); +10% estadísticas en el End.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c31':
+    material: LEATHER_CHESTPLATE
+    slot: 40
+    amount: 1
+    display_name: '&dPechera · Dragón Estelar'
+    item_model: 'astral:dragon_estelar_chestplate'
+    lore:
+    - '&7Defensa: 18 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Dragón del End (1/200 por'
+    - '&6pieza)'
+    - '&e2p: +5% daño en el End.'
+    - '&e4p: aliento en cono cada 40 s (80%'
+    - '&eespada); +10% estadísticas en el End.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c32':
+    material: LEATHER_LEGGINGS
+    slot: 41
+    amount: 1
+    display_name: '&dPantalones · Dragón Estelar'
+    item_model: 'astral:dragon_estelar_leggings'
+    lore:
+    - '&7Defensa: 14 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Dragón del End (1/200 por'
+    - '&6pieza)'
+    - '&e2p: +5% daño en el End.'
+    - '&e4p: aliento en cono cada 40 s (80%'
+    - '&eespada); +10% estadísticas en el End.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c33':
+    material: LEATHER_BOOTS
+    slot: 42
+    amount: 1
+    display_name: '&dBotas · Dragón Estelar'
+    item_model: 'astral:dragon_estelar_boots'
+    lore:
+    - '&7Defensa: 7 · Vida: 45'
+    - '&7Se adapta a tu tier (90%). Requiere'
+    - '&7Combate 4.'
+    - '&7'
+    - '&6Dónde sale: Dragón del End (1/200 por'
+    - '&6pieza)'
+    - '&e2p: +5% daño en el End.'
+    - '&e4p: aliento en cono cada 40 s (80%'
+    - '&eespada); +10% estadísticas en el End.'
+    - '&7No se forja: cae jugando (ver arriba).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45

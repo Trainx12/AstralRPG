@@ -576,17 +576,14 @@ def menus(data=None):
             alias_lines = [l for l in lines if not l.startswith(('open_command:', 'register_command:'))]
             out[alias_id] = '\n'.join(alias_lines) + '\n'
 
+    # 09/12 (dueno): cada sistema abre directo con TODOS sus objetos, recetas y como se consiguen (guia_exp_items).
+    import guia_exp_items as GI
     for idx, entry_data in enumerate(SISTEMAS):
-        sid, titulo = entry_data[0], entry_data[1]
+        sid = entry_data[0]
         dest = f'{INDICE}_{sid}'
-        name, body = pagina_sistema_clasica(idx, entry_data, back_of.get(dest, _exp_menu_id(0)))
-        out[name] = body
-        if sid in RECETAS_EXP:
-            list_id, list_body = _pagina_recetas_lista(sid, titulo, RECETAS_EXP[sid], name)
-            out[list_id] = list_body
-            for rid, rtit, metodo, res, grid in RECETAS_EXP[sid]:
-                d_id, d_body = _pagina_receta_detalle(sid, titulo, rid, rtit, metodo, res, grid, list_id)
-                out[d_id] = d_body
+        prev_id = f'{INDICE}_{SISTEMAS[(idx - 1) % len(SISTEMAS)][0]}'
+        next_id = f'{INDICE}_{SISTEMAS[(idx + 1) % len(SISTEMAS)][0]}'
+        out.update(GI.paginas(entry_data, data, back_of.get(dest, _exp_menu_id(0)), prev_id, next_id))
 
     return out
 

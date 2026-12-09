@@ -1247,6 +1247,10 @@ def export_all(build_previews_flag=True):
                 break
         ic = _crop_cell_icon(ref_name, c, r, grid_override=grid_ov, top_trim=tt, bot_trim=bt, side_trim=st, gold_frame=False)
         ic.save(UI_ICONS_DIR / f'{key}.png')
+    # 09/12: los recortes de arriba quedaban corridos/cortados. botones_ui.py los rehace centrados sobre placa
+    # (estilo Menu Astral) desde ui_icons_origen/ y pisa UI_ICONS_DIR.
+    import botones_ui
+    botones_ui.build()
 
     # 6) Empaquetar build/rediseno/pack-delta.zip (assets/astral/*)
     files, _ = assets()

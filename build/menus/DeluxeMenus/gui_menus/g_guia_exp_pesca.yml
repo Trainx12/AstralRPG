@@ -1,11 +1,11 @@
-menu_title: '&f&#ffe9a8Pesca Astral'
+menu_title: '&f&#ffe9a8Pesca Astral 1/2'
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Canas por tier (y cana de lava),'
@@ -13,34 +13,14 @@ items:
     - '&7marinas.'
     - '&7Cada item pescado tiene uso real'
     - '&7indicado en su ficha ("Sirve para:...").'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Materiales marinos: fabrican canas,'
     - '&7carnadas, Arpon Abisal, Cana de Batalla'
     - '&7y accesorios.'
     - '&7Trofeos por calidad'
     - '&7(Bronce/Plata/Oro/Diamante): coleccion +'
     - '&7venta por plata o canje de premios.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre Pesca desde Menu Astral -> Pesca:'
     - '&7fabrica equipo, vende trofeos por plata'
     - '&7acorde a la'
@@ -51,56 +31,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
-    material: FISHING_ROD
-    slot: 4
-    amount: 1
-    display_name: '&b&lCana Astral'
-    item_model: 'astral:items_expansion/cana_t9_t10'
-    lore:
-    - '&76 canas progresivas + cana de lava.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: COD
-    slot: 5
-    amount: 1
-    display_name: '&6&lPeces Trofeo y Mercader'
-    item_model: 'astral:items_expansion/pez_cometa'
-    lore:
-    - '&7Coleccion + venta por plata segun calidad.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: CRAFTING_TABLE
-    slot: 6
-    amount: 1
-    display_name: '&e&lCrafteos y Recetas'
-    item_model: 'astral:ui_r/recetas'
-    lore:
-    - '&7Ingredientes reales y como se fabrica.'
-    - ''
-    - '&e» Clic para ver recetas'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_rec_pesca'
-  'c6':
+  'c1':
     material: PAPER
-    slot: 7
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Pesca Astral'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -112,6 +51,603 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] pesca<delay=3>'
+  'c2':
+    material: FISHING_ROD
+    slot: 3
+    amount: 1
+    display_name: '&b&lCaña de Madera (T1-T2)'
+    item_model: 'astral:items_expansion/cana_t1_t2'
+    lore:
+    - '&7Velocidad de Pesca: +10%'
+    - '&7Criatura marina: +0.5%'
+    - '&7Requiere tier 1'
+    - '&eSirve para: Pescar más rápido y sacar'
+    - '&ecriaturas/trofeos (Tier 1+).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_t1_t2'
+  'c3':
+    material: FISHING_ROD
+    slot: 4
+    amount: 1
+    display_name: '&b&lCaña de Cobre (T3-T4)'
+    item_model: 'astral:items_expansion/cana_t3_t4'
+    lore:
+    - '&7Velocidad de Pesca: +20%'
+    - '&7Criatura marina: +1%'
+    - '&7Requiere tier 3'
+    - '&eSirve para: Pescar más rápido y sacar'
+    - '&ecriaturas/trofeos (Tier 3+).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_t3_t4'
+  'c4':
+    material: FISHING_ROD
+    slot: 5
+    amount: 1
+    display_name: '&b&lCaña de Coral (T5-T6)'
+    item_model: 'astral:items_expansion/cana_t5_t6'
+    lore:
+    - '&7Velocidad de Pesca: +30%'
+    - '&7Criatura marina: +1.5%'
+    - '&7Requiere tier 5'
+    - '&eSirve para: Pescar más rápido y sacar'
+    - '&ecriaturas/trofeos (Tier 5+).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_t5_t6'
+  'c5':
+    material: FISHING_ROD
+    slot: 6
+    amount: 1
+    display_name: '&b&lCaña Estelar (T7-T8)'
+    item_model: 'astral:items_expansion/cana_t7_t8'
+    lore:
+    - '&7Velocidad de Pesca: +40%'
+    - '&7Criatura marina: +2%'
+    - '&7Requiere tier 7'
+    - '&eSirve para: Pescar más rápido y sacar'
+    - '&ecriaturas/trofeos (Tier 7+).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_t7_t8'
+  'c6':
+    material: FISHING_ROD
+    slot: 7
+    amount: 1
+    display_name: '&b&lCaña Astral (T9-T10)'
+    item_model: 'astral:items_expansion/cana_t9_t10'
+    lore:
+    - '&7Velocidad de Pesca: +50%'
+    - '&7Criatura marina: +2.5%'
+    - '&7Requiere tier 9'
+    - '&eSirve para: Pescar más rápido y sacar'
+    - '&ecriaturas/trofeos (Tier 9+).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_t9_t10'
+  'c7':
+    material: FISHING_ROD
+    slot: 10
+    amount: 1
+    display_name: '&b&lCaña de Lava'
+    item_model: 'astral:items_expansion/cana_lava'
+    lore:
+    - '&7Velocidad de Pesca: +30%'
+    - '&7Criatura marina: +1.5%'
+    - '&7Requiere tier 5'
+    - '&eSirve para: Pescar en lava del Nether y'
+    - '&emejorar tu equipo marino.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_lava'
+  'c8':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&b&lCarnada rápida'
+    item_model: 'astral:items_expansion/carnada_rapida'
+    lore:
+    - '&7Reduce el tiempo de picada (+50%'
+    - '&7velocidad).'
+    - '&eSirve para: pescar más rápido'
+    - '&e(llevándola en mano secundaria o'
+    - '&einventario).'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_carnada_rapida'
+  'c9':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&b&lCarnada de criaturas'
+    item_model: 'astral:items_expansion/carnada_criaturas'
+    lore:
+    - '&7+5% de probabilidad de pescar criaturas'
+    - '&7marinas.'
+    - '&eSirve para: farmear materiales marinos y'
+    - '&eaccesorios Perla.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_carnada_criaturas'
+  'c10':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&b&lCarnada de trofeos'
+    item_model: 'astral:items_expansion/carnada_trofeos'
+    lore:
+    - '&7Sube la probabilidad de peces trofeo de'
+    - '&715% a 35%.'
+    - '&eSirve para: completar colección de'
+    - '&etrofeos y venderlos por millones.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_carnada_trofeos'
+  'c11':
+    material: TRIDENT
+    slot: 14
+    amount: 1
+    display_name: '&d&lArpón Abisal'
+    item_model: 'astral:e7/arpon_abisal'
+    lore:
+    - '&7Arma especial de Pesca Astral.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_arpon_abisal'
+  'c12':
+    material: FISHING_ROD
+    slot: 15
+    amount: 1
+    display_name: '&d&lCaña de Batalla'
+    item_model: 'astral:e7/cana_batalla'
+    lore:
+    - '&7Arma especial de Pesca Astral.'
+    - ''
+    - '&e» Clic para ver la receta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_d_pesca_cana_batalla'
+  'c13':
+    material: PAPER
+    slot: 16
+    amount: 1
+    display_name: '&3Tinta abisal'
+    item_model: 'astral:items_expansion/tinta_abisal'
+    lore:
+    - '&7Material de Calamar Abisal.'
+    - '&eSirve para: Fabricar Caña T3-T4, Carnada'
+    - '&ede Trofeos y vender en Pesca (15.000$).'
+    - '&6Sale de: &fCalamar Abisal &8(Normal)'
+    - '&6Se vende a: &f15.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: PAPER
+    slot: 19
+    amount: 1
+    display_name: '&3Batería de anguila'
+    item_model: 'astral:items_expansion/bateria_anguila'
+    lore:
+    - '&7Material de Anguila Eléctrica.'
+    - '&eSirve para: Fabricar Caña de Batalla y'
+    - '&evender en Pesca (20.000$).'
+    - '&6Sale de: &fAnguila Eléctrica &8(Normal)'
+    - '&6Se vende a: &f20.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&3Caparazón de cangrejo'
+    item_model: 'astral:items_expansion/caparazon_cangrejo'
+    lore:
+    - '&7Material de Cangrejo Acorazado.'
+    - '&eSirve para: Fabricar Caña de Batalla y'
+    - '&evender en Pesca (20.000$).'
+    - '&6Sale de: &fCangrejo Acorazado &8(Normal)'
+    - '&6Se vende a: &f20.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: PAPER
+    slot: 21
+    amount: 1
+    display_name: '&3Escama de serpiente'
+    item_model: 'astral:items_expansion/escama_serpiente'
+    lore:
+    - '&7Material de Serpiente Marina.'
+    - '&eSirve para: Fabricar Arpón Abisal y'
+    - '&evender en Pesca (20.000$).'
+    - '&6Sale de: &fSerpiente Marina &8(Normal)'
+    - '&6Se vende a: &f20.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: PAPER
+    slot: 22
+    amount: 1
+    display_name: '&3Aguijón de medusa'
+    item_model: 'astral:items_expansion/aguijon_medusa'
+    lore:
+    - '&7Material de Medusa Tormenta.'
+    - '&eSirve para: Fabricar Caña T7-T8 y vender'
+    - '&een Pesca (25.000$).'
+    - '&6Sale de: &fMedusa Tormenta &8(Normal)'
+    - '&6Se vende a: &f25.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: PAPER
+    slot: 23
+    amount: 1
+    display_name: '&3Coral del ahogado'
+    item_model: 'astral:items_expansion/coral_ahogado'
+    lore:
+    - '&7Material de Ahogado Ancestral.'
+    - '&eSirve para: Fabricar Caña T5-T6, Carnada'
+    - '&ede Criaturas y vender en Pesca'
+    - '&e(25.000$).'
+    - '&6Sale de: &fAhogado Ancestral &8(Normal)'
+    - '&6Se vende a: &f25.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: PAPER
+    slot: 24
+    amount: 1
+    display_name: '&3Diente de tiburón'
+    item_model: 'astral:items_expansion/diente_tiburon'
+    lore:
+    - '&7Material raro de Tiburón Astral.'
+    - '&eSirve para: Fabricar Arpón Abisal, Caña'
+    - '&eT9-T10 y vender en Pesca (250.000$).'
+    - '&6Sale de: &fTiburón Astral &8(Rara)'
+    - '&6Se vende a: &f250.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: PAPER
+    slot: 25
+    amount: 1
+    display_name: '&3Escama de salamandra'
+    item_model: 'astral:items_expansion/escama_salamandra'
+    lore:
+    - '&7Material de Salamandra de Magma.'
+    - '&eSirve para: Fabricar Caña de Lava y'
+    - '&evender en Pesca (35.000$).'
+    - '&6Sale de: &fSalamandra de Magma &8(Normal)'
+    - '&6Se vende a: &f35.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: PAPER
+    slot: 28
+    amount: 1
+    display_name: '&3Núcleo de magma marino'
+    item_model: 'astral:items_expansion/nucleo_magma_marino'
+    lore:
+    - '&7Material raro de Gólem de Magma Marino.'
+    - '&eSirve para: Fabricar Caña de Lava, Caña'
+    - '&eT9-T10 y vender en Pesca (350.000$).'
+    - '&6Sale de: &fGólem de Magma Marino &8(Rara)'
+    - '&6Se vende a: &f350.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: PAPER
+    slot: 29
+    amount: 1
+    display_name: '&3Perla del Leviatán'
+    item_model: 'astral:items_expansion/perla_leviatan'
+    lore:
+    - '&7Drop legendario del Leviatán Astral.'
+    - '&eSirve para: Fabricar Caña T9-T10, canje'
+    - '&elegendario o vender en Pesca'
+    - '&e(5.000.000$).'
+    - '&6Sale de: &fLeviatán Astral &8(Legendaria)'
+    - '&6Se vende a: &f5.000.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: PAPER
+    slot: 30
+    amount: 1
+    display_name: '&3Tentáculo abisal'
+    item_model: 'astral:items_expansion/tentaculo_abisal'
+    lore:
+    - '&7Material de Tentáculo Errante.'
+    - '&eSirve para: Fabricar Caña T7-T8, Carnada'
+    - '&eRápida y vender en Pesca (25.000$).'
+    - '&6Sale de: &fTentáculo Errante &8(Normal)'
+    - '&6Se vende a: &f25.000$'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c24':
+    material: COD
+    slot: 31
+    amount: 1
+    display_name: '&ePez Lumen'
+    item_model: 'astral:items_expansion/pez_lumen'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c25':
+    material: COD
+    slot: 32
+    amount: 1
+    display_name: '&eTrucha Estelar'
+    item_model: 'astral:items_expansion/trucha_estelar'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c26':
+    material: COD
+    slot: 33
+    amount: 1
+    display_name: '&ePez Luna'
+    item_model: 'astral:items_expansion/pez_luna'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c27':
+    material: COD
+    slot: 34
+    amount: 1
+    display_name: '&ePez Globo de Cristal'
+    item_model: 'astral:items_expansion/pez_globo_cristal'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c28':
+    material: COD
+    slot: 37
+    amount: 1
+    display_name: '&eAnguila Aurora'
+    item_model: 'astral:items_expansion/anguila_aurora'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c29':
+    material: COD
+    slot: 38
+    amount: 1
+    display_name: '&eRaya Nebulosa'
+    item_model: 'astral:items_expansion/raya_nebulosa'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c30':
+    material: COD
+    slot: 39
+    amount: 1
+    display_name: '&ePez Espada Solar'
+    item_model: 'astral:items_expansion/pez_espada_solar'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c31':
+    material: COD
+    slot: 40
+    amount: 1
+    display_name: '&eCarpa de Oro Viejo'
+    item_model: 'astral:items_expansion/carpa_oro_viejo'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(25k$–2,5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fríos del Survival, Océano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c32':
+    material: COD
+    slot: 41
+    amount: 1
+    display_name: '&ePez Linterna Abisal'
+    item_model: 'astral:items_expansion/pez_linterna_abisal'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(50k$–5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fOcéano Astral'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c33':
+    material: COD
+    slot: 42
+    amount: 1
+    display_name: '&eSalmón de Magma'
+    item_model: 'astral:items_expansion/salmon_magma'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(50k$–5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &flava del Nether'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c34':
+    material: COD
+    slot: 43
+    amount: 1
+    display_name: '&ePez Fantasma'
+    item_model: 'astral:items_expansion/pez_fantasma'
+    lore:
+    - '&7Pez trofeo de Pesca Astral.'
+    - '&eSirve para: Colección + vender en /pesca'
+    - '&e(50k$–5M$ según calidad) o canjear por'
+    - '&epremios.'
+    - '&6Dónde: &fOcéano Astral, lava del Nether'
+    - '&7Calidad Bronce / Plata / Oro / Diamante'
+    - '&7al pescarlo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45
@@ -150,7 +686,7 @@ items:
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_guia_exp_colecciones'
+    - '[openguimenu] g_guia_exp_pesca_2'
   'indice':
     material: PAPER
     slot: 49

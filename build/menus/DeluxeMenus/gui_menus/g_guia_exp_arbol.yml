@@ -2,10 +2,10 @@ menu_title: '&f�
 size: 54
 items:
   'c0':
-    material: PAPER
+    material: KNOWLEDGE_BOOK
     slot: 1
     amount: 1
-    display_name: '&6&lQue es'
+    display_name: '&6&lQue es y como se usa'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Arbol de 21 mejoras permanentes para'
@@ -13,31 +13,11 @@ items:
     - '&7poderes.'
     - '&7Tu Corazon Astral sube con tus minerales'
     - '&7y tu XP de Mineria (retroactivo).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c1':
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:ui_r/como_consigue'
-    lore:
+    - '&7'
     - '&7Cada nivel del Corazon Astral te da 3'
     - '&7puntos para gastar en el arbol.'
     - '&7Los puntos no se pierden al renacer.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c2':
-    material: PAPER
-    slot: 3
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:ui_r/como_usa'
-    lore:
+    - '&7'
     - '&7Abre el Arbol Minero desde el Menu'
     - '&7Astral: clic en cada nodo para'
     - '&7mejorarlo,'
@@ -48,39 +28,15 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'c3':
+  'c1':
     material: PAPER
-    slot: 4
-    amount: 1
-    display_name: '&b&lCorazon Astral'
-    item_model: 'astral:ui_r/corazon'
-    lore:
-    - '&7+3 puntos por nivel (retroactivo).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c4':
-    material: DIAMOND_PICKAXE
-    slot: 5
-    amount: 1
-    display_name: '&e&lHabilidades Mineras'
-    item_model: 'astral:menu/icon_arbol_minero'
-    lore:
-    - '&721 nodos + 3 habilidades activas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'c5':
-    material: PAPER
-    slot: 6
+    slot: 2
     amount: 1
     display_name: '&a&lAbrir Arbol Minero'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
-    - ''
+    - '&7'
     - '&e» Clic para abrir'
     enchantments:
     - 'unbreaking;1'
@@ -92,6 +48,323 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] arbolminero<delay=3>'
+  'c2':
+    material: PAPER
+    slot: 3
+    amount: 1
+    display_name: '&b&lCorazon Astral'
+    item_model: 'astral:ui_r/corazon'
+    lore:
+    - '&7Sube con los minerales que picás y tu XP'
+    - '&7de Minería (cuenta lo que ya picaste).'
+    - '&7Cada nivel da 3 puntos para el árbol. No'
+    - '&7se pierden al renacer.'
+    - '&7Picar en Survival, Nether, End y Minas'
+    - '&7Astrales suma.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c3':
+    material: GOLDEN_PICKAXE
+    slot: 4
+    amount: 1
+    display_name: '&ePulso de piedra'
+    lore:
+    - '&6Rama: &fVelocidad'
+    - '&a+1 carga de Prisa por rango; cada 3'
+    - '&acargas sube un nivel (tope III)'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c4':
+    material: GOLDEN_PICKAXE
+    slot: 5
+    amount: 1
+    display_name: '&eManos de oro'
+    lore:
+    - '&6Rama: &fVelocidad'
+    - '&a+1 carga de Prisa por rango; cada 3'
+    - '&acargas sube un nivel (tope III)'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Pulso de piedra'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c5':
+    material: GOLDEN_PICKAXE
+    slot: 6
+    amount: 1
+    display_name: '&ePrisa Astral'
+    lore:
+    - '&6Rama: &fVelocidad'
+    - '&a+1 carga de Prisa por rango; cada 3'
+    - '&acargas sube un nivel (tope III)'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Manos de oro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c6':
+    material: EMERALD
+    slot: 7
+    amount: 1
+    display_name: '&eVeta afortunada'
+    lore:
+    - '&6Rama: &fFortuna'
+    - '&a+2% de probabilidad de duplicar drops'
+    - '&apor rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c7':
+    material: EMERALD
+    slot: 10
+    amount: 1
+    display_name: '&eGema oculta'
+    lore:
+    - '&6Rama: &fFortuna'
+    - '&a+2% de probabilidad de duplicar drops'
+    - '&apor rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Veta afortunada'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c8':
+    material: EMERALD
+    slot: 11
+    amount: 1
+    display_name: '&eFortuna Astral'
+    lore:
+    - '&6Rama: &fFortuna'
+    - '&a+2% de probabilidad de duplicar drops'
+    - '&apor rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Gema oculta'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c9':
+    material: PISTON
+    slot: 12
+    amount: 1
+    display_name: '&eMotor Astral'
+    lore:
+    - '&6Rama: &fTaladros'
+    - '&a+1 carga de Prisa por rango con taladro'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c10':
+    material: PISTON
+    slot: 13
+    amount: 1
+    display_name: '&eFiltro de polvo'
+    lore:
+    - '&6Rama: &fTaladros'
+    - '&a+5% polvo por rango con taladro'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Motor Astral'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c11':
+    material: PISTON
+    slot: 14
+    amount: 1
+    display_name: '&eBroca de gemas'
+    lore:
+    - '&6Rama: &fTaladros'
+    - '&a+2% duplicar drops por rango con taladro'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Filtro de polvo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c12':
+    material: GOLD_INGOT
+    slot: 15
+    amount: 1
+    display_name: '&eBolsillo de plata'
+    lore:
+    - '&6Rama: &fPlata'
+    - '&a+1% de venta rápida de Minas por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c13':
+    material: GOLD_INGOT
+    slot: 16
+    amount: 1
+    display_name: '&eMercader minero'
+    lore:
+    - '&6Rama: &fPlata'
+    - '&a+1% de venta rápida de Minas por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Bolsillo de plata'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c14':
+    material: GOLD_INGOT
+    slot: 19
+    amount: 1
+    display_name: '&eTesoro Astral'
+    lore:
+    - '&6Rama: &fPlata'
+    - '&a+1% de venta rápida de Minas por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Mercader minero'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c15':
+    material: GLOWSTONE_DUST
+    slot: 20
+    amount: 1
+    display_name: '&ePolvo brillante'
+    lore:
+    - '&6Rama: &fPolvo'
+    - '&a+5% de polvo por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c16':
+    material: GLOWSTONE_DUST
+    slot: 21
+    amount: 1
+    display_name: '&eTamiz dorado'
+    lore:
+    - '&6Rama: &fPolvo'
+    - '&a+5% de polvo por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Polvo brillante'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c17':
+    material: GLOWSTONE_DUST
+    slot: 22
+    amount: 1
+    display_name: '&eNúcleo de polvo'
+    lore:
+    - '&6Rama: &fPolvo'
+    - '&a+5% de polvo por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Tamiz dorado'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c18':
+    material: CHEST
+    slot: 23
+    amount: 1
+    display_name: '&eReserva de prisa'
+    lore:
+    - '&6Rama: &fReserva'
+    - '&a+1 carga de Prisa por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c19':
+    material: CHEST
+    slot: 24
+    amount: 1
+    display_name: '&eReserva de fortuna'
+    lore:
+    - '&6Rama: &fReserva'
+    - '&a+1% duplicar drops por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 4'
+    - '&7Antes necesitás: Reserva de prisa'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c20':
+    material: CHEST
+    slot: 25
+    amount: 1
+    display_name: '&eReserva de polvo'
+    lore:
+    - '&6Rama: &fReserva'
+    - '&a+5% polvo por rango'
+    - '&7Rangos: 3 · se abre con Corazón Nv 7'
+    - '&7Antes necesitás: Reserva de fortuna'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c21':
+    material: NETHER_STAR
+    slot: 30
+    amount: 1
+    display_name: '&ePulso Minero'
+    lore:
+    - '&6Rama: &fActivas'
+    - '&aÁrea 3×3 durante 5 s · enfriamiento 180'
+    - '&as'
+    - '&7Rangos: 1 · se abre con Corazón Nv 3'
+    - '&7Habilidad activa: clic derecho en el'
+    - '&7árbol para elegirla.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c22':
+    material: NETHER_STAR
+    slot: 31
+    amount: 1
+    display_name: '&eLluvia de Gemas'
+    lore:
+    - '&6Rama: &fActivas'
+    - '&aDoble drop durante 10 s · enfriamiento'
+    - '&a180 s'
+    - '&7Rangos: 1 · se abre con Corazón Nv 3'
+    - '&7Habilidad activa: clic derecho en el'
+    - '&7árbol para elegirla.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'c23':
+    material: NETHER_STAR
+    slot: 32
+    amount: 1
+    display_name: '&eOjo del Topo'
+    lore:
+    - '&6Rama: &fActivas'
+    - '&aResalta hasta 32 minerales cercanos'
+    - '&adurante 15 s · enfriamiento 120 s'
+    - '&7Rangos: 1 · se abre con Corazón Nv 3'
+    - '&7Habilidad activa: clic derecho en el'
+    - '&7árbol para elegirla.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'volver':
     material: PAPER
     slot: 45
