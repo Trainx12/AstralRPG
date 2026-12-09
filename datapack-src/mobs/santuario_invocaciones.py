@@ -45,6 +45,8 @@ def definitions():
         sk = ['addtag{tag=santuario.adds} @self ~onSpawn',
               'addtag{tag=astral.mt5} @self ~onSpawn',
               'addtag{tag=astral.seen} @self ~onSpawn',
+              'skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn',
+              'skill{s=SAN_ADD_VIDA} @self ~onDamaged',
               'skill{s=AST_MUERTE} @self ~onDeath']
         if model:
             sk += [f'skill{{s={model}}} @self ~onSpawn', f'skill{{s={model}}} @self ~onLoad']
@@ -77,6 +79,21 @@ def definitions():
         'randomskill{skills=SAN_ADD_UNO_ARQUERO,SAN_ADD_UNO_NIGROMANTE;sync=true} @self'])
     skills['SAN_ADD_LIMPIA'] = dict(Skills=[f'remove @MobsInRadius{{types={",".join(IDS)};r=320}}'])
     skills['SAN_ADD_COLOSO_F2'] = dict(Skills=['addtag{tag=mina.f2} @self'])
+    # 08/12: los ayudantes llevan astral.seen (para que mob/roll no les duplique la vida) pero deben
+    # mostrar [T#] Nombre ❤ vida con el tier real de esa copia del Santuario (T5 normal, T10 renacida).
+    nombre_cmds = ['command{c="scoreboard players set #mt astral.tmp 5"} @self']
+    for w in copias(WORLD):
+        nombre_cmds.append(
+            f'command{{c="execute if score {w} astral.renmaz matches 1 run scoreboard players set #mt astral.tmp 10"}} '
+            f'@self ?world{{w={w},world_minecraft_{w}}}')
+    nombre_cmds += [
+        'command{c="execute as <caster.uuid> run scoreboard players operation @s astral.mt = #mt astral.tmp"} @self',
+        'command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] run function astral:mob/nombre"} @self',
+    ]
+    skills['SAN_ADD_NOMBRE'] = dict(Skills=nombre_cmds)
+    skills['SAN_ADD_VIDA'] = dict(Cooldown=0.25, Skills=[
+        'delay 1',
+        'command{c="execute as <caster.uuid> if entity @s[tag=astral.hpname] run function astral:mob/vida"} @self'])
     from mobs import mythic
     for name, data in yaml.safe_load(mythic.metaskills()).items():
         if any(name.startswith('AST_FASE_astral_' + k + '_') for k in ('chaman', 'momia', 'yeti', 'golem_forja')):

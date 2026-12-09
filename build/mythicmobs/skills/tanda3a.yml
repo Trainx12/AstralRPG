@@ -7,10 +7,10 @@ AST_PLANTA_INICIO:
   - skill{s=AST_PLANTA_MODELO} @self
 AST_PLANTA_MODELO:
   Skills:
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.418453"} @self
-  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.851072"} @self
-  - model{m=astral_bosque_planta;s=0.885057} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
-  - model{m=astral_bosque_planta;s=1} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.418453";sync=true} @self
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 0.851072";sync=true} @self
+  - model{m=astral_bosque_planta;s=0.885057;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+  - model{m=astral_bosque_planta;s=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
 AST_PLANTA_MORDIDA:
   Skills:
   - state{s=attack} @self

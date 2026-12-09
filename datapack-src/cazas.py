@@ -69,11 +69,17 @@ def menu_access(body):
 
 
 def mythic(cfg):
+    from mobs.tamanos import spawn_skills
     result={}
     for k,row in cfg['hunts'].items():
-        result[row['mob']]=dict(Type={'colmena':'SPIDER','eclipse':'WOLF','brasas':'IRON_GOLEM','vacio':'IRON_GOLEM'}[k],Display=row['name'],Health=2000,
+        entity={'colmena':'SPIDER','eclipse':'WOLF','brasas':'IRON_GOLEM','vacio':'IRON_GOLEM'}[k]
+        # 08/12: tamano final desde el nacimiento con sync=true (sin ajuste tardio de AstralTamanos).
+        model_skills=(spawn_skills(row['mob'],1.0,entity,initial_scale=1)
+                      if entity!='WOLF' else [f'model{{m={row["mob"]};s=1.0;sync=true}} @self ~onSpawn',
+                                              f'model{{m={row["mob"]};s=1.0;sync=true}} @self ~onLoad'])
+        result[row['mob']]=dict(Type=entity,Display=row['name'],Health=2000,
             Options=dict(PreventOtherDrops=True,PreventSunburn=True,Despawn=False,Silent=True,FollowRange=48,PreventRandomEquipment=True),
-            Skills=[f'model{{m={row["mob"]};s=1.0}} @self ~onSpawn','addtag{tag=astral.jefe} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn','state{s=spawn} @self ~onSpawn','state{s=death} @self ~onDeath'])
+            Skills=[*model_skills,'addtag{tag=astral.jefe} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn','state{s=spawn} @self ~onSpawn','state{s=death} @self ~onDeath'])
     result['astral_npc_maestra_gremio']=dict(Type='VILLAGER',Display='&6Maestra del Gremio',Health=100,Options=dict(NoAI=True,Invincible=True,Silent=True,PreventOtherDrops=True,Despawn=False),Skills=['model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn','state{s=hablar} @self ~onInteract','addtag{tag=astral.sincombate} @self ~onSpawn'])
     return yaml.safe_dump(result,allow_unicode=True,sort_keys=False)
 

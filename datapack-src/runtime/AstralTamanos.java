@@ -42,6 +42,9 @@ public final class AstralTamanos extends JavaPlugin {
     int ajustados, redibujados, reenviados;
     /** Identidad del tracker: un mismo UUID recibe trackers nuevos al cargar el chunk. */
     final Map<EntityTracker, Double> ultimaEscala = new IdentityHashMap<>();
+    final Set<EntityTracker> reenviando = Collections.newSetFromMap(new IdentityHashMap<>());
+    java.lang.reflect.Field fGlobalState, fPerPlayerState, fUpdateCurrent;
+    boolean reflexionLista;
     ModelEventListener creaciones;
     org.bukkit.NamespacedKey kVisible;
 
@@ -52,10 +55,15 @@ public final class AstralTamanos extends JavaPlugin {
         excluir = getConfig().getStringList("excluir-modelos");
         mundosExcluidos = getConfig().getStringList("mundos-excluidos");
         creaciones = BetterModel.eventBus().subscribe(this::isEnabled, CreateEntityTrackerEvent.class, event -> {
-            // El evento puede llegar durante la lectura del NBT, antes de restaurar los atributos.
-            // Registrar en el hilo principal y observar tambien el paso 1 -> escala final.
+            // 08/12: capturar la escala en el instante de creacion (incluso si el evento llega desde un hilo async
+            // antes de que termine el comando attribute en el hilo principal) para detectar cualquier cambio posterior.
             EntityTracker t = event.tracker();
-            Bukkit.getScheduler().runTask(this, () -> { if (!t.isClosed()) redibujar(t); });
+            double inicial = t.scaler().scale(t);
+            Bukkit.getScheduler().runTask(this, () -> {
+                if (t.isClosed()) return;
+                ultimaEscala.putIfAbsent(t, inicial);
+                redibujar(t);
+            });
         });
         Bukkit.getScheduler().runTaskTimer(this, this::vigilar, 1, 1);
         Bukkit.getScheduler().runTaskLater(this, this::leerModelos, 40);
@@ -65,11 +73,12 @@ public final class AstralTamanos extends JavaPlugin {
     @Override public void onDisable() {
         if (creaciones != null) creaciones.unregister();
         ultimaEscala.clear();
+        reenviando.clear();
     }
 
     void vigilar() {
         for (EntityTracker t : new ArrayList<>(ultimaEscala.keySet())) {
-            if (t.isClosed()) ultimaEscala.remove(t);
+            if (t.isClosed()) { ultimaEscala.remove(t); reenviando.remove(t); }
             else redibujar(t);
         }
     }
@@ -164,33 +173,80 @@ public final class AstralTamanos extends JavaPlugin {
     /**
      * 26/11/2026: jefes "desarmados" (cabeza flotando, piezas separadas). BetterModel lee la escala en vivo pero solo
      * reenvia las piezas que la animacion mueve; si la escala cambia despues de aparecer (este plugin, skills de MythicMobs),
-     * las piezas quietas quedan con el tamano viejo. Cuando cambia, forzar que reenvie todas (ahora y 2 ticks despues).
+     * las piezas quietas quedan con el tamano viejo.
+     * 08/12/2026 (v1.4.0): en BetterModel 3.6.0, hide()/show() y forceUpdate() solo reenvian sendEntityData, NO recalculan
+     * ni reenvian DisplayTransformer. Hay que marcar updateCurrent en cada hueso (global + por jugador) para que el frame
+     * siguiente recalcule todas las transformaciones con la escala nueva, y luego remove+spawn en el registry para quienes
+     * ya miraban, dejandolos igual que un jugador que llega despues.
      */
+    void marcarHuesos(EntityTracker t) {
+        try {
+            if (!reflexionLista) {
+                var boneCls = kr.toxicity.model.api.bone.RenderedBone.class;
+                fGlobalState = boneCls.getDeclaredField("globalState"); fGlobalState.setAccessible(true);
+                fPerPlayerState = boneCls.getDeclaredField("perPlayerState"); fPerPlayerState.setAccessible(true);
+                fUpdateCurrent = fGlobalState.getType().getDeclaredField("updateCurrent"); fUpdateCurrent.setAccessible(true);
+                reflexionLista = true;
+            }
+            for (var bone : t.bones()) {
+                Object gs = fGlobalState.get(bone);
+                if (gs != null) ((java.util.concurrent.atomic.AtomicBoolean) fUpdateCurrent.get(gs)).set(true);
+                Object map = fPerPlayerState.get(bone);
+                if (map instanceof Map<?, ?> per) {
+                    for (Object st : per.values())
+                        if (st != null) ((java.util.concurrent.atomic.AtomicBoolean) fUpdateCurrent.get(st)).set(true);
+                }
+            }
+        } catch (Throwable ex) {
+            getLogger().warning("No pude marcar huesos de " + t.name() + ": " + ex.getMessage());
+        }
+    }
+
     void redibujar(EntityTracker t) {
         // ModelScaler.entity() YA incluye el atributo de la entidad. No multiplicarlo otra vez.
         double total = t.scaler().scale(t);
         Double antes = ultimaEscala.put(t, total);
         if (antes != null && Math.abs(antes - total) < 1e-4) return;
+        marcarHuesos(t);
         t.forceUpdate(true);
-        Bukkit.getScheduler().runTaskLater(this, () -> { if (!t.isClosed()) t.forceUpdate(true); }, 2);
-        // 02/12 (dueno: "ellos lo ven mal y yo lo veo bien"): forceUpdate no alcanza para quien YA estaba mirando cuando
-        // cambio la escala (los jugadores que pelean); quien llega despues recibe el modelo nuevo entero y lo ve bien.
-        // Hacer lo mismo con los que miran: borrar el modelo de su pantalla y volver a mandarlo con el tamano final.
+        t.refresh();
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (!t.isClosed()) { marcarHuesos(t); t.forceUpdate(true); }
+        }, 2);
         if (antes != null) volverAMandar(t);
         redibujados++;
     }
 
     void volverAMandar(EntityTracker t) {
-        List<kr.toxicity.model.api.platform.PlatformPlayer> vistos = new ArrayList<>();
-        for (Player p : Bukkit.getOnlinePlayers()) {
-            var pp = kr.toxicity.model.api.bukkit.platform.BukkitAdapter.adapt(p);
-            if (t.isSpawned(p.getUniqueId()) && !t.isHide(pp) && t.hide(pp)) vistos.add(pp);
-        }
-        if (vistos.isEmpty()) return;
+        if (!reenviando.add(t)) return;
+        // Esperar 2 ticks a que BetterModel (loop de 25 ms) recalcule todas las transformaciones con la escala nueva,
+        // y luego retirar y volver a spawnear el modelo completo para cada espectador que ya lo estaba viendo.
         Bukkit.getScheduler().runTaskLater(this, () -> {
-            for (var pp : vistos) if (!t.isClosed()) t.show(pp);
-        }, 3);
-        reenviados += vistos.size();
+            try {
+                if (t.isClosed()) { reenviando.remove(t); return; }
+                marcarHuesos(t);
+                var reg = t.registry();
+                List<Player> vistos = new ArrayList<>();
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    var pp = kr.toxicity.model.api.bukkit.platform.BukkitAdapter.adapt(p);
+                    if (t.isSpawned(p.getUniqueId()) && !t.isHide(pp) && reg.remove(pp)) vistos.add(p);
+                }
+                if (vistos.isEmpty()) { reenviando.remove(t); return; }
+                reenviados += vistos.size();
+                Bukkit.getScheduler().runTaskLater(this, () -> {
+                    reenviando.remove(t);
+                    if (t.isClosed()) return;
+                    for (Player p : vistos) {
+                        if (!p.isOnline()) continue;
+                        var pp = kr.toxicity.model.api.bukkit.platform.BukkitAdapter.adapt(p);
+                        if (!t.isHide(pp)) reg.spawn(pp);
+                    }
+                }, 2);
+            } catch (Throwable ex) {
+                reenviando.remove(t);
+                getLogger().warning("No pude reenviar " + t.name() + ": " + ex.getMessage());
+            }
+        }, 2);
     }
 
     boolean ajustar(LivingEntity e, EntityTracker t) {

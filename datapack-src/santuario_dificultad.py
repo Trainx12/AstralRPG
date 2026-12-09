@@ -89,7 +89,7 @@ def sanctuary_models():
         'addtag{tag=astral.seen} @self',
         'command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self',
         'command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self',
-        f'model{{m={m};s=2}} @self',
+        f'model{{m={m};sync=true;s=2}} @self',
         *([ 'delay 2', f'tint{{c={tints[k]}}} @self'] if k in tints else [])]) for k, m in models.items()}
 
 

@@ -78,8 +78,16 @@ class SantuarioInvocacionesTests(unittest.TestCase):
             self.assertTrue(mob['Options']['Glowing'])
             self.assertFalse(mob['Options']['Despawn'])
             self.assertIn('addtag{tag=astral.mt5} @self ~onSpawn', mob['Skills'])
+            self.assertIn('skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn', mob['Skills'])
+            self.assertIn('skill{s=SAN_ADD_VIDA} @self ~onDamaged', mob['Skills'])
             self.assertNotIn('mob/roll', str(mob))
             self.assertIn(mid, str(self.skills['SAN_ADD_LIMPIA']))
+        nombre = self.skills['SAN_ADD_NOMBRE']['Skills']
+        self.assertIn('scoreboard players set #mt astral.tmp 5', nombre[0])
+        self.assertTrue(any('santuario_azeroth astral.renmaz matches 1' in s and '#mt astral.tmp 10' in s for s in nombre))
+        self.assertTrue(any('santuario_azeroth_6 astral.renmaz matches 1' in s and '#mt astral.tmp 10' in s for s in nombre))
+        self.assertTrue(any('astral:mob/nombre' in s for s in nombre))
+        self.assertTrue(any('astral:mob/vida' in s for s in self.skills['SAN_ADD_VIDA']['Skills']))
         self.assertFalse(any('summon{' in str(data) for name, data in self.skills.items()
                              if name.startswith('SAN_ADD_AST_FASE_')))
 

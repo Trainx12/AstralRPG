@@ -10,7 +10,26 @@ astral_rey_colmena:
     FollowRange: 48
     PreventRandomEquipment: true
   Skills:
-  - model{m=astral_rey_colmena;s=1.0} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 2.798579";sync=true} @self
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 1.679147";sync=true}
+    @self ~onSpawn
+  - model{m=astral_rey_colmena;s=0.357324;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - model{m=astral_rey_colmena;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 2.798579";sync=true} @self
+    ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 1.679147";sync=true}
+    @self ~onLoad
+  - model{m=astral_rey_colmena;s=0.357324;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
+  - model{m=astral_rey_colmena;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
@@ -28,7 +47,8 @@ astral_lobo_eclipse:
     FollowRange: 48
     PreventRandomEquipment: true
   Skills:
-  - model{m=astral_lobo_eclipse;s=1.0} @self ~onSpawn
+  - model{m=astral_lobo_eclipse;s=1.0;sync=true} @self ~onSpawn
+  - model{m=astral_lobo_eclipse;s=1.0;sync=true} @self ~onLoad
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
@@ -46,7 +66,26 @@ astral_senor_brasas:
     FollowRange: 48
     PreventRandomEquipment: true
   Skills:
-  - model{m=astral_senor_brasas;s=1.0} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 1.633128";sync=true} @self
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 0.979877";sync=true}
+    @self ~onSpawn
+  - model{m=astral_senor_brasas;s=0.612322;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - model{m=astral_senor_brasas;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 1.633128";sync=true} @self
+    ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 0.979877";sync=true}
+    @self ~onLoad
+  - model{m=astral_senor_brasas;s=0.612322;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
+  - model{m=astral_senor_brasas;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn
@@ -64,7 +103,26 @@ astral_coloso_vacio:
     FollowRange: 48
     PreventRandomEquipment: true
   Skills:
-  - model{m=astral_coloso_vacio;s=1.0} @self ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 1.754694";sync=true} @self
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 1.052816";sync=true}
+    @self ~onSpawn
+  - model{m=astral_coloso_vacio;s=0.5699;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - model{m=astral_coloso_vacio;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onSpawn
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:scale base set 1.754694";sync=true} @self
+    ~onLoad
+  - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary
+    run attribute <caster.uuid> minecraft:step_height base set 1.052816";sync=true}
+    @self ~onLoad
+  - model{m=astral_coloso_vacio;s=0.5699;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
+  - model{m=astral_coloso_vacio;s=1;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6}
+    ~onLoad
   - addtag{tag=astral.jefe} @self ~onSpawn
   - addtag{tag=astral.sinestados} @self ~onSpawn
   - addtag{tag=clearlag_exclude} @self ~onSpawn

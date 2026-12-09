@@ -113,19 +113,22 @@ def preset_skills(model,s,entity,mundos_santuario=None,initial_scale=None,sanctu
     guard='execute unless predicate astral:in_sanctuary run '
     w=','.join(dict.fromkeys(w for name in mundos_santuario
                for w in (name, 'world_minecraft_' + name.removeprefix('world_minecraft_'))))
-    result = [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}"}} @self',
-            f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,n*.6)):.6f}"}} @self',
-            f'model{{m={model};s={s2}}} @self ?!world{{w={w}}}',
-            f'model{{m={model};s={s:g}}} @self ?world{{w={w}}}']
+    result = [f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:scale base set {n}";sync=true}} @self',
+            f'command{{c="execute at <caster.uuid> run {guard}attribute <caster.uuid> minecraft:step_height base set {max(.6,min(8,n*.6)):.6f}";sync=true}} @self',
+            f'model{{m={model};s={s2};sync=true}} @self ?!world{{w={w}}}',
+            f'model{{m={model};s={s:g};sync=true}} @self ?world{{w={w}}}']
     if sanctuary_scale is not None:
-        result.insert(2, f'command{{c="attribute <caster.uuid> minecraft:scale base set {sanctuary_scale}"}} @self ?world{{w={w}}}')
+        result.insert(2, f'command{{c="attribute <caster.uuid> minecraft:scale base set {sanctuary_scale}";sync=true}} @self ?world{{w={w}}}')
     return result
 
 
 def spawn_skills(model,s,entity,initial_scale=1):
-    """Misma secuencia en spawn/load, siempre atributos antes de crear el tracker."""
-    return [f'{row} ~{event}' for event in ('onSpawn','onLoad')
-            for row in preset_skills(model,s,entity,initial_scale=initial_scale)]
+    """Misma secuencia en spawn/load, siempre atributos antes de crear el tracker.
+    En lineas directas ~onSpawn/~onLoad, delay=1 en model{} garantiza que attribute minecraft:scale
+    ya corrio antes de crear el tracker (igual que en los MetaSkill AST_MODEL_*)."""
+    rows = preset_skills(model,s,entity,initial_scale=initial_scale)
+    rows = [r.replace(';sync=true}', ';delay=1;sync=true}') if r.startswith('model{') else r for r in rows]
+    return [f'{row} ~{event}' for event in ('onSpawn','onLoad') for row in rows]
 
 def rows():
     from mobs.mythic import MOBS,ELITES,ANCESTRALES

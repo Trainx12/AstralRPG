@@ -46,6 +46,31 @@ SAN_ADD_LIMPIA:
 SAN_ADD_COLOSO_F2:
   Skills:
   - addtag{tag=mina.f2} @self
+SAN_ADD_NOMBRE:
+  Skills:
+  - 'command{c="scoreboard players set #mt astral.tmp 5"} @self'
+  - 'command{c="execute if score santuario_azeroth astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth,world_minecraft_santuario_azeroth}'
+  - 'command{c="execute if score santuario_azeroth_2 astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth_2,world_minecraft_santuario_azeroth_2}'
+  - 'command{c="execute if score santuario_azeroth_3 astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth_3,world_minecraft_santuario_azeroth_3}'
+  - 'command{c="execute if score santuario_azeroth_4 astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth_4,world_minecraft_santuario_azeroth_4}'
+  - 'command{c="execute if score santuario_azeroth_5 astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth_5,world_minecraft_santuario_azeroth_5}'
+  - 'command{c="execute if score santuario_azeroth_6 astral.renmaz matches 1 run scoreboard
+    players set #mt astral.tmp 10"} @self ?world{w=santuario_azeroth_6,world_minecraft_santuario_azeroth_6}'
+  - 'command{c="execute as <caster.uuid> run scoreboard players operation @s astral.mt
+    = #mt astral.tmp"} @self'
+  - command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] run function
+    astral:mob/nombre"} @self
+SAN_ADD_VIDA:
+  Cooldown: 0.25
+  Skills:
+  - delay 1
+  - command{c="execute as <caster.uuid> if entity @s[tag=astral.hpname] run function
+    astral:mob/vida"} @self
 SAN_ADD_AST_FASE_astral_momia_2:
   Skills:
   - addtag{tag=astral.fase2} @self
@@ -138,13 +163,13 @@ SAN_MODELO_COLOSO_MUSGOSO:
   - addtag{tag=astral.seen} @self
   - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
   - command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self
-  - model{m=astral_coloso_musgoso;s=2} @self
+  - model{m=astral_coloso_musgoso;sync=true;s=2} @self
 SAN_MODELO_CHAMAN:
   Skills:
   - addtag{tag=astral.seen} @self
   - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
   - command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self
-  - model{m=astral_chaman;s=2} @self
+  - model{m=astral_chaman;sync=true;s=2} @self
   - delay 2
   - tint{c=7CFF6A} @self
 SAN_MODELO_MOMIA:
@@ -152,7 +177,7 @@ SAN_MODELO_MOMIA:
   - addtag{tag=astral.seen} @self
   - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
   - command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self
-  - model{m=astral_momia;s=2} @self
+  - model{m=astral_momia;sync=true;s=2} @self
   - delay 2
   - tint{c=FFD24A} @self
 SAN_MODELO_YETI:
@@ -160,7 +185,7 @@ SAN_MODELO_YETI:
   - addtag{tag=astral.seen} @self
   - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
   - command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self
-  - model{m=astral_yeti;s=2} @self
+  - model{m=astral_yeti;sync=true;s=2} @self
   - delay 2
   - tint{c=9FE8FF} @self
 SAN_MODELO_GOLEM_FORJA:
@@ -168,6 +193,6 @@ SAN_MODELO_GOLEM_FORJA:
   - addtag{tag=astral.seen} @self
   - command{c="attribute <caster.uuid> minecraft:scale base set 1"} @self
   - command{c="attribute <caster.uuid> minecraft:step_height base set 0.6"} @self
-  - model{m=astral_golem_forja;s=2} @self
+  - model{m=astral_golem_forja;sync=true;s=2} @self
   - delay 2
   - tint{c=FF6A2A} @self

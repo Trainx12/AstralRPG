@@ -24,6 +24,8 @@ astral_santuario_add_guardian:
   - addtag{tag=santuario.adds} @self ~onSpawn
   - addtag{tag=astral.mt5} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
+  - skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn
+  - skill{s=SAN_ADD_VIDA} @self ~onDamaged
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_ESQ_MODELO_guardian} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_guardian} @self ~onLoad
@@ -53,6 +55,8 @@ astral_santuario_add_momia:
   - addtag{tag=santuario.adds} @self ~onSpawn
   - addtag{tag=astral.mt5} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
+  - skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn
+  - skill{s=SAN_ADD_VIDA} @self ~onDamaged
   - skill{s=AST_MUERTE} @self ~onDeath
 astral_santuario_add_arquero:
   Type: SKELETON
@@ -80,6 +84,8 @@ astral_santuario_add_arquero:
   - addtag{tag=santuario.adds} @self ~onSpawn
   - addtag{tag=astral.mt5} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
+  - skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn
+  - skill{s=SAN_ADD_VIDA} @self ~onDamaged
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_ESQ_MODELO_arquero} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_arquero} @self ~onLoad
@@ -111,6 +117,8 @@ astral_santuario_add_rescoldo:
   - addtag{tag=santuario.adds} @self ~onSpawn
   - addtag{tag=astral.mt5} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
+  - skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn
+  - skill{s=SAN_ADD_VIDA} @self ~onDamaged
   - skill{s=AST_MUERTE} @self ~onDeath
   - particles{p=flame;amount=3;hS=0.2;vS=0.3} @self ~onTimer:40
 astral_santuario_add_nigromante:
@@ -139,6 +147,8 @@ astral_santuario_add_nigromante:
   - addtag{tag=santuario.adds} @self ~onSpawn
   - addtag{tag=astral.mt5} @self ~onSpawn
   - addtag{tag=astral.seen} @self ~onSpawn
+  - skill{s=SAN_ADD_NOMBRE;sync=true} @self ~onSpawn
+  - skill{s=SAN_ADD_VIDA} @self ~onDamaged
   - skill{s=AST_MUERTE} @self ~onDeath
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onSpawn
   - skill{s=AST_ESQ_MODELO_nigromante} @self ~onLoad
