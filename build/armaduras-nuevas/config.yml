@@ -56,7 +56,7 @@ sets:
     name: Dragón Estelar
     source: end
     denominator: 200
-    origin: Dragón del End
+    origin: Wither
     two: '2p: +5% daño en el End.'
     four: '4p: aliento en cono cada 40 s (80% espada); +10% estadísticas en el End.'
 items:
@@ -222,22 +222,22 @@ items:
     · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_helmet",minecraft:equippable={"slot":"head","equip_sound":"minecraft:item.armor.equip_leather"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_helmet_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"head"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: se adapta
-    a tu tier.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+    a tu tier.","italic":false,"color":"gray"},{"text":"Wither","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   dragon_estelar_chestplate: 'minecraft:leather_chestplate[minecraft:custom_data={astral:{id:"e13_dragon_estelar_chestplate",type:"armor",set:"dragon_estelar",tier:1,piece:"chestplate",def:18},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pechera
     · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_chestplate",minecraft:equippable={"slot":"chest","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_chestplate_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"chest"}],minecraft:lore=[{"text":"Defensa:
     18 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
     adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
-    se adapta a tu tier.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+    se adapta a tu tier.","italic":false,"color":"gray"},{"text":"Wither","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   dragon_estelar_leggings: 'minecraft:leather_leggings[minecraft:custom_data={astral:{id:"e13_dragon_estelar_leggings",type:"armor",set:"dragon_estelar",tier:1,piece:"leggings",def:14},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Pantalones
     · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_leggings",minecraft:equippable={"slot":"legs","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_leggings_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"legs"}],minecraft:lore=[{"text":"Defensa:
     14 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se
     adapta al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial:
-    se adapta a tu tier.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+    se adapta a tu tier.","italic":false,"color":"gray"},{"text":"Wither","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
   dragon_estelar_boots: 'minecraft:leather_boots[minecraft:custom_data={astral:{id:"e13_dragon_estelar_boots",type:"armor",set:"dragon_estelar",tier:1,piece:"boots",def:7},PublicBukkitValues:{"auraskills:armor_requirements":{"auraskills:fighting":4}}},minecraft:custom_name={"text":"Botas
     · Dragón Estelar","italic":false,"color":"light_purple"},minecraft:item_model="astral:dragon_estelar_boots",minecraft:equippable={"slot":"feet","asset_id":"astral:dragon_estelar"},minecraft:attribute_modifiers=[{"id":"astral:e13_dragon_estelar_boots_vida","type":"minecraft:max_health","amount":45.0,"operation":"add_value","slot":"feet"}],minecraft:lore=[{"text":"Defensa:
     7 · Vida: 45","italic":false,"color":"gray"},{"text":"Requiere Combate 4. Se adapta
     al tier (90%).","italic":false,"color":"gray"},{"text":"Pieza especial: se adapta
-    a tu tier.","italic":false,"color":"gray"},{"text":"Dragón del End","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
+    a tu tier.","italic":false,"color":"gray"},{"text":"Wither","italic":false,"color":"gray"}],minecraft:unbreakable={}]'
 damage:
   '1': 100
   '2': 500
@@ -282,12 +282,12 @@ sources:
   - mythic:astral_tumba_momia
   - mythic:astral_mina_guardian
   end:
-  - ENDER_DRAGON
+  - WITHER
 bestiary:
   mythic_astral_cumbre_yeti: 'Escarcha: 1/20 por pieza.'
   mythic_astral_santuario_trainx: 'Paladín Solar: 1/20 por pieza.'
   mythic_astral_tumba_momia: 'Nigromante: 1/40 por pieza.'
   mythic_astral_mina_guardian: 'Nigromante: 1/40 por pieza.'
-  vanilla_ender_dragon: 'Dragón Estelar: 1/200 por pieza.'
+  vanilla_wither: 'Dragón Estelar: 1/200 por pieza.'
   iron: 'Gólem: piezas a niveles 3/5/7/10.'
   vanilla_zombie: 'Survival: Tormenta lluvia 1/1000; Espectro noche 1/2000, por pieza.'

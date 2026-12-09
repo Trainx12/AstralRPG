@@ -21,12 +21,9 @@ tables:
   ELDER_GUARDIAN:
   - item: perla_2
     denominator: 500
-  ENDER_DRAGON:
+  WITHER:
   - item: dragon_3
     denominator: 10000
-  WITHER:
-  - item: dragon_1
-    denominator: 5000
   mythic:astral_momia:
   - item: cripta_2
     denominator: 1000

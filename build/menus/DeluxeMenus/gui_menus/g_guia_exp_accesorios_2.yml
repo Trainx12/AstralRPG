@@ -59,10 +59,9 @@ items:
     - '&5Épico &8· &7Poder Mágico 12'
     - '&a+0.5% Daño'
     - '&7'
-    - '&6Cómo se consigue: Al matar al Dragón del'
-    - '&6End (todos los que estén cerca).'
-    - '&dDrop raro: Wither 1/5000 · Dragón'
-    - '&d1/10000 (Reliquia)'
+    - '&6Cómo se consigue: Al matar al Wither'
+    - '&6(todos los que estén cerca).'
+    - '&dDrop raro: &fWither 1/10000 (Reliquia)'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -77,10 +76,9 @@ items:
     - '&6Legendario &8· &7Poder Mágico 16'
     - '&a+1% Daño'
     - '&7'
-    - '&6Cómo se consigue: Al matar al Dragón del'
-    - '&6End (todos los que estén cerca).'
-    - '&dDrop raro: Wither 1/5000 · Dragón'
-    - '&d1/10000 (Reliquia)'
+    - '&6Cómo se consigue: Al matar al Wither'
+    - '&6(todos los que estén cerca).'
+    - '&dDrop raro: &fWither 1/10000 (Reliquia)'
     - ''
     - '&e» Clic para ver la receta'
     item_flags:
@@ -100,10 +98,9 @@ items:
     - '&dMítico &8· &7Poder Mágico 22'
     - '&a+1.5% Daño'
     - '&7'
-    - '&6Cómo se consigue: Al matar al Dragón del'
-    - '&6End (todos los que estén cerca).'
-    - '&dDrop raro: Wither 1/5000 · Dragón'
-    - '&d1/10000 (Reliquia)'
+    - '&6Cómo se consigue: Al matar al Wither'
+    - '&6(todos los que estén cerca).'
+    - '&dDrop raro: &fWither 1/10000 (Reliquia)'
     - ''
     - '&e» Clic para ver la receta'
     item_flags:
