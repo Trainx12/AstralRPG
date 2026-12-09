@@ -1,11 +1,11 @@
-menu_title: '&f&#ffe9a8Elixir de Poder (+12% Dano)'
+menu_title: '&f&#ffe9a8Fuerza Astral I (+10% Fuerza)'
 size: 54
 items:
   'ing_0':
-    material: BLAZE_POWDER
+    material: GLASS_BOTTLE
     slot: 14
-    amount: 2
-    display_name: '&fPolvo de Blaze'
+    amount: 1
+    display_name: '&fFrasco de cristal'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -13,17 +13,17 @@ items:
   'ing_1':
     material: NETHER_WART
     slot: 15
-    amount: 2
+    amount: 1
     display_name: '&fVerruga del Nether'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
   'ing_2':
-    material: GLASS_BOTTLE
+    material: BLAZE_POWDER
     slot: 16
     amount: 1
-    display_name: '&fFrasco de cristal'
+    display_name: '&fPolvo de Blaze'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -32,10 +32,10 @@ items:
     material: PAPER
     slot: 20
     amount: 1
-    display_name: '&d&lElixir de Poder'
-    item_model: 'astral:e6/elixir_poder'
+    display_name: '&d&lFuerza Astral I'
+    item_model: 'astral:e6/fuerza_1'
     lore:
-    - '&c+12% Dano (15 min)'
+    - '&c+10% Fuerza (10 min)'
     - '&7Se prepara en la Mesa de Alquimia.'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -47,9 +47,10 @@ items:
     amount: 1
     display_name: '&b&lComo se fabrica'
     lore:
-    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
-    - '&74'
-    - '&7Bonus de combate (15 min).'
+    - '&7Mesa de Alquimia · Coleccion Verruga'
+    - '&7del Nether Nv. 1'
+    - '&7Bonus de combate (10 min). II y III'
+    - '&7mas fuertes.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -61,9 +62,10 @@ items:
     display_name: '&b&lComo se fabrica'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
-    - '&74'
-    - '&7Bonus de combate (15 min).'
+    - '&7Mesa de Alquimia · Coleccion Verruga'
+    - '&7del Nether Nv. 1'
+    - '&7Bonus de combate (10 min). II y III'
+    - '&7mas fuertes.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -75,9 +77,10 @@ items:
     display_name: '&b&lComo se fabrica'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
-    - '&74'
-    - '&7Bonus de combate (15 min).'
+    - '&7Mesa de Alquimia · Coleccion Verruga'
+    - '&7del Nether Nv. 1'
+    - '&7Bonus de combate (10 min). II y III'
+    - '&7mas fuertes.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

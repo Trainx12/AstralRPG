@@ -361,6 +361,10 @@ def script(minutos=MINUTOS_FIN):
           '        if renmaz_habilita(loop-value) is true:',
           '            renmaz_marcar({_d}, true)',
           '            renmaz_capturar({_d}, loop-value)',
+          # 08/12 (dueno): la Nave toma el mayor tier de skill del grupo para todos (piso T5), no solo renacidos.
+          '    if {_d} starts with "nave":',
+          '        loop {_grupo::*}:',
+          '            execute console command "renmazskill %name of loop-value% %{_d}%"',
           '    if {_nueva} is true:',
           '        delete {-maz.fin::%{_mundo::%{_elegida}%}%}',
           '        delete {-maz.aviso::%{_mundo::%{_elegida}%}%}',

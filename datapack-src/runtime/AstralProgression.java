@@ -94,6 +94,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     }
     public void onEnable() {
         saveDefaultConfig();
+        Bukkit.getOnlinePlayers().forEach(this::unpetPlayer);
         try(var reader=getTextResource("renmaz-worlds.properties")) {
             if(reader==null) throw new IllegalStateException("Falta renmaz-worlds.properties");
             renmazWorlds.load(reader);
@@ -128,8 +129,16 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         for(String name:List.of("astral.rskill","astral.rmt")) if(board.getObjective(name)==null)
             board.registerNewObjective(name,org.bukkit.scoreboard.Criteria.DUMMY,net.kyori.adventure.text.Component.text(name));
         getCommand("renmazskill").setExecutor((sender,command,label,args)->{
-            if(!(sender instanceof org.bukkit.command.ConsoleCommandSender) || args.length!=1) return true;
-            Player p=Bukkit.getPlayerExact(args[0]); if(p!=null) syncRenmazSkill(p); return true;
+            if(!(sender instanceof org.bukkit.command.ConsoleCommandSender) || args.length<1 || args.length>2) return true;
+            Player p=Bukkit.getPlayerExact(args[0]); if(p==null) return true;
+            if(args.length==2) {
+                // 08/12 (dueno): la Nave del Vacio toma el mayor tier de skill del grupo para TODOS (piso T5 en mob/roll),
+                // no solo para renacidos. renmazskill <jugador> <dimension> sube "<dimension> astral.rmt".
+                int tier=skillTier(p); var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.rmt");
+                if(o!=null && tier>o.getScore(args[1]).getScore()) o.getScore(args[1]).setScore(tier);
+                return true;
+            }
+            syncRenmazSkill(p); return true;
         });
         Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::syncRenmazSkill),1,1);
         getLogger().info("XP por tier, proteccion 2D y loot aditivo activos; survival="+survival);
@@ -198,6 +207,9 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         });
     }
     public boolean pet(LivingEntity mob) {
+        // 08/12: las mascotas nuevas (AstralMascotas) marcan al JUGADOR con astral.pet.new; un jugador nunca es mascota
+        // (si no, petDamage le cancelaba todo el dano y protectPet lo dejaba invulnerable).
+        if(mob instanceof Player) return false;
         // 26/11: las invocaciones del Invocador (AstralClases) llevan astral.pet para que hechizos y datapack no las
         // toquen, pero tienen que poder recibir golpes de los mobs: no son mascotas invulnerables.
         if(mob.getScoreboardTags().contains("astral.invocacion")) return false;
@@ -214,6 +226,13 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         if(owned) mob.addScoreboardTag("astral.no_combat_xp");
         return owned;
     }
+    // 08/12: repara jugadores que quedaron marcados como mascota por la version anterior.
+    private void unpetPlayer(Player p) {
+        if(!p.getScoreboardTags().contains("astral.pet")) return;
+        p.removeScoreboardTag("astral.pet");
+        if(p.getGameMode()==GameMode.SURVIVAL || p.getGameMode()==GameMode.ADVENTURE) p.setInvulnerable(false);
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void unpetJoin(org.bukkit.event.player.PlayerJoinEvent e) { unpetPlayer(e.getPlayer()); }
     private void protectPet(LivingEntity mob) {
         if(!pet(mob)) return;
         mob.addScoreboardTag("astral.pet"); mob.setInvulnerable(true);
@@ -325,6 +344,10 @@ public final class AstralProgression extends JavaPlugin implements Listener {
         var objective=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.renmaz");
         if(renac(p)<1 || p.isDead() || p.getGameMode()==GameMode.SPECTATOR ||
             !(p.getName().equalsIgnoreCase("ByTrainx") || objective!=null && objective.getScore("#publico").getScore()==1)) return 0;
+        return Math.min(10,Math.max(playerTier(p,"fighting"),Math.max(playerTier(p,"sorcery"),playerTier(p,"archery"))));
+    }
+    public int skillTier(Player p) {
+        if(p.isDead() || p.getGameMode()==GameMode.SPECTATOR) return 0;
         return Math.min(10,Math.max(playerTier(p,"fighting"),Math.max(playerTier(p,"sorcery"),playerTier(p,"archery"))));
     }
     public void syncRenmazSkill(Player p) {

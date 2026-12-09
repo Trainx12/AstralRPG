@@ -1,38 +1,29 @@
-menu_title: '&f&#ffe9a8Estofado Astral (+15% Vida)'
+menu_title: '&f&#ffe9a8Tarta astral (+8% Vida y Mana)'
 size: 54
 items:
   'ing_0':
-    material: COOKED_BEEF
+    material: GOLDEN_APPLE
     slot: 14
-    amount: 2
-    display_name: '&fCarne cocida'
+    amount: 1
+    display_name: '&fManzana dorada'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
   'ing_1':
-    material: CARROT
+    material: WHEAT
     slot: 15
-    amount: 2
-    display_name: '&fZanahoria'
+    amount: 4
+    display_name: '&fTrigo'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
   'ing_2':
-    material: POTATO
+    material: SUGAR
     slot: 16
     amount: 2
-    display_name: '&fPapa'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'ing_4':
-    material: BOWL
-    slot: 24
-    amount: 1
-    display_name: '&fCuenco'
+    display_name: '&fAzucar'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -41,10 +32,10 @@ items:
     material: PAPER
     slot: 20
     amount: 1
-    display_name: '&6&lEstofado Astral'
-    item_model: 'astral:e6/estofado_astral'
+    display_name: '&6&lTarta astral'
+    item_model: 'astral:e6/tarta_astral'
     lore:
-    - '&a+15% Vida maxima (30 min)'
+    - '&a+8% Vida, +8% Mana, +5% XP (30 min)'
     - '&7Se prepara en la Olla de Cocina.'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -57,7 +48,7 @@ items:
     display_name: '&b&lComo se fabrica'
     lore:
     - '&7Olla de Cocina · Coleccion Trigo Nv. 3'
-    - '&7Bonus de 30 minutos.'
+    - '&7Bonus de 30 minutos (+5% XP).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -70,7 +61,7 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Olla de Cocina · Coleccion Trigo Nv. 3'
-    - '&7Bonus de 30 minutos.'
+    - '&7Bonus de 30 minutos (+5% XP).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -83,7 +74,7 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Olla de Cocina · Coleccion Trigo Nv. 3'
-    - '&7Bonus de 30 minutos.'
+    - '&7Bonus de 30 minutos (+5% XP).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

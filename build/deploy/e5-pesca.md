@@ -6,11 +6,11 @@ Preparado local; no instalado ni anunciado. Paper 26.1.2 / Java 25.
 |---|---|---|
 | `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `59e81c2eccd560a580a1ab679a5d428df5559c7a9d3415b8521647481545ed7a` |
 | `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `3740794acf30bfe188ac80cd0f30b0d60c4958fa3ad95a593e496e628a1562fb` |
-| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `0223a323af9f5006a39f26dd270854a0ad5292000efb4e86e0e02e28ce21cadf` |
+| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `8118e10fbe68fb053955578c32af9507987e77dc75d0f369b35fff37df976063` |
 | `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `acfccffb2d027527a4fdbdf85da2f325c6f1c217358624b586627d053a8ccfd5` |
 | `build/pesca/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `35ec7eba06df689dced0c05c4df12f8102e4e84bacac5174eaefc2cd89a525ef` |
 | `build/pesca/model-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `c1bc5cc71c899dfca4bfa5c59bac65c69c545059032fe224b9a0a525b1dbe2b8` |
-| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `9291f14aedb9fbcfa9b66de8575cd6726ea32aa1042e91dd43f0a7b615a2f56a` |
+| `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `1dd6eb78556663ce17c8baa96022a70273bfe365b60b230465b4e4f7c403e3d6` |
 | `build/pesca/pesca-skills.yml` | `plugins/MythicMobs/Skills/pesca-skills.yml` | `68a33dd893a74366fb80591e9e8fcfed568c3b1fdf8e062edb8ef1b43da05899` |
 | `build/pesca/pesca.yml` | `plugins/MythicMobs/Mobs/pesca.yml` | `dad24073ce1a9105809c568ef6cea9d90805a75de2bbf527843cbfb47d59d2c6` |
 | `build/pesca/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `2ef26df8bc592898dcb6a490c199489a669b2c644e978c3fdabe132b64e703aa` |

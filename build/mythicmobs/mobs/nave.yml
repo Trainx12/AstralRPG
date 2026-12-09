@@ -26,7 +26,7 @@ astral_nave_capitan:
   - players
   BossBar:
     Enabled: true
-    Title: '&5✦ Tier V ✦ &d&lCapitan del Vacio'
+    Title: '&5✦ &d&lCapitan del Vacio &5✦'
     Range: 64
     Color: PURPLE
     Style: SEGMENTED_20
@@ -51,6 +51,8 @@ astral_nave_capitan:
   - 'skill{s=NAVE_CAP_RESET} @self ~onTimer:600 ?!playerwithin{d=48}'
   - 'teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=48}'
   - 'skill{s=NAVE_CAP_MUERE} @self ~onDeath'
+  - 'skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer'
+  - 'addtag{tag=nave.mm} @self ~onSpawn'
 
 astral_nave_ojo:
   Type: VEX
@@ -69,19 +71,20 @@ astral_nave_ojo:
   - clear
   - lookatplayers
   Skills:
-  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.0625";sync=true} @self ~onSpawn'
-  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.037500";sync=true} @self ~onSpawn'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.278125";sync=true} @self ~onSpawn'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.366875";sync=true} @self ~onSpawn'
   - 'model{m=astral_ojo_vigia;s=0.790123;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn'
-  - 'model{m=astral_ojo_vigia;s=2;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn'
-  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 5.0625";sync=true} @self ~onLoad'
-  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 3.037500";sync=true} @self ~onLoad'
+  - 'model{m=astral_ojo_vigia;s=1.8;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onSpawn'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 2.278125";sync=true} @self ~onLoad'
+  - 'command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:step_height base set 1.366875";sync=true} @self ~onLoad'
   - 'model{m=astral_ojo_vigia;s=0.790123;delay=1;sync=true} @self ?!world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad'
-  - 'model{m=astral_ojo_vigia;s=2;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad'
+  - 'model{m=astral_ojo_vigia;s=1.8;delay=1;sync=true} @self ?world{w=santuario,world_minecraft_santuario,santuario_interstellar,world_minecraft_santuario_interstellar,santuario_azeroth,world_minecraft_santuario_azeroth,santuario_azeroth_2,world_minecraft_santuario_azeroth_2,santuario_azeroth_3,world_minecraft_santuario_azeroth_3,santuario_azeroth_4,world_minecraft_santuario_azeroth_4,santuario_azeroth_5,world_minecraft_santuario_azeroth_5,santuario_azeroth_6,world_minecraft_santuario_azeroth_6} ~onLoad'
   - 'addtag{tag=astral.seen} @self ~onSpawn'
   - 'addtag{tag=nave.ojo} @self ~onSpawn'
   - 'addtag{tag=astral.mt5} @self ~onSpawn'
   - 'skill{s=NAVE_OJO_RAYO} @PlayersInRadius{r=32;sort=RANDOM;limit=1} ~onTimer:70'
   - 'skill{s=NAVE_OJO_MUERE} @self ~onDeath'
+  - 'skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer'
 
 astral_nave_cria:
   Type: ENDERMITE
@@ -96,6 +99,8 @@ astral_nave_cria:
   Skills:
   - 'command{c="attribute <caster.uuid> minecraft:scale base set 2.2"} @self ~onSpawn'
   - 'particles{p=portal;amount=6;hS=0.4;vS=0.3} @self ~onTimer:20'
+  - 'addtag{tag=nave.mm} @self ~onSpawn'
+  - 'skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer'
 
 astral_nave_timonel:
   Type: ENDERMAN
@@ -122,16 +127,18 @@ astral_nave_timonel:
   - players
   BossBar:
     Enabled: true
-    Title: '&5✦ Tier V ✦ &d&lTimonel del Vacio'
+    Title: '&5✦ &d&lTimonel del Vacio &5✦'
     Range: 48
     Color: PINK
     Style: SEGMENTED_10
   Skills:
   - 'addtag{tag=astral.seen} @self ~onSpawn'
   - 'addtag{tag=astral.mt5} @self ~onSpawn'
+  - 'addtag{tag=nave.mm} @self ~onSpawn'
   - 'command{c="attribute <caster.uuid> minecraft:scale base set 1.4"} @self ~onSpawn'
   - 'skill{s=NAVE_TIM_SALTO} @PlayersInRadius{r=30;sort=RANDOM;limit=1} ~onTimer:200'
   - 'skill{s=NAVE_CAP_CUBO} @PlayersInRing{min=5;max=30;sort=RANDOM;limit=1} ~onTimer:160'
+  - 'skill{s=AST_PLATA_ELITE} @self ~onDeath ?~isplayer'
 
 astral_nave_zona:
   Type: ARMOR_STAND

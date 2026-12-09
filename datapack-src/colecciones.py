@@ -337,7 +337,7 @@ def build(jdk, server, base_final=None, base_sha1=None):
     subprocess.run([str(jdk/'java.exe' if os.name=='nt' else jdk/'java'),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,jars)),'-d',str(classes),str(ROOT/'datapack-src/runtime/AstralColecciones.java')],check=True)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralColecciones*.class')}
     files['config.yml']=text
-    files['plugin.yml']="name: AstralColecciones\nversion: 1.0.0\nmain: astral.AstralColecciones\napi-version: '26.1.2'\nsoftdepend: [MythicMobs, Vault, LuckPerms]\ncommands:\n  colecciones: {}\n  bestiario: {}\npermissions:\n  astral.colecciones.admin:\n    default: op\n  astral.colecciones.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralColecciones\nversion: 1.0.3\nmain: astral.AstralColecciones\napi-version: '26.1.2'\nsoftdepend: [MythicMobs, Vault, LuckPerms]\ncommands:\n  colecciones: {}\n  bestiario: {}\npermissions:\n  astral.colecciones.admin:\n    default: op\n  astral.colecciones.ver:\n    default: false\n"
     write_zip(OUT/'AstralColecciones.jar',files)
     assets=ui_assets();write_zip(OUT/'pack-delta.zip',assets)
     if base_final:

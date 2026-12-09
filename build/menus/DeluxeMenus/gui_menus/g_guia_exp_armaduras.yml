@@ -1,153 +1,56 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Armaduras Especiales'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&78 armaduras especiales unicas con'
-    - '&7bonus propios de 2 y 4 piezas:'
+    - '&78 armaduras especiales unicas con bonus'
+    - '&7propios de 2 y 4 piezas:'
     - '&7Escarcha, Tormenta, Paladin Solar,'
-    - '&7Nigromante, Reliquia, Golem, Espectro'
-    - '&7y Dragon.'
+    - '&7Nigromante, Reliquia, Golem, Espectro y'
+    - '&7Dragon.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&78 armaduras especiales unicas con'
-    - '&7bonus propios de 2 y 4 piezas:'
-    - '&7Escarcha, Tormenta, Paladin Solar,'
-    - '&7Nigromante, Reliquia, Golem, Espectro'
-    - '&7y Dragon.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&78 armaduras especiales unicas con'
-    - '&7bonus propios de 2 y 4 piezas:'
-    - '&7Escarcha, Tormenta, Paladin Solar,'
-    - '&7Nigromante, Reliquia, Golem, Espectro'
-    - '&7y Dragon.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
     - '&7No se forjan: caen jugando (Yeti,'
-    - '&7Trainx, Momia, lluvia, noche, Dragon'
-    - '&7del End,'
-    - '&7coleccion de Hierro y paginas/ruinas'
-    - '&7del Cronista).'
+    - '&7Trainx, Momia, lluvia, noche, Dragon del'
+    - '&7End,'
+    - '&7coleccion de Hierro y paginas/ruinas del'
+    - '&7Cronista).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7No se forjan: caen jugando (Yeti,'
-    - '&7Trainx, Momia, lluvia, noche, Dragon'
-    - '&7del End,'
-    - '&7coleccion de Hierro y paginas/ruinas'
-    - '&7del Cronista).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7No se forjan: caen jugando (Yeti,'
-    - '&7Trainx, Momia, lluvia, noche, Dragon'
-    - '&7del End,'
-    - '&7coleccion de Hierro y paginas/ruinas'
-    - '&7del Cronista).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
     - '&7Abre Armaduras Especiales desde Menu'
-    - '&7Astral o el boton de abajo para ver'
-    - '&7las 32 piezas,'
-    - '&7sus stats reales y donde sale cada'
-    - '&7una.'
+    - '&7Astral o el boton de abajo para ver las'
+    - '&732 piezas,'
+    - '&7sus stats reales y donde sale cada una.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
-    material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre Armaduras Especiales desde Menu'
-    - '&7Astral o el boton de abajo para ver'
-    - '&7las 32 piezas,'
-    - '&7sus stats reales y donde sale cada'
-    - '&7una.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre Armaduras Especiales desde Menu'
-    - '&7Astral o el boton de abajo para ver'
-    - '&7las 32 piezas,'
-    - '&7sus stats reales y donde sale cada'
-    - '&7una.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'muestra_izq':
+  'c3':
     material: LEATHER_HELMET
-    slot: 37
+    slot: 4
     amount: 1
     display_name: '&b&lSet Escarcha & Tormenta'
     item_model: 'astral:escarcha_helmet'
@@ -158,9 +61,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'muestra_der':
+  'c4':
     material: LEATHER_HELMET
-    slot: 43
+    slot: 5
     amount: 1
     display_name: '&d&lSet Dragon & Espectro'
     item_model: 'astral:dragon_estelar_helmet'
@@ -171,9 +74,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'abrir_sistema':
+  'c5':
     material: PAPER
-    slot: 40
+    slot: 6
     amount: 1
     display_name: '&a&lAbrir Armaduras Especiales'
     item_model: 'astral:ui_r/abrir_sistema'
@@ -195,10 +98,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -210,10 +111,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fSets de Armadura'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -221,26 +120,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_sets'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l2/11 · Armaduras Especiales'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fCocina y Alquimia'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -248,16 +133,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_cocina'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'

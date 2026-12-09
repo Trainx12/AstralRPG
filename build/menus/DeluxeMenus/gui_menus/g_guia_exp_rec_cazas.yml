@@ -6,12 +6,12 @@ items:
     slot: 10
     amount: 1
     display_name: '&ePieza Set Rey de la Colmena'
-    item_model: 'astral:caza_colmena_helmet'
+    item_model: 'astral:colmena_helmet'
     lore:
     - '&732 materiales del Rey de la Colmena.'
     - ''
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Quitina de la Colmena por cualquier pieza.'
+    - '&732 Quitina de araña por cualquier pieza.'
     - ''
     - '&e» Clic para ver crafteo'
     item_flags:
@@ -26,7 +26,7 @@ items:
     slot: 11
     amount: 1
     display_name: '&ePieza Set Lobo Eclipse'
-    item_model: 'astral:caza_eclipse_helmet'
+    item_model: 'astral:eclipse_helmet'
     lore:
     - '&732 materiales del Lobo Eclipse.'
     - ''
@@ -46,12 +46,12 @@ items:
     slot: 12
     amount: 1
     display_name: '&ePieza Set Senor de las Brasas'
-    item_model: 'astral:caza_brasas_helmet'
+    item_model: 'astral:brasas_helmet'
     lore:
     - '&732 materiales del Senor de las Brasas.'
     - ''
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Brasa Eterna por cualquier pieza.'
+    - '&732 Nucleo de brasa por cualquier pieza.'
     - ''
     - '&e» Clic para ver crafteo'
     item_flags:
@@ -66,12 +66,12 @@ items:
     slot: 13
     amount: 1
     display_name: '&ePieza Set Coloso del Vacio'
-    item_model: 'astral:caza_vacio_helmet'
+    item_model: 'astral:vacio_helmet'
     lore:
     - '&732 materiales del Coloso del Vacio.'
     - ''
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Fragmento del Abismo por cualquier pieza.'
+    - '&732 Esencia del vacio por cualquier pieza.'
     - ''
     - '&e» Clic para ver crafteo'
     item_flags:

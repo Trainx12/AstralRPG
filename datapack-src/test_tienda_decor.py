@@ -60,7 +60,7 @@ class TiendaDecorTests(unittest.TestCase):
 
     def test_coordinates_and_runtime_cover_tienda_seller_and_hidden_guards(self):
         self.assertEqual(NPC_POS['astral_npc_expediciones'],(178.492,103,237.476,180.4))
-        self.assertEqual(NPC_POS['astral_npc_portales'],(211.434,105,237.492,90.0))
+        self.assertNotIn('astral_npc_portales',NPC_POS)
         import yaml
         with zipfile.ZipFile(ROOT/'build/runtime/AstralDecor.jar') as z:cfg=yaml.safe_load(z.read('config.yml'))
         self.assertEqual(cfg['npc-models']['astral_npc_tienda'],'astral_npc_comerciante')

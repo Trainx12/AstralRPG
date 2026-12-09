@@ -117,7 +117,7 @@ def build(jdk,server):
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralCazas*.class')}
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
     files['config.yml']=body
-    files['plugin.yml']="name: AstralCazas\nversion: 1.0.0\nmain: astral.AstralCazas\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios]\nsoftdepend: [Vault, AstralParty, AstralProgression, AstralJefesInmunes, AstralTamanos]\ncommands:\n  cazas: {}\npermissions:\n  astral.cazas.admin:\n    default: op\n  astral.cazas.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralCazas\nversion: 1.0.5\nmain: astral.AstralCazas\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios]\nsoftdepend: [Vault, AstralParty, AstralProgression, AstralJefesInmunes, AstralTamanos]\ncommands:\n  cazas: {}\npermissions:\n  astral.cazas.admin:\n    default: op\n  astral.cazas.ver:\n    default: false\n"
     write_zip(OUT/'AstralCazas.jar',files)
     for name,folder in [('AstralSets','sets-armadura'),('AstralColecciones','colecciones')]:
         original=ROOT/f'build/{folder}/{name}.jar'

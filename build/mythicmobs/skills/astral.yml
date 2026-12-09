@@ -554,29 +554,29 @@ AST_AFIJO_ELEGIR_astral_momia_ancestral:
 AST_AFIJO_astral_momia_ancestral_vamp:
   Skills:
   - addtag{tag=astral.af_vamp} @self
-  - 'setname{name="&6&lFarao Ancestral &4Vampirico"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &4Vampirico"} @self'
 AST_AFIJO_astral_momia_ancestral_expl:
   Skills:
   - addtag{tag=astral.af_expl} @self
-  - 'setname{name="&6&lFarao Ancestral &cExplosivo"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &cExplosivo"} @self'
 AST_AFIJO_astral_momia_ancestral_blind:
   Skills:
   - addtag{tag=astral.af_blind} @self
-  - 'setname{name="&6&lFarao Ancestral &7Blindado"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &7Blindado"} @self'
   - potion{type=RESISTANCE;duration=240;level=0} @self
 AST_AFIJO_astral_momia_ancestral_veloz:
   Skills:
   - addtag{tag=astral.af_veloz} @self
-  - 'setname{name="&6&lFarao Ancestral &bVeloz"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &bVeloz"} @self'
   - potion{type=SPEED;duration=240;level=1} @self
 AST_AFIJO_astral_momia_ancestral_invoc:
   Skills:
   - addtag{tag=astral.af_invoc} @self
-  - 'setname{name="&6&lFarao Ancestral &5Invocador"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &5Invocador"} @self'
 AST_AFIJO_astral_momia_ancestral_mald:
   Skills:
   - addtag{tag=astral.af_mald} @self
-  - 'setname{name="&6&lFarao Ancestral &8Maldito"} @self'
+  - 'setname{name="&6&lFaraon Ancestral &8Maldito"} @self'
 AST_AFIJO_ELEGIR_astral_yeti_ancestral:
   Skills:
   - 'command{c="execute as <caster.uuid> if score #pub astral.mini matches 1 run tag @s add astral.mini_ok"} @self'
@@ -729,12 +729,12 @@ AST_MODEL_astral_momia_ancestral_mundo:
   - tint{c=FFD24A} @self
 AST_ANCESTRAL_SEVA_astral_momia:
   Skills:
-  - 'message{m="&7&6&lFarao Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
+  - 'message{m="&7&6&lFaraon Ancestral &7se desvanecio... nadie pudo con el."} @PlayersOnServer'
   - remove @MobsInRadius{r=48;types=astral_momia_mini}
   - remove @self
 AST_ANCESTRAL_FUERA_astral_momia:
   Skills:
-  - 'message{m="&7&6&lFarao Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
+  - 'message{m="&7&6&lFaraon Ancestral &7se desvanecio: el elegido se alejo."} @PlayersOnServer'
   - remove @MobsInRadius{r=48;types=astral_momia_mini}
   - remove @self
 AST_MODEL_astral_yeti_ancestral:

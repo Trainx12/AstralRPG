@@ -31,6 +31,7 @@ ALTO = 4.5                # bloques de alto en juego (23/11: con 11,7 no se lo v
 ESCALA = 2.3              # escala de la entidad (ZOMBIE 1,95 x 2,3 = 4,5 de caja para pegarle)
 VIDA_FACTOR = 1.5         # x el jefe de la Forja (13.125.000): 19.687.500, como el Santuario (x1,5)
 OJOS = 3
+OJO_S = 1.8               # escala del modelo del Ojo Vigia (~2 bloques visibles)
 OJO_VIDA = 0.03           # cada Ojo Vigia: 3% de la vida del Capitan (590.625)
 ESCUDO = 0.2              # con Ojos vivos recibe solo el 20% del dano
 DANO_ZARPAZO = 30         # golpe cuerpo a cuerpo (antes del x tier de astral_gameplay.sk, como Trainx)
@@ -539,12 +540,17 @@ def mobs_yaml():
         'skill{s=NAVE_CAP_RESET} @self ~onTimer:600 ?!playerwithin{d=48}',
         'teleport @SpawnLocation ~onTimer:100 ?!playerwithin{d=48}',
         'skill{s=NAVE_CAP_MUERE} @self ~onDeath',
+        # 08/12 (dueno): los mobs de la Nave no daban plata.
+        'skill{s=AST_PLATA_JEFE} @self ~onDeath ?~isplayer', 'addtag{tag=nave.mm} @self ~onSpawn',
     ]
     from mobs.tamanos import spawn_skills
-    ojo = [*spawn_skills(OJO_ID,2,'VEX',2),
+    # 08/12 (dueno): se veian de ~4,5 bloques (s 2 x escala 2); ahora ~2 bloques (1,125 x 1,8 x 1).
+    ojo = [*spawn_skills(OJO_ID,OJO_S,'VEX',1),
            'addtag{tag=astral.seen} @self ~onSpawn', 'addtag{tag=nave.ojo} @self ~onSpawn', 'addtag{tag=astral.mt5} @self ~onSpawn',
            'skill{s=NAVE_OJO_RAYO} @PlayersInRadius{r=32;sort=RANDOM;limit=1} ~onTimer:70',
-           'skill{s=NAVE_OJO_MUERE} @self ~onDeath']
+           'skill{s=NAVE_OJO_MUERE} @self ~onDeath', 'skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer',
+           # 09/12: cartel [T#] Nombre ❤ vida (antes astral.seen lo salteaba).
+           'skill{s=NAVE_ADD_NOMBRE;sync=true} @self ~onSpawn', 'skill{s=NAVE_ADD_VIDA} @self ~onDamaged']
     L = [
         f'{MOB_ID}:', '  Type: ZOMBIE', "  Display: '&5&lCapitan del Vacio'", f'  Health: {vida()}',
         f'  Damage: {DANO_ZARPAZO}', '  Options:', '    Glowing: true',
@@ -553,7 +559,7 @@ def mobs_yaml():
         '    PreventRandomEquipment: true', '    Baby: false',
         '  AIGoalSelectors:', '  - clear', '  - meleeattack', '  - lookatplayers',
         '  AITargetSelectors:', '  - clear', '  - attacker', '  - players',
-        '  BossBar:', '    Enabled: true', "    Title: '&5✦ Tier V ✦ &d&lCapitan del Vacio'", '    Range: 64',
+        '  BossBar:', '    Enabled: true', "    Title: '&5✦ &d&lCapitan del Vacio &5✦'", '    Range: 64',
         '    Color: PURPLE', '    Style: SEGMENTED_20',
         '  Drops:', '  - exp 500',
         '  Skills:', *['  - ' + q(s) for s in sk], '',
@@ -565,18 +571,23 @@ def mobs_yaml():
         f'{CRIA_MOB}:', '  Type: ENDERMITE', "  Display: '&dCria del Vacio'", '  Health: 20', '  Damage: 4',
         '  Options:', '    Glowing: true', '    Despawn: false', '    MovementSpeed: 0.32', '    PreventOtherDrops: true',
         '  Skills:', "  - 'command{c=\"attribute <caster.uuid> minecraft:scale base set 2.2\"} @self ~onSpawn'",
-        "  - 'particles{p=portal;amount=6;hS=0.4;vS=0.3} @self ~onTimer:20'", '',
+        "  - 'particles{p=portal;amount=6;hS=0.4;vS=0.3} @self ~onTimer:20'",
+        "  - 'addtag{tag=nave.mm} @self ~onSpawn'",   # 08/12: MythicMobs (paga su skill); la plata vanilla los saltea
+        "  - 'skill{s=AST_PLATA_HOSTIL} @self ~onDeath ?~isplayer'", '',
         f'{TIMONEL_MOB}:', '  Type: ENDERMAN', "  Display: '&d&lTimonel del Vacio'", f'  Health: {timonel}', '  Damage: 22',
         '  Options:', '    Glowing: true', '    Despawn: false', '    PreventTeleport: true', '    PreventOtherDrops: true',
         '    PreventItemPickup: true', '    PreventBlockPickup: true', '    MovementSpeed: 0.3', '    KnockbackResistance: 1', '    FollowRange: 40',
         '  AIGoalSelectors:', '  - clear', '  - meleeattack', '  - randomstroll',
         '  AITargetSelectors:', '  - clear', '  - attacker', '  - players',
-        '  BossBar:', '    Enabled: true', "    Title: '&5✦ Tier V ✦ &d&lTimonel del Vacio'", '    Range: 48',
+        '  BossBar:', '    Enabled: true', "    Title: '&5✦ &d&lTimonel del Vacio &5✦'", '    Range: 48',
         '    Color: PINK', '    Style: SEGMENTED_10',
         '  Skills:', "  - 'addtag{tag=astral.seen} @self ~onSpawn'", "  - 'addtag{tag=astral.mt5} @self ~onSpawn'",
+        "  - 'addtag{tag=nave.mm} @self ~onSpawn'",
         "  - 'command{c=\"attribute <caster.uuid> minecraft:scale base set 1.4\"} @self ~onSpawn'",
         "  - 'skill{s=NAVE_TIM_SALTO} @PlayersInRadius{r=30;sort=RANDOM;limit=1} ~onTimer:200'",
         "  - 'skill{s=NAVE_CAP_CUBO} @PlayersInRing{min=5;max=30;sort=RANDOM;limit=1} ~onTimer:160'",
+        "  - 'skill{s=AST_PLATA_ELITE} @self ~onDeath ?~isplayer'",
+        "  - 'skill{s=NAVE_ADD_NOMBRE;sync=true} @self ~onSpawn'", "  - 'skill{s=NAVE_ADD_VIDA} @self ~onDamaged'",
         '',
         f'{ZONA_MOB}:', '  Type: ARMOR_STAND', "  Display: 'Vacio'", '  Health: 1', '  Options:',
         '    Invisible: true', '    Marker: true', '    Invincible: true', '    NoGravity: true', '    Silent: true',
@@ -640,6 +651,12 @@ def skills_yaml():
                            fx('golpe', '#c43bff', 10, 'vacio'), 'sound{s=entity.generic.explode;v=2;p=0.6} @self',
                            f'damage{{a={DANO_PULSO}}} @PlayersInRadius{{r=10}}', 'throw{velocity=10;velocityY=2} @PlayersInRadius{r=10}'],
         'NAVE_CAP_ZONAS': [f'summon{{type={ZONA_MOB};amount=1;radius=0}} @target'],
+        # 09/12: tier 5 (10 si la Nave esta renacida) + cartel de vida como el resto de los mobs.
+        'NAVE_ADD_NOMBRE': ['command{c="scoreboard players set #mt astral.tmp 5"} @self',
+                            'command{c="execute if score nave astral.renmaz matches 1 run scoreboard players set #mt astral.tmp 10"} @self',
+                            'command{c="execute as <caster.uuid> run scoreboard players operation @s astral.mt = #mt astral.tmp"} @self',
+                            'command{c="execute as <caster.uuid> unless entity @s[tag=astral.hpname] run function astral:mob/nombre"} @self'],
+        'NAVE_ADD_VIDA': ['delay 1', 'command{c="execute as <caster.uuid> if entity @s[tag=astral.hpname] run function astral:mob/vida"} @self'],
         'NAVE_OJO_RAYO': ['state{s=attack} @self', 'sound{s=entity.guardian.attack;v=1.5;p=1.4} @self', 'delay 6',
                           'projectile{onTick=NAVE_OJO_TICK;onHit=NAVE_OJO_HIT;v=20;i=1;hR=0.8;vR=0.8;mr=36;hnp=true}'],
         'NAVE_OJO_TICK': ['particles{p=dust;color=#1fd38a;size=1.4;amount=3;hS=0.05;vS=0.05} @origin'],
@@ -662,6 +679,8 @@ def skills_yaml():
             out += ['  Cooldown: 4']
         if name in ('NAVE_CAP_SALTO', 'NAVE_CAP_PULSO', 'NAVE_CAP_BARRIDO'):
             out += ['  Cooldown: 8']
+        if name == 'NAVE_ADD_VIDA':
+            out += ['  Cooldown: 0.25']
         out += ['  Skills:', *['  - ' + q(s.strip()) for s in skills], '']
     return '\n'.join(out)
 

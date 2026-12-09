@@ -1,159 +1,54 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Gremio de Cazadores'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Contratos de caza nivel I a V contra 4'
-    - '&7jefes: Rey de la Colmena, Lobo'
-    - '&7Eclipse,'
-    - '&7Senor de las Brasas y Coloso del'
-    - '&7Vacio.'
+    - '&7jefes: Rey de la Colmena, Lobo Eclipse,'
+    - '&7Senor de las Brasas y Coloso del Vacio.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Contratos de caza nivel I a V contra 4'
-    - '&7jefes: Rey de la Colmena, Lobo'
-    - '&7Eclipse,'
-    - '&7Senor de las Brasas y Coloso del'
-    - '&7Vacio.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Contratos de caza nivel I a V contra 4'
-    - '&7jefes: Rey de la Colmena, Lobo'
-    - '&7Eclipse,'
-    - '&7Senor de las Brasas y Coloso del'
-    - '&7Vacio.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
-    - '&7Elige un contrato en el Gremio,'
-    - '&7completa las bajas y derrota al jefe'
-    - '&7para ganar'
-    - '&7plata, materiales de caza (32 por'
-    - '&7pieza de armadura), armas raras y'
-    - '&7trofeos.'
+    - '&7Elige un contrato en el Gremio, completa'
+    - '&7las bajas y derrota al jefe para ganar'
+    - '&7plata, materiales de caza (32 por pieza'
+    - '&7de armadura), armas raras y trofeos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Elige un contrato en el Gremio,'
-    - '&7completa las bajas y derrota al jefe'
-    - '&7para ganar'
-    - '&7plata, materiales de caza (32 por'
-    - '&7pieza de armadura), armas raras y'
-    - '&7trofeos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Elige un contrato en el Gremio,'
-    - '&7completa las bajas y derrota al jefe'
-    - '&7para ganar'
-    - '&7plata, materiales de caza (32 por'
-    - '&7pieza de armadura), armas raras y'
-    - '&7trofeos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
-    - '&7Todo desde ventanas: elige nivel con -'
-    - '&7/ +, acepta el contrato, y en Contrato'
-    - '&7de Caza'
+    - '&7Todo desde ventanas: elige nivel con - /'
+    - '&7+, acepta el contrato, y en Contrato de'
+    - '&7Caza'
     - '&7usa Invocar jefe, Cobrar, Cancelar,'
-    - '&7Forjar armadura o Ranking sin'
-    - '&7comandos.'
+    - '&7Forjar armadura o Ranking sin comandos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
+  'c3':
     material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Todo desde ventanas: elige nivel con -'
-    - '&7/ +, acepta el contrato, y en Contrato'
-    - '&7de Caza'
-    - '&7usa Invocar jefe, Cobrar, Cancelar,'
-    - '&7Forjar armadura o Ranking sin'
-    - '&7comandos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Todo desde ventanas: elige nivel con -'
-    - '&7/ +, acepta el contrato, y en Contrato'
-    - '&7de Caza'
-    - '&7usa Invocar jefe, Cobrar, Cancelar,'
-    - '&7Forjar armadura o Ranking sin'
-    - '&7comandos.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'muestra_izq':
-    material: PAPER
-    slot: 37
+    slot: 4
     amount: 1
     display_name: '&6&lContrato de Caza'
     item_model: 'astral:items_expansion/contrato_caza'
@@ -163,27 +58,26 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'muestra_der':
+  'c4':
     material: LEATHER_HELMET
-    slot: 43
+    slot: 5
     amount: 1
     display_name: '&a&lArmaduras de Caza'
-    item_model: 'astral:caza_colmena_helmet'
+    item_model: 'astral:colmena_helmet'
     lore:
     - '&7Forjables con 32 materiales de caza.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'recetas':
+  'c5':
     material: CRAFTING_TABLE
-    slot: 38
+    slot: 6
     amount: 1
     display_name: '&e&lCrafteos y Recetas'
     item_model: 'astral:ui_r/recetas'
     lore:
-    - '&7Mira los ingredientes reales y como se'
-    - '&7fabrica el equipo de este sistema.'
+    - '&7Ingredientes reales y como se fabrica.'
     - ''
     - '&e» Clic para ver recetas'
     item_flags:
@@ -193,9 +87,9 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_rec_cazas'
-  'abrir_sistema':
+  'c6':
     material: PAPER
-    slot: 40
+    slot: 7
     amount: 1
     display_name: '&a&lAbrir Gremio de Cazadores'
     item_model: 'astral:ui_r/abrir_sistema'
@@ -217,10 +111,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -232,10 +124,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fColecciones y Bestiario'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -243,26 +133,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_colecciones'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l8/11 · Gremio de Cazadores'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fMazmorras de la Semana'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -270,16 +146,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_mazmods'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'

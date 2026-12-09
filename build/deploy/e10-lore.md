@@ -7,14 +7,14 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `9a2a6445effc327b4b9e9c0e8803e9ff09ba9fecbea21f404f586a8bec87e1e1` |
+| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `32c9c914a6b0b5504978129465143845be4e009cb05f89be85fd737b9d74822e` |
 | `build/lore/config.yml` | `plugins/AstralLore/config.yml (sólo primera instalación)` | `d50cb4f89303ce85e923e1fc131104b92744ccb46c3682e6417d01f3e6fecd31` |
-| `build/lore/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `82f731f821a06b6168b7e8e4e8e5c5d516927214cef5067008bd489b1e843968` |
+| `build/lore/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `bf06c79a11a5d8af60f3eb4dfd9a1c1c99c4e97d0cb46c9ed30dc5e539c6aacb` |
 | `build/lore/lore-skills.yml` | `plugins/MythicMobs/Skills/lore-skills.yml` | `99d4874d5de9e4e52b066e6aea6e60bd783f58c6b176603b9e4b08ec7104c6e0` |
 | `build/lore/misiones.yml` | `plugins/DeluxeMenus/gui_menus/misiones.yml` | `a454db9483335aaec37ed3efd16de04c166f72973b23811a40d36dbf1d271535` |
 | `build/lore/model-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `10172877f31aacd54a6b5048f68364d76ad715689588227a09f736d88d03d053` |
-| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `e60e19f52001a523866032d8cf49553d808d65c4d8fd46fc44dfb5859a641b5c` |
-| `build/lore/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `3433e644e922652d402ae30042317a99fb1ec23f25a0523be19c6762675158d1` |
+| `build/lore/pack-delta.zip` | `DELTA, combinar sobre FINAL verificado` | `69270ca39cc1f97d2aa38a6a6422473a2da7c86dba99ed27d210c9e4bee8a6e0` |
+| `build/lore/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `573b16bdc5d4fd3be1bb9308bf6194012cff34c6f69f668aacaf1d3f2744d3aa` |
 | `build/models/astral_eco_primer_guardian.bbmodel` | `plugins/BetterModel/models/astral_eco_primer_guardian.bbmodel` | `e0bf8b608580ef67b470fdb43b08b1ec9b68dd76b5b360bc9e26a59ca6c64dde` |
 | `datapack-src/pack-source/arte_sistemas/ruinas/observatorio.schem` | `plugins/WorldEdit/schematics/observatorio.schem` | `3d22415fcad3c0a476ee58e08c5ddea0c0e8fbed62fdd0473bf5a5ba3ad63241` |
 | `datapack-src/pack-source/arte_sistemas/ruinas/cripta.schem` | `plugins/WorldEdit/schematics/cripta.schem` | `68b24758bf3aca7bb0cb0203c6af0220a8ccbfcf422fefb8ee49a54a60f155d7` |

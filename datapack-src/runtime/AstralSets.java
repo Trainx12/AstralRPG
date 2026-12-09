@@ -291,8 +291,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
             (domCount >= 4 ? "§a✦ Bonus 4 piezas · ACTIVO" : "§7Bonus 4 piezas · Inactivo"),
             List.of("§fSet actual: §d" + domName + " §7(" + domCount + "/4)",
                 dom == null ? "§7Equipá 4 piezas del mismo set." : "§7" + getConfig().getString("sets." + dom + ".four", ""))));
-        inv.setItem(38, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets", "§b§lTabla de sets",
-            List.of("§7Mirá todos los bonus de 2 y 4 piezas", "§7de clases y armaduras especiales.", "", "§e» Clic para ver")));
+        // 09/12 (dueno): sin boton "Tabla de sets".
         inv.setItem(42, uiIcon(Material.PAPER, "astral:menu/icon_armaduras", "§d§lArmaduras Especiales",
             List.of("§7Mirá los 8 sets especiales adaptables", "§7y dónde se consigue cada pieza.", "§8Para subir de tier usá la Forja normal.", "", "§e» Clic para abrir")));
         inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver al Menú Astral")));
@@ -330,8 +329,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
         int raw = e.getRawSlot();
         if (raw == 53) { Bukkit.getScheduler().runTask(this, () -> p.closeInventory()); return; }
         if (v.mode.equals("hub")) {
-            if (raw == 38) Bukkit.getScheduler().runTask(this, () -> openTabla(p, false));
-            else if (raw == 42) Bukkit.getScheduler().runTask(this, () -> { p.closeInventory(); p.performCommand("armadurasnuevas"); });
+            if (raw == 42) Bukkit.getScheduler().runTask(this, () -> { p.closeInventory(); p.performCommand("armadurasnuevas"); });
             else if (raw == 45) Bukkit.getScheduler().runTask(this, () -> { p.closeInventory(); p.performCommand("menu"); });
         } else {
             if (raw == 45) Bukkit.getScheduler().runTask(this, () -> openHub(p));

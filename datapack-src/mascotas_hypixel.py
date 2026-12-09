@@ -235,7 +235,7 @@ def config():
     }
 
 PLUGIN = """name: AstralMascotas
-version: 1.1.0
+version: 1.1.1
 main: astral.AstralMascotas
 api-version: '26.1.2'
 depend: [AuraSkills, MythicMobs]

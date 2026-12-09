@@ -26,6 +26,10 @@ def puzzle(raw):
                 start=p.get('boton_inicio', p.get('inicio', [])), red=p.get('piso_prohibido', []))
 
 
+# 08/12 (dueno): en el Santuario los secretos/acertijos se veian mal (displays blancos flotando): sin E8 ahi.
+SIN_E8 = {'santuario'}
+
+
 def config():
     from mazmorras_puntaje import mazmorras
     from economia import TIEMPO_OBJETIVO
@@ -33,7 +37,7 @@ def config():
     m = json.loads(MANIFEST.read_text(encoding='utf8'))
     cfg = dict(publico=False, timezone='America/Argentina/Buenos_Aires',
                title=next(x['titulo_deluxemenus'] for x in m['menus'] if x['sistema']=='E8'),
-               dungeons={k:dict(name=n, worlds=w, target=TIEMPO_OBJETIVO[k]*60) for k,n,t,w in mazmorras()},
+               dungeons={k:dict(name=n, worlds=w, target=TIEMPO_OBJETIVO[k]*60) for k,n,t,w in mazmorras() if k not in SIN_E8},
                rewards=e8_rewards(), prefabs={})
     for d in cfg['dungeons'].values():
         d['secrets']={}; d['puzzles']={}
@@ -144,7 +148,7 @@ def build(jdk,server,papi=None):
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPuzzleDisplay*.class')})
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralMazSecrets*.class')})
             files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
-            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.0\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
+            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.1\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
         elif name=='AstralEstadisticas':
             from estadisticas_mazmorra import PLUGIN_YML,config as stats_config
             files['plugin.yml']=PLUGIN_YML.replace('softdepend: [MythicMobs]','softdepend: [MythicMobs, AstralMazmods]')

@@ -727,7 +727,10 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             p.openInventory(v.inv);
             return;
         }
-        int totalPages=Math.max(1,(s.pets.size()+13)/14);
+        // 09/12 (dueno): todas las mascotas a la vista; las que no tenes aparecen bloqueadas al final.
+        Set<String> tengo=new HashSet<>();for(ItemStack i:s.pets)tengo.add(str(i,"tipo"));
+        List<String> bloqueadas=new ArrayList<>();for(String id:getConfig().getConfigurationSection("mascotas").getKeys(false))if(!tengo.contains(id))bloqueadas.add(id);
+        int totalPages=Math.max(1,(s.pets.size()+bloqueadas.size()+13)/14);
         page=Math.max(0,Math.min(totalPages-1,page));
         View v=new View(p,page,true);
         v.inv=Bukkit.createInventory(v,54,Component.text(R_TITLE,NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mascotas")));
@@ -756,6 +759,9 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             lore.add(color("&7Izq: invocar/guardar · Der/Shift: sacar"));m.setLore(lore);shown.setItemMeta(m);
             v.inv.setItem(PET_SLOTS[n],shown);
         }
+        for(int n=0;n<PET_SLOTS.length;n++){int k=n+page*14-s.pets.size();if(k<0||k>=bloqueadas.size())continue;
+            var d=def(bloqueadas.get(k),modernBal);
+            v.inv.setItem(PET_SLOTS[n],uiBtn("astral:ui_r/candado","&8🔒 "+(d==null?bloqueadas.get(k):d.getString("nombre")),"&7No la tenés todavía.","&7Se consigue en la &dGacha de Monturas&7."));}
         v.inv.setItem(45,uiBtn("astral:ui_r/volver","&e&lVolver","&7Volver al Menu Astral"));
         v.inv.setItem(47,uiBtn("astral:ui_r/guardar","&6&lGuardar","&7Guarda tu mascota activa."));
         if(modernBal)v.inv.setItem(48,button(Material.AMETHYST_CLUSTER,"&d&lCriadora · Fusionar","&7Junta 4 mascotas iguales","&7para subir de rareza sin gastar plata."));

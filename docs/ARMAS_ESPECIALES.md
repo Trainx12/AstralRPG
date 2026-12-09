@@ -108,3 +108,29 @@ externa de dano y devolucion de mana ante teletransporte cancelado.
 
 Referencias tecnicas: [API de AuraSkills](https://wiki.aurelium.dev/auraskills/api),
 [API de Paper](https://jd.papermc.io/paper/26.1.2/org/bukkit/World.html).
+
+## Se adaptan al tier del jugador (07/12/2026)
+
+Pedido del dueño: las armas especiales quedaban inútiles al subir de tier. Plugin `AstralEspecialesTier`
+(`datapack-src/especiales_tier.py` + `runtime/AstralEspecialesTier.java`). Con el jugador en tier W (score
+`astral.wt`, el mismo con el que se adaptan los mobs) y un arma especial de tier T menor, cada golpe del arma
+(directo, flecha, hechizo o habilidad atribuida al jugador) se multiplica por `DANO[W] / DANO[T]` de `escala.py`
+(x5 por tier). Las habilidades quedan igual; solo sube el daño. El rayo de Tormenta sale del golpe ya escalado y no
+se vuelve a escalar. Contra jugadores no se escala. Fuera: Varita de Curación (cura por %) y Nudillos (suman % al arma).
+
+Armas: Carnívora (espada, hacha, martillo, guadaña, lanza, arco, bastón), Asura, Mareas (espada, hacha, arco),
+Destello, Tormenta, Ender, Héroe Errante, Sismo, Estallido y Guadaña Umbría.
+
+Habilidades nuevas (las Carnívora que no tenían):
+
+| Arma | Habilidad |
+|---|---|
+| Espada | Mordida (pasiva): 20% por golpe, +60% de daño y Lentitud II 2 s |
+| Hacha | Tajo Voraz (pasiva): +40% a enemigos con menos del 35% de vida |
+| Lanza | Espinas (pasiva): 35% del golpe a hasta 2 enemigos a 3 bloques |
+| Guadaña | Cosecha (pasiva): al matar, +30% de daño por 5 s |
+| Martillo | Raíces (clic derecho): enemigos a 4 bloques, 100% del golpe y Lentitud IV 3 s; recarga 10 s |
+
+El plugin agrega a la descripción la habilidad y "Se adapta a tu tier" (cada 2 s, una sola vez por objeto).
+Oculto (solo ByTrainx) hasta `/especialestier publico si`. `/especialestier ver <jugador>` muestra el multiplicador.
+Ensayo: `tools/probar_especiales_tier_paper.py` (22 comprobaciones).

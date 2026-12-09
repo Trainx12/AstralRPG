@@ -41,7 +41,7 @@ NPC_POS = {
     "astral_npc_cronista": (189.454, 102, 218.495, 90.7),
     "astral_npc_minas": LOBBY_NPC,
     "astral_npc_arena": (167.548, 102, 218.504, -89.6),
-    "astral_npc_portales": (211.434, 105, 237.492, 90.0),
+    # 09/12/2026 (pedido del dueno): Guardian de los Portales sacado del lobby; ahi queda la Maestra del Gremio (AstralCazas).
 }
 
 from gacha_balance import RARITY_WEIGHT, MOUNT_RARITY_WEIGHT, FACTOR_SUERTE, RAREZAS_SUERTE
@@ -536,7 +536,6 @@ NAME_HOLOS = {
     "astral_npc_herrero": ("Forja", "#FF8A3D", "Mejorá y repará tu equipo", ALTO_TECHO),
     "astral_npc_minas": ("Minas Astrales", "#55FFFF", "Elegí una mina", 2.1),
     "astral_npc_arena": ("Arena PvP", "#FF5555", "Peleá sin perder tu equipo", 3.1),
-    "astral_npc_portales": ("Portales Astrales", "#55FFFF", "Elegí tu destino", 2.9),
     "astral_npc_cronista": ("Cronista", "#55FFFF", "Misiones diarias e historia", 2.8),
     "astral_npc_bazar": ("Bazar del Refugio", "#55FF55", "Mercado y subastas", ALTO_TECHO),
     "astral_npc_tienda": ("Tienda", "#FFAA00", "Comprá lo que necesites", ALTO_TECHO),
@@ -555,6 +554,7 @@ NOMBRE_CORTO = {"astral_npc_venta": "Venta rápida", "astral_npc_bazar": "Bazar"
                 "astral_npc_subastas": "Subastas y Banco", "astral_npc_herrero": "Forja"}
 # Carteles sueltos (sin NPC), donde los pidio el dueno: (titulo, color, subtitulo, x, y, z).
 CARTELES_SUELTOS = {
+    "gremio": ("Gremio de Cazadores", "#FFAA00", "Contratos de caza", 211.434, 107.9, 237.492),  # arriba de la Maestra (donde estaba Portales)
     "expediciones": ("Expediciones Astrales", "#FF7BD5", "Habla con el guardian", 178.699, 109.727, 225.649),
     "minijuegos": ("Mini Juegos", "#55FF55", "Parkour, droppers y Color Escape", 136.7, 109.4, 161.7),
     "survival": ("Mundo Survival", "#7ED957", "Tomá el tren", 109.0, 109.8, 191.9),

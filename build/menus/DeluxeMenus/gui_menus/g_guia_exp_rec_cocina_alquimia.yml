@@ -69,7 +69,7 @@ items:
     slot: 20
     amount: 1
     display_name: '&d&lMesa de Alquimia'
-    item_model: 'astral:e6/mesa_alquimia'
+    item_model: 'astral:e6/alquimia'
     lore:
     - '&7Estacion para elixires y pociones de combate.'
     enchantments:

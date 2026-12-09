@@ -1,3 +1,4 @@
+# Generado por mobs/tanda3a.py (mythic.py)
 AST_PLANTA_INICIO:
   Skills:
   - addtag{tag=ad.bosque.sala1} @self

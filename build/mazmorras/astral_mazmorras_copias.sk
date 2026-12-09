@@ -843,6 +843,9 @@ function maz_entrar(p: player, key: text):
         if renmaz_habilita(loop-value) is true:
             renmaz_marcar({_d}, true)
             renmaz_capturar({_d}, loop-value)
+    if {_d} starts with "nave":
+        loop {_grupo::*}:
+            execute console command "renmazskill %name of loop-value% %{_d}%"
     if {_nueva} is true:
         delete {-maz.fin::%{_mundo::%{_elegida}%}%}
         delete {-maz.aviso::%{_mundo::%{_elegida}%}%}

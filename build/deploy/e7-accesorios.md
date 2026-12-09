@@ -4,11 +4,11 @@ Preparado local. Privado, sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `51933a9dd33e64669aca8402f66be83866c86a7d3cc202f6aceba61e8d355170` |
+| build/accesorios/AstralAccesorios.jar | plugins/AstralAccesorios.jar | `59629124915ee68dcfbe42e2ad3d2271e1c225fa2e80236448433eb2f8779105` |
 | build/accesorios/AstralRaros.jar | plugins/AstralRaros.jar | `145404a5dbf97379180d2f4bc66df1bb742737cdf3784a53aff03e8687e2dcc6` |
 | build/accesorios/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `3d6fffcdb4fc706488e7897d5a6a514a654213b82d59548baa7ae010ac278022` |
 | build/accesorios/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `3df6d94b4b7f3a2eac88c3a7da434722f3f7a10f0ddb749a968e08c145cbaa72` |
-| build/accesorios/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `6a8b9434226c8246cd29dd95c6b2c359c8c51ac614f2174b8760307ed3e2e262` |
+| build/accesorios/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `e336c476e73db89fdcf467e6e9d303daa20a7f6fc87223e74170739155a6495d` |
 
 ## Dependencias y pack
 

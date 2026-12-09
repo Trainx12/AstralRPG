@@ -2,7 +2,7 @@
 
 ## Coordinacion con Codex
 
-El dueno pidio que Claude defina la estructura y Codex programe, pruebe y publique en GitHub. Para pedidos de implementacion, leer `docs/CLAUDE_CODEX.md`, escribir el plan en `.local/coordination/plan.md` e invocar `tools/invoke-codex-plan.mjs` con `--publish`. Esperar el resultado y revisarlo; no editar los mismos archivos mientras corre Codex. Luego continuar el despliegue en el panel de Empower desde el navegador si hay herramientas disponibles y sesion iniciada. Si no las hay, informar el despliegue pendiente. No afirmar que GitHub o el servidor estan actualizados sin comprobarlo. Para consultas sin cambios, responder directamente.
+El dueno pidio que Claude defina la estructura y Codex programe, pruebe y publique en GitHub. Para pedidos de implementacion, leer `docs/CLAUDE_CODEX.md`, escribir el plan en `.local/coordination/plan.md` e invocar `tools/invoke-codex-plan.mjs` con `--publish`. Esperar el resultado y revisarlo; no editar los mismos archivos mientras corre Codex. Luego continuar el despliegue en el panel de Empower desde el navegador si hay herramientas disponibles y sesion iniciada. Si no las hay, informar el despliegue pendiente. No afirmar que GitHub o el servidor estan actualizados sin comprobarlo. Para consultas sin cambios, responder directamente. Antigravity CLI (`agy`) es el segundo implementador: mismo flujo con `tools/invoke-antigravity-plan.mjs` cuando el dueno lo pida o Codex no este disponible (ver `docs/CLAUDE_CODEX.md`).
 
 Servidor de Minecraft RPG sin mods (Paper 26.1.2 en Empower Servers, nodo Argentina, `103.106.58.173:7004`; panel https://gp.empowerservers.com/server/44d1ad66). Se mudo desde Aternos el 07/11/2026; el server de Aternos queda como copia hasta confirmar que no falta nada. El dueño habla en español rioplatense; responder en español, simple y sin jerga.
 
@@ -67,6 +67,7 @@ python sets_armadura.py --jdk <java25>  # E1: AstralSets, especiales adaptables 
 python colecciones.py --jdk <java25>  # E2: AstralColecciones, retroactivo y bestiario; privado; build/deploy/e2-colecciones.md; tools/probar_colecciones_paper.py
 python arbol_minero.py --jdk <java25>  # E3: AstralArbolMinero, retroactivo y 21 nodos; privado; build/deploy/e3-arbol-minero.md; tools/probar_arbol_minero_paper.py
 python lore_exploracion.py --jdk <java25>  # E10: AstralLore, paginas/ruinas/Cronista; privado; build/deploy/e10-lore.md; tools/probar_lore_paper.py
+python especiales_tier.py --jdk <java25>  # armas especiales (Carnivora, Asura, Mareas, Tormenta...) pegan segun el tier del jugador (astral.wt, x5 por tier) + habilidades nuevas de Carnivora: AstralEspecialesTier; oculto (solo ByTrainx) hasta /especialestier publico si; prueba: tools/probar_especiales_tier_paper.py
 python jefes_externos.py          # jefes de Incendium/Stellarity con tier (vida original, golpe achicado) -> build/gameplay/astral_jefes_externos.sk; datapack jext/* en build.py, entrega deploy_jefes_externos_01_12.py; oculto hasta function astral:jext/publico
 python mesa_encantamientos.py --jdk <java25>  # mesa de encantamientos AstralMesa (reemplaza LynExp): todos los encantamientos menos las mejoras del Herrero
 python bosque_talar.py             # Bosque Astral 300x300: script (443 arboles de bosque_arboles.json); mapa con tools/bosque_mapa.py, bosque_armar.py, bosque_arboles.py

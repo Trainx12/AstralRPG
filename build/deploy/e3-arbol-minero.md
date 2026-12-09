@@ -4,8 +4,8 @@ Preparado localmente, oculto. No desplegado ni anunciado.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/arbol-minero/AstralArbolMinero.jar | plugins/AstralArbolMinero.jar | `a1101d2a6484f7a077d90263f997a5cad0fa93e6b84cb67d45e214af002f25ec` |
-| build/arbol-minero/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `da6a6067b2b8ec94aa0f96551cf3f7be3d83dda7b1b10bfdc9b717e215da8ce5` |
+| build/arbol-minero/AstralArbolMinero.jar | plugins/AstralArbolMinero.jar | `33ee50a84183598ec3c68640a0a4bdad36839ec50ab53385e9010b3f27b7fddb` |
+| build/arbol-minero/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `44c95f4e35a5e85829f730dbfd276e28201f778c2e1757f23fe8e3cd0120cf95` |
 | build/arbol-minero/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `0307bf64c12a34fa07767ad58484db9ccf924a3fadfd7cfabba5dd1902606e16` |
 | build/arbol-minero/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `2b0860c69988a65ae588f88d4a86ae7c8033b0030fc02dc2e0c723f8cb7114a7` |
 

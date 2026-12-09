@@ -71,8 +71,8 @@ def plata_hora():
 MOBS = {
     'astral_vac_golem': ('&5Golem de Meteorito', 'ZOMBIE', 'astral_golem_cristal', 1.7, '7A4CFF', 40, 8, 0.25),
     'astral_vac_acechador': ('&dAcechador Estelar', 'ZOGLIN', 'astral_arana', 1.3, 'B89CFF', 30, 7, 0.33),
-    # 24/11: vuela (el modelo de los Ojos Vigias de la Nave) y dispara rayos; aparece en el aire aunque la isla sea chica.
-    'astral_vac_ojo': ('&aOjo del Vacio', 'VEX', 'astral_ojo_vigia', 1.5, None, 22, 6, 0.3),
+    # 08/12: escala 1,35 (~2 bloques visibles). 24/11: vuela (el modelo de los Ojos Vigias de la Nave) y dispara rayos; aparece en el aire aunque la isla sea chica.
+    'astral_vac_ojo': ('&aOjo del Vacio', 'VEX', 'astral_ojo_vigia', 1.35, None, 22, 6, 0.3),
 }
 VOLADOR = 'astral_vac_ojo'
 MOBS_TANDA, MOBS_CERCA, MOBS_TOPE = 2, 7, 90   # por jugador cada 3 s / cerca de cada jugador / en todo el mundo

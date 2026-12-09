@@ -227,7 +227,7 @@ public final class AstralNave extends JavaPlugin implements Listener {
                 if (tipo.startsWith("mm:")) { spawnMM(w, tipo.substring(3), pt, "nave.mob"); continue; }
                 Location at = loc(w, pt, r.nextFloat() * 360);
                 Entity mob = w.spawnEntity(at, EntityType.valueOf(tipo.toUpperCase(Locale.ROOT)));
-                mob.addScoreboardTag("nave.mob"); mob.setGlowing(true);
+                mob.addScoreboardTag("nave.mob"); mob.addScoreboardTag("nave.vanilla"); mob.setGlowing(true);   // nave.vanilla: paga plata (economia.py, 08/12)
                 if (mob instanceof Mob m) { m.setRemoveWhenFarAway(false); agresivo(m); }
                 puestos++;
             }

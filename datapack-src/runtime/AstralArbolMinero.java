@@ -158,7 +158,11 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
     }
     private static final String R_TITLE="\uf700\uf710\uf718\uf702\uf711\uf719\uf712\uf71a\uf702\uf713\uf71b\uf714\uf71c\uf702\uf715\uf71d\uf701";
     private static final int[] TREE_SLOTS={9,10,11,12,13,14,15,16,17, 19,20,21,22,23,24,25, 29,33};
-    private int uiSlot(Node n,int passiveIdx){return n.branch.equals("Activas")?n.slot:TREE_SLOTS[Math.min(passiveIdx,TREE_SLOTS.length-1)];}
+    // 09/12 (dueno): cada rama es una COLUMNA; fila 1 = nivel 1, fila 2 = nivel 2, fila 3 = nivel 3 (se aprende de arriba hacia abajo).
+    private static final List<String> RAMAS=List.of("Velocidad","Fortuna","Taladros","Plata","Polvo","Reserva");
+    private static final int[] COLS={1,2,3,5,6,7};
+    private int uiSlot(Node n,int passiveIdx){if(n.branch.equals("Activas"))return n.slot;int b=RAMAS.indexOf(n.branch);if(b<0)return TREE_SLOTS[Math.min(passiveIdx,TREE_SLOTS.length-1)];
+        int tier=1;Node x=n;while(!x.parent.isEmpty()&&tier<3){x=node(x.parent);if(x==null)break;tier++;}return 9*tier+COLS[b];}
     public void open(Player p){
         if(!enabled(p)){p.sendMessage("§eEl Árbol Minero todavía está en prueba privada, o las colecciones están cargando.");return;}refresh(p);
         State s=states.get(p.getUniqueId());int lv=level(p),pts=points(p);
@@ -202,6 +206,12 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
         Node act=s.active.isEmpty()?null:node(s.active);
         heartLore.add("§7Habilidad activa: §e"+(act==null?"Ninguna elegida":act.name));
         inv.setItem(31,buttonModel("§d§lCorazón Astral · Nv "+lv+"/10", heartLore, "astral:ui_r/corazon"));
+        inv.setItem(4,buttonModel("§e§l¿Cómo funciona? · Tus recursos",List.of(
+            "§bPolvo de Minas: §f"+fmt(s.powder)+"   §ePuntos libres: §f"+pts,"§dCorazón Astral: §fNv "+lv+"/10","",
+            "§fCada §ecolumna §fes una rama (Velocidad, Fortuna,","§fTaladros, Plata, Polvo, Reserva).",
+            "§fSe aprende §ede arriba hacia abajo§f:","§7 Fila 1 → necesita Corazón Nv 1","§7 Fila 2 → Corazón Nv 4 + la de arriba","§7 Fila 3 → Corazón Nv 7 + la de arriba",
+            "§fAbajo: 3 habilidades activas (Corazón Nv 3), elegís 1.","",
+            "§fCada mejora cuesta §b1 punto + polvo§f.","§7Polvo: minando bloques. Puntos: +3 por nivel de Corazón.","§7El Corazón sube minando y con XP de Minería."),"astral:ui_r/que_es"));
         inv.setItem(45,buttonModel("§e§lVolver", List.of("§7Volver al Menú Astral"), "astral:ui_r/volver"));
         inv.setItem(49,buttonModel("§b§lReiniciar árbol", List.of("§7Devuelve "+fmt(s.spent)+" polvo y libera todos tus puntos.","§6Costo: "+fmt(1000L*lv)+"$","§eShift + clic para confirmar."), "astral:ui_r/reiniciar"));
         inv.setItem(53,buttonModel("§c§lCerrar", List.of(), "astral:ui_r/cerrar"));

@@ -29,3 +29,17 @@ El puente local `tools/invoke-codex-plan.mjs` permite que Claude Code invoque Co
 - La preparacion se valida con `--dry-run`. Una ejecucion real consume el uso disponible de Codex; no se lanza hasta que Claude tenga una tarea concreta.
 
 Referencias: [Codex no interactivo](https://learn.chatgpt.com/docs/non-interactive-mode), [Autenticacion de Codex](https://learn.chatgpt.com/docs/auth), [Archivos y FTP en Aternos](https://support.aternos.org/hc/en-us/articles/360027235831-Uploading-files-and-FTP-access).
+
+## Antigravity como segundo implementador (07/12/2026)
+
+`tools/invoke-antigravity-plan.mjs` hace lo mismo que el puente de Codex, pero con Antigravity CLI (`agy`, instalado en `%LOCALAPPDATA%\agy\bin\agy.exe`, sesion de Google ya iniciada). No necesita la app de Antigravity abierta.
+
+```text
+node tools/invoke-antigravity-plan.mjs --plan .local/coordination/plan.md --publish [--model nombre]
+```
+
+- Mismas reglas que Codex: el pedido completo se guarda en `.local/coordination/<fecha>-antigravity-prompt.md` y la respuesta en `latest-result.md`.
+- Corre con `--dangerously-skip-permissions` (edita y ejecuta sin preguntar), por eso el pedido le prohibe subir al server, a R2 o a Discord: eso lo sigue haciendo Claude.
+- Codex y Antigravity respetan el bloqueo del otro (`codex.lock` / `antigravity.lock`): nunca trabajan a la vez.
+- Por defecto se sigue usando Codex; Antigravity cuando el dueno lo pida o Codex no este disponible.
+- `agy models` lista los modelos; `agy usage` muestra la cuota.

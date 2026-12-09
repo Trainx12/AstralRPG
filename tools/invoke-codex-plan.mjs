@@ -47,6 +47,7 @@ if (args.includes('--dry-run')) {
 } else {
   const runRoot = path.join(root, '.local', 'coordination');
   fs.mkdirSync(runRoot, { recursive: true });
+  if (fs.existsSync(path.join(runRoot, 'antigravity.lock'))) throw new Error('Existe antigravity.lock: Antigravity esta trabajando. Espera a que termine.');
   const lock = path.join(runRoot, 'codex.lock');
   // No borra bloqueos automaticamente: una interrupcion requiere verificar el proceso anterior.
   let lockHandle;

@@ -29,7 +29,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         final String world,key,week,affix,bless; final long start=System.currentTimeMillis();
         final Set<UUID> members=new HashSet<>(); final Set<String> secrets=new HashSet<>(),solved=new HashSet<>();
         final Map<UUID,LivingEntity> mobs=new HashMap<>(); final Map<UUID,Integer> combo=new HashMap<>();
-        final Map<UUID,Long> hit=new HashMap<>();
+        final Map<UUID,Long> hit=new HashMap<>(); int tier=1;
         final Map<String,Integer> steps=new HashMap<>(); final Set<String> playing=new HashSet<>();
         final Set<String> hinted=new HashSet<>(); final Map<String,boolean[]> leverStates=new HashMap<>();
         final Map<UUID,Double> received=new HashMap<>();
@@ -102,7 +102,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     List<String> top(String wk,String key){
         var sec=state.getConfigurationSection("rank."+wk+"."+key);if(sec==null)return new ArrayList<>();
         var ids=new ArrayList<>(sec.getKeys(false));ids.sort(Comparator
-            .<String>comparingInt(id->sec.getInt(id+".grade")).reversed()
+            .<String>comparingInt(id->sec.getInt(id+".tier",1)).reversed()
+            .thenComparing(Comparator.<String>comparingInt(id->sec.getInt(id+".grade")).reversed())
             .thenComparingLong(id->sec.getLong(id+".millis")).thenComparing(id->id));return ids;
     }
     void prizes(Player p){
@@ -135,6 +136,22 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         p.sendTitle("","§6Semana: §f"+label(r.affix)+" §7+ §a"+label(r.bless),5,35,10);
         p.sendMessage("§7Esta copia: §e"+label(r.affix)+" §7+ §a"+label(r.bless)+"§7. /mazmods para ver el reporte.");
     }
+    static String desc(String id){return switch(id){
+        case "botin_doble"->"Doble chance de objetos raros.";
+        case "curacion_matar"->"Cada mob que matás te cura 3% de tu vida.";
+        case "prisa"->"Tenés Prisa: pegás y picás más rápido.";
+        case "explosivos"->"Los mobs explotan al morir: alejate de la marca.";
+        case "sangrientos"->"Los mobs dejan un charco que daña 5 s.";
+        case "enjambre"->"30% más mobs, pero con 20% menos de vida.";
+        case "escudados"->"Los mobs casi no reciben daño hasta 3 golpes seguidos.";
+        case "tormenta"->"Cada 10 s cae una marca donde estás: movete.";
+        case "furia_jefe"->"El jefe corre 25% más rápido.";
+        default->"";};}
+    int mobTier(LivingEntity e){
+        for(int t=10;t>=1;t--)if(e.getScoreboardTags().contains("astral.mt"+t)||e.getScoreboardTags().contains("astral.jm"+t))return t;
+        var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.mt");
+        if(o!=null){var s=o.getScore(e.getUniqueId().toString());if(s.isScoreSet())return Math.clamp(s.getScore(),1,10);}
+        return 1;}
     static String label(String id){return switch(id){case "botin_doble"->"Raros x2";case "curacion_matar"->"Curación al matar";
         case "furia_jefe"->"Furia del Jefe";default->id.substring(0,1).toUpperCase(Locale.ROOT)+id.substring(1);};}
     void score(Player p,String obj,int value){var board=Bukkit.getScoreboardManager().getMainScoreboard();var o=board.getObjective(obj);if(o==null)o=board.registerNewObjective(obj,"dummy");o.getScore(p.getName()).setScore(value);}
@@ -158,8 +175,9 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             state.createSection("pending."+id,Map.of("key",r.key,"grade",g));
             clearGrade(p);score(p,"astral.e8nota",Math.min(6,g+3));p.addScoreboardTag("astral.e8.nota."+Math.min(6,g+3));if(!publico)p.addScoreboardTag("astral.e8.piloto");
             String rank="rank."+r.week+"."+r.key+"."+id;
-            if(!state.contains(rank)||g>state.getInt(rank+".grade")||g==state.getInt(rank+".grade")&&millis<state.getLong(rank+".millis")){
-                state.set(rank+".grade",g);state.set(rank+".millis",millis);state.set(rank+".name",p.getName());
+            int ot=state.getInt(rank+".tier",1);
+            if(!state.contains(rank)||r.tier>ot||r.tier==ot&&(g>state.getInt(rank+".grade")||g==state.getInt(rank+".grade")&&millis<state.getLong(rank+".millis"))){
+                state.set(rank+".grade",g);state.set(rank+".millis",millis);state.set(rank+".name",p.getName());state.set(rank+".tier",r.tier);
             }
             p.sendMessage("§6Reporte E8: §f"+GRADES[g]+" §7· "+pts+" puntos · "+r.secrets.size()+"/3 secretos · "+mobs+" mobs · /mazmods");
             Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p))p.sendTitle("","§6Nota "+GRADES[g]+" §7· §e"+pts+" pts §7· "+r.secrets.size()+"/3 secretos",5,40,10);},65);
@@ -230,7 +248,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     }
     @EventHandler(priority=EventPriority.MONITOR) public void death(EntityDeathEvent ev){
         LivingEntity e=ev.getEntity();Run r=runs.get(e.getWorld().getName());if(r==null||!hostile(e))return;
-        r.mobs.remove(e.getUniqueId());r.combo.remove(e.getUniqueId());r.hit.remove(e.getUniqueId());
+        r.tier=Math.max(r.tier,mobTier(e));r.mobs.remove(e.getUniqueId());r.combo.remove(e.getUniqueId());r.hit.remove(e.getUniqueId());
         Player p=e.getKiller();if(p!=null&&member(p,r)&&r.bless.equals("curacion_matar"))p.setHealth(Math.min(p.getMaxHealth(),p.getHealth()+p.getMaxHealth()*.03));
         if(r.affix.equals("explosivos"))hazard(r,e.getLocation(),1,1);
         else if(r.affix.equals("sangrientos"))for(int t=1;t<=5;t++)hazard(r,e.getLocation(),t,2);
@@ -282,8 +300,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     void open(Player p){
         Inventory inv=Bukkit.createInventory(new View(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mazmorras_semana")));
         // Ref 07-mazmorras-semana: Fila 1 Modificadores (10,12,14,16), Fila 3 Secretos(29), Acertijos(31), Ranking(33), Fila 5 Volver(45), Cerrar(53)
-        inv.setItem(10,icon("mod_"+bless,"Bendición: "+label(bless),"§7Bendición activa esta semana en todas","§7las mazmorras (salvo Infinita)."));
-        inv.setItem(12,icon("mod_"+affix,"Afijo: "+label(affix),"§7Desafío activo esta semana.","§7Rotación cada lunes 05:00 AR ("+week+")."));
+        inv.setItem(10,icon("mod_"+bless,"Bendición: "+label(bless),"§a"+desc(bless),"","§7Ayuda activa esta semana en todas","§7las mazmorras (salvo Infinita)."));
+        inv.setItem(12,icon("mod_"+affix,"Afijo: "+label(affix),"§c"+desc(affix),"","§7Desafío activo esta semana.","§7Cambia cada lunes 05:00 AR ("+week+")."));
         String path="reports."+p.getUniqueId();
         if(state.contains(path)){
             int g=state.getInt(path+".grade");String id=g==4?"s_plus":GRADES[g].toLowerCase(Locale.ROOT);
@@ -306,7 +324,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         for(String key:getConfig().getConfigurationSection("dungeons").getKeys(false)){
             List<String> lore=new ArrayList<>();int n=0;
             for(String id:top(week,key)){if(++n>3)break;String path="rank."+week+"."+key+"."+id;
-                lore.add("§e#"+n+" §f"+state.getString(path+".name")+" §7· §a"+GRADES[state.getInt(path+".grade")]+" §7· "+state.getLong(path+".millis")/1000+"s");}
+                lore.add("§e#"+n+" §f"+state.getString(path+".name")+" §7· §bT"+state.getInt(path+".tier",1)+" §7· §a"+GRADES[state.getInt(path+".grade")]+" §7· "+state.getLong(path+".millis")/1000+"s");}
+            lore.add("§8Ordena por tier enfrentado, después nota y tiempo.");
             if(lore.isEmpty())lore.add("§7Sin registros esta semana todavía.");
             int slot=10+(idx/7)*9+(idx%7);idx++;
             inv.setItem(slot,uiBtn("astral:ui_r/ranking","§6§l"+getConfig().getString("dungeons."+key+".name"),lore.toArray(String[]::new)));
@@ -318,7 +337,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     void ranking(Player p){for(String key:getConfig().getConfigurationSection("dungeons").getKeys(false)){
         p.sendMessage("§6"+getConfig().getString("dungeons."+key+".name"));int n=0;
         for(String id:top(week,key)){if(++n>3)break;String path="rank."+week+"."+key+"."+id;
-            p.sendMessage("§e"+n+". §f"+state.getString(path+".name")+" · "+GRADES[state.getInt(path+".grade")]+" · "+state.getLong(path+".millis")/1000+" s");}
+            p.sendMessage("§e"+n+". §f"+state.getString(path+".name")+" · §bT"+state.getInt(path+".tier",1)+" §f· "+GRADES[state.getInt(path+".grade")]+" · "+state.getLong(path+".millis")/1000+" s");}
     }}
     @EventHandler public void click(InventoryClickEvent e){
         if(e.getView().getTopInventory().getHolder() instanceof RankView){e.setCancelled(true);if(e.getWhoClicked() instanceof Player p&&enabled(p)){if(e.getRawSlot()==45)open(p);else if(e.getRawSlot()==53)p.closeInventory();}return;}

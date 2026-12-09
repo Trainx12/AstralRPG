@@ -1,57 +1,25 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Accesorios y Raros'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&742 accesorios (14 lineas x 3 etapas)'
-    - '&7que van en tu Bolsa y suman Poder'
-    - '&7Magico y stats.'
-    - '&7No ocupan tu inventario y no se'
-    - '&7pierden al morir.'
+    - '&742 accesorios (14 lineas x 3 etapas) que'
+    - '&7van en tu Bolsa y suman Poder Magico y'
+    - '&7stats.'
+    - '&7No ocupan tu inventario y no se pierden'
+    - '&7al morir.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&742 accesorios (14 lineas x 3 etapas)'
-    - '&7que van en tu Bolsa y suman Poder'
-    - '&7Magico y stats.'
-    - '&7No ocupan tu inventario y no se'
-    - '&7pierden al morir.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&742 accesorios (14 lineas x 3 etapas)'
-    - '&7que van en tu Bolsa y suman Poder'
-    - '&7Magico y stats.'
-    - '&7No ocupan tu inventario y no se'
-    - '&7pierden al morir.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
@@ -65,41 +33,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Caen de mobs, cofres, colecciones y'
-    - '&7drops raros.'
-    - '&7Combina 3 copias iguales en Mejorar'
-    - '&7Accesorio para subir de etapa (I -> II'
-    - '&7-> III).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Caen de mobs, cofres, colecciones y'
-    - '&7drops raros.'
-    - '&7Combina 3 copias iguales en Mejorar'
-    - '&7Accesorio para subir de etapa (I -> II'
-    - '&7-> III).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
@@ -113,41 +49,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
-    material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre tu Bolsa desde Menu Astral ->'
-    - '&7Accesorios: clic para guardar/sacar,'
-    - '&7botones interactivos para Ampliar,'
-    - '&7Afinacion, Mejorar, Catalogo y Drops'
-    - '&7Raros.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre tu Bolsa desde Menu Astral ->'
-    - '&7Accesorios: clic para guardar/sacar,'
-    - '&7botones interactivos para Ampliar,'
-    - '&7Afinacion, Mejorar, Catalogo y Drops'
-    - '&7Raros.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'muestra_izq':
+  'c3':
     material: CARROT_ON_A_STICK
-    slot: 37
+    slot: 4
     amount: 1
     display_name: '&d&lBrujula Astral'
     item_model: 'astral:e7/brujula_astral'
@@ -157,9 +61,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'muestra_der':
+  'c4':
     material: PAPER
-    slot: 43
+    slot: 5
     amount: 1
     display_name: '&b&lTalisman del Cronista III'
     item_model: 'astral:e7/cronista_3'
@@ -169,15 +73,14 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'recetas':
+  'c5':
     material: CRAFTING_TABLE
-    slot: 38
+    slot: 6
     amount: 1
     display_name: '&e&lCrafteos y Recetas'
     item_model: 'astral:ui_r/recetas'
     lore:
-    - '&7Mira los ingredientes reales y como se'
-    - '&7fabrica el equipo de este sistema.'
+    - '&7Ingredientes reales y como se fabrica.'
     - ''
     - '&e» Clic para ver recetas'
     item_flags:
@@ -187,9 +90,9 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_rec_accesorios'
-  'abrir_sistema':
+  'c6':
     material: PAPER
-    slot: 40
+    slot: 7
     amount: 1
     display_name: '&a&lAbrir Accesorios y Raros'
     item_model: 'astral:ui_r/abrir_sistema'
@@ -211,10 +114,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -226,10 +127,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fCocina y Alquimia'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -237,26 +136,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_cocina'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l4/11 · Accesorios y Raros'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fArbol Minero'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -264,16 +149,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_arbol'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'

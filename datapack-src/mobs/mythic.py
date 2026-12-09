@@ -147,7 +147,7 @@ ELITES = {
 # Eventos mundiales: version "ancestral" de cada jefe. Muy rara, se anuncia a todo el servidor con coordenadas,
 # tiene vida adicional sobre el jefe normal, fases y un afijo; se va a los 10 minutos.
 ANCESTRALES = {
-    "astral_momia": ("FFD24A", "&6&lFarao Ancestral"),
+    "astral_momia": ("FFD24A", "&6&lFaraon Ancestral"),
     "astral_yeti": ("9FE8FF", "&b&lYeti Ancestral"),
     "astral_golem_forja": ("FF6A2A", "&4&lColoso de la Forja Ancestral"),
     "astral_cangrejo": ("FF9AD0", "&d&lCangrejo Ancestral"),

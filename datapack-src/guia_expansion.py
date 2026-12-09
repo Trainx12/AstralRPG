@@ -159,12 +159,28 @@ SISTEMAS = [
     (
         'lore', 'Cronista y Ruinas', 'Cronista', 'Vacio',
         'PAPER', 'astral:items_expansion/libro_cronista', 'lore',
-        ['40 paginas escondidas, 6 ruinas con acertijos y 5 misiones nuevas del Cronista con premios.',
-         'Incluye decisiones de historia y el duelo contra el Eco del Primer Guardian.'],
-        ['Encuentra paginas (la Brujula Astral marca el secreto mas cercano), resuelve las 6 ruinas',
-         'y entrega cada mision del Cronista para ganar plata, materiales, fragmentos y cajas.'],
-        ['Abre el Cronista o el Libro del Cronista: elige entre historia/diarias de siempre o las',
-         '5 misiones nuevas con objetivo, progreso, premio visible y boton Entregar.'],
+        ['&e&lPARA QUE SIRVE:',
+         '&7es la historia nueva del Cronista y una de las formas que mas plata da:',
+         '&65 misiones = 11.000.000$ &7+ gemas, cristales, Alma Corrupta, fragmentos, 6 Chispas y llaves.',
+         'Ademas: titulos &fExplorador &7y &fCartografo Astral&7, y los accesorios &fCronista I/II/III&7.',
+         '&e&lLAS 5 MISIONES:',
+         '&71) junta 3 paginas (500k)  2) resuelve 1 ruina (1M)',
+         '3) habla con el Herrero del lobby (1,5M)  4) vence al Eco del primer Guardian (3M)',
+         '5) elige el destino de la pagina original (5M).'],
+        ['&e&lPAGINAS (40):',
+         '&7estan en atriles escondidos: 7 en el lobby, 8 en el Survival, 4 en el Oceano,',
+         'y el resto en mazmorras (Bosque, Tumba, Minas, Cumbre, Santuario, Forja), Nether y End.',
+         'Clic derecho al atril para guardarla. Con 10, 20, 30 y 40 paginas cobras un accesorio Cronista en el Libro.',
+         '&e&lRUINAS (6):',
+         '&7estan en el Survival. El Atlas te da la zona de una ruina gratis y',
+         '&7una mas cada 5 paginas. La Brujula Astral apunta a la ruina sin resolver mas cercana.',
+         'Al llegar te dice el acertijo; resolverlo abre el cofre del sello (premio + Cronista I).'],
+        ['&e&lPASO A PASO:',
+         '&71) Abre el Libro del Cronista (boton de abajo) y elige tu camino.',
+         '2) Busca paginas: usa la Brujula Astral (clic derecho) en mazmorras y el lobby.',
+         '3) Mira el Atlas: ahi ves zona, estado (Sin descubrir / Descubierta / Sello resuelto) y pista.',
+         '4) Ve a la ruina, resuelve el acertijo y abre el cofre.',
+         '5) Vuelve al Libro y toca &aEntregar &7en cada mision para cobrar el premio.'],
     ),
 ]
 
@@ -179,18 +195,18 @@ RECETAS_EXP = {
           _it('&fLingote de hierro', 'IRON_INGOT'), _it('&fCaldero', 'CAULDRON'), _it('&fLingote de hierro', 'IRON_INGOT'),
           _it('&fLingote de hierro', 'IRON_INGOT'), _it('&fFogata', 'CAMPFIRE'), _it('&fLingote de hierro', 'IRON_INGOT')]),
         ('alquimia', 'Mesa de Alquimia', ['Mesa de crafteo (3x3)', 'Colocala en el suelo y haz clic derecho para preparar pociones.'],
-         _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/mesa_alquimia', ['&7Estacion para elixires y pociones de combate.'], glow=True),
+         _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/alquimia', ['&7Estacion para elixires y pociones de combate.'], glow=True),
          [None, _it('&fSoporte de pociones', 'BREWING_STAND'), None,
           _it('&fLingote de oro', 'GOLD_INGOT'), _it('&fCaldero', 'CAULDRON'), _it('&fLingote de oro', 'GOLD_INGOT'),
           _it('&fAmatista', 'AMETHYST_SHARD'), _it('&fObsidiana', 'OBSIDIAN'), _it('&fAmatista', 'AMETHYST_SHARD')]),
-        ('estofado', 'Estofado Astral (+15% Vida)', ['Olla de Cocina · Coleccion Trigo Nv. 3', 'Bonus de 30 minutos.'],
-         _it('&6&lEstofado Astral', 'PAPER', 'astral:e6/estofado_astral', ['&a+15% Vida maxima (30 min)', '&7Se prepara en la Olla de Cocina.']),
-         [_it('&fCarne cocida', 'COOKED_BEEF', amount=2), _it('&fZanahoria', 'CARROT', amount=2), _it('&fPapa', 'POTATO', amount=2),
-          None, _it('&fCuenco', 'BOWL'), None,
+        ('estofado', 'Tarta astral (+8% Vida y Mana)', ['Olla de Cocina · Coleccion Trigo Nv. 3', 'Bonus de 30 minutos (+5% XP).'],
+         _it('&6&lTarta astral', 'PAPER', 'astral:e6/tarta_astral', ['&a+8% Vida, +8% Mana, +5% XP (30 min)', '&7Se prepara en la Olla de Cocina.']),
+         [_it('&fManzana dorada', 'GOLDEN_APPLE'), _it('&fTrigo', 'WHEAT', amount=4), _it('&fAzucar', 'SUGAR', amount=2),
+          None, None, None,
           None, None, None]),
-        ('elixir', 'Elixir de Poder (+12% Dano)', ['Mesa de Alquimia · Coleccion Blaze Nv. 4', 'Bonus de combate (15 min).'],
-         _it('&d&lElixir de Poder', 'PAPER', 'astral:e6/elixir_poder', ['&c+12% Dano (15 min)', '&7Se prepara en la Mesa de Alquimia.']),
-         [_it('&fPolvo de Blaze', 'BLAZE_POWDER', amount=2), _it('&fVerruga del Nether', 'NETHER_WART', amount=2), _it('&fFrasco de cristal', 'GLASS_BOTTLE'),
+        ('elixir', 'Fuerza Astral I (+10% Fuerza)', ['Mesa de Alquimia · Coleccion Verruga del Nether Nv. 1', 'Bonus de combate (10 min). II y III mas fuertes.'],
+         _it('&d&lFuerza Astral I', 'PAPER', 'astral:e6/fuerza_1', ['&c+10% Fuerza (10 min)', '&7Se prepara en la Mesa de Alquimia.']),
+         [_it('&fFrasco de cristal', 'GLASS_BOTTLE'), _it('&fVerruga del Nether', 'NETHER_WART'), _it('&fPolvo de Blaze', 'BLAZE_POWDER'),
           None, None, None,
           None, None, None]),
     ],
@@ -234,21 +250,21 @@ RECETAS_EXP = {
           None, _it('&bPagina del Cronista', 'PAPER', 'astral:items_expansion/libro_cronista'), None]),
     ],
     'cazas': [
-        ('armadura_colmena', 'Pieza Set Rey de la Colmena', ['Gremio de Cazadores -> Forjar armadura', '32 Quitina de la Colmena por cualquier pieza.'],
-         _it('&a&lCasco de la Colmena', 'LEATHER_HELMET', 'astral:caza_colmena_helmet', ['&732 materiales del Rey de la Colmena.']),
-         [_it('&aQuitina de la Colmena', 'PAPER', 'astral:items_expansion/quitina_colmena', amount=32), None, None,
+        ('armadura_colmena', 'Pieza Set Rey de la Colmena', ['Gremio de Cazadores -> Forjar armadura', '32 Quitina de araña por cualquier pieza.'],
+         _it('&a&lCasco de la Colmena', 'LEATHER_HELMET', 'astral:colmena_helmet', ['&732 materiales del Rey de la Colmena.']),
+         [_it('&aQuitina de araña', 'PAPER', 'astral:items_expansion/quitina_arana', amount=32), None, None,
           None, None, None, None, None, None]),
         ('armadura_eclipse', 'Pieza Set Lobo Eclipse', ['Gremio de Cazadores -> Forjar armadura', '32 Colmillo Lunar por cualquier pieza.'],
-         _it('&5&lCasco del Eclipse', 'LEATHER_HELMET', 'astral:caza_eclipse_helmet', ['&732 materiales del Lobo Eclipse.']),
+         _it('&5&lCasco del Eclipse', 'LEATHER_HELMET', 'astral:eclipse_helmet', ['&732 materiales del Lobo Eclipse.']),
          [_it('&5Colmillo Lunar', 'PAPER', 'astral:items_expansion/colmillo_lunar', amount=32), None, None,
           None, None, None, None, None, None]),
-        ('armadura_brasas', 'Pieza Set Senor de las Brasas', ['Gremio de Cazadores -> Forjar armadura', '32 Brasa Eterna por cualquier pieza.'],
-         _it('&6&lCasco de las Brasas', 'LEATHER_HELMET', 'astral:caza_brasas_helmet', ['&732 materiales del Senor de las Brasas.']),
-         [_it('&6Brasa Eterna', 'PAPER', 'astral:items_expansion/brasa_eterna', amount=32), None, None,
+        ('armadura_brasas', 'Pieza Set Senor de las Brasas', ['Gremio de Cazadores -> Forjar armadura', '32 Nucleo de brasa por cualquier pieza.'],
+         _it('&6&lCasco de las Brasas', 'LEATHER_HELMET', 'astral:brasas_helmet', ['&732 materiales del Senor de las Brasas.']),
+         [_it('&6Nucleo de brasa', 'PAPER', 'astral:items_expansion/nucleo_brasa', amount=32), None, None,
           None, None, None, None, None, None]),
-        ('armadura_vacio', 'Pieza Set Coloso del Vacio', ['Gremio de Cazadores -> Forjar armadura', '32 Fragmento del Abismo por cualquier pieza.'],
-         _it('&d&lCasco del Vacio', 'LEATHER_HELMET', 'astral:caza_vacio_helmet', ['&732 materiales del Coloso del Vacio.']),
-         [_it('&dFragmento del Abismo', 'PAPER', 'astral:items_expansion/fragmento_abismo', amount=32), None, None,
+        ('armadura_vacio', 'Pieza Set Coloso del Vacio', ['Gremio de Cazadores -> Forjar armadura', '32 Esencia del vacio por cualquier pieza.'],
+         _it('&d&lCasco del Vacio', 'LEATHER_HELMET', 'astral:vacio_helmet', ['&732 materiales del Coloso del Vacio.']),
+         [_it('&dEsencia del vacio', 'PAPER', 'astral:items_expansion/esencia_vacio', amount=32), None, None,
           None, None, None, None, None, None]),
     ],
 }
@@ -269,7 +285,7 @@ MUESTRAS_EXP = {
     ),
     'cocina': (
         _it('&6&lOlla de Cocina', 'PAPER', 'astral:e6/olla', ['&7Comidas con bonus de 30 min.']),
-        _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/mesa_alquimia', ['&7Elixires y pociones de combate.']),
+        _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/alquimia', ['&7Elixires y pociones de combate.']),
     ),
     'accesorios': (
         _it('&d&lBrujula Astral', 'CARROT_ON_A_STICK', 'astral:e7/brujula_astral', ['&7Encuentra paginas, ruinas y secretos.']),
@@ -289,7 +305,7 @@ MUESTRAS_EXP = {
     ),
     'cazas': (
         _it('&6&lContrato de Caza', 'PAPER', 'astral:items_expansion/contrato_caza', ['&7Niveles I a V contra 4 jefes nuevos.']),
-        _it('&a&lArmaduras de Caza', 'LEATHER_HELMET', 'astral:caza_colmena_helmet', ['&7Forjables con 32 materiales de caza.']),
+        _it('&a&lArmaduras de Caza', 'LEATHER_HELMET', 'astral:colmena_helmet', ['&7Forjables con 32 materiales de caza.']),
     ),
     'mazmods': (
         _it('&d&lNota S+ Semanal', 'PAPER', 'astral:items_expansion/menu/nota_s_plus', ['&7Mejor nota por secretos y acertijos.']),
@@ -473,6 +489,36 @@ def pagina_sistema(idx, entry_data, back_menu):
     return name, '\n'.join(lines) + '\n'
 
 
+def pagina_sistema_clasica(idx, entry_data, back_menu):
+    """09/12 (dueno): la Guia conserva el diseño de antes (fondo general de guia_cofre)."""
+    sid, titulo, _short, _after, _mat, _model, comando, que_es, como_consigue, como_usa = entry_data
+    name = f'{INDICE}_{sid}'
+    total = len(SISTEMAS)
+    prev_id = f'{INDICE}_{SISTEMAS[(idx - 1) % total][0]}'
+    next_id = f'{INDICE}_{SISTEMAS[(idx + 1) % total][0]}'
+    content = [N.card('Que es', que_es, model='astral:ui_r/que_es', material='PAPER'),
+               N.card('Como se consigue', como_consigue, model='astral:ui_r/como_consigue', material='PAPER'),
+               N.card('Como se usa', como_usa, model='astral:ui_r/como_usa', material='PAPER')]
+    if sid == 'clanes':
+        for nm, mod, cmd, lore in [('&a&lCrear Clan', 'astral:ui_r/crear_clan', 'clan crear', ['&7Funda tu clan (25.000$).']),
+                                   ('&6&lMi Clan', 'astral:items_expansion/menu/clan_estandarte', 'clan menu', ['&7Banco, cofre, misiones y miembros.']),
+                                   ('&b&lVer Clanes', 'astral:ui_r/ranking', 'clan lista', ['&7Lista y ranking semanal.'])]:
+            content.append((dict(material='PAPER', model=mod, name=nm, lore=lore + ['', '&e» Clic para abrir']),
+                            ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] {cmd}<delay=3>']))
+    else:
+        if sid in MUESTRAS_EXP:
+            content += list(MUESTRAS_EXP[sid])
+        if sid in RECETAS_EXP:
+            content.append((dict(material='CRAFTING_TABLE', model='astral:ui_r/recetas', name='&e&lCrafteos y Recetas',
+                                 lore=['&7Ingredientes reales y como se fabrica.', '', '&e» Clic para ver recetas']),
+                            ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {INDICE}_rec_{sid}']))
+        content.append((dict(material='PAPER', model='astral:ui_r/abrir_sistema', name='&a&lAbrir ' + titulo,
+                             lore=['&7Abre la ventana de este sistema ahora.', '', '&e» Clic para abrir'], glow=True),
+                        ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] {comando}<delay=3>']))
+    body = N.pagina(name, titulo, content, back_menu, prev_id, next_id)
+    return name, body
+
+
 def registrar_paginas_volver(data):
     """Con PUBLICA=True, actualiza PAGINA_DE con las 4 paginas del indice expandido antes de dialog_menus()."""
     if not PUBLICA:
@@ -533,7 +579,7 @@ def menus(data=None):
     for idx, entry_data in enumerate(SISTEMAS):
         sid, titulo = entry_data[0], entry_data[1]
         dest = f'{INDICE}_{sid}'
-        name, body = pagina_sistema(idx, entry_data, back_of.get(dest, _exp_menu_id(0)))
+        name, body = pagina_sistema_clasica(idx, entry_data, back_of.get(dest, _exp_menu_id(0)))
         out[name] = body
         if sid in RECETAS_EXP:
             list_id, list_body = _pagina_recetas_lista(sid, titulo, RECETAS_EXP[sid], name)

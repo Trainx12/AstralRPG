@@ -59,7 +59,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
             catalog.put(id,new Accessory(id,c.getString("name"),c.getString("line"),c.getInt("stage"),c.getInt("power"),c.getString("rarity"),c.getString("source"),b));
         }
         Skript.registerExpression(Value.class,Number.class,ExpressionType.COMBINED,"astral accesorios %string% of %player%");
-        Bukkit.getPluginManager().registerEvents(this,this);weapons=new AstralAccesoriosWeapons(this);Bukkit.getPluginManager().registerEvents(weapons,this);Bukkit.getOnlinePlayers().forEach(this::load);Bukkit.getOnlinePlayers().forEach(weapons::renameInventory);
+        Bukkit.getPluginManager().registerEvents(this,this);try{registrarMythic();}catch(Throwable ex){getLogger().warning("Sin MythicMobs para Cripta: "+ex);}weapons=new AstralAccesoriosWeapons(this);Bukkit.getPluginManager().registerEvents(weapons,this);Bukkit.getOnlinePlayers().forEach(this::load);Bukkit.getOnlinePlayers().forEach(weapons::renameInventory);
         // Aura puede terminar de cargar después del evento Join. Sin recorridas por tick.
         Bukkit.getScheduler().runTaskTimer(this,()->Bukkit.getOnlinePlayers().forEach(this::attributes),100,100);
         Bukkit.getScheduler().runTaskLater(this,()->Bukkit.getPluginManager().registerEvents(new Listener(){
@@ -207,6 +207,41 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));
         p.openInventory(inv);
     }
+    // 09/12 (dueno): el catalogo explica de donde sale cada accesorio y si se puede reclamar.
+    static final Map<String,String> COLECCION_NOMBRE=Map.of("oak","Roble","iron","Hierro","amethyst","Amatista","wheat","Trigo","cod","Bacalao","vanilla_zombie","Zombi (Bestiario)");
+    static final Map<String,String> RARO=Map.of("estrella","zombis 1/1000","cripta","esqueletos 1/1500 · Momia 1/1000 (Anillo)","colmena","arañas 1/1000",
+        "vacio","endermans 1/2500","brasas","blazes 1/1500","perla","guardianes 1/2000 · Guardián anciano 1/500 (Anillo)","dragon","Wither 1/5000 · Dragón 1/10000 (Reliquia)");
+    String comoSeConsigue(Accessory a){
+        if(!a.source.contains(":"))return "Colección "+COLECCION_NOMBRE.getOrDefault(a.source,a.source)+" Nv "+new int[]{0,3,6,10}[a.stage]+" → reclamalo acá gratis (1 vez).";
+        String k=a.source.substring(a.source.indexOf(':')+1);
+        return switch(a.source.substring(0,a.source.indexOf(':'))){
+            case "caza"->"Botín de contratos de caza "+switch(k){case "colmena"->"Colmena";case "eclipse"->"Eclipse";case "brasas"->"Brasas";default->"Coloso Vacío";}+" (Gremio).";
+            case "pesca"->"Pesca: hitos de criaturas marinas y canje de trofeo de oro.";
+            case "raro"->"Al matar al Dragón del End (todos los que estén cerca).";
+            case "mazmorra"->"Al vencer a la Momia de la Tumba (mazmorra).";
+            case "exploracion"->"Lore: 10/20/30/40 páginas y cofres de ruinas.";
+            default->a.source;};
+    }
+    String estadoReclamo(Player p,Accessory a,boolean owned){
+        if(a.source.contains(":"))return a.stage>1?"§7Etapa "+a.stage+": combiná 3 copias de la etapa anterior.":owned?"§a✓ Ya lo tenés":"§7No se reclama acá.";
+        if(states.get(p.getUniqueId()).claims.contains("collection:"+a.id))return "§a✓ Ya reclamado";
+        int need=new int[]{0,3,6,10}[a.stage],have=AstralColecciones.level(p,a.source);
+        return have>=need?"§a§l» ¡LISTO! Clic para reclamar":"§c✗ Te falta Colección Nv "+need+" (tenés Nv "+have+")";
+    }
+    void dar(Player p,String id){ItemStack it=item(id);if(it==null)return;for(ItemStack rest:p.getInventory().addItem(it).values())p.getWorld().dropItemNaturally(p.getLocation(),rest);p.sendMessage("§d✦ Conseguiste un accesorio: §f"+catalog.get(id).name);}
+    @EventHandler public void dragonDeath(EntityDeathEvent e){
+        if(e.getEntityType()!=EntityType.ENDER_DRAGON)return;
+        for(Player p:e.getEntity().getWorld().getPlayers())if(enabled(p)&&p.getLocation().distanceSquared(e.getEntity().getLocation())<200*200)dar(p,"dragon_1");
+    }
+    void registrarMythic(){
+        if(!Bukkit.getPluginManager().isPluginEnabled("MythicMobs"))return;
+        Bukkit.getPluginManager().registerEvents(new Listener(){
+            @EventHandler public void muerte(io.lumine.mythic.bukkit.events.MythicMobDeathEvent e){
+                if(!e.getMobType().getInternalName().equals("astral_tumba_momia")||!(e.getKiller() instanceof Player p)||!enabled(p))return;
+                if(new Random().nextInt(100)<35)dar(p,"cripta_1");
+            }
+        },this);
+    }
     public void openCatalog(Player p,int page){
         if(!enabled(p))return;
         List<Accessory> all=new ArrayList<>(catalog.values());
@@ -219,7 +254,8 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
             ItemStack it=item(a.id);var m=it.getItemMeta();
             List<Component> ls=new ArrayList<>(m.lore()==null?List.of():m.lore());
             boolean owned=s.bag.stream().anyMatch(x->a.id.equals(identify(x)))||s.claims.contains("collection:"+a.id);
-            ls.add(text(owned?"§a✓ Desbloqueado / en colección":"§7Clic para reclamar si cumplís la colección"));
+            ls.add(text(""));ls.add(text("§6Cómo se consigue: §f"+comoSeConsigue(a)));String raro=RARO.get(a.line);if(raro!=null)ls.add(text("§dDrop raro: §f"+raro+" §7(más chance con Suerte mágica)"));
+            ls.add(text(estadoReclamo(p,a,owned)));
             m.lore(ls);it.setItemMeta(m);inv.setItem(slot,it);view.actions.put(slot,a.id);
         }
         inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver a tu Bolsa"));

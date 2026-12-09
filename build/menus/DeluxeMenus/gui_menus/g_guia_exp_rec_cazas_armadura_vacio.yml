@@ -5,8 +5,8 @@ items:
     material: PAPER
     slot: 14
     amount: 32
-    display_name: '&dFragmento del Abismo'
-    item_model: 'astral:items_expansion/fragmento_abismo'
+    display_name: '&dEsencia del vacio'
+    item_model: 'astral:items_expansion/esencia_vacio'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -16,7 +16,7 @@ items:
     slot: 20
     amount: 1
     display_name: '&d&lCasco del Vacio'
-    item_model: 'astral:caza_vacio_helmet'
+    item_model: 'astral:vacio_helmet'
     lore:
     - '&732 materiales del Coloso del Vacio.'
     item_flags:
@@ -30,7 +30,7 @@ items:
     display_name: '&b&lComo se fabrica'
     lore:
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Fragmento del Abismo por cualquier'
+    - '&732 Esencia del vacio por cualquier'
     - '&7pieza.'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -44,7 +44,7 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Fragmento del Abismo por cualquier'
+    - '&732 Esencia del vacio por cualquier'
     - '&7pieza.'
     item_flags:
     - HIDE_ATTRIBUTES
@@ -58,7 +58,7 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Gremio de Cazadores -> Forjar armadura'
-    - '&732 Fragmento del Abismo por cualquier'
+    - '&732 Esencia del vacio por cualquier'
     - '&7pieza.'
     item_flags:
     - HIDE_ATTRIBUTES

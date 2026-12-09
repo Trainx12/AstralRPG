@@ -194,7 +194,7 @@ def build_plugin(java):
     with zipfile.ZipFile(dest, 'w', zipfile.ZIP_DEFLATED) as z:
         for p in sorted((target / 'astral').glob('AstralNave*.class')):
             z.writestr(zipfile.ZipInfo('astral/' + p.name, (2026, 11, 22, 0, 0, 0)), p.read_bytes())
-        z.writestr('plugin.yml', "name: AstralNave\nversion: 1.2.3\nmain: astral.AstralNave\napi-version: '26.1.2'\n"
+        z.writestr('plugin.yml', "name: AstralNave\nversion: 1.2.4\nmain: astral.AstralNave\napi-version: '26.1.2'\n"
                                  "depend: [MythicMobs]\ncommands:\n  nave:\n    permission: astral.nave.admin\n")
         z.writestr('config.yml', plugin_config())
         for nombre in ('nave_zonas.txt', 'nave_barreras.txt'):   # salen de tools/nave_salas.py

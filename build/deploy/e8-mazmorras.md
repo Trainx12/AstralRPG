@@ -23,7 +23,6 @@ si su panel no permite instalarlos, queda bloqueado allí; no usar APIs privadas
 | `build/mazmods/tumba.yml` | `plugins/AstralMazmods/posiciones/tumba.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
 | `build/mazmods/cumbre.yml` | `plugins/AstralMazmods/posiciones/cumbre.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
 | `build/mazmods/forja.yml` | `plugins/AstralMazmods/posiciones/forja.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
-| `build/mazmods/santuario.yml` | `plugins/AstralMazmods/posiciones/santuario.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
 | `build/mazmods/fosa.yml` | `plugins/AstralMazmods/posiciones/fosa.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
 | `build/mazmods/nave.yml` | `plugins/AstralMazmods/posiciones/nave.yml (sólo primera instalación; conservar ubicaciones del dueño)` |
 

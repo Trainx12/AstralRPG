@@ -21,7 +21,7 @@ from minijuegos import arena_worlds, parkour_worlds
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/sets-armadura'
 STAMP = (2026, 12, 7, 0, 0, 0)
-VERSION = '1.0.0'
+VERSION = '1.0.1'
 COMUNES = ('berserker', 'mago', 'arquero', 'segador', 'invocador', 'asesino')
 # Los bonus historicos de build.py/AstralClases siguen vigentes; E1 agrega estos.
 SETS = {

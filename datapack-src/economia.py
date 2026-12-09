@@ -567,6 +567,20 @@ on death:
     else:
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
 
+# Nave del Vacio (08/12, dueno): sus oleadas vanilla (endermans, endermites, esqueletos wither, vex) las pone
+# AstralNave con nave.mob y no pagaban nada. Los de MythicMobs llevan nave.mm y pagan por su propia skill.
+on death:
+    victim is not a player
+    attacker is a player
+    victim has scoreboard tag "nave.mob"
+    victim does not have scoreboard tag "nave.mm"
+    set {_tm} to {-eco.tiermaz::%name of world of victim%}
+    {_tm} is set
+    if victim has scoreboard tag "astral.elite":
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}) * {@eliteola})
+    else:
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
+
 # Mobs vanilla del survival (24/11): pagan segun su vida (economia.PLATA_VANILLA_TIER). Solo los que aparecen
 # solos: la marca astral.vpaga se pone al aparecer (sin spawners, crias, comandos ni MythicMobs).
 on spawn of living entity:

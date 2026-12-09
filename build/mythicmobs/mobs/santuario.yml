@@ -301,7 +301,7 @@ astral_santuario_chaman_eco:
 
 astral_santuario_momia_eco:
   Type: HUSK
-  Display: '&6&lFarao Ancestral'
+  Display: '&6&lFaraon Ancestral'
   Health: 10500000
   Damage: 22.4
   Armor: 6
@@ -326,7 +326,7 @@ astral_santuario_momia_eco:
   - players
   BossBar:
     Enabled: true
-    Title: '&6&lFarao Ancestral'
+    Title: '&6&lFaraon Ancestral'
     Range: 48
     Color: RED
     Style: SEGMENTED_10

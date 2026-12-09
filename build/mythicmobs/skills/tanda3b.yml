@@ -1,3 +1,4 @@
+# Generado por mobs/tanda3b.py
 AST_ESQ_MODELO_arquero:
   Skills:
   - command{c="execute at <caster.uuid> run execute unless predicate astral:in_sanctuary run attribute <caster.uuid> minecraft:scale base set 1.153976";sync=true} @self

@@ -209,7 +209,7 @@ def build(jdk,server,base_final=None,base_sha1=None):
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),str(ROOT/'datapack-src/runtime/AstralArbolMinero.java')],check=True)
     jar={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralArbolMinero*.class')}
     jar['config.yml']=body
-    jar['plugin.yml']="name: AstralArbolMinero\nversion: 1.0.0\nmain: astral.AstralArbolMinero\napi-version: '26.1.2'\ndepend: [AstralColecciones, AuraSkills, Skript, Vault]\ncommands:\n  arbolminero: {}\npermissions:\n  astral.arbolminero.admin:\n    default: op\n  astral.arbolminero.ver:\n    default: false\n"
+    jar['plugin.yml']="name: AstralArbolMinero\nversion: 1.0.1\nmain: astral.AstralArbolMinero\napi-version: '26.1.2'\ndepend: [AstralColecciones, AuraSkills, Skript, Vault]\ncommands:\n  arbolminero: {}\npermissions:\n  astral.arbolminero.admin:\n    default: op\n  astral.arbolminero.ver:\n    default: false\n"
     write_zip(OUT/'AstralArbolMinero.jar',jar);delta=assets(cfg);write_zip(OUT/'pack-delta.zip',delta)
     if base_final:
         with zipfile.ZipFile(base_final) as z: final={n:z.read(n) for n in z.namelist()}

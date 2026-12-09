@@ -188,7 +188,7 @@ def build(jdk,server,bettermodel=None):
     cfg=config();body=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPesca*.class')}
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
-    files['config.yml']=body;files['plugin.yml']="name: AstralPesca\nversion: 1.0.0\nmain: astral.AstralPesca\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios, AuraSkills]\nsoftdepend: [Vault, AstralMesa, AstralCocina, BetterModel]\ncommands:\n  pesca: {}\npermissions:\n  astral.pesca.admin:\n    default: op\n  astral.pesca.ver:\n    default: false\n"
+    files['config.yml']=body;files['plugin.yml']="name: AstralPesca\nversion: 1.1.0\nmain: astral.AstralPesca\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios, AuraSkills]\nsoftdepend: [Vault, AstralMesa, AstralCocina, BetterModel]\ncommands:\n  pesca: {}\npermissions:\n  astral.pesca.admin:\n    default: op\n  astral.pesca.ver:\n    default: false\n"
     write_zip(OUT/'AstralPesca.jar',files)
     for name,folder in [('AstralColecciones','cazas'),('AstralAccesorios','accesorios')]:
         with zipfile.ZipFile(ROOT/f'build/{folder}/{name}.jar') as z:files={n:z.read(n) for n in z.namelist() if not n.startswith('astral/'+name)}

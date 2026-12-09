@@ -269,6 +269,10 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         // Mythic Damage positivo pisa el atributo al atacar: mantenerlo en cero.
         mob.getPersistentDataContainer().set(key("creature"),PersistentDataType.STRING,id);mob.addScoreboardTag("astral.marino");mob.addScoreboardTag("astral.sinestados");mob.addScoreboardTag("clearlag_exclude");
         mob.addScoreboardTag("astral.seen");mob.setPersistent(false);mob.setRemoveWhenFarAway(false);
+        // 09/12: cartel [T#] Nombre ❤ vida como el resto de los mobs (astral.seen lo salteaba).
+        var con=Bukkit.getConsoleSender();Bukkit.dispatchCommand(con,"scoreboard players set #mt astral.tmp "+Math.clamp(tier,1,10));
+        Bukkit.dispatchCommand(con,"execute as "+mob.getUniqueId()+" run scoreboard players operation @s astral.mt = #mt astral.tmp");
+        Bukkit.dispatchCommand(con,"execute as "+mob.getUniqueId()+" run function astral:mob/nombre");
         if(mob instanceof Mob m)m.setTarget(p);creatures.put(mob.getUniqueId(),p.getUniqueId());
         // Mythic puede volver a poner ATTACK_DAMAGE en cero al tick siguiente.
         // El daño programado usa la misma tabla canónica capturada al pescar.

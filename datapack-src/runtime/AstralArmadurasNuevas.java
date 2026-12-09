@@ -205,11 +205,11 @@ public final class AstralArmadurasNuevas extends JavaPlugin implements Listener 
         // Ref 27-armaduras-especiales-v2: 4 sets arriba en filas 0-1 (cols 0..7), separador fila 2, 4 sets abajo en filas 3-4 (cols 0..7), nav fila 5
         for(int n=0;n<IDS.size();n++){String id=IDS.get(n);for(int x=0;x<4;x++){ItemStack it=item(id+"_"+PIECES.get(x));var m=it.getItemMeta();List<Component> ls=new ArrayList<>(m.lore()==null?List.of():m.lore());ls.add(Component.text("Origen: "+cfg(id,"origin")));int den=getConfig().getInt("sets."+id+".denominator");if(den>0)ls.add(Component.text("Cada pieza: 1/"+den+" · suerte: "+String.format(Locale.ROOT,"%.3f%%",raros.chance(p,den)*100)));ls.add(Component.text(cfg(id,"two")));ls.add(Component.text(cfg(id,"four")));m.lore(ls);it.setItemMeta(m);v.inv.setItem((n/4)*27+(n%4)*2+(x/2)*9+(x%2),it);}}
         v.inv.setItem(45,navBtn("astral:ui_r/volver","§e§lVolver",List.of("§7Volver al Menú Astral")));
-        v.inv.setItem(49,navBtn("astral:ui_r/tabla_sets","§d§lTabla de Bonus",List.of("§7Ver resumen visual de bonus de los 8 sets.")));
+        // 09/12 (dueno): sin boton "Tabla de Bonus".
         v.inv.setItem(53,navBtn("astral:ui_r/cerrar","§c§lCerrar",List.of()));
         p.openInventory(v.inv);
     }
-    @EventHandler public void click(InventoryClickEvent e){if(e.getView().getTopInventory().getHolder() instanceof View){e.setCancelled(true);if(e.getWhoClicked() instanceof Player p){int raw=e.getRawSlot();if(raw==45){p.closeInventory();p.performCommand("menu");return;}if(raw==49){p.closeInventory();p.performCommand("sets tabla especiales");return;}if(raw==53){p.closeInventory();return;}}}if(e.getWhoClicked() instanceof Player p)queue(p);}
+    @EventHandler public void click(InventoryClickEvent e){if(e.getView().getTopInventory().getHolder() instanceof View){e.setCancelled(true);if(e.getWhoClicked() instanceof Player p){int raw=e.getRawSlot();if(raw==45){p.closeInventory();p.performCommand("menu");return;}if(raw==53){p.closeInventory();return;}}}if(e.getWhoClicked() instanceof Player p)queue(p);}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);if(e.getWhoClicked() instanceof Player p)queue(p);}
     @EventHandler public void armor(PlayerArmorChangeEvent e){queue(e.getPlayer());}
     @EventHandler public void join(PlayerJoinEvent e){attach(e.getPlayer());for(UUID id:summons.keySet()){Entity mob=Bukkit.getEntity(id);if(!publico&&mob!=null&&!e.getPlayer().getUniqueId().equals(summons.get(id)))e.getPlayer().hideEntity(this,mob);}for(var entry:states.entrySet()){Player p=Bukkit.getPlayer(entry.getKey());if(p!=null&&entry.getValue().hidden&&p!=e.getPlayer())e.getPlayer().hidePlayer(this,p);}}

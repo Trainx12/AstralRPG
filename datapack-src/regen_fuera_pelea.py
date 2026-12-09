@@ -27,6 +27,9 @@ def script():
 # Curacion fuera de pelea: {SEGUNDOS} s sin dano -> {round(POR_SEGUNDO * 100)}% de la vida maxima por segundo, sin comida.
 
 function astral_regen_puede(p: player) :: boolean:
+    # 08/12 (dueno): en la Nave del Vacio la espera de la compuerta (20 s) curaba toda la vida entre salas.
+    if name of world of {{_p}} starts with "nave":
+        return false
     if name of {{_p}} is "{PRUEBA}":
         return true
     if {{astral.regen.publico}} is true:

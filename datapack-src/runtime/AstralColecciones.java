@@ -68,6 +68,15 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
     private static final Set<String> EXCLUDED_MYTHIC=Set.of(
         "mythic_astral_grillo","mythic_astral_chocobo","mythic_astral_escarabajo",
         "mythic_astral_lagarto","mythic_astral_ave","mythic_astral_pterodactilo");
+    // 09/12 (dueno): los jefes no se MUESTRAN en el Bestiario (siguen registrados: Armaduras especiales los usa).
+    private static final Set<String> JEFES_OCULTOS=Set.of("vanilla_wither","vanilla_ender_dragon","external_in_hovering_inferno","external_stellarity_empress_of_light",
+        "mythic_astral_rey_colmena","mythic_astral_lobo_eclipse","mythic_astral_senor_brasas","mythic_astral_coloso_vacio",
+        "mythic_astral_momia_ancestral","mythic_astral_yeti_ancestral","mythic_astral_golem_forja_ancestral",
+        "mythic_astral_cangrejo_ancestral","mythic_astral_chaman_ancestral","mythic_astral_cav_jefe_amatista",
+        "mythic_astral_cav_jefe_jade","mythic_astral_cav_jefe_rubi","mythic_astral_cav_jefe_zafiro","mythic_astral_cav_jefe_corazon",
+        "mythic_astral_cumbre_yeti","mythic_astral_fosa_cangrejo","mythic_astral_mina_guardian","mythic_astral_nave_capitan",
+        "mythic_astral_nave_timonel","mythic_astral_santuario_trainx","mythic_astral_tumba_momia","mythic_astral_vac_coloso");
+    private static final Set<String> ICONO_ATLAS=Set.of("abejorro","arana","cangrejo","cara","chaman","espantapajaros","goblin","golem_forja","mapache","momia","pinguino","yeti");
     private static final Map<String,String> BUILTIN_ALIASES=Map.ofEntries(
         Map.entry("mythic_astral_santuario_add_arquero","vanilla_skeleton"),
         Map.entry("mythic_astral_santuario_add_guardian","vanilla_skeleton"),
@@ -367,6 +376,12 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         if(model!=null)m.setItemModel(NamespacedKey.fromString(model));i.setItemMeta(m);return i;
     }
     private ItemStack item(String name,List<String> lore,String model){return itemMat(Material.PAPER,name,lore,model);}
+    private static final Set<String> MODELO_FALTA=Set.of("astral_fragmento_estelar","astral_nucleo_meteorito");
+    private String iconModel(Entry e){
+        if(e.id.startsWith("astral_")&&!MODELO_FALTA.contains(e.id))return "astral:"+e.id.substring(7);
+        if(e.id.startsWith("mythic_astral_")&&ICONO_ATLAS.contains(e.id.substring(14)))return "astral:atlas_ui/mob_"+e.id.substring(7);
+        return null;
+    }
     private Material entryMaterial(Entry e){
         if(!e.materials.isEmpty())return e.materials.iterator().next();
         if(e.category.equals("bestiario")){
@@ -375,6 +390,11 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
                 Material egg=Material.matchMaterial(id.substring(8).toUpperCase(Locale.ROOT)+"_SPAWN_EGG");
                 if(egg!=null)return egg;
             }
+            if(id.contains("golem")||id.contains("coloso"))return Material.IRON_GOLEM_SPAWN_EGG;
+            if(id.contains("creeper"))return Material.CREEPER_HEAD;
+            if(id.contains("planta"))return Material.BIG_DRIPLEAF;
+            if(id.contains("vac_ojo"))return Material.ENDER_EYE;
+            if(id.contains("acechador"))return Material.ENDERMAN_SPAWN_EGG;
             return Material.ZOMBIE_HEAD;
         }
         return switch(e.category){
@@ -413,18 +433,27 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
             };
             for(Object[] c:cards){
                 String cat=(String)c[0];int slot=(int)c[1];Material mat=(Material)c[2];
-                List<Entry> list=entries.values().stream().filter(e->e.category.equals(cat)).toList();
+                List<Entry> list=entries.values().stream().filter(e->e.category.equals(cat)&&!JEFES_OCULTOS.contains(e.id)).toList();
                 long done=list.stream().filter(e->lvl(e,count(p,e.id))>0).count();
                 int bars=list.isEmpty()?0:(int)Math.min(10,done*10/list.size());
                 String mod=cat.equals("bestiario")?"astral:ui_r/bestiario":null;
                 v.inventory.setItem(slot,itemMat(mat,(String)c[3],List.of((String)c[4],"§a"+"▰".repeat(bars)+"§8"+"▱".repeat(10-bars),"§fDescubiertas: §e"+done+"/"+list.size(),"","§e» Clic para abrir"),mod));
                 v.actions.put(slot,cat);
             }
+            v.inventory.setItem(4,itemMat(Material.PAPER,"§e§l¿Para qué sirve coleccionar?",List.of(
+                "§7Todo suma solo mientras jugás: minar, talar,","§7cosechar, pescar y juntar botín de mobs.","",
+                "§a✔ §fAccesorios: §7muchos piden colección Nv 3, 6 o 10.",
+                "§a✔ §fCocina: §7recetas nuevas se abren con colección.",
+                "§a✔ §fArmaduras especiales: §7piezas que piden colección.",
+                "§a✔ §fÁrbol Minero: §7tus minerales dan puntos.",
+                "§a✔ §fBestiario: §7+1% daño y Defensa por nivel contra ese mob.",
+                "§a✔ §fPlata §7cada vez que subís de nivel.",
+                "§a✔ §fTítulo §7«Coleccionista de...» al nivel máximo."),"astral:ui_r/que_es"));
             v.inventory.setItem(45,item("§e§lVolver",List.of("§7Volver al Menú Astral"),"astral:ui_r/volver"));v.actions.put(45,"menu");
             v.inventory.setItem(49,item("§6§lBestiario",List.of("§7Ver registro de mobs hostiles."), "astral:ui_r/bestiario"));v.actions.put(49,"bestiario");
             v.inventory.setItem(53,item("§c§lCerrar",List.of(),"astral:ui_r/cerrar"));v.actions.put(53,"cerrar");
         }else{
-            List<Entry> rows=entries.values().stream().filter(e->e.category.equals(category)).toList();
+            List<Entry> rows=entries.values().stream().filter(e->e.category.equals(category)&&!JEFES_OCULTOS.contains(e.id)).toList();
             boolean isBest=category.equals("bestiario");
             int perPage=isBest?21:27;
             int totalPages=Math.max(1,(rows.size()+perPage-1)/perPage);
@@ -444,7 +473,7 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
                 lore.add("§eAl máximo (Nv "+e.thresholds.size()+"): título «"+title(e)+"»");
                 if(l==e.thresholds.size())lore.add("§a» Clic para equipar título");
                 int slot=isBest?(10+(i/7)*9+(i%7)):(9+i);
-                v.inventory.setItem(slot,itemMat(entryMaterial(e),"§e§l"+e.name+" §7(Nv "+l+")",lore,null));
+                v.inventory.setItem(slot,itemMat(entryMaterial(e),"§e§l"+e.name+" §7(Nv "+l+")",lore,iconModel(e)));
                 v.actions.put(slot,"titulo:"+e.id);
             }
             v.inventory.setItem(45,item("§e§lVolver",List.of("§7Volver a Colecciones"),"astral:ui_r/volver"));v.actions.put(45,"inicio");

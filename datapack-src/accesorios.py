@@ -91,9 +91,10 @@ def build(jdk,server,base=None,sha1=None):
     classes=ROOT/'.local/e7-classes';classes.mkdir(parents=True,exist_ok=True)
     deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar'),*(server/'plugins').glob('*.jar'),ROOT/'build/colecciones/AstralColecciones.jar']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),*[str(ROOT/f'datapack-src/runtime/{n}.java') for n in ('AstralAccesorios','AstralAccesoriosWeapons','AstralRaros')]],check=True)
+    VER={'AstralAccesorios':'1.0.1','AstralRaros':'1.0.0'}
     for name,commands,conf,depend in [('AstralAccesorios',['accesorios'],cfg,'[AstralColecciones, AuraSkills, Skript, Vault]'),('AstralRaros',['raros'],rare_config(),'[AstralAccesorios]')]:
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')}
-        files['plugin.yml']=f"name: {name}\nversion: 1.0.0\nmain: astral.{name}\napi-version: '26.1.2'\ndepend: {depend}\nsoftdepend: [AstralCocina, MythicMobs, AstralEspecialesTier]\ncommands:\n"+''.join('  '+c+': {}\n' for c in commands)+'permissions:\n  astral.'+commands[0]+'.admin:\n    default: op\n  astral.'+commands[0]+'.ver:\n    default: false\n'
+        files['plugin.yml']=f"name: {name}\nversion: {VER[name]}\nmain: astral.{name}\napi-version: '26.1.2'\ndepend: {depend}\nsoftdepend: [AstralCocina, MythicMobs, AstralEspecialesTier]\ncommands:\n"+''.join('  '+c+': {}\n' for c in commands)+'permissions:\n  astral.'+commands[0]+'.admin:\n    default: op\n  astral.'+commands[0]+'.ver:\n    default: false\n'
         files['config.yml']=yaml.safe_dump(conf,allow_unicode=True,sort_keys=False);write_zip(OUT/(name+'.jar'),files)
         (OUT/(commands[0]+'-catalogo.yml')).write_text(files['config.yml'],encoding='utf8')
     delta=assets(cfg);write_zip(OUT/'pack-delta.zip',delta)

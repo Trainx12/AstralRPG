@@ -28,7 +28,7 @@ items:
     slot: 11
     amount: 1
     display_name: '&eMesa de Alquimia'
-    item_model: 'astral:e6/mesa_alquimia'
+    item_model: 'astral:e6/alquimia'
     lore:
     - '&7Estacion para elixires y pociones de combate.'
     - ''
@@ -49,14 +49,14 @@ items:
     material: PAPER
     slot: 12
     amount: 1
-    display_name: '&eEstofado Astral (+15% Vida)'
-    item_model: 'astral:e6/estofado_astral'
+    display_name: '&eTarta astral (+8% Vida y Mana)'
+    item_model: 'astral:e6/tarta_astral'
     lore:
-    - '&a+15% Vida maxima (30 min)'
+    - '&a+8% Vida, +8% Mana, +5% XP (30 min)'
     - '&7Se prepara en la Olla de Cocina.'
     - ''
     - '&7Olla de Cocina · Coleccion Trigo Nv. 3'
-    - '&7Bonus de 30 minutos.'
+    - '&7Bonus de 30 minutos (+5% XP).'
     - ''
     - '&e» Clic para ver crafteo'
     item_flags:
@@ -70,14 +70,14 @@ items:
     material: PAPER
     slot: 13
     amount: 1
-    display_name: '&eElixir de Poder (+12% Dano)'
-    item_model: 'astral:e6/elixir_poder'
+    display_name: '&eFuerza Astral I (+10% Fuerza)'
+    item_model: 'astral:e6/fuerza_1'
     lore:
-    - '&c+12% Dano (15 min)'
+    - '&c+10% Fuerza (10 min)'
     - '&7Se prepara en la Mesa de Alquimia.'
     - ''
-    - '&7Mesa de Alquimia · Coleccion Blaze Nv. 4'
-    - '&7Bonus de combate (15 min).'
+    - '&7Mesa de Alquimia · Coleccion Verruga del Nether Nv. 1'
+    - '&7Bonus de combate (10 min). II y III mas fuertes.'
     - ''
     - '&e» Clic para ver crafteo'
     item_flags:

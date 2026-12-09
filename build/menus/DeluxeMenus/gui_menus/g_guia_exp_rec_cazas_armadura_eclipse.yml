@@ -16,7 +16,7 @@ items:
     slot: 20
     amount: 1
     display_name: '&5&lCasco del Eclipse'
-    item_model: 'astral:caza_eclipse_helmet'
+    item_model: 'astral:eclipse_helmet'
     lore:
     - '&732 materiales del Lobo Eclipse.'
     item_flags:

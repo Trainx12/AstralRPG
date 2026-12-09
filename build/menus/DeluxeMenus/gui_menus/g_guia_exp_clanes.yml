@@ -1,9 +1,9 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Clanes'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
@@ -17,83 +17,23 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Funda o unete a un clan: banco'
-    - '&7compartido, cofre compartido, misiones'
-    - '&7semanales y nivel 1 a 20.'
-    - '&7Subir nivel da mas cupo, cofre mas'
-    - '&7grande y bonus de plata.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Funda o unete a un clan: banco'
-    - '&7compartido, cofre compartido, misiones'
-    - '&7semanales y nivel 1 a 20.'
-    - '&7Subir nivel da mas cupo, cofre mas'
-    - '&7grande y bonus de plata.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
     - '&7Crear un clan cuesta 25.000$ desde la'
-    - '&7ventana Crear Clan; los miembros'
-    - '&7aportan XP jugando.'
+    - '&7ventana Crear Clan; los miembros aportan'
+    - '&7XP jugando.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Crear un clan cuesta 25.000$ desde la'
-    - '&7ventana Crear Clan; los miembros'
-    - '&7aportan XP jugando.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Crear un clan cuesta 25.000$ desde la'
-    - '&7ventana Crear Clan; los miembros'
-    - '&7aportan XP jugando.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
@@ -107,47 +47,14 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
+  'c3':
     material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Usa los botones de abajo sin comandos:'
-    - '&7Crear clan, Mi clan (banco, cofre,'
-    - '&7miembros,'
-    - '&7invitar jugadores conectados) o Ver'
-    - '&7clanes del servidor.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Usa los botones de abajo sin comandos:'
-    - '&7Crear clan, Mi clan (banco, cofre,'
-    - '&7miembros,'
-    - '&7invitar jugadores conectados) o Ver'
-    - '&7clanes del servidor.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'crear_clan':
-    material: PAPER
-    slot: 38
+    slot: 4
     amount: 1
     display_name: '&a&lCrear Clan'
     item_model: 'astral:ui_r/crear_clan'
     lore:
-    - '&7Funda tu clan (25.000$) o acepta invitaciones'
-    - '&7sin escribir comandos.'
+    - '&7Funda tu clan (25.000$).'
     - ''
     - '&e» Clic para abrir'
     item_flags:
@@ -158,19 +65,16 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan crear<delay=3>'
-  'abrir_sistema':
+  'c4':
     material: PAPER
-    slot: 40
+    slot: 5
     amount: 1
     display_name: '&6&lMi Clan'
     item_model: 'astral:items_expansion/menu/clan_estandarte'
     lore:
-    - '&7Abre tu panel de clan (banco, cofre,'
-    - '&7misiones, miembros e invitaciones).'
+    - '&7Banco, cofre, misiones y miembros.'
     - ''
     - '&e» Clic para abrir'
-    enchantments:
-    - 'unbreaking;1'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -179,15 +83,14 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan menu<delay=3>'
-  'ver_clanes':
+  'c5':
     material: PAPER
-    slot: 42
+    slot: 6
     amount: 1
     display_name: '&b&lVer Clanes'
     item_model: 'astral:ui_r/ranking'
     lore:
-    - '&7Lista y ranking semanal de todos'
-    - '&7los clanes del servidor.'
+    - '&7Lista y ranking semanal.'
     - ''
     - '&e» Clic para abrir'
     item_flags:
@@ -202,10 +105,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -217,10 +118,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fMazmorras de la Semana'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -228,26 +127,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_mazmods'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l10/11 · Clanes'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fCronista y Ruinas'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -255,16 +140,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_lore'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'

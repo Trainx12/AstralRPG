@@ -1,60 +1,25 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Arbol Minero'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Arbol de 21 mejoras permanentes para'
-    - '&7minar mas rapido, ganar suerte y'
-    - '&7activar poderes.'
-    - '&7Tu Corazon Astral sube con tus'
-    - '&7minerales y tu XP de Mineria'
-    - '&7(retroactivo).'
+    - '&7minar mas rapido, ganar suerte y activar'
+    - '&7poderes.'
+    - '&7Tu Corazon Astral sube con tus minerales'
+    - '&7y tu XP de Mineria (retroactivo).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Arbol de 21 mejoras permanentes para'
-    - '&7minar mas rapido, ganar suerte y'
-    - '&7activar poderes.'
-    - '&7Tu Corazon Astral sube con tus'
-    - '&7minerales y tu XP de Mineria'
-    - '&7(retroactivo).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Arbol de 21 mejoras permanentes para'
-    - '&7minar mas rapido, ganar suerte y'
-    - '&7activar poderes.'
-    - '&7Tu Corazon Astral sube con tus'
-    - '&7minerales y tu XP de Mineria'
-    - '&7(retroactivo).'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
@@ -66,37 +31,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Cada nivel del Corazon Astral te da 3'
-    - '&7puntos para gastar en el arbol.'
-    - '&7Los puntos no se pierden al renacer.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Cada nivel del Corazon Astral te da 3'
-    - '&7puntos para gastar en el arbol.'
-    - '&7Los puntos no se pierden al renacer.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
@@ -111,43 +48,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
+  'c3':
     material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre el Arbol Minero desde el Menu'
-    - '&7Astral: clic en cada nodo para'
-    - '&7mejorarlo,'
-    - '&7clic derecho en una habilidad activa'
-    - '&7para elegirla y boton Reiniciar en la'
-    - '&7ventana.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre el Arbol Minero desde el Menu'
-    - '&7Astral: clic en cada nodo para'
-    - '&7mejorarlo,'
-    - '&7clic derecho en una habilidad activa'
-    - '&7para elegirla y boton Reiniciar en la'
-    - '&7ventana.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'muestra_izq':
-    material: PAPER
-    slot: 37
+    slot: 4
     amount: 1
     display_name: '&b&lCorazon Astral'
     item_model: 'astral:ui_r/corazon'
@@ -157,9 +60,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'muestra_der':
+  'c4':
     material: DIAMOND_PICKAXE
-    slot: 43
+    slot: 5
     amount: 1
     display_name: '&e&lHabilidades Mineras'
     item_model: 'astral:menu/icon_arbol_minero'
@@ -169,9 +72,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'abrir_sistema':
+  'c5':
     material: PAPER
-    slot: 40
+    slot: 6
     amount: 1
     display_name: '&a&lAbrir Arbol Minero'
     item_model: 'astral:ui_r/abrir_sistema'
@@ -193,10 +96,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -208,10 +109,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fAccesorios y Raros'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -219,26 +118,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_accesorios'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l5/11 · Arbol Minero'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fPesca Astral'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -246,16 +131,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_pesca'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'

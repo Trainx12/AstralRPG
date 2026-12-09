@@ -1,162 +1,88 @@
-menu_title: '&f'
+menu_title: '&f&#ffe9a8Cronista y Ruinas'
 size: 54
 items:
-  'que_es_0':
+  'c0':
     material: PAPER
-    slot: 14
+    slot: 1
     amount: 1
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&740 paginas escondidas, 6 ruinas con'
-    - '&7acertijos y 5 misiones nuevas del'
-    - '&7Cronista con premios.'
-    - '&7Incluye decisiones de historia y el'
-    - '&7duelo contra el Eco del Primer'
-    - '&7Guardian.'
+    - '&7&e&lPARA QUE SIRVE:'
+    - '&7&7es la historia nueva del Cronista y una'
+    - '&7&7de las formas que mas plata da:'
+    - '&7&65 misiones = 11.000.000$ + gemas,'
+    - '&7&6cristales, Alma Corrupta, fragmentos, 6'
+    - '&7&6Chispas y llaves.'
+    - '&7Ademas: titulos Explorador y Cartografo'
+    - '&7Astral, y los accesorios Cronista'
+    - '&7I/II/III.'
+    - '&7&e&lLAS 5 MISIONES:'
+    - '&7&71) junta 3 paginas (500k)  2) resuelve 1'
+    - '&7&7ruina (1M)'
+    - '&73) habla con el Herrero del lobby (1,5M)'
+    - '&74) vence al Eco del primer Guardian (3M)'
+    - '&75) elige el destino de la pagina'
+    - '&7original (5M).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'que_es_1':
+  'c1':
     material: PAPER
-    slot: 15
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&740 paginas escondidas, 6 ruinas con'
-    - '&7acertijos y 5 misiones nuevas del'
-    - '&7Cronista con premios.'
-    - '&7Incluye decisiones de historia y el'
-    - '&7duelo contra el Eco del Primer'
-    - '&7Guardian.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'que_es_2':
-    material: PAPER
-    slot: 16
-    amount: 1
-    display_name: '&6&lQue es'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&740 paginas escondidas, 6 ruinas con'
-    - '&7acertijos y 5 misiones nuevas del'
-    - '&7Cronista con premios.'
-    - '&7Incluye decisiones de historia y el'
-    - '&7duelo contra el Eco del Primer'
-    - '&7Guardian.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_0':
-    material: PAPER
-    slot: 23
+    slot: 2
     amount: 1
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
-    - '&7Encuentra paginas (la Brujula Astral'
-    - '&7marca el secreto mas cercano),'
-    - '&7resuelve las 6 ruinas'
-    - '&7y entrega cada mision del Cronista'
-    - '&7para ganar plata, materiales,'
-    - '&7fragmentos y cajas.'
+    - '&7&e&lPAGINAS (40):'
+    - '&7&7estan en atriles escondidos: 7 en el'
+    - '&7&7lobby, 8 en el Survival, 4 en el Oceano,'
+    - '&7y el resto en mazmorras (Bosque, Tumba,'
+    - '&7Minas, Cumbre, Santuario, Forja), Nether'
+    - '&7y End.'
+    - '&7Clic derecho al atril para guardarla.'
+    - '&7Con 10, 20, 30 y 40 paginas cobras un'
+    - '&7accesorio Cronista en el Libro.'
+    - '&7&e&lRUINAS (6):'
+    - '&7&7estan en el Survival. El Atlas te da la'
+    - '&7&7zona de una ruina gratis y'
+    - '&7&7una mas cada 5 paginas. La Brujula'
+    - '&7&7Astral apunta a la ruina sin resolver'
+    - '&7&7mas cercana.'
+    - '&7Al llegar te dice el acertijo;'
+    - '&7resolverlo abre el cofre del sello'
+    - '&7(premio + Cronista I).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'consigue_1':
+  'c2':
     material: PAPER
-    slot: 24
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Encuentra paginas (la Brujula Astral'
-    - '&7marca el secreto mas cercano),'
-    - '&7resuelve las 6 ruinas'
-    - '&7y entrega cada mision del Cronista'
-    - '&7para ganar plata, materiales,'
-    - '&7fragmentos y cajas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'consigue_2':
-    material: PAPER
-    slot: 25
-    amount: 1
-    display_name: '&6&lComo se consigue'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Encuentra paginas (la Brujula Astral'
-    - '&7marca el secreto mas cercano),'
-    - '&7resuelve las 6 ruinas'
-    - '&7y entrega cada mision del Cronista'
-    - '&7para ganar plata, materiales,'
-    - '&7fragmentos y cajas.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_0':
-    material: PAPER
-    slot: 32
+    slot: 3
     amount: 1
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
-    - '&7Abre el Cronista o el Libro del'
-    - '&7Cronista: elige entre historia/diarias'
-    - '&7de siempre o las'
-    - '&75 misiones nuevas con objetivo,'
-    - '&7progreso, premio visible y boton'
-    - '&7Entregar.'
+    - '&7&e&lPASO A PASO:'
+    - '&7&71) Abre el Libro del Cronista (boton de'
+    - '&7&7abajo) y elige tu camino.'
+    - '&72) Busca paginas: usa la Brujula Astral'
+    - '&7(clic derecho) en mazmorras y el lobby.'
+    - '&73) Mira el Atlas: ahi ves zona, estado'
+    - '&7(Sin descubrir / Descubierta / Sello'
+    - '&7resuelto) y pista.'
+    - '&74) Ve a la ruina, resuelve el acertijo y'
+    - '&7abre el cofre.'
+    - '&75) Vuelve al Libro y toca Entregar en'
+    - '&7cada mision para cobrar el premio.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'usa_1':
+  'c3':
     material: PAPER
-    slot: 33
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre el Cronista o el Libro del'
-    - '&7Cronista: elige entre historia/diarias'
-    - '&7de siempre o las'
-    - '&75 misiones nuevas con objetivo,'
-    - '&7progreso, premio visible y boton'
-    - '&7Entregar.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'usa_2':
-    material: PAPER
-    slot: 34
-    amount: 1
-    display_name: '&6&lComo se usa'
-    item_model: 'astral:viajes/blank'
-    lore:
-    - '&7Abre el Cronista o el Libro del'
-    - '&7Cronista: elige entre historia/diarias'
-    - '&7de siempre o las'
-    - '&75 misiones nuevas con objetivo,'
-    - '&7progreso, premio visible y boton'
-    - '&7Entregar.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-  'muestra_izq':
-    material: PAPER
-    slot: 37
+    slot: 4
     amount: 1
     display_name: '&e&lLibro del Cronista'
     item_model: 'astral:items_expansion/libro_cronista'
@@ -166,9 +92,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'muestra_der':
+  'c4':
     material: CHEST
-    slot: 43
+    slot: 5
     amount: 1
     display_name: '&6&lPremios de Misiones'
     item_model: 'astral:ui_r/premios'
@@ -178,9 +104,9 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
-  'abrir_sistema':
+  'c5':
     material: PAPER
-    slot: 40
+    slot: 6
     amount: 1
     display_name: '&a&lAbrir Cronista y Ruinas'
     item_model: 'astral:ui_r/abrir_sistema'
@@ -202,10 +128,8 @@ items:
     material: PAPER
     slot: 45
     amount: 1
-    display_name: '&e&lVolver'
-    item_model: 'astral:ui_r/volver'
-    lore:
-    - '&7Vuelve al indice de la Guia.'
+    display_name: '&eVolver'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -217,10 +141,8 @@ items:
     material: PAPER
     slot: 47
     amount: 1
-    display_name: '&b&lAnterior'
-    item_model: 'astral:ui_r/anterior'
-    lore:
-    - '&7Ver: &fClanes'
+    display_name: '&eAnterior'
+    item_model: 'astral:mascotas/nav_back'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -228,26 +150,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_clanes'
-  'pagina':
-    material: NETHER_STAR
-    slot: 49
-    amount: 1
-    display_name: '&d&l11/11 · Cronista y Ruinas'
-    lore:
-    - '&7Usa Anterior / Siguiente para recorrer'
-    - '&7los 11 sistemas de la Expansion.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
   'siguiente':
     material: PAPER
     slot: 51
     amount: 1
-    display_name: '&b&lSiguiente'
-    item_model: 'astral:ui_r/siguiente'
-    lore:
-    - '&7Ver: &fSets de Armadura'
+    display_name: '&eSiguiente'
+    item_model: 'astral:mascotas/nav_next'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -255,16 +163,28 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_guia_exp_sets'
-  'cerrar':
+  'indice':
     material: PAPER
-    slot: 53
+    slot: 49
     amount: 1
-    display_name: '&c&lCerrar'
-    item_model: 'astral:ui_r/cerrar'
+    display_name: '&bIndice de la Guia'
+    item_model: 'astral:mascotas/nav_info'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] guia_astral'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_model: 'astral:mascotas/nav_close'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
     - '[close]'
