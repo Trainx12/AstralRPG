@@ -304,11 +304,19 @@ public final class AstralCocina extends JavaPlugin implements Listener {
     void visibility(Player p){for(Entity e:p.getWorld().getEntitiesByClass(ItemDisplay.class))if(e.getPersistentDataContainer().has(key("furniture"))) {if(allowed(p))p.showEntity(this,e);else p.hideEntity(this,e);}}
     @EventHandler public void chunk(org.bukkit.event.world.EntitiesLoadEvent e){for(Entity entity:e.getEntities())if(entity instanceof ItemDisplay d&&d.getPersistentDataContainer().has(key("furniture"))){d.setVisibleByDefault(false);for(Player p:Bukkit.getOnlinePlayers())if(allowed(p))p.showEntity(this,d);}}
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
-        if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick())return;Player p=e.getPlayer();Block b=e.getClickedBlock();String station=station(b);
+        if(!e.getAction().isRightClick())return;Player p=e.getPlayer();Block b=e.getClickedBlock();String station=station(b);
         if(!station.isEmpty()){
-            if(e.useInteractedBlock()==Event.Result.DENY)return;e.setCancelled(true);if(!p.isSneaking())open(p,station,false);return;
+            if(e.getHand()!=EquipmentSlot.HAND){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);return;}
+            if(e.useInteractedBlock()==Event.Result.DENY)return;
+            e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);p.clearActiveItem();
+            if(!p.isSneaking())Bukkit.getScheduler().runTask(this,()->open(p,station,false));return;
         }
-        if(e.useItemInHand()==Event.Result.DENY)return;if(recipes.containsKey(id(e.getItem()))){e.setCancelled(true);consume(p,p.getInventory().getItemInMainHand());}
+        if(recipes.containsKey(id(p.getInventory().getItemInMainHand()))){
+            if(e.getHand()!=EquipmentSlot.HAND){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);return;}
+            if(e.useItemInHand()==Event.Result.DENY)return;
+            e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);p.clearActiveItem();
+            consume(p,p.getInventory().getItemInMainHand());p.updateInventory();
+        }
     }
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void breaking(BlockBreakEvent e){
         String id=station(e.getBlock());if(id.isEmpty())return;if(!enabled(e.getPlayer())||!e.getPlayer().isSneaking()){e.setCancelled(true);return;}

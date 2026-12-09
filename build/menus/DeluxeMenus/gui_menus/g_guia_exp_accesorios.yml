@@ -66,8 +66,9 @@ items:
     lore:
     - '&7Caen de mobs, cofres, colecciones y'
     - '&7drops raros.'
-    - '&7Combina 3 iguales en la ventana'
-    - '&7Mejorar Accesorio para subir de etapa.'
+    - '&7Combina 3 copias iguales en Mejorar'
+    - '&7Accesorio para subir de etapa (I -> II'
+    - '&7-> III).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -81,8 +82,9 @@ items:
     lore:
     - '&7Caen de mobs, cofres, colecciones y'
     - '&7drops raros.'
-    - '&7Combina 3 iguales en la ventana'
-    - '&7Mejorar Accesorio para subir de etapa.'
+    - '&7Combina 3 copias iguales en Mejorar'
+    - '&7Accesorio para subir de etapa (I -> II'
+    - '&7-> III).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -96,8 +98,9 @@ items:
     lore:
     - '&7Caen de mobs, cofres, colecciones y'
     - '&7drops raros.'
-    - '&7Combina 3 iguales en la ventana'
-    - '&7Mejorar Accesorio para subir de etapa.'
+    - '&7Combina 3 copias iguales en Mejorar'
+    - '&7Accesorio para subir de etapa (I -> II'
+    - '&7-> III).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -150,6 +153,48 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'muestra_izq':
+    material: CARROT_ON_A_STICK
+    slot: 37
+    amount: 1
+    display_name: '&d&lBrujula Astral'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Encuentra paginas, ruinas y secretos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: PAPER
+    slot: 43
+    amount: 1
+    display_name: '&b&lTalisman del Cronista III'
+    item_model: 'astral:e7/cronista_3'
+    lore:
+    - '&742 accesorios en tu Bolsa permanente.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'recetas':
+    material: CRAFTING_TABLE
+    slot: 38
+    amount: 1
+    display_name: '&e&lCrafteos y Recetas'
+    item_model: 'astral:ui_r/recetas'
+    lore:
+    - '&7Mira los ingredientes reales y como se'
+    - '&7fabrica el equipo de este sistema.'
+    - ''
+    - '&e» Clic para ver recetas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_accesorios'
   'abrir_sistema':
     material: PAPER
     slot: 40

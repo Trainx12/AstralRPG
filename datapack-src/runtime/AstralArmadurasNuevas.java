@@ -72,12 +72,16 @@ public final class AstralArmadurasNuevas extends JavaPlugin implements Listener 
     void attach(Player p){breaths.putIfAbsent(p.getUniqueId(),p.getPersistentDataContainer().getOrDefault(key("aliento_hasta"),PersistentDataType.LONG,0L));var a=access.computeIfAbsent(p.getUniqueId(),k->p.addAttachment(this));a.setPermission("astral.armadurasnuevas.ver",enabled(p));refresh(p);}
     void queue(Player p){Bukkit.getScheduler().runTask(this,()->{if(p.isOnline())refresh(p);});}
     void fixHelmets(Player p){
-        for(ItemStack it:p.getInventory().getContents()){
+        ItemStack[] all=p.getInventory().getContents();
+        boolean changed=false;
+        for(int i=0;i<all.length;i++){
+            ItemStack it=all[i];
             if(it==null||it.getType()!=Material.LEATHER_HELMET||!it.hasItemMeta())continue;
             var m=it.getItemMeta();String cs=m.getAsComponentString();
             if(!cs.contains("e13_")||!cs.contains("_helmet"))continue;
-            if(m.hasEquippable()){var eq=m.getEquippable();if(eq.getModel()!=null){eq.setModel(null);m.setEquippable(eq);it.setItemMeta(m);}}
+            if(m.hasEquippable()){var eq=m.getEquippable();if(eq.getModel()!=null){eq.setModel(null);m.setEquippable(eq);it.setItemMeta(m);p.getInventory().setItem(i,it);changed=true;}}
         }
+        if(changed)p.updateInventory();
     }
     void refresh(Player p){
         if(enabled(p))fixHelmets(p);

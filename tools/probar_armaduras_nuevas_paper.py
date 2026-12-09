@@ -91,7 +91,9 @@ public final class E13Probe implements CommandExecutor,Listener {
   var award=m.raros.getClass().getDeclaredMethod("awardStack",Player.class,ItemStack.class,int.class,Location.class,boolean.class);award.setAccessible(true);Item drop=(Item)award.invoke(m.raros,p,m.item("escarcha_helmet"),20,p.getLocation(),false);check(m.raros.protectedItem(drop),"drop E13 protegido sesenta segundos");var pickup=new EntityPickupItemEvent(o,drop,0);m.raros.pickup(pickup);check(pickup.isCancelled(),"otro no recoge drop protegido");pickup=new EntityPickupItemEvent(p,drop,0);m.raros.pickup(pickup);check(!pickup.isCancelled(),"due?o s? recoge drop");drop.remove();
   m.open(p);check(p.getOpenInventory().getTopInventory().getSize()==54,"cat?logo ilustrado de seis filas");int items=0;for(ItemStack it:p.getOpenInventory().getTopInventory().getContents())if(it!=null&&it.getType().name().startsWith("LEATHER_"))items++;check(items==32,"treinta y dos iconos son items reales");check(p.getOpenInventory().getTopInventory().getItem(45)!=null&&p.getOpenInventory().getTopInventory().getItem(53)!=null,"botones volver y cerrar");p.closeInventory();
   World end=Bukkit.getWorld("world_the_end");var origin=p.getLocation();p.teleport(new Location(end,0,100,0));equip(p,"dragon_estelar",4);near(m.all(p),10,"Drag?n diez por ciento en End");p.teleport(origin);
-  check(m.sets.getConfig().getConfigurationSection("ascensions").getKeys(false).stream().noneMatch(id->id.startsWith("e13_")),"especiales no admiten ascender");
+  check(m.sets.getConfig().getConfigurationSection("ascensions")==null,"Ascender retirado de E1");
+  // Punto 10: otro jugador NO puede recibir piezas de Gólem de Hierro mientras E13 siga oculto (publico=false).
+  o.getInventory().clear();AstralColecciones.add(o,"iron",10000000);if(m.enabled(o))m.rewards(o);check(!m.enabled(o)&&count(o,"golem_hierro")==0,"otro jugador nunca recibe Golem de Hierro con E13 oculto");
   equip(p,"espectro",4);p.setSneaking(true);s=m.states.get(p.getUniqueId());s.anchor=p.getLocation();s.still=System.currentTimeMillis();result("SEEDED");
  }catch(Throwable ex){host.getLogger().severe("E13 FAIL "+ex);ex.printStackTrace();}return true;}
 }'''

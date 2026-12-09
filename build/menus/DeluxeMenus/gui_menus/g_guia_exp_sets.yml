@@ -17,10 +17,11 @@ items:
     item_model: 'astral:ui_r/que_es'
     lore:
     - '&7Usar 2 o 4 piezas del mismo set activa'
-    - '&7bonus extra.'
+    - '&7bonus extra de combate, magia o'
+    - '&7recoleccion.'
     - '&7Los sets de clase piden mismo tier;'
-    - '&7los especiales se adaptan a tu tier'
-    - '&7(90%).'
+    - '&7los especiales se adaptan'
+    - '&7automaticamente a tu tier (90%).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -33,10 +34,11 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Usar 2 o 4 piezas del mismo set activa'
-    - '&7bonus extra.'
+    - '&7bonus extra de combate, magia o'
+    - '&7recoleccion.'
     - '&7Los sets de clase piden mismo tier;'
-    - '&7los especiales se adaptan a tu tier'
-    - '&7(90%).'
+    - '&7los especiales se adaptan'
+    - '&7automaticamente a tu tier (90%).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -49,10 +51,11 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Usar 2 o 4 piezas del mismo set activa'
-    - '&7bonus extra.'
+    - '&7bonus extra de combate, magia o'
+    - '&7recoleccion.'
     - '&7Los sets de clase piden mismo tier;'
-    - '&7los especiales se adaptan a tu tier'
-    - '&7(90%).'
+    - '&7los especiales se adaptan'
+    - '&7automaticamente a tu tier (90%).'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -65,9 +68,10 @@ items:
     item_model: 'astral:ui_r/como_consigue'
     lore:
     - '&7Forja sets de clase en la Forja Astral'
-    - '&7o consigue sets especiales jugando.'
-    - '&7Ascender sube de tier una pieza'
-    - '&7especial con materiales y monedas.'
+    - '&7(que sube de tier conservando'
+    - '&7mejoras).'
+    - '&7Consigue sets especiales jugando en'
+    - '&7bosses, eventos, colecciones y ruinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -80,9 +84,10 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Forja sets de clase en la Forja Astral'
-    - '&7o consigue sets especiales jugando.'
-    - '&7Ascender sube de tier una pieza'
-    - '&7especial con materiales y monedas.'
+    - '&7(que sube de tier conservando'
+    - '&7mejoras).'
+    - '&7Consigue sets especiales jugando en'
+    - '&7bosses, eventos, colecciones y ruinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -95,9 +100,10 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Forja sets de clase en la Forja Astral'
-    - '&7o consigue sets especiales jugando.'
-    - '&7Ascender sube de tier una pieza'
-    - '&7especial con materiales y monedas.'
+    - '&7(que sube de tier conservando'
+    - '&7mejoras).'
+    - '&7Consigue sets especiales jugando en'
+    - '&7bosses, eventos, colecciones y ruinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -109,11 +115,11 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
-    - '&7Abre Sets y Ascender desde Menu Astral'
-    - '&7-> Equipo o el boton de abajo.'
-    - '&7Desde la ventana puedes ver tu set'
-    - '&7activo, la Tabla de sets y abrir'
-    - '&7Ascender sin comandos.'
+    - '&7Abre Sets de Armadura desde Menu'
+    - '&7Astral o el boton de abajo.'
+    - '&7Consulta tus 4 piezas equipadas, los'
+    - '&7bonus activos de 2p/4p y la Tabla'
+    - '&7completa de sets.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -125,11 +131,11 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Abre Sets y Ascender desde Menu Astral'
-    - '&7-> Equipo o el boton de abajo.'
-    - '&7Desde la ventana puedes ver tu set'
-    - '&7activo, la Tabla de sets y abrir'
-    - '&7Ascender sin comandos.'
+    - '&7Abre Sets de Armadura desde Menu'
+    - '&7Astral o el boton de abajo.'
+    - '&7Consulta tus 4 piezas equipadas, los'
+    - '&7bonus activos de 2p/4p y la Tabla'
+    - '&7completa de sets.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -141,11 +147,37 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Abre Sets y Ascender desde Menu Astral'
-    - '&7-> Equipo o el boton de abajo.'
-    - '&7Desde la ventana puedes ver tu set'
-    - '&7activo, la Tabla de sets y abrir'
-    - '&7Ascender sin comandos.'
+    - '&7Abre Sets de Armadura desde Menu'
+    - '&7Astral o el boton de abajo.'
+    - '&7Consulta tus 4 piezas equipadas, los'
+    - '&7bonus activos de 2p/4p y la Tabla'
+    - '&7completa de sets.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_izq':
+    material: DIAMOND_CHESTPLATE
+    slot: 37
+    amount: 1
+    display_name: '&b&lSets de Clase (T1-T10)'
+    item_model: 'astral:menu/icon_equipo'
+    lore:
+    - '&7Forja y sube de tier en la Forja Astral'
+    - '&7conservando mejoras y encantamientos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: LEATHER_HELMET
+    slot: 43
+    amount: 1
+    display_name: '&d&lSets Especiales (Adaptables)'
+    item_model: 'astral:dragon_estelar_helmet'
+    lore:
+    - '&7Se adaptan automaticamente a tu tier'
+    - '&7con bonus unicos de 2 y 4 piezas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -154,7 +186,7 @@ items:
     material: PAPER
     slot: 40
     amount: 1
-    display_name: '&a&lAbrir Sets y Ascender'
+    display_name: '&a&lAbrir Sets de Armadura'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
@@ -192,7 +224,7 @@ items:
     display_name: '&b&lAnterior'
     item_model: 'astral:ui_r/anterior'
     lore:
-    - '&7Ver: &fLibro del Cronista'
+    - '&7Ver: &fCronista y Ruinas'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -204,7 +236,7 @@ items:
     material: NETHER_STAR
     slot: 49
     amount: 1
-    display_name: '&d&l1/11 · Sets y Ascender'
+    display_name: '&d&l1/11 · Sets de Armadura'
     lore:
     - '&7Usa Anterior / Siguiente para recorrer'
     - '&7los 11 sistemas de la Expansion.'

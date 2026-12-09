@@ -1293,9 +1293,11 @@ def add_sculpted_skull_3d(m, bone_r, bone_l, cx, cy, cz, sc, bone_r_ramp, glow_r
 
 
 def add_open_helm_shell(m, back_p, top_p, side_p, lining_p=None,
-                        side_z0=-3.85, side_y0=24.3, side_h=7.7, top_y=31.65, top_z0=-4.55):
+                        side_z0=-3.85, side_y0=24.3, side_h=7.7, top_y=31.65, top_z0=-4.55,
+                        vol_back=0.0, vol_side=0.0):
     """Casco abierto hueco que deja libre la cara 8x8 del jugador (z=-4, x in [-3.8,3.8], y in [24,29.8]).
-    Enmarca nuca, coronilla y costados; interior oscurecido para profundidad real en el icono 72px."""
+    Enmarca nuca, coronilla y costados; interior oscurecido para profundidad real en el icono 72px.
+    vol_back y vol_side agregan volumen real hacia atras y los costados (E13)."""
     lin = lining_p or back_p
 
     def back_painter(f, w, h):
@@ -1307,12 +1309,25 @@ def add_open_helm_shell(m, back_p, top_p, side_p, lining_p=None,
     def top_painter(f, w, h):
         return lin(f, w, h) if f == "down" else top_p(f, w, h)
 
-    # Nuca / espalda del casco (detras de z=+4)
-    m.add_cube("armorHead", [-4.65, 23.9, 3.65], [9.3, 8.6, 1.25], back_painter, ppu=PPU_HERO)
+    bx = 4.65 + vol_side
+    bd = 1.25 + vol_back
+    # Nuca / espalda del casco (detras de z=+4, con volumen real si vol_back > 0)
+    m.add_cube("armorHead", [-bx, 23.8, 3.65], [bx * 2, 8.9, bd], back_painter, ppu=PPU_HERO)
+    if vol_back > 0:
+        # Placa occipital inclinada + cubrenuca escalonado para perfil trasero con volumen
+        m.add_cube("armorHead", [-(bx - 0.35), 25.0, 3.65 + bd - 0.45], [(bx - 0.35) * 2, 6.8, 1.35],
+                   back_p, rot=[-10, 0, 0], pivot=[0.0, 31.4, 3.65 + bd], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-(bx - 0.75), 23.0, 3.85 + bd - 0.45], [(bx - 0.75) * 2, 3.2, 1.45],
+                   back_p, rot=[-18, 0, 0], pivot=[0.0, 26.0, 3.85 + bd], share_sides=True, ppu=PPU_DET)
     # Coronilla superior (sobre y=32, deja la cara totalmente despejada)
-    m.add_cube("armorHead", [-4.75, top_y, top_z0], [9.5, 1.35, 4.75 - top_z0], top_painter, ppu=PPU_HERO)
+    tx = 4.75 + vol_side
+    tz_end = 4.75 + vol_back * 0.85
+    m.add_cube("armorHead", [-tx, top_y, top_z0], [tx * 2, 1.55 + (0.35 if vol_back > 0 else 0.0), tz_end - top_z0],
+               top_painter, ppu=PPU_HERO)
     # Costados/sienes que enmarcan la cara sin invadir [-3.85, +3.85]
-    m.add_sym_cube("armorHead", "armorHead", [-5.05, side_y0, side_z0], [1.18, side_h, 4.65 - side_z0],
+    sw = 1.18 + vol_side
+    sz_end = 4.65 + vol_back * 0.85
+    m.add_sym_cube("armorHead", "armorHead", [-(3.87 + sw), side_y0, side_z0], [sw, side_h, sz_end - side_z0],
                    side_painter, ppu=PPU_HERO)
 
 
@@ -1707,37 +1722,44 @@ def build_armor_3d(s):
         frost_p = lambda f, w, h: paint_frost_etched(w, h, pri, trm, glw)
         frost_dk = _solid(sec, sheen=True, bevel=True)
 
-        # CASCO ABIERTO (cara 8x8 del jugador 100% libre y visible, SIN corona de pinchos parejos!)
+        # CASCO ABIERTO CON VOLUMEN (cara 8x8 del jugador 100% libre y visible, costados y nuca esculpidos)
         frost_lin = lambda f, w, h: paint_void_face(w, h, (10, 18, 32))
         add_open_helm_shell(m, frost_dk, frost_p, frost_p, lining_p=frost_lin,
-                            side_z0=-3.85, side_y0=24.8, side_h=7.2, top_y=31.65, top_z0=-4.45)
+                            side_z0=-3.85, side_y0=24.6, side_h=7.6, top_y=31.75, top_z0=-4.65,
+                            vol_back=1.45, vol_side=0.85)
         # Diadema / tiara de hielo delicada en V sobre la frente (y >= 30.1, cara despejada!)
-        m.add_sym_cube("armorHead", "armorHead", [-4.65, 30.35, -4.95], [4.75, 1.45, 1.15], bevel_trm,
-                       rot=[10, 12, -10], pivot=[0.0, 30.7, -4.5], share_sides=True, ppu=PPU_HERO)
-        # Gema de hielo central afilada en la tiara (baja y elegante, NO pico de corona)
-        m.add_cube("armorHead", [-0.85, 30.9, -5.20], [1.7, 2.2, 1.0], ice_hi,
+        m.add_sym_cube("armorHead", "armorHead", [-5.25, 30.35, -5.25], [5.35, 1.65, 1.35], bevel_trm,
+                       rot=[10, 12, -10], pivot=[0.0, 30.7, -4.6], share_sides=True, ppu=PPU_HERO)
+        # Gema de hielo central afilada en la tiara
+        m.add_cube("armorHead", [-0.95, 30.9, -5.55], [1.9, 2.4, 1.15], ice_hi,
                    rot=[10, 0, 0], share_sides=True, ppu=PPU_HERO)
-        m.add_cube("armorHead", [-0.50, 32.7, -5.00], [1.0, 1.2, 0.75], ice_hi,
+        m.add_cube("armorHead", [-0.55, 32.9, -5.30], [1.1, 1.4, 0.85], ice_hi,
                    rot=[10, 0, 0], share_sides=True, ppu=PPU_DET)
-        # Sienes plateadas limpias enmarcando el rostro
-        m.add_sym_cube("armorHead", "armorHead", [-5.15, 25.2, -4.05], [1.10, 4.9, 1.95], bevel_trm,
-                       rot=[0, 10, -5], pivot=[-4.6, 27.6, -3.2], share_sides=True, ppu=PPU_DET)
+        # Placas laterales gruesas de escarcha y orejeras esculpidas en ambos costados
+        m.add_sym_cube("armorHead", "armorHead", [-6.25, 25.0, -4.15], [1.65, 5.8, 7.6], frost_p,
+                       rot=[0, 6, -6], pivot=[-5.0, 27.8, 0.0], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-6.55, 26.2, -1.8], [1.15, 3.8, 4.4], bevel_trm,
+                       rot=[0, 0, -8], pivot=[-5.6, 28.0, 0.4], share_sides=True, ppu=PPU_DET)
+        # Cresta dorsal + cuello trasero de pelaje nevado y placas de hielo escalonadas
+        m.add_cube("armorHead", [-4.6, 32.8, -2.4], [9.2, 1.35, 7.8], frost_p, rot=[-8, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.9, 23.2, 5.0], [9.8, 2.5, 2.3], fur_p, rot=[-14, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.35, 27.6, 5.4], [2.7, 5.6, 1.85], ice_p, rot=[-16, 0, 0], share_sides=True, ppu=PPU_DET)
 
         # DETALLE UNICO DE LEJOS: CRISTALES DE ESCARCHA ASIMETRICOS AFILADOS CRECIENDO A UN COSTADO Y ATRAS!
-        # Cristales principales en 2 segmentos (base ancha -> punta fina afilada!)
-        m.add_single_limb("armorHead", [-4.3, 31.4, -1.2], [-7.4, 34.6, 2.1], 1.90, ice_p, ppu=PPU_HERO)
-        m.add_single_limb("armorHead", [-7.2, 34.4,  1.9], [-9.8, 37.0, 4.9], 1.10, ice_hi, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-3.0, 32.3, -0.5], [-5.2, 35.8, 1.7], 1.45, ice_hi, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-5.0, 35.6,  1.5], [-6.8, 38.4, 3.6], 0.85, ice_hi, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-4.8, 29.8, -1.6], [-7.8, 31.8, 0.8], 1.50, ice_p, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-7.6, 31.6,  0.6], [-10.0, 33.2, 2.8], 0.85, ice_hi, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-4.8, 27.8, -1.8], [-8.4, 29.5, 1.6], 1.05, ice_hi, ppu=PPU_DET)
-        m.add_single_limb("armorHead", [-3.7, 31.2,  2.2], [-7.5, 34.8, 7.0], 1.15, ice_p, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-5.0, 31.4, -1.2], [-8.0, 34.8, 2.4], 2.05, ice_p, ppu=PPU_HERO)
+        m.add_single_limb("armorHead", [-7.8, 34.6,  2.2], [-10.2, 37.2, 5.2], 1.15, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-3.5, 32.6, -0.4], [-5.8, 36.2, 2.0], 1.55, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-5.6, 36.0,  1.8], [-7.4, 38.6, 4.0], 0.90, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-5.4, 29.8, -1.4], [-8.4, 31.8, 1.2], 1.60, ice_p, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-8.2, 31.6,  1.0], [-10.4, 33.4, 3.2], 0.90, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-5.4, 27.6, -1.6], [-8.8, 29.5, 2.0], 1.15, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [-3.8, 31.2,  3.2], [-7.6, 34.8, 8.0], 1.25, ice_p, ppu=PPU_DET)
         # Base cristalizada de escarcha abrazando ese lado del casco
-        m.add_cube("armorHead", [-5.65, 29.0, -2.5], [1.7, 3.4, 4.6], ice_p,
+        m.add_cube("armorHead", [-6.55, 28.8, -2.5], [1.95, 3.8, 5.4], ice_p,
                    rot=[12, -10, -18], share_sides=True, ppu=PPU_DET)
-        # En el lado opuesto (+x): solo una fina brizna de hielo atras (contraste asimetrico claro!)
-        m.add_single_limb("armorHead", [4.4, 31.5, 1.2], [5.8, 33.2, 3.4], 0.85, ice_hi, ppu=PPU_DET)
+        # En el lado opuesto (+x): arista glacial compacta y cristal trasero (volumen sin perder asimetria)
+        m.add_single_limb("armorHead", [5.2, 31.4, 1.4], [7.2, 33.6, 4.4], 1.15, ice_hi, ppu=PPU_DET)
+        m.add_single_limb("armorHead", [4.8, 28.6, 2.8], [6.6, 30.2, 5.6], 0.95, ice_p, ppu=PPU_DET)
 
         def frost_gem(f, w, h):
             ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
@@ -1792,31 +1814,41 @@ def build_armor_3d(s):
             ba, gl = paint_void_face(w, h, (6, 11, 24))
             return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.22, tilt=0.42, dark_void=False)
 
-        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], storm_face, ppu=PPU_HERO)
-        m.add_cube("armorHead", [-4.5, 31.6, -4.6], [9.0, 1.5, 9.2], cobalt_p, rot=[4, 0, 0], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 1.9, 2.0], trm_p,
-                       rot=[12, 10, -14], pivot=[0.0, 29.8, -4.8], share_sides=True)
-        m.add_cube("armorHead", [-0.75, 25.0, -5.35], [1.5, 5.8, 1.15], trm_p, share_sides=True, ppu=PPU_DET)
-        m.add_sym_cube("armorHead", "armorHead", [-5.0, 23.8, -4.9], [2.2, 5.8, 6.4], cobalt_p,
-                       rot=[0, 12, -7], pivot=[-4.0, 26.6, -2.0], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.15, 24.0, -5.05], [0.65, 5.2, 1.1], bevel_trm,
-                       rot=[0, 12, -7], pivot=[-4.0, 26.6, -2.0], share_sides=True, ppu=PPU_DET)
-        # Cresta dorada curva en 3 segmentos + filo electrico
-        m.add_cube("armorHead", [-0.95, 32.4, -4.8], [1.9, 3.0, 4.0], trm_p, rot=[18, 0, 0], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-0.90, 33.2, -1.6], [1.8, 3.5, 4.2], wing_gold, rot=[-8, 0, 0], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-0.85, 31.8, 1.8], [1.7, 3.1, 3.6], wing_cyan, rot=[-28, 0, 0], share_sides=True, ppu=PPU_DET)
-        # ALAS DE TORMENTA DE 5 PLUMAS ESCALONADAS POR LADO
-        m.add_sym_cube("armorHead", "armorHead", [-5.3, 27.6, -1.6], [1.1, 3.2, 3.6], trm_p, share_sides=True, ppu=PPU_DET)
+        # Casco Tormenta con volumen exterior real (supera capa hat 9.0, laterales y nuca blindados)
+        m.add_cube("armorHead", [-4.75, 23.6, -4.75], [9.5, 9.0, 9.5], storm_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-5.25, 31.6, -5.2], [10.5, 1.9, 10.8], cobalt_p, rot=[4, 0, 0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.45, 29.4, -5.85], [5.55, 2.1, 2.2], trm_p,
+                       rot=[12, 10, -14], pivot=[0.0, 29.8, -5.0], share_sides=True)
+        m.add_cube("armorHead", [-0.85, 24.8, -5.75], [1.7, 6.0, 1.35], trm_p, share_sides=True, ppu=PPU_DET)
+        # Carrilleras y flancos blindados envolviendo toda la cabeza hacia atras
+        m.add_sym_cube("armorHead", "armorHead", [-5.85, 23.8, -5.2], [2.6, 6.4, 9.6], cobalt_p,
+                       rot=[0, 8, -7], pivot=[-4.4, 26.8, -0.6], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-6.05, 24.0, -5.45], [0.85, 5.6, 1.35], bevel_trm,
+                       rot=[0, 8, -7], pivot=[-4.4, 26.8, -0.6], share_sides=True, ppu=PPU_DET)
+        # Placa trasera / occipital escalonada + cubrenuca valquiria con filo dorado
+        m.add_cube("armorHead", [-5.15, 25.0, 4.1], [10.3, 7.2, 2.1], cobalt_p,
+                   rot=[-10, 0, 0], pivot=[0.0, 31.6, 4.6], share_sides=True)
+        m.add_cube("armorHead", [-4.55, 22.8, 4.8], [9.1, 3.4, 2.2], bolt_p,
+                   rot=[-22, 0, 0], pivot=[0.0, 25.8, 5.2], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.55, 25.4, 5.5], [3.1, 6.2, 1.5], bevel_trm,
+                   rot=[-14, 0, 0], pivot=[0.0, 31.0, 5.6], share_sides=True, ppu=PPU_DET)
+        # Cresta dorada curva en 4 segmentos (continua hasta atras de la nuca!)
+        m.add_cube("armorHead", [-1.10, 32.6, -5.1], [2.2, 3.2, 4.2], trm_p, rot=[18, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.05, 33.4, -1.6], [2.1, 3.8, 4.5], wing_gold, rot=[-8, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.00, 31.8, 2.2], [2.0, 3.5, 4.2], wing_cyan, rot=[-28, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.90, 29.2, 4.8], [1.8, 3.2, 3.4], wing_gold, rot=[-44, 0, 0], share_sides=True, ppu=PPU_DET)
+        # ALAS DE TORMENTA DE 5 PLUMAS ESCALONADAS CON MAYOR GROSOR POR LADO
+        m.add_sym_cube("armorHead", "armorHead", [-6.25, 27.4, -1.8], [1.65, 3.6, 4.2], trm_p, share_sides=True, ppu=PPU_DET)
         wing_specs = [
-            (-5.5, 29.0, -1.4, 0.85, 5.6, 2.4, [-12, -14, -18], wing_gold),
-            (-5.7, 30.2, -0.1, 0.80, 6.8, 2.6, [-22, -16, -24], wing_cyan),
-            (-5.8, 30.6,  1.2, 0.80, 7.2, 2.6, [-32, -16, -26], wing_gold),
-            (-5.6, 29.2,  2.2, 0.75, 5.8, 2.4, [-42, -14, -20], wing_cyan),
-            (-5.4, 27.4,  2.6, 0.75, 4.4, 2.1, [-52, -12, -14], wing_gold),
+            (-6.5, 29.0, -1.4, 1.15, 5.8, 2.7, [-12, -14, -18], wing_gold),
+            (-6.7, 30.4, -0.1, 1.15, 7.1, 2.9, [-22, -16, -24], wing_cyan),
+            (-6.8, 30.8,  1.3, 1.15, 7.6, 2.9, [-32, -16, -26], wing_gold),
+            (-6.6, 29.4,  2.5, 1.10, 6.2, 2.7, [-42, -14, -20], wing_cyan),
+            (-6.4, 27.4,  3.1, 1.05, 4.8, 2.4, [-52, -12, -14], wing_gold),
         ]
         for wx, wy, wz, sx, sy, sz, rot, wp in wing_specs:
             m.add_sym_cube("armorHead", "armorHead", [wx, wy, wz], [sx, sy, sz], wp,
-                           rot=rot, pivot=[-4.8, wy + 0.4, wz + 0.8], share_sides=True, ppu=PPU_DET)
+                           rot=rot, pivot=[-5.5, wy + 0.4, wz + 0.8], share_sides=True, ppu=PPU_DET)
 
         def storm_gem(f, w, h):
             ba, gl = paint_metal_plate(w, h, pri, sheen=True, bevel=True)
@@ -1848,59 +1880,63 @@ def build_armor_3d(s):
             ba, gl = paint_metal_plate(w, h, trm, sheen=True, bevel=True)
             return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.36, h * 0.36, glw, trm)
 
-        # CASCO ABIERTO (cara 8x8 del jugador 100% libre y visible, SIN visor ni corona de pinchos!)
+        # CASCO ABIERTO CON VOLUMEN (cara 8x8 del jugador 100% libre y visible, laterales y nuca reales!)
         pal_lin = lambda f, w, h: paint_void_face(w, h, (26, 18, 12))
         add_open_helm_shell(m, solar_sun, ivory_p, ivory_p, lining_p=pal_lin,
-                            side_z0=-3.85, side_y0=24.6, side_h=7.4, top_y=31.65, top_z0=-4.50)
-        # Diadema arqueada marfil/oro sobre la frente (y >= 30.1: ojos y rostro totalmente libres!)
-        m.add_sym_cube("armorHead", "armorHead", [-4.75, 30.25, -5.05], [4.85, 1.55, 1.25], trm_p,
-                       rot=[10, 10, -8], pivot=[0.0, 30.6, -4.6], share_sides=True, ppu=PPU_HERO)
-        m.add_cube("armorHead", [-1.05, 30.45, -5.35], [2.1, 2.0, 0.95], sun_jewel_p,
+                            side_z0=-3.85, side_y0=24.4, side_h=7.8, top_y=31.75, top_z0=-4.65,
+                            vol_back=1.55, vol_side=0.85)
+        # Diadema arqueada marfil/oro sobre la frente + boveda ceremonial superior
+        m.add_sym_cube("armorHead", "armorHead", [-5.25, 30.25, -5.35], [5.35, 1.75, 1.45], trm_p,
+                       rot=[10, 10, -8], pivot=[0.0, 30.6, -4.7], share_sides=True, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-1.15, 30.45, -5.65], [2.3, 2.2, 1.15], sun_jewel_p,
                    rot=[10, 0, 0], share_sides=True, ppu=PPU_HERO)
-        # Marcos laterales de marfil con bisel dorado a los costados de la cara
-        m.add_sym_cube("armorHead", "armorHead", [-5.15, 24.8, -4.05], [1.15, 5.4, 2.1], ivory_p,
-                       rot=[0, 10, -6], pivot=[-4.5, 27.4, -3.1], share_sides=True, ppu=PPU_DET)
-        m.add_sym_cube("armorHead", "armorHead", [-5.25, 25.0, -4.25], [0.50, 5.0, 0.75], bevel_trm,
-                       rot=[0, 10, -6], pivot=[-4.5, 27.4, -3.1], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.35, 32.8, -3.4], [2.7, 1.7, 9.2], trm_p, rot=[-6, 0, 0], share_sides=True, ppu=PPU_DET)
+        # Marcos laterales esculpidos y carrilleras de paladin envolviendo ambos costados
+        m.add_sym_cube("armorHead", "armorHead", [-6.25, 24.6, -4.25], [1.65, 6.0, 8.2], ivory_p,
+                       rot=[0, 8, -6], pivot=[-5.0, 27.6, -0.5], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-6.45, 24.8, -4.45], [0.75, 5.4, 1.15], bevel_trm,
+                       rot=[0, 8, -6], pivot=[-5.0, 27.6, -0.5], share_sides=True, ppu=PPU_DET)
+        # Contrafuerte trasero dorado que sostiene la aureola y da volumen a la nuca
+        m.add_cube("armorHead", [-2.2, 26.2, 5.2], [4.4, 5.8, 1.8], trm_p, rot=[-12, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.6, 22.8, 5.0], [9.2, 3.0, 2.0], solar_pl, rot=[-20, 0, 0], share_sides=True, ppu=PPU_DET)
 
-        # ALAS CHICAS Y DELICADAS en los costados del casco (3 plumas compactas, distintas de Tormenta!)
-        m.add_sym_cube("armorHead", "armorHead", [-5.35, 27.8, -1.2], [0.85, 2.1, 2.2], trm_p,
+        # ALAS LATERALES DE PALADIN CON GROSOR 3D REAL
+        m.add_sym_cube("armorHead", "armorHead", [-6.35, 27.6, -1.2], [1.35, 2.6, 2.8], trm_p,
                        share_sides=True, ppu=PPU_DET)
         for wx, wy, wz, sx, sy, sz, rot, wp in [
-            (-5.55, 28.9, -0.8, 0.65, 3.6, 1.75, [-18, -14, -22], wing_gd),
-            (-5.70, 29.4,  0.4, 0.65, 4.3, 1.85, [-32, -16, -28], wing_iv),
-            (-5.50, 28.4,  1.4, 0.60, 3.3, 1.65, [-46, -14, -20], wing_gd),
+            (-6.55, 28.9, -0.8, 1.00, 4.1, 2.1, [-18, -14, -22], wing_gd),
+            (-6.75, 29.5,  0.6, 1.00, 4.9, 2.2, [-32, -16, -28], wing_iv),
+            (-6.50, 28.4,  1.8, 0.95, 3.8, 2.0, [-46, -14, -20], wing_gd),
         ]:
             m.add_sym_cube("armorHead", "armorHead", [wx, wy, wz], [sx, sy, sz], wp,
-                           rot=rot, pivot=[-4.9, wy + 0.3, wz + 0.6], share_sides=True, ppu=PPU_DET)
+                           rot=rot, pivot=[-5.6, wy + 0.3, wz + 0.6], share_sides=True, ppu=PPU_DET)
 
-        # DETALLE UNICO DE LEJOS: AUREOLA / DISCO SOLAR DETRAS DE LA CABEZA (anillo + rayos afinados en abanico!)
-        halo_y, halo_z = 30.15, 5.10
-        halo_r = 5.35
+        # DETALLE UNICO DE LEJOS: AUREOLA / DISCO SOLAR 3D DETRAS DE LA CABEZA (mas gruesa y con relieve real)
+        halo_y, halo_z = 30.35, 6.45
+        halo_r = 5.45
         for k in range(8):
             a0 = math.radians(k * 45.0 - 22.5)
             a1 = math.radians((k + 1) * 45.0 - 22.5)
             p0 = [halo_r * math.sin(a0), halo_y + halo_r * math.cos(a0), halo_z]
             p1 = [halo_r * math.sin(a1), halo_y + halo_r * math.cos(a1), halo_z]
-            m.add_single_limb("armorHead", p0, p1, 0.78, trm_p, ppu=PPU_DET, overlap=0.36)
-        # 9 rayos solares afinados en abanico radial (encuadran 100% sin recortes!)
+            m.add_single_limb("armorHead", p0, p1, 1.15, trm_p, ppu=PPU_DET, overlap=0.40)
         for idx, ang_deg in enumerate((-80, -60, -40, -20, 0, 20, 40, 60, 80)):
             ar = math.radians(ang_deg)
             is_long = (idx % 2 == 0)
             r_in = halo_r - 0.15
             if is_long:
-                r_mid = halo_r + 2.05
-                r_out = halo_r + 3.65
-                p0 = [r_in * math.sin(ar), halo_y + r_in * math.cos(ar), halo_z + 0.05]
-                pm = [r_mid * math.sin(ar), halo_y + r_mid * math.cos(ar), halo_z + 0.08]
-                p1 = [r_out * math.sin(ar), halo_y + r_out * math.cos(ar), halo_z + 0.10]
-                m.add_single_limb("armorHead", p0, pm, 0.92, trm_p, ppu=PPU_DET, overlap=0.22)
-                m.add_single_limb("armorHead", pm, p1, 0.56, sun_ray_p, ppu=PPU_DET, overlap=0.18)
+                r_mid = halo_r + 2.10
+                r_out = halo_r + 3.70
+                p0 = [r_in * math.sin(ar), halo_y + r_in * math.cos(ar), halo_z + 0.08]
+                pm = [r_mid * math.sin(ar), halo_y + r_mid * math.cos(ar), halo_z + 0.14]
+                p1 = [r_out * math.sin(ar), halo_y + r_out * math.cos(ar), halo_z + 0.20]
+                m.add_single_limb("armorHead", p0, pm, 1.15, trm_p, ppu=PPU_DET, overlap=0.26)
+                m.add_single_limb("armorHead", pm, p1, 0.72, sun_ray_p, ppu=PPU_DET, overlap=0.22)
             else:
-                r_out = halo_r + 2.35
-                p0 = [r_in * math.sin(ar), halo_y + r_in * math.cos(ar), halo_z + 0.05]
-                p1 = [r_out * math.sin(ar), halo_y + r_out * math.cos(ar), halo_z + 0.08]
-                m.add_single_limb("armorHead", p0, p1, 0.62, sun_ray_p, ppu=PPU_DET, overlap=0.18)
+                r_out = halo_r + 2.40
+                p0 = [r_in * math.sin(ar), halo_y + r_in * math.cos(ar), halo_z + 0.08]
+                p1 = [r_out * math.sin(ar), halo_y + r_out * math.cos(ar), halo_z + 0.14]
+                m.add_single_limb("armorHead", p0, p1, 0.80, sun_ray_p, ppu=PPU_DET, overlap=0.22)
 
         def sun_medallion(f, w, h):
             ba, gl = paint_solar_plate(w, h, pri, trm, glw, sunburst=True)
@@ -1961,20 +1997,28 @@ def build_armor_3d(s):
             ba, gl = paint_void_face(w, h, (4, 6, 9))
             return paint_slit_eyes(ba, gl, glw, ey_frac=0.50, sep_frac=0.22, len_frac=0.18, tilt=0.30, dark_void=False)
 
-        m.add_cube("armorHead", [-4.3, 23.6, -4.3], [8.6, 8.6, 8.6], necro_face, ppu=PPU_HERO)
-        m.add_sym_cube("armorHead", "armorHead", [-5.4, 24.0, -5.6], [2.0, 8.4, 10.6], robe_p,
-                       rot=[0, 8, -7], pivot=[-4.4, 28.0, -0.5], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-4.8, 31.2, -6.2], [5.0, 2.2, 2.4], robe_p,
-                       rot=[16, 8, -14], pivot=[0.0, 32.8, -5.6], share_sides=True)
-        # Borde oseo fino en la boca de la capucha para lectura mas nitida de lejos
-        m.add_sym_cube("armorHead", "armorHead", [-5.45, 24.2, -5.85], [0.55, 7.8, 0.75], bone_sm,
-                       rot=[0, 8, -7], pivot=[-4.4, 28.0, -0.5], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-4.6, 32.4, -4.8], [9.2, 1.9, 9.6], robe_p, rot=[-6, 0, 0], share_sides=True)
-        m.add_cube("armorHead", [-3.4, 33.4, -2.0], [6.8, 1.6, 7.2], robe_p, rot=[-14, 0, 0], share_sides=True)
-        m.add_cube("armorHead", [-4.4, 26.8, 3.0], [8.8, 6.2, 2.8], robe_p,
-                   rot=[-12, 0, 0], pivot=[0, 32.6, 3.6], share_sides=True)
-        m.add_cube("armorHead", [-3.2, 24.4, 4.4], [6.4, 4.8, 2.4], robe_p,
-                   rot=[-22, 0, 0], pivot=[0, 28.8, 4.8], share_sides=True)
+        # Capucha gotica de Nigromante con amplio volumen lateral y cola trasera profunda
+        m.add_cube("armorHead", [-4.75, 23.6, -4.75], [9.5, 9.0, 9.5], necro_face, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-6.45, 23.6, -6.1], [2.75, 9.2, 12.2], robe_p,
+                       rot=[0, 8, -9], pivot=[-4.8, 28.2, 0.0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-6.85, 24.4, -2.6], [1.45, 7.6, 7.8], tat_p,
+                       rot=[0, -6, -12], pivot=[-5.8, 28.0, 1.2], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.4, 31.6, -6.7], [5.6, 2.5, 2.9], robe_p,
+                       rot=[16, 8, -14], pivot=[0.0, 33.2, -5.8], share_sides=True)
+        # Borde oseo fino + broches de hueso en la boca y laterales de la capucha
+        m.add_sym_cube("armorHead", "armorHead", [-6.45, 24.0, -6.35], [0.75, 8.2, 0.90], bone_sm,
+                       rot=[0, 8, -9], pivot=[-4.8, 28.2, 0.0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-5.4, 32.6, -5.2], [10.8, 2.4, 11.4], robe_p, rot=[-6, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-4.0, 34.0, -2.0], [8.0, 2.0, 8.8], robe_p, rot=[-14, 0, 0], share_sides=True)
+        # Cola trasera de capucha en 3 capas drapeadas + espina dorsal de hueso
+        m.add_cube("armorHead", [-5.2, 26.2, 3.8], [10.4, 7.4, 3.4], robe_p,
+                   rot=[-14, 0, 0], pivot=[0, 33.0, 4.4], share_sides=True)
+        m.add_cube("armorHead", [-3.8, 24.2, 5.8], [7.6, 5.8, 3.0], robe_p,
+                   rot=[-26, 0, 0], pivot=[0, 29.4, 6.2], share_sides=True)
+        m.add_cube("armorHead", [-2.2, 22.8, 7.4], [4.4, 3.8, 2.6], tat_p,
+                   rot=[-38, 0, 0], pivot=[0, 26.2, 7.6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-1.1, 26.0, 6.2], [2.2, 5.2, 1.3], bone_p,
+                   rot=[-22, 0, 0], pivot=[0, 30.8, 6.4], share_sides=True, ppu=PPU_DET)
 
         m.add_cube("armorBody", [-4.65, 11.4, -2.55], [9.3, 12.9, 5.1], robe_p, ppu=PPU_HERO)
         m.add_sym_cube("armorBody", "armorBody", [-4.4, 22.4, -3.35], [4.5, 1.35, 1.1], bone_p,
@@ -2036,23 +2080,36 @@ def build_armor_3d(s):
             ba, gl = paint_stone_carved(w, h, pri, trm, glw, rune=False, moss=False)
             return paint_gem_on_plate(ba, gl, w * 0.5, h * 0.5, w * 0.34, h * 0.34, glw, glw[:4])
 
-        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], relic_face, ppu=PPU_HERO)
-        m.add_sym_cube("armorHead", "armorHead", [-5.0, 29.4, -5.5], [5.1, 2.1, 2.1], stone_p,
-                       rot=[10, 8, -8], pivot=[0.0, 29.8, -4.8], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.1, 24.0, -4.9], [2.2, 5.8, 6.8], stone_p,
-                       rot=[0, 10, -5], pivot=[-4.0, 26.8, -2.0], share_sides=True)
-        m.add_cube("armorHead", [-0.85, 25.4, -5.3], [1.7, 5.6, 1.15], stone_clean, share_sides=True, ppu=PPU_DET)
-        # Templo escalonado superior con piedra angular dorada luminosa (punto focal de lejos!)
-        m.add_cube("armorHead", [-4.8, 31.6, -4.8], [9.6, 1.9, 9.6], stone_p, share_sides=True)
-        m.add_cube("armorHead", [-3.6, 33.4, -3.6], [7.2, 1.8, 7.2], stone_rune, share_sides=True)
-        m.add_cube("armorHead", [-2.1, 35.1, -2.1], [4.2, 1.5, 4.2], stone_clean, share_sides=True)
-        m.add_cube("armorHead", [-1.15, 33.6, -3.95], [2.3, 2.1, 0.75], relic_keystone, share_sides=True, ppu=PPU_DET)
-        # Hilos/lianas de musgo 3D finas enmarcando la visera sin tapar los ojos
-        m.add_cube("armorHead", [-5.15, 25.8, -5.35], [0.60, 6.2, 0.55], moss_p, rot=[5, 0, -4], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-4.35, 29.0, -5.55], [0.50, 3.2, 0.50], moss_dk, rot=[6, 0, 2], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [4.45, 26.6, -5.35], [0.60, 5.4, 0.55], moss_p, rot=[4, 0, 5], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [4.75, 25.4, -2.2], [0.55, 6.2, 0.65], moss_p, rot=[0, 0, 6], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-4.85, 25.8, 1.8], [0.60, 5.8, 0.65], moss_dk, rot=[-4, 0, -5], share_sides=True, ppu=PPU_DET)
+        # Casco Reliquia Antigua con volumen monumental de templo tallado a los costados y atras
+        m.add_cube("armorHead", [-4.75, 23.6, -4.75], [9.5, 9.0, 9.5], relic_face, ppu=PPU_HERO)
+        m.add_sym_cube("armorHead", "armorHead", [-5.45, 29.4, -5.85], [5.55, 2.3, 2.3], stone_p,
+                       rot=[10, 8, -8], pivot=[0.0, 29.8, -5.0], share_sides=True)
+        # Contrafuertes laterales tallados + discos/orejeras ceremoniales de templo
+        m.add_sym_cube("armorHead", "armorHead", [-5.95, 23.8, -5.2], [2.6, 6.6, 9.6], stone_p,
+                       rot=[0, 8, -6], pivot=[-4.4, 26.8, -0.5], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-6.65, 25.8, -2.2], [1.45, 4.4, 4.6], stone_rune,
+                       rot=[0, 0, -5], pivot=[-5.8, 28.0, 0.1], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.95, 25.2, -5.75], [1.9, 5.8, 1.35], stone_clean, share_sides=True, ppu=PPU_DET)
+        # Nuca escalonada de monolito con contrafuerte runico sobresaliente atras
+        m.add_cube("armorHead", [-5.25, 25.0, 4.2], [10.5, 7.2, 2.3], stone_rune,
+                   rot=[-8, 0, 0], pivot=[0, 31.8, 4.6], share_sides=True)
+        m.add_cube("armorHead", [-4.2, 22.8, 5.2], [8.4, 4.0, 2.2], stone_p,
+                   rot=[-16, 0, 0], pivot=[0, 26.4, 5.6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-2.2, 26.8, 5.8], [4.4, 4.8, 1.5], relic_keystone,
+                   rot=[-10, 0, 0], share_sides=True, ppu=PPU_DET)
+        # Templo escalonado superior con piedra angular dorada luminosa
+        m.add_cube("armorHead", [-5.35, 31.8, -5.2], [10.7, 2.1, 11.0], stone_p, share_sides=True)
+        m.add_cube("armorHead", [-4.0, 33.8, -3.9], [8.0, 2.0, 8.4], stone_rune, share_sides=True)
+        m.add_cube("armorHead", [-2.35, 35.6, -2.35], [4.7, 1.65, 4.9], stone_clean, share_sides=True)
+        m.add_cube("armorHead", [-1.25, 33.9, -4.35], [2.5, 2.3, 0.90], relic_keystone, share_sides=True, ppu=PPU_DET)
+        # Racimos y lianas de musgo 3D con volumen en frente, costados y espalda
+        m.add_cube("armorHead", [-5.75, 25.6, -5.65], [0.85, 6.4, 0.80], moss_p, rot=[5, 0, -4], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-4.65, 29.0, -5.85], [0.70, 3.4, 0.70], moss_dk, rot=[6, 0, 2], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [4.95, 26.4, -5.65], [0.85, 5.6, 0.80], moss_p, rot=[4, 0, 5], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [5.75, 25.2, -1.4], [0.95, 6.4, 1.05], moss_p, rot=[0, 0, 6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-6.55, 25.6, 1.8], [0.95, 6.0, 1.05], moss_dk, rot=[-4, 0, -5], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-3.4, 24.4, 6.6], [1.10, 5.8, 0.95], moss_p, rot=[-12, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [2.4, 25.2, 6.4], [1.05, 5.2, 0.95], moss_dk, rot=[-14, 0, 0], share_sides=True, ppu=PPU_DET)
 
         gold_relic = _trim_bevel(glw[:4])
 
@@ -2091,19 +2148,26 @@ def build_armor_3d(s):
             add_glow_px(gl, sample_ramp(glw, np.array(0.94)), slit)
             return make_rgba(rgb), gl
 
-        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], golem_face, ppu=PPU_HERO)
-        m.add_cube("armorHead", [-4.7, 31.4, -4.8], [9.4, 1.8, 9.6], iron_p, rot=[4, 0, 0], share_sides=True)
-        m.add_cube("armorHead", [-2.2, 32.8, -4.6], [4.4, 1.4, 9.2], iron_trm, share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-5.2, 29.3, -5.85], [10.4, 2.3, 2.3], iron_p, rot=[12, 0, 0], share_sides=True)
+        # Yelmo horno de Golem de Hierro con blindaje grueso lateral y bloque de escape trasero
+        m.add_cube("armorHead", [-4.85, 23.6, -4.85], [9.7, 9.0, 9.7], golem_face, ppu=PPU_HERO)
+        m.add_cube("armorHead", [-5.35, 31.6, -5.3], [10.7, 2.2, 11.2], iron_p, rot=[4, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-2.6, 33.4, -4.8], [5.2, 1.8, 10.6], iron_trm, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-5.65, 29.4, -6.15], [11.3, 2.5, 2.6], iron_p, rot=[12, 0, 0], share_sides=True)
         # Filo de bronce industrial sobre la mandibula del horno
-        m.add_cube("armorHead", [-3.4, 26.0, -5.55], [6.8, 0.55, 0.85], brass_p, rot=[6, 0, 0], share_sides=True, ppu=PPU_DET)
-        m.add_sym_cube("armorHead", "armorHead", [-5.1, 23.6, -5.1], [2.6, 5.4, 6.4], iron_p,
-                       rot=[0, 10, -5], pivot=[-4.0, 26.2, -2.0], share_sides=True)
-        m.add_cube("armorHead", [-3.2, 23.4, -5.45], [6.4, 2.7, 1.8], iron_trm, rot=[8, 0, 0], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-6.0, 26.4, -1.6], [1.4, 3.2, 3.2], iron_trm, share_sides=True, ppu=PPU_DET)
-        m.add_sym_cube("armorHead", "armorHead", [-6.4, 27.1, -0.9], [0.7, 1.8, 1.8], rivet_p, share_sides=True, ppu=PPU_DET)
-        for rx in (-3.6, 0.0, 3.6):
-            m.add_cube("armorHead", [rx - 0.35, 30.1, -6.1], [0.7, 0.7, 0.5], rivet_p, share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-3.8, 26.0, -5.90], [7.6, 0.65, 1.0], brass_p, rot=[6, 0, 0], share_sides=True, ppu=PPU_DET)
+        # Placas laterales pesadas de acero cubriendo toda la sien y oreja hasta atras
+        m.add_sym_cube("armorHead", "armorHead", [-6.05, 23.6, -5.3], [2.9, 6.4, 9.8], iron_p,
+                       rot=[0, 6, -5], pivot=[-4.4, 26.6, -0.4], share_sides=True)
+        m.add_cube("armorHead", [-3.5, 23.4, -5.80], [7.0, 2.8, 2.0], iron_trm, rot=[8, 0, 0], share_sides=True)
+        # Pernos / pistones laterales prominentes en 2 niveles
+        m.add_sym_cube("armorHead", "armorHead", [-6.85, 26.0, -1.8], [1.75, 3.8, 4.0], iron_trm, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-7.35, 26.8, -1.0], [0.95, 2.2, 2.2], rivet_p, share_sides=True, ppu=PPU_DET)
+        # Bloque trasero blindado del horno + cubrenuca de hierro + salidas de calor con bronce
+        m.add_cube("armorHead", [-5.2, 25.0, 4.3], [10.4, 7.2, 2.4], iron_in, rot=[-8, 0, 0], pivot=[0, 31.8, 4.8], share_sides=True)
+        m.add_cube("armorHead", [-4.6, 22.8, 5.2], [9.2, 3.2, 2.3], iron_trm, rot=[-18, 0, 0], pivot=[0, 26.0, 5.6], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-2.9, 27.0, 6.2], [5.8, 4.2, 1.4], brass_p, rot=[-10, 0, 0], share_sides=True, ppu=PPU_DET)
+        for rx in (-3.8, 0.0, 3.8):
+            m.add_cube("armorHead", [rx - 0.40, 30.2, -6.4], [0.8, 0.8, 0.6], rivet_p, share_sides=True, ppu=PPU_DET)
 
         def golem_core(f, w, h):
             ba, gl = paint_brushed_iron(w, h, trm)
@@ -2141,20 +2205,23 @@ def build_armor_3d(s):
         shroud_p = lambda f, w, h: paint_cloth(w, h, pri, folds=4, tattered=False, wisp_glow=glw)
         strip_p = lambda f, w, h: paint_cloth(w, h, pri, folds=2, tattered=True, wisp_glow=glw)
 
-        # Interior oscuro de capucha
-        m.add_cube("armorHead", [-4.3, 23.6, -4.3], [8.6, 8.6, 8.6], void_p, ppu=PPU_DET)
-        # CAPUCHA CURVA PICUDA SIN HUECOS (conservada y pulida; enmarca el craneo 3D sin tapar pomulos!)
-        m.add_sym_cube("armorHead", "armorHead", [-5.6, 23.5, -5.75], [2.05, 9.1, 10.8], shroud_p,
-                       rot=[0, 9, -7], pivot=[-4.5, 28.0, -0.5], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-5.0, 31.4, -6.5], [5.2, 2.2, 2.5], shroud_p,
-                       rot=[18, 8, -16], pivot=[0.0, 33.1, -5.8], share_sides=True)
-        m.add_cube("armorHead", [-4.6, 32.3, -4.8], [9.2, 2.1, 9.6], shroud_p, rot=[-6, 0, 0], share_sides=True)
-        m.add_cube("armorHead", [-4.3, 26.6, 3.0], [8.6, 6.8, 3.2], shroud_p,
-                   rot=[-16, 0, 0], pivot=[0, 32.8, 3.8], share_sides=True)
-        m.add_cube("armorHead", [-3.0, 25.0, 5.0], [6.0, 5.2, 3.0], shroud_p,
-                   rot=[-28, 0, 0], pivot=[0, 29.8, 5.4], share_sides=True)
-        m.add_cube("armorHead", [-1.6, 23.8, 6.8], [3.2, 3.2, 2.8], shroud_p,
-                   rot=[-42, 0, 0], pivot=[0, 26.8, 7.2], share_sides=True)
+        # Interior oscuro de capucha (amplio para rodear el craneo 3D sin pegarse a la cabeza)
+        m.add_cube("armorHead", [-4.75, 23.6, -4.75], [9.5, 9.0, 9.5], void_p, ppu=PPU_DET)
+        # CAPUCHA ESPECTRAL CURVA CON VOLUMEN GENEROSO LATERAL Y TRASERO
+        m.add_sym_cube("armorHead", "armorHead", [-6.55, 23.4, -6.15], [2.75, 9.6, 12.0], shroud_p,
+                       rot=[0, 9, -9], pivot=[-4.8, 28.2, -0.2], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-6.95, 24.4, -2.4], [1.45, 7.8, 8.2], strip_p,
+                       rot=[0, -6, -12], pivot=[-5.8, 28.0, 1.6], share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.6, 31.8, -6.8], [5.8, 2.5, 2.9], shroud_p,
+                       rot=[18, 8, -16], pivot=[0.0, 33.5, -5.9], share_sides=True)
+        m.add_cube("armorHead", [-5.4, 32.7, -5.2], [10.8, 2.5, 11.2], shroud_p, rot=[-6, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-4.0, 34.1, -2.2], [8.0, 1.9, 8.6], shroud_p, rot=[-14, 0, 0], share_sides=True)
+        m.add_cube("armorHead", [-5.1, 26.4, 3.8], [10.2, 7.4, 3.6], shroud_p,
+                   rot=[-16, 0, 0], pivot=[0, 33.2, 4.4], share_sides=True)
+        m.add_cube("armorHead", [-3.7, 24.6, 6.0], [7.4, 5.8, 3.4], shroud_p,
+                   rot=[-28, 0, 0], pivot=[0, 30.0, 6.4], share_sides=True)
+        m.add_cube("armorHead", [-2.1, 23.4, 8.0], [4.2, 3.8, 3.2], strip_p,
+                   rot=[-42, 0, 0], pivot=[0, 27.0, 8.2], share_sides=True)
 
         # CRANEO 3D REAL ESCULPIDO (frente redondeada multicubo, cuencas hundidas con brillo tenue,
         # nariz triangular, pomulos, mandibula separada y 7 dientes individuales 3D!)
@@ -2201,33 +2268,40 @@ def build_armor_3d(s):
             ba, gl = paint_void_face(w, h, (7, 5, 18))
             return paint_slit_eyes(ba, gl, glw, ey_frac=0.51, sep_frac=0.21, len_frac=0.20, tilt=0.42, dark_void=False)
 
-        # YELMO ELEGANTE DE CABALLERO DRAGON (cero hocico, cero boca de bicho, cero ojos caricaturescos!)
-        m.add_cube("armorHead", [-4.3, 23.8, -4.3], [8.6, 8.6, 8.6], dragoon_face, ppu=PPU_HERO)
+        # YELMO ELEGANTE DE CABALLERO DRAGON CON VOLUMEN LATERAL Y ESCAMAS OCCIPITALES ATRAS
+        m.add_cube("armorHead", [-4.75, 23.6, -4.75], [9.5, 9.0, 9.5], dragoon_face, ppu=PPU_HERO)
         # Boveda craneal estilizada con placas escamadas pulidas
-        m.add_cube("armorHead", [-4.55, 31.4, -4.65], [9.1, 1.55, 9.3], scale_helm, rot=[5, 0, 0], share_sides=True)
-        # Cresta baja aerodinamica de 3 laminas barridas atras (deja lucir la curva de los cuernos!)
-        m.add_cube("armorHead", [-0.95, 32.1, -4.4], [1.9, 1.45, 3.8], cel_plate, rot=[10, 0, 0], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-0.85, 32.4, -1.2], [1.7, 1.85, 4.2], trm_p, rot=[-16, 0, 0], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-0.70, 31.2,  2.2], [1.4, 1.75, 3.8], horn_tip, rot=[-34, 0, 0], share_sides=True, ppu=PPU_DET)
-        # Visera frontal afilada en V + protector nasal elegante + carrilleras escamadas + mentonera afilada!
-        m.add_sym_cube("armorHead", "armorHead", [-4.95, 29.4, -5.45], [5.1, 1.95, 1.95], cel_plate,
-                       rot=[14, 14, -14], pivot=[0.0, 29.8, -4.8], share_sides=True)
-        m.add_sym_cube("armorHead", "armorHead", [-4.85, 29.2, -5.65], [4.95, 0.48, 0.75], bevel_trm,
-                       rot=[14, 14, -14], pivot=[0.0, 29.8, -4.8], share_sides=True, ppu=PPU_DET)
-        m.add_cube("armorHead", [-0.65, 25.4, -5.30], [1.3, 5.2, 1.05], bevel_trm, share_sides=True, ppu=PPU_DET)
-        # Carrilleras estilizadas que convergen hacia el menton de caballero (perfil limpio!)
-        m.add_sym_cube("armorHead", "armorHead", [-5.05, 24.0, -4.85], [2.35, 5.6, 6.6], scale_helm,
-                       rot=[0, 14, -8], pivot=[-4.0, 26.8, -2.0], share_sides=True)
-        m.add_cube("armorHead", [-2.65, 23.6, -5.20], [5.3, 2.35, 1.65], cel_plate, rot=[12, 0, 0], share_sides=True)
-        # DETALLE UNICO DE LEJOS: CUERNOS ELEGANTES EN CURVA S LARGOS HACIA ATRAS (5 segmentos suaves + aleta!)
+        m.add_cube("armorHead", [-5.25, 31.6, -5.2], [10.5, 1.95, 11.0], scale_helm, rot=[5, 0, 0], share_sides=True)
+        # Cresta aerodinamica de 4 laminas barridas hasta la nuca
+        m.add_cube("armorHead", [-1.05, 32.4, -4.7], [2.1, 1.75, 4.0], cel_plate, rot=[10, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.95, 32.8, -1.2], [1.9, 2.15, 4.5], trm_p, rot=[-16, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.85, 31.4,  2.5], [1.7, 2.10, 4.2], horn_tip, rot=[-34, 0, 0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.75, 28.6,  5.2], [1.5, 2.40, 3.4], cel_plate, rot=[-46, 0, 0], share_sides=True, ppu=PPU_DET)
+        # Visera frontal afilada en V + protector nasal + carrilleras escamadas envolviendo los costados
+        m.add_sym_cube("armorHead", "armorHead", [-5.45, 29.4, -5.75], [5.55, 2.15, 2.15], cel_plate,
+                       rot=[14, 14, -14], pivot=[0.0, 29.8, -5.0], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-5.35, 29.2, -5.95], [5.40, 0.55, 0.85], bevel_trm,
+                       rot=[14, 14, -14], pivot=[0.0, 29.8, -5.0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-0.75, 25.2, -5.65], [1.5, 5.4, 1.25], bevel_trm, share_sides=True, ppu=PPU_DET)
+        m.add_sym_cube("armorHead", "armorHead", [-5.95, 23.8, -5.2], [2.75, 6.2, 9.6], scale_helm,
+                       rot=[0, 10, -8], pivot=[-4.4, 26.8, -0.4], share_sides=True)
+        m.add_sym_cube("armorHead", "armorHead", [-6.55, 26.0, -1.6], [1.35, 3.6, 5.2], cel_plate,
+                       rot=[-8, -10, -14], pivot=[-5.6, 27.8, 1.0], share_sides=True, ppu=PPU_DET)
+        m.add_cube("armorHead", [-2.95, 23.5, -5.55], [5.9, 2.55, 1.85], cel_plate, rot=[12, 0, 0], share_sides=True)
+        # Escamas occipitales / cubrenuca de dragon sobresaliendo atras
+        m.add_cube("armorHead", [-5.1, 25.2, 4.2], [10.2, 7.0, 2.3], scale_helm,
+                   rot=[-12, 0, 0], pivot=[0, 31.8, 4.6], share_sides=True)
+        m.add_cube("armorHead", [-4.3, 22.8, 5.2], [8.6, 3.4, 2.4], cel_plate,
+                   rot=[-24, 0, 0], pivot=[0, 26.0, 5.6], share_sides=True, ppu=PPU_DET)
+        # CUERNOS ELEGANTES EN CURVA S LARGOS HACIA ATRAS + ALETAS LATERALES
         m.add_curved_horn("armorHead", "armorHead",
-                          [[-3.6, 30.8, -1.8], [-5.4, 33.4, 0.4], [-6.5, 35.8, 3.2],
-                           [-6.6, 37.4, 6.4], [-5.9, 39.6, 9.2], [-4.8, 41.0, 10.6]],
-                          [2.05, 1.72, 1.40, 1.12, 0.82],
+                          [[-4.0, 31.0, -1.6], [-5.8, 33.6, 0.6], [-6.9, 36.0, 3.4],
+                           [-7.0, 37.6, 6.6], [-6.2, 39.8, 9.4], [-5.0, 41.2, 10.8]],
+                          [2.15, 1.80, 1.48, 1.18, 0.88],
                           [cel_dark, cel_plate, cel_plate, trm_p, horn_tip])
         m.add_curved_horn("armorHead", "armorHead",
-                          [[-4.7, 27.6, -0.8], [-6.5, 28.6, 1.8], [-7.4, 29.8, 4.4]],
-                          [1.20, 0.78], [cel_plate, horn_tip])
+                          [[-5.3, 27.6, -0.6], [-7.1, 28.8, 2.2], [-8.0, 30.0, 5.0]],
+                          [1.35, 0.88], [cel_plate, horn_tip])
 
         def star_core(f, w, h):
             ba, gl = paint_celestial_plate(w, h, pri, trm, glw, constellations=False)

@@ -6,7 +6,7 @@ open_commands:
 - '[console] execute as %player_name% at @s run function astral:quest/sync'
 - '[refresh]<delay=2>'
 items:
-  'tab_0':
+  tab_0:
     material: BOOK
     slot: 0
     amount: 1
@@ -16,11 +16,11 @@ items:
     - '&7Cambiar de pestana no acepta nada.'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/history'
+    item_model: astral:cronista/history
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/page/0'
     - '[console] dm open misiones %player_name%<delay=2>'
-  'tab_1':
+  tab_1:
     material: CLOCK
     slot: 1
     amount: 1
@@ -30,11 +30,11 @@ items:
     - '&7Cambiar de pestana no acepta nada.'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/easy'
+    item_model: astral:cronista/easy
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/page/1'
     - '[console] dm open misiones_1 %player_name%<delay=2>'
-  'tab_2':
+  tab_2:
     material: CLOCK
     slot: 2
     amount: 1
@@ -44,11 +44,11 @@ items:
     - '&7Cambiar de pestana no acepta nada.'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/medium'
+    item_model: astral:cronista/medium
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/page/2'
     - '[console] dm open misiones_2 %player_name%<delay=2>'
-  'tab_3':
+  tab_3:
     material: CLOCK
     slot: 3
     amount: 1
@@ -58,11 +58,11 @@ items:
     - '&7Cambiar de pestana no acepta nada.'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/hard'
+    item_model: astral:cronista/hard
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/page/3'
     - '[console] dm open misiones_3 %player_name%<delay=2>'
-  'ayuda':
+  ayuda:
     material: CLOCK
     slot: 8
     amount: 1
@@ -75,8 +75,8 @@ items:
     - '&7Las diarias cambian a las 00:00 (Argentina).'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/active'
-  'premio_1':
+    item_model: astral:cronista/active
+  premio_1:
     material: IRON_HELMET
     slot: 10
     amount: 1
@@ -91,8 +91,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/1'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_2':
+    item_model: astral:boton_premio
+  premio_2:
     material: IRON_CHESTPLATE
     slot: 11
     amount: 1
@@ -107,8 +107,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/2'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_3':
+    item_model: astral:boton_premio
+  premio_3:
     material: IRON_LEGGINGS
     slot: 12
     amount: 1
@@ -123,8 +123,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/3'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_4':
+    item_model: astral:boton_premio
+  premio_4:
     material: IRON_BOOTS
     slot: 13
     amount: 1
@@ -139,8 +139,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/4'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_5':
+    item_model: astral:boton_premio
+  premio_5:
     material: IRON_HELMET
     slot: 19
     amount: 1
@@ -155,8 +155,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/5'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_6':
+    item_model: astral:boton_premio
+  premio_6:
     material: IRON_CHESTPLATE
     slot: 20
     amount: 1
@@ -171,8 +171,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/6'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_7':
+    item_model: astral:boton_premio
+  premio_7:
     material: IRON_LEGGINGS
     slot: 21
     amount: 1
@@ -187,8 +187,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/7'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_8':
+    item_model: astral:boton_premio
+  premio_8:
     material: IRON_BOOTS
     slot: 22
     amount: 1
@@ -203,8 +203,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/8'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_9':
+    item_model: astral:boton_premio
+  premio_9:
     material: IRON_HELMET
     slot: 28
     amount: 1
@@ -219,8 +219,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/9'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_10':
+    item_model: astral:boton_premio
+  premio_10:
     material: IRON_CHESTPLATE
     slot: 29
     amount: 1
@@ -235,8 +235,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/10'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_11':
+    item_model: astral:boton_premio
+  premio_11:
     material: IRON_LEGGINGS
     slot: 30
     amount: 1
@@ -251,8 +251,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/11'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'premio_12':
+    item_model: astral:boton_premio
+  premio_12:
     material: IRON_BOOTS
     slot: 31
     amount: 1
@@ -267,8 +267,8 @@ items:
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/choice/12'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-    item_model: 'astral:boton_premio'
-  'actualizar':
+    item_model: astral:boton_premio
+  actualizar:
     material: CLOCK
     slot: 52
     amount: 1
@@ -277,17 +277,42 @@ items:
     - '&7Vuelve a leer tus objetivos y estado.'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/refresh'
+    item_model: astral:cronista/refresh
     click_commands:
     - '[console] execute as %player_name% at @s run function astral:quest/gui/page/4'
     - '[console] dm open misiones_4 %player_name%<delay=2>'
-  'volver':
+  volver:
     material: ARROW
     slot: 53
     amount: 1
     display_name: '&fVolver al menu'
     item_flags:
     - HIDE_ATTRIBUTES
-    item_model: 'astral:cronista/back'
+    item_model: astral:cronista/back
     click_commands:
     - '[openguimenu] principal'
+  e10_lore:
+    material: PAPER
+    slot: 51
+    item_model: astral:items_expansion/libro_cronista
+    display_name: '&d&lMisiones Nuevas · El Cronista'
+    lore:
+    - '&7Cadena de 5 misiones nuevas con premios útiles'
+    - '&7(plata hasta 5M$, materiales, fragmentos y cajas).'
+    - '&7Tus misiones de Historia y Diarias siguen arriba.'
+    - ''
+    - '&e» Clic izq.: &fMisiones nuevas del Cronista'
+    - '&e» Clic der.: &fLibro (40 páginas) y Atlas (6 ruinas)'
+    view_requirement:
+      requirements:
+        e10:
+          type: has permission
+          permission: astral.lore.ver
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] lore mision<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] lore<delay=3>'

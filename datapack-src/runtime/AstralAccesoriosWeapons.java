@@ -30,7 +30,7 @@ final class AstralAccesoriosWeapons implements Listener {
         String old=switch(id){case "aguijon_colmena"->"Aguijón de la Colmena";case "colmillo_eclipse"->"Colmillo Eclipse";case "martillo_brasas"->"Martillo de las Brasas";case "daga_vacio"->"Daga del Vacío";case "arpon_abisal"->"Arpón Abisal";default->"";};
         boolean changed=false;
         if(!old.isEmpty()&&plugin.text("§d"+old).equals(m.displayName())){m.displayName(plugin.text("§d"+name(id)));changed=true;}
-        if(id.equals("brujula_astral")&&m.lore()!=null&&m.lore().stream().anyMatch(c->net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c).contains("Derecho: estrella"))){m.lore(plugin.compassLore());changed=true;}
+        if(id.equals("brujula_astral")&&m.lore()!=null&&m.lore().stream().anyMatch(c->{String s=net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c);return s.contains("Derecho: estrella")||s.contains("rayo estelar");})){m.lore(plugin.compassLore());changed=true;}
         if(changed)item.setItemMeta(m);
     }
     void renameInventory(Player p){if(plugin.allowed(p))for(ItemStack i:p.getInventory().getContents())rename(i);}
@@ -59,7 +59,11 @@ final class AstralAccesoriosWeapons implements Listener {
         e.setDamage(damage(p,id)*(.2+.8*Math.pow(p.getAttackCooldown(),2)));
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
-        if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick()||e.useItemInHand()==Event.Result.DENY)return;Player p=e.getPlayer();String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;e.setCancelled(true);
+        if(!e.getAction().isRightClick())return;
+        Player p=e.getPlayer();String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;
+        if(e.getHand()!=EquipmentSlot.HAND){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);return;}
+        if(e.useItemInHand()==Event.Result.DENY)return;
+        e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);p.clearActiveItem();p.updateInventory();
         if(!plugin.enabled(p)||!fishingAllowed(p,id))return;
         long cdLeft=cooldown.getOrDefault(p.getUniqueId(),0L)-System.currentTimeMillis();
         if(cdLeft>0){p.sendActionBar(plugin.text("§eHabilidad en recarga: "+((cdLeft+999)/1000)+" s"));return;}

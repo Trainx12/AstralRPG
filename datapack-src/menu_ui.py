@@ -59,12 +59,20 @@ def _menu_hd_tiles(im):
     return out
 
 
-def title():
+def title_clasico():
+    return '&f' + START + ''.join(GLYPHS) + END
+
+
+def title_hd():
     hd = _menu_hd_panel()
     if hd is not None:
         s = ''.join((ADV112 if x0 else '') + g + v for g, v, _, _, _, x0, _ in _menu_hd_tiles(hd))
         return '&f' + START + s + END
-    return '&f' + START + ''.join(GLYPHS) + END
+    return title_clasico()
+
+
+def title():
+    return title_clasico()
 
 
 # Iconos pintados por Gemini (hojas 12 y 28): ganan sobre el pixel art de reserva.

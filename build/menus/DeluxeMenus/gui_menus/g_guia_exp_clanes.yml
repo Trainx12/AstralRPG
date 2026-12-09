@@ -106,12 +106,11 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
-    - '&7Todo en ventanas interactivas: Mi'
-    - '&7Clan, Banco del Clan'
-    - '&7(10k/100k/1M/Mitad/Todo/Otra),'
-    - '&7Cofre, Miembros, Crear Clan / Invitar'
-    - '&7con cabezas conectadas y Lista de'
-    - '&7Clanes.'
+    - '&7Usa los botones de abajo sin comandos:'
+    - '&7Crear clan, Mi clan (banco, cofre,'
+    - '&7miembros,'
+    - '&7invitar jugadores conectados) o Ver'
+    - '&7clanes del servidor.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -123,12 +122,11 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Todo en ventanas interactivas: Mi'
-    - '&7Clan, Banco del Clan'
-    - '&7(10k/100k/1M/Mitad/Todo/Otra),'
-    - '&7Cofre, Miembros, Crear Clan / Invitar'
-    - '&7con cabezas conectadas y Lista de'
-    - '&7Clanes.'
+    - '&7Usa los botones de abajo sin comandos:'
+    - '&7Crear clan, Mi clan (banco, cofre,'
+    - '&7miembros,'
+    - '&7invitar jugadores conectados) o Ver'
+    - '&7clanes del servidor.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -140,24 +138,43 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Todo en ventanas interactivas: Mi'
-    - '&7Clan, Banco del Clan'
-    - '&7(10k/100k/1M/Mitad/Todo/Otra),'
-    - '&7Cofre, Miembros, Crear Clan / Invitar'
-    - '&7con cabezas conectadas y Lista de'
-    - '&7Clanes.'
+    - '&7Usa los botones de abajo sin comandos:'
+    - '&7Crear clan, Mi clan (banco, cofre,'
+    - '&7miembros,'
+    - '&7invitar jugadores conectados) o Ver'
+    - '&7clanes del servidor.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'crear_clan':
+    material: PAPER
+    slot: 38
+    amount: 1
+    display_name: '&a&lCrear Clan'
+    item_model: 'astral:ui_r/crear_clan'
+    lore:
+    - '&7Funda tu clan (25.000$) o acepta invitaciones'
+    - '&7sin escribir comandos.'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] clan crear<delay=3>'
   'abrir_sistema':
     material: PAPER
     slot: 40
     amount: 1
-    display_name: '&a&lAbrir Clanes'
-    item_model: 'astral:ui_r/abrir_sistema'
+    display_name: '&6&lMi Clan'
+    item_model: 'astral:items_expansion/menu/clan_estandarte'
     lore:
-    - '&7Abre la ventana de este sistema ahora.'
+    - '&7Abre tu panel de clan (banco, cofre,'
+    - '&7misiones, miembros e invitaciones).'
     - ''
     - '&e» Clic para abrir'
     enchantments:
@@ -170,6 +187,25 @@ items:
     - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] clan menu<delay=3>'
+  'ver_clanes':
+    material: PAPER
+    slot: 42
+    amount: 1
+    display_name: '&b&lVer Clanes'
+    item_model: 'astral:ui_r/ranking'
+    lore:
+    - '&7Lista y ranking semanal de todos'
+    - '&7los clanes del servidor.'
+    - ''
+    - '&e» Clic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] clan lista<delay=3>'
   'volver':
     material: PAPER
     slot: 45
@@ -192,7 +228,7 @@ items:
     display_name: '&b&lAnterior'
     item_model: 'astral:ui_r/anterior'
     lore:
-    - '&7Ver: &fMazmorras Semanales'
+    - '&7Ver: &fMazmorras de la Semana'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -219,7 +255,7 @@ items:
     display_name: '&b&lSiguiente'
     item_model: 'astral:ui_r/siguiente'
     lore:
-    - '&7Ver: &fLibro del Cronista'
+    - '&7Ver: &fCronista y Ruinas'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

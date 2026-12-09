@@ -496,7 +496,7 @@ items:
     material: PAPER
     slot: 36
     amount: 1
-    display_name: '&bMazmorras Semanales'
+    display_name: '&bMazmorras de la Semana'
     item_model: 'astral:items_expansion/menu/nota_s_plus'
     lore:
     - '&7Clic para abrir'
@@ -511,7 +511,7 @@ items:
     material: PAPER
     slot: 37
     amount: 1
-    display_name: '&bMazmorras Semanales'
+    display_name: '&bMazmorras de la Semana'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -526,7 +526,7 @@ items:
     material: PAPER
     slot: 38
     amount: 1
-    display_name: '&bMazmorras Semanales'
+    display_name: '&bMazmorras de la Semana'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -541,7 +541,7 @@ items:
     material: PAPER
     slot: 39
     amount: 1
-    display_name: '&bMazmorras Semanales'
+    display_name: '&bMazmorras de la Semana'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'

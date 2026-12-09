@@ -1,0 +1,120 @@
+menu_title: '&f&#ffe9a8Elixir de Poder (+12% Dano)'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'ing_0':
+    material: BLAZE_POWDER
+    slot: 14
+    amount: 2
+    display_name: '&fPolvo de Blaze'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_1':
+    material: NETHER_WART
+    slot: 15
+    amount: 2
+    display_name: '&fVerruga del Nether'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_2':
+    material: GLASS_BOTTLE
+    slot: 16
+    amount: 1
+    display_name: '&fFrasco de cristal'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'resultado':
+    material: PAPER
+    slot: 20
+    amount: 1
+    display_name: '&d&lElixir de Poder'
+    item_model: 'astral:e6/elixir_poder'
+    lore:
+    - '&c+12% Dano (15 min)'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_0':
+    material: BOOK
+    slot: 39
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    lore:
+    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
+    - '&74'
+    - '&7Bonus de combate (15 min).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_1':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
+    - '&74'
+    - '&7Bonus de combate (15 min).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Mesa de Alquimia · Coleccion Blaze Nv.'
+    - '&74'
+    - '&7Bonus de combate (15 min).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Recetas de Cocina y Alquimia'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

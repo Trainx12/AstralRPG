@@ -4,10 +4,10 @@ Preparado local; no instalado ni anunciado. Paper 26.1.2 / Java 25.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `e3d60cb7afbb5f587dd438fbe8fa4e45e2443844ba36b3be1a0b0a6530752818` |
-| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
-| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `b71a16645d2732b21812978e41642b6882a8f6ebcc07911f2d138a24d4fdd9ed` |
-| `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `adf6dd88827ca0b4325c34b48cb49053f7913c460ec206684098035094a58f08` |
+| `build/pesca/AstralAccesorios.jar` | `plugins/AstralAccesorios.jar` | `59e81c2eccd560a580a1ab679a5d428df5559c7a9d3415b8521647481545ed7a` |
+| `build/pesca/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `3740794acf30bfe188ac80cd0f30b0d60c4958fa3ad95a593e496e628a1562fb` |
+| `build/pesca/AstralPesca.jar` | `plugins/AstralPesca.jar` | `0223a323af9f5006a39f26dd270854a0ad5292000efb4e86e0e02e28ce21cadf` |
+| `build/pesca/config.yml` | `plugins/AstralPesca/config.yml (sólo primera instalación)` | `acfccffb2d027527a4fdbdf85da2f325c6f1c217358624b586627d053a8ccfd5` |
 | `build/pesca/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `35ec7eba06df689dced0c05c4df12f8102e4e84bacac5174eaefc2cd89a525ef` |
 | `build/pesca/model-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `c1bc5cc71c899dfca4bfa5c59bac65c69c545059032fe224b9a0a525b1dbe2b8` |
 | `build/pesca/pack-delta.zip` | `DELTA: combinar con FINAL verificado; no subir solo al servidor` | `9291f14aedb9fbcfa9b66de8575cd6726ea32aa1042e91dd43f0a7b615a2f56a` |

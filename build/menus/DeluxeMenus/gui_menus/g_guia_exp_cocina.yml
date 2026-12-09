@@ -112,8 +112,9 @@ items:
     - '&7Clic derecho en la Olla o Mesa de'
     - '&7Alquimia para cocinar/preparar con un'
     - '&7clic.'
-    - '&7Abre recetas o Efectos Activos directo'
-    - '&7desde el Menu Astral sin comandos.'
+    - '&7Revisa los crafteos con items reales'
+    - '&7en el boton Recetas o abre Cocina'
+    - '&7directo.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -128,8 +129,9 @@ items:
     - '&7Clic derecho en la Olla o Mesa de'
     - '&7Alquimia para cocinar/preparar con un'
     - '&7clic.'
-    - '&7Abre recetas o Efectos Activos directo'
-    - '&7desde el Menu Astral sin comandos.'
+    - '&7Revisa los crafteos con items reales'
+    - '&7en el boton Recetas o abre Cocina'
+    - '&7directo.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -144,12 +146,55 @@ items:
     - '&7Clic derecho en la Olla o Mesa de'
     - '&7Alquimia para cocinar/preparar con un'
     - '&7clic.'
-    - '&7Abre recetas o Efectos Activos directo'
-    - '&7desde el Menu Astral sin comandos.'
+    - '&7Revisa los crafteos con items reales'
+    - '&7en el boton Recetas o abre Cocina'
+    - '&7directo.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'muestra_izq':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&6&lOlla de Cocina'
+    item_model: 'astral:e6/olla'
+    lore:
+    - '&7Comidas con bonus de 30 min.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: PAPER
+    slot: 43
+    amount: 1
+    display_name: '&d&lMesa de Alquimia'
+    item_model: 'astral:e6/mesa_alquimia'
+    lore:
+    - '&7Elixires y pociones de combate.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'recetas':
+    material: CRAFTING_TABLE
+    slot: 38
+    amount: 1
+    display_name: '&e&lCrafteos y Recetas'
+    item_model: 'astral:ui_r/recetas'
+    lore:
+    - '&7Mira los ingredientes reales y como se'
+    - '&7fabrica el equipo de este sistema.'
+    - ''
+    - '&e» Clic para ver recetas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina'
   'abrir_sistema':
     material: PAPER
     slot: 40

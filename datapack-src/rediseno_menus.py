@@ -63,7 +63,7 @@ GUIA_END = '\uf5f1'
 GUIA_ADV112 = '\uf5f2'
 
 GUIA_SYSTEMS = (
-    ('sets', 'Sets y Ascender', '21-guia-sets-ascender.webp'),
+    ('sets', 'Sets de Armadura', '20-sets-ascender.webp'),
     ('colecciones', 'Colecciones', '12-colecciones.webp'),
     ('arbol', 'Árbol Minero', '11-arbol-minero.webp'),
     ('cocina', 'Cocina y Alquimia', '14-cocina.webp'),
@@ -72,7 +72,7 @@ GUIA_SYSTEMS = (
     ('pesca', 'Pesca Astral', '05-pesca.webp'),
     ('mazmods', 'Mazmorras Semanales', '07-mazmorras-semana.webp'),
     ('clanes', 'Clanes', '06-mi-clan.webp'),
-    ('lore', 'Libro del Cronista', '02-libro-cronista.webp'),
+    ('lore', 'Cronista y Ruinas', '02-libro-cronista.webp'),
     ('armaduras', 'Armaduras Especiales', '27-armaduras-especiales-v2.webp'),
 )
 
@@ -199,12 +199,9 @@ WINDOW_SPECS = {
         grid=(186.0, 1350.0, 146.0, 920.0),
         inv_bar=(222, 206, 234), inv_edge=(114, 80, 134),
         slot_fill=(28, 23, 36), slot_edge=(100, 86, 118),
-    ),
-    'ascender': dict(
-        ref='22-ascender.webp',
-        mode='arrow_slot13',
-        inv_bar=(224, 208, 234), inv_edge=(122, 82, 132),
-        slot_fill=(28, 23, 36), slot_edge=(100, 86, 116),
+        src_patches=[
+            ((430, 56, 1106, 134), 'Sets de Armadura', (252, 232, 176)),
+        ],
     ),
     'mision_cronista': dict(
         ref='23-mision-cronista.webp',

@@ -68,10 +68,101 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
     private static final Set<String> EXCLUDED_MYTHIC=Set.of(
         "mythic_astral_grillo","mythic_astral_chocobo","mythic_astral_escarabajo",
         "mythic_astral_lagarto","mythic_astral_ave","mythic_astral_pterodactilo");
+    private static final Map<String,String> BUILTIN_ALIASES=Map.ofEntries(
+        Map.entry("mythic_astral_santuario_add_arquero","vanilla_skeleton"),
+        Map.entry("mythic_astral_santuario_add_guardian","vanilla_skeleton"),
+        Map.entry("mythic_astral_santuario_add_nigromante","vanilla_skeleton"),
+        Map.entry("mythic_astral_santuario_add_momia","vanilla_husk"),
+        Map.entry("mythic_astral_santuario_add_rescoldo","vanilla_wither_skeleton"),
+        Map.entry("mythic_astral_santuario_chaman_eco","mythic_astral_chaman_ancestral"),
+        Map.entry("mythic_astral_santuario_coloso_musgoso_eco","mythic_astral_mina_guardian"),
+        Map.entry("mythic_astral_santuario_golem_forja_eco","mythic_astral_golem_forja_ancestral"),
+        Map.entry("mythic_astral_santuario_momia_eco","mythic_astral_momia_ancestral"),
+        Map.entry("mythic_astral_santuario_yeti_eco","mythic_astral_yeti_ancestral"),
+        Map.entry("mythic_astral_bosque_chaman","mythic_astral_chaman"),
+        Map.entry("mythic_astral_bosque_planta","mythic_astral_planta_salvaje"),
+        Map.entry("mythic_astral_forja_golem_forja","mythic_astral_golem_forja"),
+        Map.entry("mythic_astral_nave_cria","vanilla_endermite"),
+        Map.entry("mythic_astral_nave_ojo","vanilla_vex"),
+        Map.entry("mythic_astral_cav_arana","mythic_astral_arana"),
+        Map.entry("mythic_astral_cangrejo_mini","mythic_astral_cangrejo"),
+        Map.entry("mythic_astral_chaman_mini","mythic_astral_chaman"),
+        Map.entry("mythic_astral_golem_forja_mini","mythic_astral_golem_forja"),
+        Map.entry("mythic_astral_momia_mini","mythic_astral_momia"),
+        Map.entry("mythic_astral_yeti_mini","mythic_astral_yeti"),
+        Map.entry("mythic_astral_abejorro_elite","mythic_astral_abejorro"),
+        Map.entry("mythic_astral_arana_elite","mythic_astral_arana"),
+        Map.entry("mythic_astral_cangrejo_elite","mythic_astral_cangrejo"),
+        Map.entry("mythic_astral_cara_elite","mythic_astral_cara"),
+        Map.entry("mythic_astral_espantapajaros_elite","mythic_astral_espantapajaros"));
+    private static final Map<String,String> CLEAN_MYTHIC_NAMES=Map.ofEntries(
+        Map.entry("mythic_astral_abejorro","Escarabajo Acorazado"),
+        Map.entry("mythic_astral_arana","Araña Amatista"),
+        Map.entry("mythic_astral_cangrejo","Cangrejo Ermitaño Gigante"),
+        Map.entry("mythic_astral_cangrejo_ancestral","Cangrejo Ancestral"),
+        Map.entry("mythic_astral_cara","Cara Voladora"),
+        Map.entry("mythic_astral_cav_golem_amatista","Gólem de Amatista"),
+        Map.entry("mythic_astral_cav_golem_jade","Gólem de Jade"),
+        Map.entry("mythic_astral_cav_golem_onix","Gólem de Ónix"),
+        Map.entry("mythic_astral_cav_golem_rubi","Gólem de Rubí"),
+        Map.entry("mythic_astral_cav_golem_zafiro","Gólem de Zafiro"),
+        Map.entry("mythic_astral_cav_jefe_amatista","Guardián de Amatista"),
+        Map.entry("mythic_astral_cav_jefe_corazon","Corazón de Ónix"),
+        Map.entry("mythic_astral_cav_jefe_jade","Guardián de Jade"),
+        Map.entry("mythic_astral_cav_jefe_rubi","Guardián de la Forja"),
+        Map.entry("mythic_astral_cav_jefe_zafiro","Guardián del Lago"),
+        Map.entry("mythic_astral_chaman","Chamán del Pantano"),
+        Map.entry("mythic_astral_chaman_ancestral","Gran Chamán Ancestral"),
+        Map.entry("mythic_astral_creeper_nuclear","Creeper Nuclear"),
+        Map.entry("mythic_astral_cumbre_yeti","Yeti de las Cumbres"),
+        Map.entry("mythic_astral_espantapajaros","Espantapájaros Maldito"),
+        Map.entry("mythic_astral_fosa_cangrejo","Cangrejo de la Fosa"),
+        Map.entry("mythic_astral_goblin","Goblin"),
+        Map.entry("mythic_astral_golem_bosque","Gólem del Bosque"),
+        Map.entry("mythic_astral_golem_cristal","Gólem de Cristal"),
+        Map.entry("mythic_astral_golem_forja","Gólem de la Forja"),
+        Map.entry("mythic_astral_golem_forja_ancestral","Coloso de la Forja Ancestral"),
+        Map.entry("mythic_astral_golem_hielo","Gólem de Hielo"),
+        Map.entry("mythic_astral_mapache","Mapache Rabioso"),
+        Map.entry("mythic_astral_mina_guardian","Coloso Musgoso"),
+        Map.entry("mythic_astral_momia","Momia Ancestral"),
+        Map.entry("mythic_astral_momia_ancestral","Faraón Ancestral"),
+        Map.entry("mythic_astral_nave_capitan","Capitán del Vacío"),
+        Map.entry("mythic_astral_nave_timonel","Timonel del Vacío"),
+        Map.entry("mythic_astral_pinguino","Pingüino de Hielo"),
+        Map.entry("mythic_astral_planta_salvaje","Planta Carnívora"),
+        Map.entry("mythic_astral_santuario_trainx","Trainx"),
+        Map.entry("mythic_astral_tumba_momia","Momia de la Tumba"),
+        Map.entry("mythic_astral_vac_acechador","Acechador Estelar"),
+        Map.entry("mythic_astral_vac_coloso","Coloso Estelar"),
+        Map.entry("mythic_astral_vac_golem","Gólem de Meteorito"),
+        Map.entry("mythic_astral_vac_ojo","Ojo del Vacío"),
+        Map.entry("mythic_astral_yeti","Yeti de las Cumbres"),
+        Map.entry("mythic_astral_yeti_ancestral","Yeti Ancestral"));
+    private static final Map<String,String> EXTERNAL_NAMES=Map.of(
+        "in.hovering_inferno","Inferno Flotante",
+        "stellarity.empress_of_light","Emperatriz de la Luz",
+        "stellarity.shulking.body","Rey Shulker");
+    private final Map<String,String> aliases=new HashMap<>();
+    public String canonicalBestiaryId(String id){
+        if(id==null||id.isEmpty())return "";
+        String mapped=aliases.get(id);
+        if(mapped!=null)return mapped;
+        mapped=BUILTIN_ALIASES.get(id);
+        if(mapped!=null)return mapped;
+        if(id.startsWith("mythic_astral_esq_"))return "vanilla_skeleton";
+        for(String base:List.of("mythic_astral_golem_bosque","mythic_astral_golem_cristal","mythic_astral_golem_hielo")){
+            if(id.startsWith(base+"_"))return base;
+        }
+        return id;
+    }
     @Override public void onEnable(){
         instance=this;saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         players=getDataFolder().toPath().resolve("players");
         try{Files.createDirectories(players);}catch(IOException ex){throw new IllegalStateException(ex);}
+        aliases.clear();aliases.putAll(BUILTIN_ALIASES);
+        var alSec=getConfig().getConfigurationSection("bestiary_aliases");
+        if(alSec!=null)for(String k:alSec.getKeys(false))aliases.put(k,alSec.getString(k,k));
         var section=getConfig().getConfigurationSection("collections");
         for(String id:section.getKeys(false)){
             var c=section.getConfigurationSection(id);List<Material> mats=new ArrayList<>();
@@ -82,9 +173,15 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
             register(new Entry("vanilla_"+type.name().toLowerCase(Locale.ROOT),getConfig().getString("vanilla_names."+type.name(),type.name().toLowerCase(Locale.ROOT).replace('_',' ')),"bestiario","KILL_ENTITY",List.of(),getConfig().getIntegerList("best_thresholds")));
         }
         section=getConfig().getConfigurationSection("bestiary");
-        if(section!=null)for(String id:section.getKeys(false))if(!EXCLUDED_MYTHIC.contains(id))register(new Entry(id,section.getString(id+".name"),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+        if(section!=null)for(String id:section.getKeys(false)){
+            if(EXCLUDED_MYTHIC.contains(id))continue;
+            String canon=canonicalBestiaryId(id);
+            if(!canon.equals(id)){aliases.put(id,canon);continue;}
+            String cleanName=CLEAN_MYTHIC_NAMES.getOrDefault(id,section.getString(id+".name",id));
+            register(new Entry(id,cleanName,"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+        }
         for(String id:List.of("in.hovering_inferno","stellarity.empress_of_light","stellarity.shulking.body"))
-            register(new Entry("external_"+id.replace('.','_'),id.replace('.',' '),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
+            register(new Entry("external_"+id.replace('.','_'),EXTERNAL_NAMES.getOrDefault(id,id.replace('.',' ')),"bestiario","CUSTOM",List.of(),getConfig().getIntegerList("best_thresholds")));
         Bukkit.getPluginManager().registerEvents(this,this);
         Bukkit.getOnlinePlayers().forEach(this::load);
         // Sólo cada 60 segundos se recorren estados conectados; ningún trabajo por tick.
@@ -124,8 +221,21 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
             Bukkit.getScheduler().runTask(this,()->{
                 if(!p.isOnline()||Bukkit.getPlayer(id)!=p)return;
                 if(failure!=null){getLogger().severe("No se cargó E2 de "+id+": "+failure);return;}
+                // Migrar variantes de mazmorra/oleada/add guardadas hacia su mob base sin perder bajas.
+                boolean migrated=false;
+                for(String k:new ArrayList<>(s.counts.keySet())){
+                    String canon=canonicalBestiaryId(k);
+                    if(!canon.equals(k)&&entries.containsKey(canon)){
+                        long moved=s.counts.remove(k);
+                        if(moved>0){
+                            long prev=s.counts.getOrDefault(canon,0L);
+                            s.counts.put(canon,prev>Long.MAX_VALUE-moved?Long.MAX_VALUE:prev+moved);
+                        }
+                        migrated=true;
+                    }
+                }
                 for(Entry e:entries.values())s.levels.put(e.id,lvl(e,s.counts.getOrDefault(e.id,0L)));
-                states.put(id,s);if(allowed(p))seed(p);permission(p);
+                states.put(id,s);if(allowed(p))seed(p);if(migrated)save(id);permission(p);
             });
         });
     }
@@ -199,7 +309,10 @@ public final class AstralColecciones extends JavaPlugin implements Listener {
         return identities.computeIfAbsent(e.getUniqueId(),k->{
             if(Bukkit.getPluginManager().isPluginEnabled("MythicMobs")){
                 var mob=MythicBukkit.inst().getMobManager().getActiveMob(e.getUniqueId());
-                if(mob.isPresent())return entries.containsKey("mythic_"+mob.get().getType().getInternalName())?"mythic_"+mob.get().getType().getInternalName():"";
+                if(mob.isPresent()){
+                    String canon=canonicalBestiaryId("mythic_"+mob.get().getType().getInternalName());
+                    return entries.containsKey(canon)?canon:"";
+                }
             }
             for(String tag:e.getScoreboardTags())if(entries.containsKey("external_"+tag.replace('.','_')))return "external_"+tag.replace('.','_');
             String id="vanilla_"+e.getType().name().toLowerCase(Locale.ROOT);return entries.containsKey(id)?id:"";

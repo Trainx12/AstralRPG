@@ -1567,16 +1567,56 @@
     file: g_guia_exp_armaduras.yml
   g_guia_exp_cocina:
     file: g_guia_exp_cocina.yml
+  g_guia_exp_rec_cocina:
+    file: g_guia_exp_rec_cocina.yml
+  g_guia_exp_rec_cocina_olla:
+    file: g_guia_exp_rec_cocina_olla.yml
+  g_guia_exp_rec_cocina_alquimia:
+    file: g_guia_exp_rec_cocina_alquimia.yml
+  g_guia_exp_rec_cocina_estofado:
+    file: g_guia_exp_rec_cocina_estofado.yml
+  g_guia_exp_rec_cocina_elixir:
+    file: g_guia_exp_rec_cocina_elixir.yml
   g_guia_exp_accesorios:
     file: g_guia_exp_accesorios.yml
+  g_guia_exp_rec_accesorios:
+    file: g_guia_exp_rec_accesorios.yml
+  g_guia_exp_rec_accesorios_mejora_etapa:
+    file: g_guia_exp_rec_accesorios_mejora_etapa.yml
+  g_guia_exp_rec_accesorios_brujula:
+    file: g_guia_exp_rec_accesorios_brujula.yml
   g_guia_exp_arbol:
     file: g_guia_exp_arbol.yml
   g_guia_exp_pesca:
     file: g_guia_exp_pesca.yml
+  g_guia_exp_rec_pesca:
+    file: g_guia_exp_rec_pesca.yml
+  g_guia_exp_rec_pesca_cana_t1:
+    file: g_guia_exp_rec_pesca_cana_t1.yml
+  g_guia_exp_rec_pesca_cana_t5:
+    file: g_guia_exp_rec_pesca_cana_t5.yml
+  g_guia_exp_rec_pesca_cana_lava:
+    file: g_guia_exp_rec_pesca_cana_lava.yml
+  g_guia_exp_rec_pesca_arpon:
+    file: g_guia_exp_rec_pesca_arpon.yml
+  g_guia_exp_rec_pesca_cana_batalla:
+    file: g_guia_exp_rec_pesca_cana_batalla.yml
+  g_guia_exp_rec_pesca_carnada_trofeos:
+    file: g_guia_exp_rec_pesca_carnada_trofeos.yml
   g_guia_exp_colecciones:
     file: g_guia_exp_colecciones.yml
   g_guia_exp_cazas:
     file: g_guia_exp_cazas.yml
+  g_guia_exp_rec_cazas:
+    file: g_guia_exp_rec_cazas.yml
+  g_guia_exp_rec_cazas_armadura_colmena:
+    file: g_guia_exp_rec_cazas_armadura_colmena.yml
+  g_guia_exp_rec_cazas_armadura_eclipse:
+    file: g_guia_exp_rec_cazas_armadura_eclipse.yml
+  g_guia_exp_rec_cazas_armadura_brasas:
+    file: g_guia_exp_rec_cazas_armadura_brasas.yml
+  g_guia_exp_rec_cazas_armadura_vacio:
+    file: g_guia_exp_rec_cazas_armadura_vacio.yml
   g_guia_exp_mazmods:
     file: g_guia_exp_mazmods.yml
   g_guia_exp_clanes:

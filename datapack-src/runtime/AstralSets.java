@@ -35,13 +35,12 @@ public final class AstralSets extends JavaPlugin implements Listener {
     private final Map<String, Armor> armor = new HashMap<>();
     private final Map<String, java.util.function.Predicate<Player>> externalSets = new HashMap<>();
     private final Map<UUID, State> states = new HashMap<>();
-    private final Map<UUID, Quote> quotes = new HashMap<>();
     private final Map<UUID, BukkitTask> tierTasks = new HashMap<>();
     private final Set<UUID> queued = new HashSet<>();
     private final Set<Mob> stunned = new HashSet<>();
     private final Map<String, BukkitTask> effects = new HashMap<>();
     private Set<String> excluded;
-    private boolean publico, ascPublico, extra;
+    private boolean publico, extra;
     private double extraAmount;
     private record Armor(String id, String set, int tier, String piece, String slot, int defense, double health, boolean special) {
         String group() { return special ? set : set + ":" + tier; }
@@ -55,12 +54,10 @@ public final class AstralSets extends JavaPlugin implements Listener {
         org.bukkit.permissions.PermissionAttachment access;
         boolean has(String sid, int n) { return counts.getOrDefault(sid, 0) >= n; }
     }
-    private record Quote(byte[] item, String id, long until) {}
 
     @Override public void onEnable() {
         saveDefaultConfig();
         publico = getConfig().getBoolean("publico", false);
-        ascPublico = getConfig().getBoolean("ascender-publico", false);
         excluded = new HashSet<>(getConfig().getStringList("excluded_worlds"));
         var section = getConfig().getConfigurationSection("armor");
         if (section == null) throw new IllegalStateException("Falta registro de armaduras");
@@ -70,7 +67,6 @@ public final class AstralSets extends JavaPlugin implements Listener {
                 c.getInt("defense"), c.getDouble("health"), c.getBoolean("special")));
         }
         for (String slot : SLOTS) objective("sets." + slot);
-        objective("sets.ok");
         Bukkit.getPluginManager().registerEvents(this, this);
         Bukkit.getOnlinePlayers().forEach(this::queue);
     }
@@ -79,7 +75,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
         tierTasks.values().forEach(BukkitTask::cancel);
         effects.values().forEach(BukkitTask::cancel); effects.clear();
         stunned.forEach(m -> { if (m.isValid()) m.setAI(true); }); stunned.clear();
-        states.clear(); quotes.clear(); queued.clear(); tierTasks.clear();
+        states.clear(); queued.clear(); tierTasks.clear();
     }
     private void objective(String name) {
         var sb = Bukkit.getScoreboardManager().getMainScoreboard();
@@ -96,7 +92,6 @@ public final class AstralSets extends JavaPlugin implements Listener {
     }
     private boolean owner(Player p) { return getConfig().getStringList("probadores").contains(p.getName()); }
     private boolean enabled(Player p) { return (publico || owner(p)) && !excluded(p); }
-    private boolean canAscend(Player p) { return (ascPublico || owner(p)) && !excluded(p); }
     private boolean excluded(Player p) {
         String name = p.getWorld().getName(), key = p.getWorld().getKey().getKey();
         return excluded.contains(name) || excluded.contains(key) || excluded.stream().anyMatch(w -> name.equals("world_minecraft_" + w));
@@ -201,7 +196,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
             if (hp > 0) attr.addModifier(new AttributeModifier(healthKey, hp, AttributeModifier.Operation.ADD_NUMBER));
             if (!p.isDead() && p.getHealth() > attr.getValue()) p.setHealth(attr.getValue());
         }
-        boolean access = (publico || ascPublico || owner(p)) && !excluded(p);
+        boolean access = enabled(p);
         s.access = old == null ? null : old.access;
         if (access && s.access == null) s.access = p.addAttachment(this, "astral.sets.ver", true);
         if (!access && s.access != null) { p.removeAttachment(s.access); s.access = null; }
@@ -298,69 +293,9 @@ public final class AstralSets extends JavaPlugin implements Listener {
                 dom == null ? "§7Equipá 4 piezas del mismo set." : "§7" + getConfig().getString("sets." + dom + ".four", ""))));
         inv.setItem(38, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets", "§b§lTabla de sets",
             List.of("§7Mirá todos los bonus de 2 y 4 piezas", "§7de clases y armaduras especiales.", "", "§e» Clic para ver")));
-        inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/ascender", "§d§lAscender armadura",
-            List.of("§7Sube de tier una pieza común", "§7conservando encantamientos y desgaste.", "", "§e» Clic para abrir")));
+        inv.setItem(42, uiIcon(Material.PAPER, "astral:menu/icon_armaduras", "§d§lArmaduras Especiales",
+            List.of("§7Mirá los 8 sets especiales adaptables", "§7y dónde se consigue cada pieza.", "§8Para subir de tier usá la Forja normal.", "", "§e» Clic para abrir")));
         inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver al Menú Astral")));
-        inv.setItem(53, uiIcon(Material.PAPER, "astral:ui_r/cerrar", "§c§lCerrar", List.of()));
-        p.openInventory(inv);
-    }
-    public void openAscender(Player p) {
-        refresh(p);
-        SetsView v = new SetsView("ascender"); Inventory inv = rInv(v, "r_ascender");
-        ItemStack held = p.getInventory().getItemInMainHand();
-        String iid = id(held);
-        var recipe = getConfig().getConfigurationSection("ascensions." + iid);
-        if (recipe != null) {
-            int targetTier = recipe.getInt("tier");
-            String targetId = recipe.getString("target", "");
-            Armor cur = armor.get(iid), nxt = armor.get(targetId);
-            double price = recipe.getDouble("price");
-            quotes.put(p.getUniqueId(), new Quote(held.serializeAsBytes(), iid, System.currentTimeMillis() + 60000));
-            inv.setItem(11, held.clone());
-            Material nextMat = nxt == null ? held.getType() : Material.matchMaterial(getConfig().getString("armor." + targetId + ".base", held.getType().name()));
-            ItemStack preview = held.clone().withType(nextMat == null ? held.getType() : nextMat);
-            var pm = preview.getItemMeta();
-            pm.displayName(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§d§lTier " + targetTier + " · " + (nxt == null ? targetId : getConfig().getString("sets." + nxt.set + ".name", nxt.set))).decoration(TextDecoration.ITALIC, false));
-            preview.setItemMeta(pm);
-            inv.setItem(15, preview);
-            inv.setItem(20, uiIcon(Material.IRON_CHESTPLATE, null, "§f§lAhora · Tier " + (cur == null ? "?" : cur.tier),
-                List.of("§7Defensa base: §f" + (cur == null ? "?" : cur.defense), "§7Vida base: §f+" + (cur == null ? "?" : cur.health), "§7Mejoras y desgaste actuales.")));
-            inv.setItem(24, uiIcon(Material.DIAMOND_CHESTPLATE, null, "§a§lDespués · Tier " + targetTier,
-                List.of("§7Defensa base: §a" + (nxt == null ? "?" : nxt.defense), "§7Vida base: §a+" + (nxt == null ? "?" : nxt.health), "§aConserva tus encantamientos y mejoras.")));
-            List<String> matLore = new ArrayList<>();
-            boolean hasMats = true;
-            int handSlot = p.getInventory().getHeldItemSlot();
-            ItemStack[] storage = p.getInventory().getStorageContents();
-            for (var ing : recipe.getMapList("ingredients")) {
-                int need = ((Number)ing.get("count")).intValue();
-                String ingId = String.valueOf(ing.get("id"));
-                boolean isC = "c".equals(ing.get("kind"));
-                int have = 0;
-                for (int i = 0; i < storage.length; i++) {
-                    ItemStack it = storage[i]; if (it == null || i == handSlot) continue;
-                    boolean m = isC ? id(it).equals(ingId) : it.getType().getKey().toString().equals(ingId) && id(it).isEmpty();
-                    if (m) have += it.getAmount();
-                }
-                if (have < need) hasMats = false;
-                matLore.add((have >= need ? "§a✓ " : "§c✗ ") + ingId + " §7(" + have + "/" + need + ")");
-            }
-            inv.setItem(29, uiIcon(Material.AMETHYST_SHARD, null, "§b§lMateriales", matLore));
-            String sid = cur == null ? "" : cur.set;
-            inv.setItem(31, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets", "§6§lBonus del Set",
-                List.of("§72p: " + getConfig().getString("sets." + sid + ".two", ""), "§74p: " + getConfig().getString("sets." + sid + ".four", ""))));
-            inv.setItem(33, uiIcon(Material.GOLD_INGOT, "astral:ui_r/banco", "§6§lCosto: " + String.format(Locale.GERMAN, "%,d", (long)price) + "$",
-                List.of(targetTier >= 6 ? "§7T6+ exige Renacimiento y Santuario." : "§7Se cobra al confirmar.")));
-            inv.setItem(38, uiIcon(Material.PAPER, hasMats ? "astral:ui_r/confirmar" : "astral:ui_r/candado",
-                hasMats ? "§a§lConfirmar ascenso" : "§c§lFaltan materiales",
-                List.of(hasMats ? "§e» Clic para ascender a Tier " + targetTier : "§7Reuní los materiales requeridos.")));
-            inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/cancelar", "§c§lCancelar", List.of("§7Volver sin gastar nada.")));
-        } else {
-            inv.setItem(11, uiIcon(Material.GRAY_STAINED_GLASS_PANE, null, "§eSostené una armadura común",
-                List.of("§7Poné en tu mano principal una pieza común", "§7con tier siguiente disponible.", "§7O hacé clic en una pieza de tu inventario abajo.")));
-            inv.setItem(38, uiIcon(Material.PAPER, "astral:ui_r/candado", "§7Confirmar ascenso", List.of("§7Primero elegí una armadura válida.")));
-            inv.setItem(42, uiIcon(Material.PAPER, "astral:ui_r/cancelar", "§c§lCancelar", List.of("§7Volver a Sets y Ascender.")));
-        }
-        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver a Sets y Ascender")));
         inv.setItem(53, uiIcon(Material.PAPER, "astral:ui_r/cerrar", "§c§lCerrar", List.of()));
         p.openInventory(inv);
     }
@@ -381,7 +316,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
                     List.of("§e2 piezas: §f" + two, "§d4 piezas: §f" + four)));
             }
         }
-        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver a Sets y Ascender")));
+        inv.setItem(45, uiIcon(Material.PAPER, "astral:ui_r/volver", "§e§lVolver", List.of("§7Volver a Sets de Armadura")));
         inv.setItem(49, uiIcon(Material.PAPER, "astral:ui_r/tabla_sets",
             especiales ? "§b§lVer Sets de Clases" : "§d§lVer Armaduras Especiales",
             List.of("§e» Clic para cambiar de tabla")));
@@ -393,29 +328,14 @@ public final class AstralSets extends JavaPlugin implements Listener {
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player p)) return;
         int raw = e.getRawSlot();
-        if (v.mode.equals("ascender") && raw >= 54 && e.getCurrentItem() != null && !e.getCurrentItem().getType().isAir()) {
-            // Permitir elegir pieza desde el inventario del jugador poniéndola en la mano principal
-            String cid = id(e.getCurrentItem());
-            if (getConfig().getConfigurationSection("ascensions." + cid) != null) {
-                int invSlot = e.getSlot();
-                ItemStack prev = p.getInventory().getItemInMainHand();
-                p.getInventory().setItemInMainHand(e.getCurrentItem().clone());
-                p.getInventory().setItem(invSlot, prev);
-                openAscender(p);
-            }
-            return;
-        }
-        if (raw == 53) { p.closeInventory(); return; }
+        if (raw == 53) { Bukkit.getScheduler().runTask(this, () -> p.closeInventory()); return; }
         if (v.mode.equals("hub")) {
-            if (raw == 38) openTabla(p, false);
-            else if (raw == 42) openAscender(p);
-            else if (raw == 45) { p.closeInventory(); p.performCommand("menu"); }
-        } else if (v.mode.equals("ascender")) {
-            if (raw == 38) { ascend(p, true); openAscender(p); }
-            else if (raw == 42 || raw == 45) openHub(p);
+            if (raw == 38) Bukkit.getScheduler().runTask(this, () -> openTabla(p, false));
+            else if (raw == 42) Bukkit.getScheduler().runTask(this, () -> { p.closeInventory(); p.performCommand("armadurasnuevas"); });
+            else if (raw == 45) Bukkit.getScheduler().runTask(this, () -> { p.closeInventory(); p.performCommand("menu"); });
         } else {
-            if (raw == 45) openHub(p);
-            else if (raw == 49) openTabla(p, !v.mode.equals("tabla_especiales"));
+            if (raw == 45) Bukkit.getScheduler().runTask(this, () -> openHub(p));
+            else if (raw == 49) Bukkit.getScheduler().runTask(this, () -> openTabla(p, !v.mode.equals("tabla_especiales")));
         }
     }
     @EventHandler public void guiDrag(InventoryDragEvent e) {
@@ -424,10 +344,9 @@ public final class AstralSets extends JavaPlugin implements Listener {
     @EventHandler public void join(PlayerJoinEvent e) { queue(e.getPlayer()); }
     @EventHandler public void commands(PlayerCommandSendEvent e) {
         Player p = e.getPlayer();
-        if (!(publico || ascPublico || owner(p)) || excluded(p)) e.getCommands().removeIf(c -> c.equals("sets") || c.equals("astralsets:sets"));
-        if (!canAscend(p)) e.getCommands().removeIf(c -> c.equals("ascender") || c.equals("astralsets:ascender"));
+        if (!enabled(p)) e.getCommands().removeIf(c -> c.equals("sets") || c.equals("astralsets:sets"));
     }
-    @EventHandler public void world(PlayerChangedWorldEvent e) { quotes.remove(e.getPlayer().getUniqueId()); refresh(e.getPlayer()); }
+    @EventHandler public void world(PlayerChangedWorldEvent e) { refresh(e.getPlayer()); }
     @EventHandler public void respawn(PlayerRespawnEvent e) { queue(e.getPlayer()); }
     @EventHandler public void equipment(PlayerArmorChangeEvent e) { queue(e.getPlayer()); }
     @EventHandler(priority=EventPriority.MONITOR) public void click(InventoryClickEvent e) { if (e.getWhoClicked() instanceof Player p) queue(p); }
@@ -438,7 +357,7 @@ public final class AstralSets extends JavaPlugin implements Listener {
         Player p = e.getPlayer(); clear(p);
         var task = tierTasks.remove(p.getUniqueId()); if (task != null) task.cancel();
         for (ItemStack it : p.getInventory().getContents()) loreOff(it);
-        states.remove(p.getUniqueId()); quotes.remove(p.getUniqueId()); queued.remove(p.getUniqueId());
+        states.remove(p.getUniqueId()); queued.remove(p.getUniqueId());
     }
     private void loreOff(ItemStack it) {
         if (armor(it) == null) return;
@@ -605,32 +524,19 @@ public final class AstralSets extends JavaPlugin implements Listener {
         if (s.has(sid, 4)) effect(p, sid, sid.equals("minero") ? Attribute.BLOCK_BREAK_SPEED : Attribute.MOVEMENT_SPEED, (long)rule("recoleccion", "effect_ticks"));
     }
     @Override public boolean onCommand(CommandSender sender, Command cmd, String label, String[] args) {
-        boolean asc = cmd.getName().equalsIgnoreCase("ascender");
         if (args.length > 0 && args[0].equalsIgnoreCase("publico")) {
             if (!sender.hasPermission("astral.sets.admin")) return true;
             if (args.length != 2 || !(args[1].equalsIgnoreCase("si") || args[1].equalsIgnoreCase("no"))) {
                 sender.sendMessage("Uso: /" + cmd.getName() + " publico si|no"); return true;
             }
             boolean value = args[1].equalsIgnoreCase("si");
-            if (asc) ascPublico = value; else publico = value;
-            getConfig().set(asc ? "ascender-publico" : "publico", value); saveConfig();
-            quotes.clear(); Bukkit.getOnlinePlayers().forEach(player -> { refresh(player); player.updateCommands(); });
+            publico = value;
+            getConfig().set("publico", value); saveConfig();
+            Bukkit.getOnlinePlayers().forEach(player -> { refresh(player); player.updateCommands(); });
             sender.sendMessage(cmd.getName() + ": " + (value ? "público" : "solo ByTrainx")); return true;
         }
         if (!(sender instanceof Player p)) { sender.sendMessage("Usá este comando dentro del juego."); return true; }
-        if (asc) {
-            if (!canAscend(p)) { p.sendMessage("Este sistema todavía no está disponible."); return true; }
-            boolean confirm = args.length == 1 && args[0].equalsIgnoreCase("confirmar");
-            Bukkit.getScheduler().runTask(this, () -> {
-                if (!p.isOnline() || !canAscend(p)) return;
-                if (confirm) ascend(p, true);
-                else {
-                    ascend(p, false);
-                    openAscender(p);
-                }
-            }); return true;
-        }
-        if (!(publico || ascPublico || owner(p)) || excluded(p)) { p.sendMessage("Este sistema todavía no está disponible."); return true; }
+        if (!enabled(p)) { p.sendMessage("Este sistema todavía no está disponible."); return true; }
         if (args.length == 0) {
             openHub(p);
             return true;
@@ -641,102 +547,14 @@ public final class AstralSets extends JavaPlugin implements Listener {
         }
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "dialog clear " + p.getName());
         refresh(p); State s = states.get(p.getUniqueId());
-        p.sendMessage(Component.text("Armaduras — tus bonus (tier " + tier(p) + ")", NamedTextColor.GOLD));
+        p.sendMessage(Component.text("Sets de Armadura — tus bonus (tier " + tier(p) + ")", NamedTextColor.GOLD));
         for (String sid : getConfig().getConfigurationSection("sets").getKeys(false)) {
             int n = s.counts.getOrDefault(sid, 0);
             p.sendMessage(line(getConfig().getString("sets." + sid + ".name") + " (" + n + "/4)", n >= 4));
             p.sendMessage(line(getConfig().getString("sets." + sid + ".two"), n >= 2));
             p.sendMessage(line(getConfig().getString("sets." + sid + ".four"), n >= 4));
         }
-        p.sendMessage(Component.text("Forja: sostené una armadura común y hacé clic para ascender.", NamedTextColor.YELLOW)
-            .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ascender")));
+        p.sendMessage(Component.text("Para subir de tier tu armadura conservando mejoras, usá la Forja normal.", NamedTextColor.GRAY));
         return true;
-    }
-    @SuppressWarnings({"rawtypes", "unchecked"})
-    private Object economy() throws ReflectiveOperationException {
-        Class api = Class.forName("net.milkbowl.vault.economy.Economy");
-        var reg = Bukkit.getServicesManager().getRegistration(api);
-        if (reg == null) throw new IllegalStateException("Sin proveedor de economía");
-        return reg.getProvider();
-    }
-    private boolean withdraw(Player p, double price) throws ReflectiveOperationException {
-        Object econ = economy(); Class<?> api = Class.forName("net.milkbowl.vault.economy.Economy");
-        Object response = api.getMethod("withdrawPlayer", OfflinePlayer.class, double.class).invoke(econ, p, price);
-        return (boolean) response.getClass().getMethod("transactionSuccess").invoke(response);
-    }
-    private void ascend(Player p, boolean confirm) {
-        Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "dialog clear " + p.getName());
-        ItemStack held = p.getInventory().getItemInMainHand(); String iid = id(held);
-        var recipe = getConfig().getConfigurationSection("ascensions." + iid);
-        if (recipe == null) { p.sendMessage("Sostené una armadura común con tier siguiente existente. Las especiales no se ascienden."); return; }
-        int targetTier = recipe.getInt("tier");
-        if (targetTier >= 6 && (score(p, "astral.renac", 0) < 1 || score(p, "astral.santuario", 0) < 1)) {
-            List<String> falta = new ArrayList<>();
-            if (score(p, "astral.renac", 0) < 1) falta.add("Renacimiento (al menos 1)");
-            if (score(p, "astral.santuario", 0) < 1) falta.add("vencer el Santuario");
-            p.sendMessage("§cPara ascender a T" + targetTier + " te falta: " + String.join(" y ", falta) + "."); return;
-        }
-        double price = recipe.getDouble("price");
-        if (!confirm) {
-            quotes.put(p.getUniqueId(), new Quote(held.serializeAsBytes(), iid, System.currentTimeMillis() + 30000));
-            p.sendMessage("Ascender a T" + targetTier + ": " + (long)price + "$ y materiales:");
-            for (var ing : recipe.getMapList("ingredients")) p.sendMessage("• " + ing.get("count") + " × " + ing.get("id"));
-            p.sendMessage(Component.text("Confirmar ascenso (30 s). Conserva tus mejoras y desgaste.", NamedTextColor.GREEN)
-                .clickEvent(net.kyori.adventure.text.event.ClickEvent.runCommand("/ascender confirmar"))); return;
-        }
-        Quote quote = quotes.remove(p.getUniqueId());
-        if (quote == null || quote.until < System.currentTimeMillis() || !quote.id.equals(iid) || !Arrays.equals(quote.item, held.serializeAsBytes())) {
-            p.sendMessage("La cotización venció o cambió tu objeto. Usá /ascender de nuevo."); return;
-        }
-        ItemStack[] original = p.getInventory().getStorageContents();
-        ItemStack[] remaining = Arrays.stream(original).map(it -> it == null ? null : it.clone()).toArray(ItemStack[]::new);
-        int handSlot = p.getInventory().getHeldItemSlot();
-        for (var ing : recipe.getMapList("ingredients")) {
-            int needed = ((Number)ing.get("count")).intValue();
-            for (int i = 0; i < remaining.length && needed > 0; i++) {
-                ItemStack it = remaining[i]; if (it == null || i == handSlot) continue;
-                boolean match = ing.get("kind").equals("c") ? id(it).equals(ing.get("id")) :
-                    it.getType().getKey().toString().equals(ing.get("id")) && id(it).isEmpty();
-                if (!match) continue;
-                int take = Math.min(needed, it.getAmount()); needed -= take;
-                it.setAmount(it.getAmount() - take); if (it.getAmount() == 0) remaining[i] = null;
-            }
-            if (needed != 0) { p.sendMessage("§cTe faltan " + needed + " × " + ing.get("id") + " para ascender a T" + targetTier + "."); return; }
-        }
-        try {
-            economy(); // Fallar antes de tocar objetos si Vault no está disponible.
-            int level = held.getEnchantments().entrySet().stream().filter(e -> e.getKey().getKey().toString().equals("astral:mejora_armadura"))
-                .mapToInt(Map.Entry::getValue).max().orElse(0);
-            if (level < 0 || level > 10) { p.sendMessage("Nivel de mejora inválido."); return; }
-            ItemStack before = held.clone(); score(p, "sets.ok", 0, true);
-            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "execute as " + p.getName() + " store success score @s sets.ok run item modify entity @s weapon.mainhand astral_sets:ascender/" + iid + "/" + level);
-            ItemStack after = p.getInventory().getItemInMainHand();
-            if (score(p, "sets.ok", 0) != 1 || !id(after).equals(recipe.getString("target"))) {
-                p.getInventory().setItemInMainHand(before);
-                p.sendMessage("Falta el complemento E1 al final de los datapacks. No se cobró nada."); return;
-            }
-            after = after.withType(Material.matchMaterial(getConfig().getString("armor." + recipe.getString("target") + ".base")));
-            // Mantener modificadores personales (reforja, plugins) que no pertenecen a la plantilla anterior.
-            var meta = after.getItemMeta(); var oldMeta = before.getItemMeta(); var mods = oldMeta.getAttributeModifiers();
-            if (mods != null) for (var entry : mods.entries()) {
-                var m = entry.getValue();
-                if (m.getKey().toString().startsWith("astral:" + iid + ".")) continue;
-                var current = meta.getAttributeModifiers(entry.getKey());
-                if (current != null) for (var cm : new ArrayList<>(current)) if (cm.getKey().equals(m.getKey())) meta.removeAttributeModifier(entry.getKey(), cm);
-                meta.addAttributeModifier(entry.getKey(), m);
-            }
-            if (oldMeta.hasCustomName()) meta.customName(oldMeta.customName());
-            if (meta instanceof Damageable d && oldMeta instanceof Damageable old) d.setDamage(old.getDamage());
-            after.setItemMeta(meta); remaining[handSlot] = after;
-            // Un solo hilo: la cotización y toda la validación se completan antes del cobro final.
-            if (!withdraw(p, price)) { p.sendMessage("§cNecesitás " + String.format(Locale.GERMAN, "%,d", (long)price) + "$ para ascender a T" + targetTier + ". No se consumió nada."); p.getInventory().setItemInMainHand(before); return; }
-            p.getInventory().setStorageContents(remaining);
-            quotes.remove(p.getUniqueId()); refresh(p);
-            p.sendMessage("Listo: ascendiste a T" + targetTier + " y conservaste tus mejoras.");
-        } catch (ReflectiveOperationException | IllegalStateException ex) {
-            p.getInventory().setStorageContents(original);
-            p.sendMessage("La economía no está disponible. No se consumió tu equipo.");
-            getLogger().warning("Ascender: " + ex.getClass().getSimpleName());
-        }
     }
 }

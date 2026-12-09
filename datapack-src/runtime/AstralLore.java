@@ -175,6 +175,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         inv.setItem(46,uiBtn("§b§lSiguiente",List.of("§7Siguiente página del Libro"),"astral:ui_r/siguiente"));
         inv.setItem(48,uiBtn("§e§lVolver",List.of("§7Volver al Menú Astral"),"astral:ui_r/volver"));
         inv.setItem(49,uiBtn("§b§lAtlas de Ruinas",List.of("§7"+found(p).size()+"/6 ruinas descubiertas","§e» Clic para abrir"),"astral:ui_r/atlas"));
+        inv.setItem(50,uiBtn("§e§lHistoria y Diarias (Clásico)",List.of("§7Abre las misiones de Historia (Cap. 1–9)","§7y las Diarias de siempre del Cronista.","§e» Clic para cambiar"),"astral:ui_r/mision"));
         inv.setItem(53,icon("§c§lCerrar",List.of(),"menu/lore_cerrar"));p.openInventory(inv);
     }
     void openAtlas(Player p){
@@ -196,32 +197,105 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         inv.setItem(53,uiBtn("§c§lCerrar",List.of(),"astral:ui_r/cerrar"));
         p.openInventory(inv);
     }
+    static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
+    static final long[] MISSION_SILVER={0,500000L,1000000L,1500000L,3000000L,5000000L};
+    static final String[] MISSION_REWARD_TEXT={
+        "Elegí tu camino para desbloquear las 5 misiones (11.000.000$ total + materiales, fragmentos y cajas).",
+        "§6500.000$ §7+ §b2× Gema Lumínica §7+ §d1× Cristal Refinado",
+        "§61.000.000$ §7+ §51× Alma Corrupta §7+ §d2× Cristal Refinado",
+        "§61.500.000$ §7+ §e1× Chispa Astral §7+ §d2× Fragmento del Ocaso",
+        "§63.000.000$ §7+ §e2× Chispa Astral §7+ §a1× Llave Gacha de Armas",
+        "§65.000.000$ §7+ §e3× Chispa Astral §7+ §a2× Llave Armas §7+ §d1× Llave Monturas",
+        "§aTodas las misiones completadas y premios entregados."
+    };
+    boolean paySilver(Player p,long amount){
+        if(amount<=0)return true;
+        try{
+            Class<?> api=Class.forName("net.milkbowl.vault.economy.Economy");
+            var reg=Bukkit.getServicesManager().getRegistration(api);
+            if(reg==null)return false;
+            Object r=api.getMethod("depositPlayer",OfflinePlayer.class,double.class).invoke(reg.getProvider(),p,(double)amount);
+            return (boolean)r.getClass().getMethod("transactionSuccess").invoke(r);
+        }catch(ReflectiveOperationException ex){return false;}
+    }
+    void giveLoot(Player p,String id,int count){
+        NamespacedKey lk=NamespacedKey.fromString("astral:item/"+id);
+        if(lk==null||Bukkit.getLootTable(lk)==null)return;
+        var console=Bukkit.getConsoleSender();
+        for(int i=0;i<count;i++){try{Bukkit.dispatchCommand(console,"loot give "+p.getName()+" loot astral:item/"+id);}catch(Exception ignored){}}
+    }
+    void giveCrate(Player p,String crate,int count){
+        if(!Bukkit.getPluginManager().isPluginEnabled("CrazyCrates"))return;
+        try{Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"crates give virtual "+crate+" "+count+" "+p.getName());}catch(Exception ignored){}
+    }
+    void grantMissionReward(Player p,int missionNum){
+        if(missionNum<1||missionNum>5)return;
+        String flag=path(p)+"rewarded."+missionNum;
+        if(state.getBoolean(flag,false))return;
+        state.set(flag,true);
+        save();
+        long silver=MISSION_SILVER[missionNum];
+        paySilver(p,silver);
+        switch(missionNum){
+            case 1->{giveLoot(p,"gema_luminica",2);giveLoot(p,"cristal_refinado",1);}
+            case 2->{giveLoot(p,"alma_corrupta",1);giveLoot(p,"cristal_refinado",2);}
+            case 3->{giveLoot(p,"chispa_astral",1);giveLoot(p,"fragmento_ocaso",2);}
+            case 4->{giveLoot(p,"chispa_astral",2);giveCrate(p,"gacha_rpg",1);}
+            case 5->{giveLoot(p,"chispa_astral",3);giveCrate(p,"gacha_rpg",2);giveCrate(p,"gacha_monturas",1);}
+        }
+        p.sendMessage("§a✦ ¡Misión "+missionNum+" entregada! Premio: "+MISSION_REWARD_TEXT[missionNum]);
+        p.playSound(p.getLocation(),Sound.ENTITY_PLAYER_LEVELUP,.8f,1.2f);
+    }
+    public List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){
+        List<Map.Entry<String,Location>> out=new ArrayList<>();
+        if(!enabled(p))return out;
+        Location origin=p.getLocation();double r2=range*range;
+        List<Integer> got=pages(p);
+        for(int n=1;n<=40;n++){
+            if(got.contains(n))continue;
+            Location l=location("markers."+n);
+            if(l!=null&&l.getWorld()==origin.getWorld()&&l.distanceSquared(origin)<=r2)out.add(Map.entry("Página del Cronista #"+n,l));
+        }
+        var ruins=getConfig().getConfigurationSection("ruins");
+        if(ruins!=null)for(String id:ruins.getKeys(false)){
+            if(solved(p,id))continue;
+            Location l=location("placements."+id);
+            if(l!=null&&l.getWorld()==origin.getWorld()&&l.distanceSquared(origin)<=r2)out.add(Map.entry("Ruina · "+getConfig().getString("ruins."+id+".name",id),l));
+        }
+        return out;
+    }
     void openMission(Player p){
         if(!enabled(p))return;
         int q=quest(p);
         if(q==0||q==5){openDecision(p,q);return;}
         Inventory inv=Bukkit.createInventory(new MissionView(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_mision_cronista")));
-        String[] titles={"El margen sin firma","1 · Tinta dispersa","2 · La voz de las piedras","3 · Metal con memoria","4 · El primer Guardián","La página que sigue","Historia completada"};
+        String[] titles={"El margen sin firma","1 · Tinta dispersa","2 · La voz de las piedras","3 · Metal con memoria","4 · El primer Guardián","5 · La página que sigue","Historia completada"};
         String[] descs={
             "Elegí tu camino con el Cronista.",
             "Encontrá 3 páginas del Cronista explorando el mundo.",
             "Resolvé el acertijo de 1 ruina del Atlas.",
             "Hablá con el Herrero del lobby sobre el margen sin firma.",
             "Acercate al sello de la memoria e iniciá el duelo contra el Eco.",
-            "Elegí el destino final de la página original.",
+            "Elegí el destino final de la página original junto al Cronista.",
             "El Cronista guardó tu decisión. Podés seguir buscando páginas y ruinas."
         };
         int cur=q==1?pages(p).size():q==2?solvedRuins(p).size():q>=6?1:0;
         int goal=q==1?3:1;
-        inv.setItem(14,uiBtn("§6§l"+titles[Math.min(6,q)],List.of("§7Camino elegido: §e"+state.getString(path(p)+"choice","recordar")),"astral:ui_r/mision"));
+        boolean ready=(q==1&&cur>=3)||(q==2&&cur>=1);
+        inv.setItem(14,uiBtn("§6§l"+titles[Math.min(6,q)],List.of("§7Misiones nuevas del Cronista ("+Math.min(q,5)+"/5)","§7Camino elegido: §e"+state.getString(path(p)+"choice","recordar")),"astral:ui_r/mision"));
         inv.setItem(23,uiBtn("§f§lObjetivo",List.of("§7"+descs[Math.min(6,q)]),"astral:ui_r/paginas"));
-        inv.setItem(32,uiBtn("§b§lProgreso: "+Math.min(cur,goal)+"/"+goal,List.of(cur>=goal?"§a¡Objetivo cumplido!":"§7Seguí explorando y volvé a comprobar."),"astral:ui_r/premios"));
-        inv.setItem(29,uiBtn("§6§lPremios de Historia",List.of("§7Avanza la cadena de 5 misiones y desbloquea","§7el duelo contra el Eco del primer Guardián."),"astral:ui_r/premio_a"));
-        inv.setItem(38,uiBtn("§a§l"+(q==4?"Iniciar Duelo del Eco":"Comprobar progreso"),
-            List.of(q==4?"§e» Clic para invocar al Eco en el sello":"§e» Clic para comprobar y avanzar misión"),
-            q==4?"astral:ui_r/invocar":"astral:ui_r/mision"));
-        inv.setItem(42,uiBtn("§d§lAbrir Atlas de Ruinas",List.of("§7Ver tus 6 ruinas descubiertas"),"astral:ui_r/entregar"));
+        inv.setItem(32,uiBtn("§b§lProgreso: "+Math.min(cur,goal)+"/"+goal,List.of(ready?"§a✦ ¡Lista para entregar! Hacé clic en Entregar.":q>=6?"§aCompletada.":"§7Seguí avanzando y volvé para entregar."),"astral:ui_r/premios"));
+        inv.setItem(29,uiBtn("§6§lPremio al entregar",List.of(MISSION_REWARD_TEXT[Math.min(6,q)],"§8Los premios se entregan automáticamente al completar."),"astral:ui_r/premio_a"));
+        if(ready){
+            inv.setItem(38,uiBtn("§a§l✦ Entregar misión",List.of("§7Reclamá el premio y pasá a la siguiente misión:","§f"+MISSION_REWARD_TEXT[q],"","§a» Clic para entregar ahora"),"astral:ui_r/entregar"));
+        }else if(q==4){
+            inv.setItem(38,uiBtn("§d§lIniciar Duelo del Eco",List.of("§7Parate cerca del sello de la memoria en Survival.","§e» Clic para invocar al Eco del primer Guardián"),"astral:ui_r/invocar"));
+        }else{
+            inv.setItem(38,uiBtn("§e§lComprobar progreso",List.of(q==3?"§7Hablá con el Herrero del lobby para completar.":q>=6?"§aYa completaste las 5 misiones nuevas.":"§7Todavía te falta completar el objetivo arriba."),"astral:ui_r/mision"));
+        }
+        inv.setItem(42,uiBtn("§d§lAbrir Atlas de Ruinas",List.of("§7Ver tus 6 ruinas descubiertas y pistas"),"astral:ui_r/atlas"));
         inv.setItem(45,uiBtn("§e§lVolver",List.of("§7Volver al Libro del Cronista"),"astral:ui_r/volver"));
+        inv.setItem(49,uiBtn("§e§lHistoria y Diarias (Clásico)",List.of("§7Volvé a las misiones de Historia (Cap. 1–9)","§7y misiones Diarias de siempre del Cronista.","§e» Clic para abrir /misiones"),"astral:ui_r/paginas"));
         inv.setItem(53,uiBtn("§c§lCerrar",List.of(),"astral:ui_r/cerrar"));
         p.openInventory(inv);
     }
@@ -234,39 +308,40 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         if(!enabled(p))return;
         Inventory inv=Bukkit.createInventory(new DecisionView(step),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(Key.key("astral","r_decision_cronista")));
         if(step==0){
-            inv.setItem(4,icon("§6§lEl margen sin firma",List.of("§7El Cronista encontró una página arrancada de la historia.","§7Elegí cómo encarar esta cadena de 5 misiones."),"libro_cronista"));
+            inv.setItem(4,icon("§6§lMisiones Nuevas · El margen sin firma",List.of("§75 misiones nuevas con premios útiles (11M$ total,","§7materiales, fragmentos, Chispas y llaves de Cajas).","§7Elegí cómo empezar o volvé a Historia/Diarias abajo."),"libro_cronista"));
             inv.setItem(20,uiBtn("§e§l✦ Conservar · Recordar lo perdido",List.of(
-                "§7Camino de la memoria: reconstruir la historia",
-                "§7completa del primer Guardián.",
-                "§a• Inicia la cadena de 5 misiones del Cronista",
-                "§a• Diálogos propios enfocados en los recuerdos",
-                "§e» Clic para elegir Recordar"
+                "§7Aceptá las 5 misiones nuevas por el camino de la Memoria.",
+                "§a• Misión 1: §6500.000$ §7+ 2 Gemas + 1 Cristal",
+                "§a• Misión 2: §61.000.000$ §7+ Alma Corrupta + 2 Cristales",
+                "§a• Misión 3–5: §61,5M$ / 3M$ / 5M$ §7+ Chispas + Cajas",
+                "§e» Clic para aceptar y empezar"
             ),"astral:ui_r/conservar"));
             inv.setItem(24,uiBtn("§b§l✦ Revelar · Proteger lo que queda",List.of(
-                "§7Camino del resguardo: cuidar el mundo actual",
-                "§7antes que revivir errores del pasado.",
-                "§a• Inicia la cadena de 5 misiones del Cronista",
-                "§a• Diálogos propios enfocados en el presente",
-                "§e» Clic para elegir Proteger"
+                "§7Aceptá las 5 misiones nuevas por el camino del Resguardo.",
+                "§a• Misión 1: §6500.000$ §7+ 2 Gemas + 1 Cristal",
+                "§a• Misión 2: §61.000.000$ §7+ Alma Corrupta + 2 Cristales",
+                "§a• Misión 3–5: §61,5M$ / 3M$ / 5M$ §7+ Chispas + Cajas",
+                "§e» Clic para aceptar y empezar"
             ),"astral:ui_r/revelar"));
-            inv.setItem(29,uiBtn("§6§lPremio A · Memoria",List.of("§7Mismos premios de páginas y ruinas,","§7cierre exclusivo de la Memoria."),"astral:ui_r/premio_a"));
-            inv.setItem(33,uiBtn("§b§lPremio B · Resguardo",List.of("§7Mismos premios de páginas y ruinas,","§7cierre exclusivo del Resguardo."),"astral:ui_r/premio_b"));
+            inv.setItem(29,uiBtn("§6§lPremios de las 5 Misiones",List.of("§7Total: §611.000.000$","§7+ Gemas, Cristales, Alma, Fragmentos, 6 Chispas","§7+ 3 Llaves Armas y 1 Llave Monturas."),"astral:ui_r/premio_a"));
+            inv.setItem(33,uiBtn("§e§lHistoria y Diarias de siempre",List.of("§7Seguir con las misiones clásicas del Cronista","§7(Capítulos 1–9 y Diarias fácil/media/difícil).","§e» Clic para abrir /misiones"),"astral:ui_r/premio_b"));
         }else{
-            inv.setItem(4,icon("§6§lLa página que sigue",List.of("§7Venciste al Eco del primer Guardián.","§7Elegí el destino de la página original del Cronista."),"libro_cronista"));
-            inv.setItem(20,uiBtn("§6§l✦ Conservar el original",List.of(
+            inv.setItem(4,icon("§6§l5 · La página que sigue (Entregar)",List.of("§7Venciste al Eco del primer Guardián.","§7Elegí el destino final para entregar y cobrar el premio."),"libro_cronista"));
+            inv.setItem(20,uiBtn("§6§l✦ Entregar · Conservar el original",List.of(
                 "§7El Cronista resguarda la página única en secreto.",
-                "§a• Cierra la cadena de 5 misiones del Cronista",
-                "§e» Clic para elegir Guardar"
+                "§aPremio: "+MISSION_REWARD_TEXT[5],
+                "§e» Clic para entregar y cobrar"
             ),"astral:ui_r/conservar"));
-            inv.setItem(24,uiBtn("§b§l✦ Revelar y compartir copias",List.of(
+            inv.setItem(24,uiBtn("§b§l✦ Entregar · Revelar y compartir",List.of(
                 "§7El Cronista deja copias abiertas para futuros viajeros.",
-                "§a• Cierra la cadena de 5 misiones del Cronista",
-                "§e» Clic para elegir Compartir"
+                "§aPremio: "+MISSION_REWARD_TEXT[5],
+                "§e» Clic para entregar y cobrar"
             ),"astral:ui_r/revelar"));
-            inv.setItem(29,uiBtn("§6§lFinal A · Guardián Secreto",List.of("§7Sólo vos llevás su memoria."),"astral:ui_r/premio_a"));
-            inv.setItem(33,uiBtn("§b§lFinal B · Legado Abierto",List.of("§7El relato queda abierto para todos."),"astral:ui_r/premio_b"));
+            inv.setItem(29,uiBtn("§6§lPremio Final (Misión 5)",List.of(MISSION_REWARD_TEXT[5]),"astral:ui_r/premio_a"));
+            inv.setItem(33,uiBtn("§b§lPremio Final (Misión 5)",List.of(MISSION_REWARD_TEXT[5]),"astral:ui_r/premio_b"));
         }
         inv.setItem(45,uiBtn("§e§lVolver",List.of("§7Volver al Libro del Cronista"),"astral:ui_r/volver"));
+        inv.setItem(49,uiBtn("§e§lHistoria y Diarias (Clásico)",List.of("§7Abrir misiones clásicas del Cronista (/misiones)"),"astral:ui_r/paginas"));
         inv.setItem(53,icon("§c§lCerrar",List.of(),"menu/lore_cerrar"));
         p.openInventory(inv);
     }
@@ -292,7 +367,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         message(p,texts[Math.min(6,q)]);
         if(q>0)message(p,"Tu decisión: "+state.getString(path(p)+"choice","recordar")+". /lore comprobar");
     }
-    void advance(Player p,int q){state.set(path(p)+"quest",q);if(save())story(p);}
+    void advance(Player p,int q){int prev=quest(p);state.set(path(p)+"quest",q);if(save()){if(prev>=1&&prev<=5&&q>prev)grantMissionReward(p,prev);story(p);}}
     int score(Player p,String id,int fallback){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(id);return o==null||!o.getScore(p.getName()).isScoreSet()?fallback:o.getScore(p.getName()).getScore();}
     void duel(Player p){
         Location arena=location("arena");if(quest(p)!=4||arena==null||!p.getWorld().equals(arena.getWorld())||p.getLocation().distanceSquared(arena)>64){message(p,"La memoria requiere su lugar preparado por el dueño, cerca del sello.");return;}
@@ -341,8 +416,11 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     @EventHandler public void chunk(org.bukkit.event.world.ChunkLoadEvent e){for(Entity entity:e.getChunk().getEntities())if(entity.getPersistentDataContainer().has(bossKey())&&!bosses.containsValue(entity.getUniqueId()))entity.remove();}
     @EventHandler public void world(org.bukkit.event.world.WorldLoadEvent e){index();}
     @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e){
-        if(e.getHand()!=EquipmentSlot.HAND||e.getClickedBlock()==null||e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)return;
-        Point point=points.get(key(e.getClickedBlock().getLocation()));if(point==null)return;e.setCancelled(true);Player p=e.getPlayer();if(!enabled(p))return;
+        if(e.getClickedBlock()==null||e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)return;
+        Point point=points.get(key(e.getClickedBlock().getLocation()));if(point==null)return;
+        e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);
+        if(e.getHand()!=EquipmentSlot.HAND)return;
+        Player p=e.getPlayer();p.clearActiveItem();if(!enabled(p))return;
         long now=System.currentTimeMillis();if(now-clicks.getOrDefault(p.getUniqueId(),0L)<200)return;clicks.put(p.getUniqueId(),now);
         if(point.kind.equals("page")){int n=Integer.parseInt(point.id);collect(p,n);read(p,n);}else puzzle(p,point.id,point.part);
     }
@@ -364,6 +442,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;
             int s=e.getRawSlot();
             if(s==45)open(p,0);
+            else if(s==49){p.closeInventory();Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"dm open misiones "+p.getName());}
             else if(s==53)p.closeInventory();
             else if(s==42)openAtlas(p);
             else if(s==38){
@@ -380,10 +459,11 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}
             if(e.getClick()!=ClickType.LEFT)return;
             int s=e.getRawSlot();
-            if(s==45||s==49){open(p,0);return;}
+            if(s==45){open(p,0);return;}
+            if(s==49||(dv.step==0&&s==33)){p.closeInventory();Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"dm open misiones "+p.getName());return;}
             if(s==53){p.closeInventory();return;}
-            boolean leftOpt=(s==20||s==23||s==29);
-            boolean rightOpt=(s==24||s==25||s==33);
+            boolean leftOpt=(s==20||s==23||(dv.step==5&&s==29));
+            boolean rightOpt=(s==24||s==25||(dv.step==5&&s==33));
             if(dv.step==0&&quest(p)==0&&(leftOpt||rightOpt)){
                 String choice=leftOpt?"recordar":"proteger";
                 state.set(path(p)+"choice",choice);p.closeInventory();advance(p,1);
@@ -400,6 +480,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         if(!(holder instanceof View v))return;e.setCancelled(true);
         if(!(e.getWhoClicked() instanceof Player p)||!enabled(p)){e.getWhoClicked().closeInventory();return;}if(e.getClick()!=ClickType.LEFT||e.getRawSlot()<0||e.getRawSlot()>=54)return;
         int s=e.getRawSlot();if(s==45)open(p,v.page-1);else if(s==46)open(p,v.page+1);else if(s==53)p.closeInventory();else if(s==48){p.closeInventory();p.performCommand("menu");}
+        else if(s==50){p.closeInventory();Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"dm open misiones "+p.getName());}
         else if(s==6||s==49){openAtlas(p);}else if(s==7){openMission(p);}else if(s==8)claim(p,40);else if(s>=41&&s<=43)claim(p,(s-40)*10);
         else for(int i=0;i<PAGE_SLOTS.length;i++)if(s==PAGE_SLOTS[i]&&v.page*9+i<40){read(p,v.page*9+i+1);break;}
     }
@@ -439,6 +520,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
             if(args.length==0){open(p,0);return true;}
             switch(args[0]){
                 case "atlas"->atlas(p);
+                case "mision"->openMission(p);
                 case "historia"->story(p);
                 case "decision"->{if(quest(p)==0||quest(p)==5)openDecision(p,quest(p));else story(p);}
                 case "premios"->{for(int n:new int[]{10,20,30,40})claim(p,n);}

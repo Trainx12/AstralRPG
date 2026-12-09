@@ -20,6 +20,8 @@ gui_menus:
     file: subastas_inicio.yml
   principal:
     file: principal.yml
+  principal_nuevo:
+    file: principal_nuevo.yml
   misiones:
     file: misiones.yml
   comandos:

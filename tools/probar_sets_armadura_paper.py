@@ -109,16 +109,14 @@ public final class SetsProbe extends org.bukkit.plugin.java.JavaPlugin implement
     p.getInventory().setArmorContents(new ItemStack[4]);
     Bukkit.getScheduler().runTaskLater(this,()->{
      try{check(score(p,"sets.feet")==0,"evento de equipo limpia Defensa");check(p.getAttribute(Attribute.MAX_HEALTH).getModifier(new NamespacedKey(sets,"vida"))==null,"evento limpia vida");
-      // Via real de comandos, incluida confirmacion diferida fuera del contexto nativo.
-      p.getInventory().clear();p.getInventory().setItemInMainHand(item("berserker_1_helmet"));mats(p,"berserker_1_helmet");
-      double balance=money;Bukkit.dispatchCommand(p,"ascender");
-      Bukkit.getScheduler().runTaskLater(this,()->{
-       Bukkit.dispatchCommand(p,"ascender confirmar");
-       Bukkit.getScheduler().runTaskLater(this,()->{
-        try{check(data(p.getInventory().getItemInMainHand()).contains("berserker_2_helmet"),"comando real asciende fuera de cola");check(money==balance-2500,"comando real cobra una vez");
-         getLogger().info("E1 RESULT checks="+checks+" failures=0");}catch(Throwable ex){getLogger().severe("E1 FAIL "+ex);}
-       },5);
-      },5);
+      // Verificar retiro de Ascender: comando no existe y hub /sets no ofrece Ascender.
+      check(((org.bukkit.plugin.java.JavaPlugin)sets).getCommand("ascender")==null,"comando /ascender retirado");
+      sets.getClass().getMethod("openHub",Player.class).invoke(sets,p);
+      check(p.getOpenInventory().getTopInventory().getSize()==54,"hub /sets ilustrado de 54 casillas");
+      var slot42=p.getOpenInventory().getTopInventory().getItem(42);
+      check(slot42!=null&&!net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(slot42.getItemMeta().displayName()).toLowerCase(Locale.ROOT).contains("ascender"),"sin boton Ascender en /sets");
+      p.closeInventory();
+      getLogger().info("E1 RESULT checks="+checks+" failures=0");
      }catch(Throwable ex){getLogger().severe("E1 FAIL "+ex);}
     },5);
      }catch(Throwable ex){getLogger().severe("E1 FAIL "+ex);}
@@ -172,29 +170,8 @@ public final class SetsProbe extends org.bukkit.plugin.java.JavaPlugin implement
    check(score(p,"sets.feet")==0,"arena sin Defensa escalada");check(!p.hasPermission("astral.sets.ver"),"arena oculta menu");
    check(Math.abs(hit(p,100)-100)<.01,"arena daño historico");p.teleport(origin);refresh(p);
    p.getInventory().clear();p.getInventory().setArmorContents(new ItemStack[4]);refresh(p);
-   ItemStack old=item("berserker_1_helmet");
-   var meta=old.getItemMeta();((org.bukkit.inventory.meta.Damageable)meta).setDamage(321);
-   meta.customName(Component.text("Mi casco"));meta.getPersistentDataContainer().set(new NamespacedKey("probe","reforja"),PersistentDataType.STRING,"feroz");
-   meta.addAttributeModifier(Attribute.LUCK,new AttributeModifier(new NamespacedKey("probe","reforja"),2,AttributeModifier.Operation.ADD_NUMBER));
-   meta.addEnchant(Registry.ENCHANTMENT.get(NamespacedKey.minecraft("protection")),4,true);
-   meta.addEnchant(Registry.ENCHANTMENT.get(new NamespacedKey("astral","mejora_armadura")),5,true);
-   meta.addEnchant(Registry.ENCHANTMENT.get(new NamespacedKey("astral","gema_opalo_armadura_1")),1,true);
-   old.setItemMeta(meta);p.getInventory().setItemInMainHand(old);byte[] saved=old.serializeAsBytes();double initial=money;
-   command(p,"ascender");command(p,"ascender confirmar");check(Arrays.equals(saved,p.getInventory().getItemInMainHand().serializeAsBytes()),"sin materiales conserva objeto");check(money==initial,"sin materiales no cobra");
-   mats(p,"berserker_1_helmet");money=0;command(p,"ascender");command(p,"ascender confirmar");check(Arrays.equals(saved,p.getInventory().getItemInMainHand().serializeAsBytes()),"sin plata conserva objeto");
-   money=initial;command(p,"ascender");command(p,"ascender confirmar");var upgraded=p.getInventory().getItemInMainHand();
-   check(data(upgraded).contains("berserker_2_helmet"),"ascenso T2");check(upgraded.getType()==Material.IRON_HELMET,"base destino actualizada");
-   check(((org.bukkit.inventory.meta.Damageable)upgraded.getItemMeta()).getDamage()==321,"conserva desgaste");
-   check(upgraded.getEnchantments().equals(old.getEnchantments()),"conserva encantamientos, gema y +N");
-   check("feroz".equals(upgraded.getItemMeta().getPersistentDataContainer().get(new NamespacedKey("probe","reforja"),PersistentDataType.STRING)),"conserva PDC reforja");
-   check(upgraded.getItemMeta().getAttributeModifiers(Attribute.LUCK).stream().anyMatch(m->m.getKey().toString().equals("probe:reforja")),"conserva atributo personal");
-   check(upgraded.getItemMeta().customName().equals(Component.text("Mi casco")),"conserva nombre");
-   check(money==initial-2500,"cobra plata exacta");byte[] done=upgraded.serializeAsBytes();
-   command(p,"ascender confirmar");check(Arrays.equals(done,p.getInventory().getItemInMainHand().serializeAsBytes()),"doble confirmacion no transforma");check(money==initial-2500,"no doble cobro");
-   p.getInventory().clear();p.getInventory().setItemInMainHand(item("berserker_5_helmet"));mats(p,"berserker_5_helmet");
-   score(p,"astral.renac",0);score(p,"astral.santuario",1);command(p,"ascender");command(p,"ascender confirmar");check(data(p.getInventory().getItemInMainHand()).contains("berserker_5_helmet"),"T6 exige renacer aun OP");
-   score(p,"astral.renac",1);score(p,"astral.santuario",0);command(p,"ascender");command(p,"ascender confirmar");check(data(p.getInventory().getItemInMainHand()).contains("berserker_5_helmet"),"T6 exige Santuario");
-   score(p,"astral.santuario",1);command(p,"ascender");command(p,"ascender confirmar");check(data(p.getInventory().getItemInMainHand()).contains("berserker_6_helmet"),"T6 con progreso permite");
+   check(((org.bukkit.plugin.java.JavaPlugin)sets).getCommand("ascender")==null,"Ascender retirado de plugin.yml");
+   check(sets.getConfig().getConfigurationSection("ascensions")==null,"sin tabla ascensions en config");
    score(p,"astral.wt",8);equip(p,"agua",1,4);
    getLogger().info("E1 SUITE checks="+checks);
   }catch(Throwable ex){getLogger().severe("E1 FAIL "+ex);ex.printStackTrace();}
@@ -232,7 +209,7 @@ def run(args):
             if '/enchantment/' in path or '/tags/enchantment/' in path or '/tags/item/' in path or '/function/player/def_' in path:
                 z.writestr(path, content)
     fixture = json.loads((ROOT / 'build/sets-armadura/registro.json').read_text(encoding='utf8'))
-    ids = set(fixture['armor']) | {x['id'] for r in fixture['ascensions'].values() for x in r['ingredients'] if x['kind'] == 'c'}
+    ids = set(fixture['armor']) | {x['id'] for r in fixture.get('ascensions', {}).values() for x in r['ingredients'] if x['kind'] == 'c'}
     fixture['items'] = {i: b.ITEMS[i]['base'] + '[' + ','.join(b.comp_arg(k, v) for k, v in b.ITEMS[i]['components'].items()) + ']' for i in ids}
     src = work / 'SetsProbe.java'
     src.write_text(PROBE, encoding='utf8')

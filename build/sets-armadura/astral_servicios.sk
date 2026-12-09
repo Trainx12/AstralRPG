@@ -5404,8 +5404,8 @@ function asg_open(p: player, mode: text):
             set lore of slot 9 of {_inv} to "&7Combinar o separar alas de una pechera." and "&7Sostene la pechera en la mano principal."
     if {_mode} is "forge":
         if {_p} has permission "astral.sets.ver":
-            set slot 8 of {_inv} to asg_icon("astral:menu/icon_guia", "&eSets y ascender armadura")
-            set lore of slot 8 of {_inv} to "&7Consulta bonus y ascendé el tier." and "&7Sostené la pieza en la mano principal."
+            set slot 8 of {_inv} to asg_icon("astral:menu/icon_guia", "&eSets de armadura")
+            set lore of slot 8 of {_inv} to "&7Consulta bonus de 2 y 4 piezas." and "&7La Forja normal sube de tier conservando mejoras."
     asg_refresh({_p})
     open {_inv} to {_p}
 

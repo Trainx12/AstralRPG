@@ -48,9 +48,12 @@ final class AstralMazSecrets implements Listener {
     }
     void reset(AstralMazmods.Run r){restore(r);}
     @EventHandler public void worldLoaded(WorldLoadEvent e){restoreWorld(e.getWorld().getName());}
-    void restore(AstralMazmods.Run r){host.displays.clearWorld(r.world);restoreWorld(r.world);opened.remove(r.world);
-        World w=Bukkit.getWorld(r.world);if(w!=null)for(var s:entries(r,"puzzles"))if(s.getString("type").equals("memoria_bloques"))
-            for(var xyz:points(s,"nodes")){Location at=at(w,xyz);for(Player p:w.getPlayers())if(host.member(p,r))p.sendBlockChange(at,at.getBlock().getBlockData());}
+    void restore(AstralMazmods.Run r){host.displays.clearWorld(r.world);restoreWorld(r.world);opened.remove(r.world);r.hinted.clear();r.leverStates.clear();
+        World w=Bukkit.getWorld(r.world);if(w!=null)for(var s:entries(r,"puzzles")){
+            String kind=s.getString("type","");
+            if(kind.equals("memoria_bloques")||kind.equals("palancas_orden"))
+                for(var xyz:points(s,"nodes")){Location at=at(w,xyz);for(Player p:w.getPlayers())if(host.member(p,r))p.sendBlockChange(at,at.getBlock().getBlockData());}
+        }
     }
     void restoreWorld(String name){
         World world=Bukkit.getWorld(name);if(world==null)return;
@@ -91,35 +94,136 @@ final class AstralMazSecrets implements Listener {
             e.setCancelled(true);openWall(r,s);p.sendMessage("§eLa pared era falsa. Buscá el cofre.");return;
         }
     }
+    /** Combinación aleatoria Mastermind por copia/entrada (al menos una palanca activada). */
+    boolean[] leverTarget(AstralMazmods.Run r,String id,int size){
+        Random random=new Random(r.start^id.hashCode()^r.world.hashCode());
+        boolean[] target=new boolean[size];
+        boolean anyOn=false;
+        for(int i=0;i<size;i++){target[i]=random.nextBoolean();if(target[i])anyOn=true;}
+        if(!anyOn&&size>0)target[random.nextInt(size)]=true;
+        return target;
+    }
+    List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){
+        List<Map.Entry<String,Location>> out=new ArrayList<>();
+        AstralMazmods.Run r=host.runs.get(p.getWorld().getName());
+        if(!host.member(p,r))return out;
+        World w=p.getWorld();Location origin=p.getLocation();double r2=range*range;
+        for(var s:entries(r,"secrets")){
+            if(r.secrets.contains(s.getName()))continue;
+            List<Integer> xyz=pos(s,"trigger");
+            if(xyz.size()!=3){var ws=points(s,"walls");if(!ws.isEmpty())xyz=ws.get(0);}
+            if(xyz.size()==3){Location l=at(w,xyz).add(.5,.5,.5);if(l.distanceSquared(origin)<=r2)out.add(Map.entry("Secreto",l));}
+        }
+        for(var s:entries(r,"puzzles")){
+            if(r.solved.contains(s.getName()))continue;
+            List<Integer> xyz=pos(s,"start");
+            if(xyz.size()!=3){var ns=points(s,"nodes");if(!ns.isEmpty())xyz=ns.get(0);}
+            if(xyz.size()!=3)xyz=pos(s,"chest");
+            if(xyz.size()==3){Location l=at(w,xyz).add(.5,.5,.5);if(l.distanceSquared(origin)<=r2)out.add(Map.entry("Acertijo",l));}
+        }
+        return out;
+    }
+    String hintFor(String kind){
+        return switch(kind){
+            case "placas_simultaneas"->"§e✦ Pista: §fPisá las placas en el orden que marcan las antorchas.";
+            case "piso_prohibido"->"§e✦ Pista: §fCruzá desde el inicio hasta el cofre sin pisar las losas rojas.";
+            case "memoria_bloques"->"§e✦ Pista: §fTocá el botón, memorizá el orden en que brillan los bloques y repetilo.";
+            case "palancas_orden"->"§e✦ Pista: §fAdiviná la combinación de palancas: cada intento te dice cuántas están bien.";
+            case "pared_falsa"->"§e✦ Pista: §fEsta pared suena hueca… probá golpearla para descubrir el pasaje.";
+            case "cofre_parkour"->"§e✦ Pista: §fHay un cofre oculto arriba: seguí los salientes del parkour.";
+            case "palanca_escondida"->"§e✦ Pista: §fAlgo brilla oculto cerca… buscá una palanca escondida en las paredes.";
+            default->"";
+        };
+    }
+    void sendNearbyHints(AstralMazmods.Run r,World w){
+        List<Player> members=w.getPlayers().stream().filter(p->host.member(p,r)).toList();
+        if(members.isEmpty())return;
+        for(var s:entries(r,"secrets")){
+            if(r.secrets.contains(s.getName()))continue;
+            List<Integer> xyz=pos(s,"trigger");
+            if(xyz.size()!=3){var ws=points(s,"walls");if(!ws.isEmpty())xyz=ws.get(0);}
+            if(xyz.size()!=3)continue;
+            Location loc=at(w,xyz).add(.5,.5,.5);
+            String hint=hintFor(s.getString("type",""));
+            if(hint.isEmpty())continue;
+            for(Player p:members){
+                if(p.getLocation().distanceSquared(loc)<=64&&r.hinted.add("s:"+s.getName()+":"+p.getUniqueId())){
+                    p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(hint));
+                    p.playSound(p.getLocation(),Sound.BLOCK_AMETHYST_BLOCK_CHIME,.5f,1.4f);
+                }
+            }
+        }
+        for(var s:entries(r,"puzzles")){
+            if(r.solved.contains(s.getName()))continue;
+            List<Integer> xyz=pos(s,"start");
+            if(xyz.size()!=3){var ns=points(s,"nodes");if(!ns.isEmpty())xyz=ns.get(0);}
+            if(xyz.size()!=3)xyz=pos(s,"chest");
+            if(xyz.size()!=3)continue;
+            Location loc=at(w,xyz).add(.5,.5,.5);
+            String hint=hintFor(s.getString("type",""));
+            if(hint.isEmpty())continue;
+            for(Player p:members){
+                if(p.getLocation().distanceSquared(loc)<=64&&r.hinted.add("p:"+s.getName()+":"+p.getUniqueId())){
+                    p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(hint));
+                    p.playSound(p.getLocation(),Sound.BLOCK_AMETHYST_BLOCK_CHIME,.5f,1.4f);
+                }
+            }
+        }
+    }
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
-        if(e.getHand()!=EquipmentSlot.HAND||e.getClickedBlock()==null)return;
+        if(e.getClickedBlock()==null)return;
         Player p=e.getPlayer();AstralMazmods.Run r=host.runs.get(p.getWorld().getName());if(!host.member(p,r))return;
         Block b=e.getClickedBlock();
         for(var s:entries(r,"secrets")){
-            if(same(b,pos(s,"trigger"))){e.setCancelled(true);
-                if(!e.getAction().isRightClick())return;
+            if(same(b,pos(s,"trigger"))){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);
+                if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick())return;
+                p.clearActiveItem();
                 if(s.getString("type").equals("pared_falsa")&&!opened.getOrDefault(r.world,Map.of()).containsKey(s.getName()))return;
                 found(p,r,s.getName());return;
             }
-            if(s.getString("type").equals("pared_falsa")&&points(s,"walls").stream().anyMatch(x->same(b,x))){e.setCancelled(true);if(e.getAction().isLeftClick())openWall(r,s);return;}
+            if(s.getString("type").equals("pared_falsa")&&points(s,"walls").stream().anyMatch(x->same(b,x))){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);if(e.getHand()==EquipmentSlot.HAND&&e.getAction().isLeftClick()){p.clearActiveItem();openWall(r,s);}return;}
         }
         for(var s:entries(r,"puzzles")){
             String id=s.getName(),kind=s.getString("type");List<List<Integer>> nodes=points(s,"nodes");
-            if(same(b,pos(s,"chest"))){e.setCancelled(true);if(e.getAction().isRightClick()&&r.solved.contains(id)&&r.solved.add(id+".claimed")){
+            if(same(b,pos(s,"chest"))){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);if(e.getHand()==EquipmentSlot.HAND&&e.getAction().isRightClick()&&r.solved.contains(id)&&r.solved.add(id+".claimed")){
+                p.clearActiveItem();
                 for(Player member:p.getWorld().getPlayers())if(host.member(member,r))reward(member,"cristal_refinado");
             }return;}
             if(r.solved.contains(id))continue;
             if(kind.equals("memoria_bloques")&&same(b,pos(s,"start"))&&e.getAction().isRightClick()){
-                e.setCancelled(true);if(r.playing.add(id)){r.steps.put(id,0);show(r,s);}return;
+                e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);
+                if(e.getHand()!=EquipmentSlot.HAND)return;
+                p.clearActiveItem();if(r.playing.add(id)){r.steps.put(id,0);show(r,s);}return;
             }
             int index=-1;for(int i=0;i<nodes.size();i++)if(same(b,nodes.get(i)))index=i;
             if(index<0)continue;
-            e.setCancelled(true);if(!e.getAction().isRightClick()&&!e.getAction().isLeftClick())return;
+            e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);
+            if(e.getHand()!=EquipmentSlot.HAND||(!e.getAction().isRightClick()&&!e.getAction().isLeftClick()))return;
+            p.clearActiveItem();
             if(kind.equals("palancas_orden")){
                 if(e.getAction().isLeftClick())return;
-                int n=r.steps.getOrDefault(id,0);r.steps.put(id,index==n?n+1:0);
-                p.sendMessage(index==n?"§aPalanca correcta: "+(n+1)+"/"+nodes.size():"§cEse orden no era. Empezá de nuevo.");
-                if(r.steps.get(id)==nodes.size())solved(r,s);return;
+                int size=nodes.size();
+                boolean[] target=leverTarget(r,id,size);
+                boolean[] cur=r.leverStates.computeIfAbsent(id,k->new boolean[size]);
+                cur[index]=!cur[index];
+                // Actualizar visualmente la palanca para la party sin modificar el mapa base
+                if(b.getBlockData() instanceof org.bukkit.block.data.Powerable pw){
+                    var copy=(org.bukkit.block.data.Powerable)pw.clone();
+                    copy.setPowered(cur[index]);
+                    for(Player member:b.getWorld().getPlayers())if(host.member(member,r))member.sendBlockChange(b.getLocation(),copy);
+                }
+                int exact=0;for(int i=0;i<size;i++)if(cur[i]==target[i])exact++;
+                r.steps.put(id,exact);
+                if(exact==size){
+                    p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize("§a✦ ¡Combinación exacta ("+size+"/"+size+")! Cofre desbloqueado."));
+                    solved(r,s);
+                }else{
+                    String msg="§eCombinación: §f"+exact+"/"+size+" §epalancas están bien.";
+                    p.sendActionBar(net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer.legacySection().deserialize(msg));
+                    p.sendMessage(msg);
+                    p.playSound(b.getLocation(),Sound.BLOCK_LEVER_CLICK,.7f,cur[index]?1.1f:0.8f);
+                }
+                return;
             }
             if(kind.equals("memoria_bloques")&&r.playing.contains(id)&&!r.playing.contains(id+".show")){
                 int n=r.steps.getOrDefault(id,0);int[] order=sequence(r,id,nodes.size());
@@ -145,6 +249,7 @@ final class AstralMazSecrets implements Listener {
     }
     void tick(AstralMazmods.Run r){
         World w=Bukkit.getWorld(r.world);if(w==null)return;
+        sendNearbyHints(r,w);
         for(var s:entries(r,"puzzles")){
             if(r.solved.contains(s.getName()))continue;
             if(s.getString("type").equals("placas_simultaneas")){

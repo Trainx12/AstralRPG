@@ -16,9 +16,9 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&740 paginas de la historia de AstralRPG'
-    - '&7escondidas por el mundo y 6 ruinas con'
-    - '&7acertijos.'
+    - '&740 paginas escondidas, 6 ruinas con'
+    - '&7acertijos y 5 misiones nuevas del'
+    - '&7Cronista con premios.'
     - '&7Incluye decisiones de historia y el'
     - '&7duelo contra el Eco del Primer'
     - '&7Guardian.'
@@ -33,9 +33,9 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&740 paginas de la historia de AstralRPG'
-    - '&7escondidas por el mundo y 6 ruinas con'
-    - '&7acertijos.'
+    - '&740 paginas escondidas, 6 ruinas con'
+    - '&7acertijos y 5 misiones nuevas del'
+    - '&7Cronista con premios.'
     - '&7Incluye decisiones de historia y el'
     - '&7duelo contra el Eco del Primer'
     - '&7Guardian.'
@@ -50,9 +50,9 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&740 paginas de la historia de AstralRPG'
-    - '&7escondidas por el mundo y 6 ruinas con'
-    - '&7acertijos.'
+    - '&740 paginas escondidas, 6 ruinas con'
+    - '&7acertijos y 5 misiones nuevas del'
+    - '&7Cronista con premios.'
     - '&7Incluye decisiones de historia y el'
     - '&7duelo contra el Eco del Primer'
     - '&7Guardian.'
@@ -67,10 +67,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
-    - '&7Encuentra paginas explorando, resuelve'
-    - '&7las 6 ruinas marcadas en el Atlas'
-    - '&7y reclama premios cada 10 paginas'
-    - '&7(incluye el set Reliquia Antigua).'
+    - '&7Encuentra paginas (la Brujula Astral'
+    - '&7marca el secreto mas cercano),'
+    - '&7resuelve las 6 ruinas'
+    - '&7y entrega cada mision del Cronista'
+    - '&7para ganar plata, materiales,'
+    - '&7fragmentos y cajas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -82,10 +84,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Encuentra paginas explorando, resuelve'
-    - '&7las 6 ruinas marcadas en el Atlas'
-    - '&7y reclama premios cada 10 paginas'
-    - '&7(incluye el set Reliquia Antigua).'
+    - '&7Encuentra paginas (la Brujula Astral'
+    - '&7marca el secreto mas cercano),'
+    - '&7resuelve las 6 ruinas'
+    - '&7y entrega cada mision del Cronista'
+    - '&7para ganar plata, materiales,'
+    - '&7fragmentos y cajas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -97,10 +101,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Encuentra paginas explorando, resuelve'
-    - '&7las 6 ruinas marcadas en el Atlas'
-    - '&7y reclama premios cada 10 paginas'
-    - '&7(incluye el set Reliquia Antigua).'
+    - '&7Encuentra paginas (la Brujula Astral'
+    - '&7marca el secreto mas cercano),'
+    - '&7resuelve las 6 ruinas'
+    - '&7y entrega cada mision del Cronista'
+    - '&7para ganar plata, materiales,'
+    - '&7fragmentos y cajas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -112,12 +118,12 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:ui_r/como_usa'
     lore:
-    - '&7Abre el Libro del Cronista desde Menu'
-    - '&7Astral: lee paginas, abre el Atlas de'
-    - '&7Ruinas,'
-    - '&7consulta tu Mision del Cronista y'
-    - '&7elige tu Decision (Conservar o'
-    - '&7Revelar) con clics.'
+    - '&7Abre el Cronista o el Libro del'
+    - '&7Cronista: elige entre historia/diarias'
+    - '&7de siempre o las'
+    - '&75 misiones nuevas con objetivo,'
+    - '&7progreso, premio visible y boton'
+    - '&7Entregar.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -129,12 +135,12 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Abre el Libro del Cronista desde Menu'
-    - '&7Astral: lee paginas, abre el Atlas de'
-    - '&7Ruinas,'
-    - '&7consulta tu Mision del Cronista y'
-    - '&7elige tu Decision (Conservar o'
-    - '&7Revelar) con clics.'
+    - '&7Abre el Cronista o el Libro del'
+    - '&7Cronista: elige entre historia/diarias'
+    - '&7de siempre o las'
+    - '&75 misiones nuevas con objetivo,'
+    - '&7progreso, premio visible y boton'
+    - '&7Entregar.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -146,12 +152,36 @@ items:
     display_name: '&6&lComo se usa'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Abre el Libro del Cronista desde Menu'
-    - '&7Astral: lee paginas, abre el Atlas de'
-    - '&7Ruinas,'
-    - '&7consulta tu Mision del Cronista y'
-    - '&7elige tu Decision (Conservar o'
-    - '&7Revelar) con clics.'
+    - '&7Abre el Cronista o el Libro del'
+    - '&7Cronista: elige entre historia/diarias'
+    - '&7de siempre o las'
+    - '&75 misiones nuevas con objetivo,'
+    - '&7progreso, premio visible y boton'
+    - '&7Entregar.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_izq':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&e&lLibro del Cronista'
+    item_model: 'astral:items_expansion/libro_cronista'
+    lore:
+    - '&740 paginas, 6 ruinas y 5 misiones nuevas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: CHEST
+    slot: 43
+    amount: 1
+    display_name: '&6&lPremios de Misiones'
+    item_model: 'astral:ui_r/premios'
+    lore:
+    - '&7Plata, materiales, fragmentos y cajas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -160,7 +190,7 @@ items:
     material: PAPER
     slot: 40
     amount: 1
-    display_name: '&a&lAbrir Libro del Cronista'
+    display_name: '&a&lAbrir Cronista y Ruinas'
     item_model: 'astral:ui_r/abrir_sistema'
     lore:
     - '&7Abre la ventana de este sistema ahora.'
@@ -210,7 +240,7 @@ items:
     material: NETHER_STAR
     slot: 49
     amount: 1
-    display_name: '&d&l11/11 · Libro del Cronista'
+    display_name: '&d&l11/11 · Cronista y Ruinas'
     lore:
     - '&7Usa Anterior / Siguiente para recorrer'
     - '&7los 11 sistemas de la Expansion.'
@@ -225,7 +255,7 @@ items:
     display_name: '&b&lSiguiente'
     item_model: 'astral:ui_r/siguiente'
     lore:
-    - '&7Ver: &fSets y Ascender'
+    - '&7Ver: &fSets de Armadura'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

@@ -1,6 +1,6 @@
 # Sets de armadura — E1
 
-Preparado oculto; sin desplegar. `/sets publico si|no` y `/ascender publico si|no`, permiso OP; por defecto solo ByTrainx.
+Preparado oculto; sin desplegar. `/sets publico si|no`, permiso OP; por defecto solo ByTrainx. La Forja normal es la única forma de subir de tier conservando mejoras (Ascender retirado).
 
 Las seis clases comunes reciben los bonus de esta tanda además de sus bonus históricos. Se sigue el plan E1 específico (el resumen de expansión decía que las comunes no tenían bonus). Los requisitos vigentes son de habilidad de clase: ReqArmadura elimina Defensa antigua; E1 no lo revierte.
 
@@ -23,22 +23,4 @@ Especiales de tier inferior: Defensa por pieza = `round(DEFENSA_SET[wt] × repar
 
 Equipo leído por eventos (entrada, inventario, equipo, respawn, cambio de mundo). Solo quien lleva especiales tiene una tarea cada segundo que mira el score de tier y refresca si cambió; no hay barrido global por tick. El lore en inventario puede refrescarse al abrirlo. Partículas de activación respetan `astral.fx` y `astral.fx.armadura` por observador.
 
-## Ascender
-
-`/menu` → Guía (clic derecho, privado) → `/sets`; `/ascender` cotiza la pieza de la mano y `/ascender confirmar` confirma durante 30 s. También `/ascender` desde la Forja: no se reemplazan recetas ni `forge/r`, por lo que ForjarTodo no puede pisarlo. Se necesita Vault con economía; sin proveedor no cobra ni transforma. Materiales: 50% de **cada ingrediente** de la receta destino, redondeado hacia arriba, excluyendo la pieza anterior.
-
-| Tier destino | Plata |
-|---|---:|
-| 2 | 2,500 |
-| 3 | 7,500 |
-| 4 | 20,000 |
-| 5 | 50,000 |
-| 6 | 125,000 |
-| 7 | 300,000 |
-| 8 | 750,000 |
-| 9 | 1,800,000 |
-| 10 | 4,500,000 |
-
-T6+ exige renacimiento y Santuario para todos, incluso OP. T+1 debe existir: no se inventan T2/T4/T6/T8 de las clases discontinuas. Esos saltos siguen disponibles en la Forja histórica a su costo original. Conserva encantamientos, gemas, reforja/PDC, +N, nombre personalizado, modificadores personales y desgaste absoluto. La receta nueva actualiza base, aspecto, requisitos y estadísticas; por seguridad se rechaza si falta el complemento final o el objeto cambió desde la cotización.
-
-Los efectos temporales de velocidad/minería usan atributos propios, equivalentes a +20%, para poder retirarlos al quitar equipo o entrar en arenas sin borrar pociones ajenas. Los valores mecánicos viven en RULES, en este generador. El menú nativo reutiliza la cabecera y los modelos existentes del Atlas; no cambia assets del pack.
+Los efectos temporales de velocidad/minería usan atributos propios, equivalentes a +20%, para poder retirarlos al quitar equipo o entrar en arenas sin borrar pociones ajenas. Los valores mecánicos viven en RULES, en este generador.

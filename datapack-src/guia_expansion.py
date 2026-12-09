@@ -1,16 +1,19 @@
 # -*- coding: utf-8 -*-
 """Guia Astral: integracion de los 11 sistemas de la Expansion 12/2026 directo en el indice de la Guia
 (08/12/2026, regla del dueno: NO un apartado "Novedades / Lo nuevo"; cada sistema va en su seccion
-del indice con su pagina ilustrada tipo 21-guia-sets-ascender y boton "Abrir sistema").
+del indice con su pagina ilustrada, crafteos/recetas con items reales y boton "Abrir sistema").
 
 Mientras PUBLICA sea False:
-- Los jugadores comunes ven el indice publico (guia_astral..3, 29 entradas, ya sin "Novedades").
+- Los jugadores comunes ven el indice publico (guia_astral..3) exactamente igual que en vivo.
 - ByTrainx es redirigido automaticamente al indice expandido (guia_astral_exp..4, 40 entradas en 4 paginas
-  con fondos propios en PUA libre 0xE380..0xE3FF) donde los 11 sistemas aparecen repartidos en sus secciones.
-- Cada pagina g_guia_exp_<sid> usa su fondo ilustrado HD 2x estilo 21-guia-sets-ascender (PUA libre
-  0xF500..0xF5FF) con "Solo ByTrainx", Que es, Como se consigue, Como se usa (sin depender de comandos)
-  y el boton "Abrir sistema".
+  con fondos propios en PUA libre 0xE380..0xE3FF) donde no existe "Novedades" (pasa a "Vacio y Alas") y
+  los 11 sistemas aparecen como categorias propias.
+- Cada pagina g_guia_exp_<sid> usa su fondo ilustrado HD 2x (PUA libre 0xF500..0xF5FF) con "Solo ByTrainx",
+  Que es, Como se consigue, Como se usa, acceso a Crafteos y Recetas con items reales (cuando aplica) y
+  boton "Abrir sistema" (en Clanes: Crear clan, Mi clan y Ver clanes sin comandos).
 """
+from pathlib import Path
+from PIL import Image
 import guia_cofre as g
 import guia_nuevo as N
 import rediseno_menus as R
@@ -42,20 +45,31 @@ def _icono(model, material='minecraft:paper'):
     return {'id': material, 'components': {'minecraft:item_model': model}}
 
 
+def _it(name, material, model=None, lore=(), amount=1, glow=False):
+    out = dict(material=material, name=name, lore=list(lore))
+    if model:
+        out['model'] = model
+    if amount and amount != 1:
+        out['amount'] = min(int(amount), 64)
+    if glow:
+        out['glow'] = True
+    return out
+
+
 # (id, titulo, short_indice, insertar_despues_de_short, material, item_model, comando, que_es, como_consigue, como_usa)
 SISTEMAS = [
     (
-        'sets', 'Sets y Ascender', 'Sets', 'Agua',
+        'sets', 'Sets de Armadura', 'Sets', 'Agua',
         'DIAMOND_CHESTPLATE', 'astral:menu/icon_equipo', 'sets',
-        ['Usar 2 o 4 piezas del mismo set activa bonus extra.',
-         'Los sets de clase piden mismo tier; los especiales se adaptan a tu tier (90%).'],
-        ['Forja sets de clase en la Forja Astral o consigue sets especiales jugando.',
-         'Ascender sube de tier una pieza especial con materiales y monedas.'],
-        ['Abre Sets y Ascender desde Menu Astral -> Equipo o el boton de abajo.',
-         'Desde la ventana puedes ver tu set activo, la Tabla de sets y abrir Ascender sin comandos.'],
+        ['Usar 2 o 4 piezas del mismo set activa bonus extra de combate, magia o recoleccion.',
+         'Los sets de clase piden mismo tier; los especiales se adaptan automaticamente a tu tier (90%).'],
+        ['Forja sets de clase en la Forja Astral (que sube de tier conservando mejoras).',
+         'Consigue sets especiales jugando en bosses, eventos, colecciones y ruinas.'],
+        ['Abre Sets de Armadura desde Menu Astral o el boton de abajo.',
+         'Consulta tus 4 piezas equipadas, los bonus activos de 2p/4p y la Tabla completa de sets.'],
     ),
     (
-        'armaduras', 'Armaduras Especiales', 'Armaduras', 'Sets',
+        'armaduras', 'Armaduras Especiales', 'Arm.Esp.', 'Sets',
         'PAPER', 'astral:escarcha_helmet', 'armadurasnuevas',
         ['8 armaduras especiales unicas con bonus propios de 2 y 4 piezas:',
          'Escarcha, Tormenta, Paladin Solar, Nigromante, Reliquia, Golem, Espectro y Dragon.'],
@@ -72,7 +86,7 @@ SISTEMAS = [
         ['Fabrica la Olla o la Mesa de Alquimia y colocala en el suelo.',
          'Cada receta pide ingredientes y un nivel de coleccion.'],
         ['Clic derecho en la Olla o Mesa de Alquimia para cocinar/preparar con un clic.',
-         'Abre recetas o Efectos Activos directo desde el Menu Astral sin comandos.'],
+         'Revisa los crafteos con items reales en el boton Recetas o abre Cocina directo.'],
     ),
     (
         'accesorios', 'Accesorios y Raros', 'Accesor.', 'Talismanes',
@@ -80,7 +94,7 @@ SISTEMAS = [
         ['42 accesorios (14 lineas x 3 etapas) que van en tu Bolsa y suman Poder Magico y stats.',
          'No ocupan tu inventario y no se pierden al morir.'],
         ['Caen de mobs, cofres, colecciones y drops raros.',
-         'Combina 3 iguales en la ventana Mejorar Accesorio para subir de etapa.'],
+         'Combina 3 copias iguales en Mejorar Accesorio para subir de etapa (I -> II -> III).'],
         ['Abre tu Bolsa desde Menu Astral -> Accesorios: clic para guardar/sacar,',
          'botones interactivos para Ampliar, Afinacion, Mejorar, Catalogo y Drops Raros.'],
     ),
@@ -97,18 +111,18 @@ SISTEMAS = [
     (
         'pesca', 'Pesca Astral', 'Pesca', 'Arbol Min',
         'FISHING_ROD', 'astral:items_expansion/cana_t1_t2', 'pesca',
-        ['Canas por tier (incluye cana de lava), carnadas, arpon, 12 peces trofeo y 11 criaturas marinas.',
-         'Incluye el Leviatan legendario en el Oceano Astral.'],
-        ['Fabrica canas, carnadas y arpon en la pestana Fabricar de la ventana de Pesca.',
-         'Pesca en agua o lava para sacar trofeos y pelear contra criaturas marinas.'],
-        ['Abre Pesca desde Menu Astral -> Pesca: elige Canas, Carnadas, Arpon, Fabricar,',
-         'Peces, Criaturas o Trofeos todo con clics, sin comandos.'],
+        ['Canas por tier (y cana de lava), carnadas, 12 peces trofeo y 11 criaturas marinas.',
+         'Cada item pescado tiene uso real indicado en su ficha ("Sirve para:...").'],
+        ['Materiales marinos: fabrican canas, carnadas, Arpon Abisal, Cana de Batalla y accesorios.',
+         'Trofeos por calidad (Bronce/Plata/Oro/Diamante): coleccion + venta por plata o canje de premios.'],
+        ['Abre Pesca desde Menu Astral -> Pesca: fabrica equipo, vende trofeos por plata acorde a la',
+         'economia (hasta millones en Diamante/Leviatan) o consulta tus colecciones marinas.'],
     ),
     (
         'colecciones', 'Colecciones y Bestiario', 'Coleccion', 'Bestiario',
         'BOOK', 'astral:menu/icon_colecciones', 'colecciones',
         ['Todo lo que picas, talas, pescas, cosechas o cazas suma a tu coleccion (retroactivo).',
-         'El Bestiario registra mobs hostiles y da hasta +15% dano y defensa contra ellos.'],
+         'El Bestiario registra mobs hostiles (unificando variantes de mazmorra) hasta +15% dano/defensa.'],
         ['Suben solas jugando; cada nivel desbloquea premios, titulos y recetas nuevas.'],
         ['Abre Colecciones o Bestiario desde Menu Astral: navega categorias y paginas,',
          'y haz clic en una coleccion completa para equipar su titulo.'],
@@ -118,18 +132,18 @@ SISTEMAS = [
         'PAPER', 'astral:items_expansion/contrato_caza', 'cazas',
         ['Contratos de caza nivel I a V contra 4 jefes: Rey de la Colmena, Lobo Eclipse,',
          'Senor de las Brasas y Coloso del Vacio.'],
-        ['Elige un contrato en el Gremio o con la Maestra del Gremio, completa las bajas',
-         'y derrota al jefe para ganar plata, materiales y piezas de armadura de caza.'],
+        ['Elige un contrato en el Gremio, completa las bajas y derrota al jefe para ganar',
+         'plata, materiales de caza (32 por pieza de armadura), armas raras y trofeos.'],
         ['Todo desde ventanas: elige nivel con - / +, acepta el contrato, y en Contrato de Caza',
-         'usa los botones Invocar jefe, Cobrar, Cancelar o Ranking sin comandos.'],
+         'usa Invocar jefe, Cobrar, Cancelar, Forjar armadura o Ranking sin comandos.'],
     ),
     (
-        'mazmods', 'Mazmorras Semanales', 'Maz.Sem.', 'Misiones',
+        'mazmods', 'Mazmorras de la Semana', 'Maz.Sem.', 'Misiones',
         'PAPER', 'astral:items_expansion/menu/nota_s_plus', 'mazmods',
         ['Cada lunes 05:00 cambia un desafio y una bendicion en todas las mazmorras (salvo Infinita).',
          'Al terminar recibes una nota (S+ a C) y entras al ranking semanal.'],
-        ['Busca secretos (palancas, paredes falsas, parkour) y salas de acertijo en cada mazmorra',
-         'para mejorar tu nota y ganar premios semanales.'],
+        ['Busca secretos con pistas cercanas (palancas, paredes falsas, parkour) y salas de acertijo',
+         'en cada mazmorra para mejorar tu nota y ganar premios semanales.'],
         ['Abre Mazmorras de la Semana desde Menu Astral para ver los modificadores activos,',
          'tu reporte, secretos, acertijos y el ranking semanal en ventana.'],
     ),
@@ -139,20 +153,153 @@ SISTEMAS = [
         ['Funda o unete a un clan: banco compartido, cofre compartido, misiones semanales y nivel 1 a 20.',
          'Subir nivel da mas cupo, cofre mas grande y bonus de plata.'],
         ['Crear un clan cuesta 25.000$ desde la ventana Crear Clan; los miembros aportan XP jugando.'],
-        ['Todo en ventanas interactivas: Mi Clan, Banco del Clan (10k/100k/1M/Mitad/Todo/Otra),',
-         'Cofre, Miembros, Crear Clan / Invitar con cabezas conectadas y Lista de Clanes.'],
+        ['Usa los botones de abajo sin comandos: Crear clan, Mi clan (banco, cofre, miembros,',
+         'invitar jugadores conectados) o Ver clanes del servidor.'],
     ),
     (
-        'lore', 'Libro del Cronista', 'Cronista', 'Vacio',
+        'lore', 'Cronista y Ruinas', 'Cronista', 'Vacio',
         'PAPER', 'astral:items_expansion/libro_cronista', 'lore',
-        ['40 paginas de la historia de AstralRPG escondidas por el mundo y 6 ruinas con acertijos.',
+        ['40 paginas escondidas, 6 ruinas con acertijos y 5 misiones nuevas del Cronista con premios.',
          'Incluye decisiones de historia y el duelo contra el Eco del Primer Guardian.'],
-        ['Encuentra paginas explorando, resuelve las 6 ruinas marcadas en el Atlas',
-         'y reclama premios cada 10 paginas (incluye el set Reliquia Antigua).'],
-        ['Abre el Libro del Cronista desde Menu Astral: lee paginas, abre el Atlas de Ruinas,',
-         'consulta tu Mision del Cronista y elige tu Decision (Conservar o Revelar) con clics.'],
+        ['Encuentra paginas (la Brujula Astral marca el secreto mas cercano), resuelve las 6 ruinas',
+         'y entrega cada mision del Cronista para ganar plata, materiales, fragmentos y cajas.'],
+        ['Abre el Cronista o el Libro del Cronista: elige entre historia/diarias de siempre o las',
+         '5 misiones nuevas con objetivo, progreso, premio visible y boton Entregar.'],
     ),
 ]
+
+
+# Crafteos y recetas reales por sistema (items con item_model real -> paginas g_guia_exp_rec_<sid>[_<n>])
+# Formato de cada receta: (rid, titulo, metodo_lore, result_item, [9 slots 3x3: None o item_dict])
+RECETAS_EXP = {
+    'cocina': [
+        ('olla', 'Olla de Cocina', ['Mesa de crafteo (3x3)', 'Colocala en el suelo y haz clic derecho para cocinar.'],
+         _it('&6&lOlla de Cocina', 'PAPER', 'astral:e6/olla', ['&7Estacion para cocinar comidas de 30 min.'], glow=True),
+         [None, None, None,
+          _it('&fLingote de hierro', 'IRON_INGOT'), _it('&fCaldero', 'CAULDRON'), _it('&fLingote de hierro', 'IRON_INGOT'),
+          _it('&fLingote de hierro', 'IRON_INGOT'), _it('&fFogata', 'CAMPFIRE'), _it('&fLingote de hierro', 'IRON_INGOT')]),
+        ('alquimia', 'Mesa de Alquimia', ['Mesa de crafteo (3x3)', 'Colocala en el suelo y haz clic derecho para preparar pociones.'],
+         _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/mesa_alquimia', ['&7Estacion para elixires y pociones de combate.'], glow=True),
+         [None, _it('&fSoporte de pociones', 'BREWING_STAND'), None,
+          _it('&fLingote de oro', 'GOLD_INGOT'), _it('&fCaldero', 'CAULDRON'), _it('&fLingote de oro', 'GOLD_INGOT'),
+          _it('&fAmatista', 'AMETHYST_SHARD'), _it('&fObsidiana', 'OBSIDIAN'), _it('&fAmatista', 'AMETHYST_SHARD')]),
+        ('estofado', 'Estofado Astral (+15% Vida)', ['Olla de Cocina · Coleccion Trigo Nv. 3', 'Bonus de 30 minutos.'],
+         _it('&6&lEstofado Astral', 'PAPER', 'astral:e6/estofado_astral', ['&a+15% Vida maxima (30 min)', '&7Se prepara en la Olla de Cocina.']),
+         [_it('&fCarne cocida', 'COOKED_BEEF', amount=2), _it('&fZanahoria', 'CARROT', amount=2), _it('&fPapa', 'POTATO', amount=2),
+          None, _it('&fCuenco', 'BOWL'), None,
+          None, None, None]),
+        ('elixir', 'Elixir de Poder (+12% Dano)', ['Mesa de Alquimia · Coleccion Blaze Nv. 4', 'Bonus de combate (15 min).'],
+         _it('&d&lElixir de Poder', 'PAPER', 'astral:e6/elixir_poder', ['&c+12% Dano (15 min)', '&7Se prepara en la Mesa de Alquimia.']),
+         [_it('&fPolvo de Blaze', 'BLAZE_POWDER', amount=2), _it('&fVerruga del Nether', 'NETHER_WART', amount=2), _it('&fFrasco de cristal', 'GLASS_BOTTLE'),
+          None, None, None,
+          None, None, None]),
+    ],
+    'pesca': [
+        ('cana_t1', 'Cana Astral T1-T2', ['Ventana Pesca -> Fabricar', 'Primera cana astral (+10% velocidad, +0.5% criatura).'],
+         _it('&b&lCana Astral T1-T2', 'FISHING_ROD', 'astral:items_expansion/cana_t1_t2', ['&7+10% velocidad · +0.5% criaturas']),
+         [_it('&fCana vanilla', 'FISHING_ROD'), _it('&fLingote de hierro', 'IRON_INGOT', amount=8), _it('&fHilo', 'STRING', amount=16),
+          None, None, None, None, None, None]),
+        ('cana_t5', 'Cana Astral T5-T6', ['Ventana Pesca -> Fabricar', 'Usa materiales de criaturas marinas.'],
+         _it('&b&lCana Astral T5-T6', 'FISHING_ROD', 'astral:items_expansion/cana_t5_t6', ['&7+30% velocidad · +1.5% criaturas']),
+         [_it('&fCana Astral T3-T4', 'FISHING_ROD', 'astral:items_expansion/cana_t3_t4'), _it('&fLingote de oro', 'GOLD_INGOT', amount=8), _it('&bCoral Ahogado', 'PAPER', 'astral:items_expansion/coral_ahogado', amount=4),
+          _it('&bTinta Abisal', 'PAPER', 'astral:items_expansion/tinta_abisal', amount=4), _it('&fHilo', 'STRING', amount=16), None,
+          None, None, None]),
+        ('cana_lava', 'Cana de Lava (T5+)', ['Ventana Pesca -> Fabricar', 'Permite pescar en lava del Nether.'],
+         _it('&6&lCana de Lava', 'FISHING_ROD', 'astral:items_expansion/cana_lava', ['&6Pesca en lava del Nether', '&7+30% velocidad · +1.5% criaturas']),
+         [_it('&fCana Astral T5-T6', 'FISHING_ROD', 'astral:items_expansion/cana_t5_t6'), _it('&fVara de Blaze', 'BLAZE_ROD', amount=8), _it('&6Escama de Salamandra', 'PAPER', 'astral:items_expansion/escama_salamandra', amount=4),
+          _it('&6Nucleo Magma Marino', 'PAPER', 'astral:items_expansion/nucleo_magma_marino', amount=2), _it('&fObsidiana', 'OBSIDIAN', amount=16), None,
+          None, None, None]),
+        ('arpon', 'Arpon Abisal', ['Ventana Pesca -> Fabricar', 'Arma marina de largo alcance (usa materiales de Pesca).'],
+         _it('&b&lArpon Abisal', 'TRIDENT', 'astral:e7/arpon_abisal', ['&7Arma especial de Pesca Astral.']),
+         [_it('&bDiente de Tiburon', 'PAPER', 'astral:items_expansion/diente_tiburon', amount=8), _it('&bEscama de Serpiente', 'PAPER', 'astral:items_expansion/escama_serpiente', amount=16), _it('&fLingote de hierro', 'IRON_INGOT', amount=32),
+          None, None, None, None, None, None]),
+        ('cana_batalla', 'Cana de Batalla', ['Ventana Pesca -> Fabricar', 'Cana ofensiva que aturde enemigos con materiales de Pesca.'],
+         _it('&d&lCana de Batalla', 'FISHING_ROD', 'astral:e7/cana_batalla', ['&7Arma especial de Pesca Astral.']),
+         [_it('&bCaparazon de Cangrejo', 'PAPER', 'astral:items_expansion/caparazon_cangrejo', amount=16), _it('&bBateria de Anguila', 'PAPER', 'astral:items_expansion/bateria_anguila', amount=8), _it('&fHilo', 'STRING', amount=32),
+          None, None, None, None, None, None]),
+        ('carnada_trofeos', 'Carnada de Trofeos', ['Ventana Pesca -> Fabricar', 'Aumenta la probabilidad de peces trofeo (15% -> 35%).'],
+         _it('&e&lCarnada de Trofeos', 'PAPER', 'astral:items_expansion/carnada_trofeos', ['&7Sube chance de peces trofeo al 35%.']),
+         [_it('&fBacalao crudo', 'COD', amount=4), _it('&fPepita de oro', 'GOLD_NUGGET', amount=8), _it('&bTinta Abisal', 'PAPER', 'astral:items_expansion/tinta_abisal', amount=2),
+          None, None, None, None, None, None]),
+    ],
+    'accesorios': [
+        ('mejora_etapa', 'Subir Accesorio de Etapa', ['Ventana Accesorios -> Mejorar', 'Combina 3 copias iguales (I -> II o II -> III).'],
+         _it('&d&lAccesorio Etapa II / III', 'PAPER', 'astral:e7/cronista_3', ['&7Mas Poder Magico y mejores stats.', '&7Todo desde la ventana Mejorar Accesorio.'], glow=True),
+         [_it('&bAccesorio igual #1', 'PAPER', 'astral:e7/cronista_1'), _it('&bAccesorio igual #2', 'PAPER', 'astral:e7/cronista_1'), _it('&bAccesorio igual #3', 'PAPER', 'astral:e7/cronista_1'),
+          None, None, None, None, None, None]),
+        ('brujula', 'Brujula Astral (Exploracion)', ['Drop raro / premio de exploracion', 'Clic derecho: marca secreto mas cercano.', 'Agachado + clic derecho: lista 3 secretos cercanos.'],
+         _it('&d&lBrujula Astral', 'CARROT_ON_A_STICK', 'astral:e7/brujula_astral', ['&7Herramienta de exploracion (sin dano).', '&eClic derecho: &7estrella y flecha al secreto cercano.'], glow=True),
+         [None, _it('&dEstrella del Nether', 'NETHER_STAR'), None,
+          _it('&fAmatista', 'AMETHYST_SHARD'), _it('&fBrujula', 'COMPASS'), _it('&fAmatista', 'AMETHYST_SHARD'),
+          None, _it('&bPagina del Cronista', 'PAPER', 'astral:items_expansion/libro_cronista'), None]),
+    ],
+    'cazas': [
+        ('armadura_colmena', 'Pieza Set Rey de la Colmena', ['Gremio de Cazadores -> Forjar armadura', '32 Quitina de la Colmena por cualquier pieza.'],
+         _it('&a&lCasco de la Colmena', 'LEATHER_HELMET', 'astral:caza_colmena_helmet', ['&732 materiales del Rey de la Colmena.']),
+         [_it('&aQuitina de la Colmena', 'PAPER', 'astral:items_expansion/quitina_colmena', amount=32), None, None,
+          None, None, None, None, None, None]),
+        ('armadura_eclipse', 'Pieza Set Lobo Eclipse', ['Gremio de Cazadores -> Forjar armadura', '32 Colmillo Lunar por cualquier pieza.'],
+         _it('&5&lCasco del Eclipse', 'LEATHER_HELMET', 'astral:caza_eclipse_helmet', ['&732 materiales del Lobo Eclipse.']),
+         [_it('&5Colmillo Lunar', 'PAPER', 'astral:items_expansion/colmillo_lunar', amount=32), None, None,
+          None, None, None, None, None, None]),
+        ('armadura_brasas', 'Pieza Set Senor de las Brasas', ['Gremio de Cazadores -> Forjar armadura', '32 Brasa Eterna por cualquier pieza.'],
+         _it('&6&lCasco de las Brasas', 'LEATHER_HELMET', 'astral:caza_brasas_helmet', ['&732 materiales del Senor de las Brasas.']),
+         [_it('&6Brasa Eterna', 'PAPER', 'astral:items_expansion/brasa_eterna', amount=32), None, None,
+          None, None, None, None, None, None]),
+        ('armadura_vacio', 'Pieza Set Coloso del Vacio', ['Gremio de Cazadores -> Forjar armadura', '32 Fragmento del Abismo por cualquier pieza.'],
+         _it('&d&lCasco del Vacio', 'LEATHER_HELMET', 'astral:caza_vacio_helmet', ['&732 materiales del Coloso del Vacio.']),
+         [_it('&dFragmento del Abismo', 'PAPER', 'astral:items_expansion/fragmento_abismo', amount=32), None, None,
+          None, None, None, None, None, None]),
+    ],
+}
+
+# Items reales destacados en la fila 4 (slots 37 y 43) de cada pagina de sistema
+MUESTRAS_EXP = {
+    'sets': (
+        _it('&b&lSets de Clase (T1-T10)', 'DIAMOND_CHESTPLATE', 'astral:menu/icon_equipo',
+            ['&7Forja y sube de tier en la Forja Astral', '&7conservando mejoras y encantamientos.']),
+        _it('&d&lSets Especiales (Adaptables)', 'LEATHER_HELMET', 'astral:dragon_estelar_helmet',
+            ['&7Se adaptan automaticamente a tu tier', '&7con bonus unicos de 2 y 4 piezas.']),
+    ),
+    'armaduras': (
+        _it('&b&lSet Escarcha & Tormenta', 'LEATHER_HELMET', 'astral:escarcha_helmet',
+            ['&7Yeti, lluvia y clima de Survival.', '&78 sets unicos con 32 piezas reales.']),
+        _it('&d&lSet Dragon & Espectro', 'LEATHER_HELMET', 'astral:dragon_estelar_helmet',
+            ['&7Dragon del End, noche y colecciones.', '&7Ve todas las piezas en Armaduras Especiales.']),
+    ),
+    'cocina': (
+        _it('&6&lOlla de Cocina', 'PAPER', 'astral:e6/olla', ['&7Comidas con bonus de 30 min.']),
+        _it('&d&lMesa de Alquimia', 'PAPER', 'astral:e6/mesa_alquimia', ['&7Elixires y pociones de combate.']),
+    ),
+    'accesorios': (
+        _it('&d&lBrujula Astral', 'CARROT_ON_A_STICK', 'astral:e7/brujula_astral', ['&7Encuentra paginas, ruinas y secretos.']),
+        _it('&b&lTalisman del Cronista III', 'PAPER', 'astral:e7/cronista_3', ['&742 accesorios en tu Bolsa permanente.']),
+    ),
+    'arbol': (
+        _it('&b&lCorazon Astral', 'PAPER', 'astral:ui_r/corazon', ['&7+3 puntos por nivel (retroactivo).']),
+        _it('&e&lHabilidades Mineras', 'DIAMOND_PICKAXE', 'astral:menu/icon_arbol_minero', ['&721 nodos + 3 habilidades activas.']),
+    ),
+    'pesca': (
+        _it('&b&lCana Astral', 'FISHING_ROD', 'astral:items_expansion/cana_t9_t10', ['&76 canas progresivas + cana de lava.']),
+        _it('&6&lPeces Trofeo y Mercader', 'COD', 'astral:items_expansion/pez_cometa', ['&7Coleccion + venta por plata segun calidad.']),
+    ),
+    'colecciones': (
+        _it('&a&lColecciones Retroactivas', 'BOOK', 'astral:menu/icon_colecciones', ['&7Suben solas picando, talando y pescando.']),
+        _it('&c&lBestiario Hostil', 'PAPER', 'astral:ui_r/bestiario', ['&7Hasta +15% dano y defensa por mob.']),
+    ),
+    'cazas': (
+        _it('&6&lContrato de Caza', 'PAPER', 'astral:items_expansion/contrato_caza', ['&7Niveles I a V contra 4 jefes nuevos.']),
+        _it('&a&lArmaduras de Caza', 'LEATHER_HELMET', 'astral:caza_colmena_helmet', ['&7Forjables con 32 materiales de caza.']),
+    ),
+    'mazmods': (
+        _it('&d&lNota S+ Semanal', 'PAPER', 'astral:items_expansion/menu/nota_s_plus', ['&7Mejor nota por secretos y acertijos.']),
+        _it('&e&lSecretos con Pistas', 'PAPER', 'astral:ui_r/secretos', ['&7Pistas al acercarte + palancas Mastermind.']),
+    ),
+    'lore': (
+        _it('&e&lLibro del Cronista', 'PAPER', 'astral:items_expansion/libro_cronista', ['&740 paginas, 6 ruinas y 5 misiones nuevas.']),
+        _it('&6&lPremios de Misiones', 'CHEST', 'astral:ui_r/premios', ['&7Plata, materiales, fragmentos y cajas.']),
+    ),
+}
 
 
 def _exp_menu_id(page):
@@ -161,8 +308,13 @@ def _exp_menu_id(page):
 
 
 def entradas_expansion(data):
-    """Reparte los 11 sistemas de la Expansion dentro de las secciones del indice de la Guia."""
-    base = list(N.entradas(data))
+    """Reparte los 11 sistemas de la Expansion como categorias propias del indice y quita 'Novedades'."""
+    base = []
+    for e in N.entradas(data):
+        if e['short'] == 'Novedades':
+            base.append(dict(e, caption='Vacio y Alas', short='Vacio'))
+        else:
+            base.append(e)
     for sid, titulo, short, after_short, material, model, _cmd, *_ in SISTEMAS:
         entry = dict(
             caption=titulo,
@@ -177,6 +329,46 @@ def entradas_expansion(data):
 
 def grupos_expansion(data):
     return g.pages(entradas_expansion(data))
+
+
+def _pagina_recetas_lista(sid, titulo, recetas, back_sys):
+    mid = f'{INDICE}_rec_{sid}'
+    lines = [f'menu_title: {g.q(g.title(g.BG_CHARS["general"], "Recetas · " + titulo))}', 'size: 54']
+    lines += abrir_dueno()
+    lines.append('items:')
+    content_slots = [r * 9 + c for r in range(1, 4) for c in range(1, 8)]
+    for n, (rid, rtit, metodo, res, _grid) in enumerate(recetas[:21]):
+        slot = content_slots[n]
+        it = dict(res)
+        it['name'] = '&e' + rtit
+        it['lore'] = list(res.get('lore', [])) + [''] + ['&7' + m for m in metodo] + ['', '&e» Clic para ver crafteo']
+        lines += g.yaml_item(f'rec_{n}', slot, it, ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {mid}_{rid}'])
+    lines += g.yaml_item('volver', 45, dict(material='PAPER', model='astral:ui_r/volver', name='&e&lVolver',
+                                            lore=[f'&7Volver a {titulo}']),
+                         ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {back_sys}'])
+    lines += g.yaml_item('cerrar', 53, dict(material='PAPER', model='astral:ui_r/cerrar', name='&c&lCerrar'),
+                         ['[sound] UI_BUTTON_CLICK', '[close]'])
+    return mid, '\n'.join(lines) + '\n'
+
+
+def _pagina_receta_detalle(sid, titulo, rid, rtit, metodo, res, grid, back_list):
+    mid = f'{INDICE}_rec_{sid}_{rid}'
+    lines = [f'menu_title: {g.q(g.title(g.BG_CHARS["receta_stellarity"], rtit))}', 'size: 54']
+    lines += abrir_dueno()
+    lines.append('items:')
+    for idx, (slot, ing) in enumerate(zip(g.INGREDIENTS, grid)):
+        if ing:
+            lines += g.yaml_item(f'ing_{idx}', slot, ing)
+    lines += g.yaml_item('resultado', g.OUTPUT, res)
+    info = dict(material='BOOK', name='&b&lComo se fabrica', lore=g.wrap(['&7' + m for m in metodo], 38))
+    for k, slot in enumerate(g.FORGE):
+        lines += g.yaml_item(f'metodo_{k}', slot, info if k == 0 else dict(name=info['name'], lore=info['lore'], model='astral:viajes/blank'))
+    lines += g.yaml_item('volver', 45, dict(material='PAPER', model='astral:ui_r/volver', name='&e&lVolver',
+                                            lore=[f'&7Volver a Recetas de {titulo}']),
+                         ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {back_list}'])
+    lines += g.yaml_item('cerrar', 53, dict(material='PAPER', model='astral:ui_r/cerrar', name='&c&lCerrar'),
+                         ['[sound] UI_BUTTON_CLICK', '[close]'])
+    return mid, '\n'.join(lines) + '\n'
 
 
 def pagina_sistema(idx, entry_data, back_menu):
@@ -207,17 +399,50 @@ def pagina_sistema(idx, entry_data, back_menu):
             )
             lines += g.yaml_item(f'{tid}_{k}', slot, it)
 
-    # Botón central inferior: Abrir sistema (slot 40, fila 4 col 4)
-    abrir = dict(
-        material='PAPER',
-        model='astral:ui_r/abrir_sistema',
-        name='&a&lAbrir ' + titulo,
-        lore=['&7Abre la ventana de este sistema ahora.', '', '&e» Clic para abrir'],
-        glow=True,
-    )
-    lines += g.yaml_item('abrir_sistema', 40, abrir, ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] {comando}<delay=3>'])
+    # Fila 4: botones interactivos y muestras con items reales
+    if sid == 'clanes':
+        # Clanes: botones directos SIN comandos para CREAR clan, MI CLAN y VER CLANES
+        lines += g.yaml_item(
+            'crear_clan', 38,
+            dict(material='PAPER', model='astral:ui_r/crear_clan', name='&a&lCrear Clan',
+                 lore=['&7Funda tu clan (25.000$) o acepta invitaciones', '&7sin escribir comandos.', '', '&e» Clic para abrir']),
+            ['[sound] UI_BUTTON_CLICK', '[close]', '[player] clan crear<delay=3>'],
+        )
+        lines += g.yaml_item(
+            'abrir_sistema', 40,
+            dict(material='PAPER', model='astral:items_expansion/menu/clan_estandarte', name='&6&lMi Clan',
+                 lore=['&7Abre tu panel de clan (banco, cofre,', '&7misiones, miembros e invitaciones).', '', '&e» Clic para abrir'],
+                 glow=True),
+            ['[sound] UI_BUTTON_CLICK', '[close]', '[player] clan menu<delay=3>'],
+        )
+        lines += g.yaml_item(
+            'ver_clanes', 42,
+            dict(material='PAPER', model='astral:ui_r/ranking', name='&b&lVer Clanes',
+                 lore=['&7Lista y ranking semanal de todos', '&7los clanes del servidor.', '', '&e» Clic para abrir']),
+            ['[sound] UI_BUTTON_CLICK', '[close]', '[player] clan lista<delay=3>'],
+        )
+    else:
+        if sid in MUESTRAS_EXP:
+            m_left, m_right = MUESTRAS_EXP[sid]
+            lines += g.yaml_item('muestra_izq', 37, m_left)
+            lines += g.yaml_item('muestra_der', 43, m_right)
+        if sid in RECETAS_EXP:
+            lines += g.yaml_item(
+                'recetas', 38,
+                dict(material='CRAFTING_TABLE', model='astral:ui_r/recetas', name='&e&lCrafteos y Recetas',
+                     lore=['&7Mira los ingredientes reales y como se', '&7fabrica el equipo de este sistema.', '', '&e» Clic para ver recetas']),
+                ['[sound] UI_BUTTON_CLICK', f'[openguimenu] {INDICE}_rec_{sid}'],
+            )
+        abrir = dict(
+            material='PAPER',
+            model='astral:ui_r/abrir_sistema',
+            name='&a&lAbrir ' + titulo,
+            lore=['&7Abre la ventana de este sistema ahora.', '', '&e» Clic para abrir'],
+            glow=True,
+        )
+        lines += g.yaml_item('abrir_sistema', 40, abrir, ['[sound] UI_BUTTON_CLICK', '[close]', f'[player] {comando}<delay=3>'])
 
-    # Navegación fila 5 (ref 21-guia-sets-ascender): Volver (45), Anterior (47), X/11 (49), Siguiente (51), Cerrar (53)
+    # Navegación fila 5: Volver (45), Anterior (47), X/11 (49), Siguiente (51), Cerrar (53)
     lines += g.yaml_item(
         'volver', 45,
         dict(material='PAPER', model='astral:ui_r/volver', name='&e&lVolver', lore=['&7Vuelve al indice de la Guia.']),
@@ -249,7 +474,7 @@ def pagina_sistema(idx, entry_data, back_menu):
 
 
 def menus(data=None):
-    """Genera las 4 paginas del indice expandido (guia_astral_exp..4) y las 11 paginas ilustradas de sistemas."""
+    """Genera las 4 paginas del indice expandido (guia_astral_exp..4), las 11 paginas de sistemas y sus recetas reales."""
     data = g.load() if data is None else data
     groups = grupos_expansion(data)
     if len(groups) > len(EXP_PAGE_CHARS):
@@ -285,10 +510,16 @@ def menus(data=None):
         out[mid] = '\n'.join(lines) + '\n'
 
     for idx, entry_data in enumerate(SISTEMAS):
-        sid = entry_data[0]
+        sid, titulo = entry_data[0], entry_data[1]
         dest = f'{INDICE}_{sid}'
         name, body = pagina_sistema(idx, entry_data, back_of.get(dest, _exp_menu_id(0)))
         out[name] = body
+        if sid in RECETAS_EXP:
+            list_id, list_body = _pagina_recetas_lista(sid, titulo, RECETAS_EXP[sid], name)
+            out[list_id] = list_body
+            for rid, rtit, metodo, res, grid in RECETAS_EXP[sid]:
+                d_id, d_body = _pagina_receta_detalle(sid, titulo, rid, rtit, metodo, res, grid, list_id)
+                out[d_id] = d_body
 
     return out
 
@@ -323,3 +554,27 @@ def assets(files, providers, source=None):
     groups = grupos_expansion(data)
     for page, chunk in enumerate(groups):
         g.tiles(g.index_panel(chunk, page, len(groups)), EXP_PAGE_CHARS[page], f'exp{page}', files, providers)
+
+
+def preview_indices(source=None, out_dir=None):
+    """Renderiza vistas previas PNG de cada pagina del indice expandido (guia_astral_exp..4)."""
+    data = g.load() if source is None else source
+    from guia_ampliacion import extend_source
+    data = extend_source(data)
+    groups = grupos_expansion(data)
+    out = Path(out_dir) if out_dir else (Path(__file__).resolve().parent.parent / 'build' / 'previews')
+    out.mkdir(parents=True, exist_ok=True)
+    imgs = []
+    for page, chunk in enumerate(groups):
+        panel = g.index_panel(chunk, page, len(groups))
+        scaled = panel.resize((panel.width * 2, panel.height * 2), Image.Resampling.NEAREST)
+        scaled.save(out / f'guia-indice-exp-{page + 1}.png')
+        imgs.append(scaled)
+    if imgs:
+        pw, ph = imgs[0].size
+        pad = 16
+        sheet = Image.new('RGBA', (pw * 2 + pad * 3, ph * 2 + pad * 3), (20, 18, 28, 255))
+        for i, im in enumerate(imgs[:4]):
+            sheet.paste(im, (pad + (i % 2) * (pw + pad), pad + (i // 2) * (ph + pad)), im)
+        sheet.save(out / 'guia-indice-exp-paginas.png')
+    return len(imgs)

@@ -7,13 +7,13 @@ propios: si se continúa allí, esta instalación queda bloqueada por el hosting
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/clanes/astral_economia.sk` | `plugins/Skript/scripts/astral_economia.sk` | `a18c63125b815163ed318a16057b4bc53d63796d0bd5666be9063fef31042ddd` |
-| `build/clanes/AstralClanes.jar` | `plugins/AstralClanes.jar` | `39201684a226b7a74255ce3ecb4bf470f1aba3c37c6b6869abc34b929cc61eef` |
-| `build/clanes/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
+| `build/clanes/AstralClanes.jar` | `plugins/AstralClanes.jar` | `3fb31a7efbf5459631d6f73cc405a38cffc459a4c22896ab229a0fb721f4f8ee` |
+| `build/clanes/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `3740794acf30bfe188ac80cd0f30b0d60c4958fa3ad95a593e496e628a1562fb` |
 | `build/clanes/AstralEstadisticas.jar` | `plugins/AstralEstadisticas.jar` | `28d3f0e1ab29bb7a4a8bd3e90eab68557dde2d9301dd5bffffacaabf161b01e8` |
 | `build/clanes/config.yml` | `plugins/AstralClanes/config.yml (sólo primera instalación)` | `465d9707f128c6ef3f40c0197b3ae5831f1a1e3edf10fe7764d8853af377a7d4` |
 | `build/clanes/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `3cf814b9d10f3a2e096d8ecb57aec2a8a2284d76d078a66e457f2e64b35ecf1b` |
 | `build/clanes/pack-delta.zip` | `SOLO combinar sobre FINAL verificado; no instalar solo` | `35ef6d4013de7e1e226aedf265f2b8645360dbf18e1f94bf268bdb0899325538` |
-| `build/clanes/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `bcc85b94245fe5eb43f62bf4fea3bb8d780af323b7d556b8480618143848b8ea` |
+| `build/clanes/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `0682f99b1d49082b6232b230e6b030aafd177063cffa6959598ad0fa28ee2eaf` |
 
 ## Instalación por Claude
 

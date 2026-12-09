@@ -85,11 +85,9 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     void save(Player p){State s=states.get(p.getUniqueId());if(s==null)return;var d=p.getPersistentDataContainer();StringJoiner raw=new StringJoiner(";");for(ItemStack i:s.bag)raw.add(Base64.getEncoder().encodeToString(i.serializeAsBytes()));d.set(key("bag"),PersistentDataType.STRING,raw.toString());d.set(key("rows"),PersistentDataType.INTEGER,s.rows);d.set(key("tuning"),PersistentDataType.STRING,s.tuning);d.set(key("claims"),PersistentDataType.STRING,String.join(";",new TreeSet<>(s.claims)));}
     List<Component> compassLore(){
         return List.of(
-            text("§7Bastón de exploración · su daño se adapta a tu tier"),
-            text("§eClic derecho: §7dispara un rayo estelar (24 bloques, daño x1,2)"),
-            text("§7  Costo: 20 maná · recarga 2 s"),
-            text("§eAgachado + clic derecho: §7revela secretos/páginas a 24 bloques"),
-            text("§7  Costo: 20 maná · recarga 10 s")
+            text("§7Herramienta de exploración Astral (sin daño)."),
+            text("§eClic derecho: §7marca el secreto más cercano con estrella y partículas (10 maná · 4 s)"),
+            text("§eAgachado + clic derecho: §7muestra hasta 3 secretos cercanos (15 maná · 10 s)")
         );
     }
     public ItemStack item(String id){
@@ -335,24 +333,101 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         if(a.length==1&&a[0].equals("mejorar")){openUpgrade(p,null);return true;}
         open(p,a.length>0&&a[0].equals("catalogo"));return true;
     }
-    /** E10 registra secretos descubiertos mediante entidades marcadoras etiquetadas. No carga chunks. */
+    static String cardinal(Location from,Location to){
+        double dx=to.getX()-from.getX(),dz=to.getZ()-from.getZ();
+        if(dx*dx+dz*dz<1)return "acá mismo";
+        double ang=Math.toDegrees(Math.atan2(dz,dx)); // 0=E, 90=S, -90=N, 180/-180=W
+        if(ang>=-22.5&&ang<22.5)return "al este";
+        if(ang>=22.5&&ang<67.5)return "al sureste";
+        if(ang>=67.5&&ang<112.5)return "al sur";
+        if(ang>=112.5&&ang<157.5)return "al suroeste";
+        if(ang>=-67.5&&ang<-22.5)return "al noreste";
+        if(ang>=-112.5&&ang<-67.5)return "al norte";
+        if(ang>=-157.5&&ang<-112.5)return "al noroeste";
+        return "al oeste";
+    }
+    @SuppressWarnings("unchecked") List<Map.Entry<String,Location>> findSecrets(Player p,double range){
+        List<Map.Entry<String,Location>> out=new ArrayList<>();
+        Location origin=p.getLocation();
+        for(String pluginName:List.of("AstralLore","AstralMazmods")){
+            var pl=Bukkit.getPluginManager().getPlugin(pluginName);
+            if(pl==null||!pl.isEnabled())continue;
+            try{
+                Object res=pl.getClass().getMethod("nearbySecrets",Player.class,double.class).invoke(pl,p,range);
+                if(res instanceof List<?> list)for(Object item:list)if(item instanceof Map.Entry<?,?> en&&en.getKey() instanceof String lbl&&en.getValue() instanceof Location loc&&loc.getWorld()==origin.getWorld())out.add(Map.entry(lbl,loc));
+            }catch(ReflectiveOperationException ignored){}
+        }
+        for(Entity x:p.getNearbyEntities(range,range,range)){
+            if(x.getScoreboardTags().contains("astral.secreto")&&x.getScoreboardTags().contains("astral.secreto.descubrible"))out.add(Map.entry("Secreto",x.getLocation()));
+        }
+        out.sort(Comparator.comparingDouble(en->en.getValue().distanceSquared(origin)));
+        return out;
+    }
+    void spawnCompassArrow(Player p,Location target,boolean star){
+        if(fx(p)<=0)return;
+        Location eye=p.getEyeLocation();
+        org.bukkit.util.Vector delta=target.toVector().subtract(eye.toVector());
+        double dist=delta.length();if(dist<0.2)return;
+        org.bukkit.util.Vector dir=delta.clone().normalize();
+        int steps=Math.min(14,Math.max(4,(int)Math.round(dist)));
+        for(int n=1;n<=steps;n++){
+            Location pt=eye.clone().add(dir.clone().multiply(n*0.85));
+            p.spawnParticle(Particle.END_ROD,pt,1,0,0,0,0);
+        }
+        if(star){
+            // Estrella y punta de flecha apuntando hacia el secreto
+            Location tip=eye.clone().add(dir.clone().multiply(Math.min(steps*0.85,dist)));
+            p.spawnParticle(Particle.FIREWORK,tip,8,0.18,0.18,0.18,0.02);
+            org.bukkit.util.Vector side=new org.bukkit.util.Vector(-dir.getZ(),0,dir.getX());
+            if(side.lengthSquared()>1e-4){
+                side.normalize();
+                for(double s=0.4;s<=1.0;s+=0.3){
+                    p.spawnParticle(Particle.ELECTRIC_SPARK,tip.clone().subtract(dir.clone().multiply(s)).add(side.clone().multiply(s*0.6)),1,0,0,0,0);
+                    p.spawnParticle(Particle.ELECTRIC_SPARK,tip.clone().subtract(dir.clone().multiply(s)).subtract(side.clone().multiply(s*0.6)),1,0,0,0,0);
+                }
+            }
+            if(dist<=32)p.spawnParticle(Particle.END_ROD,target.clone().add(0,0.8,0),10,0.25,0.4,0.25,0.02);
+        }
+    }
+    /** Herramienta pura de exploración (sin daño): señala páginas, ruinas y secretos cercanos. No carga chunks. */
     @EventHandler(priority=EventPriority.HIGHEST) public void wand(PlayerInteractEvent e){
-        if(e.getHand()!=EquipmentSlot.HAND||!e.getAction().isRightClick()||e.useItemInHand()==Event.Result.DENY)return;Player p=e.getPlayer();ItemStack i=p.getInventory().getItemInMainHand();if(!i.hasItemMeta()||!i.getItemMeta().getPersistentDataContainer().has(key("weapon")))return;e.setCancelled(true);
+        if(!e.getAction().isRightClick())return;
+        Player p=e.getPlayer();ItemStack i=p.getInventory().getItemInMainHand();
+        if(!i.hasItemMeta()||!i.getItemMeta().getPersistentDataContainer().has(key("weapon")))return;
+        if(e.getHand()!=EquipmentSlot.HAND){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);return;}
+        if(e.useItemInHand()==Event.Result.DENY)return;
+        e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);p.clearActiveItem();
         if(!enabled(p)||p.isDead())return;
         long cdLeft=cooldown.getOrDefault(p.getUniqueId(),0L)-System.currentTimeMillis();
         if(cdLeft>0){p.sendActionBar(text("§eBrújula en recarga: "+((cdLeft+999)/1000)+" s"));return;}
-        var user=AuraSkillsApi.get().getUser(p.getUniqueId());if(user==null||!user.isLoaded()||user.getMana()<20){p.sendMessage("§cTe faltan "+(user==null||!user.isLoaded()?20:(int)Math.ceil(20-user.getMana()))+" de maná (necesitás 20).");return;}
-        user.setMana(user.getMana()-20);cooldown.put(p.getUniqueId(),System.currentTimeMillis()+(p.isSneaking()?10000:2000));
-        if(p.isSneaking()){
-            List<Entity> secrets=p.getNearbyEntities(24,24,24).stream().filter(x->x.getScoreboardTags().contains("astral.secreto")&&x.getScoreboardTags().contains("astral.secreto.descubrible")).sorted(Comparator.comparingDouble(x->x.getLocation().distanceSquared(p.getLocation()))).limit(3).toList();
-            if(secrets.isEmpty())p.sendMessage("§7La Brújula no siente secretos cerca.");
-            for(Entity x:secrets){p.sendMessage("§d✦ Una señal a "+Math.round(x.getLocation().distance(p.getLocation()))+" bloques.");if(fx(p)>0){var dir=x.getLocation().toVector().subtract(p.getEyeLocation().toVector()).normalize();for(int n=1;n<=12;n++)p.spawnParticle(Particle.END_ROD,p.getEyeLocation().add(dir.clone().multiply(n)),1,0,0,0,0);}}
+        boolean multi=p.isSneaking();
+        int manaCost=multi?15:10;
+        long cdMs=multi?10000:4000;
+        var user=AuraSkillsApi.get().getUser(p.getUniqueId());
+        if(user==null||!user.isLoaded()||user.getMana()<manaCost){p.sendMessage("§cTe faltan "+(user==null||!user.isLoaded()?manaCost:(int)Math.ceil(manaCost-user.getMana()))+" de maná (necesitás "+manaCost+").");return;}
+        user.setMana(user.getMana()-manaCost);cooldown.put(p.getUniqueId(),System.currentTimeMillis()+cdMs);
+        List<Map.Entry<String,Location>> found=findSecrets(p,64);
+        if(found.isEmpty()){
+            p.sendActionBar(text("§7La Brújula no siente páginas, ruinas ni secretos cerca."));
             return;
         }
-        var hit=p.getWorld().rayTrace(p.getEyeLocation(),p.getEyeLocation().getDirection(),24,FluidCollisionMode.NEVER,true,.5,AstralAccesoriosWeapons::enemy);
-        Location end=hit==null?p.getEyeLocation().add(p.getEyeLocation().getDirection().multiply(24)):hit.getHitPosition().toLocation(p.getWorld());
-        if(fx(p)>0){var dir=end.toVector().subtract(p.getEyeLocation().toVector());int steps=Math.min(48,(int)(dir.length()*2));for(int n=0;n<steps;n++)p.spawnParticle(Particle.END_ROD,p.getEyeLocation().add(dir.clone().multiply(n/(double)Math.max(1,steps))),1,0,0,0,0);}
-        if(hit!=null&&hit.getHitEntity() instanceof LivingEntity target){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");int tier=o==null?1:Math.clamp(o.getScore(p.getName()).getScore(),1,10);double damage=getConfig().getDouble("damage."+tier,100)*1.2;target.damage(damage,p);}
+        p.playSound(p.getLocation(),Sound.BLOCK_AMETHYST_BLOCK_CHIME,.8f,1.3f);
+        if(multi){
+            int lim=Math.min(3,found.size());
+            p.sendActionBar(text("§d✦ "+lim+" señal"+(lim==1?"":"es")+" cercana"+(lim==1?"":"s")+" detectada"+(lim==1?"":"s")));
+            for(int k=0;k<lim;k++){
+                var en=found.get(k);
+                long dist=Math.round(en.getValue().distance(p.getLocation()));
+                p.sendMessage("§d✦ "+en.getKey()+" a §f"+dist+" bloques §e"+cardinal(p.getLocation(),en.getValue())+"§7.");
+                spawnCompassArrow(p,en.getValue(),k==0);
+            }
+            return;
+        }
+        var nearest=found.get(0);
+        long dist=Math.round(nearest.getValue().distance(p.getLocation()));
+        String dirText=cardinal(p.getLocation(),nearest.getValue());
+        p.sendActionBar(text("§d✦ "+nearest.getKey()+" a §f"+dist+" bloques §e"+dirText));
+        spawnCompassArrow(p,nearest.getValue(),true);
     }
     public static int fx(Player p){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.fx");return o==null?1:o.getScore(p.getName()).isScoreSet()?o.getScore(p.getName()).getScore():1;}
     public static final class Value extends SimpleExpression<Number>{

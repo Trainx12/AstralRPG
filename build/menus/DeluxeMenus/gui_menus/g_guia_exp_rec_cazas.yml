@@ -1,0 +1,119 @@
+menu_title: '&f&#ffe9a8Recetas - Gremio de Cazadores'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'rec_0':
+    material: LEATHER_HELMET
+    slot: 10
+    amount: 1
+    display_name: '&ePieza Set Rey de la Colmena'
+    item_model: 'astral:caza_colmena_helmet'
+    lore:
+    - '&732 materiales del Rey de la Colmena.'
+    - ''
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Quitina de la Colmena por cualquier pieza.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas_armadura_colmena'
+  'rec_1':
+    material: LEATHER_HELMET
+    slot: 11
+    amount: 1
+    display_name: '&ePieza Set Lobo Eclipse'
+    item_model: 'astral:caza_eclipse_helmet'
+    lore:
+    - '&732 materiales del Lobo Eclipse.'
+    - ''
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Colmillo Lunar por cualquier pieza.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas_armadura_eclipse'
+  'rec_2':
+    material: LEATHER_HELMET
+    slot: 12
+    amount: 1
+    display_name: '&ePieza Set Senor de las Brasas'
+    item_model: 'astral:caza_brasas_helmet'
+    lore:
+    - '&732 materiales del Senor de las Brasas.'
+    - ''
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Brasa Eterna por cualquier pieza.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas_armadura_brasas'
+  'rec_3':
+    material: LEATHER_HELMET
+    slot: 13
+    amount: 1
+    display_name: '&ePieza Set Coloso del Vacio'
+    item_model: 'astral:caza_vacio_helmet'
+    lore:
+    - '&732 materiales del Coloso del Vacio.'
+    - ''
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Fragmento del Abismo por cualquier pieza.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas_armadura_vacio'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Gremio de Cazadores'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cazas'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

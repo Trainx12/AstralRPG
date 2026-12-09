@@ -1109,381 +1109,218 @@ collections:
     - 5000
     - 10000
 bestiary:
-  mythic_astral_momia_mini:
-    name: Momia mini
-    internal: astral_momia_mini
-  mythic_astral_yeti_mini:
-    name: Yeti mini
-    internal: astral_yeti_mini
-  mythic_astral_golem_forja_mini:
-    name: Golem forja mini
-    internal: astral_golem_forja_mini
-  mythic_astral_cangrejo_mini:
-    name: Cangrejo mini
-    internal: astral_cangrejo_mini
-  mythic_astral_chaman_mini:
-    name: Chaman mini
-    internal: astral_chaman_mini
   mythic_astral_mapache:
-    name: Mapache
+    name: Mapache Rabioso
     internal: astral_mapache
   mythic_astral_pinguino:
-    name: Pinguino
+    name: Pingüino de Hielo
     internal: astral_pinguino
   mythic_astral_espantapajaros:
-    name: Espantapajaros
+    name: Espantapájaros Maldito
     internal: astral_espantapajaros
   mythic_astral_goblin:
     name: Goblin
     internal: astral_goblin
   mythic_astral_abejorro:
-    name: Abejorro
+    name: Escarabajo Acorazado
     internal: astral_abejorro
   mythic_astral_arana:
-    name: Arana
+    name: Araña Amatista
     internal: astral_arana
   mythic_astral_cara:
-    name: Cara
+    name: Cara Voladora
     internal: astral_cara
   mythic_astral_momia:
-    name: Momia
+    name: Momia Ancestral
     internal: astral_momia
   mythic_astral_yeti:
-    name: Yeti
+    name: Yeti de las Cumbres
     internal: astral_yeti
   mythic_astral_golem_forja:
-    name: Golem forja
+    name: Gólem de la Forja
     internal: astral_golem_forja
   mythic_astral_cangrejo:
-    name: Cangrejo
+    name: Cangrejo Ermitaño Gigante
     internal: astral_cangrejo
   mythic_astral_chaman:
-    name: Chaman
+    name: Chamán del Pantano
     internal: astral_chaman
-  mythic_astral_espantapajaros_elite:
-    name: Espantapajaros elite
-    internal: astral_espantapajaros_elite
-  mythic_astral_abejorro_elite:
-    name: Abejorro elite
-    internal: astral_abejorro_elite
-  mythic_astral_arana_elite:
-    name: Arana elite
-    internal: astral_arana_elite
-  mythic_astral_cara_elite:
-    name: Cara elite
-    internal: astral_cara_elite
-  mythic_astral_cangrejo_elite:
-    name: Cangrejo elite
-    internal: astral_cangrejo_elite
   mythic_astral_momia_ancestral:
-    name: Momia ancestral
+    name: Faraón Ancestral
     internal: astral_momia_ancestral
   mythic_astral_yeti_ancestral:
-    name: Yeti ancestral
+    name: Yeti Ancestral
     internal: astral_yeti_ancestral
   mythic_astral_golem_forja_ancestral:
-    name: Golem forja ancestral
+    name: Coloso de la Forja Ancestral
     internal: astral_golem_forja_ancestral
   mythic_astral_cangrejo_ancestral:
-    name: Cangrejo ancestral
+    name: Cangrejo Ancestral
     internal: astral_cangrejo_ancestral
   mythic_astral_chaman_ancestral:
-    name: Chaman ancestral
+    name: Gran Chamán Ancestral
     internal: astral_chaman_ancestral
-  mythic_astral_bosque_chaman:
-    name: Bosque chaman
-    internal: astral_bosque_chaman
   mythic_astral_cav_golem_amatista:
-    name: Cav golem amatista
+    name: Gólem de Amatista
     internal: astral_cav_golem_amatista
   mythic_astral_cav_golem_jade:
-    name: Cav golem jade
+    name: Gólem de Jade
     internal: astral_cav_golem_jade
   mythic_astral_cav_golem_rubi:
-    name: Cav golem rubi
+    name: Gólem de Rubí
     internal: astral_cav_golem_rubi
   mythic_astral_cav_golem_zafiro:
-    name: Cav golem zafiro
+    name: Gólem de Zafiro
     internal: astral_cav_golem_zafiro
   mythic_astral_cav_golem_onix:
-    name: Cav golem onix
+    name: Gólem de Ónix
     internal: astral_cav_golem_onix
-  mythic_astral_cav_arana:
-    name: Cav arana
-    internal: astral_cav_arana
   mythic_astral_cav_jefe_amatista:
-    name: Cav jefe amatista
+    name: Guardián de Amatista
     internal: astral_cav_jefe_amatista
   mythic_astral_cav_jefe_jade:
-    name: Cav jefe jade
+    name: Guardián de Jade
     internal: astral_cav_jefe_jade
   mythic_astral_cav_jefe_rubi:
-    name: Cav jefe rubi
+    name: Guardián de la Forja
     internal: astral_cav_jefe_rubi
   mythic_astral_cav_jefe_zafiro:
-    name: Cav jefe zafiro
+    name: Guardián del Lago
     internal: astral_cav_jefe_zafiro
   mythic_astral_cav_jefe_corazon:
-    name: Cav jefe corazon
+    name: Corazón de Ónix
     internal: astral_cav_jefe_corazon
   mythic_astral_golem_bosque:
-    name: Golem bosque
+    name: Gólem del Bosque
     internal: astral_golem_bosque
   mythic_astral_golem_cristal:
-    name: Golem cristal
+    name: Gólem de Cristal
     internal: astral_golem_cristal
   mythic_astral_golem_hielo:
-    name: Golem hielo
+    name: Gólem de Hielo
     internal: astral_golem_hielo
-  mythic_astral_golem_bosque_infinita:
-    name: Golem bosque infinita
-    internal: astral_golem_bosque_infinita
-  mythic_astral_golem_cristal_infinita:
-    name: Golem cristal infinita
-    internal: astral_golem_cristal_infinita
-  mythic_astral_golem_hielo_infinita:
-    name: Golem hielo infinita
-    internal: astral_golem_hielo_infinita
-  mythic_astral_golem_cristal_mina_sala1:
-    name: Golem cristal mina sala1
-    internal: astral_golem_cristal_mina_sala1
-  mythic_astral_golem_cristal_mina_sala2:
-    name: Golem cristal mina sala2
-    internal: astral_golem_cristal_mina_sala2
-  mythic_astral_golem_cristal_mina_sala3:
-    name: Golem cristal mina sala3
-    internal: astral_golem_cristal_mina_sala3
-  mythic_astral_golem_bosque_bosque_sala1:
-    name: Golem bosque bosque sala1
-    internal: astral_golem_bosque_bosque_sala1
-  mythic_astral_golem_hielo_cumbre_sala1:
-    name: Golem hielo cumbre sala1
-    internal: astral_golem_hielo_cumbre_sala1
   mythic_astral_cumbre_yeti:
-    name: Cumbre yeti
+    name: Yeti de las Cumbres
     internal: astral_cumbre_yeti
-  mythic_astral_forja_golem_forja:
-    name: Forja golem forja
-    internal: astral_forja_golem_forja
   mythic_astral_fosa_cangrejo:
-    name: Fosa cangrejo
+    name: Cangrejo de la Fosa
     internal: astral_fosa_cangrejo
   mythic_astral_mina_guardian:
-    name: Mina guardian
+    name: Coloso Musgoso
     internal: astral_mina_guardian
   mythic_astral_nave_capitan:
-    name: Nave capitan
+    name: Capitán del Vacío
     internal: astral_nave_capitan
-  mythic_astral_nave_ojo:
-    name: Nave ojo
-    internal: astral_nave_ojo
-  mythic_astral_nave_cria:
-    name: Nave cria
-    internal: astral_nave_cria
   mythic_astral_nave_timonel:
-    name: Nave timonel
+    name: Timonel del Vacío
     internal: astral_nave_timonel
-  mythic_astral_santuario_coloso_musgoso_eco:
-    name: Santuario coloso musgoso eco
-    internal: astral_santuario_coloso_musgoso_eco
-  mythic_astral_santuario_chaman_eco:
-    name: Santuario chaman eco
-    internal: astral_santuario_chaman_eco
-  mythic_astral_santuario_momia_eco:
-    name: Santuario momia eco
-    internal: astral_santuario_momia_eco
-  mythic_astral_santuario_yeti_eco:
-    name: Santuario yeti eco
-    internal: astral_santuario_yeti_eco
-  mythic_astral_santuario_golem_forja_eco:
-    name: Santuario golem forja eco
-    internal: astral_santuario_golem_forja_eco
   mythic_astral_santuario_trainx:
-    name: Santuario trainx
+    name: Trainx
     internal: astral_santuario_trainx
-  mythic_astral_santuario_add_guardian:
-    name: Santuario add guardian
-    internal: astral_santuario_add_guardian
-  mythic_astral_santuario_add_momia:
-    name: Santuario add momia
-    internal: astral_santuario_add_momia
-  mythic_astral_santuario_add_arquero:
-    name: Santuario add arquero
-    internal: astral_santuario_add_arquero
-  mythic_astral_santuario_add_rescoldo:
-    name: Santuario add rescoldo
-    internal: astral_santuario_add_rescoldo
-  mythic_astral_santuario_add_nigromante:
-    name: Santuario add nigromante
-    internal: astral_santuario_add_nigromante
-  mythic_astral_bosque_planta:
-    name: Bosque planta
-    internal: astral_bosque_planta
-  mythic_astral_esq_arquero:
-    name: Esq arquero
-    internal: astral_esq_arquero
-  mythic_astral_esq_escudero:
-    name: Esq escudero
-    internal: astral_esq_escudero
-  mythic_astral_esq_nigromante:
-    name: Esq nigromante
-    internal: astral_esq_nigromante
-  mythic_astral_esq_guardian:
-    name: Esq guardian
-    internal: astral_esq_guardian
-  mythic_astral_esq_arquero_mina_sala1:
-    name: Esq arquero mina sala1
-    internal: astral_esq_arquero_mina_sala1
-  mythic_astral_esq_escudero_mina_sala1:
-    name: Esq escudero mina sala1
-    internal: astral_esq_escudero_mina_sala1
-  mythic_astral_esq_nigromante_mina_sala1:
-    name: Esq nigromante mina sala1
-    internal: astral_esq_nigromante_mina_sala1
-  mythic_astral_esq_guardian_mina_sala1:
-    name: Esq guardian mina sala1
-    internal: astral_esq_guardian_mina_sala1
-  mythic_astral_esq_arquero_mina_sala2:
-    name: Esq arquero mina sala2
-    internal: astral_esq_arquero_mina_sala2
-  mythic_astral_esq_escudero_mina_sala2:
-    name: Esq escudero mina sala2
-    internal: astral_esq_escudero_mina_sala2
-  mythic_astral_esq_nigromante_mina_sala2:
-    name: Esq nigromante mina sala2
-    internal: astral_esq_nigromante_mina_sala2
-  mythic_astral_esq_guardian_mina_sala2:
-    name: Esq guardian mina sala2
-    internal: astral_esq_guardian_mina_sala2
-  mythic_astral_esq_arquero_mina_sala3:
-    name: Esq arquero mina sala3
-    internal: astral_esq_arquero_mina_sala3
-  mythic_astral_esq_escudero_mina_sala3:
-    name: Esq escudero mina sala3
-    internal: astral_esq_escudero_mina_sala3
-  mythic_astral_esq_nigromante_mina_sala3:
-    name: Esq nigromante mina sala3
-    internal: astral_esq_nigromante_mina_sala3
-  mythic_astral_esq_guardian_mina_sala3:
-    name: Esq guardian mina sala3
-    internal: astral_esq_guardian_mina_sala3
-  mythic_astral_esq_arquero_mina_sala4:
-    name: Esq arquero mina sala4
-    internal: astral_esq_arquero_mina_sala4
-  mythic_astral_esq_escudero_mina_sala4:
-    name: Esq escudero mina sala4
-    internal: astral_esq_escudero_mina_sala4
-  mythic_astral_esq_nigromante_mina_sala4:
-    name: Esq nigromante mina sala4
-    internal: astral_esq_nigromante_mina_sala4
-  mythic_astral_esq_guardian_mina_sala4:
-    name: Esq guardian mina sala4
-    internal: astral_esq_guardian_mina_sala4
-  mythic_astral_esq_arquero_bosque_sala1:
-    name: Esq arquero bosque sala1
-    internal: astral_esq_arquero_bosque_sala1
-  mythic_astral_esq_escudero_bosque_sala1:
-    name: Esq escudero bosque sala1
-    internal: astral_esq_escudero_bosque_sala1
-  mythic_astral_esq_nigromante_bosque_sala1:
-    name: Esq nigromante bosque sala1
-    internal: astral_esq_nigromante_bosque_sala1
-  mythic_astral_esq_guardian_bosque_sala1:
-    name: Esq guardian bosque sala1
-    internal: astral_esq_guardian_bosque_sala1
-  mythic_astral_esq_arquero_bosque_sala2:
-    name: Esq arquero bosque sala2
-    internal: astral_esq_arquero_bosque_sala2
-  mythic_astral_esq_escudero_bosque_sala2:
-    name: Esq escudero bosque sala2
-    internal: astral_esq_escudero_bosque_sala2
-  mythic_astral_esq_nigromante_bosque_sala2:
-    name: Esq nigromante bosque sala2
-    internal: astral_esq_nigromante_bosque_sala2
-  mythic_astral_esq_guardian_bosque_sala2:
-    name: Esq guardian bosque sala2
-    internal: astral_esq_guardian_bosque_sala2
-  mythic_astral_esq_arquero_tumba_sala1:
-    name: Esq arquero tumba sala1
-    internal: astral_esq_arquero_tumba_sala1
-  mythic_astral_esq_escudero_tumba_sala1:
-    name: Esq escudero tumba sala1
-    internal: astral_esq_escudero_tumba_sala1
-  mythic_astral_esq_nigromante_tumba_sala1:
-    name: Esq nigromante tumba sala1
-    internal: astral_esq_nigromante_tumba_sala1
-  mythic_astral_esq_guardian_tumba_sala1:
-    name: Esq guardian tumba sala1
-    internal: astral_esq_guardian_tumba_sala1
-  mythic_astral_esq_arquero_tumba_sala2:
-    name: Esq arquero tumba sala2
-    internal: astral_esq_arquero_tumba_sala2
-  mythic_astral_esq_escudero_tumba_sala2:
-    name: Esq escudero tumba sala2
-    internal: astral_esq_escudero_tumba_sala2
-  mythic_astral_esq_nigromante_tumba_sala2:
-    name: Esq nigromante tumba sala2
-    internal: astral_esq_nigromante_tumba_sala2
-  mythic_astral_esq_guardian_tumba_sala2:
-    name: Esq guardian tumba sala2
-    internal: astral_esq_guardian_tumba_sala2
-  mythic_astral_esq_arquero_tumba_sala3:
-    name: Esq arquero tumba sala3
-    internal: astral_esq_arquero_tumba_sala3
-  mythic_astral_esq_escudero_tumba_sala3:
-    name: Esq escudero tumba sala3
-    internal: astral_esq_escudero_tumba_sala3
-  mythic_astral_esq_nigromante_tumba_sala3:
-    name: Esq nigromante tumba sala3
-    internal: astral_esq_nigromante_tumba_sala3
-  mythic_astral_esq_guardian_tumba_sala3:
-    name: Esq guardian tumba sala3
-    internal: astral_esq_guardian_tumba_sala3
-  mythic_astral_esq_arquero_cumbre_sala1:
-    name: Esq arquero cumbre sala1
-    internal: astral_esq_arquero_cumbre_sala1
-  mythic_astral_esq_escudero_cumbre_sala1:
-    name: Esq escudero cumbre sala1
-    internal: astral_esq_escudero_cumbre_sala1
-  mythic_astral_esq_nigromante_cumbre_sala1:
-    name: Esq nigromante cumbre sala1
-    internal: astral_esq_nigromante_cumbre_sala1
-  mythic_astral_esq_guardian_cumbre_sala1:
-    name: Esq guardian cumbre sala1
-    internal: astral_esq_guardian_cumbre_sala1
-  mythic_astral_esq_arquero_cumbre_sala2:
-    name: Esq arquero cumbre sala2
-    internal: astral_esq_arquero_cumbre_sala2
-  mythic_astral_esq_escudero_cumbre_sala2:
-    name: Esq escudero cumbre sala2
-    internal: astral_esq_escudero_cumbre_sala2
-  mythic_astral_esq_nigromante_cumbre_sala2:
-    name: Esq nigromante cumbre sala2
-    internal: astral_esq_nigromante_cumbre_sala2
-  mythic_astral_esq_guardian_cumbre_sala2:
-    name: Esq guardian cumbre sala2
-    internal: astral_esq_guardian_cumbre_sala2
   mythic_astral_creeper_nuclear:
-    name: Creeper nuclear
+    name: Creeper Nuclear
     internal: astral_creeper_nuclear
   mythic_astral_planta_salvaje:
-    name: Planta salvaje
+    name: Planta Carnívora
     internal: astral_planta_salvaje
   mythic_astral_tumba_momia:
-    name: Tumba momia
+    name: Momia de la Tumba
     internal: astral_tumba_momia
   mythic_astral_vac_golem:
-    name: Vac golem
+    name: Gólem de Meteorito
     internal: astral_vac_golem
   mythic_astral_vac_acechador:
-    name: Vac acechador
+    name: Acechador Estelar
     internal: astral_vac_acechador
   mythic_astral_vac_ojo:
-    name: Vac ojo
+    name: Ojo del Vacío
     internal: astral_vac_ojo
   mythic_astral_vac_coloso:
-    name: Vac coloso
+    name: Coloso Estelar
     internal: astral_vac_coloso
+bestiary_aliases:
+  mythic_astral_momia_mini: mythic_astral_momia
+  mythic_astral_yeti_mini: mythic_astral_yeti
+  mythic_astral_golem_forja_mini: mythic_astral_golem_forja
+  mythic_astral_cangrejo_mini: mythic_astral_cangrejo
+  mythic_astral_chaman_mini: mythic_astral_chaman
+  mythic_astral_espantapajaros_elite: mythic_astral_espantapajaros
+  mythic_astral_abejorro_elite: mythic_astral_abejorro
+  mythic_astral_arana_elite: mythic_astral_arana
+  mythic_astral_cara_elite: mythic_astral_cara
+  mythic_astral_cangrejo_elite: mythic_astral_cangrejo
+  mythic_astral_bosque_chaman: mythic_astral_chaman
+  mythic_astral_cav_arana: mythic_astral_arana
+  mythic_astral_golem_bosque_infinita: mythic_astral_golem_bosque
+  mythic_astral_golem_cristal_infinita: mythic_astral_golem_cristal
+  mythic_astral_golem_hielo_infinita: mythic_astral_golem_hielo
+  mythic_astral_golem_cristal_mina_sala1: mythic_astral_golem_cristal
+  mythic_astral_golem_cristal_mina_sala2: mythic_astral_golem_cristal
+  mythic_astral_golem_cristal_mina_sala3: mythic_astral_golem_cristal
+  mythic_astral_golem_bosque_bosque_sala1: mythic_astral_golem_bosque
+  mythic_astral_golem_hielo_cumbre_sala1: mythic_astral_golem_hielo
+  mythic_astral_forja_golem_forja: mythic_astral_golem_forja
+  mythic_astral_nave_ojo: vanilla_vex
+  mythic_astral_nave_cria: vanilla_endermite
+  mythic_astral_santuario_coloso_musgoso_eco: mythic_astral_mina_guardian
+  mythic_astral_santuario_chaman_eco: mythic_astral_chaman_ancestral
+  mythic_astral_santuario_momia_eco: mythic_astral_momia_ancestral
+  mythic_astral_santuario_yeti_eco: mythic_astral_yeti_ancestral
+  mythic_astral_santuario_golem_forja_eco: mythic_astral_golem_forja_ancestral
+  mythic_astral_santuario_add_guardian: vanilla_skeleton
+  mythic_astral_santuario_add_momia: vanilla_husk
+  mythic_astral_santuario_add_arquero: vanilla_skeleton
+  mythic_astral_santuario_add_rescoldo: vanilla_wither_skeleton
+  mythic_astral_santuario_add_nigromante: vanilla_skeleton
+  mythic_astral_bosque_planta: mythic_astral_planta_salvaje
+  mythic_astral_esq_arquero: vanilla_skeleton
+  mythic_astral_esq_escudero: vanilla_skeleton
+  mythic_astral_esq_nigromante: vanilla_skeleton
+  mythic_astral_esq_guardian: vanilla_skeleton
+  mythic_astral_esq_arquero_mina_sala1: vanilla_skeleton
+  mythic_astral_esq_escudero_mina_sala1: vanilla_skeleton
+  mythic_astral_esq_nigromante_mina_sala1: vanilla_skeleton
+  mythic_astral_esq_guardian_mina_sala1: vanilla_skeleton
+  mythic_astral_esq_arquero_mina_sala2: vanilla_skeleton
+  mythic_astral_esq_escudero_mina_sala2: vanilla_skeleton
+  mythic_astral_esq_nigromante_mina_sala2: vanilla_skeleton
+  mythic_astral_esq_guardian_mina_sala2: vanilla_skeleton
+  mythic_astral_esq_arquero_mina_sala3: vanilla_skeleton
+  mythic_astral_esq_escudero_mina_sala3: vanilla_skeleton
+  mythic_astral_esq_nigromante_mina_sala3: vanilla_skeleton
+  mythic_astral_esq_guardian_mina_sala3: vanilla_skeleton
+  mythic_astral_esq_arquero_mina_sala4: vanilla_skeleton
+  mythic_astral_esq_escudero_mina_sala4: vanilla_skeleton
+  mythic_astral_esq_nigromante_mina_sala4: vanilla_skeleton
+  mythic_astral_esq_guardian_mina_sala4: vanilla_skeleton
+  mythic_astral_esq_arquero_bosque_sala1: vanilla_skeleton
+  mythic_astral_esq_escudero_bosque_sala1: vanilla_skeleton
+  mythic_astral_esq_nigromante_bosque_sala1: vanilla_skeleton
+  mythic_astral_esq_guardian_bosque_sala1: vanilla_skeleton
+  mythic_astral_esq_arquero_bosque_sala2: vanilla_skeleton
+  mythic_astral_esq_escudero_bosque_sala2: vanilla_skeleton
+  mythic_astral_esq_nigromante_bosque_sala2: vanilla_skeleton
+  mythic_astral_esq_guardian_bosque_sala2: vanilla_skeleton
+  mythic_astral_esq_arquero_tumba_sala1: vanilla_skeleton
+  mythic_astral_esq_escudero_tumba_sala1: vanilla_skeleton
+  mythic_astral_esq_nigromante_tumba_sala1: vanilla_skeleton
+  mythic_astral_esq_guardian_tumba_sala1: vanilla_skeleton
+  mythic_astral_esq_arquero_tumba_sala2: vanilla_skeleton
+  mythic_astral_esq_escudero_tumba_sala2: vanilla_skeleton
+  mythic_astral_esq_nigromante_tumba_sala2: vanilla_skeleton
+  mythic_astral_esq_guardian_tumba_sala2: vanilla_skeleton
+  mythic_astral_esq_arquero_tumba_sala3: vanilla_skeleton
+  mythic_astral_esq_escudero_tumba_sala3: vanilla_skeleton
+  mythic_astral_esq_nigromante_tumba_sala3: vanilla_skeleton
+  mythic_astral_esq_guardian_tumba_sala3: vanilla_skeleton
+  mythic_astral_esq_arquero_cumbre_sala1: vanilla_skeleton
+  mythic_astral_esq_escudero_cumbre_sala1: vanilla_skeleton
+  mythic_astral_esq_nigromante_cumbre_sala1: vanilla_skeleton
+  mythic_astral_esq_guardian_cumbre_sala1: vanilla_skeleton
+  mythic_astral_esq_arquero_cumbre_sala2: vanilla_skeleton
+  mythic_astral_esq_escudero_cumbre_sala2: vanilla_skeleton
+  mythic_astral_esq_nigromante_cumbre_sala2: vanilla_skeleton
+  mythic_astral_esq_guardian_cumbre_sala2: vanilla_skeleton
 best_thresholds:
 - 1
 - 10

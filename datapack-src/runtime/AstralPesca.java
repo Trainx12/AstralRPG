@@ -80,13 +80,122 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     int score(Player p,String name){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective(name);return o==null?0:o.getScore(p.getName()).getScore();}
     int tier(Player p){return Math.clamp(score(p,"astral.wt"),1,10);}
     String id(ItemStack i){return i==null||!i.hasItemMeta()?"":i.getItemMeta().getPersistentDataContainer().getOrDefault(key("id"),PersistentDataType.STRING,"");}
+    static String fmt(long n){return String.format(Locale.GERMAN,"%,d",n);}
+    long trophyPrice(String fid,int quality){
+        int q=Math.clamp(quality,0,3);
+        boolean rare=getConfig().getStringList("sell-prices.rare_fish").contains(fid)||Set.of("pez_linterna_abisal","pez_fantasma","pez_cometa","salmon_magma").contains(fid);
+        List<Integer> tbl=getConfig().getIntegerList(rare?"sell-prices.trophy_rare":"sell-prices.trophy_normal");
+        long[] def=rare?new long[]{50000,250000,1000000,5000000}:new long[]{25000,120000,500000,2500000};
+        return q<tbl.size()?tbl.get(q):def[q];
+    }
+    long materialPrice(String id){
+        long cfgVal=getConfig().getLong("sell-prices.materials."+id,-1);
+        if(cfgVal>=0)return cfgVal;
+        return switch(id){
+            case "tinta_abisal"->15000;
+            case "bateria_anguila","caparazon_cangrejo","escama_serpiente"->20000;
+            case "aguijon_medusa","coral_ahogado","tentaculo_abisal"->25000;
+            case "escama_salamandra"->35000;
+            case "diente_tiburon"->250000;
+            case "nucleo_magma_marino"->350000;
+            case "perla_leviatan"->5000000;
+            default->0;
+        };
+    }
+    String defaultUseLine(String id){
+        if(getConfig().contains("fish."+id))return "§eSirve para: §fColección + vender en /pesca o canjear por premios.";
+        return switch(id){
+            case "tinta_abisal"->"§eSirve para: §fCaña T3-T4, Carnada de Trofeos o vender en /pesca (15.000$).";
+            case "bateria_anguila"->"§eSirve para: §fCaña de Batalla o vender en /pesca (20.000$).";
+            case "caparazon_cangrejo"->"§eSirve para: §fCaña de Batalla o vender en /pesca (20.000$).";
+            case "escama_serpiente"->"§eSirve para: §fArpón Abisal o vender en /pesca (20.000$).";
+            case "aguijon_medusa"->"§eSirve para: §fCaña T7-T8 o vender en /pesca (25.000$).";
+            case "coral_ahogado"->"§eSirve para: §fCaña T5-T6, Carnada de Criaturas o vender en /pesca (25.000$).";
+            case "tentaculo_abisal"->"§eSirve para: §fCaña T7-T8, Carnada Rápida o vender en /pesca (25.000$).";
+            case "diente_tiburon"->"§eSirve para: §fArpón Abisal, Caña T9-T10 o vender en /pesca (250.000$).";
+            case "escama_salamandra"->"§eSirve para: §fCaña de Lava o vender en /pesca (35.000$).";
+            case "nucleo_magma_marino"->"§eSirve para: §fCaña de Lava, Caña T9-T10 o vender en /pesca (350.000$).";
+            case "perla_leviatan"->"§eSirve para: §fCaña T9-T10, canje legendario o vender en /pesca (5.000.000$).";
+            case "carnada_rapida"->"§eSirve para: §fpescar más rápido (+50% velocidad al lanzar la caña).";
+            case "carnada_criaturas"->"§eSirve para: §f+5% chance de criaturas marinas y accesorios Perla.";
+            case "carnada_trofeos"->"§eSirve para: §fsube chance de peces trofeo al 35% para colección y venta.";
+            default->"§eSirve para: §fPesca Astral (/pesca).";
+        };
+    }
     ItemStack item(String id){
         String path=(getConfig().contains("fish."+id)?"fish.":"items.")+id;
         ItemStack i=new ItemStack(Material.valueOf(getConfig().getString(path+".material","PAPER")));var m=i.getItemMeta();
         m.displayName(text("§b"+getConfig().getString(path+".name",id.replace('_',' '))));
         m.setItemModel(NamespacedKey.fromString(getConfig().getString(path+".model","astral:items_expansion/"+id)));
         m.getPersistentDataContainer().set(key("id"),PersistentDataType.STRING,id);
-        m.lore(getConfig().getStringList(path+".lore").stream().map(this::text).toList());if(i.getType()==Material.FISHING_ROD)m.setUnbreakable(true);i.setItemMeta(m);return i;
+        List<String> rawLore=new ArrayList<>(getConfig().getStringList(path+".lore"));
+        if(rawLore.stream().noneMatch(l->l.contains("Sirve para:")))rawLore.add(defaultUseLine(id));
+        m.lore(rawLore.stream().map(this::text).toList());if(i.getType()==Material.FISHING_ROD)m.setUnbreakable(true);i.setItemMeta(m);return i;
+    }
+    boolean payMoney(Player p,double amount){
+        if(amount<=0)return false;
+        try{
+            Class<?> api=Class.forName("net.milkbowl.vault.economy.Economy");
+            var reg=Bukkit.getServicesManager().getRegistration(api);
+            if(reg==null)return false;
+            Object resp=api.getMethod("depositPlayer",OfflinePlayer.class,double.class).invoke(reg.getProvider(),p,amount);
+            return (boolean)resp.getClass().getMethod("transactionSuccess").invoke(resp);
+        }catch(ReflectiveOperationException ex){return false;}
+    }
+    long sellAll(Player p,boolean onlyTrophies){
+        long total=0;int count=0;
+        Map<Integer,Integer> toRemove=new LinkedHashMap<>();
+        ItemStack[] inv=p.getInventory().getStorageContents();
+        for(int s=0;s<inv.length;s++){
+            ItemStack it=inv[s];if(it==null||!it.hasItemMeta())continue;
+            String iid=id(it);if(iid.isEmpty())continue;
+            long unit=0;
+            if(getConfig().contains("fish."+iid)){
+                int q=it.getItemMeta().getPersistentDataContainer().getOrDefault(key("quality"),PersistentDataType.INTEGER,0);
+                unit=trophyPrice(iid,q);
+            }else if(!onlyTrophies){
+                unit=materialPrice(iid);
+            }
+            if(unit>0){total+=unit*it.getAmount();count+=it.getAmount();toRemove.put(s,it.getAmount());}
+        }
+        if(count==0){p.sendMessage(onlyTrophies?"§eNo tenés peces trofeo en tu inventario para vender.":"§eNo tenés ítems de Pesca vendibles en tu inventario.");return 0;}
+        if(!payMoney(p,total)){p.sendMessage("§cLa economía (Vault) no está disponible ahora.");return 0;}
+        for(int s:toRemove.keySet())p.getInventory().setItem(s,null);
+        p.updateInventory();
+        p.sendMessage("§a¡Vendiste §f"+count+" §aítem(s) de Pesca por §6"+fmt(total)+"$§a!");
+        p.playSound(p.getLocation(),Sound.ENTITY_EXPERIENCE_ORB_PICKUP,.8f,1.2f);
+        return total;
+    }
+    boolean exchangeTrophies(Player p,boolean highTier){
+        if(!enabled(p))return false;
+        ItemStack[] inv=p.getInventory().getStorageContents();
+        if(!highTier){
+            // 3 peces trofeo cualquiera -> 6 Carnada de Trofeos
+            int need=3;Map<Integer,Integer> take=new LinkedHashMap<>();
+            for(int s=0;s<inv.length&&need>0;s++){
+                ItemStack it=inv[s];if(it==null||!getConfig().contains("fish."+id(it)))continue;
+                int n=Math.min(need,it.getAmount());take.put(s,n);need-=n;
+            }
+            if(need>0){p.sendMessage("§cTe faltan "+need+" peces trofeo (necesitás 3 trofeos para canjear 6 Carnadas de Trofeo).");return false;}
+            take.forEach((s,n)->p.getInventory().getItem(s).subtract(n));
+            ItemStack prize=item("carnada_trofeos");prize.setAmount(6);give(p,prize);
+            p.sendMessage("§a¡Canjeaste 3 trofeos por §e6 × Carnada de Trofeos§a!");return true;
+        }
+        // 1 trofeo Oro/Diamante -> 250.000$ + Accesorio Perla I (si aún no lo tiene) o 10 Carnadas de Criaturas
+        for(int s=0;s<inv.length;s++){
+            ItemStack it=inv[s];if(it==null||!it.hasItemMeta()||!getConfig().contains("fish."+id(it)))continue;
+            int q=it.getItemMeta().getPersistentDataContainer().getOrDefault(key("quality"),PersistentDataType.INTEGER,0);
+            if(q>=2){
+                it.subtract(1);
+                payMoney(p,250000);
+                ItemStack bait=item("carnada_criaturas");bait.setAmount(10);give(p,bait);
+                var e7=(AstralAccesorios)Bukkit.getPluginManager().getPlugin("AstralAccesorios");
+                if(e7!=null)e7.reward(p,"pesca:canje:oro","perla_1");
+                p.sendMessage("§a¡Canjeaste un trofeo de alta calidad por §6250.000$ §ay §b10 × Carnada de Criaturas§a!");
+                return true;
+            }
+        }
+        p.sendMessage("§cNecesitás al menos 1 pez trofeo calidad §6Oro §co §bDiamante §cpara este canje.");return false;
     }
     boolean rod(String id){return getConfig().isConfigurationSection("rods."+id);}
     boolean canRod(Player p,String id){return !rod(id)||tier(p)>=getConfig().getInt("rods."+id+".tier",1);}
@@ -142,7 +251,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         else if(random.nextDouble()<chance(p,c))creature=selectCreature(c,1);
         if(!creature.isEmpty())spawn(p,c,creature);
         if(random.nextDouble()<(c.bait.equals("carnada_trofeos")?.35:.15)){
-            List<String> ids=getConfig().getStringList("fish-tables."+c.zone);String fid=ids.get(random.nextInt(ids.size()));double q=random.nextDouble();int quality=q<.01?3:q<.10?2:q<.35?1:0;ItemStack trophy=item(fid);var meta=trophy.getItemMeta();meta.displayName(text("§b"+getConfig().getString("fish."+fid+".name")+" §7["+QUALITY[quality]+"]"));meta.getPersistentDataContainer().set(key("quality"),PersistentDataType.INTEGER,quality);trophy.setItemMeta(meta);caught.setItemStack(trophy);
+            List<String> ids=getConfig().getStringList("fish-tables."+c.zone);String fid=ids.get(random.nextInt(ids.size()));double q=random.nextDouble();int quality=q<.01?3:q<.10?2:q<.35?1:0;ItemStack trophy=item(fid);var meta=trophy.getItemMeta();meta.displayName(text("§b"+getConfig().getString("fish."+fid+".name")+" §7["+QUALITY[quality]+"]"));meta.getPersistentDataContainer().set(key("quality"),PersistentDataType.INTEGER,quality);long val=trophyPrice(fid,quality);meta.lore(List.of(text("§7Calidad: §f"+QUALITY[quality]+" §7· Valor: §6"+fmt(val)+"$"),text("§eSirve para: §fColección + vender en /pesca (§6"+fmt(val)+"$§f) o canjear por premios.")));trophy.setItemMeta(meta);caught.setItemStack(trophy);
             AstralColecciones.add(p,"trofeo_"+fid,1);var data=p.getPersistentDataContainer();String path="trofeo_"+fid+"_"+quality;data.set(key(path),PersistentDataType.INTEGER,data.getOrDefault(key(path),PersistentDataType.INTEGER,0)+1);
             if(fid.equals(dayFish())){ItemStack prize=item("carnada_trofeos");prize.setAmount(3);give(p,prize);p.sendMessage("§6¡Pez del día! Ganaste 3 carnadas de trofeo.");}
         }
@@ -178,7 +287,7 @@ public final class AstralPesca extends JavaPlugin implements Listener {
     @EventHandler(ignoreCancelled=true) public void split(SlimeSplitEvent e){if(creatures.containsKey(e.getEntity().getUniqueId()))e.setCancelled(true);}
     @EventHandler public void death(EntityDeathEvent e){UUID owner=creatures.remove(e.getEntity().getUniqueId());if(owner==null)return;e.getDrops().clear();e.setDroppedExp(0);Player p=e.getEntity().getKiller();if(p==null||!enabled(p)||!owner.equals(p.getUniqueId()))return;String id=e.getEntity().getPersistentDataContainer().get(key("creature"),PersistentDataType.STRING);give(p,item(getConfig().getString("creatures."+id+".drop")));var d=p.getPersistentDataContainer();int kills=d.getOrDefault(key("kills"),PersistentDataType.INTEGER,0)+1;d.set(key("kills"),PersistentDataType.INTEGER,kills);var e7=(AstralAccesorios)Bukkit.getPluginManager().getPlugin("AstralAccesorios");int stage=0;for(int need:new int[]{10,50,100}){stage++;if(kills>=need)e7.reward(p,"pesca:criaturas:"+stage,"perla_"+stage);}}
     void give(Player p,ItemStack i){p.getInventory().addItem(i).values().forEach(x->{Item d=p.getWorld().dropItem(p.getLocation(),x);d.setOwner(p.getUniqueId());});}
-    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void smith(PlayerInteractEvent e){if(e.getHand()==EquipmentSlot.HAND&&e.getAction().isRightClick()&&e.getClickedBlock()!=null&&e.getClickedBlock().getType()==Material.SMITHING_TABLE&&enabled(e.getPlayer())&&e.getPlayer().getInventory().getItemInMainHand().getType()==Material.FISHING_ROD){e.setCancelled(true);open(e.getPlayer(),"equipo");}}
+    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void smith(PlayerInteractEvent e){if(e.getAction().isRightClick()&&e.getClickedBlock()!=null&&e.getClickedBlock().getType()==Material.SMITHING_TABLE&&enabled(e.getPlayer())&&e.getPlayer().getInventory().getItemInMainHand().getType()==Material.FISHING_ROD){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);e.getPlayer().clearActiveItem();if(e.getHand()==EquipmentSlot.HAND)Bukkit.getScheduler().runTask(this,()->open(e.getPlayer(),"equipo"));}}
     boolean craft(Player p,String id){
         if(!enabled(p)||!getConfig().isConfigurationSection("recipes."+id))return false;
         if(!canRod(p,id)){int req=getConfig().getInt("rods."+id+".tier",1);p.sendMessage("§cNecesitás Tier "+req+" para fabricar "+recipeDisplayName(id)+" (sos Tier "+tier(p)+").");return false;}
@@ -255,7 +364,17 @@ public final class AstralPesca extends JavaPlugin implements Listener {
             v.inventory.setItem(29,uiBtn("astral:ui_r/peces","§b§lPeces","§7Los 12 peces del Océano y ríos.","§e» Clic para ver"));v.actions.put(29,"peces");
             v.inventory.setItem(31,uiBtn("astral:ui_r/criaturas","§d§lCriaturas Marinas","§711 criaturas marinas (incluido el Leviatán).","§e» Clic para ver"));v.actions.put(31,"criaturas");
             v.inventory.setItem(33,uiBtn("astral:ui_r/trofeos","§6§lTrofeos","§7Tus récords Bronce, Plata, Oro y Diamante.","§e» Clic para ver"));v.actions.put(33,"peces");
+            v.inventory.setItem(49,uiBtn("astral:ui_r/banco","§6§lMercader de Pesca (Vender / Canjear)","§7Vendé tus peces trofeo (hasta 5M$ en Diamante)","§7y materiales marinos, o canjealos por premios.","§e» Clic para abrir"));v.actions.put(49,"mercado");
             v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al Menú Astral"));v.actions.put(45,"salir");
+            v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
+            p.openInventory(v.inventory);return;
+        }
+        if(tab.equals("mercado")){
+            v.inventory.setItem(11,uiBtn("astral:ui_r/banco","§6§lVender todos los Trofeos","§7Bronce: §e25k–50k$ §7· Plata: §e120k–250k$","§7Oro: §e500k–1M$ §7· Diamante: §b2,5M–5M$","§a» Clic para vender tus trofeos del inventario"));v.actions.put(11,"vender_trofeos");
+            v.inventory.setItem(13,uiBtn("astral:ui_r/cobrar","§e§lVender Trofeos + Materiales","§7Vende todos los peces trofeo y materiales","§7de criaturas marinas de tu inventario.","§7(Perla del Leviatán vale §d5.000.000$§7)","§a» Clic para vender todo"));v.actions.put(13,"vender_todo");
+            v.inventory.setItem(15,uiBtn("astral:ui_r/carnadas","§b§lCanje: 3 Trofeos -> 6 Carnadas","§7Entregá 3 peces trofeo de cualquier calidad","§7y recibí §e6 × Carnada de Trofeos§7.","§e» Clic para canjear"));v.actions.put(15,"canje_basico");
+            v.inventory.setItem(31,uiBtn("astral:ui_r/trofeos","§d§lCanje Alto: 1 Trofeo Oro/Diamante","§7Entregá 1 trofeo Oro o Diamante y recibí:","§6+250.000$ §7+ §b10 Carnadas de Criaturas","§7+ §dAccesorio Perla I §7(primera vez).","§e» Clic para canjear"));v.actions.put(31,"canje_alto");
+            v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al menú de Pesca"));v.actions.put(45,"inicio");
             v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
             p.openInventory(v.inventory);return;
         }
@@ -269,18 +388,21 @@ public final class AstralPesca extends JavaPlugin implements Listener {
         v.inventory.setItem(37,uiBtn("astral:ui_r/peces","§b§lPeces y Trofeos","§7Ver tus 12 peces trofeo y calidades"));v.actions.put(37,"peces");
         v.inventory.setItem(39,uiBtn("astral:ui_r/criaturas","§d§lCriaturas Marinas","§7Ver criaturas marinas y sus drops"));v.actions.put(39,"criaturas");
         v.inventory.setItem(41,uiBtn("astral:ui_r/fabricar","§e§lFabricar Equipo","§7Fabricá cañas, carnadas y armas con un clic"));v.actions.put(41,"equipo");
+        v.inventory.setItem(43,uiBtn("astral:ui_r/banco","§6§lVender / Canjear","§7Vendé trofeos por plata o canjeá premios"));v.actions.put(43,"mercado");
         v.inventory.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al menú de Pesca"));v.actions.put(45,"inicio");
         v.inventory.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));v.actions.put(53,"cerrar");
         p.openInventory(v.inventory);
     }
-    @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;String a=v.actions.get(e.getRawSlot());if(a==null)return;if(a.equals("cerrar")){p.closeInventory();return;}if(a.startsWith("craft:")){String[] parts=a.split(":");if(parts.length==3){craft(p,parts[2]);openCraft(p,parts[1],parts[2]);}else{craft(p,a.substring(6));openCraft(p,"cana",null);}}else if(a.startsWith("cat:")){openCraft(p,a.substring(4),null);}else if(a.startsWith("sel:")){String[] parts=a.split(":");if(parts.length==3)openCraft(p,parts[1],parts[2]);}else if(a.equals("salir")){p.closeInventory();p.performCommand("menu");}else open(p,a);}
+    @EventHandler(priority=EventPriority.HIGHEST) public void click(InventoryClickEvent e){if(!(e.getView().getTopInventory().getHolder() instanceof View v))return;e.setCancelled(true);if(!(e.getWhoClicked() instanceof Player p)||!enabled(p))return;String a=v.actions.get(e.getRawSlot());if(a==null)return;if(a.equals("cerrar")){p.closeInventory();return;}if(a.equals("vender_trofeos")){sellAll(p,true);open(p,"mercado");return;}if(a.equals("vender_todo")){sellAll(p,false);open(p,"mercado");return;}if(a.equals("canje_basico")){exchangeTrophies(p,false);open(p,"mercado");return;}if(a.equals("canje_alto")){exchangeTrophies(p,true);open(p,"mercado");return;}if(a.startsWith("craft:")){String[] parts=a.split(":");if(parts.length==3){craft(p,parts[2]);openCraft(p,parts[1],parts[2]);}else{craft(p,a.substring(6));openCraft(p,"cana",null);}}else if(a.startsWith("cat:")){openCraft(p,a.substring(4),null);}else if(a.startsWith("sel:")){String[] parts=a.split(":");if(parts.length==3)openCraft(p,parts[1],parts[2]);}else if(a.equals("salir")){p.closeInventory();p.performCommand("menu");}else open(p,a);}
     @EventHandler public void drag(InventoryDragEvent e){if(e.getView().getTopInventory().getHolder() instanceof View)e.setCancelled(true);}
     public boolean onCommand(CommandSender s,Command c,String label,String[] a){if(a.length>0&&a[0].equalsIgnoreCase("publico")){if(!s.hasPermission("astral.pesca.admin"))return true;if(a.length!=2||!Set.of("si","no").contains(a[1])){s.sendMessage("/pesca publico si|no");return true;}publico=a[1].equals("si");getConfig().set("publico",publico);saveConfig();Bukkit.getOnlinePlayers().forEach(this::permission);for(UUID owner:new HashSet<>(creatures.values())){Player player=Bukkit.getPlayer(owner);if(player==null||!enabled(player))retire(owner);}for(UUID id:new ArrayList<>(casts.keySet())){Player p=Bukkit.getPlayer(id);if(p==null||!enabled(p))clear(id);}s.sendMessage("Pesca pública: "+publico);return true;}
         if(s instanceof Player p&&enabled(p)){
             if(a.length>=1&&a[0].equalsIgnoreCase("fabricar")){
                 if(a.length==2&&getConfig().isConfigurationSection("recipes."+a[1]))craft(p,a[1]);
                 else open(p,"equipo");
-            }else if(a.length==1&&(a[0].equalsIgnoreCase("equipo")||a[0].equalsIgnoreCase("criaturas")||a[0].equalsIgnoreCase("peces")))open(p,a[0].toLowerCase(Locale.ROOT));
+            }else if(a.length==1&&a[0].equalsIgnoreCase("vender"))sellAll(p,true);
+            else if(a.length==1&&(a[0].equalsIgnoreCase("mercado")||a[0].equalsIgnoreCase("canjear")))open(p,"mercado");
+            else if(a.length==1&&(a[0].equalsIgnoreCase("equipo")||a[0].equalsIgnoreCase("criaturas")||a[0].equalsIgnoreCase("peces")))open(p,a[0].toLowerCase(Locale.ROOT));
             else open(p,"inicio");
         }else s.sendMessage("Pesca todavía está en prueba privada.");return true;}
     @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());}

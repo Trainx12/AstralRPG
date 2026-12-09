@@ -45,7 +45,7 @@ def config():
             components={'minecraft:custom_data':cd,'minecraft:custom_name':{'text':{'helmet':'Casco','chestplate':'Pechera','leggings':'Pantalones','boots':'Botas'}[piece]+' · '+name,'italic':False,'color':'light_purple'},
                 'minecraft:item_model':'astral:'+sid+'_'+piece,'minecraft:equippable':equippable,
                 'minecraft:attribute_modifiers':[dict(id='astral:'+aid+'_vida',type='minecraft:max_health',amount=VIDA_PIEZA[1]*.9,operation='add_value',slot=slot)],
-                'minecraft:lore':[dict(text=t,italic=False,color='gray') for t in [f'Defensa: {defense} · Vida: {VIDA_PIEZA[1]*.9:g}',f'Requiere Combate {req}. Se adapta al tier (90%).','Pieza especial: no se puede ascender.',origin]],'minecraft:unbreakable':{}}
+                'minecraft:lore':[dict(text=t,italic=False,color='gray') for t in [f'Defensa: {defense} · Vida: {VIDA_PIEZA[1]*.9:g}',f'Requiere Combate {req}. Se adapta al tier (90%).','Pieza especial: se adapta a tu tier.',origin]],'minecraft:unbreakable':{}}
             items[sid+'_'+piece]='minecraft:leather_'+piece+'['+','.join(k+'='+(v if k=='minecraft:custom_data' else json.dumps(v,ensure_ascii=False,separators=(',',':'))) for k,v in components.items())+']'
     return dict(publico=False,owners=DUENOS,sets=rows,items=items,damage={str(t):n for t,n in DANO.items()},summon_health={str(t):invocacion(t)['vida'] for t in DANO},
         title='\uf700\uf750\uf758\uf702\uf751\uf759\uf752\uf75a\uf702\uf753\uf75b\uf754\uf75c\uf702\uf755\uf75d\uf701',

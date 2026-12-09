@@ -4,9 +4,9 @@ Preparado localmente, oculto. No desplegado ni anunciado.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/arbol-minero/AstralArbolMinero.jar | plugins/AstralArbolMinero.jar | `b75c237e59b77635e69dac111c5e9fb1d8904245f72ab9b7faa8ad73e56658bd` |
+| build/arbol-minero/AstralArbolMinero.jar | plugins/AstralArbolMinero.jar | `a1101d2a6484f7a077d90263f997a5cad0fa93e6b84cb67d45e214af002f25ec` |
 | build/arbol-minero/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `da6a6067b2b8ec94aa0f96551cf3f7be3d83dda7b1b10bfdc9b717e215da8ce5` |
-| build/arbol-minero/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `858077803be51ffbb85e22e2c92e93f4e7b5be7c44c70c7f482b771cdcea5004` |
+| build/arbol-minero/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `0307bf64c12a34fa07767ad58484db9ccf924a3fadfd7cfabba5dd1902606e16` |
 | build/arbol-minero/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `2b0860c69988a65ae588f88d4a86ae7c8033b0030fc02dc2e0c723f8cb7114a7` |
 
 Requiere Paper 26.1.2 / Java 25, E2 AstralColecciones, AuraSkills, Skript, Vault con

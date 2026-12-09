@@ -5,11 +5,11 @@ Preparado local. Privado por defecto; sin despliegue ni anuncios. Paper 26.1.2 /
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/cazas/astral_rankings.sk` | `plugins/Skript/scripts/astral_rankings.sk` | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
-| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `86d9318750295f016b4222c9514cf960fa3e116577d736fde50f63ad7b112b22` |
-| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
-| `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `acbacfd90700c87df8071c87de96e7b30eeca11012dd52fbacc1c2bc2775f95d` |
+| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `7f4543e2d177eea663cf526c837433ec2600af99203029f7d29faeaa0d1045dc` |
+| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `3740794acf30bfe188ac80cd0f30b0d60c4958fa3ad95a593e496e628a1562fb` |
+| `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `7966e02b73f0a67aab2236a9bf5a76a9e97c427b6089cac4660ea77d35b0c767` |
 | `build/cazas/cazas-skills.yml` | `plugins/MythicMobs/Skills/cazas-skills.yml` | `42e1e0542b6f21b7973172ffc755927036f6ccf707b0699405c77ddd351b6d86` |
-| `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `92f5d7ac2c582837ef75cdd3758650143496a964301b12b90b0046f1cc9216dd` |
+| `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `e8ad76b9170ceeebcc8a691272714d2fb791c1ca1e96c98bff4ab3532fe443cc` |
 | `build/cazas/config.yml` | `plugins/AstralCazas/config.yml (primera instalación)` | `652fd138fabd4ad5ec34f81681816b51498a39bcf835013d5d500b4c62fbc22f` |
 | `build/cazas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `051eda2d8b6c0b48c6c01fe1caf938ac661202ff156dd6a1ff15a06330f91230` |
 | `build/cazas/model-delta.zip` | `DELTA, no instalar como pack completo` | `c186959f69d07ced9f6377f79d4cc92f2da902705fb40078fadce5d2cabe18f4` |

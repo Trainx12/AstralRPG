@@ -1,0 +1,160 @@
+menu_title: '&f&#ffe9a8Recetas - Pesca Astral'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'rec_0':
+    material: FISHING_ROD
+    slot: 10
+    amount: 1
+    display_name: '&eCana Astral T1-T2'
+    item_model: 'astral:items_expansion/cana_t1_t2'
+    lore:
+    - '&7+10% velocidad · +0.5% criaturas'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Primera cana astral (+10% velocidad, +0.5% criatura).'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_cana_t1'
+  'rec_1':
+    material: FISHING_ROD
+    slot: 11
+    amount: 1
+    display_name: '&eCana Astral T5-T6'
+    item_model: 'astral:items_expansion/cana_t5_t6'
+    lore:
+    - '&7+30% velocidad · +1.5% criaturas'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Usa materiales de criaturas marinas.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_cana_t5'
+  'rec_2':
+    material: FISHING_ROD
+    slot: 12
+    amount: 1
+    display_name: '&eCana de Lava (T5+)'
+    item_model: 'astral:items_expansion/cana_lava'
+    lore:
+    - '&6Pesca en lava del Nether'
+    - '&7+30% velocidad · +1.5% criaturas'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Permite pescar en lava del Nether.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_cana_lava'
+  'rec_3':
+    material: TRIDENT
+    slot: 13
+    amount: 1
+    display_name: '&eArpon Abisal'
+    item_model: 'astral:e7/arpon_abisal'
+    lore:
+    - '&7Arma especial de Pesca Astral.'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Arma marina de largo alcance (usa materiales de Pesca).'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_arpon'
+  'rec_4':
+    material: FISHING_ROD
+    slot: 14
+    amount: 1
+    display_name: '&eCana de Batalla'
+    item_model: 'astral:e7/cana_batalla'
+    lore:
+    - '&7Arma especial de Pesca Astral.'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Cana ofensiva que aturde enemigos con materiales de Pesca.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_cana_batalla'
+  'rec_5':
+    material: PAPER
+    slot: 15
+    amount: 1
+    display_name: '&eCarnada de Trofeos'
+    item_model: 'astral:items_expansion/carnada_trofeos'
+    lore:
+    - '&7Sube chance de peces trofeo al 35%.'
+    - ''
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Aumenta la probabilidad de peces trofeo (15% -> 35%).'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca_carnada_trofeos'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Pesca Astral'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_pesca'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

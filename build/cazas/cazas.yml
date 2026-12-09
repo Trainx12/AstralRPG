@@ -5,7 +5,7 @@ astral_rey_colmena:
   Options:
     PreventOtherDrops: true
     PreventSunburn: true
-    Despawn: true
+    Despawn: false
     Silent: true
     FollowRange: 48
     PreventRandomEquipment: true
@@ -23,7 +23,7 @@ astral_lobo_eclipse:
   Options:
     PreventOtherDrops: true
     PreventSunburn: true
-    Despawn: true
+    Despawn: false
     Silent: true
     FollowRange: 48
     PreventRandomEquipment: true
@@ -41,7 +41,7 @@ astral_senor_brasas:
   Options:
     PreventOtherDrops: true
     PreventSunburn: true
-    Despawn: true
+    Despawn: false
     Silent: true
     FollowRange: 48
     PreventRandomEquipment: true
@@ -59,7 +59,7 @@ astral_coloso_vacio:
   Options:
     PreventOtherDrops: true
     PreventSunburn: true
-    Despawn: true
+    Despawn: false
     Silent: true
     FollowRange: 48
     PreventRandomEquipment: true

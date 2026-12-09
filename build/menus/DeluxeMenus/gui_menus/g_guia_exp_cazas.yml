@@ -64,12 +64,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
-    - '&7Elige un contrato en el Gremio o con'
-    - '&7la Maestra del Gremio, completa las'
-    - '&7bajas'
-    - '&7y derrota al jefe para ganar plata,'
-    - '&7materiales y piezas de armadura de'
-    - '&7caza.'
+    - '&7Elige un contrato en el Gremio,'
+    - '&7completa las bajas y derrota al jefe'
+    - '&7para ganar'
+    - '&7plata, materiales de caza (32 por'
+    - '&7pieza de armadura), armas raras y'
+    - '&7trofeos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -81,12 +81,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Elige un contrato en el Gremio o con'
-    - '&7la Maestra del Gremio, completa las'
-    - '&7bajas'
-    - '&7y derrota al jefe para ganar plata,'
-    - '&7materiales y piezas de armadura de'
-    - '&7caza.'
+    - '&7Elige un contrato en el Gremio,'
+    - '&7completa las bajas y derrota al jefe'
+    - '&7para ganar'
+    - '&7plata, materiales de caza (32 por'
+    - '&7pieza de armadura), armas raras y'
+    - '&7trofeos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -98,12 +98,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Elige un contrato en el Gremio o con'
-    - '&7la Maestra del Gremio, completa las'
-    - '&7bajas'
-    - '&7y derrota al jefe para ganar plata,'
-    - '&7materiales y piezas de armadura de'
-    - '&7caza.'
+    - '&7Elige un contrato en el Gremio,'
+    - '&7completa las bajas y derrota al jefe'
+    - '&7para ganar'
+    - '&7plata, materiales de caza (32 por'
+    - '&7pieza de armadura), armas raras y'
+    - '&7trofeos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -118,8 +118,9 @@ items:
     - '&7Todo desde ventanas: elige nivel con -'
     - '&7/ +, acepta el contrato, y en Contrato'
     - '&7de Caza'
-    - '&7usa los botones Invocar jefe, Cobrar,'
-    - '&7Cancelar o Ranking sin comandos.'
+    - '&7usa Invocar jefe, Cobrar, Cancelar,'
+    - '&7Forjar armadura o Ranking sin'
+    - '&7comandos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -134,8 +135,9 @@ items:
     - '&7Todo desde ventanas: elige nivel con -'
     - '&7/ +, acepta el contrato, y en Contrato'
     - '&7de Caza'
-    - '&7usa los botones Invocar jefe, Cobrar,'
-    - '&7Cancelar o Ranking sin comandos.'
+    - '&7usa Invocar jefe, Cobrar, Cancelar,'
+    - '&7Forjar armadura o Ranking sin'
+    - '&7comandos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -150,12 +152,55 @@ items:
     - '&7Todo desde ventanas: elige nivel con -'
     - '&7/ +, acepta el contrato, y en Contrato'
     - '&7de Caza'
-    - '&7usa los botones Invocar jefe, Cobrar,'
-    - '&7Cancelar o Ranking sin comandos.'
+    - '&7usa Invocar jefe, Cobrar, Cancelar,'
+    - '&7Forjar armadura o Ranking sin'
+    - '&7comandos.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'muestra_izq':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&6&lContrato de Caza'
+    item_model: 'astral:items_expansion/contrato_caza'
+    lore:
+    - '&7Niveles I a V contra 4 jefes nuevos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: LEATHER_HELMET
+    slot: 43
+    amount: 1
+    display_name: '&a&lArmaduras de Caza'
+    item_model: 'astral:caza_colmena_helmet'
+    lore:
+    - '&7Forjables con 32 materiales de caza.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'recetas':
+    material: CRAFTING_TABLE
+    slot: 38
+    amount: 1
+    display_name: '&e&lCrafteos y Recetas'
+    item_model: 'astral:ui_r/recetas'
+    lore:
+    - '&7Mira los ingredientes reales y como se'
+    - '&7fabrica el equipo de este sistema.'
+    - ''
+    - '&e» Clic para ver recetas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas'
   'abrir_sistema':
     material: PAPER
     slot: 40
@@ -225,7 +270,7 @@ items:
     display_name: '&b&lSiguiente'
     item_model: 'astral:ui_r/siguiente'
     lore:
-    - '&7Ver: &fMazmorras Semanales'
+    - '&7Ver: &fMazmorras de la Semana'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

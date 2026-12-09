@@ -4,8 +4,8 @@ Preparado local, privado por defecto. Sin despliegue ni anuncios.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| build/cocina/AstralCocina.jar | plugins/AstralCocina.jar | `6acd8438062a96fd8dc4568a78ba0f5a3d67f02239b81fb5bbdb975cf60b8d6c` |
-| build/cocina/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `f4c26c044de11ca531a5f8f2b7333163f79d0983e9f4a8995a1fe01d76506a9b` |
+| build/cocina/AstralCocina.jar | plugins/AstralCocina.jar | `544be7d435c458622221c3581b06e6871a53accf732306348593beddc7f3f5e2` |
+| build/cocina/principal.yml | plugins/DeluxeMenus/gui_menus/principal.yml | `8760bc4eb363b756f06798320c54d6c45b97633a6fd5c035fdb988271903105b` |
 | build/cocina/guia_astral.yml | plugins/DeluxeMenus/gui_menus/guia_astral.yml | `1104ab91a1df1adca401c9718e16a928cdf0bda7c3213d4c989ecfea7a6ea79d` |
 | build/cocina/astral_economia.sk | plugins/Skript/scripts/astral_economia.sk | `d8b5bef03af723ad9116fabbb0919898e3f0972a5fe7643fc4ef5d127c7d5b06` |
 | build/cocina/astral_minas.sk | plugins/Skript/scripts/astral_minas.sk | `93eb056b8763a4f9c85cedab2a7c58827aaa77c81c290d18cbf6071c1ffb0f03` |

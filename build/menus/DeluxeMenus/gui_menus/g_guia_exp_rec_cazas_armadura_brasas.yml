@@ -1,0 +1,99 @@
+menu_title: '&f&#ffe9a8Pieza Set Senor de las Brasas'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'ing_0':
+    material: PAPER
+    slot: 14
+    amount: 32
+    display_name: '&6Brasa Eterna'
+    item_model: 'astral:items_expansion/brasa_eterna'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'resultado':
+    material: LEATHER_HELMET
+    slot: 20
+    amount: 1
+    display_name: '&6&lCasco de las Brasas'
+    item_model: 'astral:caza_brasas_helmet'
+    lore:
+    - '&732 materiales del Senor de las Brasas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_0':
+    material: BOOK
+    slot: 39
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    lore:
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Brasa Eterna por cualquier pieza.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_1':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Brasa Eterna por cualquier pieza.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Gremio de Cazadores -> Forjar armadura'
+    - '&732 Brasa Eterna por cualquier pieza.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Recetas de Gremio de Cazadores'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cazas'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

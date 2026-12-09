@@ -1,0 +1,147 @@
+menu_title: '&f&#ffe9a8Brujula Astral (Exploracion)'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'ing_1':
+    material: NETHER_STAR
+    slot: 15
+    amount: 1
+    display_name: '&dEstrella del Nether'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_3':
+    material: AMETHYST_SHARD
+    slot: 23
+    amount: 1
+    display_name: '&fAmatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_4':
+    material: COMPASS
+    slot: 24
+    amount: 1
+    display_name: '&fBrujula'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_5':
+    material: AMETHYST_SHARD
+    slot: 25
+    amount: 1
+    display_name: '&fAmatista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_7':
+    material: PAPER
+    slot: 33
+    amount: 1
+    display_name: '&bPagina del Cronista'
+    item_model: 'astral:items_expansion/libro_cronista'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'resultado':
+    material: CARROT_ON_A_STICK
+    slot: 20
+    amount: 1
+    display_name: '&d&lBrujula Astral'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Herramienta de exploracion (sin dano).'
+    - '&eClic derecho: &7estrella y flecha al secreto cercano.'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_0':
+    material: BOOK
+    slot: 39
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    lore:
+    - '&7Drop raro / premio de exploracion'
+    - '&7Clic derecho: marca secreto mas'
+    - '&7cercano.'
+    - '&7Agachado + clic derecho: lista 3'
+    - '&7secretos cercanos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_1':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Drop raro / premio de exploracion'
+    - '&7Clic derecho: marca secreto mas'
+    - '&7cercano.'
+    - '&7Agachado + clic derecho: lista 3'
+    - '&7secretos cercanos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Drop raro / premio de exploracion'
+    - '&7Clic derecho: marca secreto mas'
+    - '&7cercano.'
+    - '&7Agachado + clic derecho: lista 3'
+    - '&7secretos cercanos.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Recetas de Accesorios y Raros'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_accesorios'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

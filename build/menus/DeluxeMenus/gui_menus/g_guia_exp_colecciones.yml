@@ -19,9 +19,9 @@ items:
     - '&7Todo lo que picas, talas, pescas,'
     - '&7cosechas o cazas suma a tu coleccion'
     - '&7(retroactivo).'
-    - '&7El Bestiario registra mobs hostiles y'
-    - '&7da hasta +15% dano y defensa contra'
-    - '&7ellos.'
+    - '&7El Bestiario registra mobs hostiles'
+    - '&7(unificando variantes de mazmorra)'
+    - '&7hasta +15% dano/defensa.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -36,9 +36,9 @@ items:
     - '&7Todo lo que picas, talas, pescas,'
     - '&7cosechas o cazas suma a tu coleccion'
     - '&7(retroactivo).'
-    - '&7El Bestiario registra mobs hostiles y'
-    - '&7da hasta +15% dano y defensa contra'
-    - '&7ellos.'
+    - '&7El Bestiario registra mobs hostiles'
+    - '&7(unificando variantes de mazmorra)'
+    - '&7hasta +15% dano/defensa.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -53,9 +53,9 @@ items:
     - '&7Todo lo que picas, talas, pescas,'
     - '&7cosechas o cazas suma a tu coleccion'
     - '&7(retroactivo).'
-    - '&7El Bestiario registra mobs hostiles y'
-    - '&7da hasta +15% dano y defensa contra'
-    - '&7ellos.'
+    - '&7El Bestiario registra mobs hostiles'
+    - '&7(unificando variantes de mazmorra)'
+    - '&7hasta +15% dano/defensa.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -146,6 +146,30 @@ items:
     - '&7paginas,'
     - '&7y haz clic en una coleccion completa'
     - '&7para equipar su titulo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_izq':
+    material: BOOK
+    slot: 37
+    amount: 1
+    display_name: '&a&lColecciones Retroactivas'
+    item_model: 'astral:menu/icon_colecciones'
+    lore:
+    - '&7Suben solas picando, talando y pescando.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: PAPER
+    slot: 43
+    amount: 1
+    display_name: '&c&lBestiario Hostil'
+    item_model: 'astral:ui_r/bestiario'
+    lore:
+    - '&7Hasta +15% dano y defensa por mob.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

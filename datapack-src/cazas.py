@@ -72,7 +72,7 @@ def mythic(cfg):
     result={}
     for k,row in cfg['hunts'].items():
         result[row['mob']]=dict(Type={'colmena':'SPIDER','eclipse':'WOLF','brasas':'IRON_GOLEM','vacio':'IRON_GOLEM'}[k],Display=row['name'],Health=2000,
-            Options=dict(PreventOtherDrops=True,PreventSunburn=True,Despawn=True,Silent=True,FollowRange=48,PreventRandomEquipment=True),
+            Options=dict(PreventOtherDrops=True,PreventSunburn=True,Despawn=False,Silent=True,FollowRange=48,PreventRandomEquipment=True),
             Skills=[f'model{{m={row["mob"]};s=1.0}} @self ~onSpawn','addtag{tag=astral.jefe} @self ~onSpawn','addtag{tag=astral.sinestados} @self ~onSpawn','addtag{tag=clearlag_exclude} @self ~onSpawn','state{s=spawn} @self ~onSpawn','state{s=death} @self ~onDeath'])
     result['astral_npc_maestra_gremio']=dict(Type='VILLAGER',Display='&6Maestra del Gremio',Health=100,Options=dict(NoAI=True,Invincible=True,Silent=True,PreventOtherDrops=True,Despawn=False),Skills=['model{m=astral_npc_maestra_gremio;s=1.0} @self ~onSpawn','state{s=hablar} @self ~onInteract','addtag{tag=astral.sincombate} @self ~onSpawn'])
     return yaml.safe_dump(result,allow_unicode=True,sort_keys=False)

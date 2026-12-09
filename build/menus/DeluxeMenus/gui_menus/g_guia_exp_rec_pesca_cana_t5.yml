@@ -1,0 +1,137 @@
+menu_title: '&f&#ffe9a8Cana Astral T5-T6'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'ing_0':
+    material: FISHING_ROD
+    slot: 14
+    amount: 1
+    display_name: '&fCana Astral T3-T4'
+    item_model: 'astral:items_expansion/cana_t3_t4'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_1':
+    material: GOLD_INGOT
+    slot: 15
+    amount: 8
+    display_name: '&fLingote de oro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_2':
+    material: PAPER
+    slot: 16
+    amount: 4
+    display_name: '&bCoral Ahogado'
+    item_model: 'astral:items_expansion/coral_ahogado'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_3':
+    material: PAPER
+    slot: 23
+    amount: 4
+    display_name: '&bTinta Abisal'
+    item_model: 'astral:items_expansion/tinta_abisal'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_4':
+    material: STRING
+    slot: 24
+    amount: 16
+    display_name: '&fHilo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'resultado':
+    material: FISHING_ROD
+    slot: 20
+    amount: 1
+    display_name: '&b&lCana Astral T5-T6'
+    item_model: 'astral:items_expansion/cana_t5_t6'
+    lore:
+    - '&7+30% velocidad · +1.5% criaturas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_0':
+    material: BOOK
+    slot: 39
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Usa materiales de criaturas marinas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_1':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Usa materiales de criaturas marinas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Usa materiales de criaturas marinas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Recetas de Pesca Astral'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

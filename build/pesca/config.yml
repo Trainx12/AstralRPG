@@ -14,6 +14,7 @@ items:
     - '§7Velocidad de Pesca: +10%'
     - '§7Criatura marina: +0.5%'
     - §7Requiere tier 1
+    - '§eSirve para: §fPescar más rápido y sacar criaturas/trofeos (Tier 1+).'
   cana_t3_t4:
     name: Caña de Cobre (T3-T4)
     model: astral:items_expansion/cana_t3_t4
@@ -22,6 +23,7 @@ items:
     - '§7Velocidad de Pesca: +20%'
     - '§7Criatura marina: +1%'
     - §7Requiere tier 3
+    - '§eSirve para: §fPescar más rápido y sacar criaturas/trofeos (Tier 3+).'
   cana_t5_t6:
     name: Caña de Coral (T5-T6)
     model: astral:items_expansion/cana_t5_t6
@@ -30,6 +32,7 @@ items:
     - '§7Velocidad de Pesca: +30%'
     - '§7Criatura marina: +1.5%'
     - §7Requiere tier 5
+    - '§eSirve para: §fPescar más rápido y sacar criaturas/trofeos (Tier 5+).'
   cana_t7_t8:
     name: Caña Estelar (T7-T8)
     model: astral:items_expansion/cana_t7_t8
@@ -38,6 +41,7 @@ items:
     - '§7Velocidad de Pesca: +40%'
     - '§7Criatura marina: +2%'
     - §7Requiere tier 7
+    - '§eSirve para: §fPescar más rápido y sacar criaturas/trofeos (Tier 7+).'
   cana_t9_t10:
     name: Caña Astral (T9-T10)
     model: astral:items_expansion/cana_t9_t10
@@ -46,6 +50,7 @@ items:
     - '§7Velocidad de Pesca: +50%'
     - '§7Criatura marina: +2.5%'
     - §7Requiere tier 9
+    - '§eSirve para: §fPescar más rápido y sacar criaturas/trofeos (Tier 9+).'
   cana_lava:
     name: Caña de Lava
     model: astral:items_expansion/cana_lava
@@ -54,62 +59,106 @@ items:
     - '§7Velocidad de Pesca: +30%'
     - '§7Criatura marina: +1.5%'
     - §7Requiere tier 5
+    - '§eSirve para: §fPescar en lava del Nether y mejorar tu equipo marino.'
   carnada_rapida:
     name: Carnada rápida
     model: astral:items_expansion/carnada_rapida
     material: PAPER
+    lore:
+    - §7Reduce el tiempo de picada (+50% velocidad).
+    - '§eSirve para: §fpescar más rápido (llevándola en mano secundaria o inventario).'
   carnada_criaturas:
     name: Carnada de criaturas
     model: astral:items_expansion/carnada_criaturas
     material: PAPER
+    lore:
+    - §7+5% de probabilidad de pescar criaturas marinas.
+    - '§eSirve para: §ffarmear materiales marinos y accesorios Perla.'
   carnada_trofeos:
     name: Carnada de trofeos
     model: astral:items_expansion/carnada_trofeos
     material: PAPER
+    lore:
+    - §7Sube la probabilidad de peces trofeo de 15% a 35%.
+    - '§eSirve para: §fcompletar colección de trofeos y venderlos por millones.'
   tinta_abisal:
     name: Tinta abisal
     model: astral:items_expansion/tinta_abisal
     material: PAPER
+    lore:
+    - §7Material de Calamar Abisal.
+    - '§eSirve para: §fFabricar Caña T3-T4, Carnada de Trofeos y vender en Pesca (15.000$).'
   escama_serpiente:
     name: Escama de serpiente
     model: astral:items_expansion/escama_serpiente
     material: PAPER
+    lore:
+    - §7Material de Serpiente Marina.
+    - '§eSirve para: §fFabricar Arpón Abisal y vender en Pesca (20.000$).'
   aguijon_medusa:
     name: Aguijón de medusa
     model: astral:items_expansion/aguijon_medusa
     material: PAPER
+    lore:
+    - §7Material de Medusa Tormenta.
+    - '§eSirve para: §fFabricar Caña T7-T8 y vender en Pesca (25.000$).'
   diente_tiburon:
     name: Diente de tiburón
     model: astral:items_expansion/diente_tiburon
     material: PAPER
+    lore:
+    - §7Material raro de Tiburón Astral.
+    - '§eSirve para: §fFabricar Arpón Abisal, Caña T9-T10 y vender en Pesca (250.000$).'
   perla_leviatan:
     name: Perla del Leviatán
     model: astral:items_expansion/perla_leviatan
     material: PAPER
+    lore:
+    - §7Drop legendario del Leviatán Astral.
+    - '§eSirve para: §fFabricar Caña T9-T10, canje legendario o vender en Pesca (5.000.000$).'
   bateria_anguila:
     name: Batería de anguila
     model: astral:items_expansion/bateria_anguila
     material: PAPER
+    lore:
+    - §7Material de Anguila Eléctrica.
+    - '§eSirve para: §fFabricar Caña de Batalla y vender en Pesca (20.000$).'
   caparazon_cangrejo:
     name: Caparazón de cangrejo
     model: astral:items_expansion/caparazon_cangrejo
     material: PAPER
+    lore:
+    - §7Material de Cangrejo Acorazado.
+    - '§eSirve para: §fFabricar Caña de Batalla y vender en Pesca (20.000$).'
   coral_ahogado:
     name: Coral del ahogado
     model: astral:items_expansion/coral_ahogado
     material: PAPER
+    lore:
+    - §7Material de Ahogado Ancestral.
+    - '§eSirve para: §fFabricar Caña T5-T6, Carnada de Criaturas y vender en Pesca
+      (25.000$).'
   escama_salamandra:
     name: Escama de salamandra
     model: astral:items_expansion/escama_salamandra
     material: PAPER
+    lore:
+    - §7Material de Salamandra de Magma.
+    - '§eSirve para: §fFabricar Caña de Lava y vender en Pesca (35.000$).'
   nucleo_magma_marino:
     name: Núcleo de magma marino
     model: astral:items_expansion/nucleo_magma_marino
     material: PAPER
+    lore:
+    - §7Material raro de Gólem de Magma Marino.
+    - '§eSirve para: §fFabricar Caña de Lava, Caña T9-T10 y vender en Pesca (350.000$).'
   tentaculo_abisal:
     name: Tentáculo abisal
     model: astral:items_expansion/tentaculo_abisal
     material: PAPER
+    lore:
+    - §7Material de Tentáculo Errante.
+    - '§eSirve para: §fFabricar Caña T7-T8, Carnada Rápida y vender en Pesca (25.000$).'
   calidad_bronce:
     name: Calidad Bronce
     model: astral:items_expansion/calidad_bronce
@@ -131,50 +180,98 @@ fish:
     name: Pez Lumen
     model: astral:items_expansion/pez_lumen
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   trucha_estelar:
     name: Trucha Estelar
     model: astral:items_expansion/trucha_estelar
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   pez_luna:
     name: Pez Luna
     model: astral:items_expansion/pez_luna
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   pez_globo_cristal:
     name: Pez Globo de Cristal
     model: astral:items_expansion/pez_globo_cristal
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   anguila_aurora:
     name: Anguila Aurora
     model: astral:items_expansion/anguila_aurora
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   raya_nebulosa:
     name: Raya Nebulosa
     model: astral:items_expansion/raya_nebulosa
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   pez_espada_solar:
     name: Pez Espada Solar
     model: astral:items_expansion/pez_espada_solar
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   carpa_oro_viejo:
     name: Carpa de Oro Viejo
     model: astral:items_expansion/carpa_oro_viejo
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (25k$–2,5M$ según calidad) o canjear
+      por premios.'
   pez_linterna_abisal:
     name: Pez Linterna Abisal
     model: astral:items_expansion/pez_linterna_abisal
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (50k$–5M$ según calidad) o canjear
+      por premios.'
   salmon_magma:
     name: Salmón de Magma
     model: astral:items_expansion/salmon_magma
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (50k$–5M$ según calidad) o canjear
+      por premios.'
   pez_fantasma:
     name: Pez Fantasma
     model: astral:items_expansion/pez_fantasma
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (50k$–5M$ según calidad) o canjear
+      por premios.'
   pez_cometa:
     name: Pez Cometa
     model: astral:items_expansion/pez_cometa
     material: COD
+    lore:
+    - §7Pez trofeo de Pesca Astral.
+    - '§eSirve para: §fColección + vender en /pesca (50k$–5M$ según calidad) o canjear
+      por premios.'
 rods:
   cana_t1_t2:
     tier: 1
@@ -480,32 +577,40 @@ recipes:
   cana_t3_t4:
     e5_cana_t1_t2: 1
     COPPER_INGOT: 8
+    e5_tinta_abisal: 4
     STRING: 16
   cana_t5_t6:
     e5_cana_t3_t4: 1
     GOLD_INGOT: 8
+    e5_coral_ahogado: 4
     STRING: 16
   cana_t7_t8:
     e5_cana_t5_t6: 1
     DIAMOND: 8
-    STRING: 16
+    e5_aguijon_medusa: 4
+    e5_tentaculo_abisal: 4
   cana_t9_t10:
     e5_cana_t7_t8: 1
     NETHERITE_INGOT: 8
-    STRING: 16
+    e5_diente_tiburon: 4
+    e5_perla_leviatan: 1
   cana_lava:
     e5_cana_t5_t6: 1
     BLAZE_ROD: 8
-    OBSIDIAN: 16
+    e5_escama_salamandra: 4
+    e5_nucleo_magma_marino: 2
   carnada_rapida:
     WHEAT: 4
     SUGAR: 2
+    e5_tentaculo_abisal: 1
   carnada_criaturas:
     ROTTEN_FLESH: 4
     SPIDER_EYE: 2
+    e5_coral_ahogado: 1
   carnada_trofeos:
     COD: 4
     GOLD_NUGGET: 8
+    e5_tinta_abisal: 1
   arpon_abisal:
     e5_diente_tiburon: 8
     e5_escama_serpiente: 16
@@ -514,6 +619,34 @@ recipes:
     e5_caparazon_cangrejo: 16
     e5_bateria_anguila: 8
     STRING: 32
+sell-prices:
+  trophy_normal:
+  - 25000
+  - 120000
+  - 500000
+  - 2500000
+  trophy_rare:
+  - 50000
+  - 250000
+  - 1000000
+  - 5000000
+  rare_fish:
+  - pez_linterna_abisal
+  - pez_fantasma
+  - pez_cometa
+  - salmon_magma
+  materials:
+    tinta_abisal: 15000
+    bateria_anguila: 20000
+    caparazon_cangrejo: 20000
+    escama_serpiente: 20000
+    aguijon_medusa: 25000
+    coral_ahogado: 25000
+    tentaculo_abisal: 25000
+    escama_salamandra: 35000
+    diente_tiburon: 250000
+    nucleo_magma_marino: 350000
+    perla_leviatan: 5000000
 ingredients:
 - tinta_abisal
 - bateria_anguila

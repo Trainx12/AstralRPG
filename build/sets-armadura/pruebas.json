@@ -1,6 +1,6 @@
 {
   "paper": "26.1.2-74",
-  "checks": 88,
+  "checks": 75,
   "failures": 0,
   "clients": [
     "ByTrainx",
@@ -12,9 +12,9 @@
     "Sin AuraSkills, AstralClases, WorldGuard ni stack remoto completo"
   ],
   "sha256": {
-    "AstralSets.jar": "4c108f4df565a4ddc352f5568917863e5288c1558e84dfe1dedd999db31806a1",
-    "zzzzz-AstralRPG-Sets.zip": "843c75e096e20ea6db22fa074966be56c1208619e32799793d56d25ebfaaa217",
-    "principal.yml": "d23d941b7ce510279a9f391420d6a60499b5971abf05ef794c251fcbff183e2c",
-    "astral_servicios.sk": "ced4e17c0c5543fb05810139e3d362f2f49eea04056a7bbdb2f90d003dbe22b8"
+    "AstralSets.jar": "c477c8670038a60851d487c15bd4efb677a9b142a908e53f103ae4e978d8f339",
+    "zzzzz-AstralRPG-Sets.zip": "53f421f774564998e00429dcebb262dce3435862072d1bc33d33d716456578e7",
+    "principal.yml": "b62d93e7ebe7629f90cd44141a9a66686c6108994468c62141d6849296bd5347",
+    "astral_servicios.sk": "29c73f6d2f33d5c0fee4067cc58e537ac22eb86e949ca68cf85149927602e5ec"
   }
 }

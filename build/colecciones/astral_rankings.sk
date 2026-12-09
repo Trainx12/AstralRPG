@@ -436,6 +436,9 @@ every 5 seconds:
 # ------------------------------------------------------------------ comandos
 command /ranking [<text>] [<text>]:
     trigger:
+        if arg-1 is "cazas":
+            execute player command "cazas ranking"
+            stop
         if arg-1 is "meta":
             player has permission "astral.admin.ranking"
             set {astral.rk.meta::%arg-2%} to location of player

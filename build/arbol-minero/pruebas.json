@@ -4,11 +4,11 @@
   "output_checks": 3,
   "skript_checks": 3,
   "failures": 0,
-  "events_1000_ms": 6,
+  "events_1000_ms": 15,
   "skript": "Minas completo, AstralMinasLimite real y doble drop",
   "economy": "Vault real, proveedor simulado",
   "limits": [
     "Cliente real, reinicio remoto y protecciones del servidor pendientes"
   ],
-  "sha256": "b75c237e59b77635e69dac111c5e9fb1d8904245f72ab9b7faa8ad73e56658bd"
+  "sha256": "a1101d2a6484f7a077d90263f997a5cad0fa93e6b84cb67d45e214af002f25ec"
 }

@@ -402,7 +402,11 @@ def bazar_menu():
     return menu(title('bazar'),'astralmenu_bazar',54,lines,update=True)
 
 
-def principal_menu():
+MENU_NUEVO_PUBLICO = False
+DUENO_MENU = 'ByTrainx'
+
+
+def _principal_base_items():
     buttons = [
         ('bazar', 'EMERALD', '&6&lBazar del Refugio', ['&7Compra, vende o intercambia.'], ['[openguimenu] bazar']),
         ('minas', 'IRON_PICKAXE', '&b&lMinas Astrales', ['&7Entra a las minas desde el lobby.'], ['[close]', '[player] minas<delay=3>']),
@@ -422,7 +426,7 @@ def principal_menu():
         ('duelos', 'DIAMOND_SWORD', '&c&lDuelos', ['&7Desafia a otro jugador.', '&7Tambien desde Arenas PvP.'], ['[close]', '[player] duelos<delay=3>']),
         ('party', 'PLAYER_HEAD', '&d&lParty', ['&7Invita y mira la vida de tus companeros.', '&7Hasta 6 jugadores por grupo.'], ['[close]', '[player] party<delay=3>']),
     ]
-    from menu_ui import SLOTS, KEYS, EFFECTS_SLOT, GUIA_SLOTS, CLOSE_SLOT, title as menu_title
+    from menu_ui import SLOTS, KEYS, EFFECTS_SLOT, GUIA_SLOTS, CLOSE_SLOT
     assert [b[0] for b in buttons] == list(KEYS)
     items = []
     for slot, (key, material, name, lore, commands) in zip(SLOTS, buttons):
@@ -445,6 +449,10 @@ def principal_menu():
     items += item('configuraciones', 'COMPARATOR', EFFECTS_SLOT, '&d&lEfectos', ['&7Efectos visuales: Bajo, Medio o Alto.'],
                   extra={'item_model': 'astral:menu/icon_configuraciones',
                          'click_commands': ['[sound] UI_BUTTON_CLICK', '[openguimenu] configuraciones']})
+    return items
+
+
+def _principal_expansion_items():
     # Rediseño 08/12 (ref 01-menu-astral.webp): botones de la Expansión en filas 3, 4 y 5.
     # Ocultos (view_requirement solo ByTrainx) hasta que el dueño abra cada sistema al público.
     dueno_req = (
@@ -453,12 +461,12 @@ def principal_menu():
         "        dueno:\n"
         "          type: string equals\n"
         "          input: '%player_name%'\n"
-        "          output: 'ByTrainx'"
+        f"          output: '{DUENO_MENU}'"
     )
     exp_buttons = [
         # Fila 3 (exacto ref 01-menu-astral): Equipo (28), Clanes (29), [30..32 existentes], Cazas (33), Pesca (34)
-        ('e_equipo', 'DIAMOND_CHESTPLATE', 28, '&d&lEquipo y Sets',
-         ['&7Sets de armadura, bonus y Ascender.', '&7Clic izq.: &eSets y Ascender', '&7Clic der.: &eArmaduras Especiales'],
+        ('e_equipo', 'DIAMOND_CHESTPLATE', 28, '&d&lSets de Armadura',
+         ['&7Bonus de 2 y 4 piezas de todos', '&7los sets de clase y especiales.', '&7Clic izq.: &eSets de Armadura', '&7Clic der.: &eArmaduras Especiales'],
          'astral:menu/icon_equipo',
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] sets<delay=3>'],
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] armadurasnuevas<delay=3>']),
@@ -513,15 +521,61 @@ def principal_menu():
          'astral:menu/icon_armaduras',
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] armadurasnuevas<delay=3>'], None),
     ]
+    items = []
     for bid, mat, slot, nm, lore, mod, lcmds, rcmds in exp_buttons:
         ex = {'item_model': mod, 'left_click_commands': lcmds}
-        if rcmds:
-            ex['right_click_commands'] = rcmds
-        else:
-            ex['right_click_commands'] = lcmds
+        ex['right_click_commands'] = rcmds if rcmds else lcmds
         block = item(bid, mat, slot, nm, lore, extra=ex)
         items += block + [dueno_req]
-    return menu(menu_title(), 'menu', 54, items, update=True)
+    return items
+
+
+def _inject_open_req(yml_text, req_lines):
+    head, sep, rest = yml_text.partition('items:\n')
+    if not sep:
+        return yml_text
+    return head + '\n'.join(req_lines) + '\n' + sep + rest
+
+
+def principal_menu():
+    """Menu Astral publico (/menu). Con MENU_NUEVO_PUBLICO=False mantiene el diseno clasico para todos y redirige a ByTrainx a principal_nuevo."""
+    from menu_ui import title_clasico, title_hd
+    if MENU_NUEVO_PUBLICO:
+        items = _principal_base_items() + _principal_expansion_items()
+        return menu(title_hd(), 'menu', 54, items, update=True)
+    items = _principal_base_items()
+    base = menu(title_clasico(), 'menu', 54, items, update=True)
+    req = [
+        'open_requirement:',
+        '  requirements:',
+        '    no_dueno:',
+        "      type: '!string equals'",
+        "      input: '%player_name%'",
+        f"      output: '{DUENO_MENU}'",
+        '  deny_commands:',
+        "  - '[openguimenu] principal_nuevo'",
+    ]
+    return _inject_open_req(base, req)
+
+
+def principal_nuevo_menu():
+    """Menu Astral redisenado HD 2x + botones de la Expansion (privado para ByTrainx mientras MENU_NUEVO_PUBLICO sea False)."""
+    from menu_ui import title_hd
+    items = _principal_base_items() + _principal_expansion_items()
+    base = menu(title_hd(), 'astralmenu_principal_nuevo', 54, items, update=True)
+    if MENU_NUEVO_PUBLICO:
+        return base
+    req = [
+        'open_requirement:',
+        '  requirements:',
+        '    dueno:',
+        '      type: string equals',
+        "      input: '%player_name%'",
+        f"      output: '{DUENO_MENU}'",
+        '  deny_commands:',
+        "  - '[openguimenu] principal'",
+    ]
+    return _inject_open_req(base, req)
 
 
 EFECTOS_NIVELES = [
@@ -818,7 +872,7 @@ def main():
         (Path(OUT)/"gui_menus"/(obsolete+".yml")).unlink(missing_ok=True)
     menus = {f"{gid}": gacha_menu(gid, g) for gid, g in GACHAS.items()}
     menus.update({mid: gacha_menu(gid, GACHAS[gid], (back, label), f"astralmenu_{mid}") for mid, (gid, back, label) in GACHA_DESDE.items()})
-    menus.update({"mascotas": mascotas_menu(), "bazar": bazar_menu(), "subastas": subastas_menu(), "subastas_inicio": subastas_inicio_menu(), "principal": principal_menu(), "misiones": misiones_menu(), "comandos": comandos_menu(),
+    menus.update({"mascotas": mascotas_menu(), "bazar": bazar_menu(), "subastas": subastas_menu(), "subastas_inicio": subastas_inicio_menu(), "principal": principal_menu(), "principal_nuevo": principal_nuevo_menu(), "misiones": misiones_menu(), "comandos": comandos_menu(),
                   "configuraciones": configuraciones_menu()})
     menus.update({mission_menu_id(page): misiones_menu(page) for page in range(1, 5)})
     menus.update({f"mascota_{pid}": mascota_detalle_menu(pid) for pid in MASCOTAS})

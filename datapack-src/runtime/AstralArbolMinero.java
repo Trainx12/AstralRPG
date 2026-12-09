@@ -215,9 +215,11 @@ public final class AstralArbolMinero extends JavaPlugin implements Listener {
     @EventHandler public void join(PlayerJoinEvent e){load(e.getPlayer());}
     @EventHandler public void quit(PlayerQuitEvent e){UUID id=e.getPlayer().getUniqueId();save(id);states.remove(id);access.remove(id);}
     @EventHandler public void world(PlayerChangedWorldEvent e){State s=states.get(e.getPlayer().getUniqueId());if(s!=null)s.until=0;}
-    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void activate(PlayerInteractEvent e){
-        Player p=e.getPlayer();if(e.getHand()!=org.bukkit.inventory.EquipmentSlot.HAND||!p.isSneaking()||!e.getAction().isRightClick()||!p.getInventory().getItemInMainHand().getType().name().endsWith("_PICKAXE")||!enabled(p)||!miningWorld(p)||p.getGameMode()!=GameMode.SURVIVAL)return;
-        e.setCancelled(true);State s=states.get(p.getUniqueId());if(s.active.isEmpty()){p.sendMessage("§eElegí una habilidad en /arbolminero.");return;}long now=System.currentTimeMillis();if(now<s.next){p.sendMessage("§eFaltan "+((s.next-now+999)/1000)+" s para tu habilidad.");return;}
+    @EventHandler(priority=EventPriority.HIGHEST) public void activate(PlayerInteractEvent e){
+        Player p=e.getPlayer();if(!p.isSneaking()||!e.getAction().isRightClick()||!p.getInventory().getItemInMainHand().getType().name().endsWith("_PICKAXE")||!enabled(p)||!miningWorld(p)||p.getGameMode()!=GameMode.SURVIVAL)return;
+        if(e.getHand()!=org.bukkit.inventory.EquipmentSlot.HAND){e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);return;}
+        if(e.useItemInHand()==Event.Result.DENY)return;
+        e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);p.clearActiveItem();State s=states.get(p.getUniqueId());if(s.active.isEmpty()){p.sendMessage("§eElegí una habilidad en /arbolminero.");return;}long now=System.currentTimeMillis();if(now<s.next){p.sendMessage("§eFaltan "+((s.next-now+999)/1000)+" s para tu habilidad.");return;}
         s.next=now+(s.active.equals("ojo")?120000:180000);s.until=now+(s.active.equals("pulso")?5000:s.active.equals("lluvia")?10000:15000);save(p.getUniqueId());p.sendMessage("§6✦ "+node(s.active).name+" activado.");if(s.active.equals("ojo"))eye(p,s);
     }
     void eye(Player p,State s){

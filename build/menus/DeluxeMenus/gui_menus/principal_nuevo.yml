@@ -1,0 +1,649 @@
+menu_title: '&f'
+open_command: astralmenu_principal_nuevo
+size: 54
+update_interval: 1
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] principal'
+items:
+  'bazar':
+    material: EMERALD
+    slot: 10
+    amount: 1
+    display_name: '&6&lBazar del Refugio'
+    lore:
+    - '&7Compra, vende o intercambia.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_bazar
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] bazar'
+  'minas':
+    material: IRON_PICKAXE
+    slot: 11
+    amount: 1
+    display_name: '&b&lMinas Astrales'
+    lore:
+    - '&7Entra a las minas desde el lobby.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_minas
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] minas<delay=3>'
+  'mazmorras':
+    material: SPAWNER
+    slot: 12
+    amount: 1
+    display_name: '&d&lMazmorras'
+    lore:
+    - '&7Viaja a las mazmorras descubiertas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_mazmorras
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] mazmorras'
+  'expediciones':
+    material: FILLED_MAP
+    slot: 13
+    amount: 1
+    display_name: '&a&lExpediciones Astrales'
+    lore:
+    - '&7Explora y encontra a sus guardianes.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_expediciones
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] expediciones'
+  'portales':
+    material: ENDER_EYE
+    slot: 14
+    amount: 1
+    display_name: '&b&lPortales Astrales'
+    lore:
+    - '&7Elegi tu proximo destino.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_portales
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] portales'
+  'parkour':
+    material: FEATHER
+    slot: 15
+    amount: 1
+    display_name: '&a&lMini juegos'
+    lore:
+    - '&7Parkour, droppers y Color Escape.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_parkour
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] parkour'
+  'arenas':
+    material: IRON_SWORD
+    slot: 16
+    amount: 1
+    display_name: '&c&lArenas PvP'
+    lore:
+    - '&7Pelea sin perder tu equipo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_arenas
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] arenas'
+  'misiones':
+    material: WRITABLE_BOOK
+    slot: 19
+    amount: 1
+    display_name: '&e&lEl Cronista'
+    lore:
+    - '&7Misiones, historia y recompensas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_misiones
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[console] execute as %player_name% at @s run function astral:quest/gui/page/0'
+    - '[openguimenu] misiones'
+  'mascotas':
+    material: BONE
+    slot: 20
+    amount: 1
+    display_name: '&6&lMascotas'
+    lore:
+    - '&7Tus mascotas: invoca, sube de nivel'
+    - '&7y mejora a tu companero.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_mascotas
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] mascotas<delay=3>'
+  'cosmeticos':
+    material: NAME_TAG
+    slot: 21
+    amount: 1
+    display_name: '&d&lCosmeticos y titulos'
+    lore:
+    - '&7Elegi tus titulos y gorros.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_cosmeticos
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] cosmeticos'
+  'skills':
+    material: EXPERIENCE_BOTTLE
+    slot: 22
+    amount: 1
+    display_name: '&a&lHabilidades'
+    lore:
+    - '&7Consulta tus niveles y habilidades.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_skills
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] skills<delay=3>'
+  'guia_0':
+    material: BOOK
+    slot: 47
+    amount: 1
+    display_name: '&6&lGuia Astral'
+    lore:
+    - '&7Clases, equipo, recetas y Forja.'
+    - ''
+    - '&eClic para abrir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:viajes/blank
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[openguimenu] guia_astral'
+  'guia_1':
+    material: BOOK
+    slot: 48
+    amount: 1
+    display_name: '&6&lGuia Astral'
+    lore:
+    - '&7Clases, equipo, recetas y Forja.'
+    - ''
+    - '&eClic para abrir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:viajes/blank
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[openguimenu] guia_astral'
+  'guia':
+    material: BOOK
+    slot: 49
+    amount: 1
+    display_name: '&6&lGuia Astral'
+    lore:
+    - '&7Clases, equipo, recetas y Forja.'
+    - ''
+    - '&eClic para abrir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:viajes/blank
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[openguimenu] guia_astral'
+  'guia_3':
+    material: BOOK
+    slot: 50
+    amount: 1
+    display_name: '&6&lGuia Astral'
+    lore:
+    - '&7Clases, equipo, recetas y Forja.'
+    - ''
+    - '&eClic para abrir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:viajes/blank
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[openguimenu] guia_astral'
+  'guia_4':
+    material: BOOK
+    slot: 51
+    amount: 1
+    display_name: '&6&lGuia Astral'
+    lore:
+    - '&7Clases, equipo, recetas y Forja.'
+    - ''
+    - '&eClic para abrir.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:viajes/blank
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[openguimenu] guia_astral'
+  'comandos':
+    material: OAK_SIGN
+    slot: 24
+    amount: 1
+    display_name: '&e&lComandos'
+    lore:
+    - '&7Consulta como usar cada comando.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_comandos
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] comandos'
+  'spawn':
+    material: RED_BED
+    slot: 25
+    amount: 1
+    display_name: '&f&lVolver al lobby'
+    lore:
+    - '&7Volve a la plaza del Refugio.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_spawn
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] spawn<delay=3>'
+  'fragmentos':
+    material: AMETHYST_SHARD
+    slot: 30
+    amount: 1
+    display_name: '&d&lFragmentos Astrales'
+    lore:
+    - '&7Coleccion y recompensas de los jefes.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_fragmentos
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] fragmentos'
+  'duelos':
+    material: DIAMOND_SWORD
+    slot: 32
+    amount: 1
+    display_name: '&c&lDuelos'
+    lore:
+    - '&7Desafia a otro jugador.'
+    - '&7Tambien desde Arenas PvP.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_duelos
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] duelos<delay=3>'
+  'party':
+    material: PLAYER_HEAD
+    slot: 23
+    amount: 1
+    display_name: '&d&lParty'
+    lore:
+    - '&7Invita y mira la vida de tus companeros.'
+    - '&7Hasta 6 jugadores por grupo.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_party
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] party<delay=3>'
+  'info':
+    material: NETHER_STAR
+    slot: 4
+    amount: 1
+    display_name: '&b&l%player_name%'
+    lore:
+    - '&7Saldo: &e%vault_eco_balance_formatted%$'
+    - '&7Abri este menu con la Estrella del slot 9.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    update: true
+    item_model: 'astral:boton_info'
+  'cerrar':
+    material: BARRIER
+    slot: 53
+    amount: 1
+    display_name: '&cCerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    item_model: 'astral:menu/icon_close'
+  'configuraciones':
+    material: COMPARATOR
+    slot: 31
+    amount: 1
+    display_name: '&d&lEfectos'
+    lore:
+    - '&7Efectos visuales: Bajo, Medio o Alto.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_configuraciones
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] configuraciones'
+  'e_equipo':
+    material: DIAMOND_CHESTPLATE
+    slot: 28
+    amount: 1
+    display_name: '&d&lSets de Armadura'
+    lore:
+    - '&7Bonus de 2 y 4 piezas de todos'
+    - '&7los sets de clase y especiales.'
+    - '&7Clic izq.: &eSets de Armadura'
+    - '&7Clic der.: &eArmaduras Especiales'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_equipo
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] sets<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] armadurasnuevas<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_clanes':
+    material: GREEN_BANNER
+    slot: 29
+    amount: 1
+    display_name: '&a&lClanes'
+    lore:
+    - '&7Tu clan, banco, cofre, misiones'
+    - '&7y lista de clanes del servidor.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_clanes
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] clan menu<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] clan menu<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_cazas':
+    material: GOAT_HORN
+    slot: 33
+    amount: 1
+    display_name: '&6&lGremio de Cazadores'
+    lore:
+    - '&7Contratos de caza, 4 jefes nuevos'
+    - '&7y ranking semanal de cazadores.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_cazas
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] cazas<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] cazas<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_pesca':
+    material: FISHING_ROD
+    slot: 34
+    amount: 1
+    display_name: '&b&lPesca Astral'
+    lore:
+    - '&7Cañas, carnadas, criaturas marinas,'
+    - '&7peces trofeo y fabricación.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_pesca
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] pesca<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] pesca<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_colecciones':
+    material: BOOK
+    slot: 37
+    amount: 1
+    display_name: '&a&lColecciones y Bestiario'
+    lore:
+    - '&7Progreso de recolección y bestiario'
+    - '&7de criaturas hostiles.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_colecciones
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] colecciones<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] bestiario<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_arbol_minero':
+    material: DIAMOND_PICKAXE
+    slot: 38
+    amount: 1
+    display_name: '&b&lÁrbol Minero'
+    lore:
+    - '&721 mejoras mineras y Corazón Astral.'
+    - '&7Usa los puntos de tus minerales.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_arbol_minero
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] arbolminero<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] arbolminero<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_accesorios':
+    material: AMETHYST_CLUSTER
+    slot: 39
+    amount: 1
+    display_name: '&d&lAccesorios'
+    lore:
+    - '&7Bolsa, catálogo y mejoras de'
+    - '&7accesorios y drops raros.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_accesorios
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] accesorios<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] raros<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_cocina':
+    material: CAULDRON
+    slot: 40
+    amount: 1
+    display_name: '&6&lCocina'
+    lore:
+    - '&7Comidas con bonus de 30 minutos.'
+    - '&7Clic der.: &eEfectos activos'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_cocina
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] cocina<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] buffs<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_mazmods':
+    material: END_PORTAL_FRAME
+    slot: 41
+    amount: 1
+    display_name: '&5&lMazmorras de la Semana'
+    lore:
+    - '&7Modificadores semanales, secretos,'
+    - '&7acertijos y reporte de mazmorra.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_mazmods
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] mazmods<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] mazmods<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_alquimia':
+    material: BREWING_STAND
+    slot: 42
+    amount: 1
+    display_name: '&d&lAlquimia'
+    lore:
+    - '&7Pociones y elixires de combate.'
+    - '&7Clic der.: &eEfectos activos'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_alquimia
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] alquimia<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] buffs<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_lore':
+    material: WRITABLE_BOOK
+    slot: 43
+    amount: 1
+    display_name: '&e&lLibro del Cronista'
+    lore:
+    - '&740 páginas, Atlas de 6 ruinas,'
+    - '&7misiones y decisiones de historia.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_cronista
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] lore<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] lore atlas<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'
+  'e_armaduras':
+    material: NETHERITE_CHESTPLATE
+    slot: 45
+    amount: 1
+    display_name: '&b&lArmaduras Especiales'
+    lore:
+    - '&7Los 8 sets especiales con bonus'
+    - '&7de 2 y 4 piezas adaptables.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: astral:menu/icon_armaduras
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] armadurasnuevas<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] armadurasnuevas<delay=3>'
+    view_requirement:
+      requirements:
+        dueno:
+          type: string equals
+          input: '%player_name%'
+          output: 'ByTrainx'

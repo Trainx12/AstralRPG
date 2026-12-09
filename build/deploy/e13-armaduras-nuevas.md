@@ -4,14 +4,14 @@ Preparado OCULTO, sin desplegar ni R2. Paper 26.1.2 / Java 25.
 
 | Archivo local | Destino | SHA-256 |
 |---|---|---|
-| `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `6e07dea786c904b1b987a09feaeaec904946cd4260f66b3c42340107c91bbf3c` |
-| `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `fe9048a4e0bf8da756c0586ba640c08324c458d4d2ae9eec5b5de0d8a2ca42b8` |
-| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `d44aa88797943087c32e1be0b61cd04968554d2565ded0bc57e4d21b97f6893a` |
+| `build/armaduras-nuevas/AstralArmadurasNuevas.jar` | `plugins/AstralArmadurasNuevas.jar` | `c5e4b7081d31791dc8bd1d46d612fcfa74de8a1caf31796d2d828a0d4629cde8` |
+| `build/armaduras-nuevas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `3740794acf30bfe188ac80cd0f30b0d60c4958fa3ad95a593e496e628a1562fb` |
+| `build/armaduras-nuevas/AstralLore.jar` | `plugins/AstralLore.jar` | `9a2a6445effc327b4b9e9c0e8803e9ff09ba9fecbea21f404f586a8bec87e1e1` |
 | `build/armaduras-nuevas/AstralRaros.jar` | `plugins/AstralRaros.jar` | `2ee2399743e3ba72314b5d5e473132073ba1718abc9bdb2883daf2f42fec5436` |
-| `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `acbacfd90700c87df8071c87de96e7b30eeca11012dd52fbacc1c2bc2775f95d` |
-| `build/armaduras-nuevas/config.yml` | `plugins/AstralArmadurasNuevas/config.yml (sólo primera instalación)` | `2a2c92fee158577bbbda76ef5d9c93b8889f5abfc937e474f7d8fda0c1f23798` |
+| `build/armaduras-nuevas/AstralSets.jar` | `plugins/AstralSets.jar` | `7966e02b73f0a67aab2236a9bf5a76a9e97c427b6089cac4660ea77d35b0c767` |
+| `build/armaduras-nuevas/config.yml` | `plugins/AstralArmadurasNuevas/config.yml (sólo primera instalación)` | `4800fd2d3ffc3255eaaa03a8ec8846a15298fe78aaea859179adff04190729d3` |
 | `build/armaduras-nuevas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `9b2d77d1292501c8c11f83a3ba2cfa636acae0d6cb29e6223c1ff0b212b4fc9e` |
-| `build/armaduras-nuevas/pack-delta.zip` | `DELTA: combinar con FINAL verificado; nunca instalar solo` | `3154f6ed3c248a5c6f2707d19ad11065d0526e15c098867452ad32e390e62e2e` |
+| `build/armaduras-nuevas/pack-delta.zip` | `DELTA: combinar con FINAL verificado; nunca instalar solo` | `05e6efdb855deb8cc1cfd582b0156a420784cd16167e9b48afa4d2c79f2af046` |
 | `build/armaduras-nuevas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `37e5d9246f2adaacde655e8876b67d0d28459a7e1c4ef81210f75de0edf7e8a0` |
 
 Pruebas: `build/armaduras-nuevas/pruebas.json` (comparar hashes).

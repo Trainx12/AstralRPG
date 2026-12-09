@@ -62,7 +62,7 @@ class GuiaCofreTest(unittest.TestCase):
         privados = set(N.PRIVADOS) | {N.menu_id(p) for p in range(3)}
         if not X.PUBLICA:
             privados |= {'guia_astral', X.EXP_INDEX, *(f'{X.EXP_INDEX}_{p}' for p in range(2, 5)),
-                         *(f'g_guia_exp_{s[0]}' for s in X.SISTEMAS)}
+                         *(name for name in self.menus if name.startswith('g_guia_exp_'))}
         for name, menu in self.menus.items():
             if (N.PUBLICO and X.PUBLICA) or name not in privados | {'guia_astral', 'g_atlas_seccion_materiales'}:
                 self.assertNotIn('open_requirement', menu, name)

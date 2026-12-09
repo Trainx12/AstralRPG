@@ -551,7 +551,7 @@ items:
     material: PAPER
     slot: 41
     amount: 1
-    display_name: '&bLibro del Cronista'
+    display_name: '&bCronista y Ruinas'
     item_model: 'astral:items_expansion/libro_cronista'
     lore:
     - '&7Clic para abrir'
@@ -566,7 +566,7 @@ items:
     material: PAPER
     slot: 42
     amount: 1
-    display_name: '&bLibro del Cronista'
+    display_name: '&bCronista y Ruinas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -581,7 +581,7 @@ items:
     material: PAPER
     slot: 43
     amount: 1
-    display_name: '&bLibro del Cronista'
+    display_name: '&bCronista y Ruinas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -596,7 +596,7 @@ items:
     material: PAPER
     slot: 44
     amount: 1
-    display_name: '&bLibro del Cronista'
+    display_name: '&bCronista y Ruinas'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'

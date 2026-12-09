@@ -1,0 +1,119 @@
+menu_title: '&f&#ffe9a8Cana Astral T1-T2'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'ing_0':
+    material: FISHING_ROD
+    slot: 14
+    amount: 1
+    display_name: '&fCana vanilla'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_1':
+    material: IRON_INGOT
+    slot: 15
+    amount: 8
+    display_name: '&fLingote de hierro'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'ing_2':
+    material: STRING
+    slot: 16
+    amount: 16
+    display_name: '&fHilo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'resultado':
+    material: FISHING_ROD
+    slot: 20
+    amount: 1
+    display_name: '&b&lCana Astral T1-T2'
+    item_model: 'astral:items_expansion/cana_t1_t2'
+    lore:
+    - '&7+10% velocidad · +0.5% criaturas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_0':
+    material: BOOK
+    slot: 39
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Primera cana astral (+10% velocidad,'
+    - '&7+0.5% criatura).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_1':
+    material: PAPER
+    slot: 40
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Primera cana astral (+10% velocidad,'
+    - '&7+0.5% criatura).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'metodo_2':
+    material: PAPER
+    slot: 41
+    amount: 1
+    display_name: '&b&lComo se fabrica'
+    item_model: 'astral:viajes/blank'
+    lore:
+    - '&7Ventana Pesca -> Fabricar'
+    - '&7Primera cana astral (+10% velocidad,'
+    - '&7+0.5% criatura).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Recetas de Pesca Astral'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

@@ -1,0 +1,86 @@
+menu_title: '&f&#ffe9a8Recetas - Accesorios y Raros'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'rec_0':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&eSubir Accesorio de Etapa'
+    item_model: 'astral:e7/cronista_3'
+    lore:
+    - '&7Mas Poder Magico y mejores stats.'
+    - '&7Todo desde la ventana Mejorar Accesorio.'
+    - ''
+    - '&7Ventana Accesorios -> Mejorar'
+    - '&7Combina 3 copias iguales (I -> II o II -> III).'
+    - ''
+    - '&e» Clic para ver crafteo'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_accesorios_mejora_etapa'
+  'rec_1':
+    material: CARROT_ON_A_STICK
+    slot: 11
+    amount: 1
+    display_name: '&eBrujula Astral (Exploracion)'
+    item_model: 'astral:e7/brujula_astral'
+    lore:
+    - '&7Herramienta de exploracion (sin dano).'
+    - '&eClic derecho: &7estrella y flecha al secreto cercano.'
+    - ''
+    - '&7Drop raro / premio de exploracion'
+    - '&7Clic derecho: marca secreto mas cercano.'
+    - '&7Agachado + clic derecho: lista 3 secretos cercanos.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_accesorios_brujula'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Accesorios y Raros'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_accesorios'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

@@ -30,7 +30,35 @@ def config():
     items={r['id']:dict(name=r['nombre'],model=r['item_model'],material='FISHING_ROD' if r.get('categoria')=='canas_pesca' else 'PAPER') for r in art if r.get('tanda')=='E5' and r['id'] not in fish}
     rods={f'cana_t{t}_t{t+1}':dict(tier=t,speed=10+10*i,chance=.005+.005*i) for i,t in enumerate((1,3,5,7,9))}
     rods['cana_lava']=dict(tier=5,speed=30,chance=.015)
-    for id,row in rods.items():items[id]['lore']=[f"§7Velocidad de Pesca: +{row['speed']}%",f"§7Criatura marina: +{row['chance']*100:g}%",f"§7Requiere tier {row['tier']}"]
+    for id,row in rods.items():
+        extra='Pescar en lava del Nether y mejorar tu equipo marino.' if id=='cana_lava' else f'Pescar más rápido y sacar criaturas/trofeos (Tier {row["tier"]}+).'
+        items[id]['lore']=[f"§7Velocidad de Pesca: +{row['speed']}%",f"§7Criatura marina: +{row['chance']*100:g}%",f"§7Requiere tier {row['tier']}",f"§eSirve para: §f{extra}"]
+    bait_uses={
+        'carnada_rapida':('§7Reduce el tiempo de picada (+50% velocidad).','§eSirve para: §fpescar más rápido (llevándola en mano secundaria o inventario).'),
+        'carnada_criaturas':('§7+5% de probabilidad de pescar criaturas marinas.','§eSirve para: §ffarmear materiales marinos y accesorios Perla.'),
+        'carnada_trofeos':('§7Sube la probabilidad de peces trofeo de 15% a 35%.','§eSirve para: §fcompletar colección de trofeos y venderlos por millones.'),
+    }
+    for bid,(desc,use) in bait_uses.items():
+        if bid in items:items[bid]['lore']=[desc,use]
+    mat_uses={
+        'tinta_abisal':('Material de Calamar Abisal','Fabricar Caña T3-T4, Carnada de Trofeos y vender en Pesca (15.000$).'),
+        'bateria_anguila':('Material de Anguila Eléctrica','Fabricar Caña de Batalla y vender en Pesca (20.000$).'),
+        'caparazon_cangrejo':('Material de Cangrejo Acorazado','Fabricar Caña de Batalla y vender en Pesca (20.000$).'),
+        'escama_serpiente':('Material de Serpiente Marina','Fabricar Arpón Abisal y vender en Pesca (20.000$).'),
+        'aguijon_medusa':('Material de Medusa Tormenta','Fabricar Caña T7-T8 y vender en Pesca (25.000$).'),
+        'coral_ahogado':('Material de Ahogado Ancestral','Fabricar Caña T5-T6, Carnada de Criaturas y vender en Pesca (25.000$).'),
+        'tentaculo_abisal':('Material de Tentáculo Errante','Fabricar Caña T7-T8, Carnada Rápida y vender en Pesca (25.000$).'),
+        'diente_tiburon':('Material raro de Tiburón Astral','Fabricar Arpón Abisal, Caña T9-T10 y vender en Pesca (250.000$).'),
+        'escama_salamandra':('Material de Salamandra de Magma','Fabricar Caña de Lava y vender en Pesca (35.000$).'),
+        'nucleo_magma_marino':('Material raro de Gólem de Magma Marino','Fabricar Caña de Lava, Caña T9-T10 y vender en Pesca (350.000$).'),
+        'perla_leviatan':('Drop legendario del Leviatán Astral','Fabricar Caña T9-T10, canje legendario o vender en Pesca (5.000.000$).'),
+    }
+    for mid,(src_txt,use_txt) in mat_uses.items():
+        if mid in items:items[mid]['lore']=[f'§7{src_txt}.',f'§eSirve para: §f{use_txt}']
+    for fid in fish:
+        rare_zone=fid in ('pez_linterna_abisal','pez_fantasma','pez_cometa','salmon_magma')
+        hi_txt='50k$–5M$' if rare_zone else '25k$–2,5M$'
+        fish[fid]['lore']=['§7Pez trofeo de Pesca Astral.',f'§eSirve para: §fColección + vender en /pesca ({hi_txt} según calidad) o canjear por premios.']
     names=['Calamar Abisal','Anguila Eléctrica','Cangrejo Acorazado','Serpiente Marina','Medusa Tormenta','Ahogado Ancestral','Tiburón Astral','Salamandra de Magma','Gólem de Magma Marino','Leviatán Astral']
     drops=['tinta_abisal','bateria_anguila','caparazon_cangrejo','escama_serpiente','aguijon_medusa','coral_ahogado','diente_tiburon','escama_salamandra','nucleo_magma_marino','perla_leviatan']
     creatures={r['id']:dict(name=names[i],drop=drops[i],model=r['id'],base='MAGMA_CUBE' if i in (7,8) else 'DROWNED',health=20 if i==9 else 4 if i in (6,8) else 1,damage=2 if i==9 else 1.2 if i in (6,8) else .8,rarity='Legendaria' if i==9 else 'Rara' if i in (6,8) else 'Normal') for i,r in enumerate(marine['criaturas_marinas'][:10])}
@@ -40,13 +68,26 @@ def config():
     tables=dict(survival=normal[:3]*10+normal[4:5]*10+normal[-1:]*10+['astral_tiburon_astral'],oceano=normal*10+['astral_tiburon_astral']*4+['astral_golem_magma_marino']*4,lava=['astral_salamandra_magma']*19+['astral_golem_magma_marino'])
     fish_ids=list(fish)
     fish_tables=dict(survival=fish_ids[:8],oceano=[i for i in fish_ids if i!='salmon_magma'],lava=['salmon_magma','pez_cometa','pez_fantasma'])
-    recipes={};materials=['IRON_INGOT','COPPER_INGOT','GOLD_INGOT','DIAMOND','NETHERITE_INGOT']
-    prev=None
-    for i,(id,r) in enumerate(list(rods.items())[:5]):
-        recipes[id]={'e5_'+prev:1,materials[i]:8,'STRING':16} if prev else {'FISHING_ROD':1,'IRON_INGOT':8,'STRING':16};prev=id
-    recipes['cana_lava']={'e5_cana_t5_t6':1,'BLAZE_ROD':8,'OBSIDIAN':16}
-    recipes.update(carnada_rapida={'WHEAT':4,'SUGAR':2},carnada_criaturas={'ROTTEN_FLESH':4,'SPIDER_EYE':2},carnada_trofeos={'COD':4,'GOLD_NUGGET':8},arpon_abisal={'e5_diente_tiburon':8,'e5_escama_serpiente':16,'IRON_INGOT':32},cana_batalla={'e5_caparazon_cangrejo':16,'e5_bateria_anguila':8,'STRING':32})
-    return dict(publico=False,owners=DUENOS,excluded=['arenas','duelos'],title=next(m['titulo_deluxemenus'] for m in marine['menus'] if m['sistema']=='E5'),items=items,fish=fish,rods=rods,baits=['carnada_rapida','carnada_criaturas','carnada_trofeos'],creatures=creatures,tables=tables,**{'fish-tables':fish_tables},recipes=recipes,ingredients=list(dict.fromkeys(drops+['tentaculo_abisal']+fish_ids)),health={str(t):v for t,v in VIDA_REF.items()},damage={str(t):v for t,v in DANO_GOLPE.items()})
+    recipes={
+        'cana_t1_t2':{'FISHING_ROD':1,'IRON_INGOT':8,'STRING':16},
+        'cana_t3_t4':{'e5_cana_t1_t2':1,'COPPER_INGOT':8,'e5_tinta_abisal':4,'STRING':16},
+        'cana_t5_t6':{'e5_cana_t3_t4':1,'GOLD_INGOT':8,'e5_coral_ahogado':4,'STRING':16},
+        'cana_t7_t8':{'e5_cana_t5_t6':1,'DIAMOND':8,'e5_aguijon_medusa':4,'e5_tentaculo_abisal':4},
+        'cana_t9_t10':{'e5_cana_t7_t8':1,'NETHERITE_INGOT':8,'e5_diente_tiburon':4,'e5_perla_leviatan':1},
+        'cana_lava':{'e5_cana_t5_t6':1,'BLAZE_ROD':8,'e5_escama_salamandra':4,'e5_nucleo_magma_marino':2},
+        'carnada_rapida':{'WHEAT':4,'SUGAR':2,'e5_tentaculo_abisal':1},
+        'carnada_criaturas':{'ROTTEN_FLESH':4,'SPIDER_EYE':2,'e5_coral_ahogado':1},
+        'carnada_trofeos':{'COD':4,'GOLD_NUGGET':8,'e5_tinta_abisal':1},
+        'arpon_abisal':{'e5_diente_tiburon':8,'e5_escama_serpiente':16,'IRON_INGOT':32},
+        'cana_batalla':{'e5_caparazon_cangrejo':16,'e5_bateria_anguila':8,'STRING':32},
+    }
+    sell_prices=dict(
+        trophy_normal=[25000,120000,500000,2500000],
+        trophy_rare=[50000,250000,1000000,5000000],
+        rare_fish=['pez_linterna_abisal','pez_fantasma','pez_cometa','salmon_magma'],
+        materials=dict(tinta_abisal=15000,bateria_anguila=20000,caparazon_cangrejo=20000,escama_serpiente=20000,aguijon_medusa=25000,coral_ahogado=25000,tentaculo_abisal=25000,escama_salamandra=35000,diente_tiburon=250000,nucleo_magma_marino=350000,perla_leviatan=5000000),
+    )
+    return dict(publico=False,owners=DUENOS,excluded=['arenas','duelos'],title=next(m['titulo_deluxemenus'] for m in marine['menus'] if m['sistema']=='E5'),items=items,fish=fish,rods=rods,baits=['carnada_rapida','carnada_criaturas','carnada_trofeos'],creatures=creatures,tables=tables,**{'fish-tables':fish_tables},recipes=recipes,**{'sell-prices':sell_prices},ingredients=list(dict.fromkeys(drops+['tentaculo_abisal']+fish_ids)),health={str(t):v for t,v in VIDA_REF.items()},damage={str(t):v for t,v in DANO_GOLPE.items()})
 
 
 def menu_access(body):
@@ -147,7 +188,7 @@ def build(jdk,server,bettermodel=None):
     cfg=config();body=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPesca*.class')}
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
-    files['config.yml']=body;files['plugin.yml']="name: AstralPesca\nversion: 1.0.0\nmain: astral.AstralPesca\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios, AuraSkills]\nsoftdepend: [AstralMesa, AstralCocina, BetterModel]\ncommands:\n  pesca: {}\npermissions:\n  astral.pesca.admin:\n    default: op\n  astral.pesca.ver:\n    default: false\n"
+    files['config.yml']=body;files['plugin.yml']="name: AstralPesca\nversion: 1.0.0\nmain: astral.AstralPesca\napi-version: '26.1.2'\ndepend: [MythicMobs, AstralSets, AstralColecciones, AstralAccesorios, AuraSkills]\nsoftdepend: [Vault, AstralMesa, AstralCocina, BetterModel]\ncommands:\n  pesca: {}\npermissions:\n  astral.pesca.admin:\n    default: op\n  astral.pesca.ver:\n    default: false\n"
     write_zip(OUT/'AstralPesca.jar',files)
     for name,folder in [('AstralColecciones','cazas'),('AstralAccesorios','accesorios')]:
         with zipfile.ZipFile(ROOT/f'build/{folder}/{name}.jar') as z:files={n:z.read(n) for n in z.namelist() if not n.startswith('astral/'+name)}

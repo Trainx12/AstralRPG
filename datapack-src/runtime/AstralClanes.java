@@ -179,6 +179,7 @@ public final class AstralClanes extends JavaPlugin implements Listener {
         if(cmd.equals("cc")){require(args.length>0,"/cc <mensaje>");chat(p,String.join(" ",args));return true;}
         String op=args.length==0?"menu":args[0].toLowerCase(Locale.ROOT),c=clan(p);rollover();
         if(op.equals("crear")){
+            if(args.length==1){open(p,c,"crear",0);return true;}
             require(c==null,"Ya tenés clan.");require(args.length==3,"/clan crear <nombre> <tag>");
             require(args[1].matches("[A-Za-z0-9_]{3,20}")&&args[2].matches("[A-Za-z0-9]{2,5}"),"Nombre: 3–20 letras/números/_; tag: 2–5 letras/números.");
             String id=args[1].toLowerCase(Locale.ROOT);require(!clans().contains(id),"Ese nombre ya existe.");require(clans().stream().noneMatch(x->state.getString(path(x,"tag"),"").equalsIgnoreCase(args[2])),"Ese tag ya existe.");
@@ -282,10 +283,14 @@ public final class AstralClanes extends JavaPlugin implements Listener {
                     "§7XP semanal: §b"+fmt(state.getLong(path(id,"weeks."+week()+".xp"))));
             }
             btn(v,45,"astral:ui_r/volver","§e§lVolver",c!=null?"open:menu":"back_menu",c!=null?"§7Volver a Mi Clan":"§7Volver al Menú Astral");
-            btn(v,48,"astral:ui_r/crear_clan",c==null?"§a§lCrear clan / Invitaciones":"§a§lInvitar jugadores","open:crear",
-                c==null?"§7Creá tu clan (25.000$) o aceptá una invitación.":"§7Invitá jugadores conectados a tu clan.");
-            if(page+1<totalPages)btn(v,50,"astral:ui_r/siguiente","§b§lSiguiente","lista:"+(page+1),"§7Página "+(page+2)+"/"+totalPages);
-            else if(page>0)btn(v,50,"astral:ui_r/anterior","§b§lAnterior","lista:"+(page-1),"§7Página "+page+"/"+totalPages);
+            if(page>0)btn(v,47,"astral:ui_r/anterior","§b§lAnterior","lista:"+(page-1),"§7Página "+page+"/"+totalPages);
+            if(c==null){
+                btn(v,49,"astral:ui_r/crear_clan","§a§lCrear clan / Invitaciones","open:crear","§7Creá tu clan (25.000$) o aceptá una invitación.");
+            }else{
+                btn(v,48,"astral:items_expansion/menu/clan_estandarte","§a§lMi Clan ("+name(c)+")","open:menu","§7Ir a tu panel de Mi Clan.");
+                btn(v,50,"astral:ui_r/crear_clan","§a§lInvitar jugadores","open:crear","§7Invitá jugadores conectados a tu clan.");
+            }
+            if(page+1<totalPages)btn(v,51,"astral:ui_r/siguiente","§b§lSiguiente","lista:"+(page+1),"§7Página "+(page+2)+"/"+totalPages);
             btn(v,53,"astral:ui_r/cerrar","§c§lCerrar","close");
             p.openInventory(v.inv);return;
         }

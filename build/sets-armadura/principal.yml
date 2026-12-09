@@ -3,6 +3,14 @@ open_command: menu
 size: 54
 register_command: true
 update_interval: 1
+open_requirement:
+  requirements:
+    no_dueno:
+      type: '!string equals'
+      input: '%player_name%'
+      output: ByTrainx
+  deny_commands:
+  - '[openguimenu] principal_nuevo'
 items:
   bazar:
     material: EMERALD
@@ -116,14 +124,15 @@ items:
     amount: 1
     display_name: '&6&lMascotas'
     lore:
-    - '&7Coleccion de 23 companeros en 3 paginas.'
-    - '&7Invoca, entrena o guarda a tu mascota.'
+    - '&7Tus mascotas: invoca, sube de nivel'
+    - '&7y mejora a tu companero.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:menu/icon_mascotas
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] mascotas'
+    - '[close]'
+    - '[player] mascotas<delay=3>'
   cosmeticos:
     material: NAME_TAG
     slot: 21
@@ -351,7 +360,7 @@ items:
     - '&7Clases, equipo, recetas y Forja.'
     - ''
     - '&eClic para abrir.'
-    - '&eClic derecho: sets y ascender armadura.'
+    - '&eClic derecho: sets de armadura.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:viajes/blank
@@ -377,7 +386,7 @@ items:
     - '&7Clases, equipo, recetas y Forja.'
     - ''
     - '&eClic para abrir.'
-    - '&eClic derecho: sets y ascender armadura.'
+    - '&eClic derecho: sets de armadura.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:viajes/blank
@@ -403,7 +412,7 @@ items:
     - '&7Clases, equipo, recetas y Forja.'
     - ''
     - '&eClic para abrir.'
-    - '&eClic derecho: sets y ascender armadura.'
+    - '&eClic derecho: sets de armadura.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:viajes/blank
@@ -429,7 +438,7 @@ items:
     - '&7Clases, equipo, recetas y Forja.'
     - ''
     - '&eClic para abrir.'
-    - '&eClic derecho: sets y ascender armadura.'
+    - '&eClic derecho: sets de armadura.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:viajes/blank
@@ -455,7 +464,7 @@ items:
     - '&7Clases, equipo, recetas y Forja.'
     - ''
     - '&eClic para abrir.'
-    - '&eClic derecho: sets y ascender armadura.'
+    - '&eClic derecho: sets de armadura.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:viajes/blank

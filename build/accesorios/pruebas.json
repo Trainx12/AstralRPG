@@ -1,7 +1,7 @@
 {
   "paper": "26.1.2",
   "java": 25,
-  "runtime_checks": 144,
+  "runtime_checks": 145,
   "output_checks": 12,
   "skript_checks": 1,
   "failures": 0,
@@ -15,7 +15,7 @@
     "Integración conjunta E4/E5/E10 cubierta en sus ensayos separados"
   ],
   "sha256": {
-    "AstralAccesorios.jar": "15249bf003f186c6f15eafd3e22aba4e500ea417a74ad2931e9f58cdaf2e096b",
+    "AstralAccesorios.jar": "51933a9dd33e64669aca8402f66be83866c86a7d3cc202f6aceba61e8d355170",
     "AstralRaros.jar": "145404a5dbf97379180d2f4bc66df1bb742737cdf3784a53aff03e8687e2dcc6"
   }
 }

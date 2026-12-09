@@ -545,14 +545,24 @@ items:
     material: PAPER
     slot: 42
     item_model: astral:items_expansion/libro_cronista
-    display_name: '&6Libro del Cronista'
+    display_name: '&d&lMisiones Nuevas · El Cronista'
     lore:
-    - '&7Páginas, ruinas y una historia por descubrir.'
+    - '&7Cadena de 5 misiones nuevas con premios útiles'
+    - '&7(plata hasta 5M$, materiales, fragmentos y cajas).'
+    - '&7Tus misiones de Historia y Diarias siguen arriba.'
+    - ''
+    - '&e» Clic izq.: &fMisiones nuevas del Cronista'
+    - '&e» Clic der.: &fLibro (40 páginas) y Atlas (6 ruinas)'
     view_requirement:
       requirements:
         e10:
           type: has permission
           permission: astral.lore.ver
-    click_commands:
+    left_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[player] lore mision<delay=3>'
+    right_click_commands:
+    - '[sound] UI_BUTTON_CLICK'
     - '[close]'
     - '[player] lore<delay=3>'

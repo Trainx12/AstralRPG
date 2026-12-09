@@ -98,7 +98,12 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
   use(p,4,80,0,Action.LEFT_CLICK_BLOCK);check(w.getBlockAt(4,80,0).getType()==Material.AIR,"pared falsa abre sin drops");
   use(p,5,80,0,Action.RIGHT_CLICK_BLOCK);use(p,7,80,0,Action.RIGHT_CLICK_BLOCK);check(r.secrets.size()==3,"tres secretos por copia");
   var copy=new AstralMazmods.Run("mina_2","mina",m.week,"escudados","prisa");check(copy.secrets.isEmpty(),"otra copia tiene conteo independiente");
-  use(p,3,80,3,Action.RIGHT_CLICK_BLOCK);check(r.steps.get("levers")==0,"palanca equivocada reinicia");use(p,2,80,3,Action.RIGHT_CLICK_BLOCK);use(p,3,80,3,Action.RIGHT_CLICK_BLOCK);check(r.solved.contains("levers"),"palancas en orden resuelve");
+  // Palancas Mastermind: combinación aleatoria por copia/entrada y conteo exacto de aciertos
+  boolean[] combo=m.secrets.leverTarget(r,"levers",2);boolean anyCombo=combo[0]||combo[1];check(anyCombo,"Mastermind genera combinación no vacía");
+  for(int i=0;i<2;i++)if(combo[i])use(p,2+i,80,3,Action.RIGHT_CLICK_BLOCK);
+  check(r.solved.contains("levers"),"palancas Mastermind resuelve al acertar combinación");
+  // Pistas de cercanía (~8 bloques, una vez por entrada)
+  p.teleport(new Location(w,2.5,80.1,6.5));m.secrets.tick(r);check(r.hinted.stream().anyMatch(h->h.contains("plates")),"pista de cercanía enviada una vez por entrada");
   use(p,5,80,3,Action.RIGHT_CLICK_BLOCK);int count=p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum();use(p,5,80,3,Action.RIGHT_CLICK_BLOCK);check(count==p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum(),"cofre acertijo idempotente");
   p.teleport(new Location(w,2.5,80.1,6.5));m.secrets.tick(r);check(!r.solved.contains("plates"),"placas piden jugadores distintos");
   m.publico=true;o.teleport(new Location(w,5.5,80.1,6.5));r.members.add(o.getUniqueId());m.secrets.tick(r);check(r.solved.contains("plates"),"placas simultaneas resuelve");o.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());r.members.remove(o.getUniqueId());m.publico=false;
@@ -139,7 +144,7 @@ public final class E8Driver extends org.bukkit.plugin.java.JavaPlugin {
 
 def verify_outputs():
     from mazmods import config,menu_access,wave_hook
-    cfg=config();assert not cfg['publico'] and len(cfg['dungeons'])==8
+    cfg=config();assert not cfg['publico'] and len(cfg['dungeons'])==7 and 'santuario' not in cfg['dungeons']
     assert all(len(d['secrets'])==3 for k,d in cfg['dungeons'].items() if k not in ('fosa','nave','santuario'))
     assert all(not w.startswith('infinita') for d in cfg['dungeons'].values() for w in d['worlds'])
     for name in ('principal','guia_astral','guia_astral_n'):

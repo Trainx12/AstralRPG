@@ -130,28 +130,11 @@ def modifier(steps):
     return result
 
 
-def companion(b, rows, asc):
+def companion(b, rows, asc=None):
     f = {'pack.mcmeta': json.dumps({'pack': {'min_format': [101, 1], 'max_format': [101, 1],
-          'description': 'E1 privado: sets y ascender. Cargar al final.'}})}
+          'description': 'E1 privado: sets de armadura. Cargar al final.'}})}
     f['data/astral/function/player/def.mcfunction'] = patch_defense(b.files['data/astral/function/player/def.mcfunction'])
     f['data/astral/function/gemas/defensa.mcfunction'] = patch_defense(b.files['data/astral/function/gemas/defensa.mcfunction'])
-    from guia_atlas import dialog, message, body_item, action, glyph
-    actions = []
-    for sid, (name, two, four) in SETS.items():
-        example = next(i for i, r in rows.items() if r['set'] == sid and r['piece'] == 'chestplate')
-        page = dialog(name, [glyph('cabecera'), body_item(b.item_stack(example), name, 48),
-                             message(two), message(four)],
-                      [action('Tus bonus activos', command='sets ver'), action('Ascender pieza de la mano', command='ascender')], back=None)
-        page['exit_action'] = dict(label={'text': 'Volver'}, action={'type': 'show_dialog', 'dialog': 'astral_sets:inicio'})
-        f[f'data/astral_sets/dialog/{sid}.json'] = json.dumps(page, ensure_ascii=False)
-        actions.append(dict(label={'text': name}, action={'type': 'show_dialog', 'dialog': 'astral_sets:' + sid}))
-    page = dialog('Sets y ascender', [glyph('cabecera'), message('Elegí un set. Los bonus se activan con piezas del mismo set y tier. Las especiales se adaptan a tu tier.')],
-                  actions + [action('Tus bonus activos', command='sets ver'), action('Ascender pieza de la mano', command='ascender')], back=None)
-    f['data/astral_sets/dialog/inicio.json'] = json.dumps(page, ensure_ascii=False)
-    for iid, r in asc.items():
-        for level in range(11):
-            src = f"data/astral/item_modifier/forja/{r['target']}/{iid}/{level}.json"
-            f[f"data/astral_sets/item_modifier/ascender/{iid}/{level}.json"] = json.dumps(modifier(json.loads(b.files[src])), ensure_ascii=False)
     return f
 
 
@@ -161,8 +144,8 @@ def forge_script():
     anchor = '    asg_refresh({_p})\n    open {_inv} to {_p}'
     addition = '''    if {_mode} is "forge":
         if {_p} has permission "astral.sets.ver":
-            set slot 8 of {_inv} to asg_icon("astral:menu/icon_guia", "&eSets y ascender armadura")
-            set lore of slot 8 of {_inv} to "&7Consulta bonus y ascendé el tier." and "&7Sostené la pieza en la mano principal."
+            set slot 8 of {_inv} to asg_icon("astral:menu/icon_guia", "&eSets de armadura")
+            set lore of slot 8 of {_inv} to "&7Consulta bonus de 2 y 4 piezas." and "&7La Forja normal sube de tier conservando mejoras."
 '''
     click = '    if {_slot} is 53:\n'
     hook = '''    if {_slot} is 8:
@@ -188,15 +171,14 @@ def write_zip(path, files):
 def build(jdk, server):
     b = registry()
     rows = armor_rows(b.ITEMS)
-    asc = ascensions(b, rows)
     OUT.mkdir(parents=True, exist_ok=True)
-    cfg = dict(publico=False, **{'ascender-publico': False}, probadores=['ByTrainx'],
+    cfg = dict(publico=False, probadores=['ByTrainx'],
                sets={k: dict(name=v[0], two=v[1], four=v[2]) for k, v in SETS.items()}, rules=RULES,
-               armor=rows, ascensions=asc, damage=DANO, health=VIDA_PIEZA,
+               armor=rows, damage=DANO, health=VIDA_PIEZA,
                defense={t: {p: round(DEFENSA_SET[t] * q * .9) for p, q in DEF_REPARTO.items()} for t in DANO},
                spell_cost=__import__('escala').MANA_HECHIZO,
                excluded_worlds=list(dict.fromkeys((*arena_worlds(), *parkour_worlds()))))
-    write_zip(OUT / 'zzzzz-AstralRPG-Sets.zip', companion(b, rows, asc))
+    write_zip(OUT / 'zzzzz-AstralRPG-Sets.zip', companion(b, rows))
     (OUT / 'astral_servicios.sk').write_text(forge_script(), encoding='utf8')
     # Interfaces actuales intactas: variante privada del cartel ilustrado Guia, sin arte nuevo.
     from menus import principal_menu
@@ -207,7 +189,7 @@ def build(jdk, server):
         v = copy.deepcopy(value)
         v['priority'] = 1
         v['view_requirement'] = {'requirements': {'sets': {'type': 'has permission', 'permission': 'astral.sets.ver'}}}
-        v['lore'] += ['&eClic derecho: sets y ascender armadura.']
+        v['lore'] += ['&eClic derecho: sets de armadura.']
         v['left_click_commands'] = v.pop('click_commands')
         v['right_click_commands'] = ['[close]', '[player] sets<delay=3>']
         value['priority'] = 2
@@ -227,12 +209,10 @@ def build(jdk, server):
 version: {VERSION}
 main: astral.AstralSets
 api-version: '26.1.2'
-softdepend: [AuraSkills, Vault, AstralClases, AstralEspecialesTier]
+softdepend: [AuraSkills, AstralClases, AstralEspecialesTier]
 commands:
   sets:
-    description: Tus bonus de armadura
-  ascender:
-    description: Ascender la armadura de tu mano
+    description: Tus bonus de sets de armadura
 permissions:
   astral.sets.admin:
     default: op
@@ -244,7 +224,7 @@ permissions:
     content.update({'plugin.yml': plugin, 'config.yml': yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False)})
     write_zip(OUT / 'AstralSets.jar', content)
     (OUT / 'registro.json').write_text(json.dumps(cfg, ensure_ascii=False, indent=2), encoding='utf8')
-    doc = '# Sets de armadura — E1\n\nPreparado oculto; sin desplegar. `/sets publico si|no` y `/ascender publico si|no`, permiso OP; por defecto solo ByTrainx.\n\n'
+    doc = '# Sets de armadura — E1\n\nPreparado oculto; sin desplegar. `/sets publico si|no`, permiso OP; por defecto solo ByTrainx. La Forja normal es la única forma de subir de tier conservando mejoras (Ascender retirado).\n\n'
     doc += 'Las seis clases comunes reciben los bonus de esta tanda además de sus bonus históricos. Se sigue el plan E1 específico (el resumen de expansión decía que las comunes no tenían bonus). Los requisitos vigentes son de habilidad de clase: ReqArmadura elimina Defensa antigua; E1 no lo revierte.\n\n'
     doc += '| Set | Tiers existentes | 2 piezas | 4 piezas |\n|---|---|---|---|\n'
     for sid, (name, two, four) in SETS.items():
@@ -253,21 +233,13 @@ permissions:
     doc += '\nLas piezas comunes cuentan solo si son del mismo set **y tier**; los especiales cuentan por set. Dos pares distintos pueden activar ambos 2p. No existe armadura Ender/Danza: son armas. Minero y Talador sí existen y se incluyen como especiales. Daño plano: `DANO[astral.wt]` de escala.py; no se aplica contra jugadores, mascotas ni invocaciones. Máximo 6 objetivos por onda; se respeta cancelación de daño.\n\n'
     doc += 'Especiales de tier inferior: Defensa por pieza = `round(DEFENSA_SET[wt] × reparto × 0,9)`, vida plana = `VIDA_PIEZA[wt] × 0,9`. Se suma únicamente la diferencia sobre los valores originales, sin reducirlos. No cambia requisitos, objetos ni atributos personales. La Defensa se integra antes de Protección/Talismán/Ópalo; vida usa un modificador temporal del jugador. Las comunes no escalan. Arenas y minijuegos excluidos; contra jugadores no hay bonus de daño/cura por kill.\n\n'
     doc += 'Equipo leído por eventos (entrada, inventario, equipo, respawn, cambio de mundo). Solo quien lleva especiales tiene una tarea cada segundo que mira el score de tier y refresca si cambió; no hay barrido global por tick. El lore en inventario puede refrescarse al abrirlo. Partículas de activación respetan `astral.fx` y `astral.fx.armadura` por observador.\n\n'
-    doc += '## Ascender\n\n`/menu` → Guía (clic derecho, privado) → `/sets`; `/ascender` cotiza la pieza de la mano y `/ascender confirmar` confirma durante 30 s. También `/ascender` desde la Forja: no se reemplazan recetas ni `forge/r`, por lo que ForjarTodo no puede pisarlo. Se necesita Vault con economía; sin proveedor no cobra ni transforma. Materiales: 50% de **cada ingrediente** de la receta destino, redondeado hacia arriba, excluyendo la pieza anterior.\n\n'
-    doc += '| Tier destino | Plata |\n|---|---:|\n' + ''.join(f'| {t} | {v:,} |\n' for t, v in PLATA.items())
-    doc += '\nT6+ exige renacimiento y Santuario para todos, incluso OP. T+1 debe existir: no se inventan T2/T4/T6/T8 de las clases discontinuas. Esos saltos siguen disponibles en la Forja histórica a su costo original. Conserva encantamientos, gemas, reforja/PDC, +N, nombre personalizado, modificadores personales y desgaste absoluto. La receta nueva actualiza base, aspecto, requisitos y estadísticas; por seguridad se rechaza si falta el complemento final o el objeto cambió desde la cotización.\n'
-    doc += '\nLos efectos temporales de velocidad/minería usan atributos propios, equivalentes a +20%, para poder retirarlos al quitar equipo o entrar en arenas sin borrar pociones ajenas. Los valores mecánicos viven en RULES, en este generador. El menú nativo reutiliza la cabecera y los modelos existentes del Atlas; no cambia assets del pack.\n'
+    doc += 'Los efectos temporales de velocidad/minería usan atributos propios, equivalentes a +20%, para poder retirarlos al quitar equipo o entrar en arenas sin borrar pociones ajenas. Los valores mecánicos viven en RULES, en este generador.\n'
     (ROOT / 'docs/SETS_ARMADURA.md').write_text(doc, encoding='utf8')
-    delivery = '# E1 — armaduras (07/12/2026)\n\nPreparado, OCULTO. No desplegado. No necesita cambiar pack ni R2 ni reemplazar mundos.\n\n'
+    delivery = '# E1 — armaduras (08/12/2026)\n\nPreparado, OCULTO. No desplegado. Ascender retirado; la Forja normal sube de tier conservando mejoras.\n\n'
     delivery += '| Archivo local | Destino | SHA-256 |\n|---|---|---|\n'
     for name, dest in [('AstralSets.jar', 'plugins/AstralSets.jar'), ('zzzzz-AstralRPG-Sets.zip', 'world/datapacks/zzzzz-AstralRPG-Sets.zip'), ('principal.yml', 'plugins/DeluxeMenus/gui_menus/principal.yml'), ('astral_servicios.sk', 'plugins/Skript/scripts/astral_servicios.sk')]:
         delivery += f'| build/sets-armadura/{name} | {dest} | `{hashlib.sha256((OUT / name).read_bytes()).hexdigest()}` |\n'
-    delivery += '\nRequiere apagado y reinicio completo coordinado por el dueño (reinicio diario; no reiniciar automáticamente). Copiar solo los cuatro archivos; no copiar configuraciones privadas ni plugins de prueba. Mantener los complementos existentes. El ZIP debe cargar **después** de Stellarity-Compat, ForjarTodo y ReqArmadura: comprobar `datapack list enabled`; si ya existe lista explícita, habilitar este al final con `datapack enable "file/zzzzz-AstralRPG-Sets.zip" last` y reiniciar. No usar Worlds > Upload.\n\n'
-    delivery += 'Consola tras arrancar: `version AstralSets`, `datapack list enabled`, `dm reload`, `sets publico no`, `ascender publico no`. Revisar ausencia de errores en consola. Primera instalación genera plugins/AstralSets/config.yml con ambos interruptores false. Si había una versión de prueba, revisar esos dos valores. No abrir al público ni anunciar Discord.\n\n'
-    delivery += 'Recarga aislada de interfaces (si hiciera falta después del arranque): `dm reload` y `skript:skript reload astral_servicios`. No usar `/reload` ni recargar JAR en caliente. En Aternos el panel puede impedir instalar JAR propios: en ese caso queda pendiente instalar en el hosting que admita archivos propios; nunca eludir esa restricción ni reemplazar mundos.\n\n'
-    delivery += 'Probar en `/modo admin`, `/sala`: equipar/quitar 2p/4p de cada set y mezclar tiers; Mareas/Carnívora/Minero/Talador a T5 y T8; común T1 no escala; cambiar wt sin cambiar equipo, salir/entrar y morir. Comparar `sets ver`, `astraldef`, vida y lore; Protección y Ópalo; fx Bajo/Medio/Alto y categoría armaduras apagada. Probar ondas, flechas y maná con AuraSkills real, invocaciones con AstralClases, jefes inmunes, cancelación WorldGuard. Ascender con encantamientos, gema, reforja, +N, nombre, desgaste y alas; sin plata/materiales, T6 sin renacer/Santuario, doble confirmación y cambio de objeto. Entrar a arenas y salir: estadísticas históricas intactas; sin bonus PvP. Segundo jugador sin acceso privado. Prueba visual real y conjunto remoto pendientes.\n'
-    delivery += '\nEnsayo reproducible: `tools/probar_sets_armadura_paper.py --java <Java25> --base .local/testsrv --node <node> --node-modules .local/asw-test/node_modules`. Resultado y hashes de los archivos ensayados: `build/sets-armadura/pruebas.json`. Usa Paper real y dos clientes, Vault real con proveedor económico simulado; no certifica el render, maná de AuraSkills ni el conjunto remoto completo.\n'
-    delivery += '\nRegresiones ejecutadas: 28/28 de `test_gemas` + `test_defensa_xp`. En `test_forja_renacer` + `test_gemas` + `test_combat_requisitos`: 29/31; dos fallas preexistentes en archivos idénticos a HEAD: Archery T1 se espera 8 pero skill_tiers define 0; el JAR histórico de mesa guarda Archery 8 y mesa.json guarda 0. E1 no modifica ni publica esos archivos.\n'
+    delivery += '\nConsola tras arrancar: `version AstralSets`, `datapack list enabled`, `dm reload`, `sets publico no`. No abrir al público ni anunciar Discord.\n'
     (ROOT / 'build/deploy/e1-armaduras.md').write_text(delivery, encoding='utf8')
     return OUT
 

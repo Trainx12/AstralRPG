@@ -171,6 +171,23 @@ Así lo resuelven otros servers:
   jefe se cura y hay una fase donde el grupo se divide en dos salas. Se puede hacer con un mapa
   armado por el dueño o generado con WorldEdit y schematics. Va después de E1-E10.
 
+## Armaduras nuevas (propuesta 07/12, solo si el dueño aprueba el dibujo; si no, Emblemas)
+Todas especiales: 90% de Defensa/vida del tier del jugador + habilidad. Abismo NO: sus bonus de pesca van a Mareas.
+| Set | Sale de | 4 piezas |
+|---|---|---|
+| Colmena | caza de arañas | a elegir: Plaga / Red de seda / Madre de la Colmena |
+| Eclipse | caza de lobos | a elegir: Sed de sangre / Manada / Luna llena |
+| Brasas | caza del Nether | a elegir: Furia ardiente / Escudo de magma / Fenix |
+| Vacio | caza del End | a elegir: Paso sombrio / Eco del Vacio / Agujero negro |
+| Escarcha Eterna | jefe de la Cumbre | cada 6 golpes congela 1,5 s y +30% dano al congelado |
+| Tormenta | caza de tormenta / lluvia | cada 5to golpe rayo que salta a 3 (6 con lluvia) |
+| Paladin Solar | Santuario | golpes curan 1% a vos y party; aura +10% Defensa |
+| Nigromante | Tumba / Minas Olvidadas | cada 3 kills un esqueleto aliado (max 3, 20 s) |
+| Reliquia Antigua | exploracion | +1% de todo por pagina de lore (max +40%) |
+| Golem de Hierro | coleccion Mineria | +30% Defensa, -15% velocidad, 20% devolver mitad del dano |
+| Espectro | raro de noche | invisible agachado quieto 2 s; primer golpe x2 |
+| Dragon Estelar | jefe del End (raro) | aliento en cono cada 40 s; +10% en el End |
+
 ## Estado E6 (07/12/2026)
 
 Preparado AstralCocina: 12 comidas de 30 min, 10 pociones en seis familias,

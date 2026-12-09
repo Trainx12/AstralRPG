@@ -31,6 +31,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         final Map<UUID,LivingEntity> mobs=new HashMap<>(); final Map<UUID,Integer> combo=new HashMap<>();
         final Map<UUID,Long> hit=new HashMap<>();
         final Map<String,Integer> steps=new HashMap<>(); final Set<String> playing=new HashSet<>();
+        final Set<String> hinted=new HashSet<>(); final Map<String,boolean[]> leverStates=new HashMap<>();
         final Map<UUID,Double> received=new HashMap<>();
         int spawns;final Set<UUID> extra=new HashSet<>();
         Run(String w,String k,String week,String a,String b){world=w;key=k;this.week=week;affix=a;bless=b;}
@@ -248,6 +249,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             p.spawnParticle(Particle.DUST,dot,1,0,0,0,0,new Particle.DustOptions(kind==2?Color.RED:kind==3?Color.AQUA:Color.ORANGE,1));}
         if(p.getLocation().distanceSquared(at)<49)p.sendActionBar(Component.text(kind==1?"¡Explosión en 1 segundo!":kind==3?"¡Rayo marcado en el piso!":"¡Salí del charco rojo!"));
     }}
+    /** E7 Brújula Astral consulta secretos/acertijos pendientes de la copia actual sin cargar chunks. */
+    public List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){return secrets==null?List.of():secrets.nearbySecrets(p,range);}
     /** E7 multiplica la probabilidad final; no suma otra tirada ni duplica el objeto. */
     public double rareMultiplier(Player p){Run r=runs.get(p.getWorld().getName());return member(p,r)&&r.bless.equals("botin_doble")?2:1;}
     void pulse(){

@@ -153,6 +153,30 @@ items:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'muestra_izq':
+    material: PAPER
+    slot: 37
+    amount: 1
+    display_name: '&b&lCorazon Astral'
+    item_model: 'astral:ui_r/corazon'
+    lore:
+    - '&7+3 puntos por nivel (retroactivo).'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: DIAMOND_PICKAXE
+    slot: 43
+    amount: 1
+    display_name: '&e&lHabilidades Mineras'
+    item_model: 'astral:menu/icon_arbol_minero'
+    lore:
+    - '&721 nodos + 3 habilidades activas.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
   'abrir_sistema':
     material: PAPER
     slot: 40

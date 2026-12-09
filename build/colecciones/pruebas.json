@@ -2,11 +2,11 @@
   "paper": "26.1.2",
   "checks": 34,
   "failures": 0,
-  "events_1000_ms": 12,
+  "events_1000_ms": 19,
   "economy": "Vault real, proveedor simulado",
   "skript": "Puente e2 y función rk_sumar generados cargados",
   "limits": [
     "Cliente real y conjunto remoto pendientes"
   ],
-  "sha256": "61d5482b74ff22cf0f79d47c2fd078b9ca93def1d7b22d89e99c51adefe61a65"
+  "sha256": "8309eea8f3813bf18018d0ff0010bea359471c274dca436ac27a4d8574d0c883"
 }

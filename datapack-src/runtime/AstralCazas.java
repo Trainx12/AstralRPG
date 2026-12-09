@@ -19,6 +19,7 @@ import org.bukkit.event.*;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.*;
 import org.bukkit.event.inventory.*;
+import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.event.world.EntitiesLoadEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.persistence.PersistentDataType;
@@ -32,6 +33,8 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     static final String[] IDS={"colmena","eclipse","brasas","vacio"};
     static final String[] PIECES={"helmet","chestplate","leggings","boots"};
     final Map<UUID,Hunt> hunts=new HashMap<>();
+    final Map<UUID,BossBar> shownBars=new HashMap<>();
+    final Map<UUID,Set<UUID>> barViewers=new HashMap<>();
     final Map<UUID,org.bukkit.permissions.PermissionAttachment> access=new HashMap<>();
     final Map<UUID,Long> marks=new HashMap<>(),cooldowns=new HashMap<>();
     YamlConfiguration data; boolean publico,healthy=true,extra,dirty;
@@ -73,7 +76,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         Bukkit.getOnlinePlayers().forEach(this::permission);Bukkit.getScheduler().runTaskLater(this,()->Bukkit.getOnlinePlayers().forEach(this::visibility),20);
         Bukkit.getScheduler().runTaskTimer(this,this::pulse,20,20);
     }
-    @Override public void onDisable(){for(Hunt h:new ArrayList<>(hunts.values())){store(h);retreat(h);}if(healthy)save();access.forEach((u,a)->{Player p=Bukkit.getPlayer(u);if(p!=null)p.removeAttachment(a);});}
+    @Override public void onDisable(){for(Hunt h:new ArrayList<>(hunts.values())){store(h);retreat(h);}for(Player p:Bukkit.getOnlinePlayers()){BossBar b=shownBars.remove(p.getUniqueId());if(b!=null)p.hideBossBar(b);}shownBars.clear();barViewers.clear();if(healthy)save();access.forEach((u,a)->{Player p=Bukkit.getPlayer(u);if(p!=null)p.removeAttachment(a);});}
     boolean save(){if(!healthy)return false;try{
         Path dest=getDataFolder().toPath().resolve("data.yml"),tmp=dest.resolveSibling("data.yml.tmp");
         Files.writeString(tmp,data.saveToString());try{Files.move(tmp,dest,StandardCopyOption.ATOMIC_MOVE,StandardCopyOption.REPLACE_EXISTING);}catch(AtomicMoveNotSupportedException|AccessDeniedException ex){try{Files.move(tmp,dest,StandardCopyOption.REPLACE_EXISTING);}catch(AccessDeniedException ex2){Files.copy(tmp,dest,StandardCopyOption.REPLACE_EXISTING);Files.deleteIfExists(tmp);}}dirty=false;return true;
@@ -155,17 +158,50 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     }
     double hit(Hunt h){return getConfig().getDouble("damage."+h.tier)*getConfig().getDouble("levels."+h.level+".damage")*(1+.15*h.phaseLevel)*(Bukkit.getPluginManager().isPluginEnabled("AstralProgression")?1:1+.5*h.renac);}
     LivingEntity boss(Hunt h){return h.boss==null?null:Bukkit.getEntity(h.boss) instanceof LivingEntity l?l:null;}
-    void retreat(Hunt h){LivingEntity m=boss(h);if(m!=null)m.remove();h.boss=null;for(UUID id:h.adds){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}h.adds.clear();Player p=Bukkit.getPlayer(h.owner);if(p!=null)p.hideBossBar(h.bar);for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.resetPlayerTime();marks.remove(u);}}
-    void cancel(Player p){Hunt h=hunts.remove(p.getUniqueId());if(h!=null)retreat(h);data.set(path(p)+"contract",null);save();}
+    void hideBar(Hunt h){
+        if(h==null)return;
+        Set<UUID> viewers=new HashSet<>(h.fighters);viewers.add(h.owner);
+        Set<UUID> tracked=barViewers.remove(h.owner);if(tracked!=null)viewers.addAll(tracked);
+        for(UUID u:viewers){
+            Player pl=Bukkit.getPlayer(u);
+            if(pl!=null)pl.hideBossBar(h.bar);
+            if(shownBars.get(u)==h.bar)shownBars.remove(u);
+        }
+        shownBars.entrySet().removeIf(en->{if(en.getValue()==h.bar){Player pl=Bukkit.getPlayer(en.getKey());if(pl!=null)pl.hideBossBar(h.bar);return true;}return false;});
+    }
+    void showBossBar(Hunt h,LivingEntity m){
+        if(m==null||m.isDead()||!m.getLocation().isChunkLoaded()){hideBar(h);return;}
+        Player p=Bukkit.getPlayer(h.owner);
+        if(p==null||!p.isOnline()){hideBar(h);return;}
+        BossBar prev=shownBars.put(p.getUniqueId(),h.bar);
+        if(prev!=null&&prev!=h.bar)p.hideBossBar(prev);
+        barViewers.computeIfAbsent(h.owner,k->new HashSet<>()).add(p.getUniqueId());
+        p.showBossBar(h.bar);
+    }
+    void sweepBars(){
+        for(UUID u:new ArrayList<>(shownBars.keySet())){
+            BossBar b=shownBars.get(u);
+            Player p=Bukkit.getPlayer(u);
+            Hunt h=hunts.get(u);
+            LivingEntity m=h==null?null:boss(h);
+            boolean alive=h!=null&&h.bar==b&&m!=null&&!m.isDead()&&(m.isValid()||clock-h.born<3)&&m.getLocation().isChunkLoaded()&&p!=null&&p.isOnline()&&eligible(p)&&nearbyEntity(p,m,48);
+            if(!alive){
+                if(p!=null&&b!=null)p.hideBossBar(b);
+                shownBars.remove(u);
+                if(h!=null){Set<UUID> tv=barViewers.get(h.owner);if(tv!=null)tv.remove(u);}
+            }
+        }
+    }
+    void retreat(Hunt h){hideBar(h);LivingEntity m=boss(h);h.boss=null;List<UUID> oldAdds=new ArrayList<>(h.adds);h.adds.clear();if(m!=null)m.remove();for(UUID id:oldAdds){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.resetPlayerTime();marks.remove(u);}if(h.trial)hunts.remove(h.owner);}
+    void cancel(Player p){Hunt h=hunts.remove(p.getUniqueId());if(h!=null)retreat(h);BossBar b=shownBars.remove(p.getUniqueId());if(b!=null)p.hideBossBar(b);data.set(path(p)+"contract",null);save();}
     void pulse(){clock++;if(clock%5==0&&healthy&&dirty)save();for(Hunt h:new ArrayList<>(hunts.values())){
-        Player p=Bukkit.getPlayer(h.owner);if(p==null)continue;
+        Player p=Bukkit.getPlayer(h.owner);if(p==null){if(h.boss!=null||h.trial)retreat(h);continue;}
         if(!eligible(p)||!(h.trial&&p.getWorld().getName().equals("sala_dueno"))&&!survival(p,h.kind)){retreat(h);continue;}
         LivingEntity m=boss(h);
-        if(h.boss!=null&&(m==null||m.isDead()||!nearbyEntity(p,m,48)||clock-h.born>600)){retreat(h);p.sendMessage("§7El jefe se retiró. /cazas invocar para volver a intentarlo.");continue;}
-        if(m==null){h.bar.name(Component.text(cfg(h.kind,"name")+" · "+h.kills+"/"+goal(h)));h.bar.progress(Math.min(1f,(float)h.kills/goal(h)));}
-        else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));if(clock%6==0)ability(h,p,m);if(nearbyEntity(p,m,3))basic(h,p);}
-        p.showBossBar(h.bar);
-    }}
+        if(h.boss!=null&&(m==null||m.isDead()||(!m.isValid()&&clock-h.born>=3)||!m.getLocation().isChunkLoaded()||!nearbyEntity(p,m,48)||clock-h.born>600)){boolean wasTrial=h.trial;retreat(h);p.sendMessage(wasTrial?"§7El jefe de prueba se retiró.":"§7El jefe se retiró. /cazas invocar para volver a intentarlo.");continue;}
+        if(m==null){hideBar(h);}
+        else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));showBossBar(h,m);if(clock%6==0)ability(h,p,m);if(nearbyEntity(p,m,3))basic(h,p);}
+    }sweepBars();}
     boolean nearbyEntity(Player p,Entity e,double r){return e!=null&&p.getWorld()==e.getWorld()&&p.getLocation().distanceSquared(e.getLocation())<=r*r;}
     Color bossColor(String kind){return switch(kind){case "colmena"->Color.LIME;case "eclipse"->Color.PURPLE;case "brasas"->Color.ORANGE;default->Color.FUCHSIA;};}
     void ring(Hunt h,Location at,Particle particle,double radius){for(UUID u:h.fighters){Player p=Bukkit.getPlayer(u);if(p!=null&&nearbyEntity(p,at.getWorld().getEntity(h.boss),48))for(int i=0;i<40;i++){double a=i*Math.PI/20;p.spawnParticle(particle,at.clone().add(Math.cos(a)*radius,.2,Math.sin(a)*radius),1,0,0,0,0);}}}
@@ -235,11 +271,25 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void otherDamage(EntityDamageEvent e){if(encounter(e.getEntity())!=null&&!(e instanceof EntityDamageByEntityEvent))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void target(EntityTargetLivingEntityEvent e){Hunt h=encounter(e.getEntity());if(h!=null&&(!(e.getTarget() instanceof Player p)||!h.fighters.contains(p.getUniqueId())||!eligible(p)))e.setCancelled(true);}
     @EventHandler(priority=EventPriority.MONITOR) public void death(EntityDeathEvent e){
-        Hunt active=encounter(e.getEntity());if(active!=null){e.getDrops().clear();e.setDroppedExp(0);if(e.getEntity().getUniqueId().equals(active.boss)){Player p=Bukkit.getPlayer(active.owner);if(p!=null&&eligible(p)&&nearbyEntity(p,e.getEntity(),48))complete(p,active);else retreat(active);}else active.adds.remove(e.getEntity().getUniqueId());return;}
+        Hunt active=encounter(e.getEntity());if(active!=null){e.getDrops().clear();e.setDroppedExp(0);if(e.getEntity().getUniqueId().equals(active.boss)){hideBar(active);Player p=Bukkit.getPlayer(active.owner);if(p!=null&&eligible(p)&&nearbyEntity(p,e.getEntity(),48))complete(p,active);else retreat(active);}else active.adds.remove(e.getEntity().getUniqueId());return;}
         Player killer=e.getEntity().getKiller();if(killer==null||!eligible(killer)||e.getEntity() instanceof Tameable t&&t.isTamed()||!Collections.disjoint(e.getEntity().getScoreboardTags(),Set.of("astral.no_combat_xp","astral.mascota","astral.invocacion","asw.protected")))return;
         Set<Player> recipients=new HashSet<>(party(killer));recipients.add(killer);for(Player p:recipients){Hunt h=hunts.get(p.getUniqueId());if(h==null||h.boss!=null||h.kills>=goal(h)||!eligible(p)||!nearby(killer,p,48)||!survival(p,h.kind)||!getConfig().getStringList("hunts."+h.kind+".targets").contains(e.getEntity().getType().name()))continue;
-            h.kills++;store(h);if(h.kills>=goal(h)&&save())summon(p,h);
+            h.kills++;store(h);p.sendActionBar(LegacyComponentSerializer.legacySection().deserialize("§d"+cfg(h.kind,"name")+" §7· §e"+h.kills+"/"+goal(h)));if(h.kills>=goal(h)&&save())summon(p,h);
         }
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void removed(EntityRemoveEvent e){
+        Hunt active=encounter(e.getEntity());if(active==null)return;
+        if(e.getEntity().getUniqueId().equals(active.boss)){
+            hideBar(active);
+            if(e.getCause()==EntityRemoveEvent.Cause.UNLOAD)return;
+            active.boss=null;List<UUID> oldAdds=new ArrayList<>(active.adds);active.adds.clear();
+            for(UUID id:oldAdds){Entity x=Bukkit.getEntity(id);if(x!=null)x.remove();}
+            if(active.trial)hunts.remove(active.owner);
+        }
+        else active.adds.remove(e.getEntity().getUniqueId());
+    }
+    @EventHandler(priority=EventPriority.MONITOR) public void chunkUnload(ChunkUnloadEvent e){
+        for(Entity x:e.getChunk().getEntities()){Hunt active=encounter(x);if(active!=null&&x.getUniqueId().equals(active.boss))hideBar(active);}
     }
     String week(){return LocalDate.now(ZoneId.of("America/Argentina/Buenos_Aires")).with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)).toString();}
     ItemStack externalItem(String id){var pl=Bukkit.getPluginManager().getPlugin("AstralAccesorios");try{return (ItemStack)pl.getClass().getMethod("item",String.class).invoke(pl,id);}catch(ReflectiveOperationException ex){throw new IllegalStateException("E7 sin item "+id,ex);}}
@@ -400,9 +450,10 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         }
     }
     @EventHandler public void join(PlayerJoinEvent e){permission(e.getPlayer());visibility(e.getPlayer());if(enabled(e.getPlayer()))fixHelmets(e.getPlayer());}
-    @EventHandler public void quit(PlayerQuitEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);var a=access.remove(e.getPlayer().getUniqueId());if(a!=null)e.getPlayer().removeAttachment(a);}
-    @EventHandler public void world(PlayerChangedWorldEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);e.getPlayer().resetPlayerTime();visibility(e.getPlayer());}
-    @EventHandler public void died(PlayerDeathEvent e){Hunt h=hunts.get(e.getEntity().getUniqueId());if(h!=null)retreat(h);}
+    @EventHandler public void quit(PlayerQuitEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);BossBar b=shownBars.remove(e.getPlayer().getUniqueId());if(b!=null)e.getPlayer().hideBossBar(b);var a=access.remove(e.getPlayer().getUniqueId());if(a!=null)e.getPlayer().removeAttachment(a);}
+    @EventHandler public void world(PlayerChangedWorldEvent e){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);BossBar b=shownBars.remove(e.getPlayer().getUniqueId());if(b!=null)e.getPlayer().hideBossBar(b);e.getPlayer().resetPlayerTime();visibility(e.getPlayer());}
+    @EventHandler public void died(PlayerDeathEvent e){Hunt h=hunts.get(e.getEntity().getUniqueId());if(h!=null)retreat(h);BossBar b=shownBars.remove(e.getEntity().getUniqueId());if(b!=null)e.getEntity().hideBossBar(b);}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void gameMode(PlayerGameModeChangeEvent e){if(e.getNewGameMode()!=GameMode.SURVIVAL&&e.getNewGameMode()!=GameMode.ADVENTURE){Hunt h=hunts.get(e.getPlayer().getUniqueId());if(h!=null)retreat(h);}}
     @EventHandler public void loaded(EntitiesLoadEvent e){for(Entity npc:e.getEntities())if(npc.getUniqueId().toString().equals(getConfig().getString("npc")))for(Player p:e.getWorld().getPlayers())visibility(p);for(Entity x:e.getEntities())if((x.getPersistentDataContainer().has(key("encounter"))||x.getPersistentDataContainer().has(key("add"))||x.getPersistentDataContainer().has(key("clone"))) ){Hunt h=encounter(x);if(h==null||!x.getUniqueId().equals(h.boss)&&!h.adds.contains(x.getUniqueId()))x.remove();}}
     @EventHandler public void commands(PlayerCommandSendEvent e){if(!enabled(e.getPlayer()))e.getCommands().removeIf(c->c.equals("cazas")||c.equals("astralcazas:cazas"));}
     @Override public boolean onCommand(CommandSender s,Command c,String label,String[] a){

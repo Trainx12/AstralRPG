@@ -1,0 +1,125 @@
+menu_title: '&f&#ffe9a8Recetas - Cocina y Alquimia'
+size: 54
+open_requirement:
+  requirements:
+    dueno:
+      type: string equals
+      input: '%player_name%'
+      output: 'ByTrainx'
+  deny_commands:
+  - '[openguimenu] guia_astral'
+items:
+  'rec_0':
+    material: PAPER
+    slot: 10
+    amount: 1
+    display_name: '&eOlla de Cocina'
+    item_model: 'astral:e6/olla'
+    lore:
+    - '&7Estacion para cocinar comidas de 30 min.'
+    - ''
+    - '&7Mesa de crafteo (3x3)'
+    - '&7Colocala en el suelo y haz clic derecho para cocinar.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina_olla'
+  'rec_1':
+    material: PAPER
+    slot: 11
+    amount: 1
+    display_name: '&eMesa de Alquimia'
+    item_model: 'astral:e6/mesa_alquimia'
+    lore:
+    - '&7Estacion para elixires y pociones de combate.'
+    - ''
+    - '&7Mesa de crafteo (3x3)'
+    - '&7Colocala en el suelo y haz clic derecho para preparar pociones.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina_alquimia'
+  'rec_2':
+    material: PAPER
+    slot: 12
+    amount: 1
+    display_name: '&eEstofado Astral (+15% Vida)'
+    item_model: 'astral:e6/estofado_astral'
+    lore:
+    - '&a+15% Vida maxima (30 min)'
+    - '&7Se prepara en la Olla de Cocina.'
+    - ''
+    - '&7Olla de Cocina · Coleccion Trigo Nv. 3'
+    - '&7Bonus de 30 minutos.'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina_estofado'
+  'rec_3':
+    material: PAPER
+    slot: 13
+    amount: 1
+    display_name: '&eElixir de Poder (+12% Dano)'
+    item_model: 'astral:e6/elixir_poder'
+    lore:
+    - '&c+12% Dano (15 min)'
+    - '&7Se prepara en la Mesa de Alquimia.'
+    - ''
+    - '&7Mesa de Alquimia · Coleccion Blaze Nv. 4'
+    - '&7Bonus de combate (15 min).'
+    - ''
+    - '&e» Clic para ver crafteo'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_cocina_elixir'
+  'volver':
+    material: PAPER
+    slot: 45
+    amount: 1
+    display_name: '&e&lVolver'
+    item_model: 'astral:ui_r/volver'
+    lore:
+    - '&7Volver a Cocina y Alquimia'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_cocina'
+  'cerrar':
+    material: PAPER
+    slot: 53
+    amount: 1
+    display_name: '&c&lCerrar'
+    item_model: 'astral:ui_r/cerrar'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'

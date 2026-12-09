@@ -313,7 +313,7 @@ items:
     material: PAPER
     slot: 23
     amount: 1
-    display_name: '&bSets y Ascender'
+    display_name: '&bSets de Armadura'
     item_model: 'astral:menu/icon_equipo'
     lore:
     - '&7Clic para abrir'
@@ -328,7 +328,7 @@ items:
     material: PAPER
     slot: 24
     amount: 1
-    display_name: '&bSets y Ascender'
+    display_name: '&bSets de Armadura'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -343,7 +343,7 @@ items:
     material: PAPER
     slot: 25
     amount: 1
-    display_name: '&bSets y Ascender'
+    display_name: '&bSets de Armadura'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'
@@ -358,7 +358,7 @@ items:
     material: PAPER
     slot: 26
     amount: 1
-    display_name: '&bSets y Ascender'
+    display_name: '&bSets de Armadura'
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Clic para abrir'

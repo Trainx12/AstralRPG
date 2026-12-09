@@ -36,10 +36,21 @@ def menu_access(body):
     slot = next((s for s in (52, 51, 50, 44, 43, 42, 41, 40, 39, 38, 37, 36, 47, 48) if s not in occupied), None)
     if slot is None:
         raise ValueError('Sin casilla libre para Lore; no se pisa otro botón')
-    items['e10_lore'] = dict(material='PAPER', slot=slot, item_model='astral:items_expansion/libro_cronista',
-        display_name='&6Libro del Cronista', lore=['&7Páginas, ruinas y una historia por descubrir.'],
+    items['e10_lore'] = dict(
+        material='PAPER', slot=slot, item_model='astral:items_expansion/libro_cronista',
+        display_name='&d&lMisiones Nuevas · El Cronista',
+        lore=[
+            '&7Cadena de 5 misiones nuevas con premios útiles',
+            '&7(plata hasta 5M$, materiales, fragmentos y cajas).',
+            '&7Tus misiones de Historia y Diarias siguen arriba.',
+            '',
+            '&e» Clic izq.: &fMisiones nuevas del Cronista',
+            '&e» Clic der.: &fLibro (40 páginas) y Atlas (6 ruinas)',
+        ],
         view_requirement=dict(requirements=dict(e10={'type':'has permission','permission':'astral.lore.ver'})),
-        click_commands=['[close]', '[player] lore<delay=3>'])
+        left_click_commands=['[sound] UI_BUTTON_CLICK', '[close]', '[player] lore mision<delay=3>'],
+        right_click_commands=['[sound] UI_BUTTON_CLICK', '[close]', '[player] lore<delay=3>'],
+    )
     return yaml.safe_dump(data, allow_unicode=True, sort_keys=False)
 
 
@@ -82,7 +93,7 @@ def build(jdk, server):
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralLore*.class')}
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('Astral*Display*.class')})
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
-    files['plugin.yml']="name: AstralLore\nversion: 1.0.0\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [AstralAccesorios, BetterModel]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralLore\nversion: 1.0.0\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [Vault, AstralAccesorios, BetterModel, CrazyCrates]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
     files['config.yml']=cfg;write_zip(OUT/'AstralLore.jar',files)
     (OUT/'config.yml').write_text(cfg,encoding='utf8')
     files=existing_art()

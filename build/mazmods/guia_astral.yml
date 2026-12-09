@@ -2,6 +2,14 @@ menu_title: '&f�
 size: 54
 open_command: guiaastral
 register_command: true
+open_requirement:
+  requirements:
+    no_dueno:
+      type: '!string equals'
+      input: '%player_name%'
+      output: ByTrainx
+  deny_commands:
+  - '[openguimenu] guia_astral_exp'
 items:
   b0_0:
     material: PAPER
@@ -20,7 +28,7 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 101
+    priority: 100
   b0_1:
     material: PAPER
     slot: 1
@@ -36,7 +44,7 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 101
+    priority: 100
   b0_2:
     material: PAPER
     slot: 2
@@ -52,7 +60,7 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 101
+    priority: 100
   b0_3:
     material: PAPER
     slot: 3
@@ -660,83 +668,6 @@ items:
     - HIDE_DYE
     click_commands:
     - '[close]'
-  b0_0_e2:
-    material: PAPER
-    slot: 0
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:nucleo_astral
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    enchantments:
-    - unbreaking;1
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
-    priority: 100
-    view_requirement:
-      requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
-  b0_1_e2:
-    material: PAPER
-    slot: 1
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:viajes/blank
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
-    priority: 100
-    view_requirement:
-      requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
-  b0_2_e2:
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:viajes/blank
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
-    priority: 100
-    view_requirement:
-      requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
   b0_0_e3:
     material: PAPER
     slot: 0
@@ -755,7 +686,7 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 51
+    priority: 50
     view_requirement:
       requirements:
         e3:
@@ -780,7 +711,7 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 51
+    priority: 50
     view_requirement:
       requirements:
         e3:
@@ -805,110 +736,12 @@ items:
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
     - '[openguimenu] g_atlas_seccion_como'
-    priority: 51
-    view_requirement:
-      requirements:
-        e3:
-          type: has permission
-          permission: astral.arbolminero.ver
-    shift_right_click_commands:
-    - '[close]'
-    - '[player] arbolminero<delay=3>'
-  b0_0_e2_e3:
-    material: PAPER
-    slot: 0
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:nucleo_astral
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    - '&6Shift + clic derecho: Árbol Minero.'
-    enchantments:
-    - unbreaking;1
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
     priority: 50
     view_requirement:
       requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
         e3:
           type: has permission
           permission: astral.arbolminero.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
-    shift_right_click_commands:
-    - '[close]'
-    - '[player] arbolminero<delay=3>'
-  b0_1_e2_e3:
-    material: PAPER
-    slot: 1
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:viajes/blank
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    - '&6Shift + clic derecho: Árbol Minero.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
-    priority: 50
-    view_requirement:
-      requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
-        e3:
-          type: has permission
-          permission: astral.arbolminero.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
-    shift_right_click_commands:
-    - '[close]'
-    - '[player] arbolminero<delay=3>'
-  b0_2_e2_e3:
-    material: PAPER
-    slot: 2
-    amount: 1
-    display_name: '&bComo se juega'
-    item_model: astral:viajes/blank
-    lore:
-    - '&7Clic para abrir'
-    - '&aShift + clic izquierdo: colecciones y bestiario.'
-    - '&6Shift + clic derecho: Árbol Minero.'
-    item_flags:
-    - HIDE_ATTRIBUTES
-    - HIDE_ENCHANTS
-    - HIDE_DYE
-    click_commands:
-    - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] g_atlas_seccion_como'
-    priority: 50
-    view_requirement:
-      requirements:
-        e2:
-          type: has permission
-          permission: astral.colecciones.ver
-        e3:
-          type: has permission
-          permission: astral.arbolminero.ver
-    shift_left_click_commands:
-    - '[close]'
-    - '[player] colecciones<delay=3>'
     shift_right_click_commands:
     - '[close]'
     - '[player] arbolminero<delay=3>'

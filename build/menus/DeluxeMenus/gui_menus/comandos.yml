@@ -177,7 +177,8 @@ items:
     - HIDE_ATTRIBUTES
     click_commands:
     - '[sound] UI_BUTTON_CLICK'
-    - '[openguimenu] mascotas'
+    - '[close]'
+    - '[player] mascotas<delay=3>'
     item_model: 'astral:menu/icon_mascotas'
   'cmd_cosmeticos':
     material: NAME_TAG

@@ -16,11 +16,12 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:ui_r/que_es'
     lore:
-    - '&7Canas por tier (incluye cana de lava),'
-    - '&7carnadas, arpon, 12 peces trofeo y 11'
+    - '&7Canas por tier (y cana de lava),'
+    - '&7carnadas, 12 peces trofeo y 11'
     - '&7criaturas marinas.'
-    - '&7Incluye el Leviatan legendario en el'
-    - '&7Oceano Astral.'
+    - '&7Cada item pescado tiene uso real'
+    - '&7indicado en su ficha ("Sirve'
+    - '&7para:...").'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -32,11 +33,12 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Canas por tier (incluye cana de lava),'
-    - '&7carnadas, arpon, 12 peces trofeo y 11'
+    - '&7Canas por tier (y cana de lava),'
+    - '&7carnadas, 12 peces trofeo y 11'
     - '&7criaturas marinas.'
-    - '&7Incluye el Leviatan legendario en el'
-    - '&7Oceano Astral.'
+    - '&7Cada item pescado tiene uso real'
+    - '&7indicado en su ficha ("Sirve'
+    - '&7para:...").'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -48,11 +50,12 @@ items:
     display_name: '&6&lQue es'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Canas por tier (incluye cana de lava),'
-    - '&7carnadas, arpon, 12 peces trofeo y 11'
+    - '&7Canas por tier (y cana de lava),'
+    - '&7carnadas, 12 peces trofeo y 11'
     - '&7criaturas marinas.'
-    - '&7Incluye el Leviatan legendario en el'
-    - '&7Oceano Astral.'
+    - '&7Cada item pescado tiene uso real'
+    - '&7indicado en su ficha ("Sirve'
+    - '&7para:...").'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -64,12 +67,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:ui_r/como_consigue'
     lore:
-    - '&7Fabrica canas, carnadas y arpon en la'
-    - '&7pestana Fabricar de la ventana de'
-    - '&7Pesca.'
-    - '&7Pesca en agua o lava para sacar'
-    - '&7trofeos y pelear contra criaturas'
-    - '&7marinas.'
+    - '&7Materiales marinos: fabrican canas,'
+    - '&7carnadas, Arpon Abisal, Cana de'
+    - '&7Batalla y accesorios.'
+    - '&7Trofeos por calidad'
+    - '&7(Bronce/Plata/Oro/Diamante): coleccion'
+    - '&7+ venta por plata o canje de premios.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -81,12 +84,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Fabrica canas, carnadas y arpon en la'
-    - '&7pestana Fabricar de la ventana de'
-    - '&7Pesca.'
-    - '&7Pesca en agua o lava para sacar'
-    - '&7trofeos y pelear contra criaturas'
-    - '&7marinas.'
+    - '&7Materiales marinos: fabrican canas,'
+    - '&7carnadas, Arpon Abisal, Cana de'
+    - '&7Batalla y accesorios.'
+    - '&7Trofeos por calidad'
+    - '&7(Bronce/Plata/Oro/Diamante): coleccion'
+    - '&7+ venta por plata o canje de premios.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -98,12 +101,12 @@ items:
     display_name: '&6&lComo se consigue'
     item_model: 'astral:viajes/blank'
     lore:
-    - '&7Fabrica canas, carnadas y arpon en la'
-    - '&7pestana Fabricar de la ventana de'
-    - '&7Pesca.'
-    - '&7Pesca en agua o lava para sacar'
-    - '&7trofeos y pelear contra criaturas'
-    - '&7marinas.'
+    - '&7Materiales marinos: fabrican canas,'
+    - '&7carnadas, Arpon Abisal, Cana de'
+    - '&7Batalla y accesorios.'
+    - '&7Trofeos por calidad'
+    - '&7(Bronce/Plata/Oro/Diamante): coleccion'
+    - '&7+ venta por plata o canje de premios.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -116,10 +119,11 @@ items:
     item_model: 'astral:ui_r/como_usa'
     lore:
     - '&7Abre Pesca desde Menu Astral -> Pesca:'
-    - '&7elige Canas, Carnadas, Arpon,'
-    - '&7Fabricar,'
-    - '&7Peces, Criaturas o Trofeos todo con'
-    - '&7clics, sin comandos.'
+    - '&7fabrica equipo, vende trofeos por'
+    - '&7plata acorde a la'
+    - '&7economia (hasta millones en'
+    - '&7Diamante/Leviatan) o consulta tus'
+    - '&7colecciones marinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -132,10 +136,11 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Abre Pesca desde Menu Astral -> Pesca:'
-    - '&7elige Canas, Carnadas, Arpon,'
-    - '&7Fabricar,'
-    - '&7Peces, Criaturas o Trofeos todo con'
-    - '&7clics, sin comandos.'
+    - '&7fabrica equipo, vende trofeos por'
+    - '&7plata acorde a la'
+    - '&7economia (hasta millones en'
+    - '&7Diamante/Leviatan) o consulta tus'
+    - '&7colecciones marinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -148,14 +153,57 @@ items:
     item_model: 'astral:viajes/blank'
     lore:
     - '&7Abre Pesca desde Menu Astral -> Pesca:'
-    - '&7elige Canas, Carnadas, Arpon,'
-    - '&7Fabricar,'
-    - '&7Peces, Criaturas o Trofeos todo con'
-    - '&7clics, sin comandos.'
+    - '&7fabrica equipo, vende trofeos por'
+    - '&7plata acorde a la'
+    - '&7economia (hasta millones en'
+    - '&7Diamante/Leviatan) o consulta tus'
+    - '&7colecciones marinas.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
     - HIDE_DYE
+  'muestra_izq':
+    material: FISHING_ROD
+    slot: 37
+    amount: 1
+    display_name: '&b&lCana Astral'
+    item_model: 'astral:items_expansion/cana_t9_t10'
+    lore:
+    - '&76 canas progresivas + cana de lava.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'muestra_der':
+    material: COD
+    slot: 43
+    amount: 1
+    display_name: '&6&lPeces Trofeo y Mercader'
+    item_model: 'astral:items_expansion/pez_cometa'
+    lore:
+    - '&7Coleccion + venta por plata segun calidad.'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+  'recetas':
+    material: CRAFTING_TABLE
+    slot: 38
+    amount: 1
+    display_name: '&e&lCrafteos y Recetas'
+    item_model: 'astral:ui_r/recetas'
+    lore:
+    - '&7Mira los ingredientes reales y como se'
+    - '&7fabrica el equipo de este sistema.'
+    - ''
+    - '&e» Clic para ver recetas'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    - HIDE_DYE
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[openguimenu] g_guia_exp_rec_pesca'
   'abrir_sistema':
     material: PAPER
     slot: 40

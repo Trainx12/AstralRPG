@@ -54,6 +54,95 @@ ZOMBIE_VILLAGER=Aldeano zombi
 ZOMBIFIED_PIGLIN=Piglin zombificado'''.splitlines())
 MYTHIC_NON_HOSTILE = {'astral_grillo','astral_chocobo','astral_escarabajo','astral_lagarto','astral_ave','astral_pterodactilo'}
 
+# Nombres limpios en español para mobs Mythic propios y jefes con nombre propio.
+MYTHIC_CLEAN_NAMES = {
+    'astral_abejorro': 'Escarabajo Acorazado',
+    'astral_arana': 'Araña Amatista',
+    'astral_cangrejo': 'Cangrejo Ermitaño Gigante',
+    'astral_cangrejo_ancestral': 'Cangrejo Ancestral',
+    'astral_cara': 'Cara Voladora',
+    'astral_cav_golem_amatista': 'Gólem de Amatista',
+    'astral_cav_golem_jade': 'Gólem de Jade',
+    'astral_cav_golem_onix': 'Gólem de Ónix',
+    'astral_cav_golem_rubi': 'Gólem de Rubí',
+    'astral_cav_golem_zafiro': 'Gólem de Zafiro',
+    'astral_cav_jefe_amatista': 'Guardián de Amatista',
+    'astral_cav_jefe_corazon': 'Corazón de Ónix',
+    'astral_cav_jefe_jade': 'Guardián de Jade',
+    'astral_cav_jefe_rubi': 'Guardián de la Forja',
+    'astral_cav_jefe_zafiro': 'Guardián del Lago',
+    'astral_chaman': 'Chamán del Pantano',
+    'astral_chaman_ancestral': 'Gran Chamán Ancestral',
+    'astral_creeper_nuclear': 'Creeper Nuclear',
+    'astral_cumbre_yeti': 'Yeti de las Cumbres',
+    'astral_espantapajaros': 'Espantapájaros Maldito',
+    'astral_fosa_cangrejo': 'Cangrejo de la Fosa',
+    'astral_goblin': 'Goblin',
+    'astral_golem_bosque': 'Gólem del Bosque',
+    'astral_golem_cristal': 'Gólem de Cristal',
+    'astral_golem_forja': 'Gólem de la Forja',
+    'astral_golem_forja_ancestral': 'Coloso de la Forja Ancestral',
+    'astral_golem_hielo': 'Gólem de Hielo',
+    'astral_mapache': 'Mapache Rabioso',
+    'astral_mina_guardian': 'Coloso Musgoso',
+    'astral_momia': 'Momia Ancestral',
+    'astral_momia_ancestral': 'Faraón Ancestral',
+    'astral_nave_capitan': 'Capitán del Vacío',
+    'astral_nave_timonel': 'Timonel del Vacío',
+    'astral_pinguino': 'Pingüino de Hielo',
+    'astral_planta_salvaje': 'Planta Carnívora',
+    'astral_santuario_trainx': 'Trainx',
+    'astral_tumba_momia': 'Momia de la Tumba',
+    'astral_vac_acechador': 'Acechador Estelar',
+    'astral_vac_coloso': 'Coloso Estelar',
+    'astral_vac_golem': 'Gólem de Meteorito',
+    'astral_vac_ojo': 'Ojo del Vacío',
+    'astral_yeti': 'Yeti de las Cumbres',
+    'astral_yeti_ancestral': 'Yeti Ancestral',
+}
+
+# Variantes de mazmorra/santuario/oleada (adds, minis, ecos, copias) -> mob base canónico
+MYTHIC_ALIAS_EXACT = {
+    'astral_santuario_add_arquero': 'vanilla_skeleton',
+    'astral_santuario_add_guardian': 'vanilla_skeleton',
+    'astral_santuario_add_nigromante': 'vanilla_skeleton',
+    'astral_santuario_add_momia': 'vanilla_husk',
+    'astral_santuario_add_rescoldo': 'vanilla_wither_skeleton',
+    'astral_santuario_chaman_eco': 'mythic_astral_chaman_ancestral',
+    'astral_santuario_coloso_musgoso_eco': 'mythic_astral_mina_guardian',
+    'astral_santuario_golem_forja_eco': 'mythic_astral_golem_forja_ancestral',
+    'astral_santuario_momia_eco': 'mythic_astral_momia_ancestral',
+    'astral_santuario_yeti_eco': 'mythic_astral_yeti_ancestral',
+    'astral_bosque_chaman': 'mythic_astral_chaman',
+    'astral_bosque_planta': 'mythic_astral_planta_salvaje',
+    'astral_forja_golem_forja': 'mythic_astral_golem_forja',
+    'astral_nave_cria': 'vanilla_endermite',
+    'astral_nave_ojo': 'vanilla_vex',
+    'astral_cav_arana': 'mythic_astral_arana',
+    'astral_cangrejo_mini': 'mythic_astral_cangrejo',
+    'astral_chaman_mini': 'mythic_astral_chaman',
+    'astral_golem_forja_mini': 'mythic_astral_golem_forja',
+    'astral_momia_mini': 'mythic_astral_momia',
+    'astral_yeti_mini': 'mythic_astral_yeti',
+    'astral_abejorro_elite': 'mythic_astral_abejorro',
+    'astral_arana_elite': 'mythic_astral_arana',
+    'astral_cangrejo_elite': 'mythic_astral_cangrejo',
+    'astral_cara_elite': 'mythic_astral_cara',
+    'astral_espantapajaros_elite': 'mythic_astral_espantapajaros',
+}
+
+
+def canonical_mythic(mid):
+    """Mapea variantes de mazmorra/oleada/mini/add a su mob base del Bestiario; None si es entrada propia."""
+    if mid in MYTHIC_ALIAS_EXACT:
+        return MYTHIC_ALIAS_EXACT[mid]
+    if mid.startswith('astral_esq_'):
+        return 'vanilla_skeleton'
+    for base in ('astral_golem_bosque', 'astral_golem_cristal', 'astral_golem_hielo'):
+        if mid.startswith(base + '_'):
+            return 'mythic_' + base
+    return None
+
 
 def catalog():
     rows = {}
@@ -87,12 +176,21 @@ def catalog():
         if any(x in iid for x in ('fragmento','esencia','nucleo')):
             add('astral_'+iid, iid.replace('_',' ').capitalize(), 'caceria','CUSTOM',(),10)
     mobs = {}
+    aliases = {}
     for file in sorted((ROOT / 'build/mythicmobs/mobs').glob('*.yml')):
         for mid, row in (yaml.safe_load(file.read_text(encoding='utf8')) or {}).items():
             if not isinstance(row,dict) or mid in MYTHIC_NON_HOSTILE or any(x in mid for x in ('pet_','npc_','vendedor','estatua','montura','invocacion')): continue
             if row.get('Options',{}).get('Invincible') or row.get('Type') in ('VILLAGER','ARMOR_STAND','ITEM_DISPLAY','HORSE','SKELETON_HORSE','PARROT'): continue
-            mobs['mythic_'+mid] = dict(name=mid.replace('astral_','').replace('_',' ').capitalize(), internal=mid)
-    return rows, mobs
+            target = canonical_mythic(mid)
+            if target is not None:
+                aliases['mythic_'+mid] = target
+                continue
+            disp = str(row.get('Display','') or '')
+            import re as _re
+            clean_disp = _re.sub(r'&[0-9a-fk-orx]', '', disp, flags=_re.I).strip()
+            name = MYTHIC_CLEAN_NAMES.get(mid) or clean_disp or mid.replace('astral_','').replace('_',' ').capitalize()
+            mobs['mythic_'+mid] = dict(name=name, internal=mid)
+    return rows, mobs, aliases
 
 
 def ui_assets():
@@ -228,9 +326,9 @@ def build(jdk, server, base_final=None, base_sha1=None):
     if base_final and (not base_sha1 or hashlib.sha1(base_final.read_bytes()).hexdigest()!=base_sha1.lower()):
         raise ValueError('El FINAL base debe coincidir con --base-sha1 leído del panel.')
     OUT.mkdir(parents=True,exist_ok=True)
-    rows,mobs=catalog()
+    rows,mobs,aliases=catalog()
     from minijuegos import arena_worlds, parkour_worlds
-    cfg=dict(publico=False,collections=rows,bestiary=mobs,best_thresholds=BEST,vanilla_names=VANILLA_NAMES,
+    cfg=dict(publico=False,collections=rows,bestiary=mobs,bestiary_aliases=aliases,best_thresholds=BEST,vanilla_names=VANILLA_NAMES,
              excluded_worlds=list(dict.fromkeys((*arena_worlds(),*parkour_worlds()))))
     text=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
     (OUT/'catalogo.yml').write_text(text,encoding='utf8')
