@@ -55,8 +55,8 @@ def rare_config():
       'BLAZE':[dict(item='brasas_1',denominator=1500)],
       'GUARDIAN':[dict(item='perla_1',denominator=2000)],
       'ELDER_GUARDIAN':[dict(item='perla_2',denominator=500)],
-      'ENDER_DRAGON':[dict(item='dragon_3',denominator=10000)],
-      'WITHER':[dict(item='dragon_1',denominator=5000)],
+      # 09/12: no hay dragon del End (SIN_DRAGON); la linea sale del Wither.
+      'WITHER':[dict(item='dragon_3',denominator=10000)],
       'mythic:astral_momia':[dict(item='cripta_2',denominator=1000)]})
 
 
@@ -91,7 +91,7 @@ def build(jdk,server,base=None,sha1=None):
     classes=ROOT/'.local/e7-classes';classes.mkdir(parents=True,exist_ok=True)
     deps=[*(server/'libraries').rglob('*.jar'),*(server/'versions').rglob('*.jar'),*(server/'plugins').glob('*.jar'),ROOT/'build/colecciones/AstralColecciones.jar']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main','-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),*[str(ROOT/f'datapack-src/runtime/{n}.java') for n in ('AstralAccesorios','AstralAccesoriosWeapons','AstralRaros')]],check=True)
-    VER={'AstralAccesorios':'1.0.2','AstralRaros':'1.0.0'}
+    VER={'AstralAccesorios':'1.0.3','AstralRaros':'1.0.1'}
     for name,commands,conf,depend in [('AstralAccesorios',['accesorios'],cfg,'[AstralColecciones, AuraSkills, Skript, Vault]'),('AstralRaros',['raros'],rare_config(),'[AstralAccesorios]')]:
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')}
         files['plugin.yml']=f"name: {name}\nversion: {VER[name]}\nmain: astral.{name}\napi-version: '26.1.2'\ndepend: {depend}\nsoftdepend: [AstralCocina, MythicMobs, AstralEspecialesTier]\ncommands:\n"+''.join('  '+c+': {}\n' for c in commands)+'permissions:\n  astral.'+commands[0]+'.admin:\n    default: op\n  astral.'+commands[0]+'.ver:\n    default: false\n'

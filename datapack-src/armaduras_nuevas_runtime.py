@@ -24,7 +24,7 @@ SETS={
  'reliquia_antigua':('Reliquia Antigua','paginas',0,'Páginas 10/20/30/40; ruinas resueltas: 1/8 por pieza, una tirada por ruina','2p: +0,25% de estadísticas por página (máximo +5%).','4p: +1% daño, Defensa, vida, velocidad y maná por página (máximo +40%).'),
  'golem_hierro':('Gólem de Hierro','mineria',0,'Colección Hierro: niveles 3/5/7/10','2p: +10% Defensa.','4p: +30% Defensa, -15% velocidad; 20% de devolver mitad del daño recibido.'),
  'espectro':('Espectro','noche',2000,'Mobs del Survival de noche','2p: +5% velocidad.','4p: invisible agachado quieto 2 s; primer golpe x2.'),
- 'dragon_estelar':('Dragón Estelar','end',200,'Dragón del End','2p: +5% daño en el End.','4p: aliento en cono cada 40 s (80% espada); +10% estadísticas en el End.'),
+ 'dragon_estelar':('Dragón Estelar','end',200,'Wither','2p: +5% daño en el End.','4p: aliento en cono cada 40 s (80% espada); +10% estadísticas en el End.'),
 }
 
 def config():
@@ -50,8 +50,8 @@ def config():
     return dict(publico=False,owners=DUENOS,sets=rows,items=items,damage={str(t):n for t,n in DANO.items()},summon_health={str(t):invocacion(t)['vida'] for t in DANO},
         title='\uf700\uf750\uf758\uf702\uf751\uf759\uf752\uf75a\uf702\uf753\uf75b\uf754\uf75c\uf702\uf755\uf75d\uf701',
         **{'excluded-worlds':excluded,'ruin-denominator':8},
-        sources=dict(cumbre=['mythic:astral_cumbre_yeti'],santuario=['mythic:astral_santuario_trainx'],tumba=['mythic:astral_tumba_momia','mythic:astral_mina_guardian'],end=['ENDER_DRAGON']),
-        bestiary={'mythic_astral_cumbre_yeti':'Escarcha: 1/20 por pieza.','mythic_astral_santuario_trainx':'Paladín Solar: 1/20 por pieza.','mythic_astral_tumba_momia':'Nigromante: 1/40 por pieza.','mythic_astral_mina_guardian':'Nigromante: 1/40 por pieza.','vanilla_ender_dragon':'Dragón Estelar: 1/200 por pieza.','iron':'Gólem: piezas a niveles 3/5/7/10.','vanilla_zombie':'Survival: Tormenta lluvia 1/1000; Espectro noche 1/2000, por pieza.'})
+        sources=dict(cumbre=['mythic:astral_cumbre_yeti'],santuario=['mythic:astral_santuario_trainx'],tumba=['mythic:astral_tumba_momia','mythic:astral_mina_guardian'],end=['WITHER']),
+        bestiary={'mythic_astral_cumbre_yeti':'Escarcha: 1/20 por pieza.','mythic_astral_santuario_trainx':'Paladín Solar: 1/20 por pieza.','mythic_astral_tumba_momia':'Nigromante: 1/40 por pieza.','mythic_astral_mina_guardian':'Nigromante: 1/40 por pieza.','vanilla_wither':'Dragón Estelar: 1/200 por pieza.','iron':'Gólem: piezas a niveles 3/5/7/10.','vanilla_zombie':'Survival: Tormenta lluvia 1/1000; Espectro noche 1/2000, por pieza.'})
 
 def write_zip(path,files):
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
@@ -109,7 +109,7 @@ def build(jdk,server):
         files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')});files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('Astral*Display*.class')} if name=='AstralLore' else {});files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')} if name=='AstralLore' else {});write_zip(OUT/(name+'.jar'),files)
     cfg=config();files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralArmadurasNuevas*.class')}
     files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
-    files['plugin.yml']="name: AstralArmadurasNuevas\nversion: 1.0.1\nmain: astral.AstralArmadurasNuevas\napi-version: '26.1.2'\ndepend: [AstralSets, AstralColecciones, AstralRaros, AstralAccesorios]\nsoftdepend: [AstralLore, AstralParty, AuraSkills, AstralCocina, AstralJefesInmunes]\ncommands:\n  armadurasnuevas: {}\npermissions:\n  astral.armadurasnuevas.admin:\n    default: op\n  astral.armadurasnuevas.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralArmadurasNuevas\nversion: 1.0.2\nmain: astral.AstralArmadurasNuevas\napi-version: '26.1.2'\ndepend: [AstralSets, AstralColecciones, AstralRaros, AstralAccesorios]\nsoftdepend: [AstralLore, AstralParty, AuraSkills, AstralCocina, AstralJefesInmunes]\ncommands:\n  armadurasnuevas: {}\npermissions:\n  astral.armadurasnuevas.admin:\n    default: op\n  astral.armadurasnuevas.ver:\n    default: false\n"
     write_zip(OUT/'AstralArmadurasNuevas.jar',files);(OUT/'config.yml').write_text(files['config.yml'],encoding='utf8');write_zip(OUT/'pack-delta.zip',art())
     for name in ('principal','guia_astral'):
         body=subprocess.check_output(['git','show','HEAD:build/pesca/'+name+'.yml'],cwd=ROOT).decode('utf8');(OUT/(name+'.yml')).write_text(menu_access(body),encoding='utf8')

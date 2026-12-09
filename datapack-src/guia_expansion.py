@@ -73,7 +73,7 @@ SISTEMAS = [
         'PAPER', 'astral:escarcha_helmet', 'armadurasnuevas',
         ['8 armaduras especiales unicas con bonus propios de 2 y 4 piezas:',
          'Escarcha, Tormenta, Paladin Solar, Nigromante, Reliquia, Golem, Espectro y Dragon.'],
-        ['No se forjan: caen jugando (Yeti, Trainx, Momia, lluvia, noche, Dragon del End,',
+        ['No se forjan: caen jugando (Yeti, Trainx, Momia, lluvia, noche, Wither,',
          'coleccion de Hierro y paginas/ruinas del Cronista).'],
         ['Abre Armaduras Especiales desde Menu Astral o el boton de abajo para ver las 32 piezas,',
          'sus stats reales y donde sale cada una.'],
@@ -281,7 +281,7 @@ MUESTRAS_EXP = {
         _it('&b&lSet Escarcha & Tormenta', 'LEATHER_HELMET', 'astral:escarcha_helmet',
             ['&7Yeti, lluvia y clima de Survival.', '&78 sets unicos con 32 piezas reales.']),
         _it('&d&lSet Dragon & Espectro', 'LEATHER_HELMET', 'astral:dragon_estelar_helmet',
-            ['&7Dragon del End, noche y colecciones.', '&7Ve todas las piezas en Armaduras Especiales.']),
+            ['&7Wither, noche y colecciones.', '&7Ve todas las piezas en Armaduras Especiales.']),
     ),
     'cocina': (
         _it('&6&lOlla de Cocina', 'PAPER', 'astral:e6/olla', ['&7Comidas con bonus de 30 min.']),

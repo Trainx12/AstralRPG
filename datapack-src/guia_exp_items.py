@@ -236,7 +236,7 @@ def cocina():
 
 RARO_TXT = {'estrella': 'zombis 1/1000', 'cripta': 'esqueletos 1/1500 · Momia 1/1000 (Anillo)', 'colmena': 'arañas 1/1000',
             'vacio': 'endermans 1/2500', 'brasas': 'blazes 1/1500',
-            'perla': 'guardianes 1/2000 · Guardián anciano 1/500 (Anillo)', 'dragon': 'Wither 1/5000 · Dragón 1/10000 (Reliquia)'}
+            'perla': 'guardianes 1/2000 · Guardián anciano 1/500 (Anillo)', 'dragon': 'Wither 1/10000 (Reliquia)'}
 COLECCION_NOMBRE = {'oak': 'Roble', 'iron': 'Hierro', 'amethyst': 'Amatista', 'wheat': 'Trigo', 'cod': 'Bacalao',
                     'vanilla_zombie': 'Zombi (Bestiario)'}
 STAT = {'health': 'Vida', 'defense': 'Defensa', 'mana': 'Maná', 'fortune': 'Fortuna minera', 'fishing': 'Velocidad de pesca',
@@ -252,7 +252,7 @@ def como_consigue(a):
     kind, k = src.split(':', 1)
     return {'caza': 'Botín de los contratos de caza ' + {'colmena': 'Colmena', 'eclipse': 'Eclipse', 'brasas': 'Brasas'}.get(k, 'Coloso Vacío') + ' (Gremio).',
             'pesca': 'Pesca: hitos de criaturas marinas y canje de trofeo de oro.',
-            'raro': 'Al matar al Dragón del End (todos los que estén cerca).',
+            'raro': 'Al matar al Wither (todos los que estén cerca).',
             'mazmorra': 'Al vencer a la Momia de la Tumba (mazmorra).',
             'exploracion': 'Cronista: premios de 10/20/30/40 páginas y cofres de ruinas.'}.get(kind, src)
 

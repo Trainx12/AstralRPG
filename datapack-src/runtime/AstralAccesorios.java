@@ -228,14 +228,14 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     // 09/12 (dueno): el catalogo explica de donde sale cada accesorio y si se puede reclamar.
     static final Map<String,String> COLECCION_NOMBRE=Map.of("oak","Roble","iron","Hierro","amethyst","Amatista","wheat","Trigo","cod","Bacalao","vanilla_zombie","Zombi (Bestiario)");
     static final Map<String,String> RARO=Map.of("estrella","zombis 1/1000","cripta","esqueletos 1/1500 · Momia 1/1000 (Anillo)","colmena","arañas 1/1000",
-        "vacio","endermans 1/2500","brasas","blazes 1/1500","perla","guardianes 1/2000 · Guardián anciano 1/500 (Anillo)","dragon","Wither 1/5000 · Dragón 1/10000 (Reliquia)");
+        "vacio","endermans 1/2500","brasas","blazes 1/1500","perla","guardianes 1/2000 · Guardián anciano 1/500 (Anillo)","dragon","Wither 1/10000 (Reliquia)");
     String comoSeConsigue(Accessory a){
         if(!a.source.contains(":"))return "Colección "+COLECCION_NOMBRE.getOrDefault(a.source,a.source)+" Nv "+new int[]{0,3,6,10}[a.stage]+" → reclamalo acá gratis (1 vez).";
         String k=a.source.substring(a.source.indexOf(':')+1);
         return switch(a.source.substring(0,a.source.indexOf(':'))){
             case "caza"->"Botín de contratos de caza "+switch(k){case "colmena"->"Colmena";case "eclipse"->"Eclipse";case "brasas"->"Brasas";default->"Coloso Vacío";}+" (Gremio).";
             case "pesca"->"Pesca: hitos de criaturas marinas y canje de trofeo de oro.";
-            case "raro"->"Al matar al Dragón del End (todos los que estén cerca).";
+            case "raro"->"Al matar al Wither (todos los que estén cerca).";
             case "mazmorra"->"Al vencer a la Momia de la Tumba (mazmorra).";
             case "exploracion"->"Lore: 10/20/30/40 páginas y cofres de ruinas.";
             default->a.source;};
@@ -248,7 +248,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     }
     void dar(Player p,String id){ItemStack it=item(id);if(it==null)return;for(ItemStack rest:p.getInventory().addItem(it).values())p.getWorld().dropItemNaturally(p.getLocation(),rest);p.sendMessage("§d✦ Conseguiste un accesorio: §f"+catalog.get(id).name);}
     @EventHandler public void dragonDeath(EntityDeathEvent e){
-        if(e.getEntityType()!=EntityType.ENDER_DRAGON)return;
+        if(e.getEntityType()!=EntityType.WITHER)return;
         for(Player p:e.getEntity().getWorld().getPlayers())if(enabled(p)&&p.getLocation().distanceSquared(e.getEntity().getLocation())<200*200)dar(p,"dragon_1");
     }
     void registrarMythic(){
