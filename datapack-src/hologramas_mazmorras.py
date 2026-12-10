@@ -39,7 +39,9 @@ def riddle(tag, world, pos, place, lines):
                       {'text':'\n'.join(lines),'color':'aqua','bold':False,'italic':True}])
 
 
-RIDDLES = [
+RIDDLES = []  # Retirados: no publicar ni recrear acertijos de mazmorras.
+
+_LEGACY_RIDDLES = [
     riddle('astral.acertijo.forja', 'forja', (1530.5,228.0,1910.5), 'de la Forja',
            ['Quien se aferra a la orilla jamás probará la gloria.',
             'Desciende de tu refugio seguro y atraviésame sin miedo;',
@@ -82,12 +84,12 @@ def commands(hints=None):
 
 # 23/11: el Oceano se regenera cada 3 dias (borra regiones) y el acertijo desaparecia. Guardia en Skript: cada
 # 30 s, si hay alguien cerca (chunk cargado), lo vuelve a poner si falta. Sirve para cualquier mundo que se regenere.
-GUARDIA = ('astral.acertijo.oceano',)
+GUARDIA = ()
 
 
 def guardia():
     L = ['# Generado por hologramas_mazmorras.py (23/11): hologramas que vuelven solos si el mundo se regenera.', '',
-         'every 30 seconds:']
+         'on load:', '    # Acertijos de mazmorras retirados.', '    stop']
     for h in RIDDLES + HINTS:
         if h['tag'] not in GUARDIA:
             continue

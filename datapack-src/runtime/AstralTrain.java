@@ -167,8 +167,21 @@ public final class AstralTrain extends JavaPlugin implements Listener {
         return bed!=null && bed.getWorld().equals(survival)?bed:survival.getSpawnLocation();
     }
 
+    int sweep=0;
+    /** TC a veces deja copias sueltas de los coches al crear el tren (nunca hacen tick
+     * propio). Ruedan por la via y chocan con el tren: va para atras y no llega al muro.
+     * Se retiran solo los Minecart del corredor que no son del grupo actual. */
+    void sweepStrays() {
+        if(home==null || train==null || train.isRemoved())return;
+        var own=new HashSet<UUID>();
+        for(var cart:train)own.add(cart.getEntity().getEntity().getUniqueId());
+        for(var e:home.getWorld().getNearbyEntities(home,4,4,30))
+            if(e instanceof Minecart && !own.contains(e.getUniqueId()) && e.getPassengers().isEmpty())e.remove();
+    }
+
     void tick() {
         if(home==null || recovering)return;
+        if(++sweep>=10) {sweep=0;sweepStrays();}
         if(retry>0) {if(--retry==0)spawn();return;}
         if(train==null || train.isRemoved() || train.isEmpty()) {train=null;retry=40;return;}
         var passengers=riders();

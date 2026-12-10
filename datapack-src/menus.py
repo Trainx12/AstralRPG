@@ -503,7 +503,7 @@ def _principal_expansion_items():
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] cocina<delay=3>'],
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] buffs<delay=3>']),
         ('e_mazmods', 'END_PORTAL_FRAME', 41, '&5&lMazmorras de la Semana',
-         ['&7Modificadores semanales, secretos,', '&7acertijos y reporte de mazmorra.'],
+         ['&7Modificadores semanales, puntaje', '&7y reporte de mazmorra.'],
          'astral:menu/icon_mazmods',
          ['[sound] UI_BUTTON_CLICK', '[close]', '[player] mazmods<delay=3>'], None),
         ('e_alquimia', 'BREWING_STAND', 42, '&d&lAlquimia',

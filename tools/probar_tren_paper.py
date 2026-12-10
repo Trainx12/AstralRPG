@@ -5,13 +5,15 @@ from pathlib import Path
 import shutil
 import subprocess
 import time
+import tempfile
 import zipfile
 
 ROOT=Path(__file__).resolve().parents[1]
 
 
 def run(java,base,recovery_only=False,geometry_only=False):
-    work=ROOT/'.local/tren-probe';server=work/'paper';server.mkdir(parents=True,exist_ok=True)
+    work=Path(tempfile.mkdtemp(prefix='tren-10-12-',dir=ROOT/'.local'));server=work/'paper';server.mkdir(parents=True,exist_ok=True)
+    print('Ensayo aislado:',work,flush=True)
     for name in ('libraries','versions','cache'):
         if not (server/name).exists():shutil.copytree(base/name,server/name)
     shutil.copy2(base/'paper.jar',server/'paper.jar')
@@ -73,8 +75,8 @@ def run(java,base,recovery_only=False,geometry_only=False):
     if not recovery_only:
         session('paper.log',[('setup',4),('ready',1),('recreate',3),('back',1),('one',2),('countdown',11),('arrived',9),('back',1),
             ('three',2),('exit',9),('twoarrived',10),('three',14),('allarrived',10),('invalidbed',1),
-            ('one',6),('outside',1),('result',1)])
-    session('restart.log',[('recovered',2),('setup',4),('one',6),('persist',.2),('result',.2)],crash=True)
+            ('one',4),('outside',1),('result',1)])
+    session('restart.log',[('recovered',2),('setup',4),('one',4),('persist',.2),('result',.2)],crash=True)
     session('crash-restart.log',[('recovered',2),('result',1)])
 
 

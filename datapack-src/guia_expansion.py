@@ -142,10 +142,10 @@ SISTEMAS = [
         'PAPER', 'astral:items_expansion/menu/nota_s_plus', 'mazmods',
         ['Cada lunes 05:00 cambia un desafio y una bendicion en todas las mazmorras (salvo Infinita).',
          'Al terminar recibes una nota (S+ a C) y entras al ranking semanal.'],
-        ['Busca secretos con pistas cercanas (palancas, paredes falsas, parkour) y salas de acertijo',
+        ['Mejora tu nota con combate, tiempo, menos caídas y menos daño recibido',
          'en cada mazmorra para mejorar tu nota y ganar premios semanales.'],
         ['Abre Mazmorras de la Semana desde Menu Astral para ver los modificadores activos,',
-         'tu reporte, secretos, acertijos y el ranking semanal en ventana.'],
+         'tu reporte y el ranking semanal en ventana.'],
     ),
     (
         'clanes', 'Clanes', 'Clanes', 'Terrenos',
@@ -308,8 +308,8 @@ MUESTRAS_EXP = {
         _it('&a&lArmaduras de Caza', 'LEATHER_HELMET', 'astral:colmena_helmet', ['&7Forjables con 32 materiales de caza.']),
     ),
     'mazmods': (
-        _it('&d&lNota S+ Semanal', 'PAPER', 'astral:items_expansion/menu/nota_s_plus', ['&7Mejor nota por secretos y acertijos.']),
-        _it('&e&lSecretos con Pistas', 'PAPER', 'astral:ui_r/secretos', ['&7Pistas al acercarte + palancas Mastermind.']),
+        _it('&d&lNota S+ Semanal', 'PAPER', 'astral:items_expansion/menu/nota_s_plus', ['&7Mejor nota por combate y tiempo.']),
+        _it('&e&lCombate y tiempo', 'PAPER', 'astral:ui_r/ranking', ['&7Menos caídas y daño recibido mejoran tu nota.']),
     ),
     'lore': (
         _it('&e&lLibro del Cronista', 'PAPER', 'astral:items_expansion/libro_cronista', ['&740 paginas, 6 ruinas y 5 misiones nuevas.']),

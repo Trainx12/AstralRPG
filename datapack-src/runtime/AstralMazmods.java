@@ -156,7 +156,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         case "furia_jefe"->"Furia del Jefe";default->id.substring(0,1).toUpperCase(Locale.ROOT)+id.substring(1);};}
     void score(Player p,String obj,int value){var board=Bukkit.getScoreboardManager().getMainScoreboard();var o=board.getObjective(obj);if(o==null)o=board.registerNewObjective(obj,"dummy");o.getScore(p.getName()).setScore(value);}
     public static int points(long millis,int target,int falls,int found,double damageHearts,int mobs){
-        return (int)Math.round(Math.max(0,Math.min(100,70+Math.min(3,found)*8+Math.min(6,mobs*.1)
+        return (int)Math.round(Math.max(0,Math.min(100,94+Math.min(6,mobs*.1)
             -Math.min(30,Math.max(0,millis/1000d/target-1)*20)-Math.min(40,falls*10)-Math.min(20,damageHearts*.5))));
     }
     static int grade(int points){return points>=95?4:points>=85?3:points>=70?2:points>=50?1:0;}
@@ -167,10 +167,10 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
         int falls=0,mobs=0;for(UUID id:r.members){double[] n=stats.getOrDefault(id,new double[2]);falls+=(int)n[0];mobs+=(int)n[1];}
         double incoming=r.received.values().stream().mapToDouble(Double::doubleValue).sum()/Math.max(1,r.members.size());
         long millis=Math.max(1,System.currentTimeMillis()-r.start);
-        int pts=points(millis,getConfig().getInt("dungeons."+r.key+".target"),falls,r.secrets.size(),incoming,mobs),g=grade(pts);
+        int pts=points(millis,getConfig().getInt("dungeons."+r.key+".target"),falls,0,incoming,mobs),g=grade(pts);
         for(UUID id:r.members){Player p=Bukkit.getPlayer(id);if(p==null||p.getWorld()!=w||p.getScoreboardTags().contains("astral.sincofre"))continue;
             String path="reports."+id;state.set(path+".key",r.key);state.set(path+".grade",g);state.set(path+".points",pts);
-            state.set(path+".millis",millis);state.set(path+".falls",falls);state.set(path+".secrets",r.secrets.size());
+            state.set(path+".millis",millis);state.set(path+".falls",falls);state.set(path+".secrets",null);
             state.set(path+".damage",incoming);state.set(path+".mobs",mobs);
             state.createSection("pending."+id,Map.of("key",r.key,"grade",g));
             clearGrade(p);score(p,"astral.e8nota",Math.min(6,g+3));p.addScoreboardTag("astral.e8.nota."+Math.min(6,g+3));if(!publico)p.addScoreboardTag("astral.e8.piloto");
@@ -179,8 +179,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             if(!state.contains(rank)||r.tier>ot||r.tier==ot&&(g>state.getInt(rank+".grade")||g==state.getInt(rank+".grade")&&millis<state.getLong(rank+".millis"))){
                 state.set(rank+".grade",g);state.set(rank+".millis",millis);state.set(rank+".name",p.getName());state.set(rank+".tier",r.tier);
             }
-            p.sendMessage("§6Reporte E8: §f"+GRADES[g]+" §7· "+pts+" puntos · "+r.secrets.size()+"/3 secretos · "+mobs+" mobs · /mazmods");
-            Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p))p.sendTitle("","§6Nota "+GRADES[g]+" §7· §e"+pts+" pts §7· "+r.secrets.size()+"/3 secretos",5,40,10);},65);
+            p.sendMessage("§6Reporte E8: §f"+GRADES[g]+" §7· "+pts+" puntos · "+mobs+" mobs · /mazmods");
+            Bukkit.getScheduler().runTaskLater(this,()->{if(p.isOnline()&&enabled(p))p.sendTitle("","§6Nota "+GRADES[g]+" §7· §e"+pts+" pts",5,40,10);},65);
         }
         save();abort(r);
     }
@@ -299,7 +299,7 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     ItemStack icon(String id,String name,String... lore){return uiBtn("astral:items_expansion/menu/"+id,"§e§l"+name,lore);}
     void open(Player p){
         Inventory inv=Bukkit.createInventory(new View(),54,Component.text(R_TITLE,net.kyori.adventure.text.format.NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mazmorras_semana")));
-        // Ref 07-mazmorras-semana: Fila 1 Modificadores (10,12,14,16), Fila 3 Secretos(29), Acertijos(31), Ranking(33), Fila 5 Volver(45), Cerrar(53)
+        // Ref 07-mazmorras-semana: Fila 1 Modificadores (10,12,14,16), Fila 3 Ranking(33), Fila 5 Volver(45), Cerrar(53)
         inv.setItem(10,icon("mod_"+bless,"Bendición: "+label(bless),"§a"+desc(bless),"","§7Ayuda activa esta semana en todas","§7las mazmorras (salvo Infinita)."));
         inv.setItem(12,icon("mod_"+affix,"Afijo: "+label(affix),"§c"+desc(affix),"","§7Desafío activo esta semana.","§7Cambia cada lunes 05:00 AR ("+week+")."));
         String path="reports."+p.getUniqueId();
@@ -307,12 +307,10 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             int g=state.getInt(path+".grade");String id=g==4?"s_plus":GRADES[g].toLowerCase(Locale.ROOT);
             inv.setItem(14,icon("nota_"+id,"Tu Nota: "+GRADES[g],"§f"+state.getInt(path+".points")+" puntos · "+state.getString(path+".key"),
                 "§7Tiempo: §f"+state.getLong(path+".millis")/1000+" s · Caídas: §f"+state.getInt(path+".falls"),
-                "§7Secretos: §f"+state.getInt(path+".secrets")+"/3 · Mobs: §f"+state.getInt(path+".mobs"),
+                "§7Mobs: §f"+state.getInt(path+".mobs"),
                 "§7Daño recibido: §f"+String.format(Locale.ROOT,"%.2f",state.getDouble(path+".damage"))+" vidas"));
         }else inv.setItem(14,icon("nota_c","Sin reporte todavía","§7Terminá una mazmorra esta semana","§7para ver tu nota S+ a C."));
-        inv.setItem(16,uiBtn("astral:ui_r/furia_jefe","§d§lPuntaje y Notas","§7S+ ≥ 95 · S ≥ 85 · A ≥ 70 · B ≥ 50","§7Cuenta tiempo, caídas, secretos, daño y mobs."));
-        inv.setItem(29,uiBtn("astral:ui_r/secretos","§6§lSecretos","§7Cada mazmorra esconde 3 secretos:","§7palanca escondida, pared falsa y cofre parkour.","§7Sumarlos mejora tu nota final."));
-        inv.setItem(31,uiBtn("astral:ui_r/acertijos","§b§lAcertijos","§7Salas de acertijo: palancas en orden,","§7placas simultáneas, memoria y piso prohibido."));
+        inv.setItem(16,uiBtn("astral:ui_r/furia_jefe","§d§lPuntaje y Notas","§7S+ ≥ 95 · S ≥ 85 · A ≥ 70 · B ≥ 50","§7Cuenta tiempo, caídas, daño y mobs."));
         inv.setItem(33,uiBtn("astral:ui_r/ranking","§e§lRanking Semanal","§7Mejores notas y tiempos por mazmorra.","§e» Clic para ver el ranking"));
         inv.setItem(45,uiBtn("astral:ui_r/volver","§e§lVolver","§7Volver al Menú Astral"));
         inv.setItem(53,uiBtn("astral:ui_r/cerrar","§c§lCerrar"));

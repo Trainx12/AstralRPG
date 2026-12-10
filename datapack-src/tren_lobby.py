@@ -114,7 +114,7 @@ def compile_plugin(java,server):
     with zipfile.ZipFile(dest,'w',zipfile.ZIP_DEFLATED) as z:
         for path in sorted((classes/'astral').glob('AstralTrain*.class')):
             z.writestr(zipfile.ZipInfo('astral/'+path.name,STAMP),path.read_bytes())
-        z.writestr(zipfile.ZipInfo('plugin.yml',STAMP),"name: AstralTrain\nversion: 1.2.0\nmain: astral.AstralTrain\napi-version: '26.1.2'\ndepend: [Train_Carts, BKCommonLib]\nsoftdepend: [Multiverse-Core]\ncommands:\n  astraltren:\n    permission: astraltren.admin\npermissions:\n  astraltren.admin:\n    default: op\n")
+        z.writestr(zipfile.ZipInfo('plugin.yml',STAMP),"name: AstralTrain\nversion: 1.2.1\nmain: astral.AstralTrain\napi-version: '26.1.2'\ndepend: [Train_Carts, BKCommonLib]\nsoftdepend: [Multiverse-Core]\ncommands:\n  astraltren:\n    permission: astraltren.admin\npermissions:\n  astraltren.admin:\n    default: op\n")
         for name in ('config.yml','train.yml'):
             z.writestr(zipfile.ZipInfo(name,STAMP),(OUT/'AstralTrain'/name).read_bytes())
     return hashlib.sha256(dest.read_bytes()).hexdigest()

@@ -498,8 +498,8 @@ items:
     amount: 1
     display_name: '&5&lMazmorras de la Semana'
     lore:
-    - '&7Modificadores semanales, secretos,'
-    - '&7acertijos y reporte de mazmorra.'
+    - '&7Modificadores semanales, puntaje'
+    - '&7y reporte de mazmorra.'
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: astral:menu/icon_mazmods

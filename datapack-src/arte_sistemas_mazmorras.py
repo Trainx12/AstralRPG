@@ -489,6 +489,10 @@ def build_sala_acertijo(pos, pal, ptype, room_id, reader=None):
 # 7 Prefabs relativos (.schem + comandos + json) para mazmorras sin mapa local
 # ==============================================================================
 def build_prefabs():
+    return []
+
+
+def _legacy_build_prefabs():
     prefabs = []
 
     # 1) prefab_palanca_escondida (3x4x3)
@@ -567,6 +571,11 @@ def _slice_context(reader, cx, cy, cz, rx=6, ry_lo=-2, ry_hi=6, rz=6, overlay=No
 
 
 def process_all(render=True):
+    # Retirado por el due?o: no volver a exportar ni colocar acertijos E8.
+    return {"mazmorras_reales": [], "prefabs": [], "mazmorras_sin_mapa_local": MAPLESS_DUNGEONS}
+
+
+def _legacy_process_all(render=True):
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PREFAB_DIR.mkdir(parents=True, exist_ok=True)
     pts = json.loads((ROOT / 'build/deploy/tanda2-puntos.json').read_text(encoding='utf-8'))

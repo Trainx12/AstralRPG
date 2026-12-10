@@ -7,7 +7,7 @@ Claude debe informar esa limitación, sin APIs privadas ni eludir restricciones.
 
 | Local | Destino | SHA-256 |
 |---|---|---|
-| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `32c9c914a6b0b5504978129465143845be4e009cb05f89be85fd737b9d74822e` |
+| `build/lore/AstralLore.jar` | `plugins/AstralLore.jar` | `aeb861501a461d7f81da753a6d42f6855c16ad24fd14949baf923f8eba0c4535` |
 | `build/lore/config.yml` | `plugins/AstralLore/config.yml (sólo primera instalación)` | `d50cb4f89303ce85e923e1fc131104b92744ccb46c3682e6417d01f3e6fecd31` |
 | `build/lore/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `bf06c79a11a5d8af60f3eb4dfd9a1c1c99c4e97d0cb46c9ed30dc5e539c6aacb` |
 | `build/lore/lore-skills.yml` | `plugins/MythicMobs/Skills/lore-skills.yml` | `99d4874d5de9e4e52b066e6aea6e60bd783f58c6b176603b9e4b08ec7104c6e0` |

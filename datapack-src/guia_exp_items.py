@@ -465,7 +465,7 @@ def mazmods():
     for nota, pts, model in [('S+', '95 o más', 'nota_s_plus'), ('S', '85 a 94', 'nota_s'), ('A', '70 a 84', 'nota_a'),
                              ('B', '50 a 69', 'nota_b'), ('C', 'menos de 50', 'nota_c')]:
         ents.append(entry(item(f'&e&lNota {nota}', 'PAPER', f'astral:items_expansion/menu/{model}', [
-            f'Puntaje: {pts}.', 'Base 70 + 8 por secreto (hasta 3) + mobs.',
+            f'Puntaje: {pts}.', 'Base 94 + hasta 6 puntos por mobs.',
             'Restan: tardar más que el tiempo objetivo, caídas y daño recibido.'])))
     premios = c['rewards']
     for pos in ('1', '2', '3'):
@@ -474,9 +474,9 @@ def mazmods():
             f'&6{int(plata):,}$'.replace(',', '.'), f'+ {sum(1 for x in premios[pos] if "crates" in x)} cajas y materiales.',
             'Para el mejor puntaje de cada mazmorra en la semana.'])))
     for dk, d in c['dungeons'].items():
-        ents.append(entry(item('&b' + d['name'], 'PAPER', 'astral:ui_r/secretos', [
-            f'Tiempo objetivo: {d["target"] // 60} min.', f'Secretos: {len(d.get("secrets", {}))} · Acertijos: {len(d.get("puzzles", {}))}',
-            'Pistas: palancas escondidas, paredes falsas y cofres de parkour.'])))
+        ents.append(entry(item('&b' + d['name'], 'PAPER', 'astral:ui_r/ranking', [
+            f'Tiempo objetivo: {d["target"] // 60} min.', 'La nota depende del combate y el tiempo.',
+            'Menos caídas y daño recibido mejoran tu nota.'])))
     return ents
 
 

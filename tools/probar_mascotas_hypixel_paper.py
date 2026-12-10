@@ -143,6 +143,14 @@ public final class PetsProbe extends JavaPlugin {
      long countBefore=block.getWorld().getNearbyEntities(block.getLocation(),2,2,2).stream().filter(x->x instanceof Item).count();Bukkit.getPluginManager().callEvent(ev);
      check(block.getWorld().getNearbyEntities(block.getLocation(),2,2,2).stream().filter(x->x instanceof Item).count()>countBefore,"mineral doble por evento sin tocar bloques");
      pets.select(p,pets.str(hongLeg,"uuid"));
+     int priorCollection=pets.state(p).pets.size();long priorInventory=java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count();
+     for(int n=0;n<60;n++)pets.onCommand(Bukkit.getConsoleSender(),pets.getCommand("mascotaadmin"),"mascotaadmin",new String[]{"dar","encapuchado","1",p.getName(),"common"});
+     check(pets.state(p).pets.size()==priorCollection+60,"admin entrega más de 54 directamente a colección");
+     check(java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count()==priorInventory,"premios nunca entran al inventario");
+     var legacy=pets.create("encapuchado",42,"rare");p.getInventory().setHeldItemSlot(0);p.getInventory().setItem(0,legacy);
+     var useLegacy=new org.bukkit.event.player.PlayerInteractEvent(p,org.bukkit.event.block.Action.RIGHT_CLICK_AIR,legacy,null,org.bukkit.block.BlockFace.UP,EquipmentSlot.HAND);
+     Bukkit.getPluginManager().callEvent(useLegacy);
+     check(useLegacy.isCancelled()&&p.getInventory().getItem(0)==null&&pets.state(p).pets.stream().anyMatch(i->pets.str(i,"uuid").equals(pets.str(legacy,"uuid"))),"clic derecho migra objeto antiguo conservando UUID");
      // Punto 2c: Sorteo gacha, repetidas (siempre mascota salvo Legendaria -> 100.000$) y fusion de 4 iguales!
      int prevPets=pets.state(p).pets.size();
      String res1=pets.awardGachaPet(p,"pradera");
@@ -220,12 +228,12 @@ public final class PetsProbe extends JavaPlugin {
      getLogger().info("PETS AUCTION DONE");
     }
     case "journal" -> {
-     var pending=pets.create("llamita",41,"common");p.getInventory().setItem(1,pending);p.saveData();
+     var pending=pets.create("llamita",41,"common");p.getInventory().setItem(1,pending);p.getInventory().setItem(2,pets.create("encapuchado",43,"rare"));p.saveData();
      var journal=new org.bukkit.configuration.file.YamlConfiguration();journal.set("item",pending);journal.set("accion","guardar");
      journal.save(new java.io.File(pets.getDataFolder(),"jugadores/"+p.getUniqueId()+".transferencia.yml"));
      pets.save(p);getLogger().info("PETS JOURNAL DONE");
     }
-    case "restart" -> {check(pets.state(p).pets.size()>4,"persistencia tras reinicio");
+    case "restart" -> {check(pets.state(p).pets.size()>54,"persistencia de colecci?n ampliada tras reinicio");check(pets.state(p).pets.stream().anyMatch(i->pets.level(i)==43)&&java.util.Arrays.stream(p.getInventory().getContents()).noneMatch(i->pets.pet(i)&&pets.level(i)==43),"entrada convierte mascota antigua a colecci?n");
      check(pets.state(p).pets.stream().filter(i->pets.level(i)==41).count()==1,"diario recupera deposito una sola vez");
      check(java.util.Arrays.stream(p.getInventory().getContents()).noneMatch(i->pets.pet(i)&&pets.level(i)==41),"recuperacion retira copia del inventario");check(pets.state(p).pets.stream().anyMatch(i->pets.level(i)==100),"niveles persistidos");getLogger().info("PETS RESTART DONE");}
    }

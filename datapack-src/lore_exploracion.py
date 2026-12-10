@@ -93,7 +93,7 @@ def build(jdk, server):
     files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralLore*.class')}
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('Astral*Display*.class')})
     files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralExpansionCombat*.class')})
-    files['plugin.yml']="name: AstralLore\nversion: 1.1.2\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [Vault, AstralAccesorios, BetterModel, CrazyCrates]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
+    files['plugin.yml']="name: AstralLore\nversion: 1.1.3\nmain: astral.AstralLore\napi-version: '26.1.2'\ndepend: [MythicMobs, BetterModel]\nsoftdepend: [Vault, AstralAccesorios, BetterModel, CrazyCrates]\ncommands:\n  lore: {}\npermissions:\n  astral.lore.admin:\n    default: op\n  astral.lore.ver:\n    default: false\n"
     files['config.yml']=cfg;write_zip(OUT/'AstralLore.jar',files)
     (OUT/'config.yml').write_text(cfg,encoding='utf8')
     files=existing_art()

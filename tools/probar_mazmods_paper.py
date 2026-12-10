@@ -35,16 +35,6 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
  void cmd(String command){Bukkit.dispatchCommand(Bukkit.getConsoleSender(),command);}
  void use(Player p,int x,int y,int z,Action action){var block=p.getWorld().getBlockAt(x,y,z);var ev=new PlayerInteractEvent(p,action,null,block,org.bukkit.block.BlockFace.UP,EquipmentSlot.HAND);Bukkit.getPluginManager().callEvent(ev);}
  LivingEntity mob(boolean boss){return p().getWorld().spawn(new Location(p().getWorld(),20,80,0),Zombie.class,z->{z.setAI(false);z.addScoreboardTag("ad.probe.wave");if(boss)z.addScoreboardTag("ad.boss.scaled");z.getAttribute(Attribute.MAX_HEALTH).setBaseValue(100);z.setHealth(100);});}
- void positions(){var cfg=new YamlConfiguration();
-  cfg.set("secrets.lever",Map.of("type","palanca_escondida","trigger",List.of(2,80,0),"walls",List.of()));
-  cfg.set("secrets.wall",Map.of("type","pared_falsa","trigger",List.of(5,80,0),"walls",List.of(List.of(4,80,0)),"wall","minecraft:stone"));
-  cfg.set("secrets.parkour",Map.of("type","cofre_parkour","trigger",List.of(7,80,0),"walls",List.of()));
-  cfg.set("puzzles.levers",Map.of("type","palancas_orden","nodes",List.of(List.of(2,80,3),List.of(3,80,3)),"chest",List.of(5,80,3)));
-  cfg.set("puzzles.plates",Map.of("type","placas_simultaneas","nodes",List.of(List.of(2,80,6),List.of(5,80,6)),"chest",List.of(7,80,6)));
-  cfg.set("puzzles.memory",Map.of("type","memoria_bloques","nodes",List.of(List.of(2,80,9),List.of(3,80,9),List.of(4,80,9)),"start",List.of(1,80,9),"chest",List.of(7,80,9)));
-  var parsed=new YamlConfiguration();try{parsed.loadFromString(cfg.saveToString());}catch(Exception e){throw new RuntimeException(e);}
-  m.secrets.configs.put("mina",parsed);p().getWorld().getBlockAt(4,80,0).setType(Material.STONE);
- }
  public void onEnable(){m=(AstralMazmods)Bukkit.getPluginManager().getPlugin("AstralMazmods");}
  public boolean onCommand(org.bukkit.command.CommandSender sender,org.bukkit.command.Command c,String l,String[] args){try{
   Player p=p(),o=other();if(p==null||o==null)throw new AssertionError("clientes reales");
@@ -53,7 +43,7 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
    check(m.sign!=null,"cartel vuelve al cargar su mundo tras reinicio");
    check(!m.publico&&m.enabled(p)&&!m.enabled(o),"privacidad persiste");check(m.state.contains("reports."+p.getUniqueId()),"reporte persiste");check(!m.state.contains("pending."+p.getUniqueId()),"cofre consumido persiste");check(m.state.getConfigurationSection("prizes").getKeys(false).size()==2,"premios pendientes persisten");
    check(Bukkit.getWorld("mina").getBlockAt(4,80,0).getType()==Material.STONE,"pared restaurada tras reinicio");
-   check(m.secrets.configs.get("mina").contains("secrets.admin_palanca_escondida"),"ubicacion admin persiste");
+   check(m.nearbySecrets(p,100).isEmpty(),"no hay secretos después de reinicio");
    getLogger().info("E8 RESULT checks="+(checks+getConfig().getInt("checks"))+" failures=0");return true;
   }
   p.setGameMode(GameMode.SURVIVAL);o.setOp(true);p.setInvulnerable(false);p.getInventory().clear();
@@ -61,7 +51,7 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
   check(!o.hasPermission("astral.mazmods.ver")&&p.hasPermission("astral.mazmods.ver"),"permisos de menu privados");
   check(m.papi!=null&&!m.papi.onPlaceholderRequest(p,"linea").isEmpty()&&m.papi.onPlaceholderRequest(o,"linea").isEmpty(),"TAB privado por PlaceholderAPI");
   ZoneId zone=ZoneId.of("America/Argentina/Buenos_Aires");check(AstralMazmods.weekAt(Instant.parse("2026-12-07T07:59:59Z"),zone).equals("2026-11-30"),"lunes antes de 05:00");check(AstralMazmods.weekAt(Instant.parse("2026-12-07T08:00:00Z"),zone).equals("2026-12-07"),"lunes 05:00 exacto");
-  check(AstralMazmods.points(600000,600,0,3,0,60)==100,"puntaje maximo");check(AstralMazmods.grade(95)==4&&AstralMazmods.grade(85)==3&&AstralMazmods.grade(70)==2&&AstralMazmods.grade(50)==1&&AstralMazmods.grade(49)==0,"umbrales de cinco notas");
+  check(AstralMazmods.points(600000,600,0,0,0,60)==100,"puntaje maximo");check(AstralMazmods.grade(95)==4&&AstralMazmods.grade(85)==3&&AstralMazmods.grade(70)==2&&AstralMazmods.grade(50)==1&&AstralMazmods.grade(49)==0,"umbrales de cinco notas");
   check(AstralMazmods.points(600000,600,1,3,0,60)==90,"penaliza caidas");check(AstralMazmods.points(1200000,600,0,3,0,60)==80,"penaliza tiempo");check(AstralMazmods.points(600000,600,0,3,10,60)==95,"penaliza daño relativo");
   World w=Bukkit.createWorld(new WorldCreator("mina").generator(new org.bukkit.generator.ChunkGenerator(){}));Bukkit.createWorld(new WorldCreator("mina_2").generator(new org.bukkit.generator.ChunkGenerator(){}));
   for(int x=-2;x<25;x++)for(int z=-2;z<14;z++)w.getBlockAt(x,79,z).setType(Material.STONE);
@@ -92,37 +82,24 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
   var extraIds=new HashSet<>(swarm.extra);m.abort(swarm);check(extraIds.stream().noneMatch(id->Bukkit.getEntity(id)!=null),"abandono retira extras");for(var e:swarm.mobs.values())e.remove();
   var heal=new AstralMazmods.Run("mina","mina",m.week,"escudados","curacion_matar");heal.members.add(p.getUniqueId());m.runs.put("mina",heal);p.setHealth(10);
   var slain=mob(false);slain.setKiller(p);m.death(new EntityDeathEvent(slain,org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.GENERIC).build(),new ArrayList<>()));check(Math.abs(p.getHealth()-10.6)<.01,"cura 3% al matar");slain.remove();m.abort(heal);
-  m.runs.put("mina",r);positions();
-  use(p,2,80,0,Action.RIGHT_CLICK_BLOCK);use(p,2,80,0,Action.RIGHT_CLICK_BLOCK);check(r.secrets.size()==1,"palanca cuenta una vez");
-  use(p,5,80,0,Action.RIGHT_CLICK_BLOCK);check(r.secrets.size()==1,"pared pide apertura");
-  use(p,4,80,0,Action.LEFT_CLICK_BLOCK);check(w.getBlockAt(4,80,0).getType()==Material.AIR,"pared falsa abre sin drops");
-  use(p,5,80,0,Action.RIGHT_CLICK_BLOCK);use(p,7,80,0,Action.RIGHT_CLICK_BLOCK);check(r.secrets.size()==3,"tres secretos por copia");
-  var copy=new AstralMazmods.Run("mina_2","mina",m.week,"escudados","prisa");check(copy.secrets.isEmpty(),"otra copia tiene conteo independiente");
-  // Palancas Mastermind: combinación aleatoria por copia/entrada y conteo exacto de aciertos
-  boolean[] combo=m.secrets.leverTarget(r,"levers",2);boolean anyCombo=combo[0]||combo[1];check(anyCombo,"Mastermind genera combinación no vacía");
-  for(int i=0;i<2;i++)if(combo[i])use(p,2+i,80,3,Action.RIGHT_CLICK_BLOCK);
-  check(r.solved.contains("levers"),"palancas Mastermind resuelve al acertar combinación");
-  // Pistas de cercanía (~8 bloques, una vez por entrada)
-  p.teleport(new Location(w,2.5,80.1,6.5));m.secrets.tick(r);check(r.hinted.stream().anyMatch(h->h.contains("plates")),"pista de cercanía enviada una vez por entrada");
-  use(p,5,80,3,Action.RIGHT_CLICK_BLOCK);int count=p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum();use(p,5,80,3,Action.RIGHT_CLICK_BLOCK);check(count==p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum(),"cofre acertijo idempotente");
-  p.teleport(new Location(w,2.5,80.1,6.5));m.secrets.tick(r);check(!r.solved.contains("plates"),"placas piden jugadores distintos");
-  m.publico=true;o.teleport(new Location(w,5.5,80.1,6.5));r.members.add(o.getUniqueId());m.secrets.tick(r);check(r.solved.contains("plates"),"placas simultaneas resuelve");o.teleport(Bukkit.getWorlds().get(0).getSpawnLocation());r.members.remove(o.getUniqueId());m.publico=false;
-  use(p,1,80,9,Action.RIGHT_CLICK_BLOCK);check(r.playing.contains("memory.show"),"memoria muestra secuencia");
-  later(85,()->{
-   check(!m.displays.views.getOrDefault(p.getUniqueId(),Map.of()).isEmpty(),"E15 memoria tiene displays");for(var d:m.displays.views.get(p.getUniqueId()).values())check(!d.isVisibleByDefault()&&p.canSee(d)&&!o.canSee(d),"E15 memoria individual");
-   int[] order=m.secrets.sequence(r,"memory",3);for(int index:order)use(p,2+index,80,9,Action.RIGHT_CLICK_BLOCK);check(r.solved.contains("memory"),"memoria valida secuencia");
+  m.runs.put("mina",r);w.getBlockAt(4,80,0).setType(Material.STONE);
+  m.state.set("walls.mina.4,80,0","minecraft:stone");w.getBlockAt(4,80,0).setType(Material.AIR);m.secrets.restoreWorld("mina");
+  check(w.getBlockAt(4,80,0).getType()==Material.STONE&&!m.state.contains("walls.mina"),"recupera diario viejo sin reactivar secretos");
+  use(p,4,80,0,Action.LEFT_CLICK_BLOCK);check(w.getBlockAt(4,80,0).getType()==Material.STONE&&m.nearbySecrets(p,100).isEmpty(),"interacciones retiradas y brujula vacía");
+  check(AstralMazmods.points(600000,600,0,0,0,60)==AstralMazmods.points(600000,600,0,3,0,60),"secretos no alteran puntaje");
+  later(1,()->{
    p.setHealth(20);var explosion=new AstralMazmods.Run("mina","mina",m.week,"explosivos","prisa");explosion.members.add(p.getUniqueId());m.runs.put("mina",explosion);
    m.hazard(explosion,p.getLocation(),1,1);check(p.getHealth()==20,"explosion tiene aviso antes del daño");
    later(25,()->{check(p.getHealth()<20,"explosion hiere tras aviso");m.abort(explosion);m.runs.put("mina",r);m.secrets.restore(r);check(w.getBlockAt(4,80,0).getType()==Material.STONE,"pared vuelve al reiniciar copia");
-    m.open(p);check(p.getOpenInventory().getTopInventory().getSize()==54,"menu 6 filas con arte existente");
+    m.open(p);check(p.getOpenInventory().getTopInventory().getSize()==54&&p.getOpenInventory().getTopInventory().getItem(29)==null&&p.getOpenInventory().getTopInventory().getItem(31)==null,"menu sin secretos ni acertijos");
     var ev=new org.bukkit.event.inventory.InventoryClickEvent(p.getOpenInventory(),org.bukkit.event.inventory.InventoryType.SlotType.CONTAINER,10,org.bukkit.event.inventory.ClickType.NUMBER_KEY,org.bukkit.event.inventory.InventoryAction.HOTBAR_SWAP,0);Bukkit.getPluginManager().callEvent(ev);check(ev.isCancelled(),"menu bloquea hotbar");p.closeInventory();
-    cmd("astralstats muerte ByTrainx");cmd("mazpuntaje fin mina");later(3,()->{check(m.state.getInt("reports."+p.getUniqueId()+".falls")==1,"caidas vienen de Estadisticas");check(m.state.getInt("reports."+p.getUniqueId()+".secrets")==3,"secretos entran en reporte");
+    cmd("astralstats muerte ByTrainx");cmd("mazpuntaje fin mina");later(3,()->{check(m.state.getInt("reports."+p.getUniqueId()+".falls")==1,"caidas vienen de Estadisticas");check(!m.state.contains("reports."+p.getUniqueId()+".secrets"),"reporte no contiene secretos");
     int expected=Math.min(6,m.state.getInt("reports."+p.getUniqueId()+".grade")+3);check(Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.nota").getScore(p.getName()).getScore()==expected,"nota E8 llega al cofre Skript");
     check(m.state.contains("pending."+p.getUniqueId()),"cofre extra pendiente");cmd("e8quiet");cmd("astralcofre ByTrainx mina");check(!m.state.contains("pending."+p.getUniqueId()),"cofre extra consumido por cobro real");int inv=p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum();cmd("astralcofre ByTrainx mina");check(inv==p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum(),"no duplica extra");
     String wk="2026-11-30",a=p.getUniqueId().toString(),b=o.getUniqueId().toString();m.state.createSection("rank."+wk+".mina."+a,Map.of("grade",4,"millis",90000));m.state.createSection("rank."+wk+".mina."+b,Map.of("grade",3,"millis",1000));check(m.top(wk,"mina").getFirst().equals(a),"nota manda sobre tiempo");m.state.set("rank."+wk+".mina."+b+".grade",4);check(m.top(wk,"mina").getFirst().equals(b),"tiempo desempata misma nota");m.closeWeek(wk);m.closeWeek(wk);check(m.state.getConfigurationSection("prizes").getKeys(false).size()==2,"cierre semanal idempotente y offline");
     m.prizes(p);check(m.state.getInt("prizes."+wk+"_mina_2.next")==m.getConfig().getStringList("rewards.2").size(),"premio semanal avanza todos los pasos");int awarded=p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum();m.prizes(p);check(awarded==p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum(),"premio semanal no se repite");
     m.save();m.onCommand(Bukkit.getConsoleSender(),m.getCommand("mazmods"),"mazmods",new String[]{"publico","si"});check(m.enabled(o),"publico si abre");m.onCommand(Bukkit.getConsoleSender(),m.getCommand("mazmods"),"mazmods",new String[]{"publico","no"});check(!m.enabled(o),"publico no cierra");
-    p.setOp(true);m.secrets.command(p,"secreto",new String[]{"poner","mina","palanca_escondida"});check(m.secrets.configs.get("mina").contains("secrets.admin_palanca_escondida"),"admin registra origen de prefab");
+    p.setOp(true);m.secrets.command(p,"secreto",new String[]{"poner","mina","palanca_escondida"});check(m.nearbySecrets(p,100).isEmpty(),"admin no puede reactivar secretos");
     m.onCommand(p,m.getCommand("mazmods"),"mazmods",new String[]{"cartel"});check(m.sign!=null&&!m.sign.isVisibleByDefault()&&p.canSee(m.sign)&&!o.canSee(m.sign),"cartel oculto para otra cuenta");
     var prisa=new AstralMazmods.Run("mina","mina",m.week,"tormenta","prisa");prisa.members.add(p.getUniqueId());m.runs.put("mina",prisa);m.pulse();check(p.hasPotionEffect(org.bukkit.potion.PotionEffectType.HASTE),"prisa en partida elegible");m.abort(prisa);
     getConfig().set("checks",checks);saveConfig();getLogger().info("E8 SEEDED checks="+checks);
@@ -145,7 +122,7 @@ public final class E8Driver extends org.bukkit.plugin.java.JavaPlugin {
 def verify_outputs():
     from mazmods import config,menu_access,wave_hook
     cfg=config();assert not cfg['publico'] and len(cfg['dungeons'])==7 and 'santuario' not in cfg['dungeons']
-    assert all(len(d['secrets'])==3 for k,d in cfg['dungeons'].items() if k not in ('fosa','nave','santuario'))
+    assert all(not d['secrets'] and not d['puzzles'] for d in cfg['dungeons'].values())
     assert all(not w.startswith('infinita') for d in cfg['dungeons'].values() for w in d['worlds'])
     for name in ('principal','guia_astral','guia_astral_n'):
         if name=='guia_astral_n' and not (ROOT/f'build/accesorios/{name}.yml').exists():
@@ -179,6 +156,8 @@ def run(a):
     scripts=plugins/'Skript/scripts';scripts.mkdir(parents=True)
     (scripts/'e8fixture.sk').write_text('function renmaz_tier(w: text, t: number) :: number:\n    return {_t}\n\ncommand /e8quiet:\n    executable by: console\n    trigger:\n        set {_p} to "ByTrainx" parsed as player\n        pz_especial({_p}, 2, "Prueba_E8_PRIVADA")\n'+''.join(f'\ncommand /{name} <text>:\n    executable by: console\n    trigger:\n        stop\n' for name in ['astralgema','lp','crates']),encoding='utf8')
     shutil.copyfile(ROOT/'build/mazmods/astral_puntaje.sk',scripts/'astral_puntaje.sk')
+    shutil.copyfile(ROOT/'build/secretos/astral_secretos.sk',scripts/'astral_secretos.sk')
+    shutil.copyfile(ROOT/'build/mapas_exploracion/astral_hologramas.sk',scripts/'astral_hologramas.sk')
     # El probe se carga con el classloader del plugin para revisar internals sin exponerlos como API pública.
     probe=PROBE.replace('extends org.bukkit.plugin.java.JavaPlugin','implements org.bukkit.command.CommandExecutor')
     probe=probe.replace('AstralMazmods m;int checks;', '''AstralMazmods m;int checks;org.bukkit.plugin.java.JavaPlugin host;
@@ -229,6 +208,8 @@ def run(a):
             try:
                 until('For help, type')
                 cmd('skript:skript reload astral_puntaje');until('Successfully reloaded astral_puntaje',60)
+                for script in ('astral_secretos','astral_hologramas'):
+                    cmd('skript:skript reload '+script);until('Successfully reloaded '+script,60)
                 if phase=='restart':cmd('minecraft:execute in minecraft:overworld run say E8_RESTART')
                 for name in ('ByTrainx','Otro'):
                     f=(work/(name+phase+'.log')).open('w',encoding='utf8');handles.append(f);bots.append(subprocess.Popen([str(a.node),str(work/'bot.cjs'),str(a.node_modules),name,'25658'],stdout=f,stderr=subprocess.STDOUT))
@@ -245,7 +226,7 @@ def run(a):
                     if b.poll() is None:b.terminate()
                 if proc.poll() is None:cmd('stop');proc.wait(timeout=60)
                 for f in handles:f.close()
-    report=dict(paper='26.1.2',java=25,runtime_checks=total,output_checks=outputs,skript_checks=2,privacy_chat_checks=1,failures=0,restart=True,clients=2,
+    report=dict(paper='26.1.2',java=25,runtime_checks=total,output_checks=outputs,skript_checks=6,privacy_chat_checks=1,failures=0,restart=True,clients=2,
         economy='Essentials/Vault real',limits=['Sin cliente visual ni consola remota','Prefabs no aplicados en mapas reales','Prueba aislada sin MythicMobs/E7 completos','CrazyCrates/LuckPerms/Gemas y tablas de loot simulados'],
         sha256={n:hashlib.sha256((ROOT/'build/mazmods'/n).read_bytes()).hexdigest() for n in ('AstralMazmods.jar','AstralEstadisticas.jar','AstralRaros.jar')})
     (ROOT/'build/mazmods/pruebas.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(report),flush=True)

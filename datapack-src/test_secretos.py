@@ -58,7 +58,8 @@ class Secretos(unittest.TestCase):
         for frag in ('command /secretos:', 'command /secreto <text> [<text>]:', 'permission: astral.admin.secretos',
                      'on break:', 'on right click:', 'cancel event'):
             self.assertIn(frag, self.sk)
-        self.assertEqual(len(S.PROPUESTAS), 10)
+        self.assertEqual(len(S.PROPUESTAS), 6)
+        self.assertFalse(any(w in {"bosque", "tumba", "cumbre_hielo", "forja_volcano"} for w, _, _ in S.PROPUESTAS))
         for sid, w, x, y, z, pista in S.SECRETOS:
             self.assertIn(f'set {{secreto.idx::{w}|{x}|{y}|{z}}} to "{sid}"', self.sk)
 

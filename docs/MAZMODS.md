@@ -1,7 +1,7 @@
-# E8 — Semana, puntaje, secretos y acertijos
+# E8 - Semana y puntaje
 
 Generador: `datapack-src/mazmods.py --jdk <bin Java25>`. Entrega aislada:
-[e8-mazmorras.md](../build/deploy/e8-mazmorras.md). AstralMazmods 1.0.0,
+[e8-mazmorras.md](../build/deploy/e8-mazmorras.md). AstralMazmods 1.0.2,
 AstralEstadisticas 1.1.0 y AstralRaros con integración E8. Paper 26.1.2 / Java 25.
 Preparado, oculto y sin desplegar; no se aplicaron construcciones, R2 ni cambios remotos.
 
@@ -57,14 +57,14 @@ jugador ni búsquedas globales por tick. A las dos horas sin victoria se abandon
 Se usa el tiempo real desde el ingreso de la party hasta el fin. Objetivos tomados
 de `economia.TIEMPO_OBJETIVO`: Bosque/Cumbre 12 min, Mina/Forja/Fosa 10, Tumba 14,
 Santuario 15, Nave 18. Caídas y mobs salen de AstralEstadisticas; incluye las caídas
-a espectador que AstralParty ya avisa. Los secretos cuentan para toda la copia.
+a espectador que AstralParty ya avisa. Los secretos no cuentan ni se requieren para ninguna nota.
 
 `daño_relativo` suma daño final recibido dividido por la vida máxima que tenía el
 jugador al recibirlo, promediado entre integrantes originales. Así no se compara daño
 bruto entre tiers. No se cuentan golpes cancelados ni exceso sobre vida/absorción.
 
 ```text
-base = 70 + 8 × min(secretos, 3) + min(6, mobs × 0,1)
+base = 94 + min(6, mobs × 0,1)
 tiempo = min(30, max(0, segundos / objetivo_segundos - 1) × 20)
 caidas = min(40, caidas_party × 10)
 daño = min(20, daño_relativo × 0,5)
@@ -102,39 +102,18 @@ y multiplicador de XP reutilizan sus mismas tablas (`e8_rewards`). Quedan pendie
 para cuentas offline y se entregan por pasos, guardando avance antes de cada comando.
 El ranking E8 no suma títulos nuevos al catálogo `/trofeos`.
 
-## Secretos y salas
+## Retiro de secretos y salas (10/12/2026)
 
-Las posiciones iniciales salen del manifiesto de Antigravity: tres secretos para cada
-mapa local (cinco mazmorras), cinco acertijos reales y siete prefabs. Código propio
-sólo programa la lógica; jamás pega o genera construcciones.
+El dueno retiro secretos y acertijos de todas las mazmorras. El motor ya no
+registra interacciones, pistas, recompensas ni displays. Configuraciones viejas
+no los reactivan; los comandos de colocacion avisan que fueron retirados.
+La Brujula Astral no devuelve objetivos E8. Las ruinas del Survival siguen intactas.
 
-`plugins/AstralMazmods/posiciones/<mazmorra>.yml` conserva las posiciones del dueño.
-Los archivos se crean con los valores del JAR sólo si faltan; actualizarlos no debe
-pisar esos ajustes. En Santuario/Fosa/Nave quedan ejemplos relativos desactivados en
-`config.yml: prefabs`, pendientes de colocar y registrar los tres tipos. No se eligen
-ubicaciones a ciegas en mapas privados. Cada copia aplica las mismas coordenadas,
-con conteo, pasos y premios independientes por partida.
-
-- Palanca escondida: clic derecho registra el secreto, sin corriente que pueda activar mecanismos ajenos.
-- Pared falsa: golpe/clic izquierdo retira sólo los bloques configurados que coincidan con el material esperado; cofre detrás registra el secreto. Sin drops.
-- Mini parkour: el cofre al final registra el secreto y no abre almacenamiento.
-- Cada hallazgo da una Gema Lumínica a los integrantes elegibles presentes, una vez por copia.
-- Palancas: orden del JSON; equivocarse vuelve al inicio.
-- Placas: todas las posiciones ocupadas simultáneamente por jugadores distintos elegibles.
-- Memoria: botón muestra cuatro luces; repetir con clics en las lámparas. Error permite reiniciar.
-- Piso prohibido de Cumbre: iniciar en la entrada y alcanzar el cofre sin pisar rojo; acertijo opcional adicional, no bloquea oleadas.
-- Acertijo resuelto habilita un cofre con Cristal Refinado por integrante, una vez. No suma un cuarto secreto.
-
-`/secreto poner <mazmorra> <tipo>` y `/acertijo poner <mazmorra> <tipo>` piden admin,
-una copia de esa mazmorra y ninguna partida activa de ese mapa. Pararse en el origen
-del prefab **ya colocado** (sin giro; ejes del TXT). El comando traduce los marcadores
-relativos y guarda posiciones; no coloca bloques. Reubicar un tipo reemplaza su
-ubicación anterior. Los tipos están listados en la entrega.
-
-Paredes abiertas guardan material/estado exacto antes de retirarse; se restauran al
-terminar, abandonar o apagar. El diario también se recupera al cargar su mundo tras
-una parada abrupta. Si alguien editó el hueco manualmente, no se pisa esa edición.
-Luces de memoria usan cambios de bloque enviados al cliente: no alteran lámparas reales.
+Los generadores ya no exportan construcciones ni prefabs E8. Se conservan los JSON
+antiguos como referencia para limpieza. build/mazmods/retirar-secretos.txt elimina
+las piezas interactivas conocidas; no sustituye mapas ni excava pisos.
+La mamposteria y pisos decorativos requieren revision con mapas originales para
+restituirlos sin inventar terreno. Los prefabs manuales requieren sus coordenadas.
 
 ## Presentación y pendientes remotos
 

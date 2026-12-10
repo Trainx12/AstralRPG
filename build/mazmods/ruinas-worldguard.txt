@@ -1,0 +1,6 @@
+rg flag -w world ruina_cripta use allow
+rg flag -w world ruina_observatorio use allow
+rg flag -w world ruina_santuario_brasas use allow
+rg flag -w world ruina_pozo_mareas use allow
+rg flag -w world ruina_jardin_eco use allow
+rg flag -w world ruina_umbral_vacio use allow

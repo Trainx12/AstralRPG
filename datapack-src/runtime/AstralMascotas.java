@@ -433,7 +433,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         for(String id:getConfig().getConfigurationSection("mascotas").getKeys(false)){
             // OP hasPermission is true for unknown nodes: only effective, explicitly granted permissions count.
             boolean has=p.getEffectivePermissions().stream().anyMatch(v->v.getValue()&&v.getPermission().equals("astral.mascota."+id));
-            if(!has || s.migrated.contains(id) || s.pets.size()>=54)continue;
+            if(!has || s.migrated.contains(id))continue;
             String rar=modern?"common":def(id,false).getString("rareza","common");
             ItemStack i=create(id,oldLevel(p,id),rar);refresh(i,modern);s.pets.add(i);s.migrated.add(id);
             try{save(p);}catch(RuntimeException ex){s.pets.remove(i);s.migrated.remove(id);throw ex;}
@@ -527,7 +527,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
 
     public boolean deposit(Player p,int slot){
         ItemStack i=p.getInventory().getItem(slot);State s=state(p);
-        if(!enabled(p)||!pet(i)||s.pets.size()>=54||s.pets.stream().anyMatch(x->str(x,"uuid").equals(str(i,"uuid"))))return false;
+        if(!enabled(p)||!pet(i)||s.pets.stream().anyMatch(x->str(x,"uuid").equals(str(i,"uuid"))))return false;
         ItemStack stored=i.clone();refresh(stored,newBalance(p));journal(p,stored,"guardar");s.pets.add(stored);p.getInventory().setItem(slot,null);
         try{save(p);p.saveData();}catch(RuntimeException ex){s.pets.remove(stored);p.getInventory().setItem(slot,i);throw ex;}
         finishJournal(p);
@@ -657,9 +657,8 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
 
     private void storeAwardedPet(Player p,ItemStack item){
         State st=state(p);
-        if(st.pets.size()<54){st.pets.add(item);save(p);}
-        else if(p.getInventory().firstEmpty()>=0){p.getInventory().addItem(item);p.saveData();}
-        else {p.getWorld().dropItem(p.getLocation(),item).setOwner(p.getUniqueId());}
+        st.pets.add(item);
+        try{save(p);}catch(RuntimeException ex){st.pets.remove(item);throw ex;}
     }
 
     private Path journalFile(Player p){return getDataFolder().toPath().resolve("jugadores/"+p.getUniqueId()+".transferencia.yml");}
@@ -707,9 +706,9 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         boolean modernUi=newUi(p), modernBal=newBalance(p);
         boolean capped=isCapped(p);int capSec=capSecondsLeft(p);
         if(!modernUi){
-            page=Math.max(0,Math.min(1,page));
+            int pages=Math.max(1,(s.pets.size()+44)/45);page=Math.max(0,Math.min(pages-1,page));
             View v=new View(p,page,false);
-            v.inv=Bukkit.createInventory(v,54,color(getConfig().getString("titulo"))+" "+(page+1)+"/2");
+            v.inv=Bukkit.createInventory(v,54,color(getConfig().getString("titulo"))+" "+(page+1)+"/"+pages);
             for(int n=0;n<45 && n+page*45<s.pets.size();n++){
                 ItemStack i=s.pets.get(n+page*45);refresh(i,modernBal);ItemStack shown=i.clone();
                 var m=shown.getItemMeta();var lore=m.getLore()==null?new ArrayList<String>():new ArrayList<>(m.getLore());
@@ -966,7 +965,13 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
     }
 
     @EventHandler public void use(PlayerInteractEvent e){
-        if(pet(e.getItem())){e.setCancelled(true);e.setUseItemInHand(Event.Result.DENY);}
+        if(pet(e.getItem())){
+            e.setCancelled(true);e.setUseItemInHand(Event.Result.DENY);
+            if(e.getAction().isRightClick()&&enabled(e.getPlayer())){
+                int slot=e.getHand()==EquipmentSlot.OFF_HAND?40:e.getPlayer().getInventory().getHeldItemSlot();
+                deposit(e.getPlayer(),slot);
+            }
+        }
     }
     @EventHandler public void craft(PrepareItemCraftEvent e){for(ItemStack i:e.getInventory().getMatrix())if(pet(i)){e.getInventory().setResult(null);return;}}
     @EventHandler public void prepare(org.bukkit.event.inventory.PrepareAnvilEvent e){for(ItemStack i:e.getInventory().getContents())if(pet(i)){e.setResult(null);return;}}
@@ -978,7 +983,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         if(!p.isOnline())return;
         if(enabled(p))for(var mob:new ArrayList<>(MythicBukkit.inst().getMobManager().getActiveMobs()))
             if(mob.getType().getInternalName().startsWith("astral_pet_")&&mob.getOwnerUUID().isPresent()&&mob.getOwnerUUID().get().equals(p.getUniqueId()))mob.despawn();
-        if(enabled(p)){recover(p);migrate(p);boolean m=newBalance(p);for(ItemStack i:p.getInventory().getContents())if(pet(i))refresh(i,m);apply(p);}
+        if(enabled(p)){recover(p);migrate(p);boolean m=newBalance(p);for(int slot=0;slot<p.getInventory().getSize();slot++)if(pet(p.getInventory().getItem(slot)))deposit(p,slot);apply(p);}
         else {p.removeScoreboardTag(TAG);}
     }
 
@@ -1539,8 +1544,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
                 if(p==null||!enabled(p))throw new IllegalArgumentException("Jugador conectado y habilitado requerido");
                 String rar=a.length>4?a[4]:def(a[1],newBalance(p)).getString("rareza","common");
                 ItemStack i=create(a[1],Integer.parseInt(a[2]),rar);refresh(i,newBalance(p));
-                if(p.getInventory().firstEmpty()<0)throw new IllegalArgumentException("Inventario lleno");
-                p.getInventory().addItem(i);p.saveData();s.sendMessage("Mascota entregada ("+rar+")");return true;
+                storeAwardedPet(p,i);s.sendMessage("Mascota guardada en /mascotas ("+rar+")");return true;
             }
             if(a.length>=2&&a[0].equals("xp")&&s instanceof Player p){
                 double n=Double.parseDouble(a[1]);if(!Double.isFinite(n)||n<=0)throw new IllegalArgumentException("XP positiva requerida");

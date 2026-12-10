@@ -21,23 +21,21 @@ OUT = ROOT / 'build/secretos/astral_secretos.sk'
 # /secreto crear en el juego y despues copiar aca la linea que imprime, para que queden en el repo.
 SECRETOS = []
 
-# Propuesta de 10 lugares (NO colocados): ver build/deploy/secretos.md.
+# Propuesta de 6 lugares (NO colocados): ver build/deploy/secretos.md.
 PROPUESTAS = [
     ('lobby', 'Detras del Cronista, entre las columnas', (189, 102, 221)),
     ('lobby', 'Abajo del puente del tren, junto al agua', (112, 96, 192)),
     ('lobby', 'Arriba del edificio de Portales Astrales', (211, 112, 240)),
     ('world', 'Cueva cerca del spawn del survival', None),
-    ('bosque', 'Bosque Sombrio: escondido en el Claro corrompido', (1504, 107, 1504)),
-    ('tumba', 'Tumba: en el Pasaje de los sellos', (-175, 88, 203)),
-    ('cumbre_hielo', 'Cumbre Helada: atras de la Plaza de la fuente', None),
-    ('forja_volcano', 'Corazon de la Forja: junto al Nucleo', (82, 52, -55)),
     ('oceano', 'Oceano Astral: en el fondo, cerca de la entrada a la Fosa', None),
     ('astral_minas', 'Minas Astrales: en la sala de espera de la primera mina', None),
 ]
 
 
 def datos():
-    L = []
+    from mazmorras_puntaje import mazmorras
+    worlds = sorted({w for _, _, _, ws in mazmorras() for w in ws} | {f'infinita{suffix}' for suffix in ['', '_2', '_3', '_4', '_5', '_6']})
+    L = ['    delete {-sec.mazmorra::*}'] + [f'    set {{-sec.mazmorra::{w}}} to true' for w in worlds]
     for sid, w, sx, sy, sz, pista in SECRETOS:
         L += [f'    if {{secreto.lista::{sid}}} is not set:',
               f'        set {{secreto.lista::{sid}}} to "{w}|{sx}|{sy}|{sz}"',
@@ -67,6 +65,8 @@ function sec_tier(p: player) :: number:
     return {_t}
 
 function sec_reclamar(p: player, id: text):
+    if {-sec.mazmorra::%name of world of {_p}%} is set:
+        stop
     set {_u} to uuid of {_p}
     if {secretos.tiene::%{_u}%::%{_id}%} is set:
         send "&7Ya encontraste este secreto. &8(/secretos)" to {_p}
@@ -100,6 +100,8 @@ function sec_reclamar(p: player, id: text):
     log "%now% %name of {_p}% %{_u}% secreto %{_id}%" to "astral-secretos"
 
 on right click:
+    if {-sec.mazmorra::%name of world of player%} is set:
+        stop
     event-block is set
     set {_id} to {secreto.idx::%sec_clave(event-block)%}
     {_id} is set
@@ -111,6 +113,8 @@ on right click:
     sec_reclamar(player, {_id})
 
 on break:
+    if {-sec.mazmorra::%name of world of player%} is set:
+        stop
     {secreto.idx::%sec_clave(event-block)%} is set
     cancel event
     send "&cEso es un secreto de Astral. &7(OP: /secreto borrar mirandolo)" to player
@@ -119,7 +123,7 @@ command /secretos:
     executable by: players
     trigger:
         send "&d✦ Secretos de Astral: &f%{secretos.n::%uuid of player%} ? 0%&7 de &f%size of {secreto.lista::*}%&7 encontrados." to player
-        send "&7Estan escondidos en el lobby, el survival, las mazmorras y el oceano." to player
+        send "&7Estan escondidos en el lobby, el survival y el oceano." to player
 
 command /secreto <text> [<text>]:
     permission: astral.admin.secretos
@@ -136,6 +140,9 @@ command /secreto <text> [<text>]:
             stop
         set {_k} to sec_clave({_b})
         if arg-1 is "crear":
+            if {-sec.mazmorra::%name of world of player%} is set:
+                send "&cLos secretos de mazmorras fueron retirados." to player
+                stop
             if {secreto.idx::%{_k}%} is set:
                 send "&cEse bloque ya es el secreto %{secreto.idx::%{_k}%}%." to player
                 stop

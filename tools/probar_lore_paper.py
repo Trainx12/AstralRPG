@@ -69,7 +69,18 @@ public final class E10Probe implements CommandExecutor {
   for(String k:List.of("tablilla_1","tablilla_2","tablilla_3"))m.puzzle(p,"cripta",k);check(m.solved(p,"cripta"),"cripta secuencia completa");
   for(String k:List.of("canal_1","canal_2","canal_3"))m.puzzle(p,"pozo_mareas",k);check(m.solved(p,"pozo_mareas"),"tres compuertas abiertas");
   for(String k:List.of("brasa_1","brasa_2","brasa_3"))m.puzzle(p,"santuario_brasas",k);check(m.solved(p,"santuario_brasas"),"tres brasas encendidas");
-  m.puzzle(p,"jardin_eco","campana_4");for(int i=1;i<=4;i++)m.puzzle(p,"jardin_eco","campana_"+i);check(m.solved(p,"jardin_eco"),"melodía de cuatro campanas");
+  m.puzzle(p,"jardin_eco","campana_4");m.index();
+  var wg=com.sk89q.worldguard.WorldGuard.getInstance().getPlatform().getRegionContainer().get(com.sk89q.worldedit.bukkit.BukkitAdapter.adapt(p.getWorld()));
+  var origin=m.location("placements.jardin_eco");
+  var region=new com.sk89q.worldguard.protection.regions.ProtectedCuboidRegion("ruina_jardin_eco",com.sk89q.worldedit.math.BlockVector3.at(origin.getBlockX()-2,66,origin.getBlockZ()-1),com.sk89q.worldedit.math.BlockVector3.at(origin.getBlockX()+16,100,origin.getBlockZ()+17));
+  region.setFlag(com.sk89q.worldguard.protection.flags.Flags.BLOCK_BREAK,com.sk89q.worldguard.protection.flags.StateFlag.State.DENY);
+  region.setFlag(com.sk89q.worldguard.protection.flags.Flags.BLOCK_PLACE,com.sk89q.worldguard.protection.flags.StateFlag.State.DENY);
+  region.setFlag(com.sk89q.worldguard.protection.flags.Flags.USE,com.sk89q.worldguard.protection.flags.StateFlag.State.ALLOW);wg.addRegion(region);p.setOp(false);
+  for(int i=1;i<=4;i++){
+   var xyz=m.getConfig().getIntegerList("ruins.jardin_eco.parts.campana_"+i+".pos");
+   var loc=m.location("placements.jardin_eco").add(xyz.get(0),xyz.get(1),xyz.get(2));loc.getBlock().setType(Material.BELL);
+   touch(p,loc);
+  }check(m.solved(p,"jardin_eco"),"melodía de cuatro campanas");
   m.puzzle(p,"umbral_vacio","cristal_1");for(int i=0;i<4;i++)m.puzzle(p,"umbral_vacio","cristal_2");for(int i=0;i<3;i++)m.puzzle(p,"umbral_vacio","cristal_3");check(m.solved(p,"umbral_vacio"),"cristales este norte oeste");
   check(m.found(p).size()==6,"Atlas completo Cartógrafo Astral");
   check(!m.displays.views.getOrDefault(p.getUniqueId(),Map.of()).isEmpty(),"E15 displays de ruinas creados");
@@ -79,13 +90,15 @@ public final class E10Probe implements CommandExecutor {
   var acc=Bukkit.getPluginManager().getPlugin("AstralAccesorios");boolean legend=false;for(ItemStack i:p.getInventory().getContents())if(i!=null&&"cronista_3".equals(acc.getClass().getMethod("identify",ItemStack.class).invoke(acc,i)))legend=true;check(legend,"página 40 entrega accesorio legendario E7");
   for(String id:m.getConfig().getConfigurationSection("ruins").getKeys(false))m.puzzle(p,id,"cofre");check(accessories(p)==10,"seis cofres individuales por API E7");m.puzzle(p,"observatorio","cofre");check(accessories(p)==10,"cofre no repite premio");
   cmd("publico si");check(m.enabled(o)&&o.hasPermission("astral.lore.ver"),"interruptor abre E10");m.collect(o,1);m.puzzle(o,"observatorio","pedestal_1");check(!m.solved(o,"observatorio")&&m.pages(o).size()==1,"segundo jugador independiente");m.open(o,0);cmd("publico no");check(!m.enabled(o)&&!(o.getOpenInventory().getTopInventory().getHolder() instanceof AstralLore.View),"cerrar piloto expulsa GUI ajena");
-  m.position("arena",base);m.duel(p);check(m.bosses.isEmpty(),"creativo no inicia duelo");p.setGameMode(GameMode.SURVIVAL);
+  m.position("arena",base.clone().add(500,0,0));m.duel(p);check(m.bosses.isEmpty(),"creativo no inicia duelo");p.setGameMode(GameMode.SURVIVAL);
   var board=Bukkit.getScoreboardManager().getMainScoreboard();for(String id:List.of("astral.wt","astral.renac"))if(board.getObjective(id)==null)board.registerNewObjective(id,org.bukkit.scoreboard.Criteria.DUMMY,net.kyori.adventure.text.Component.text(id));board.getObjective("astral.wt").getScore(p.getName()).setScore(1);board.getObjective("astral.renac").getScore(p.getName()).setScore(2);
-  m.duel(p);check(m.bosses.size()==1,"duelo crea eco");Zombie boss=(Zombie)Bukkit.getEntity(m.bosses.get(p.getUniqueId()));boss.setAI(false);check(boss.isSilent(),"Eco silencioso");check(kr.toxicity.model.api.BetterModel.registry(boss.getUniqueId()).map(r->!r.trackers().isEmpty()).orElse(false),"Eco tiene tracker asociado");check(io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(boss,"e10_eco_memoria"),"skill eco_astral ejecutable");check(kr.toxicity.model.api.BetterModel.model("astral_eco_primer_guardian").isPresent(),"Eco BetterModel registrado");check(boss.getMaxHealth()==1500,"vida canónica T1 y renacimiento x3");m.duel(p);check(m.bosses.size()==1,"no duplica duelo activo");
+  m.duel(p);check(m.bosses.size()==1,"duelo crea eco");Zombie boss=(Zombie)Bukkit.getEntity(m.bosses.get(p.getUniqueId()));boss.setAI(false);
+  p.teleport(base.clone().add(3,0,0));m.moved(new PlayerMoveEvent(p,base,p.getLocation()));check(boss.isValid()&&m.bosses.size()==1,"Eco sigue vivo al caminar en world lejos de arena vieja");
+  check(!boss.getRemoveWhenFarAway(),"Eco no depende de despawn natural");check(boss.isSilent(),"Eco silencioso");check(kr.toxicity.model.api.BetterModel.registry(boss.getUniqueId()).map(r->!r.trackers().isEmpty()).orElse(false),"Eco tiene tracker asociado");check(io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(boss,"e10_eco_memoria"),"skill eco_astral ejecutable");check(kr.toxicity.model.api.BetterModel.model("astral_eco_primer_guardian").isPresent(),"Eco BetterModel registrado");check(boss.getMaxHealth()==1500,"vida canónica T1 y renacimiento x3");m.duel(p);check(m.bosses.size()==1,"no duplica duelo activo");
   var source=org.bukkit.damage.DamageSource.builder(org.bukkit.damage.DamageType.PLAYER_ATTACK).withCausingEntity(o).withDirectEntity(o).build();var hit=new org.bukkit.event.entity.EntityDamageByEntityEvent(o,boss,org.bukkit.event.entity.EntityDamageEvent.DamageCause.ENTITY_ATTACK,source,1);Bukkit.getPluginManager().callEvent(hit);check(hit.isCancelled(),"tercero no roba jefe");
   boss.setKiller(p);boss.setHealth(0);check(m.quest(p)==5&&m.bosses.isEmpty(),"victoria exclusiva abre última misión");use(p,"final compartir");check(m.quest(p)==5,"final exige Cronista cercano");
   var npc=p.getWorld().spawn(base.clone().add(1,0,1),Villager.class);npc.setAI(false);m.getConfig().set("npcs.cronista",npc.getUniqueId().toString());m.saveConfig();use(p,"final compartir");check(m.quest(p)==6&&"compartir".equals(m.state.getString(m.path(p)+"ending")),"quinta misión cierra con elección");
-  m.state.set(m.path(p)+"quest",4);m.duel(p);check(!m.bosses.isEmpty(),"segundo ensayo de retirada");check(!o.canSee(Bukkit.getEntity(m.bosses.get(p.getUniqueId()))),"eco oculto a otra cuenta");p.teleport(base.clone().add(30,0,0));m.moved(new PlayerMoveEvent(p,base,p.getLocation()));check(m.bosses.isEmpty(),"alejarse limpia eco");m.state.set(m.path(p)+"quest",6);p.teleport(base);
+  m.state.set(m.path(p)+"quest",4);m.duel(p);check(!m.bosses.isEmpty(),"segundo ensayo de retirada");check(!o.canSee(Bukkit.getEntity(m.bosses.get(p.getUniqueId()))),"eco oculto a otra cuenta");p.teleport(base.clone().add(60,0,0));m.moved(new PlayerMoveEvent(p,base,p.getLocation()));check(m.bosses.isEmpty(),"alejarse limpia eco");m.state.set(m.path(p)+"quest",6);p.teleport(base);
   m.getConfig().set("copies.world",List.of("world_nether"));m.index();Location duplicate=new Location(Bukkit.getWorld("world_nether"),mark.getX(),mark.getY(),mark.getZ());check(m.points.containsKey(m.key(duplicate)),"índice replica página en mundo alias cargado");
   m.save();p.saveData();o.saveData();result("SEEDED");
  }catch(Throwable e){host.getLogger().severe("E10 FAIL "+e);e.printStackTrace();}return true;}
@@ -129,6 +142,7 @@ def run(a):
     shutil.copyfile(a.base/'paper.jar',server/'paper.jar');plugins=server/'plugins';plugins.mkdir()
     for name in ('mythicmobs.jar','Vault.jar','skript.jar','auraskills.jar','EssentialsX.jar','bettermodel.jar'):shutil.copyfile(a.base/'plugins'/name,plugins/name)
     for path in ('lore/AstralLore.jar','accesorios/AstralAccesorios.jar','colecciones/AstralColecciones.jar'):shutil.copyfile(ROOT/'build'/path,plugins/Path(path).name)
+    for name in ('worldguard.jar','worldedit.jar'):shutil.copyfile(ROOT/'.local/tanda4a-paper/plugins'/name,plugins/name)
     skills=plugins/'MythicMobs/Skills';skills.mkdir(parents=True)
     shutil.copyfile(ROOT/'build/lore/lore-skills.yml',skills/'lore-skills.yml')
     models=plugins/'BetterModel/models';models.mkdir(parents=True)

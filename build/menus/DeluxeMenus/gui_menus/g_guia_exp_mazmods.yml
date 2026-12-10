@@ -14,17 +14,16 @@ items:
     - '&7Al terminar recibes una nota (S+ a C) y'
     - '&7entras al ranking semanal.'
     - '&7'
-    - '&7Busca secretos con pistas cercanas'
-    - '&7(palancas, paredes falsas, parkour) y'
-    - '&7salas de acertijo'
+    - '&7Mejora tu nota con combate, tiempo,'
+    - '&7menos caídas y menos daño recibido'
     - '&7en cada mazmorra para mejorar tu nota y'
     - '&7ganar premios semanales.'
     - '&7'
     - '&7Abre Mazmorras de la Semana desde Menu'
     - '&7Astral para ver los modificadores'
     - '&7activos,'
-    - '&7tu reporte, secretos, acertijos y el'
-    - '&7ranking semanal en ventana.'
+    - '&7tu reporte y el ranking semanal en'
+    - '&7ventana.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -188,8 +187,7 @@ items:
     item_model: 'astral:items_expansion/menu/nota_s_plus'
     lore:
     - '&7Puntaje: 95 o más.'
-    - '&7Base 70 + 8 por secreto (hasta 3) +'
-    - '&7mobs.'
+    - '&7Base 94 + hasta 6 puntos por mobs.'
     - '&7Restan: tardar más que el tiempo'
     - '&7objetivo, caídas y daño recibido.'
     item_flags:
@@ -204,8 +202,7 @@ items:
     item_model: 'astral:items_expansion/menu/nota_s'
     lore:
     - '&7Puntaje: 85 a 94.'
-    - '&7Base 70 + 8 por secreto (hasta 3) +'
-    - '&7mobs.'
+    - '&7Base 94 + hasta 6 puntos por mobs.'
     - '&7Restan: tardar más que el tiempo'
     - '&7objetivo, caídas y daño recibido.'
     item_flags:
@@ -220,8 +217,7 @@ items:
     item_model: 'astral:items_expansion/menu/nota_a'
     lore:
     - '&7Puntaje: 70 a 84.'
-    - '&7Base 70 + 8 por secreto (hasta 3) +'
-    - '&7mobs.'
+    - '&7Base 94 + hasta 6 puntos por mobs.'
     - '&7Restan: tardar más que el tiempo'
     - '&7objetivo, caídas y daño recibido.'
     item_flags:
@@ -236,8 +232,7 @@ items:
     item_model: 'astral:items_expansion/menu/nota_b'
     lore:
     - '&7Puntaje: 50 a 69.'
-    - '&7Base 70 + 8 por secreto (hasta 3) +'
-    - '&7mobs.'
+    - '&7Base 94 + hasta 6 puntos por mobs.'
     - '&7Restan: tardar más que el tiempo'
     - '&7objetivo, caídas y daño recibido.'
     item_flags:
@@ -252,8 +247,7 @@ items:
     item_model: 'astral:items_expansion/menu/nota_c'
     lore:
     - '&7Puntaje: menos de 50.'
-    - '&7Base 70 + 8 por secreto (hasta 3) +'
-    - '&7mobs.'
+    - '&7Base 94 + hasta 6 puntos por mobs.'
     - '&7Restan: tardar más que el tiempo'
     - '&7objetivo, caídas y daño recibido.'
     item_flags:
@@ -307,12 +301,12 @@ items:
     slot: 24
     amount: 1
     display_name: '&bBosque Sombrio'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 12 min.'
-    - '&7Secretos: 3 · Acertijos: 1'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -322,12 +316,12 @@ items:
     slot: 25
     amount: 1
     display_name: '&bMinas Olvidadas'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 10 min.'
-    - '&7Secretos: 3 · Acertijos: 1'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -337,12 +331,12 @@ items:
     slot: 29
     amount: 1
     display_name: '&bTumba del Rey de Arena'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 14 min.'
-    - '&7Secretos: 3 · Acertijos: 1'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -352,12 +346,12 @@ items:
     slot: 30
     amount: 1
     display_name: '&bCumbre Helada'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 12 min.'
-    - '&7Secretos: 3 · Acertijos: 1'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -367,12 +361,12 @@ items:
     slot: 31
     amount: 1
     display_name: '&bCorazon de la Forja'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 10 min.'
-    - '&7Secretos: 3 · Acertijos: 1'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -382,12 +376,12 @@ items:
     slot: 32
     amount: 1
     display_name: '&bFosa del Crustaceo'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 10 min.'
-    - '&7Secretos: 0 · Acertijos: 0'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS
@@ -397,12 +391,12 @@ items:
     slot: 33
     amount: 1
     display_name: '&bNave del Vacio'
-    item_model: 'astral:ui_r/secretos'
+    item_model: 'astral:ui_r/ranking'
     lore:
     - '&7Tiempo objetivo: 18 min.'
-    - '&7Secretos: 0 · Acertijos: 0'
-    - '&7Pistas: palancas escondidas, paredes'
-    - '&7falsas y cofres de parkour.'
+    - '&7La nota depende del combate y el tiempo.'
+    - '&7Menos caídas y daño recibido mejoran tu'
+    - '&7nota.'
     item_flags:
     - HIDE_ATTRIBUTES
     - HIDE_ENCHANTS

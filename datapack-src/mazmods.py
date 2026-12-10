@@ -41,20 +41,6 @@ def config():
                rewards=e8_rewards(), prefabs={})
     for d in cfg['dungeons'].values():
         d['secrets']={}; d['puzzles']={}
-    for x in m['mazmorras']['mazmorras_reales']:
-        raw=json.loads((ROOT/x['ruta_json']).read_text(encoding='utf8'));d=cfg['dungeons'][x['id']]
-        d['secrets']={s['id']:secret(s) for s in raw['secretos']}
-        p=raw['sala_acertijo'];d['puzzles'][p['id']]=puzzle(p)
-    for x in m['mazmorras']['prefabs']:
-        p=x['marcadores_relativos'];kind=x['subtipo']
-        if kind=='palanca_escondida': data=dict(type=kind,trigger=p['palanca']['pos'],lever=p['palanca']['bloque'],walls=[])
-        elif kind=='cofre_parkour': data=dict(type=kind,trigger=p['cofre']['pos'],walls=[])
-        elif kind=='pared_falsa':
-            a,b=p['pared_centro']['rango']
-            walls=[[i,j,k] for i in range(a[0],b[0]+1) for j in range(a[1],b[1]+1) for k in range(a[2],b[2]+1)]
-            data=dict(type=kind,trigger=p['cofre']['pos'],walls=walls,wall=p['pared_centro']['bloque'])
-        else: data=puzzle(dict(tipo=kind,piezas=p))
-        cfg['prefabs'][kind]=data
     return cfg
 
 
@@ -148,7 +134,7 @@ def build(jdk,server,papi=None):
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPuzzleDisplay*.class')})
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralMazSecrets*.class')})
             files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
-            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.1\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
+            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.2\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
         elif name=='AstralEstadisticas':
             from estadisticas_mazmorra import PLUGIN_YML,config as stats_config
             files['plugin.yml']=PLUGIN_YML.replace('softdepend: [MythicMobs]','softdepend: [MythicMobs, AstralMazmods]')
@@ -161,9 +147,6 @@ def build(jdk,server,papi=None):
     # Una configuración de posiciones separada por mazmorra, editable y conservada en el servidor.
     for key,d in cfg['dungeons'].items():
         positions=dict(secrets=d['secrets'],puzzles=d['puzzles'])
-        if not d['secrets']:positions['example']=dict(enabled=False,prefab='palanca_escondida',
-            origin=['X','Y','Z'],command=f'/secreto poner {key} palanca_escondida',
-            relative_trigger=cfg['prefabs']['palanca_escondida']['trigger'])
         (OUT/(key+'.yml')).write_text(yaml.safe_dump(positions,allow_unicode=True,sort_keys=False),encoding='utf8')
     from mazmorras_puntaje import script
     (OUT/'astral_puntaje.sk').write_text(script(),encoding='utf8')

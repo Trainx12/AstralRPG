@@ -396,9 +396,9 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         // 09/12: antes solo en la sala del dueno (nadie podia). Ahora en cualquier lugar fuera del lobby.
         if(quest(p)!=4)return;if(p.getWorld().getName().equals("lobby")){message(p,"Salí del lobby (por ejemplo al Survival) y volvé a tocar Iniciar duelo.");return;}
         Location arena=p.getLocation().clone().add(p.getLocation().getDirection().setY(0).normalize().multiply(4));arena.setY(p.getLocation().getY());
-        if(p.getGameMode()!=GameMode.SURVIVAL||!bosses.isEmpty()){message(p,"La memoria necesita un viajero en supervivencia y una sala libre.");return;}
+        if(p.getGameMode()!=GameMode.SURVIVAL||bosses.containsKey(p.getUniqueId())){message(p,"La memoria necesita un viajero en supervivencia y sin otro duelo activo.");return;}
         int t=Math.min(10,Math.max(1,score(p,"astral.wt",1)));
-        Zombie z=arena.getWorld().spawn(arena.clone().add(.5,1,.5),Zombie.class,b->{b.setPersistent(false);b.setRemoveWhenFarAway(true);b.setShouldBurnInDay(false);b.customName(Component.text("Eco del primer Guardián"));b.setCustomNameVisible(true);b.getEquipment().clear();});
+        Zombie z=arena.getWorld().spawn(arena.clone().add(.5,1,.5),Zombie.class,b->{b.setPersistent(false);b.setRemoveWhenFarAway(false);b.setShouldBurnInDay(false);b.customName(Component.text("Eco del primer Guardián"));b.setCustomNameVisible(true);b.getEquipment().clear();});
         z.setSilent(true);
         z.getPersistentDataContainer().set(bossKey(),PersistentDataType.STRING,p.getUniqueId().toString());
         z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).setBaseValue(getConfig().getDouble("health."+t));
@@ -408,7 +408,7 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         double requested=getConfig().getDouble("health."+t)*(1+renac);
         if(z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue()+.01<requested){z.remove();message(p,"La sala no tiene los topes de vida Astral en spigot.yml. Pedile al dueño que los revise.");return;}
         z.setHealth(z.getAttribute(org.bukkit.attribute.Attribute.MAX_HEALTH).getValue());
-        z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).setBaseValue(getConfig().getDouble("damage."+t));z.setTarget(p);bosses.put(p.getUniqueId(),z.getUniqueId());
+        z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).setBaseValue(getConfig().getDouble("damage."+t));z.setTarget(p);bosses.put(p.getUniqueId(),z.getUniqueId());duelCenter.put(p.getUniqueId(),p.getLocation().clone());
         for(Player other:Bukkit.getOnlinePlayers())if(!other.getUniqueId().equals(p.getUniqueId()))other.hideEntity(this,z);
         io.lumine.mythic.bukkit.MythicBukkit.inst().getAPIHelper().castSkill(z,"e10_eco_modelo");
         kr.toxicity.model.api.BetterModel.registry(z.getUniqueId()).ifPresent(registry->{
@@ -417,9 +417,10 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         z.addScoreboardTag("astral.jefe");z.addScoreboardTag("astral.sinestados");z.addScoreboardTag("clearlag_exclude");
         combat.watch(z,p,"eco_primer_guardian",()->enabled(p)&&z.getUniqueId().equals(bosses.get(p.getUniqueId())),()->z.getAttribute(org.bukkit.attribute.Attribute.ATTACK_DAMAGE).getValue(),true);
         UUID duelId=z.getUniqueId();Bukkit.getScheduler().runTaskLater(this,()->{if(duelId.equals(bosses.get(p.getUniqueId())))clearBoss(p.getUniqueId());},20*180);
-        message(p,"El eco despierta. Tenés tres minutos. Salir o morir lo desvanece.");
+        message(p,"El eco despierta. Tenés tres minutos. Alejarte más de 48 bloques, salir o morir lo desvanece.");
     }
-    void clearBoss(UUID owner){UUID u=bosses.remove(owner);if(u!=null){Entity e=Bukkit.getEntity(u);if(e!=null)e.remove();}}
+    final Map<UUID,Location> duelCenter=new HashMap<>();
+    void clearBoss(UUID owner){duelCenter.remove(owner);UUID u=bosses.remove(owner);if(u!=null){Entity e=Bukkit.getEntity(u);if(e!=null)e.remove();}}
     @EventHandler public void join(PlayerJoinEvent e){attach(e.getPlayer());for(var entry:bosses.entrySet()){Entity entity=Bukkit.getEntity(entry.getValue());if(entity!=null&&!entry.getKey().equals(e.getPlayer().getUniqueId()))e.getPlayer().hideEntity(this,entity);}}
     @EventHandler public void quit(PlayerQuitEvent e){clearBoss(e.getPlayer().getUniqueId());access.remove(e.getPlayer().getUniqueId());clicks.remove(e.getPlayer().getUniqueId());discoveries.remove(e.getPlayer().getUniqueId());}
     @EventHandler public void died(PlayerDeathEvent e){clearBoss(e.getEntity().getUniqueId());}
@@ -427,7 +428,8 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
         Player p=e.getPlayer();long now=System.currentTimeMillis();
         if(enabled(p)&&now-discoveries.getOrDefault(p.getUniqueId(),0L)>1000){discoveries.put(p.getUniqueId(),now);
             for(String id:getConfig().getConfigurationSection("ruins").getKeys(false)){Location l=location("placements."+id);if(l!=null&&l.getWorld().equals(p.getWorld())&&l.distanceSquared(e.getTo())<20*20){discover(p,id);if(!solved(p,id)&&now-hintShown.getOrDefault(p.getUniqueId(),0L)>3000){hintShown.put(p.getUniqueId(),now);p.sendActionBar(text("§e✦ "+getConfig().getString("ruins."+id+".name",id)+": §f"+getConfig().getString("ruins."+id+".hint","")));}for(String part:getConfig().getConfigurationSection("ruins."+id+".parts").getKeys(false))displayPuzzle(p,id,part,false);}}}
-        if(!bosses.containsKey(e.getPlayer().getUniqueId()))return;Location arena=location("arena");if(arena==null||!e.getTo().getWorld().equals(arena.getWorld())||e.getTo().distanceSquared(arena)>256)clearBoss(e.getPlayer().getUniqueId());
+        // 10/12: el duelo se hace donde lo invocaste (antes medía contra la arena vieja y lo borraba al moverse).
+        if(!bosses.containsKey(e.getPlayer().getUniqueId()))return;Location arena=duelCenter.get(e.getPlayer().getUniqueId());if(arena==null||!e.getTo().getWorld().equals(arena.getWorld())||e.getTo().distanceSquared(arena)>48*48)clearBoss(e.getPlayer().getUniqueId());
     }
     @EventHandler public void damage(EntityDamageByEntityEvent e){
         if(e.getEntity().getPersistentDataContainer().has(bossKey())){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);Entity cause=e.getDamageSource().getCausingEntity();
@@ -437,10 +439,12 @@ public final class AstralLore extends JavaPlugin implements Listener, CommandExe
     }
     @EventHandler public void target(EntityTargetLivingEntityEvent e){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);if(owner!=null&&(!(e.getTarget() instanceof Player p)||!p.getUniqueId().toString().equals(owner)))e.setCancelled(true);}
     @EventHandler public void death(EntityDeathEvent e){String owner=e.getEntity().getPersistentDataContainer().get(bossKey(),PersistentDataType.STRING);if(owner==null)return;e.getDrops().clear();e.setDroppedExp(0);Player p=Bukkit.getPlayer(UUID.fromString(owner));
-        UUID active=bosses.get(UUID.fromString(owner));if(e.getEntity().getUniqueId().equals(active)){bosses.remove(UUID.fromString(owner));if(p!=null&&enabled(p)&&e.getEntity().getKiller()==p&&quest(p)==4)advance(p,5);}}
+        UUID active=bosses.get(UUID.fromString(owner));if(e.getEntity().getUniqueId().equals(active)){bosses.remove(UUID.fromString(owner));duelCenter.remove(UUID.fromString(owner));if(p!=null&&enabled(p)&&e.getEntity().getKiller()==p&&quest(p)==4)advance(p,5);}}
     @EventHandler public void chunk(org.bukkit.event.world.ChunkLoadEvent e){for(Entity entity:e.getChunk().getEntities())if(entity.getPersistentDataContainer().has(bossKey())&&!bosses.containsValue(entity.getUniqueId()))entity.remove();}
     @EventHandler public void world(org.bukkit.event.world.WorldLoadEvent e){index();}
-    @EventHandler(priority=EventPriority.HIGH) public void interact(PlayerInteractEvent e){
+    // Consume sólo los puntos indexados antes de las protecciones de uso vanilla.
+    // La acción del acertijo es propia; nunca activa campanas, cofres o redstone compartidos.
+    @EventHandler(priority=EventPriority.LOWEST) public void interact(PlayerInteractEvent e){
         if(e.getClickedBlock()==null||e.getAction()!=org.bukkit.event.block.Action.RIGHT_CLICK_BLOCK)return;
         Point point=points.get(key(e.getClickedBlock().getLocation()));if(point==null)return;
         e.setUseItemInHand(Event.Result.DENY);e.setUseInteractedBlock(Event.Result.DENY);e.setCancelled(true);

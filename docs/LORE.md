@@ -1,6 +1,6 @@
 # E10: Libro del Cronista y ruinas
 
-AstralLore 1.0.0, Paper 26.1.2 / Java 25. Generador:
+AstralLore 1.1.3, Paper 26.1.2 / Java 25. Generador:
 `python datapack-src/lore_exploracion.py --jdk <bin Java25>`.
 Entrega: [e10-lore](../build/deploy/e10-lore.md). No desplegado.
 
@@ -120,8 +120,8 @@ Si MythicMobs recrea el NPC con otro UUID, repetir el registro; no buscar por no
    encontrar tres páginas y comprobar.
 2. **La voz de las piedras**: resolver una ruina y comprobar.
 3. **Metal con memoria**: hablar con el Herrero registrado; diálogo del margen sin firma.
-4. **El primer Guardián**: ir a la arena de memoria registrada por el dueño con
-   `/lore arena`, estar a ocho bloques o menos y usar `/lore duelo` en supervivencia.
+4. **El primer Guardián**: usar `/lore duelo` en supervivencia en un lugar despejado.
+   El centro se guarda donde se invoca; la arena antigua no determina la distancia.
 5. **La página que sigue**: vencer el Eco, volver a seis bloques del Cronista y decidir
    guardar el original/compartir copias. Ambas decisiones quedan registradas y tienen respuesta propia.
 
@@ -135,13 +135,20 @@ lo aplica AstralProgression; sin ese plugin se aplica ×(1+0,5N) en E10.
 No inventa otra curva ni suma cinco tiers. Topes de atributos en spigot.yml como
 el resto de Astral: si la vida queda recortada se cancela el duelo.
 
-Sólo un duelo activo, hasta 180 s. El Eco sólo ve/ataca al dueño del encuentro,
+Sólo un duelo activo por jugador, hasta 180 s. El Eco sólo ve/ataca al dueño del encuentro,
 se oculta con hideEntity a las demás cuentas y no permite daño de terceros.
-No da drops ni XP vanilla. Morir, salir, alejarse más de 16 bloques o apagar limpia
+No da drops ni XP vanilla. Morir, salir, alejarse más de 48 bloques del origen o apagar limpia
 la entidad; al cargar chunks también se retiran ecos huérfanos. No cambia el mundo,
 no genera otra dimensión ni obliga a renacer. Tras retirarse puede reintentarse.
 El duelo actual debe probarse en una sala aislada: modelo, coreografía y cliente
 visual siguen pendientes. No representa una nueva mazmorra pública terminada.
+
+Desde 1.1.3 los puntos indexados consumen el clic en prioridad LOWEST, antes del uso
+vanilla protegido, sin activar bloques compartidos. Las seis regiones pueden usar
+los comandos de `build/mazmods/ruinas-worldguard.txt`; no se habilita construcción.
+El Eco conserva exclusión de ClearLag, no desaparece por distancia vanilla y la
+limpieza de ChunkLoad sólo elimina ecos huérfanos. El servidor debe conservar
+CUSTOM en ClearLag y permitir apariciones de plugins en WorldGuard.
 
 ## Verificación
 
