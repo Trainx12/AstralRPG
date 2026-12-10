@@ -6,10 +6,14 @@ import json
 def delivery(root, out, cfg):
     from retiro_secretos_mazmorras import generate
     generate()
+    from retiro_secretos_terreno import generate as terrain, retire_exports
+    terrain()
+    retire_exports()
     destinations = {
         'AstralMazmods.jar': 'plugins/AstralMazmods.jar',
         'config.yml': 'plugins/AstralMazmods/config.yml (solo primera instalacion; conservar config actual)',
         'retirar-secretos.txt': 'Consola: ejecutar sin partidas activas',
+        'retirar-secretos-2.txt': 'Consola, después del retiro 1; instrucciones en build/deploy/retirar-secretos-2.md',
         'ruinas-worldguard.txt': 'Consola: seis comandos use allow de WorldGuard',
     }
     hashes = {name: hashlib.sha256((out/name).read_bytes()).hexdigest() for name in destinations}
@@ -17,7 +21,7 @@ def delivery(root, out, cfg):
     rows = '\n'.join(f'| `build/mazmods/{name}` | `{dest}` |' for name, dest in destinations.items())
     text = '''# Mazmorras: retiro de secretos, 10/12/2026
 
-AstralMazmods 1.0.2: modificadores y premios semanales conservados. Sin secretos,
+AstralMazmods 1.0.3: modificadores y premios semanales conservados. Sin secretos,
 acertijos, pistas ni displays E8; la brujula no devuelve objetivos de mazmorra.
 Puntaje: base 94 + hasta 6 por mobs; restan tiempo sobre objetivo, caidas y dano.
 S+ desde 95, S desde 85. Sin requisito de secretos.
@@ -39,10 +43,9 @@ No ejecutar acertijos.txt viejo: recreaba hologramas retirados.
 
 Tras reiniciar, sin partidas, ejecutar retirar-secretos.txt desde consola.
 Solo borra cofres, carteles, botones, placas y palancas documentados si coinciden.
-No existe respaldo por bloque del terreno anterior: quedan pisos y mamposteria
-decorativos de las salas viejas. Su restitucion exacta requiere revisar el mapa
-original y cualquier prefab colocado manualmente en ubicaciones del servidor.
-No excavar ni sustituir mundos para intentar restaurarlos.
+El retiro 2 restaura pisos y mampostería desde los mapas locales anteriores a E8.
+Seguir build/deploy/retirar-secretos-2.md para retirar terreno, configs y registros.
+Revisar prefabs colocados manualmente antes de borrar configs remotas.
 
 Guia y menu principal: instalar exclusivamente los YAML de build/deploy/arreglos-10-12.md.
 `dm reload` recarga los menus. Las seis ruinas del Survival mantienen sus acertijos.

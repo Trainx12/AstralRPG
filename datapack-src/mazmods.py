@@ -12,20 +12,6 @@ OUT = ROOT / 'build/mazmods'
 MANIFEST = ROOT / 'datapack-src/pack-source/arte_sistemas/manifiesto.json'
 
 
-def secret(raw):
-    kind = raw['tipo']
-    return dict(type=kind, trigger=raw.get('posicion_palanca', raw.get('posicion_cofre')),
-                walls=raw.get('pared_bloques', []), wall=raw.get('bloque_pared_cerrada', 'minecraft:stone'),
-                lever=raw.get('bloque_palanca_inicial', 'minecraft:lever[powered=false]'))
-
-
-def puzzle(raw):
-    p = raw['piezas']; kind = raw['tipo']
-    nodes = p.get('palancas', p.get('placas', p.get('lamparas_3x3', [])))
-    return dict(type=kind, nodes=[n['pos'] for n in nodes], chest=p['cofre'],
-                start=p.get('boton_inicio', p.get('inicio', [])), red=p.get('piso_prohibido', []))
-
-
 # 08/12 (dueno): en el Santuario los secretos/acertijos se veian mal (displays blancos flotando): sin E8 ahi.
 SIN_E8 = {'santuario'}
 
@@ -38,9 +24,7 @@ def config():
     cfg = dict(publico=False, timezone='America/Argentina/Buenos_Aires',
                title=next(x['titulo_deluxemenus'] for x in m['menus'] if x['sistema']=='E8'),
                dungeons={k:dict(name=n, worlds=w, target=TIEMPO_OBJETIVO[k]*60) for k,n,t,w in mazmorras() if k not in SIN_E8},
-               rewards=e8_rewards(), prefabs={})
-    for d in cfg['dungeons'].values():
-        d['secrets']={}; d['puzzles']={}
+               rewards=e8_rewards())
     return cfg
 
 
@@ -110,8 +94,6 @@ def existing_art(source):
             for prefix,ext in [('items/items_expansion/menu/','.json'),('models/item/items_expansion/menu/','.json'),('textures/item/items_expansion/menu/','.png')]:
                 if 'assets/astral/'+prefix+iid+ext not in delta:raise ValueError('Falta asset E8: '+iid)
         delta['assets/astral/font/e8.json']=json.dumps(dict(providers=selected),ensure_ascii=False).encode('utf8')
-        from expansion_combate import puzzle_art
-        delta.update(puzzle_art(ROOT/'build/AstralRPG-Textures.zip',navigation=False))
         return delta
 
 
@@ -124,17 +106,16 @@ def build(jdk,server,papi=None):
         papi=papi or ROOT/'.local/party-probe/paper/plugins/placeholderapi.jar'
         if not papi.is_file():raise FileNotFoundError('Pasá --papi <PlaceholderAPI.jar> para compilar la integración TAB')
         deps.append(papi)
-    sources=['AstralMazmods','AstralMazSecrets','AstralPuzzleDisplay','AstralEstadisticas','AstralRaros']
+    sources=['AstralMazmods','AstralMazSecrets','AstralEstadisticas','AstralRaros']
     subprocess.run([str(jdk/('java.exe' if os.name=='nt' else 'java')),'-m','jdk.compiler/com.sun.tools.javac.Main',
         '-encoding','UTF-8','-nowarn','-classpath',os.pathsep.join(map(str,deps)),'-d',str(classes),
         *[str(ROOT/f'datapack-src/runtime/{s}.java') for s in sources]],check=True)
     for name in ['AstralMazmods','AstralEstadisticas','AstralRaros']:
         files={p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob(name+'*.class')}
         if name=='AstralMazmods':
-            files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralPuzzleDisplay*.class')})
             files.update({p.relative_to(classes).as_posix():p.read_bytes() for p in (classes/'astral').glob('AstralMazSecrets*.class')})
             files['config.yml']=yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False)
-            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.2\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\n  secreto: {}\n  acertijo: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
+            files['plugin.yml']="name: AstralMazmods\nversion: 1.0.3\nmain: astral.AstralMazmods\napi-version: '26.1.2'\nsoftdepend: [PlaceholderAPI, MythicMobs]\ncommands:\n  mazmods: {}\n  mazmodsinternal: {}\npermissions:\n  astral.mazmods.admin:\n    default: op\n  astral.mazmods.ver:\n    default: false\n"
         elif name=='AstralEstadisticas':
             from estadisticas_mazmorra import PLUGIN_YML,config as stats_config
             files['plugin.yml']=PLUGIN_YML.replace('softdepend: [MythicMobs]','softdepend: [MythicMobs, AstralMazmods]')
@@ -144,10 +125,9 @@ def build(jdk,server,papi=None):
                 files.update({n:z.read(n) for n in ['plugin.yml','config.yml']})
         write_zip(OUT/(name+'.jar'),files)
     (OUT/'config.yml').write_text(yaml.safe_dump(cfg,allow_unicode=True,sort_keys=False),encoding='utf8')
-    # Una configuración de posiciones separada por mazmorra, editable y conservada en el servidor.
-    for key,d in cfg['dungeons'].items():
-        positions=dict(secrets=d['secrets'],puzzles=d['puzzles'])
-        (OUT/(key+'.yml')).write_text(yaml.safe_dump(positions,allow_unicode=True,sort_keys=False),encoding='utf8')
+    # Retirar salidas obsoletas: el runtime ya no carga posiciones ni prefabs.
+    for key in ('mina','bosque','tumba','cumbre','forja','fosa','nave','santuario'):
+        (OUT/(key+'.yml')).unlink(missing_ok=True)
     from mazmorras_puntaje import script
     (OUT/'astral_puntaje.sk').write_text(script(),encoding='utf8')
     for name in ('principal','guia_astral','guia_astral_n'):

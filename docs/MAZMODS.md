@@ -1,9 +1,17 @@
 # E8 - Semana y puntaje
 
 Generador: `datapack-src/mazmods.py --jdk <bin Java25>`. Entrega aislada:
-[e8-mazmorras.md](../build/deploy/e8-mazmorras.md). AstralMazmods 1.0.2,
+[e8-mazmorras.md](../build/deploy/e8-mazmorras.md). AstralMazmods 1.0.3,
 AstralEstadisticas 1.1.0 y AstralRaros con integración E8. Paper 26.1.2 / Java 25.
 Preparado, oculto y sin desplegar; no se aplicaron construcciones, R2 ni cambios remotos.
+
+Retiro del terreno E8: [instrucciones y resumen por mazmorra](../build/deploy/retirar-secretos-2.md).
+915 coordenadas reconstruidas desde ambas versiones de colocación y los mapas
+locales anteriores a E8, repetidas en las seis copias. El retiro es condicional e
+incluye pisos, decoración y cámaras excavadas. Se eliminan los comandos E8 de
+creación y sus configs; sólo queda la recuperación del diario viejo de paredes y
+la firma vacía de compatibilidad de la Brújula. Antes de instalar, revisar las
+posiciones remotas de prefabs manuales: Git no permite reconstruirlas por sí solo.
 
 `/mazmods publico si|no` pide `astral.mazmods.admin` (OP). Apagado de fábrica:
 sólo ByTrainx por nombre/UUID puede ver y usar el sistema. OP ajenos siguen afuera.
@@ -106,14 +114,14 @@ El ranking E8 no suma títulos nuevos al catálogo `/trofeos`.
 
 El dueno retiro secretos y acertijos de todas las mazmorras. El motor ya no
 registra interacciones, pistas, recompensas ni displays. Configuraciones viejas
-no los reactivan; los comandos de colocacion avisan que fueron retirados.
+no los reactivan; los comandos E8 de colocacion ya no están registrados.
 La Brujula Astral no devuelve objetivos E8. Las ruinas del Survival siguen intactas.
 
-Los generadores ya no exportan construcciones ni prefabs E8. Se conservan los JSON
-antiguos como referencia para limpieza. build/mazmods/retirar-secretos.txt elimina
-las piezas interactivas conocidas; no sustituye mapas ni excava pisos.
-La mamposteria y pisos decorativos requieren revision con mapas originales para
-restituirlos sin inventar terreno. Los prefabs manuales requieren sus coordenadas.
+Los generadores ya no exportan construcciones ni prefabs E8. Los JSON, comandos y
+schematics retirados se consultan desde Git en fc13cace y 0b49d46e, para evitar
+reinstalaciones accidentales. build/mazmods/retirar-secretos.txt elimina las piezas
+interactivas; retirar-secretos-2.txt restaura también el terreno desde el original.
+Los prefabs manuales requieren comprobar sus coordenadas remotas antes de instalar.
 
 ## Presentación y pendientes remotos
 

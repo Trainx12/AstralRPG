@@ -12,8 +12,6 @@ dungeons:
     - bosque_5
     - bosque_6
     target: 720
-    secrets: {}
-    puzzles: {}
   mina:
     name: Minas Olvidadas
     worlds:
@@ -24,8 +22,6 @@ dungeons:
     - mina_5
     - mina_6
     target: 600
-    secrets: {}
-    puzzles: {}
   tumba:
     name: Tumba del Rey de Arena
     worlds:
@@ -36,8 +32,6 @@ dungeons:
     - tumba_5
     - tumba_6
     target: 840
-    secrets: {}
-    puzzles: {}
   cumbre:
     name: Cumbre Helada
     worlds:
@@ -48,8 +42,6 @@ dungeons:
     - cumbre_hielo_5
     - cumbre_hielo_6
     target: 720
-    secrets: {}
-    puzzles: {}
   forja:
     name: Corazon de la Forja
     worlds:
@@ -60,8 +52,6 @@ dungeons:
     - forja_volcano_5
     - forja_volcano_6
     target: 600
-    secrets: {}
-    puzzles: {}
   fosa:
     name: Fosa del Crustaceo
     worlds:
@@ -69,8 +59,6 @@ dungeons:
     - fosa_2
     - fosa_3
     target: 600
-    secrets: {}
-    puzzles: {}
   nave:
     name: Nave del Vacio
     worlds:
@@ -78,8 +66,6 @@ dungeons:
     - nave_2
     - nave_3
     target: 1080
-    secrets: {}
-    puzzles: {}
 rewards:
   '1':
   - eco give {player} 3000000
@@ -123,4 +109,3 @@ rewards:
   - loot give {player} loot astral:item/frasco_xp_grande
   - loot give {player} loot astral:item/cristal_refinado
   - lp user {player} permission settemp auraskills.multiplier.5 true 7d accumulate
-prefabs: {}

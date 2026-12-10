@@ -3,12 +3,14 @@
     "AstralMazmods.jar": "plugins/AstralMazmods.jar",
     "config.yml": "plugins/AstralMazmods/config.yml (solo primera instalacion; conservar config actual)",
     "retirar-secretos.txt": "Consola: ejecutar sin partidas activas",
+    "retirar-secretos-2.txt": "Consola, después del retiro 1; instrucciones en build/deploy/retirar-secretos-2.md",
     "ruinas-worldguard.txt": "Consola: seis comandos use allow de WorldGuard"
   },
   "sha256": {
-    "AstralMazmods.jar": "6623f6c0a32b1cf27f8db7d2c61b1b6cd28d74d9fa1fefd3cde2c27c78d6b0b0",
-    "config.yml": "94ccc3c37dfcbef142b05d6fb4d938743fd7fdd9a010c1419af44077ef2b0229",
+    "AstralMazmods.jar": "f7058bd07c64f3b26469e292c42431d5b42c1297461d9f2f39104bb2dffd5315",
+    "config.yml": "0163d182084f9d5c498207e0c4f55d9c1f18e760caecc791fb2eb20c943eb8b1",
     "retirar-secretos.txt": "2c79faf6463517e3259018276962bb904e8d06d42ce9fff6a7bf4f813c972fe7",
+    "retirar-secretos-2.txt": "4bd796d95b6983ad609976eedeb2bd55060a107d06909ec49e8e05ce9e5ba20b",
     "ruinas-worldguard.txt": "d92ed9a2ed05a111528d4b93231d9cdd78267cae385216d174ca69676851d718"
   }
 }

@@ -1,9 +1,6 @@
 package astral;
 import java.util.*;
 import org.bukkit.*;
-import org.bukkit.command.CommandSender;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.world.WorldLoadEvent;
 
@@ -22,8 +19,5 @@ final class AstralMazSecrets implements Listener {
  }
  @EventHandler public void loaded(WorldLoadEvent e){restoreWorld(e.getWorld().getName());}
  void reset(AstralMazmods.Run r){restoreWorld(r.world);}
- void restore(AstralMazmods.Run r){host.displays.clearWorld(r.world);restoreWorld(r.world);}
- void tick(AstralMazmods.Run r){}
- List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){return List.of();}
- boolean command(CommandSender sender,String command,String[] args){sender.sendMessage("Los secretos y acertijos de mazmorras fueron retirados.");return true;}
+ void restore(AstralMazmods.Run r){restoreWorld(r.world);}
 }

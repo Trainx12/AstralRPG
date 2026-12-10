@@ -36,6 +36,13 @@ def datos():
     from mazmorras_puntaje import mazmorras
     worlds = sorted({w for _, _, _, ws in mazmorras() for w in ws} | {f'infinita{suffix}' for suffix in ['', '_2', '_3', '_4', '_5', '_6']})
     L = ['    delete {-sec.mazmorra::*}'] + [f'    set {{-sec.mazmorra::{w}}} to true' for w in worlds]
+    # Migrar registros creados a mano; no borrar secretos del Survival ni sus premios.
+    L += ['    loop {secreto.lista::*}:',
+          '        set {_partes::*} to loop-value split at "|"',
+          '        if {-sec.mazmorra::%{_partes::1}%} is set:',
+          '            delete {secreto.idx::%loop-value%}',
+          '            delete {secreto.pista::%loop-index%}',
+          '            delete {secreto.lista::%loop-index%}']
     for sid, w, sx, sy, sz, pista in SECRETOS:
         L += [f'    if {{secreto.lista::{sid}}} is not set:',
               f'        set {{secreto.lista::{sid}}} to "{w}|{sx}|{sy}|{sz}"',

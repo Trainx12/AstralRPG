@@ -15,8 +15,8 @@ ROOT = Path(__file__).resolve().parents[1]
 class Arreglos(unittest.TestCase):
     def test_mazmorras_sin_acertijos_ni_prefabs(self):
         cfg = mazmods.config()
-        self.assertFalse(cfg['prefabs'])
-        self.assertTrue(all(not d['secrets'] and not d['puzzles'] for d in cfg['dungeons'].values()))
+        self.assertNotIn('prefabs', cfg)
+        self.assertTrue(all('secrets' not in d and 'puzzles' not in d for d in cfg['dungeons'].values()))
         self.assertFalse(arte.process_all()['mazmorras_reales'])
         self.assertFalse(arte.build_prefabs())
 

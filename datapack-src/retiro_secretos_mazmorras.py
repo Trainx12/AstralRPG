@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import re
+from retiro_secretos_terreno import git_file
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/mazmods'
@@ -9,13 +10,13 @@ OUT = ROOT / 'build/mazmods'
 
 def cleanup():
     """Sólo piezas identificables; nunca excava pisos ni restaura terreno supuesto."""
-    manifest = json.loads((ROOT / 'datapack-src/pack-source/arte_sistemas/manifiesto.json').read_text(encoding='utf8'))
+    manifest = json.loads(git_file('0b49d46e', 'datapack-src/pack-source/arte_sistemas/manifiesto.json'))
     lines = ['# Ejecutar sin partidas, después del reinicio con AstralMazmods 1.0.2.',
              '# Respaldar mundos afectados. No ejecutar los antiguos *_comandos.txt de colocación.',
              '# Condicional: sólo retira piezas que todavía coinciden con la exportación.',
              '# Se conservan pisos y mampostería: no existe diario del terreno anterior.']
     for dungeon in manifest['mazmorras']['mazmorras_reales']:
-        raw = (ROOT / dungeon['ruta_comandos']).read_text(encoding='utf8')
+        raw = git_file('0b49d46e', dungeon['ruta_comandos'])
         commands = []
         for line in raw.splitlines():
             match = re.search(r'run setblock (-?\d+ -?\d+ -?\d+) (minecraft:[^ ]+)', line)

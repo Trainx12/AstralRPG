@@ -52,6 +52,14 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
   check(m.papi!=null&&!m.papi.onPlaceholderRequest(p,"linea").isEmpty()&&m.papi.onPlaceholderRequest(o,"linea").isEmpty(),"TAB privado por PlaceholderAPI");
   ZoneId zone=ZoneId.of("America/Argentina/Buenos_Aires");check(AstralMazmods.weekAt(Instant.parse("2026-12-07T07:59:59Z"),zone).equals("2026-11-30"),"lunes antes de 05:00");check(AstralMazmods.weekAt(Instant.parse("2026-12-07T08:00:00Z"),zone).equals("2026-12-07"),"lunes 05:00 exacto");
   check(AstralMazmods.points(600000,600,0,0,0,60)==100,"puntaje maximo");check(AstralMazmods.grade(95)==4&&AstralMazmods.grade(85)==3&&AstralMazmods.grade(70)==2&&AstralMazmods.grade(50)==1&&AstralMazmods.grade(49)==0,"umbrales de cinco notas");
+  var server=((org.bukkit.craftbukkit.CraftServer)Bukkit.getServer()).getServer();
+  var dispatcher=server.getCommands().getDispatcher();int parsed=0;
+  for(String line:java.nio.file.Files.readAllLines(new java.io.File(host.getDataFolder(),"cleanup-commands.txt").toPath())){
+   if(line.isBlank()||line.startsWith("#"))continue;
+   var result=dispatcher.parse(line,server.createCommandSourceStack());
+   if(result.getReader().canRead())throw new AssertionError("No parsea: "+line+" "+result.getExceptions());parsed++;
+  }
+  check(parsed>3000,"parser nativo de todos los comandos de retiro 2: "+parsed);
   check(AstralMazmods.points(600000,600,1,3,0,60)==90,"penaliza caidas");check(AstralMazmods.points(1200000,600,0,3,0,60)==80,"penaliza tiempo");check(AstralMazmods.points(600000,600,0,3,10,60)==95,"penaliza daño relativo");
   World w=Bukkit.createWorld(new WorldCreator("mina").generator(new org.bukkit.generator.ChunkGenerator(){}));Bukkit.createWorld(new WorldCreator("mina_2").generator(new org.bukkit.generator.ChunkGenerator(){}));
   for(int x=-2;x<25;x++)for(int z=-2;z<14;z++)w.getBlockAt(x,79,z).setType(Material.STONE);
@@ -99,7 +107,7 @@ public final class E8Probe extends org.bukkit.plugin.java.JavaPlugin {
     String wk="2026-11-30",a=p.getUniqueId().toString(),b=o.getUniqueId().toString();m.state.createSection("rank."+wk+".mina."+a,Map.of("grade",4,"millis",90000));m.state.createSection("rank."+wk+".mina."+b,Map.of("grade",3,"millis",1000));check(m.top(wk,"mina").getFirst().equals(a),"nota manda sobre tiempo");m.state.set("rank."+wk+".mina."+b+".grade",4);check(m.top(wk,"mina").getFirst().equals(b),"tiempo desempata misma nota");m.closeWeek(wk);m.closeWeek(wk);check(m.state.getConfigurationSection("prizes").getKeys(false).size()==2,"cierre semanal idempotente y offline");
     m.prizes(p);check(m.state.getInt("prizes."+wk+"_mina_2.next")==m.getConfig().getStringList("rewards.2").size(),"premio semanal avanza todos los pasos");int awarded=p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum();m.prizes(p);check(awarded==p.getInventory().all(Material.DIAMOND).values().stream().mapToInt(ItemStack::getAmount).sum(),"premio semanal no se repite");
     m.save();m.onCommand(Bukkit.getConsoleSender(),m.getCommand("mazmods"),"mazmods",new String[]{"publico","si"});check(m.enabled(o),"publico si abre");m.onCommand(Bukkit.getConsoleSender(),m.getCommand("mazmods"),"mazmods",new String[]{"publico","no"});check(!m.enabled(o),"publico no cierra");
-    p.setOp(true);m.secrets.command(p,"secreto",new String[]{"poner","mina","palanca_escondida"});check(m.nearbySecrets(p,100).isEmpty(),"admin no puede reactivar secretos");
+    p.setOp(true);check(m.getDescription().getCommands().get("secreto")==null&&m.getDescription().getCommands().get("acertijo")==null&&m.nearbySecrets(p,100).isEmpty(),"admin no puede reactivar secretos");
     m.onCommand(p,m.getCommand("mazmods"),"mazmods",new String[]{"cartel"});check(m.sign!=null&&!m.sign.isVisibleByDefault()&&p.canSee(m.sign)&&!o.canSee(m.sign),"cartel oculto para otra cuenta");
     var prisa=new AstralMazmods.Run("mina","mina",m.week,"tormenta","prisa");prisa.members.add(p.getUniqueId());m.runs.put("mina",prisa);m.pulse();check(p.hasPotionEffect(org.bukkit.potion.PotionEffectType.HASTE),"prisa en partida elegible");m.abort(prisa);
     getConfig().set("checks",checks);saveConfig();getLogger().info("E8 SEEDED checks="+checks);
@@ -122,7 +130,7 @@ public final class E8Driver extends org.bukkit.plugin.java.JavaPlugin {
 def verify_outputs():
     from mazmods import config,menu_access,wave_hook
     cfg=config();assert not cfg['publico'] and len(cfg['dungeons'])==7 and 'santuario' not in cfg['dungeons']
-    assert all(not d['secrets'] and not d['puzzles'] for d in cfg['dungeons'].values())
+    assert 'prefabs' not in cfg and all('secrets' not in d and 'puzzles' not in d for d in cfg['dungeons'].values())
     assert all(not w.startswith('infinita') for d in cfg['dungeons'].values() for w in d['worlds'])
     for name in ('principal','guia_astral','guia_astral_n'):
         if name=='guia_astral_n' and not (ROOT/f'build/accesorios/{name}.yml').exists():
@@ -134,7 +142,7 @@ def verify_outputs():
         waves=[n for n in z.namelist() if n.endswith('.mcfunction')];assert len(waves)>20
         assert all('ad.qm *= #e8' in z.read(n).decode() for n in waves)
     with zipfile.ZipFile(ROOT/'build/mazmods/pack-delta.zip') as z:
-        assert 'pack.mcmeta' not in z.namelist();assert len([n for n in z.namelist() if n.endswith('.png')])>=20;assert 'assets/astral/items/items_expansion/acertijo_memoria_activa.json' in z.namelist()
+        assert 'pack.mcmeta' not in z.namelist();assert len([n for n in z.namelist() if n.endswith('.png')])>=20;assert not any('acertijo_' in n for n in z.namelist())
     from preparar_mazmods_final import merge
     base=ROOT/'build/AstralRPG-Textures.zip';combined=merge(base,hashlib.sha1(base.read_bytes()).hexdigest(),ROOT/'build/mazmods/pack-delta.zip')
     with zipfile.ZipFile(base) as z:assert all(combined[n]==z.read(n) for n in z.namelist() if n!='assets/minecraft/font/default.json')
@@ -172,6 +180,8 @@ def run(a):
     with zipfile.ZipFile(plugins/'E8Probe.jar','w') as z:
         z.write(work/'fixture/E8Driver.class','fixture/E8Driver.class')
         z.writestr('plugin.yml',"name: E8Probe\nversion: 1\nmain: fixture.E8Driver\napi-version: '26.1.2'\ndepend: [AstralMazmods, AstralEstadisticas]\ncommands:\n  e8probe: {}\n");z.writestr('config.yml',f'waveExpected: {wave_expected}\n')
+    (plugins/'E8Probe').mkdir()
+    shutil.copyfile(ROOT/'build/mazmods/retirar-secretos-2.txt',plugins/'E8Probe/cleanup-commands.txt')
     (server/'eula.txt').write_text('eula=true\n');(server/'server.properties').write_text('server-ip=127.0.0.1\nserver-port=25658\nonline-mode=false\nlevel-name=world\nlevel-type=minecraft:flat\ngenerator-settings={"layers":[{"block":"minecraft:bedrock","height":1}],"biome":"minecraft:plains"}\ngenerate-structures=false\nspawn-protection=0\nmanagement-server-enabled=false\nview-distance=2\nsimulation-distance=2\nspawn-monsters=false\n')
     dp=server/'world/datapacks/e8-fixture';dp.mkdir(parents=True);(dp/'pack.mcmeta').write_text(json.dumps({'pack':{'description':'Test fixture E8','min_format':[101,1],'max_format':[101,1]}}))
     shutil.copyfile(ROOT/'build/mazmods/zzzzzzzz-AstralRPG-E8.zip',dp.parent/'zzzzzzzz-AstralRPG-E8.zip')
@@ -227,6 +237,7 @@ def run(a):
                 if proc.poll() is None:cmd('stop');proc.wait(timeout=60)
                 for f in handles:f.close()
     report=dict(paper='26.1.2',java=25,runtime_checks=total,output_checks=outputs,skript_checks=6,privacy_chat_checks=1,failures=0,restart=True,clients=2,
+        cleanup_parser_commands=sum(bool(line.strip()) and not line.startswith('#') for line in (ROOT/'build/mazmods/retirar-secretos-2.txt').read_text(encoding='utf8').splitlines()),
         economy='Essentials/Vault real',limits=['Sin cliente visual ni consola remota','Prefabs no aplicados en mapas reales','Prueba aislada sin MythicMobs/E7 completos','CrazyCrates/LuckPerms/Gemas y tablas de loot simulados'],
         sha256={n:hashlib.sha256((ROOT/'build/mazmods'/n).read_bytes()).hexdigest() for n in ('AstralMazmods.jar','AstralEstadisticas.jar','AstralRaros.jar')})
     (ROOT/'build/mazmods/pruebas.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf8');print(json.dumps(report),flush=True)

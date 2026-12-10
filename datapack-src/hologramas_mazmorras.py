@@ -30,35 +30,7 @@ HINTS = [
          text=[{'text':'Estás en el último tramo','color':'#B86AFF'}]),
 ]
 
-# Acertijos (pedido del dueno 13/11/2026), con el formato del de la Cumbre: titulo dorado y texto celeste.
-# Posicion: captura F3 del dueno, unos 4.5 bloques sobre sus pies (el texto es doble).
-def riddle(tag, world, pos, place, lines):
-    # Mismo tamano que el de la Cumbre en el server: escala 2, ancho 400, sin sombra, vista 1.0.
-    return dict(tag=tag, world=world, pos=pos, scale=2.0, line_width=400, shadow=0, view_range=1.0,
-                text=[{'text':f'\u2736 El acertijo {place} \u2736\n','color':'gold','bold':True},
-                      {'text':'\n'.join(lines),'color':'aqua','bold':False,'italic':True}])
-
-
-RIDDLES = []  # Retirados: no publicar ni recrear acertijos de mazmorras.
-
-_LEGACY_RIDDLES = [
-    riddle('astral.acertijo.forja', 'forja', (1530.5,228.0,1910.5), 'de la Forja',
-           ['Quien se aferra a la orilla jamás probará la gloria.',
-            'Desciende de tu refugio seguro y atraviésame sin miedo;',
-            'mi sangre naranja quema a los cobardes,',
-            'pero guía a los valientes hacia un altar oscuro en medio de la nada.']),
-    riddle('astral.acertijo.santuario', 'exp_santuario', (33.8,111.5,-39.2), 'del Santuario',
-           ['No intentes forzar la entrada del santuario;',
-            'busca lo único que respira en este patio de piedra.',
-            'Alcanza su copa, sigue el camino estrecho de la muralla',
-            'y cuélate en las sombras del interior.',
-            'Un pasillo oculto te guiará hasta su morador.']),
-    riddle('astral.acertijo.oceano', 'oceano', (-2.4,24.0,11.7), 'del Océano',
-           ['Desde el meridiano cero donde convergen los ejes del mundo,',
-            'desplázate 419 metros hacia donde muere el día',
-            'y proyecta 472 metros hacia la latitud plus',
-            'y encontrarás la plataforma que te lleva al crustáceo gigante.']),
-]
+RIDDLES = []  # Retirados; historial en Git para la limpieza.
 
 
 def commands(hints=None):

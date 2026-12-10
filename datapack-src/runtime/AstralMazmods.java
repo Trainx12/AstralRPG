@@ -27,11 +27,9 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     static final UUID OWNER=UUID.fromString("20e59728-e27a-35f1-9062-ab65fa0453b8");
     static class Run {
         final String world,key,week,affix,bless; final long start=System.currentTimeMillis();
-        final Set<UUID> members=new HashSet<>(); final Set<String> secrets=new HashSet<>(),solved=new HashSet<>();
+        final Set<UUID> members=new HashSet<>();
         final Map<UUID,LivingEntity> mobs=new HashMap<>(); final Map<UUID,Integer> combo=new HashMap<>();
         final Map<UUID,Long> hit=new HashMap<>(); int tier=1;
-        final Map<String,Integer> steps=new HashMap<>(); final Set<String> playing=new HashSet<>();
-        final Set<String> hinted=new HashSet<>(); final Map<String,boolean[]> leverStates=new HashMap<>();
         final Map<UUID,Double> received=new HashMap<>();
         int spawns;final Set<UUID> extra=new HashSet<>();
         Run(String w,String k,String week,String a,String b){world=w;key=k;this.week=week;affix=a;bless=b;}
@@ -40,21 +38,28 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
     final Map<UUID,org.bukkit.permissions.PermissionAttachment> permissions=new HashMap<>();
     YamlConfiguration state; File stateFile; AstralMazSecrets secrets; boolean publico; long pulse;
     String week,affix,bless; Papi papi;
-    AstralPuzzleDisplay displays;
     TextDisplay sign;
     static final class View implements InventoryHolder {public Inventory getInventory(){return null;}}
     @Override public void onEnable(){
-        displays=new AstralPuzzleDisplay(this);saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
+        saveDefaultConfig();publico=getConfig().getBoolean("publico",false);
         for(String k:getConfig().getConfigurationSection("dungeons").getKeys(false))
             for(String w:getConfig().getStringList("dungeons."+k+".worlds"))worlds.put(w,k);
         stateFile=new File(getDataFolder(),"estado.yml");state=YamlConfiguration.loadConfiguration(stateFile);
+        // Retirar datos E8 obsoletos, sin alterar notas, premios ni diario walls.
+        getConfig().set("prefabs",null);
+        for(String k:getConfig().getConfigurationSection("dungeons").getKeys(false)){
+            getConfig().set("dungeons."+k+".secrets",null);getConfig().set("dungeons."+k+".puzzles",null);
+        }
+        saveConfig();
+        var reports=state.getConfigurationSection("reports");
+        if(reports!=null)for(String id:reports.getKeys(false))state.set("reports."+id+".secrets",null);
         secrets=new AstralMazSecrets(this);rollover(Instant.now());makeSign();
         Bukkit.getPluginManager().registerEvents(this,this);
         if(Bukkit.getPluginManager().isPluginEnabled("PlaceholderAPI")){papi=new Papi(this);papi.register();}
         for(Player p:Bukkit.getOnlinePlayers())permission(p);
         Bukkit.getScheduler().runTaskTimer(this,this::pulse,20,20);
     }
-    @Override public void onDisable(){if(displays!=null)displays.close();for(Run r:new ArrayList<>(runs.values()))abort(r);if(sign!=null)sign.remove();save();if(papi!=null)papi.unregister();}
+    @Override public void onDisable(){for(Run r:new ArrayList<>(runs.values()))abort(r);if(sign!=null)sign.remove();save();if(papi!=null)papi.unregister();}
     void makeSign(){
         if(sign!=null)sign.remove();World w=Bukkit.getWorld(getConfig().getString("sign.world",""));if(w==null)return;
         sign=w.spawn(new Location(w,getConfig().getDouble("sign.x"),getConfig().getDouble("sign.y"),getConfig().getDouble("sign.z")),TextDisplay.class,e->{
@@ -267,8 +272,8 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             p.spawnParticle(Particle.DUST,dot,1,0,0,0,0,new Particle.DustOptions(kind==2?Color.RED:kind==3?Color.AQUA:Color.ORANGE,1));}
         if(p.getLocation().distanceSquared(at)<49)p.sendActionBar(Component.text(kind==1?"¡Explosión en 1 segundo!":kind==3?"¡Rayo marcado en el piso!":"¡Salí del charco rojo!"));
     }}
-    /** E7 Brújula Astral consulta secretos/acertijos pendientes de la copia actual sin cargar chunks. */
-    public List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){return secrets==null?List.of():secrets.nearbySecrets(p,range);}
+    /** Compatibilidad binaria con E7; sólo AstralLore ofrece destinos de exploración. */
+    public List<Map.Entry<String,Location>> nearbySecrets(Player p,double range){return List.of();}
     /** E7 multiplica la probabilidad final; no suma otra tirada ni duplica el objeto. */
     public double rareMultiplier(Player p){Run r=runs.get(p.getWorld().getName());return member(p,r)&&r.bless.equals("botin_doble")?2:1;}
     void pulse(){
@@ -281,7 +286,6 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
                 if(r.bless.equals("prisa"))p.addPotionEffect(new org.bukkit.potion.PotionEffect(org.bukkit.potion.PotionEffectType.HASTE,40,0,true,false));
                 if(r.affix.equals("tormenta")&&pulse%10==0)hazard(r,p.getLocation(),1,3);
             }
-            secrets.tick(r);
         }
         if(pulse%60==0)for(Player p:Bukkit.getOnlinePlayers())prizes(p);
         closeWaiting();
@@ -348,7 +352,6 @@ public final class AstralMazmods extends JavaPlugin implements Listener {
             if(!(s instanceof ConsoleCommandSender))return true;
             if(a.length==3&&a[0].equals("cofre")){Player p=Bukkit.getPlayerExact(a[1]);if(p!=null)claim(p,a[2]);}return true;
         }
-        if(c.getName().equals("secreto")||c.getName().equals("acertijo"))return secrets.command(s,c.getName(),a);
         if(a.length==1&&a[0].equals("cartel")&&s instanceof Player p&&s.hasPermission("astral.mazmods.admin")){
             Location loc=p.getLocation().add(0,2,0);getConfig().set("sign.world",loc.getWorld().getName());getConfig().set("sign.x",loc.getX());getConfig().set("sign.y",loc.getY());getConfig().set("sign.z",loc.getZ());saveConfig();makeSign();p.sendMessage("§aCartel E8 privado registrado.");return true;
         }

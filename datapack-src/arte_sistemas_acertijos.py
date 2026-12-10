@@ -1,22 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Modelos de display animados para piezas de Acertijos (E8 Mazmorras y E10 Ruinas).
+"""Modelos y displays animados para las ruinas E10 del Survival.
 
-Genera DOS formatos complementarios con los mismos IDs `acertijo_*`:
-1) 6 modelos `.bbmodel` chicos con animaciones BetterModel (`build/models/acertijo_*.bbmodel`):
-   - `acertijo_pedestal`   (Observatorio Astral E10): pedestal estelar que gira 90° (`idle`, `girar_90`, `alineado`)
-   - `acertijo_cristal`    (Umbral del Vacio E10): cristal de amatista que rota (`idle`, `rotar_90`, `alineado`)
-   - `acertijo_compuerta`  (Pozo de Mareas E10): compuerta de prismarina que sube (`idle`, `subir`, `abierta`, `bajar`)
-   - `acertijo_brasa`      (Santuario de Brasas E10): brasero que se enciende (`idle`, `encender`, `encendida`, `apagar`)
-   - `acertijo_campana`    (Jardin del Eco E10): campana astral que oscila (`idle`, `oscilar`, `resonando`)
-   - `acertijo_memoria`    (Mazmorras E8 - memoria_bloques): losa runica que brilla (`idle`, `brillar`, `acierto`, `error`)
-2) 8 modelos 3D `item_model` (`astral:items_expansion/acertijo_*`, con texturas animadas `.mcmeta`)
-   para `ItemDisplay` individuales por jugador (`player.showEntity`/`hideEntity` + `Transformation`):
-   - `acertijo_pedestal`, `acertijo_cristal`, `acertijo_compuerta`,
-     `acertijo_brasa`, `acertijo_brasa_encendida`,
-     `acertijo_campana`,
-     `acertijo_memoria`, `acertijo_memoria_activa`.
-
-Uso: python datapack-src/arte_sistemas_acertijos.py
+E8 retirado: no exportar modelos de memoria de mazmorras.
 """
 import sys
 from pathlib import Path
@@ -247,48 +232,12 @@ def bb_acertijo_campana():
     return m
 
 
-def bb_acertijo_memoria():
-    """Bloque/losa de memoria runica que se eleva y brilla al iluminarse (Mazmorras E8)."""
-    m = _prop_model('acertijo_memoria', hitbox=((-8, 0, -8), (8, 5, 8)))
-    slate = p_grad('#5a5f75', '#383b4d', '#1c1e29', hi='#8389a6')
-    gold = p_grad('#f5cc58', '#c48c24', '#704a0c', hi='#fff5b8')
-    cyan = p_glow('#4ef6ff', '#ffffff', '#1294ba')
-
-    m.bone('marco', (0, 0, 0))
-    m.bone('runa', (0, 2.0, 0), 'marco')
-
-    # Marco de pizarra tallada a ras de piso (16x2.6x16u)
-    rbox(m, 'marco', (-7.8, 0.0, -7.8), (7.8, 2.4, 7.8), slate, r=0.4)
-    cbox(m, 'marco', (-7.2, 2.0, -7.2), (7.2, 2.9, 7.2), gold)
-    # Placa central runica luminosa (sobresale y pulsa al brillar!)
-    cbox(m, 'runa', (-5.4, 1.8, -5.4), (5.4, 3.2, 5.4), cyan)
-    cbox(m, 'runa', (-3.0, 2.6, -3.0), (3.0, 4.0, 3.0), cyan, rotation=(0, 45, 0), origin=(0, 3.3, 0))
-
-    m.anim('idle', 2.0, {
-        'runa': {'position': (0, -0.9, 0), 'scale': (0.85, 0.5, 0.85)},
-    })
-    m.anim('brillar', 0.90, {
-        'runa': {'position': kf((0, 0, -0.9, 0), (0.18, 0, 2.2, 0), (0.62, 0, 1.8, 0), (0.90, 0, -0.9, 0)),
-                 'scale': kf((0, 0.85, 0.5, 0.85), (0.18, 1.15, 1.35, 1.15), (0.62, 1.08, 1.20, 1.08), (0.90, 0.85, 0.5, 0.85))},
-    }, loop='once')
-    m.anim('acierto', 1.6, {
-        'runa': {'position': (0, '1.4+' + wave(0.6, 1.25), 0),
-                 'scale': ('1.08+math.sin(q.anim_time*450)*0.08', 1.2, '1.08+math.sin(q.anim_time*450)*0.08')},
-    })
-    m.anim('error', 0.55, {
-        'marco': {'position': kf((0, 0, 0, 0), (0.10, 1.2, 0, 0), (0.22, -1.2, 0, 0), (0.34, 0.8, 0, 0), (0.45, -0.6, 0, 0), (0.55, 0, 0, 0))},
-        'runa': {'position': kf((0, 0, 0, 0), (0.55, 0, -1.0, 0)), 'scale': kf((0, 1, 1, 1), (0.55, 0.7, 0.4, 0.7))},
-    }, loop='once')
-    return m
-
-
 BB_ACERTIJOS = [
     bb_acertijo_pedestal,
     bb_acertijo_cristal,
     bb_acertijo_compuerta,
     bb_acertijo_brasa,
     bb_acertijo_campana,
-    bb_acertijo_memoria,
 ]
 
 
@@ -382,25 +331,6 @@ def build_acertijo_item_models():
     w.box((6.8, 1.6, 6.8), (9.2, 5.4, 9.2), 'cyan', None, 15)
     out.append(w)
 
-    # 7) acertijo_memoria (apagado) y 8) acertijo_memoria_activa (brillante!)
-    for active, iid, label in (
-        (False, 'acertijo_memoria', 'Acertijo: Bloque de Memoria (3D)'),
-        (True, 'acertijo_memoria_activa', 'Acertijo: Bloque de Memoria Activo (3D)'),
-    ):
-        w = _disp_wand(iid, label, [
-            ('slate', '3e4254', 's'), ('slate2', '242736', 's'), ('gold', 'e8b63c', 's'),
-            ('dim', '2a5468', 's'), ('cyan', '4ef6ff', 'flow'), ('star', 'ffffff', 'spark'),
-        ])
-        w.box((0.4, 0.0, 0.4), (15.6, 2.2, 15.6), 'slate2')
-        w.box((1.0, 1.8, 1.0), (15.0, 2.8, 15.0), 'gold')
-        if not active:
-            w.box((2.6, 2.2, 2.6), (13.4, 3.1, 13.4), 'slate')
-            w.cen((8.0, 3.2, 8.0), (5.0, 0.6, 5.0), 'dim', ('y', 45), 6)
-        else:
-            w.box((2.4, 2.2, 2.4), (13.6, 3.6, 13.6), 'cyan', None, 15)
-            w.cen((8.0, 4.0, 8.0), (5.8, 1.4, 5.8), 'star', ('y', 45), 15)
-        out.append(w)
-
     return out
 
 
@@ -445,14 +375,7 @@ ACERTIJOS_SPEC = [
         uso_item_display='Aplicar oscilación amortiguada en `leftRotation` eje Z (+35° → -28° → +16° → 0°) al sonar la nota del jugador.',
         pico_map={'oscilar': 4},
     ),
-    dict(
-        id='acertijo_memoria',
-        nombre='Bloque de Memoria Rúnico',
-        origen='E8 — Mazmorras (memoria_bloques)',
-        item_models=['astral:items_expansion/acertijo_memoria', 'astral:items_expansion/acertijo_memoria_activa'],
-        uso_item_display='Alternar a `acertijo_memoria_activa` con `translation.y = +0.12` durante la secuencia luminosa o acierto.',
-        pico_map={'brillar': 4},
-    ),
+
 ]
 
 
@@ -488,14 +411,13 @@ def export_all(out_models=ROOT / 'build' / 'models'):
 
 
 def build_preview(out_path=ROOT / 'build' / 'previews' / 'arte-acertijos.png'):
-    """Genera hoja comparativa de los 6 acertijos en reposo vs estado animado/activo."""
+    """Genera hoja comparativa de los 5 acertijos en reposo vs estado animado/activo."""
     poses = [
         (bb_acertijo_pedestal, 'Pedestal Estelar (E10)', [('idle', 0.0, 'Reposo'), ('girar_90', 0.30, 'Girando'), ('girar_90', 0.60, 'Rotado 90°')]),
         (bb_acertijo_cristal, 'Cristal Rotable (E10)', [('idle', 0.0, 'Reposo'), ('rotar_90', 0.28, 'Rotando'), ('alineado', 0.50, 'Alineado')]),
         (bb_acertijo_compuerta, 'Compuerta Mareas (E10)', [('idle', 0.0, 'Cerrada'), ('subir', 0.45, 'Subiendo'), ('abierta', 0.0, 'Abierta')]),
         (bb_acertijo_brasa, 'Brasero Brasas (E10)', [('idle', 0.0, 'Apagado'), ('encender', 0.42, 'Ignicion'), ('encendida', 0.35, 'Encendido')]),
         (bb_acertijo_campana, 'Campana del Eco (E10)', [('idle', 0.0, 'Reposo'), ('oscilar', 0.18, 'Impulso +38°'), ('oscilar', 0.42, 'Rebote -34°')]),
-        (bb_acertijo_memoria, 'Bloque Memoria (E8)', [('idle', 0.0, 'Apagado'), ('brillar', 0.18, 'Brillando'), ('acierto', 0.40, 'Acierto')]),
     ]
     cw, ch = 540, 210
     fw, fh = 166, 152
@@ -504,9 +426,9 @@ def build_preview(out_path=ROOT / 'build' / 'previews' / 'arte-acertijos.png'):
     H = 74 + 3 * (ch + 14) + 12
     sheet = Image.new('RGBA', (W, H), (14, 16, 24, 255))
     d = ImageDraw.Draw(sheet)
-    d.text((24, 14), 'ASTRALRPG — MODELOS DE DISPLAY PARA ACERTIJOS (E8 y E10 RUINAS)',
+    d.text((24, 14), 'ASTRALRPG — MODELOS DE DISPLAY PARA ACERTIJOS (E10 RUINAS)',
            font=_font(20), fill=(255, 226, 140, 255))
-    d.text((24, 42), '6 piezas animadas (.bbmodel + 3D item_model para ItemDisplay individual por jugador)',
+    d.text((24, 42), '5 piezas animadas (.bbmodel + 3D item_model para ItemDisplay individual por jugador)',
            font=_font(13), fill=(154, 230, 242, 255))
 
     for idx, (fn, title, steps) in enumerate(poses):

@@ -1,7 +1,7 @@
 {
   "paper": "26.1.2",
   "java": 25,
-  "runtime_checks": 73,
+  "runtime_checks": 74,
   "output_checks": 12,
   "skript_checks": 6,
   "privacy_chat_checks": 1,
@@ -16,8 +16,9 @@
     "CrazyCrates/LuckPerms/Gemas y tablas de loot simulados"
   ],
   "sha256": {
-    "AstralMazmods.jar": "6623f6c0a32b1cf27f8db7d2c61b1b6cd28d74d9fa1fefd3cde2c27c78d6b0b0",
+    "AstralMazmods.jar": "f7058bd07c64f3b26469e292c42431d5b42c1297461d9f2f39104bb2dffd5315",
     "AstralEstadisticas.jar": "28d3f0e1ab29bb7a4a8bd3e90eab68557dde2d9301dd5bffffacaabf161b01e8",
     "AstralRaros.jar": "2ee2399743e3ba72314b5d5e473132073ba1718abc9bdb2883daf2f42fec5436"
-  }
+  },
+  "cleanup_parser_commands": 5814
 }
