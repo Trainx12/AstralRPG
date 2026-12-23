@@ -80,7 +80,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
     }
 
     private final class View implements InventoryHolder {
-        final UUID owner; final int page; final boolean newUi; Inventory inv;
+        final UUID owner; final int page; final boolean newUi; final List<String> shownUuids=new ArrayList<>(); Inventory inv;
         View(Player p,int page,boolean newUi){this.owner=p.getUniqueId();this.page=page;this.newUi=newUi;}
         public Inventory getInventory(){return inv;}
     }
@@ -439,6 +439,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             try{save(p);}catch(RuntimeException ex){s.pets.remove(i);s.migrated.remove(id);throw ex;}
         }
         if(modern && !s.rarityMigrated)migrateRarityToCommon(p);
+        syncBestQualityLevels(p);
         p.addScoreboardTag(TAG); // permisos viejos se conservan pero no se consumen de nuevo
         score(p,"mascota",0);
     }
@@ -531,6 +532,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         ItemStack stored=i.clone();refresh(stored,newBalance(p));journal(p,stored,"guardar");s.pets.add(stored);p.getInventory().setItem(slot,null);
         try{save(p);p.saveData();}catch(RuntimeException ex){s.pets.remove(stored);p.getInventory().setItem(slot,i);throw ex;}
         finishJournal(p);
+        syncBestQualityLevels(p);
         return true;
     }
 
@@ -659,6 +661,74 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         State st=state(p);
         st.pets.add(item);
         try{save(p);}catch(RuntimeException ex){st.pets.remove(item);throw ex;}
+        syncBestQualityLevels(p);
+    }
+
+    /** Elige la mejor copia de una especie: mayor rareza, luego mayor XP total, luego la activa. */
+    private ItemStack bestCopy(List<ItemStack> copies,String activeUuid,boolean modern){
+        ItemStack best=copies.getFirst();
+        for(int k=1;k<copies.size();k++){
+            ItemStack cur=copies.get(k);
+            int cmpR=Integer.compare(rarityRank(str(cur,"rareza")),rarityRank(str(best,"rareza")));
+            if(cmpR>0){best=cur;continue;}
+            if(cmpR<0)continue;
+            double xpCur=totalXp(level(cur),experience(cur),str(cur,"rareza"),modern);
+            double xpBest=totalXp(level(best),experience(best),str(best,"rareza"),modern);
+            if(xpCur>xpBest+1e-6){best=cur;continue;}
+            if(Math.abs(xpCur-xpBest)<=1e-6 && str(cur,"uuid").equals(activeUuid))best=cur;
+        }
+        return best;
+    }
+
+    /** Devuelve solo una mascota por especie (la de mejor calidad del jugador). */
+    public List<ItemStack> bestPerSpecies(State s,boolean modern){
+        Map<String,List<ItemStack>> bySpecies=new LinkedHashMap<>();
+        for(ItemStack it:s.pets)bySpecies.computeIfAbsent(str(it,"tipo"),k->new ArrayList<>()).add(it);
+        List<ItemStack> out=new ArrayList<>(bySpecies.size());
+        for(List<ItemStack> copies:bySpecies.values())out.add(bestCopy(copies,s.active,modern));
+        return out;
+    }
+
+    /** Adapta el nivel/XP de la copia de mejor calidad de cada especie usando el mayor XP acumulado en esa especie. */
+    public boolean syncBestQualityLevels(Player p){
+        State s=state(p);
+        if(s.pets.isEmpty())return false;
+        boolean modern=newBalance(p);
+        Map<String,List<ItemStack>> bySpecies=new LinkedHashMap<>();
+        for(ItemStack it:s.pets)bySpecies.computeIfAbsent(str(it,"tipo"),k->new ArrayList<>()).add(it);
+        boolean changed=false, activeChanged=false;
+        for(List<ItemStack> copies:bySpecies.values()){
+            if(copies.size()<=1)continue;
+            ItemStack best=bestCopy(copies,s.active,modern);
+            String bestRar=str(best,"rareza");
+            double maxXp=0;
+            for(ItemStack it:copies){
+                double t=totalXp(level(it),experience(it),str(it,"rareza"),modern);
+                if(t>maxXp)maxXp=t;
+            }
+            double bestXp=totalXp(level(best),experience(best),bestRar,modern);
+            if(maxXp>bestXp+1e-6){
+                double[] conv=fromTotalXp(maxXp,bestRar,modern);
+                var m=best.getItemMeta();var d=m.getPersistentDataContainer();
+                d.set(key("nivel"),PersistentDataType.INTEGER,(int)conv[0]);
+                d.set(key("xp"),PersistentDataType.DOUBLE,conv[1]);
+                best.setItemMeta(m);
+                refresh(best,modern);
+                changed=true;
+                if(str(best,"uuid").equals(s.active))activeChanged=true;
+            }
+            for(ItemStack it:copies){
+                if(it!=best && str(it,"uuid").equals(s.active) && rarityRank(str(it,"rareza"))<rarityRank(bestRar)){
+                    s.active=str(best,"uuid");
+                    changed=true;activeChanged=true;
+                }
+            }
+        }
+        if(changed){
+            save(p);
+            if(activeChanged)apply(p);
+        }
+        return changed;
     }
 
     private Path journalFile(Player p){return getDataFolder().toPath().resolve("jugadores/"+p.getUniqueId()+".transferencia.yml");}
@@ -702,16 +772,22 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
     private static final int[] PET_SLOTS={19,20,21,22,23,24,25, 28,29,30,31,32,33,34};
 
     public void menu(Player p,int page){
-        if(!enabled(p))return;migrate(p);State s=state(p);
+        if(!enabled(p))return;migrate(p);syncBestQualityLevels(p);State s=state(p);
         boolean modernUi=newUi(p), modernBal=newBalance(p);
         boolean capped=isCapped(p);int capSec=capSecondsLeft(p);
+        List<ItemStack> visible=bestPerSpecies(s,modernBal);
+        Map<String,Integer> counts=new HashMap<>();
+        for(ItemStack it:s.pets)counts.merge(str(it,"tipo"),1,Integer::sum);
         if(!modernUi){
-            int pages=Math.max(1,(s.pets.size()+44)/45);page=Math.max(0,Math.min(pages-1,page));
+            int pages=Math.max(1,(visible.size()+44)/45);page=Math.max(0,Math.min(pages-1,page));
             View v=new View(p,page,false);
             v.inv=Bukkit.createInventory(v,54,color(getConfig().getString("titulo"))+" "+(page+1)+"/"+pages);
-            for(int n=0;n<45 && n+page*45<s.pets.size();n++){
-                ItemStack i=s.pets.get(n+page*45);refresh(i,modernBal);ItemStack shown=i.clone();
+            for(int n=0;n<45 && n+page*45<visible.size();n++){
+                ItemStack i=visible.get(n+page*45);refresh(i,modernBal);ItemStack shown=i.clone();
+                v.shownUuids.add(str(i,"uuid"));
                 var m=shown.getItemMeta();var lore=m.getLore()==null?new ArrayList<String>():new ArrayList<>(m.getLore());
+                int cnt=counts.getOrDefault(str(i,"tipo"),1);
+                if(cnt>1)lore.add(color("&7Copias totales: &f"+cnt+" &8(fusionables en Criadora)"));
                 if(str(i,"uuid").equals(s.active)){
                     m.setEnchantmentGlintOverride(true);lore.add(color("&a&lACTIVA"));
                     if(capped)lore.add(color("&8⏳ Tope de XP de este minuto alcanzado ("+capSec+" s)"));
@@ -726,10 +802,10 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             p.openInventory(v.inv);
             return;
         }
-        // 09/12 (dueno): todas las mascotas a la vista; las que no tenes aparecen bloqueadas al final.
-        Set<String> tengo=new HashSet<>();for(ItemStack i:s.pets)tengo.add(str(i,"tipo"));
+        // 09/12 (dueno): todas las especies a la vista (solo la mejor calidad de cada una); las que no tenes aparecen bloqueadas al final.
+        Set<String> tengo=new HashSet<>();for(ItemStack i:visible)tengo.add(str(i,"tipo"));
         List<String> bloqueadas=new ArrayList<>();for(String id:getConfig().getConfigurationSection("mascotas").getKeys(false))if(!tengo.contains(id))bloqueadas.add(id);
-        int totalPages=Math.max(1,(s.pets.size()+bloqueadas.size()+13)/14);
+        int totalPages=Math.max(1,(visible.size()+bloqueadas.size()+13)/14);
         page=Math.max(0,Math.min(totalPages-1,page));
         View v=new View(p,page,true);
         v.inv=Bukkit.createInventory(v,54,Component.text(R_TITLE,NamedTextColor.WHITE).font(net.kyori.adventure.key.Key.key("astral","r_mascotas")));
@@ -751,14 +827,17 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             v.inv.setItem(13,uiBtn("astral:ui_r/guardar","&7Sin mascota activa","&7Elegi una mascota de las filas de abajo."));
         }
         // Dos filas de 7 mascotas (slots 19..25 y 28..34)
-        for(int n=0;n<PET_SLOTS.length && n+page*14<s.pets.size();n++){
-            ItemStack i=s.pets.get(n+page*14);refresh(i,modernBal);ItemStack shown=i.clone();
+        for(int n=0;n<PET_SLOTS.length && n+page*14<visible.size();n++){
+            ItemStack i=visible.get(n+page*14);refresh(i,modernBal);ItemStack shown=i.clone();
+            v.shownUuids.add(str(i,"uuid"));
             var m=shown.getItemMeta();var lore=m.getLore()==null?new ArrayList<String>():new ArrayList<>(m.getLore());
+            int cnt=counts.getOrDefault(str(i,"tipo"),1);
+            if(cnt>1)lore.add(color("&7Copias totales: &f"+cnt+" &8(fusionables en Criadora)"));
             if(str(i,"uuid").equals(s.active)){m.setEnchantmentGlintOverride(true);lore.add(color("&a&lACTIVA"));}
             lore.add(color("&7Izq: invocar/guardar · Der/Shift: sacar"));m.setLore(lore);shown.setItemMeta(m);
             v.inv.setItem(PET_SLOTS[n],shown);
         }
-        for(int n=0;n<PET_SLOTS.length;n++){int k=n+page*14-s.pets.size();if(k<0||k>=bloqueadas.size())continue;
+        for(int n=0;n<PET_SLOTS.length;n++){int k=n+page*14-visible.size();if(k<0||k>=bloqueadas.size())continue;
             var d=def(bloqueadas.get(k),modernBal);
             v.inv.setItem(PET_SLOTS[n],uiBtn("astral:ui_r/candado","&8🔒 "+(d==null?bloqueadas.get(k):d.getString("nombre")),"&7No la tenés todavía.","&7Se consigue en la &dGacha de Monturas&7."));}
         v.inv.setItem(45,uiBtn("astral:ui_r/volver","&e&lVolver","&7Volver al Menu Astral"));
@@ -929,7 +1008,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         else if(!v.newUi){
             if(raw==45||raw==53){Bukkit.getScheduler().runTask(this,()->menu(p,raw==45?0:1));return;}
             if(raw==48&&newBalance(p)){Bukkit.getScheduler().runTask(this,()->openCriadora(p));return;}
-            if(raw<45){int n=raw+v.page*45;State s=state(p);if(n<s.pets.size()){if(e.isRightClick()||e.isShiftClick())withdraw(p,n);else select(p,str(s.pets.get(n),"uuid"));}}
+            if(raw<45){if(raw<v.shownUuids.size()){String uid=v.shownUuids.get(raw);State s=state(p);int real=-1;for(int k=0;k<s.pets.size();k++)if(str(s.pets.get(k),"uuid").equals(uid)){real=k;break;}if(real>=0){if(e.isRightClick()||e.isShiftClick())withdraw(p,real);else select(p,uid);}}}
         }
         else if(raw==53){p.closeInventory();return;}
         else if(raw==45){p.closeInventory();p.performCommand("menu");return;}
@@ -940,7 +1019,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         else if(raw==51){Bukkit.getScheduler().runTask(this,()->menu(p,v.page+1));return;}
         else{
             int idx=-1;for(int k=0;k<PET_SLOTS.length;k++)if(PET_SLOTS[k]==raw){idx=k;break;}
-            if(idx>=0){int n=idx+v.page*14;State s=state(p);if(n<s.pets.size()){if(e.isRightClick()||e.isShiftClick())withdraw(p,n);else select(p,str(s.pets.get(n),"uuid"));}}
+            if(idx>=0 && idx<v.shownUuids.size()){String uid=v.shownUuids.get(idx);State s=state(p);int real=-1;for(int k=0;k<s.pets.size();k++)if(str(s.pets.get(k),"uuid").equals(uid)){real=k;break;}if(real>=0){if(e.isRightClick()||e.isShiftClick())withdraw(p,real);else select(p,uid);}}
         }
         Bukkit.getScheduler().runTask(this,()->menu(p,v.page));
     }

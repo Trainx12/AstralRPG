@@ -656,7 +656,14 @@ def generate(cfg, art_path, preview):
             files[f'assets/astral/textures/item/e7_armas/{w.iid}.png.mcmeta'] = json.dumps(
                 {'animation': {'frametime': v.FRAMETIME, 'interpolate': True}}, indent=1
             ).encode()
-        files[f'assets/astral/models/item/e7/{w.iid}.json'] = json.dumps(v.model_json(w), indent=1).encode()
+        mj = v.model_json(w)
+        if w.iid == 'cana_batalla':
+            # 22/12: la cana de batalla se construye hacia +X; rotar +90 en Y apunta hacia adelante (-Z).
+            mj['display']['thirdperson_righthand'] = {'rotation': [0, 90, -22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
+            mj['display']['thirdperson_lefthand'] = {'rotation': [0, -90, 22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
+            mj['display']['firstperson_righthand'] = {'rotation': [0, 90, -14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
+            mj['display']['firstperson_lefthand'] = {'rotation': [0, -90, 14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
+        files[f'assets/astral/models/item/e7/{w.iid}.json'] = json.dumps(mj, indent=1).encode()
         files[f'assets/astral/items/e7/{w.iid}.json'] = json.dumps(
             {'model': {'type': 'minecraft:model', 'model': f'astral:item/e7/{w.iid}'}}, indent=1
         ).encode()

@@ -34,10 +34,13 @@ POR_MUNDO = {'astral_minas': ['veinminer']}
 # Su efecto queda en 0 y lo reemplaza encantamientos_balance.py (build/gameplay/astral_temple.sk).
 # 26/11: Temple solo nivel I (II-V se sentian iguales). Trueno: el rayo de EE hacia 1,5-2,5 fijo; queda con
 # chance 0 y lo hace astral_temple.sk con un % del golpe (crece con el tier).
+# 22/12: Nimble (Agil) corria en HIGH antes de AxGraves (HIGHEST), robaba los drops al matar a un jugador
+# y dejaba la tumba vacia tirando el sobrante al piso. Con Ignore_Players: true solo actua sobre mobs.
 AJUSTES = {
     'temper': {'Definition.MaxLevel': '1', 'Temper.Damage_Amount.Per_Level': '0.0'},
     'thunder': {'Probability.Trigger_Chance.Base': '0.0', 'Probability.Trigger_Chance.Per_Level': '0.0',
                 'Thunder.Damage_Modifier.Base': '0.0', 'Thunder.Damage_Modifier.Per_Level': '0.0'},
+    'nimble': {'Nimble.Ignore_Players': 'true'},
 }
 DISTRIBUCION_OFF = {
     'Treasure': 'true', 'Tradeable': 'false', 'On_Mob_Spawn_Equipment': 'false',

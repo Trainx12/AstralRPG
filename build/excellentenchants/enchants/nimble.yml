@@ -102,5 +102,5 @@ Probability:
     Action: ADD
 Nimble:
   # Sets whether or not to ignore drops from players.
-  Ignore_Players: false
+  Ignore_Players: true
 

@@ -36,7 +36,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
     final Map<UUID,BossBar> shownBars=new HashMap<>();
     final Map<UUID,Set<UUID>> barViewers=new HashMap<>();
     final Map<UUID,org.bukkit.permissions.PermissionAttachment> access=new HashMap<>();
-    final Map<UUID,Long> marks=new HashMap<>(),cooldowns=new HashMap<>();
+    final Map<UUID,Long> marks=new HashMap<>(),cooldowns=new HashMap<>(),shieldHint=new HashMap<>();
     YamlConfiguration data; boolean publico,healthy=true,extra,dirty;
     long clock;
     static final class Hunt {
@@ -207,7 +207,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
             }
         }
     }
-    void retreat(Hunt h){hideBar(h);LivingEntity m=boss(h);h.boss=null;List<UUID> oldAdds=new ArrayList<>(h.adds);h.adds.clear();if(m!=null)m.remove();for(UUID id:oldAdds){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.resetPlayerTime();marks.remove(u);}if(h.trial)hunts.remove(h.owner);}
+    void retreat(Hunt h){hideBar(h);LivingEntity m=boss(h);h.boss=null;List<UUID> oldAdds=new ArrayList<>(h.adds);h.adds.clear();if(m!=null)m.remove();for(UUID id:oldAdds){Entity e=Bukkit.getEntity(id);if(e!=null)e.remove();}for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null)f.resetPlayerTime();marks.remove(u);shieldHint.remove(u);}if(h.trial)hunts.remove(h.owner);}
     void cancel(Player p){Hunt h=hunts.remove(p.getUniqueId());if(h!=null)retreat(h);BossBar b=shownBars.remove(p.getUniqueId());if(b!=null)p.hideBossBar(b);data.set(path(p)+"contract",null);save();}
     void pulse(){clock++;if(clock%5==0&&healthy&&dirty)save();for(Hunt h:new ArrayList<>(hunts.values())){
         Player p=Bukkit.getPlayer(h.owner);if(p==null){if(h.boss!=null||h.trial)retreat(h);continue;}
@@ -215,7 +215,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         LivingEntity m=boss(h);
         if(h.boss!=null&&(m==null||m.isDead()||(!m.isValid()&&clock-h.born>=3)||!m.getLocation().isChunkLoaded()||!nearbyEntity(p,m,48)||clock-h.born>600)){boolean wasTrial=h.trial;retreat(h);p.sendMessage(wasTrial?"§7El jefe de prueba se retiró.":"§7El jefe se retiró. /cazas invocar para volver a intentarlo.");continue;}
         if(m==null){hideBar(h);if(!h.trial&&h.kills<goal(h)&&clock%3==0)p.sendActionBar(LegacyComponentSerializer.legacySection().deserialize("§6Caza: §fmatá "+presas(h.kind)+" §e"+h.kills+"/"+goal(h)));}
-        else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));showBossBar(h,m);if(clock%6==0)ability(h,p,m);if(nearbyEntity(p,m,3))basic(h,p);}
+        else{if(h.shield>0){h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level+" · 🛡 ESCUDO ("+h.shield+" golpes cargados)",NamedTextColor.GOLD));h.bar.color(BossBar.Color.RED);}else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.color(BossBar.Color.PURPLE);}h.bar.progress((float)Math.clamp(m.getHealth()/m.getAttribute(Attribute.MAX_HEALTH).getValue(),0,1));showBossBar(h,m);if(clock%6==0)ability(h,p,m);if(nearbyEntity(p,m,3))basic(h,p);}
     }sweepBars();}
     boolean nearbyEntity(Player p,Entity e,double r){return e!=null&&p.getWorld()==e.getWorld()&&p.getLocation().distanceSquared(e.getLocation())<=r*r;}
     Color bossColor(String kind){return switch(kind){case "colmena"->Color.LIME;case "eclipse"->Color.PURPLE;case "brasas"->Color.ORANGE;default->Color.FUCHSIA;};}
@@ -255,7 +255,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
             }
             case "brasas"->{
                 if(step==0){warn(h,at,"¡Golpe de magma!",Particle.FLAME);later(h,15,()->{area(h,at,4,1.1,null,false);for(int i=1;i<=3;i++)later(h,i*20,()->area(h,at,3,.3,null,false));});}
-                else if(step==1){warn(h,m.getLocation(),"¡Escudo: tres golpes cargados!",Particle.FLAME);later(h,8,()->h.shield=3);later(h,20,()->area(h,m.getLocation(),5,.5,null,false));}
+                else if(step==1){warn(h,m.getLocation(),"¡Escudo de Brasas: 3 golpes cargados para romperlo!",Particle.FLAME);later(h,8,()->{h.shield=3;h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level+" · 🛡 ESCUDO (3 golpes cargados)",NamedTextColor.GOLD));h.bar.color(BossBar.Color.RED);for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null&&nearbyEntity(f,m,48)){f.sendMessage("§6§l🛡 ¡ESCUDO ACTIVO! §eEl jefe es inmune hasta que le rompas el escudo con §f3 golpes cargados cuerpo a cuerpo §7(esperá a que se cargue tu ataque).");f.showTitle(Title.title(Component.text("§6§l🛡 ESCUDO ACTIVO"),Component.text("§eRompelo con 3 golpes cargados cuerpo a cuerpo"),Title.Times.times(Duration.ofMillis(100),Duration.ofMillis(2200),Duration.ofMillis(300))));f.playSound(m.getLocation(),Sound.ITEM_SHIELD_BLOCK,1.2f,.7f);}}});later(h,20,()->area(h,m.getLocation(),5,.5,null,false));}
                 else if(step==2){warn(h,at,"¡Lluvia de magma!",Particle.FLAME,3);later(h,16,()->area(h,at,3,.8,null,false));Location second=at.clone().add(3,0,0);warn(h,second,"¡Segunda caída!",Particle.FLAME,3);later(h,21,()->area(h,second,3,.8,null,false));}
                 else{Location center=m.getLocation();warn(h,center,"¡Erupción!",Particle.FLAME,7);later(h,15,()->area(h,center,7,1.2,null,false));}
             }
@@ -291,7 +291,7 @@ public final class AstralCazas extends JavaPlugin implements Listener {
         Entity attacker=e.getDamageSource().getCausingEntity();Hunt h=encounter(e.getEntity());
         if(h!=null){if(!(attacker instanceof Player p)||!h.fighters.contains(p.getUniqueId())||!eligible(p)){e.setCancelled(true);return;}
             if(e.getEntity().getPersistentDataContainer().has(key("clone"))){e.setCancelled(true);e.getEntity().remove();h.adds.remove(e.getEntity().getUniqueId());return;}
-            if(h.shield>0&&e.getEntity().getUniqueId().equals(h.boss)){e.setCancelled(true);if(e.getDamager() instanceof Player&&p.getAttackCooldown()>=.9){h.shield--;p.sendMessage("§6Escudo: "+h.shield+" golpes restantes.");}return;}}
+            if(h.shield>0&&e.getEntity().getUniqueId().equals(h.boss)){e.setCancelled(true);if(e.getDamager() instanceof Player&&p.getAttackCooldown()>=.9){h.shield--;if(h.shield>0){for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null&&nearbyEntity(f,e.getEntity(),48)){f.sendMessage("§6🛡 ¡Golpe al escudo! Faltan §e"+h.shield+" §6golpes cargados cuerpo a cuerpo.");f.sendActionBar(Component.text("§6🛡 Escudo: faltan "+h.shield+" golpes cargados"));f.playSound(e.getEntity().getLocation(),Sound.BLOCK_ANVIL_LAND,.7f,1.2f);}}}else{h.bar.name(Component.text(cfg(h.kind,"name")+" · Nv "+h.level));h.bar.color(BossBar.Color.PURPLE);for(UUID u:h.fighters){Player f=Bukkit.getPlayer(u);if(f!=null&&nearbyEntity(f,e.getEntity(),48)){f.sendMessage("§a§l¡ESCUDO ROTO! §eAhora podés hacerle daño al jefe.");f.sendActionBar(Component.text("§a§l¡ESCUDO ROTO! Pegale ahora"));f.playSound(e.getEntity().getLocation(),Sound.ITEM_SHIELD_BREAK,1.2f,.9f);}}}}else{long now=System.currentTimeMillis();if(now-shieldHint.getOrDefault(p.getUniqueId(),0L)>=1200){shieldHint.put(p.getUniqueId(),now);String hint=!(e.getDamager() instanceof Player)?"§c🛡 ¡Tiene escudo! §eAcercate y pegale §f"+h.shield+" golpes cargados cuerpo a cuerpo §7(flechas/habilidades no lo rompen).":"§c🛡 ¡Tiene escudo! §eEsperá a que se cargue tu golpe §7(barra llena) — faltan §f"+h.shield+" §7golpes cargados.";p.sendMessage(hint);p.sendActionBar(Component.text("§c🛡 ¡Rompé el escudo! Faltan "+h.shield+" golpes cargados cuerpo a cuerpo"));p.playSound(e.getEntity().getLocation(),Sound.ITEM_SHIELD_BLOCK,1f,.8f);}}return;}}
         Hunt source=attacker==null?null:encounter(attacker);if(source!=null){if(!(e.getEntity() instanceof Player p)||!eligible(p)||!source.fighters.contains(p.getUniqueId())){e.setCancelled(true);return;}if(!strike&&attacker.getUniqueId().equals(source.boss)&&e.getCause()==EntityDamageEvent.DamageCause.ENTITY_ATTACK){
                 e.setCancelled(true);basic(source,p);return;
             }if(marks.getOrDefault(p.getUniqueId(),0L)>System.currentTimeMillis())e.setDamage(e.getDamage()*1.5);}

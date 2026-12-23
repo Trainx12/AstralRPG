@@ -5,16 +5,16 @@ Preparado local. Privado por defecto; sin despliegue ni anuncios. Paper 26.1.2 /
 | Local | Destino | SHA-256 |
 |---|---|---|
 | `build/cazas/astral_rankings.sk` | `plugins/Skript/scripts/astral_rankings.sk` | `533ef984f5024c0767af2f53d23394746e5e0b6702889b7686246af2f29dc2a3` |
-| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `f546de675473863788e13c57fa052695bd4b076a4e762b5a87be9742cf14624b` |
-| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `bfa393c1ea4de140ca9c2d78387875214562f81bb6493bbe84b6cc4c30f97410` |
+| `build/cazas/AstralCazas.jar` | `plugins/AstralCazas.jar` | `2c5de7bc86dc2ce14730b748e542a1cea777dd6f18836c040df0ed4501f34b2d` |
+| `build/cazas/AstralColecciones.jar` | `plugins/AstralColecciones.jar` | `325ccd1f2cb6bdec68b458898eaed5e0c7090a866f985154066d81f8297a1097` |
 | `build/cazas/AstralSets.jar` | `plugins/AstralSets.jar` | `f8ad162a08d71aa661ff1a4c41fbdfb3cbbc912060209a88fdd43e890b040f89` |
 | `build/cazas/cazas-skills.yml` | `plugins/MythicMobs/Skills/cazas-skills.yml` | `42e1e0542b6f21b7973172ffc755927036f6ccf707b0699405c77ddd351b6d86` |
 | `build/cazas/cazas.yml` | `plugins/MythicMobs/Mobs/cazas.yml` | `d22bf0b6a47b65f39551046883e8f3bafb25dda71a915fbcefb9585e72bd1a62` |
 | `build/cazas/config.yml` | `plugins/AstralCazas/config.yml (primera instalación)` | `652fd138fabd4ad5ec34f81681816b51498a39bcf835013d5d500b4c62fbc22f` |
-| `build/cazas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `83c13ee5b92df77b5cc90064c3de7f053082a94db711edb553c1209fc2765b4c` |
+| `build/cazas/guia_astral.yml` | `plugins/DeluxeMenus/gui_menus/guia_astral.yml` | `7e4f76d9b74b5db973bd14a3c19f5a6de611103a762da0ec10a250507dbfe31c` |
 | `build/cazas/model-delta.zip` | `DELTA, no instalar como pack completo` | `c186959f69d07ced9f6377f79d4cc92f2da902705fb40078fadce5d2cabe18f4` |
 | `build/cazas/pack-delta.zip` | `DELTA, no instalar como pack completo` | `b2f1c2807638047e346458774e69ad845e505cd625ccb483d1f8a165d77a55c4` |
-| `build/cazas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `57857b245c4c3cb27a9299fddbb5b38e77999b1efeef9fbfa3513727470cbabf` |
+| `build/cazas/principal.yml` | `plugins/DeluxeMenus/gui_menus/principal.yml` | `6807a91b7b6cd05007420ec8a64bcd2835f5ed3d3d8958ca2cfaf63d62708bb7` |
 | `build/models/astral_rey_colmena.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_rey_colmena.bbmodel` | `5412fc3edf0a9a087833b5846bbdf9fe7c8a89dbc0585464b45f3231b9fefc88` |
 | `build/models/astral_lobo_eclipse.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_lobo_eclipse.bbmodel` | `ce72b097f75164f474f035529bcaed0da9550e81f4d4680ddf6dcee5d5727aba` |
 | `build/models/astral_senor_brasas.bbmodel` (Antigravity existente) | `plugins/BetterModel/models/astral_senor_brasas.bbmodel` | `152de215b363708a7bd936e36fda3988a8221715c575961cf1de59ce2493fd47` |

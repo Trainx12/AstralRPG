@@ -906,10 +906,11 @@ def _png(im):
 def _rod_display(w):
     """Ajuste de mano especifico para canas de pescar (apuntan hacia adelante y arriba)."""
     d = v.display(w)
-    d['thirdperson_righthand'] = {'rotation': [0, -90, 22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
-    d['thirdperson_lefthand'] = {'rotation': [0, 90, -22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
-    d['firstperson_righthand'] = {'rotation': [0, -90, 14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
-    d['firstperson_lefthand'] = {'rotation': [0, 90, -14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
+    # 22/12: la vara, el carrete y el anzuelo se construyen hacia +X; rotar +90 en Y apunta +X hacia -Z (adelante).
+    d['thirdperson_righthand'] = {'rotation': [0, 90, -22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
+    d['thirdperson_lefthand'] = {'rotation': [0, -90, 22], 'translation': [0, 3.5, 1.2], 'scale': [0.85, 0.85, 0.85]}
+    d['firstperson_righthand'] = {'rotation': [0, 90, -14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
+    d['firstperson_lefthand'] = {'rotation': [0, -90, 14], 'translation': [1.2, 3.2, 1.2], 'scale': [0.66, 0.66, 0.66]}
     return d
 
 
