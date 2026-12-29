@@ -1,0 +1,5 @@
+# Solo el endermite marcado en la granja. No alterar su IA ni la de los endermen.
+on damage of endermite with priority highest:
+    if name of world of victim is "world_the_end":
+        if scoreboard tags of victim contains "astral.arsenio":
+            cancel event
