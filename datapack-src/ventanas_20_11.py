@@ -356,7 +356,7 @@ BANCO_BORRAR = {
     'retirar': [(1343, 222, 1456, 244)],
     'mejorar': [(322, 690, 438, 712), (332, 735, 428, 757)],
     'movimiento': [(688, 644, 854, 689), (688, 711, 854, 757)],
-    'cuenta': [],
+    'cuenta': [(1338, 601, 1462, 622)],
 }
 BANCO_ESCALA_X = 162 / 385      # del boton volver (x+55) al borde derecho de la X (x+440) = 9 casillas
 

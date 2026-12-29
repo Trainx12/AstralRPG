@@ -39,8 +39,8 @@ def texto(n):
 
 
 def corto(n):
-    """30k / 1,2M / 2,5B (para texturas y carteles chicos)."""
-    for div, suf in ((1_000_000_000, 'B'), (1_000_000, 'M'), (1_000, 'k')):
+    """30k / 1,2M / 2,5B / 100T / 1Q (para texturas y carteles chicos)."""
+    for div, suf in ((1_000_000_000_000_000, 'Q'), (1_000_000_000_000, 'T'), (1_000_000_000, 'B'), (1_000_000, 'M'), (1_000, 'k')):
         if n >= div:
             v = n / div
             s = f'{v:.2f}'.rstrip('0').rstrip('.') if v < 100 else str(round(v))
@@ -285,9 +285,11 @@ BANCO_INTERES = 0.02
 BANCO_INTERES_MAX = 2_000_000
 BANCO_HORAS = 24
 # (nombre, limite de saldo, costo para subir a este nivel)
+# 29/12 (dueno): 1B se quedo corto; la ultima cuenta (Astral) sube a 1.000.000.000.000.000$ (1 millon de billones / >100 mil billones),
+# exacto al peso en double de Vault/Skript (tope exacto 2^53 - 1 ~= 9e15).
 BANCO_NIVELES = [('Inicial', 50_000_000, 0), ('Oro', 100_000_000, 5_000_000),
                  ('Diamante', 250_000_000, 20_000_000), ('Esmeralda', 500_000_000, 60_000_000),
-                 ('Astral', 1_000_000_000, 200_000_000)]
+                 ('Astral', 1_000_000_000_000_000, 200_000_000)]
 BANCO_TITULO = '&8Banco Astral'
 
 # ------------------------------------------------------------------ tienda (EconomyShopGUI)
@@ -693,6 +695,22 @@ on gamemode change to spectator:
     astral_eco_perder(player)
 
 # ================================================================== Banco Astral
+function astral_banco_fmt(n: number) :: text:
+    set {_n} to floor({_n})
+    if {_n} <= 0:
+        return "0"
+    set {_out} to ""
+    while {_n} >= 1000:
+        set {_r} to mod({_n}, 1000)
+        if {_r} < 10:
+            set {_out} to ".00%{_r}%%{_out}%"
+        else if {_r} < 100:
+            set {_out} to ".0%{_r}%%{_out}%"
+        else:
+            set {_out} to ".%{_r}%%{_out}%"
+        set {_n} to floor({_n} / 1000)
+    return "%{_n}%%{_out}%"
+
 function astral_banco_nivel(p: offline player) :: number:
     return {astral.banco.nivel::%uuid of {_p}%} ? 1
 
@@ -724,8 +742,14 @@ function astral_banco_menu(p: player, vista: text = "banco"):
     set {_s} to astral_banco_saldo({_p})
     set {_n} to astral_banco_nivel({_p})
     set {_lim} to astral_banco_lim({_p})
-    set {_i} to floor(min({_s} * {@interes}, {@interesmax}, {_lim} - {_s}))
+    set {_cap} to max(0, {_lim} - {_s})
+    set {_i} to max(0, floor(min({_s} * {@interes}, {@interesmax}, {_cap})))
     set {_falta} to difference between now and {astral.banco.proximo}
+    set {_sf} to astral_banco_fmt({_s})
+    set {_limf} to astral_banco_fmt({_lim})
+    set {_capf} to astral_banco_fmt({_cap})
+    set {_if} to astral_banco_fmt({_i})
+    set {_bf} to astral_banco_fmt(balance of {_p})
     if {_vista} is "mejorar":
         if {_n} >= {-eco.banco.max}:
             set {_vista} to "cuenta"
@@ -733,22 +757,22 @@ function astral_banco_menu(p: player, vista: text = "banco"):
     if {_vista} is "mejorar":
         set {_tit} to {-banco.titulo::mejorar%{_n}%} ? {_tit}
     set {_inv} to chest inventory with 6 rows named {_tit}
-    set {_cuenta} to "&7Cuenta: &f%{-eco.banco.nombre::%{_n}%}% &7(limite &e%{_lim}%$&7)"
-    set {_int} to "&7Proximo interes: &a+%{_i}%$ &7en &f%{_falta}%"
+    set {_cuenta} to "&7Cuenta: &f%{-eco.banco.nombre::%{_n}%}% &7(limite &e%{_limf}%$&7)"
+    set {_int} to "&7Proximo interes: &a+%{_if}%$ &7en &f%{_falta}%"
     if {_vista} is "banco":
-        set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6&lSaldo del Banco: &e%{_s}%$", ({_cuenta}, {_int} and "&8No se pierde al morir."))
-        set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&8Se pierde la mitad al morir."))
-        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_lim}%$"))
-        astral_banco_tiles({_inv}, 27, 3, 2, "b_depositar", "&a&lDepositar", ("&7Guarda plata en el banco." and "&7Tu plata encima: &e%balance of {_p}%$"))
-        astral_banco_tiles({_inv}, 30, 3, 2, "b_retirar", "&6&lRetirar", ("&7Saca plata del banco." and "&7Saldo: &e%{_s}%$"))
+        set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6&lSaldo del Banco: &e%{_sf}%$", ({_cuenta}, {_int} and "&8No se pierde al morir."))
+        set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%{_bf}%$", ("&8Se pierde la mitad al morir."))
+        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_limf}%$"))
+        astral_banco_tiles({_inv}, 27, 3, 2, "b_depositar", "&a&lDepositar", ("&7Guarda plata en el banco." and "&7Tu plata encima: &e%{_bf}%$"))
+        astral_banco_tiles({_inv}, 30, 3, 2, "b_retirar", "&6&lRetirar", ("&7Saca plata del banco." and "&7Saldo: &e%{_sf}%$"))
         astral_banco_tiles({_inv}, 33, 3, 2, "b_mejorar_cuenta", "&b&lMejorar cuenta", ("&7Mas limite para guardar."))
     else if {_vista} is "depositar" or "retirar":
         if {_vista} is "depositar":
-            set slot 5 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&7Es lo que podes depositar."))
-            set slot 14 of {_inv} to astral_banco_pieza("i_limite", "&6Capacidad: &e%{_lim} - {_s}%$", ({_cuenta}))
+            set slot 5 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%{_bf}%$", ("&7Es lo que podes depositar."))
+            set slot 14 of {_inv} to astral_banco_pieza("i_limite", "&6Capacidad: &e%{_capf}%$", ({_cuenta}))
         else:
-            set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6Saldo del Banco: &e%{_s}%$", ({_int}))
-            set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%balance of {_p}%$", ("&8Se pierde la mitad al morir."))
+            set slot 5 of {_inv} to astral_banco_pieza("i_saldo", "&6Saldo del Banco: &e%{_sf}%$", ({_int}))
+            set slot 14 of {_inv} to astral_banco_pieza("i_encima", "&aPlata encima: &e%{_bf}%$", ("&8Se pierde la mitad al morir."))
         set {_sel} to {-banco.sel::%uuid of {_p}%} ? "todo"
         astral_banco_tiles({_inv}, 27, 3, 1, "b_todo", "&eTodo", ("&7Elegir todo." and "&8(despues CONFIRMAR)"))
         astral_banco_tiles({_inv}, 30, 3, 1, "b_mitad", "&eMitad", ("&7Elegir la mitad." and "&8(despues CONFIRMAR)"))
@@ -759,21 +783,23 @@ function astral_banco_menu(p: player, vista: text = "banco"):
         astral_banco_tiles({_inv}, 38, 5, 1, {_m}, "&a&lConfirmar: %{_sel}%", ("&7%{_vista}% %{_sel}% de tu plata." and "&7Elegido: &f%{_sel}%"))
     else if {_vista} is "mejorar":
         set {_sig} to {_n} + 1
-        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&bNuevo limite: &e%{-eco.banco.lim::%{_sig}%}%$", ("&7Cuenta %{-eco.banco.nombre::%{_sig}%}%"))
-        set slot 14 of {_inv} to astral_banco_pieza("i_saldo", "&6Costo: &e%{-eco.banco.costo::%{_sig}%}%$", ("&7Se paga con tu plata encima."))
-        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta actual: %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_lim}%$"))
-        astral_banco_tiles({_inv}, 40, 5, 1, "b_mejorar", "&b&lMejorar a %{-eco.banco.nombre::%{_sig}%}%", ("&7Costo: &e%{-eco.banco.costo::%{_sig}%}%$"))
+        set {_slimf} to astral_banco_fmt({-eco.banco.lim::%{_sig}%})
+        set {_scosf} to astral_banco_fmt({-eco.banco.costo::%{_sig}%})
+        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&bNuevo limite: &e%{_slimf}%$", ("&7Cuenta %{-eco.banco.nombre::%{_sig}%}%"))
+        set slot 14 of {_inv} to astral_banco_pieza("i_saldo", "&6Costo: &e%{_scosf}%$", ("&7Se paga con tu plata encima."))
+        set slot 23 of {_inv} to astral_banco_pieza("i_cuenta", "&fCuenta actual: %{-eco.banco.nombre::%{_n}%}%", ("&7Limite: &e%{_limf}%$"))
+        astral_banco_tiles({_inv}, 40, 5, 1, "b_mejorar", "&b&lMejorar a %{-eco.banco.nombre::%{_sig}%}%", ("&7Costo: &e%{_scosf}%$"))
     else if {_vista} is "cuenta":
-        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&dLimite: &e%{_lim}%$", ("&7Nivel maximo."))
+        set slot 5 of {_inv} to astral_banco_pieza("i_limite", "&dLimite: &e%{_limf}%$", ("&7Nivel maximo."))
         set slot 14 of {_inv} to astral_banco_pieza("i_saldo", "&6Interes: &e2%% cada 24 h", ({_int}))
-        set slot 23 of {_inv} to astral_banco_pieza("i_encima", "&aTope de interes: &e{@interesmax}$", ("&8Ahorros protegidos en la Banca Astral."))
+        set slot 23 of {_inv} to astral_banco_pieza("i_encima", "&aTope de interes: &e%astral_banco_fmt({@interesmax})%$", ("&8Ahorros protegidos en la Banca Astral."))
     else if {_vista} is "movimiento":
         set {_u} to {-banco.ultimo::%uuid of {_p}%} ? "Sin movimientos"
         set {_k} to 0
         while {_k} < 15:
-            set slot (floor({_k} / 5) * 9 + 2 + mod({_k}, 5)) of {_inv} to astral_banco_pieza("blank", "&a&l%{_u}%", ("&7Nuevo saldo: &e%{_s}%$"))
+            set slot (floor({_k} / 5) * 9 + 2 + mod({_k}, 5)) of {_inv} to astral_banco_pieza("blank", "&a&l%{_u}%", ("&7Nuevo saldo: &e%{_sf}%$"))
             add 1 to {_k}
-        astral_banco_tiles({_inv}, 38, 5, 1, "b_volver_banco", "&eVolver al banco", ("&7Saldo: &e%{_s}%$"))
+        astral_banco_tiles({_inv}, 38, 5, 1, "b_volver_banco", "&eVolver al banco", ("&7Saldo: &e%{_sf}%$"))
     if {_vista} is not "movimiento":
         set slot 45 of {_inv} to astral_banco_pieza("b_atras_0", "&fVolver", ("&7Atras."))
     set slot 53 of {_inv} to astral_banco_pieza("b_cerrar_0", "&cCerrar", (""))
@@ -788,20 +814,32 @@ function astral_banco_mover(p: player, modo: text, v: number):
         if {_v} < 1:
             send "&cNo hay plata para depositar, o tu cuenta llego al limite." to {_p}
             stop
+        set {_antes} to balance of {_p}
         remove {_v} from balance of {_p}
-        set {astral.banco.saldo::%{_u}%} to {_s} + {_v}
-        send "&aDepositaste &e%{_v}%$&a. Saldo del banco: &e%{_s} + {_v}%$" to {_p}
-        set {-banco.ultimo::%{_u}%} to "Depositaste %{_v}%$"
+        set {_real} to min({_v}, round({_antes} - balance of {_p}))
+        if {_real} < 1:
+            send "&cNo se pudo depositar esa cantidad." to {_p}
+            stop
+        set {_nuevo} to {_s} + {_real}
+        set {astral.banco.saldo::%{_u}%} to {_nuevo}
+        send "&aDepositaste &e%astral_banco_fmt({_real})%$&a. Saldo del banco: &e%astral_banco_fmt({_nuevo})%$" to {_p}
+        set {-banco.ultimo::%{_u}%} to "Depositaste %astral_banco_fmt({_real})%$"
     else:
         set {_v} to floor(min({_v}, {_s}))
         if {_v} < 1:
             send "&cNo tenes plata en el banco." to {_p}
             stop
-        set {astral.banco.saldo::%{_u}%} to {_s} - {_v}
+        set {_antes} to balance of {_p}
         add {_v} to balance of {_p}
-        send "&aRetiraste &e%{_v}%$&a. Saldo del banco: &e%{_s} - {_v}%$" to {_p}
-        set {-banco.ultimo::%{_u}%} to "Retiraste %{_v}%$"
-    log "%now% %name of {_p}% %{_u}% %{_modo}% %{_v}% saldo_antes=%{_s}%" to "astral-banco"
+        set {_real} to min({_v}, round(balance of {_p} - {_antes}))
+        if {_real} < 1:
+            send "&cNo podes llevar tanta plata encima (limite de billetera). Retira una cantidad menor." to {_p}
+            stop
+        set {_nuevo} to {_s} - {_real}
+        set {astral.banco.saldo::%{_u}%} to {_nuevo}
+        send "&aRetiraste &e%astral_banco_fmt({_real})%$&a. Saldo del banco: &e%astral_banco_fmt({_nuevo})%$" to {_p}
+        set {-banco.ultimo::%{_u}%} to "Retiraste %astral_banco_fmt({_real})%$"
+    log "%now% %name of {_p}% %{_u}% %{_modo}% %{_real}% saldo_antes=%{_s}%" to "astral-banco"
     play sound "block.chain.place" to {_p}
 
 function astral_banco_mejorar(p: player):
@@ -810,11 +848,11 @@ function astral_banco_mejorar(p: player):
         stop
     set {_c} to {-eco.banco.costo::%{_n} + 1%}
     if balance of {_p} < {_c}:
-        send "&cNecesitas &e%{_c}%$ &cencima para mejorar la cuenta." to {_p}
+        send "&cNecesitas &e%astral_banco_fmt({_c})%$ &cencima para mejorar la cuenta." to {_p}
         stop
     remove {_c} from balance of {_p}
     set {astral.banco.nivel::%uuid of {_p}%} to {_n} + 1
-    send "&b&lCuenta mejorada: &f%{-eco.banco.nombre::%{_n} + 1%}%&b. Nuevo limite: &e%{-eco.banco.lim::%{_n} + 1%}%$" to {_p}
+    send "&b&lCuenta mejorada: &f%{-eco.banco.nombre::%{_n} + 1%}%&b. Nuevo limite: &e%astral_banco_fmt({-eco.banco.lim::%{_n} + 1%})%$" to {_p}
     log "%now% %name of {_p}% %uuid of {_p}% mejora nivel=%{_n} + 1% costo=%{_c}%" to "astral-banco"
     play sound "entity.player.levelup" to {_p}
 
@@ -836,7 +874,7 @@ command /astralbanco <text> [<text>]:
             stop
         if arg-1 is "info":
             set {_o} to arg-2 parsed as offline player
-            send "[Banco] %arg-2%: saldo %astral_banco_saldo({_o})%$, cuenta %{-eco.banco.nombre::%astral_banco_nivel({_o})%}%, limite %astral_banco_lim({_o})%$. Proximo interes: %{astral.banco.proximo}%" to sender
+            send "[Banco] %arg-2%: saldo %astral_banco_fmt(astral_banco_saldo({_o}))%$, cuenta %{-eco.banco.nombre::%astral_banco_nivel({_o})%}%, limite %astral_banco_fmt(astral_banco_lim({_o}))%$. Proximo interes: %{astral.banco.proximo}%" to sender
             stop
         send "Uso: astralbanco info <jugador> | astralbanco abrir <jugador>" to sender
 

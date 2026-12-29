@@ -145,8 +145,15 @@ class Skript(unittest.TestCase):
         self.assertIn('perdida: 0.5', self.sk)
 
     def test_banco(self):
+        lim_max = E.BANCO_NIVELES[-1][1]
+        self.assertGreater(lim_max, 100_000_000_000_000)   # > 100 mil billones (100T)
+        self.assertEqual(lim_max, 1_000_000_000_000_000)   # 1 millon de billones (1Q), exacto en double
+        self.assertEqual(E.corto(100_000_000_000_000), '100T')
+        self.assertEqual(E.corto(lim_max), '1Q')
         for frag in ('command /banco:', 'command /astralbanco', 'every 1 minute:', '{astral.banco.saldo::',
-                     'log "', 'set {-eco.banco.lim::5} to 1000000000', 'set {-eco.banco.costo::5} to 200000000'):
+                     'function astral_banco_fmt(', 'log "', f'set {{-eco.banco.lim::5}} to {lim_max}',
+                     'set {-eco.banco.costo::5} to 200000000',
+                     'set {_real} to min({_v}, round(balance of {_p} - {_antes}))'):
             self.assertIn(frag, self.sk)
         self.assertNotIn('{-astral.banco.saldo', self.sk)  # persistente, nunca en memoria
 
