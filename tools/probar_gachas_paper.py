@@ -51,7 +51,7 @@ def run(java, base, pity_only=False):
         if '_garantia' in source.stem:
             rewards = [r for r in rewards if r[0] in ('epic', 'legendary')]
         for reward, prize in zip(rewards, data['Crate']['Prizes'].values(), strict=True):
-            prize['Commands'] = [f'gachaprobe reward {gid} {reward[0]} {source.stem}'] + [c for c in prize['Commands'] if c.startswith(('scoreboard ', 'astralgacha '))]
+            prize['Commands'] = [f'gachaprobe reward {gid} {reward[0]} {source.stem}'] + [c for c in prize['Commands'] if c.startswith('scoreboard ') or (c.startswith('astralgacha ') and ' ack ' in c)]
         (crates/source.name).write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False), 'utf8')
     deps = [*server.joinpath('libraries').rglob('*.jar'), *server.joinpath('versions').rglob('*.jar'), plugins/'CrazyCrates.jar']
     subprocess.run([str(java), '-m', 'jdk.compiler/com.sun.tools.javac.Main', '-encoding', 'UTF-8', '-classpath', os.pathsep.join(map(str, deps)), '-d', str(work), str(ROOT/'datapack-src/test_runtime/GachaProbe.java')], check=True)

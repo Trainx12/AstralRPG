@@ -965,6 +965,33 @@ items:
     - '[console] astralgacha %player_name% gacha_monturas 50 false<delay=3>'
     - '[message] &7Gira la ruleta... cuando termine te llegan los otros &e49&7 premios.'
     - '[message] &aListo: &f50 tiradas &aen la Gacha de Monturas.<delay=142>'
+  'premios_filtro':
+    material: CHEST
+    slot: 49
+    amount: 1
+    display_name: '&6&lPremios y Auto-eliminar'
+    lore:
+    - '&7Todos los premios y su probabilidad.'
+    - '&cMarca los que quieras eliminar al salir.'
+    - ''
+    - '&eClic para abrir'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    item_model: 'astral:menu/icon_premios'
+    priority: 1
+    view_requirement:
+      minimum_requirements: 1
+      requirements:
+        dueno:
+          type: string equals ignorecase
+          input: '%player_name%'
+          output: 'ByTrainx'
+        permiso:
+          type: has permission
+          permission: astral.gacha.filtro
+    click_commands:
+    - '[close]'
+    - '[console] astralgacha %player_name% gacha_monturas preview gacha_monturas_mas<delay=3>'
   'premios':
     material: CHEST
     slot: 49
@@ -975,9 +1002,10 @@ items:
     item_flags:
     - HIDE_ATTRIBUTES
     item_model: 'astral:menu/icon_premios'
+    priority: 2
     click_commands:
     - '[close]'
-    - '[console] sudo %player_name% crates preview gacha_monturas<delay=3>'
+    - '[console] astralgacha %player_name% gacha_monturas preview gacha_monturas_mas<delay=3>'
   'saldo':
     material: GOLD_NUGGET
     slot: 8

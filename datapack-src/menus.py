@@ -123,8 +123,15 @@ def gacha_menu(gid, g, volver=('bazar', '&fVolver al Bazar'), menu_cmd=None):
                        "" if t == 1 else "&8Gira 1 ruleta y despues llegan los demas premios", "", "&eClic para tirar"],
                       extra={"item_model":q(f'astral:servicios/{gid}_x{t}_{index}'),
                              "click_requirement": requisito_plata(costo), "click_commands": [c+'<delay=3>' if 'astralgacha ' in c else c for c in cmds]})
+    menu_id = menu_cmd.removeprefix("astralmenu_") if menu_cmd else gid
+    filtro_view = ("\n      minimum_requirements: 1\n      requirements:\n        dueno:\n          type: string equals ignorecase\n          input: '%player_name%'\n          output: 'ByTrainx'\n        permiso:\n          type: has permission\n          permission: astral.gacha.filtro")
+    items += item("premios_filtro", "CHEST", 49, "&6&lPremios y Auto-eliminar",
+                  ["&7Todos los premios y su probabilidad.", "&cMarca los que quieras eliminar al salir.", "", "&eClic para abrir"],
+                  extra={"item_model": q('astral:menu/icon_premios'), "priority": 1, "view_requirement": filtro_view,
+                         "click_commands": ["[close]", f"[console] astralgacha {P} {gid} preview {menu_id}<delay=3>"]})
     items += item("premios", "CHEST", 49, "&6&lVer premios", ["&7Todos los premios y su probabilidad"],
-                  extra={"item_model":q('astral:menu/icon_premios'),"click_commands": ["[close]", f"[console] sudo {P} crates preview {gid}<delay=3>"]})
+                  extra={"item_model": q('astral:menu/icon_premios'), "priority": 2,
+                         "click_commands": ["[close]", f"[console] astralgacha {P} {gid} preview {menu_id}<delay=3>"]})
     items += item('saldo','GOLD_NUGGET',8,'&6Tu saldo',['&e%vault_eco_balance_formatted%$'],extra={'update':'true'})
     items += item('garantia','ENDER_EYE',47,'&dGarantia',[f'&7Tu progreso: &e{SCORE.format(o)}&7/{n}',
                   '&7Un Epico o Legendario reinicia el contador.'],extra={'update':'true'})

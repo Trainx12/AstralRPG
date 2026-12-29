@@ -27,8 +27,7 @@ Crate:
       value: "block.enchantment_table.use"
       volume: 1.0
       pitch: 1.0
-  Prize-Message:
-    - "<gray>Ganaste <white>%reward% <gray>en la <#B07CFF><bold>Gacha de Armas<gray>!"
+  Prize-Message: []
   Prize-Commands: []
   Settings:
     Tracking-Crate-Opening: false
@@ -126,9 +125,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/espada_5"
+        - "astralgacha %player% gacha_rpg deliver espada_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Espada V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "2":
       DisplayName: "<gold><bold>Baston V"
@@ -153,9 +151,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/baston_5"
+        - "astralgacha %player% gacha_rpg deliver baston_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Baston V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "3":
       DisplayName: "<gold><bold>Arco V"
@@ -180,9 +177,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/arco_5"
+        - "astralgacha %player% gacha_rpg deliver arco_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Arco V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "4":
       DisplayName: "<gold><bold>Hacha V"
@@ -207,9 +203,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/hacha_5"
+        - "astralgacha %player% gacha_rpg deliver hacha_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Hacha V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "5":
       DisplayName: "<gold><bold>Lanza V"
@@ -234,9 +229,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/lanza_5"
+        - "astralgacha %player% gacha_rpg deliver lanza_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Lanza V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "6":
       DisplayName: "<gold><bold>Guadana V"
@@ -261,9 +255,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/guadana_5"
+        - "astralgacha %player% gacha_rpg deliver guadana_v"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Guadana V',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "7":
       DisplayName: "<gold><bold>Chispa Astral x2"
@@ -288,10 +281,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0595
       Commands:
-        - "loot give %player% loot astral:item/chispa_astral"
-        - "loot give %player% loot astral:item/chispa_astral"
+        - "astralgacha %player% gacha_rpg deliver chispa_astral_x2"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Chispa Astral x2',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "8":
       DisplayName: "<gold><bold>Nucleo de Furia Pura"
@@ -316,9 +307,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0476
       Commands:
-        - "loot give %player% loot astral:item/nucleo_furia_pura"
+        - "astralgacha %player% gacha_rpg deliver nucleo_de_furia_pura"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Nucleo de Furia Pura',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "9":
       DisplayName: "<gold><bold>Guadana Umbria"
@@ -343,9 +333,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.0357
       Commands:
-        - "loot give %player% loot astral:item/guadana_umbria"
+        - "astralgacha %player% gacha_rpg deliver guadana_umbria"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Guadana Umbria',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "10":
       DisplayName: "<light_purple><bold>Nucleo Astral"
@@ -370,9 +359,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.3933
       Commands:
-        - "loot give %player% loot astral:item/nucleo_astral"
+        - "astralgacha %player% gacha_rpg deliver nucleo_astral"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Nucleo Astral',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "11":
       DisplayName: "<light_purple><bold>Gema Umbria Perfecta"
@@ -397,9 +385,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.3933
       Commands:
-        - "loot give %player% loot astral:item/gema_umbria_perfecta"
+        - "astralgacha %player% gacha_rpg deliver gema_umbria_perfecta"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Gema Umbria Perfecta',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "12":
       DisplayName: "<light_purple><bold>Gema Luminica Perfecta"
@@ -424,9 +411,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.3933
       Commands:
-        - "loot give %player% loot astral:item/gema_luminica_perfecta"
+        - "astralgacha %player% gacha_rpg deliver gema_luminica_perfecta"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Gema Luminica Perfecta',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "13":
       DisplayName: "<light_purple><bold>Espada IV"
@@ -451,9 +437,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/espada_4"
+        - "astralgacha %player% gacha_rpg deliver espada_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Espada IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "14":
       DisplayName: "<light_purple><bold>Baston IV"
@@ -478,9 +463,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/baston_4"
+        - "astralgacha %player% gacha_rpg deliver baston_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Baston IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "15":
       DisplayName: "<light_purple><bold>Arco IV"
@@ -505,9 +489,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/arco_4"
+        - "astralgacha %player% gacha_rpg deliver arco_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Arco IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "16":
       DisplayName: "<light_purple><bold>Hacha IV"
@@ -532,9 +515,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/hacha_4"
+        - "astralgacha %player% gacha_rpg deliver hacha_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Hacha IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "17":
       DisplayName: "<light_purple><bold>Lanza IV"
@@ -559,9 +541,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/lanza_4"
+        - "astralgacha %player% gacha_rpg deliver lanza_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Lanza IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "18":
       DisplayName: "<light_purple><bold>Guadana IV"
@@ -586,9 +567,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.236
       Commands:
-        - "loot give %player% loot astral:item/guadana_4"
+        - "astralgacha %player% gacha_rpg deliver guadana_iv"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Guadana IV',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "19":
       DisplayName: "<light_purple><bold>Talisman de Vida III"
@@ -613,9 +593,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.1966
       Commands:
-        - "loot give %player% loot astral:item/talisman_vida_3"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_vida_iii"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Talisman de Vida III',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "20":
       DisplayName: "<light_purple><bold>Talisman de Furia III"
@@ -640,9 +619,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.1966
       Commands:
-        - "loot give %player% loot astral:item/talisman_furia_3"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_furia_iii"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Talisman de Furia III',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "21":
       DisplayName: "<light_purple><bold>Talisman de Roca III"
@@ -667,9 +645,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.1966
       Commands:
-        - "loot give %player% loot astral:item/talisman_roca_3"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_roca_iii"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Talisman de Roca III',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "22":
       DisplayName: "<light_purple><bold>Talisman de Viento III"
@@ -694,9 +671,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.1966
       Commands:
-        - "loot give %player% loot astral:item/talisman_viento_3"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_viento_iii"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Talisman de Viento III',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "23":
       DisplayName: "<light_purple><bold>Barril de Experiencia"
@@ -721,9 +697,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.118
       Commands:
-        - "loot give %player% loot astral:item/barril_xp"
+        - "astralgacha %player% gacha_rpg deliver barril_de_experiencia"
         - "scoreboard players set %player% pity_rpg 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Armas',color:'#B07CFF'},{text:': ',color:'gray'},{text:'Barril de Experiencia',color:'white'}]"
         - "astralgacha %player% gacha_rpg ack false"
     "24":
       DisplayName: "<aqua><bold>Cristal Refinado x1"
@@ -746,7 +721,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.8871
       Commands:
-        - "loot give %player% loot astral:item/cristal_refinado"
+        - "astralgacha %player% gacha_rpg deliver cristal_refinado_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "25":
       DisplayName: "<aqua><bold>Gema Luminica x1"
@@ -769,7 +744,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.8871
       Commands:
-        - "loot give %player% loot astral:item/gema_luminica"
+        - "astralgacha %player% gacha_rpg deliver gema_luminica_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "26":
       DisplayName: "<aqua><bold>Corazon Shulker x1"
@@ -792,7 +767,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.8871
       Commands:
-        - "loot give %player% loot astral:item/corazon_shulker"
+        - "astralgacha %player% gacha_rpg deliver corazon_shulker_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "27":
       DisplayName: "<aqua><bold>Alma Corrupta x1"
@@ -815,7 +790,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.8871
       Commands:
-        - "loot give %player% loot astral:item/alma_corrupta"
+        - "astralgacha %player% gacha_rpg deliver alma_corrupta_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "28":
       DisplayName: "<aqua><bold>Netherita Reforzada x1"
@@ -838,7 +813,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.8871
       Commands:
-        - "loot give %player% loot astral:item/netherita_reforzada"
+        - "astralgacha %player% gacha_rpg deliver netherita_reforzada_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "29":
       DisplayName: "<aqua><bold>Espada II"
@@ -861,7 +836,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/espada_2"
+        - "astralgacha %player% gacha_rpg deliver espada_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "30":
       DisplayName: "<aqua><bold>Espada III"
@@ -884,7 +859,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/espada_3"
+        - "astralgacha %player% gacha_rpg deliver espada_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "31":
       DisplayName: "<aqua><bold>Baston II"
@@ -907,7 +882,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/baston_2"
+        - "astralgacha %player% gacha_rpg deliver baston_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "32":
       DisplayName: "<aqua><bold>Baston III"
@@ -930,7 +905,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/baston_3"
+        - "astralgacha %player% gacha_rpg deliver baston_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "33":
       DisplayName: "<aqua><bold>Arco II"
@@ -953,7 +928,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/arco_2"
+        - "astralgacha %player% gacha_rpg deliver arco_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "34":
       DisplayName: "<aqua><bold>Arco III"
@@ -976,7 +951,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/arco_3"
+        - "astralgacha %player% gacha_rpg deliver arco_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "35":
       DisplayName: "<aqua><bold>Hacha II"
@@ -999,7 +974,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/hacha_2"
+        - "astralgacha %player% gacha_rpg deliver hacha_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "36":
       DisplayName: "<aqua><bold>Hacha III"
@@ -1022,7 +997,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/hacha_3"
+        - "astralgacha %player% gacha_rpg deliver hacha_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "37":
       DisplayName: "<aqua><bold>Lanza II"
@@ -1045,7 +1020,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/lanza_2"
+        - "astralgacha %player% gacha_rpg deliver lanza_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "38":
       DisplayName: "<aqua><bold>Lanza III"
@@ -1068,7 +1043,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/lanza_3"
+        - "astralgacha %player% gacha_rpg deliver lanza_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "39":
       DisplayName: "<aqua><bold>Guadana II"
@@ -1091,7 +1066,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.5323
       Commands:
-        - "loot give %player% loot astral:item/guadana_2"
+        - "astralgacha %player% gacha_rpg deliver guadana_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "40":
       DisplayName: "<aqua><bold>Guadana III"
@@ -1114,7 +1089,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.2661
       Commands:
-        - "loot give %player% loot astral:item/guadana_3"
+        - "astralgacha %player% gacha_rpg deliver guadana_iii"
         - "astralgacha %player% gacha_rpg ack false"
     "41":
       DisplayName: "<aqua><bold>Talisman de Vida II"
@@ -1137,7 +1112,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.4435
       Commands:
-        - "loot give %player% loot astral:item/talisman_vida_2"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_vida_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "42":
       DisplayName: "<aqua><bold>Talisman de Furia II"
@@ -1160,7 +1135,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.4435
       Commands:
-        - "loot give %player% loot astral:item/talisman_furia_2"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_furia_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "43":
       DisplayName: "<aqua><bold>Talisman de Roca II"
@@ -1183,7 +1158,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.4435
       Commands:
-        - "loot give %player% loot astral:item/talisman_roca_2"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_roca_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "44":
       DisplayName: "<aqua><bold>Talisman de Viento II"
@@ -1206,7 +1181,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 0.4435
       Commands:
-        - "loot give %player% loot astral:item/talisman_viento_2"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_viento_ii"
         - "astralgacha %player% gacha_rpg ack false"
     "45":
       DisplayName: "<green><bold>Cristal Arcano x1"
@@ -1229,7 +1204,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/cristal_arcano"
+        - "astralgacha %player% gacha_rpg deliver cristal_arcano_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "46":
       DisplayName: "<green><bold>Gema Umbria x1"
@@ -1252,7 +1227,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/gema_umbria"
+        - "astralgacha %player% gacha_rpg deliver gema_umbria_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "47":
       DisplayName: "<green><bold>Esencia Elite x2"
@@ -1275,8 +1250,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/esencia_elite"
-        - "loot give %player% loot astral:item/esencia_elite"
+        - "astralgacha %player% gacha_rpg deliver esencia_elite_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "48":
       DisplayName: "<green><bold>Nucleo Furia x1"
@@ -1299,7 +1273,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/nucleo_furia"
+        - "astralgacha %player% gacha_rpg deliver nucleo_furia_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "49":
       DisplayName: "<green><bold>Fragmento Astral x3"
@@ -1322,9 +1296,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/fragmento_astral"
-        - "loot give %player% loot astral:item/fragmento_astral"
-        - "loot give %player% loot astral:item/fragmento_astral"
+        - "astralgacha %player% gacha_rpg deliver fragmento_astral_x3"
         - "astralgacha %player% gacha_rpg ack false"
     "50":
       DisplayName: "<green><bold>Nucleo Eolico x1"
@@ -1347,7 +1319,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/nucleo_eolico"
+        - "astralgacha %player% gacha_rpg deliver nucleo_eolico_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "51":
       DisplayName: "<green><bold>Madera Estelar x4"
@@ -1370,10 +1342,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/madera_estelar"
-        - "loot give %player% loot astral:item/madera_estelar"
-        - "loot give %player% loot astral:item/madera_estelar"
-        - "loot give %player% loot astral:item/madera_estelar"
+        - "astralgacha %player% gacha_rpg deliver madera_estelar_x4"
         - "astralgacha %player% gacha_rpg ack false"
     "52":
       DisplayName: "<green><bold>Shadowsteel x2"
@@ -1396,8 +1365,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 2.1186
       Commands:
-        - "loot give %player% loot astral:item/shadowsteel"
-        - "loot give %player% loot astral:item/shadowsteel"
+        - "astralgacha %player% gacha_rpg deliver shadowsteel_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "53":
       DisplayName: "<green><bold>Talisman de Vida I"
@@ -1420,7 +1388,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.2712
       Commands:
-        - "loot give %player% loot astral:item/talisman_vida_1"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_vida_i"
         - "astralgacha %player% gacha_rpg ack false"
     "54":
       DisplayName: "<green><bold>Talisman de Furia I"
@@ -1443,7 +1411,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.2712
       Commands:
-        - "loot give %player% loot astral:item/talisman_furia_1"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_furia_i"
         - "astralgacha %player% gacha_rpg ack false"
     "55":
       DisplayName: "<green><bold>Talisman de Roca I"
@@ -1466,7 +1434,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.2712
       Commands:
-        - "loot give %player% loot astral:item/talisman_roca_1"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_roca_i"
         - "astralgacha %player% gacha_rpg ack false"
     "56":
       DisplayName: "<green><bold>Talisman de Viento I"
@@ -1489,7 +1457,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.2712
       Commands:
-        - "loot give %player% loot astral:item/talisman_viento_1"
+        - "astralgacha %player% gacha_rpg deliver talisman_de_viento_i"
         - "astralgacha %player% gacha_rpg ack false"
     "57":
       DisplayName: "<green><bold>Frasco de Experiencia Grande"
@@ -1512,7 +1480,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.9068
       Commands:
-        - "loot give %player% loot astral:item/frasco_xp_grande"
+        - "astralgacha %player% gacha_rpg deliver frasco_de_experiencia_grande"
         - "astralgacha %player% gacha_rpg ack false"
     "58":
       DisplayName: "<green><bold>Frasco de Experiencia Gigante"
@@ -1535,7 +1503,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 1.0593
       Commands:
-        - "loot give %player% loot astral:item/frasco_xp_gigante"
+        - "astralgacha %player% gacha_rpg deliver frasco_de_experiencia_gigante"
         - "astralgacha %player% gacha_rpg ack false"
     "59":
       DisplayName: "<white><bold>Cuero Tratado x4"
@@ -1558,10 +1526,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/cuero_tratado"
-        - "loot give %player% loot astral:item/cuero_tratado"
-        - "loot give %player% loot astral:item/cuero_tratado"
-        - "loot give %player% loot astral:item/cuero_tratado"
+        - "astralgacha %player% gacha_rpg deliver cuero_tratado_x4"
         - "astralgacha %player% gacha_rpg ack false"
     "60":
       DisplayName: "<white><bold>Palo Reforzado x2"
@@ -1584,8 +1549,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/palo_reforzado"
-        - "loot give %player% loot astral:item/palo_reforzado"
+        - "astralgacha %player% gacha_rpg deliver palo_reforzado_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "61":
       DisplayName: "<white><bold>Fragmento Cristal x4"
@@ -1608,10 +1572,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/fragmento_cristal"
-        - "loot give %player% loot astral:item/fragmento_cristal"
-        - "loot give %player% loot astral:item/fragmento_cristal"
-        - "loot give %player% loot astral:item/fragmento_cristal"
+        - "astralgacha %player% gacha_rpg deliver fragmento_cristal_x4"
         - "astralgacha %player% gacha_rpg ack false"
     "62":
       DisplayName: "<white><bold>Gema Umbria Fragmentada x2"
@@ -1634,8 +1595,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/gema_umbria_fragmentada"
-        - "loot give %player% loot astral:item/gema_umbria_fragmentada"
+        - "astralgacha %player% gacha_rpg deliver gema_umbria_fragmentada_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "63":
       DisplayName: "<white><bold>Polvo Astral x2"
@@ -1658,8 +1618,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/polvo_astral"
-        - "loot give %player% loot astral:item/polvo_astral"
+        - "astralgacha %player% gacha_rpg deliver polvo_astral_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "64":
       DisplayName: "<white><bold>Fragmento Umbrio x3"
@@ -1682,9 +1641,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/fragmento_umbrio"
-        - "loot give %player% loot astral:item/fragmento_umbrio"
-        - "loot give %player% loot astral:item/fragmento_umbrio"
+        - "astralgacha %player% gacha_rpg deliver fragmento_umbrio_x3"
         - "astralgacha %player% gacha_rpg ack false"
     "65":
       DisplayName: "<white><bold>Netherita Fundida x1"
@@ -1707,7 +1664,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/netherita_fundida"
+        - "astralgacha %player% gacha_rpg deliver netherita_fundida_x1"
         - "astralgacha %player% gacha_rpg ack false"
     "66":
       DisplayName: "<white><bold>Esencia Nether x2"
@@ -1730,8 +1687,7 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 6.5217
       Commands:
-        - "loot give %player% loot astral:item/esencia_nether"
-        - "loot give %player% loot astral:item/esencia_nether"
+        - "astralgacha %player% gacha_rpg deliver esencia_nether_x2"
         - "astralgacha %player% gacha_rpg ack false"
     "67":
       DisplayName: "<white><bold>Frasco de Experiencia Pequeno"
@@ -1754,5 +1710,5 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 50 tiradas"
       Weight: 7.8261
       Commands:
-        - "loot give %player% loot astral:item/frasco_xp_pequeno"
+        - "astralgacha %player% gacha_rpg deliver frasco_de_experiencia_pequeno"
         - "astralgacha %player% gacha_rpg ack false"

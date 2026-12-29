@@ -2,16 +2,16 @@
 
 AST_GACHA_RPG_INFO:
   Skills:
-  - 'command{c="sudo <trigger.name> crates preview gacha_rpg"} @self'
+  - 'command{c="astralgacha <trigger.name> gacha_rpg preview none"} @self'
   - 'message{m="&7Tu garantia en esta gacha: &e<trigger.score.pity_rpg>&7/50"} @trigger'
 
 AST_GACHA_MONTURAS_INFO:
   Skills:
-  - 'command{c="sudo <trigger.name> crates preview gacha_monturas"} @self'
+  - 'command{c="astralgacha <trigger.name> gacha_monturas preview none"} @self'
   - 'message{m="&7Tu garantia en esta gacha: &e<trigger.score.pity_monturas>&7/40"} @trigger'
 
 AST_GACHA_COSMETICOS_INFO:
   Skills:
-  - 'command{c="sudo <trigger.name> crates preview gacha_cosmeticos"} @self'
+  - 'command{c="astralgacha <trigger.name> gacha_cosmeticos preview none"} @self'
   - 'message{m="&7Tu garantia en esta gacha: &e<trigger.score.pity_cosmeticos>&7/20"} @trigger'
 

@@ -27,8 +27,7 @@ Crate:
       value: "entity.experience_orb.pickup"
       volume: 1.0
       pitch: 1.0
-  Prize-Message:
-    - "<gray>Ganaste <white>%reward% <gray>en la <#7ED957><bold>Gacha de Monturas<gray>!"
+  Prize-Message: []
   Prize-Commands: []
   Settings:
     Tracking-Crate-Opening: false
@@ -126,9 +125,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 3.4091
       Commands:
-        - "mascotaadmin premio brujita %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_brujita_estelar"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Brujita Estelar',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "2":
       DisplayName: "<gold><bold>Montura voladora: Pterodactilo"
@@ -153,10 +151,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 5.6818
       Commands:
-        - "mm egg give %player% astral_pterodactilo 1"
-        - "give %player% minecraft:saddle 1"
+        - "astralgacha %player% gacha_monturas deliver montura_voladora_pterodactilo"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Montura voladora: Pterodactilo',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "3":
       DisplayName: "<gold><bold>Mascota 3D: Fenix"
@@ -181,9 +177,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 3.4091
       Commands:
-        - "mascotaadmin premio fenix %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_fenix"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Fenix',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "4":
       DisplayName: "<light_purple><bold>Mascota 3D: Bombardero Musgoso"
@@ -208,9 +203,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "mascotaadmin premio bombardero %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_bombardero_musgoso"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Bombardero Musgoso',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "5":
       DisplayName: "<light_purple><bold>Mascota 3D: Zorro Encapuchado"
@@ -235,9 +229,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "mascotaadmin premio encapuchado %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_zorro_encapuchado"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Zorro Encapuchado',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "6":
       DisplayName: "<light_purple><bold>Mascota 3D: Cubito de Micelio"
@@ -262,9 +255,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "mascotaadmin premio micelio %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_cubito_de_micelio"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Cubito de Micelio',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "7":
       DisplayName: "<light_purple><bold>Mascota 3D: Honguito Errante"
@@ -289,9 +281,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 14.1892
       Commands:
-        - "mascotaadmin premio honguito %player%"
+        - "astralgacha %player% gacha_monturas deliver mascota_3d_honguito_errante"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Mascota 3D: Honguito Errante',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "8":
       DisplayName: "<light_purple><bold>Montura voladora: Gran Ave"
@@ -316,10 +307,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 23.6486
       Commands:
-        - "mm egg give %player% astral_ave 1"
-        - "give %player% minecraft:saddle 1"
+        - "astralgacha %player% gacha_monturas deliver montura_voladora_gran_ave"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Montura voladora: Gran Ave',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"
     "9":
       DisplayName: "<light_purple><bold>Barril de Experiencia"
@@ -344,7 +333,6 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 40 tiradas"
       Weight: 7.0946
       Commands:
-        - "loot give %player% loot astral:item/barril_xp"
+        - "astralgacha %player% gacha_monturas deliver barril_de_experiencia"
         - "scoreboard players set %player% pity_monturas 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Monturas',color:'#7ED957'},{text:': ',color:'gray'},{text:'Barril de Experiencia',color:'white'}]"
         - "astralgacha %player% gacha_monturas ack false"

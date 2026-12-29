@@ -27,8 +27,7 @@ Crate:
       value: "ui.toast.challenge_complete"
       volume: 1.0
       pitch: 1.0
-  Prize-Message:
-    - "<gray>Ganaste <white>%reward% <gray>en la <#FF7BD5><bold>Gacha de Cosmeticos<gray>!"
+  Prize-Message: []
   Prize-Commands: []
   Settings:
     Tracking-Crate-Opening: false
@@ -126,10 +125,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 7.8125
       Commands:
-        - "lp user %player% permission set astral.cosmetico.titulo.astral true"
-        - "tellraw %player% {\"text\":\"Titulo ASTRAL desbloqueado. Puedes elegirlo con /cosmeticos sin perder los anteriores.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver titulo_astral"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Titulo «ASTRAL»',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "2":
       DisplayName: "<gold><bold>Cabeza de Dragon"
@@ -154,9 +151,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 4.6875
       Commands:
-        - "give %player% minecraft:dragon_head 1"
+        - "astralgacha %player% gacha_cosmeticos deliver cabeza_de_dragon"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Legendario',color:'gold',bold:true},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Cabeza de Dragon',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "3":
       DisplayName: "<light_purple><bold>Titulo «Campeon»"
@@ -181,10 +177,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 13.4615
       Commands:
-        - "lp user %player% permission set astral.cosmetico.titulo.campeon true"
-        - "tellraw %player% {\"text\":\"Titulo Campeon desbloqueado. Puedes elegirlo con /cosmeticos sin perder los anteriores.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver titulo_campeon"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Titulo «Campeon»',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "4":
       DisplayName: "<light_purple><bold>Titulo «Senor del Abismo»"
@@ -209,10 +203,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 13.4615
       Commands:
-        - "lp user %player% permission set astral.cosmetico.titulo.senor_del_abismo true"
-        - "tellraw %player% {\"text\":\"Titulo Senor del Abismo desbloqueado. Puedes elegirlo con /cosmeticos sin perder los anteriores.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver titulo_senor_del_abismo"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Titulo «Senor del Abismo»',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "5":
       DisplayName: "<light_purple><bold>Cabeza de Frankenstein"
@@ -237,10 +229,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.frankenstein true"
-        - "tellraw %player% {\"text\":\"Cabeza de Frankenstein desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver cabeza_de_frankenstein"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Cabeza de Frankenstein',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "6":
       DisplayName: "<light_purple><bold>Sombrero de Bruja"
@@ -265,10 +255,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.bruja true"
-        - "tellraw %player% {\"text\":\"Sombrero de Bruja desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver sombrero_de_bruja"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Sombrero de Bruja',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "7":
       DisplayName: "<light_purple><bold>Cuernos de Diablo"
@@ -293,10 +281,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.diablo true"
-        - "tellraw %player% {\"text\":\"Cuernos de Diablo desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver cuernos_de_diablo"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Cuernos de Diablo',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "8":
       DisplayName: "<light_purple><bold>Capucha de Ilusionista"
@@ -321,10 +307,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.illusioner true"
-        - "tellraw %player% {\"text\":\"Capucha de Ilusionista desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver capucha_de_ilusionista"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Capucha de Ilusionista',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "9":
       DisplayName: "<light_purple><bold>Capucha de Vindicador"
@@ -349,10 +333,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.vindicator true"
-        - "tellraw %player% {\"text\":\"Capucha de Vindicador desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver capucha_de_vindicador"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Capucha de Vindicador',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "10":
       DisplayName: "<light_purple><bold>Sombrero de Carnivora"
@@ -377,10 +359,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "lp user %player% permission set astral.cosmetico.sombrero.carnivora true"
-        - "tellraw %player% {\"text\":\"Sombrero de Carnivora desbloqueado. Equipalo desde /cosmeticos.\",\"color\":\"light_purple\"}"
+        - "astralgacha %player% gacha_cosmeticos deliver sombrero_de_carnivora"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Sombrero de Carnivora',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "11":
       DisplayName: "<light_purple><bold>Molde de adorno: silence"
@@ -405,9 +385,8 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 8.0769
       Commands:
-        - "give %player% minecraft:silence_armor_trim_smithing_template 1"
+        - "astralgacha %player% gacha_cosmeticos deliver molde_de_adorno_silence"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Molde de adorno: silence',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"
     "12":
       DisplayName: "<light_purple><bold>Barril de Experiencia"
@@ -432,7 +411,6 @@ Crate:
         - "<dark_purple>Garantia: <light_purple>Epico seguro cada 20 tiradas"
       Weight: 4.0385
       Commands:
-        - "loot give %player% loot astral:item/barril_xp"
+        - "astralgacha %player% gacha_cosmeticos deliver barril_de_experiencia"
         - "scoreboard players set %player% pity_cosmeticos 0"
-        - "minecraft:tellraw @a ['',{text:'(!) ',color:'gold',bold:true},{text:'%player%',color:'yellow'},{text:' saco ',color:'gray'},{text:'Epico',color:'light_purple'},{text:' en la ',color:'gray'},{text:'Gacha de Cosmeticos',color:'#FF7BD5'},{text:': ',color:'gray'},{text:'Barril de Experiencia',color:'white'}]"
         - "astralgacha %player% gacha_cosmeticos ack false"

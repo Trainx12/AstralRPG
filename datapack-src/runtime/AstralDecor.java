@@ -708,12 +708,15 @@ public final class AstralDecor extends JavaPlugin implements Listener {
             return true;
         }
         if(command.getName().equals("astralmercader"))return merchant.command(sender,args);
+        if(command.getName().equals("gachafiltro"))return gacha.command(sender,args);
         if(command.getName().equals("astralgacha")) {
             while(sender instanceof org.bukkit.command.ProxiedCommandSender proxy)sender=proxy.getCaller();
             if(!(sender instanceof org.bukkit.command.ConsoleCommandSender) || args.length!=4)return true;
             Player target=Bukkit.getPlayerExact(args[0]);
             if(target==null || !Set.of("gacha_rpg","gacha_monturas","gacha_cosmeticos").contains(args[1]))return true;
             if(args[2].equals("ack")){gacha.ack(target,args[1]);return true;}
+            if(args[2].equals("deliver")){gacha.deliver(target,args[1],args[3]);return true;}
+            if(args[2].equals("preview")){if(authenticated(target))gacha.openPreview(target,args[1],args[3]);return true;}
             if(!authenticated(target))return true;
             int count;
             try {count=Integer.parseInt(args[2]);}catch(NumberFormatException ex){return true;}
@@ -951,6 +954,8 @@ public final class AstralDecor extends JavaPlugin implements Listener {
             getConfig().set("cosmetics.alas",null);
             var catalog=defaults.getConfigurationSection("cosmetics");
             for(String key:catalog.getKeys(true))if(!catalog.isConfigurationSection(key))getConfig().set("cosmetics."+key,catalog.get(key));
+            if(!getConfig().contains("gacha-filtro-publico"))getConfig().set("gacha-filtro-publico",defaults.getBoolean("gacha-filtro-publico",false));
+            if(!getConfig().contains("gacha-filtro-probadores"))getConfig().set("gacha-filtro-probadores",defaults.getStringList("gacha-filtro-probadores"));
             saveConfig();
         } catch(java.io.IOException ex) { throw new IllegalStateException(ex); }
         getServer().getPluginManager().registerEvents(this,this);

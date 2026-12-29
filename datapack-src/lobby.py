@@ -238,6 +238,83 @@ def dq(s):
     return '"' + str(s).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+def prize_id(name):
+    """Identificador estable de un premio dentro de su gacha (independiente del orden)."""
+    import re
+    import unicodedata
+    clean = unicodedata.normalize("NFKD", str(name)).encode("ascii", "ignore").decode("ascii").lower()
+    slug = re.sub(r"[^a-z0-9]+", "_", clean).strip("_")
+    if not slug:
+        raise ValueError(f"Premio sin identificador valido: {name!r}")
+    return slug
+
+
+def prize_slots(cmds):
+    """Espacios de inventario que puede necesitar un premio si NO se auto-elimina."""
+    slots = 0
+    for cmd in cmds:
+        if cmd.startswith(("loot give ", "give ", "mm egg give ")):
+            slots += 1
+    return slots
+
+
+def _broadcast_cmd(gid, rar, name):
+    if rar not in ("epic", "legendary"):
+        return ""
+    def t(txt_, col, bold=False):
+        return "{text:'%s',color:'%s'%s}" % (txt_.replace("\\", "\\\\").replace("'", "\\'"), col, ",bold:true" if bold else "")
+    rcol, rname = {"epic": ("light_purple", "Epico"), "legendary": ("gold", "Legendario")}[rar]
+    return "minecraft:tellraw @a ['',%s]" % ",".join([
+        t("(!) ", "gold", True), t("%player%", "yellow"), t(" saco ", "gray"), t(rname, rcol, rar == "legendary"),
+        t(" en la ", "gray"), t(HOLO_NAME[gid], HOLO_COLOR[gid]), t(": ", "gray"), t(name, "white")])
+
+
+def gacha_catalog():
+    """Catalogo completo de premios por gacha para AstralDecor (filtro auto-eliminar y entrega)."""
+    order = ["legendary", "epic", "rare", "uncommon", "common", "trash"]
+    out = {}
+    for gid, g in GACHAS.items():
+        rewards = sorted(g["rewards"](), key=lambda r: order.index(r[0]))
+        base_w = g.get("rarity_weight", RARITY_WEIGHT)
+        luck_w = {r: w * (FACTOR_SUERTE if r in RAREZAS_SUERTE else 1) for r, w in base_w.items()}
+        scale_n = 100 / sum(base_w.values())
+        scale_l = 100 / sum(luck_w.values())
+        tot = {}
+        for rar, w, _, _ in rewards:
+            tot[rar] = tot.get(rar, 0) + w
+        seen = set()
+        prizes = []
+        for rar, w, name, cmds in rewards:
+            pid = prize_id(name)
+            if pid in seen:
+                raise ValueError(f"Premio duplicado en {gid}: {pid} ({name})")
+            seen.add(pid)
+            mat, model, amount = icon(cmds)
+            prizes.append({
+                "id": pid,
+                "name": name,
+                "rarity": rar,
+                "material": mat,
+                "model": model or "",
+                "amount": max(1, min(64, amount)),
+                "weight": round(base_w[rar] * w / tot[rar] * scale_n, 4),
+                "weight_luck": round(luck_w[rar] * w / tot[rar] * scale_l, 4),
+                "commands": list(cmds),
+                "broadcast": _broadcast_cmd(gid, rar, name),
+                "slots": prize_slots(cmds),
+            })
+        out[gid] = {
+            "name_mini": GACHA_MINI[gid],
+            "title": HOLO_NAME[gid],
+            "color": HOLO_COLOR[gid],
+            "cost": g["cost"],
+            "pity": PITY[gid],
+            "need": max((p["slots"] for p in prizes), default=1),
+            "prizes": prizes,
+        }
+    return out
+
+
 def crate_yml(gid, g, garantia=False, suerte=False):
     """Caja de CrazyCrates tipo CSGO: la ruleta gira en un inventario y frena en el premio.
     garantia=True: misma caja pero solo con Epicos y Legendarios (la tirada garantizada del pity)."""
@@ -260,7 +337,7 @@ def crate_yml(gid, g, garantia=False, suerte=False):
          "    cycle-sound:", "      toggle: true", "      value: " + dq(cycle_sound), "      volume: 0.6", "      pitch: 1.4",
          "    click-sound:", "      toggle: true", "      value: " + dq("ui.button.click"), "      volume: 1.0", "      pitch: 1.0",
          "    stop-sound:", "      toggle: true", "      value: " + dq(stop_sound), "      volume: 1.0", "      pitch: 1.0",
-         "  Prize-Message:", "    - " + dq("<gray>Ganaste <white>%reward% <gray>en la " + GACHA_MINI[gid] + "<gray>!"),
+         "  Prize-Message: []",
          "  Prize-Commands: []",
          "  Settings:", "    Tracking-Crate-Opening: false", "    Knock-Back: false", "    Disabled-Worlds: []",
          "    Border:", "      Glass-Border:", "        Toggle: false", "        Air: true",
@@ -288,20 +365,17 @@ def crate_yml(gid, g, garantia=False, suerte=False):
     stars = {"trash": 0, "legendary": 5, "epic": 4, "rare": 3, "uncommon": 2, "common": 1}
     color = {"trash": "<dark_gray>", "legendary": "<gold>", "epic": "<light_purple>", "rare": "<aqua>", "uncommon": "<green>", "common": "<white>"}
     ranked = sorted(rewards, key=lambda r: order.index(r[0]))
+    seen_ids = set()
     for i, (rar, w, name, cmds) in enumerate(ranked):
+        pid = prize_id(name)
+        if pid in seen_ids:
+            raise ValueError(f"Premio duplicado en {gid}: {pid} ({name})")
+        seen_ids.add(pid)
         mat, model, amount = icon(cmds)
         weight = round(weights[rar] * w / tot[rar] * scale, 4)
-        cm = list(cmds)
+        cm = [f"astralgacha %player% {gid} deliver {pid}"]
         if rar in PITY_RARITIES:
             cm.append(f"scoreboard players set %player% {pity_obj(gid)} 0")
-        if rar in ("epic", "legendary"):
-            # anuncio con tellraw de Minecraft (el /broadcast de Essentials le pone un prefijo con un color que no se ve)
-            def t(txt_, col, bold=False):
-                return "{text:'%s',color:'%s'%s}" % (txt_.replace("\\", "\\\\").replace("'", "\\'"), col, ",bold:true" if bold else "")
-            rcol, rname = {"epic": ("light_purple", "Epico"), "legendary": ("gold", "Legendario")}[rar]
-            cm.append("minecraft:tellraw @a ['',%s]" % ",".join([
-                t("(!) ", "gold", True), t("%player%", "yellow"), t(" saco ", "gray"), t(rname, rcol, rar == "legendary"),
-                t(" en la ", "gray"), t(HOLO_NAME[gid], HOLO_COLOR[gid]), t(": ", "gray"), t(name, "white")]))
         c = color[rar]
         st = "<dark_gray>☆☆☆☆☆" if rar == "trash" else c + "★" * stars[rar] + "<dark_gray>" + "★" * (5 - stars[rar])
         # barra de probabilidad (escala logaritmica: 0,1% = 1 cuadradito, 10% o mas = 10)
@@ -350,13 +424,13 @@ def sk(s):
 
 
 def gacha_skills():
-    """Shift + clic al cofre: vitrina de premios y tu garantia. El clic normal abre el menu de tiradas (menus.py)."""
+    """Shift + clic al cofre: vitrina de premios / auto-eliminar y tu garantia. El clic normal abre el menu de tiradas (menus.py)."""
     L = ["# Gachas del lobby (generado por datapack-src/lobby.py)", ""]
     for gid, g in GACHAS.items():
         G = gid.upper()
         o, n = pity_obj(gid), PITY[gid]
         L += [f"AST_{G}_INFO:", "  Skills:",
-              sk(f'command{{c="sudo <trigger.name> crates preview {gid}"}} @self'),
+              sk(f'command{{c="astralgacha <trigger.name> {gid} preview none"}} @self'),
               sk(f'message{{m="&7Tu garantia en esta gacha: &e<trigger.score.{o}>&7/{n}"}} @trigger'), ""]
     return chr(10).join(L) + chr(10)
 
