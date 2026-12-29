@@ -97,6 +97,53 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         public Inventory getInventory(){return inv;}
     }
 
+    private final class ConfirmAllView implements InventoryHolder {
+        final UUID owner; Inventory inv;
+        ConfirmAllView(Player p){this.owner=p.getUniqueId();}
+        public Inventory getInventory(){return inv;}
+    }
+
+    private static final class SimPet {
+        final ItemStack real;
+        final String tipo;
+        String rarity;
+        int lv;
+        double xp;
+        boolean upgraded;
+        SimPet(ItemStack real,String tipo,String rarity,int lv,double xp){
+            this.real=real;this.tipo=tipo;this.rarity=rarity;this.lv=lv;this.xp=xp;
+        }
+    }
+
+    public static final class FusionStep {
+        public final String tipo, fromRarity, toRarity;
+        public final int newLevel;
+        FusionStep(String tipo,String fromRarity,String toRarity,int newLevel){
+            this.tipo=tipo;this.fromRarity=fromRarity;this.toRarity=toRarity;this.newLevel=newLevel;
+        }
+    }
+
+    private static final class FusionPlan {
+        final List<SimPet> pool;
+        final List<SimPet> removed;
+        final List<FusionStep> steps;
+        final SimPet activePet;
+        final int totalFusions;
+        final int totalConsumed;
+        FusionPlan(List<SimPet> pool,List<SimPet> removed,List<FusionStep> steps,SimPet activePet,int totalFusions,int totalConsumed){
+            this.pool=pool;this.removed=removed;this.steps=steps;this.activePet=activePet;
+            this.totalFusions=totalFusions;this.totalConsumed=totalConsumed;
+        }
+        List<SimPet> upgradedPets(){
+            List<SimPet> out=new ArrayList<>();
+            for(SimPet sp:pool)if(sp.upgraded)out.add(sp);
+            out.sort(Comparator.comparingInt((SimPet sp)->rarityRank(sp.rarity)).reversed()
+                .thenComparing(Comparator.comparingInt((SimPet sp)->sp.lv).reversed())
+                .thenComparing(sp->sp.tipo));
+            return out;
+        }
+    }
+
     private NamespacedKey key(String s){return new NamespacedKey(this,s);}
     private static String color(String s){return ChatColor.translateAlternateColorCodes('&',s);}
     private static String fmt(double n){return String.format(Locale.ROOT,"%.2f",n).replaceAll("0+$","").replaceAll("\\.$","");}
@@ -582,6 +629,140 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         return best;
     }
 
+    private FusionPlan planFuseAll(State s){
+        int need=Math.max(2,getConfig().getInt("fusion-cantidad",4));
+        List<SimPet> pool=new ArrayList<>(s.pets.size());
+        SimPet activePet=null;
+        for(ItemStack it:s.pets){
+            SimPet sp=new SimPet(it,str(it,"tipo"),str(it,"rareza"),level(it),experience(it));
+            pool.add(sp);
+            if(str(it,"uuid").equals(s.active))activePet=sp;
+        }
+        List<SimPet> removed=new ArrayList<>();
+        List<FusionStep> steps=new ArrayList<>();
+        int totalFusions=0, totalConsumed=0;
+        for(String rarity:RARITY_ORDER){
+            String targetRar=nextRarity(rarity);
+            if(targetRar==null)continue;
+            Map<String,List<SimPet>> bySpecies=new LinkedHashMap<>();
+            for(SimPet sp:pool){
+                if(rarity.equals(sp.rarity))bySpecies.computeIfAbsent(sp.tipo,k->new ArrayList<>()).add(sp);
+            }
+            for(var entry:bySpecies.entrySet()){
+                List<SimPet> matches=entry.getValue();
+                if(matches.size()<need)continue;
+                SimPet curActive=activePet;
+                matches.sort(Comparator.comparingDouble((SimPet sp)->totalXp(sp.lv,sp.xp,rarity,true)).reversed()
+                    .thenComparingInt(sp->sp==curActive?0:1));
+                while(matches.size()>=need){
+                    SimPet best=matches.removeFirst();
+                    List<SimPet> consumed=new ArrayList<>(need-1);
+                    for(int k=0;k<need-1;k++)consumed.add(matches.removeLast());
+                    double total=totalXp(best.lv,best.xp,rarity,true);
+                    double[] conv=fromTotalXp(total,targetRar,true);
+                    best.rarity=targetRar;
+                    best.lv=(int)conv[0];
+                    best.xp=conv[1];
+                    best.upgraded=true;
+                    for(SimPet c:consumed){
+                        if(c==activePet)activePet=best;
+                        pool.remove(c);
+                        removed.add(c);
+                    }
+                    steps.add(new FusionStep(entry.getKey(),rarity,targetRar,best.lv));
+                    totalFusions++;
+                    totalConsumed+=consumed.size();
+                }
+            }
+        }
+        return new FusionPlan(pool,removed,steps,activePet,totalFusions,totalConsumed);
+    }
+
+    /** Cuenta cuantas fusiones (incluyendo cadenas) puede hacer el jugador ahora. */
+    public int countPossibleFusions(Player p){
+        if(!enabled(p)||!newBalance(p))return 0;
+        return planFuseAll(state(p)).totalFusions;
+    }
+
+    /** Fusiona todas las mascotas posibles en cadena (Comun -> Rara -> Epica -> Legendaria) conservando la mejor XP. */
+    public int fuseAll(Player p){
+        if(!enabled(p)||!newBalance(p))throw new IllegalStateException("Fusion no habilitada");
+        State s=state(p);
+        FusionPlan plan=planFuseAll(s);
+        if(plan.totalFusions<=0)return 0;
+        Set<ItemStack> toRemove=Collections.newSetFromMap(new IdentityHashMap<>());
+        for(SimPet c:plan.removed)toRemove.add(c.real);
+        s.pets.removeIf(toRemove::contains);
+        for(SimPet sp:plan.pool){
+            if(!sp.upgraded)continue;
+            var m=sp.real.getItemMeta();var d=m.getPersistentDataContainer();
+            d.set(key("rareza"),PersistentDataType.STRING,sp.rarity);
+            d.set(key("nivel"),PersistentDataType.INTEGER,sp.lv);
+            d.set(key("xp"),PersistentDataType.DOUBLE,sp.xp);
+            sp.real.setItemMeta(m);
+            refresh(sp.real,true);
+        }
+        if(plan.activePet!=null && !s.active.isEmpty()){
+            s.active=str(plan.activePet.real,"uuid");
+        }
+        syncBestQualityLevels(p);
+        save(p);
+        apply(p);
+        p.playSound(p.getLocation(),Sound.UI_TOAST_CHALLENGE_COMPLETE,.8f,1.1f);
+        p.sendMessage(color("&a&l✦ FUSION MASIVA COMPLETA: &e"+plan.totalFusions
+            +(plan.totalFusions==1?" fusion":" fusiones")+" &7("+plan.totalConsumed+" copias consumidas)"));
+        List<String> summary=summarizeUpgraded(plan.upgradedPets(),8);
+        for(String line:summary)p.sendMessage(color(line));
+        return plan.totalFusions;
+    }
+
+    private List<String> summarizeUpgraded(List<SimPet> upgraded,int maxLines){
+        Map<String,int[]> agg=new LinkedHashMap<>();
+        for(SimPet sp:upgraded){
+            String k=sp.tipo+":"+sp.rarity;
+            int[] v=agg.computeIfAbsent(k,x->new int[]{0,0});
+            v[0]++;
+            if(sp.lv>v[1])v[1]=sp.lv;
+        }
+        List<String> lines=new ArrayList<>();
+        int shown=0;
+        for(var entry:agg.entrySet()){
+            if(shown>=maxLines){
+                int rest=agg.size()-shown;
+                lines.add("&8... y "+rest+(rest==1?" resultado mas.":" resultados mas."));
+                break;
+            }
+            String[] parts=entry.getKey().split(":");
+            String tipo=parts[0], rar=parts[1];
+            int count=entry.getValue()[0], bestLv=entry.getValue()[1];
+            String name=def(tipo,true).getString("nombre",tipo);
+            String qty=count>1?" &7x"+count:"";
+            lines.add("&7• "+rarityColor(rar)+name+" ["+rarityLabel(rar)+"]"+qty+" &e(Nv. "+bestLv+")");
+            shown++;
+        }
+        return lines;
+    }
+
+    private ItemStack criadoraMenuButton(State s){
+        FusionPlan plan=planFuseAll(s);
+        List<String> lore=new ArrayList<>();
+        if(plan.totalFusions>0){
+            lore.add("&a&l✦ ¡Tenes "+plan.totalFusions+(plan.totalFusions==1?" fusion lista!":" fusiones listas!"));
+            lore.add("&7Junta 4 mascotas iguales para subir de rareza.");
+            lore.add("");
+            lore.add("&eIzq: &7Abrir Criadora");
+            lore.add("&aDer / Shift: &7Fusionar todo");
+        }else{
+            lore.add("&7Junta 4 mascotas iguales");
+            lore.add("&7para subir de rareza sin gastar plata.");
+        }
+        ItemStack btn=button(Material.AMETHYST_CLUSTER,"&d&lCriadora · Fusionar",lore.toArray(String[]::new));
+        if(plan.totalFusions>0){
+            var m=btn.getItemMeta();m.setEnchantmentGlintOverride(true);btn.setItemMeta(m);
+        }
+        return btn;
+    }
+
     public String rollGachaRarity(){
         var sec=getConfig().getConfigurationSection("gacha-rarezas");
         if(sec==null)return "common";
@@ -796,7 +977,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
                 v.inv.setItem(n,shown);
             }
             v.inv.setItem(45,button(Material.ARROW,"&eAnterior"));
-            if(modernBal)v.inv.setItem(48,button(Material.AMETHYST_CLUSTER,"&d&lCriadora · Fusionar","&7Fusiona 4 mascotas iguales para subir de rareza."));
+            if(modernBal)v.inv.setItem(48,criadoraMenuButton(s));
             v.inv.setItem(49,button(Material.BONE,"&eIzq: invocar/guardar | Der/Shift: sacar"));
             v.inv.setItem(53,button(Material.ARROW,"&eSiguiente"));
             p.openInventory(v.inv);
@@ -842,7 +1023,7 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             v.inv.setItem(PET_SLOTS[n],uiBtn("astral:ui_r/candado","&8🔒 "+(d==null?bloqueadas.get(k):d.getString("nombre")),"&7No la tenés todavía.","&7Se consigue en la &dGacha de Monturas&7."));}
         v.inv.setItem(45,uiBtn("astral:ui_r/volver","&e&lVolver","&7Volver al Menu Astral"));
         v.inv.setItem(47,uiBtn("astral:ui_r/guardar","&6&lGuardar","&7Guarda tu mascota activa."));
-        if(modernBal)v.inv.setItem(48,button(Material.AMETHYST_CLUSTER,"&d&lCriadora · Fusionar","&7Junta 4 mascotas iguales","&7para subir de rareza sin gastar plata."));
+        if(modernBal)v.inv.setItem(48,criadoraMenuButton(s));
         v.inv.setItem(49,uiBtn("astral:ui_r/gacha","&d&lGacha de Monturas","&7Consegui nuevas mascotas y monturas."));
         if(page>0)v.inv.setItem(50,uiBtn("astral:ui_r/anterior","&b&lAnterior","&7Pagina "+page+"/"+totalPages));
         if(page+1<totalPages)v.inv.setItem(51,uiBtn("astral:ui_r/siguiente","&b&lSiguiente","&7Pagina "+(page+2)+"/"+totalPages));
@@ -856,21 +1037,29 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             return;
         }
         migrate(p);State s=state(p);
-        int need=getConfig().getInt("fusion-cantidad",4);
+        int need=Math.max(2,getConfig().getInt("fusion-cantidad",4));
         FusionView fv=new FusionView(p);
         fv.inv=Bukkit.createInventory(fv,54,color("&5Criadora de Mascotas · Fusionar"));
         ItemStack pane=button(Material.PURPLE_STAINED_GLASS_PANE," ");
         for(int k=0;k<9;k++)fv.inv.setItem(k,pane);
         for(int k=45;k<54;k++)fv.inv.setItem(k,pane);
-        // Agrupar por (tipo, rareza) fusionables (common, rare, epic).
+        fv.inv.setItem(4,button(Material.NETHER_STAR,"&d&lComo funciona la Fusion",
+            "&7• Necesitas "+need+" mascotas de igual especie y rareza.",
+            "&7• Se conserva la de mayor nivel y su XP total",
+            "&7  se convierte a la curva de la nueva rareza.",
+            "&7• Las otras "+(need-1)+" copias se consumen.",
+            "&7• Gratis: no cuesta plata."));
+        // Agrupar por (tipo, rareza) fusionables (common, rare, epic); mostrar primero las listas.
         Map<String,List<ItemStack>> grouped=new LinkedHashMap<>();
         for(ItemStack it:s.pets){
             String rar=str(it,"rareza");
             if(nextRarity(rar)==null)continue;
             grouped.computeIfAbsent(str(it,"tipo")+":"+rar,k->new ArrayList<>()).add(it);
         }
+        List<Map.Entry<String,List<ItemStack>>> ordered=new ArrayList<>(grouped.entrySet());
+        ordered.sort(Comparator.comparingInt((Map.Entry<String,List<ItemStack>> en)->en.getValue().size()>=need?0:1));
         int slot=9;
-        for(var entry:grouped.entrySet()){
+        for(var entry:ordered){
             if(slot>=45)break;
             String[] parts=entry.getKey().split(":");
             String tipo=parts[0], rar=parts[1], next=nextRarity(rar);
@@ -903,14 +1092,65 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
                 "&7Junta "+need+" de la misma especie y rareza para subirla."));
         }
         fv.inv.setItem(45,button(Material.ARROW,"&e&lVolver a /mascotas"));
-        fv.inv.setItem(49,button(Material.NETHER_STAR,"&d&lComo funciona la Fusion",
-            "&7• Necesitas "+need+" mascotas de igual especie y rareza.",
-            "&7• Se conserva la de mayor nivel y su XP total",
-            "&7  se convierte a la curva de la nueva rareza.",
-            "&7• Las otras "+(need-1)+" copias se consumen.",
-            "&7• Gratis: no cuesta plata."));
+        FusionPlan plan=planFuseAll(s);
+        if(plan.totalFusions>0){
+            List<String> fl=new ArrayList<>();
+            fl.add("&7Fusiones posibles ahora: &a&l"+plan.totalFusions);
+            fl.add("&7Copias a consumir: &c"+plan.totalConsumed);
+            fl.add("&7Incluye fusiones en cadena (Comun → Legendaria).");
+            fl.add("");
+            fl.addAll(summarizeUpgraded(plan.upgradedPets(),6));
+            fl.add("");
+            fl.add("&a&l▶ Clic para revisar y fusionar todo");
+            ItemStack fuseAllBtn=button(Material.ANVIL,"&a&l✦ Fusionar Todo",fl.toArray(String[]::new));
+            var fm=fuseAllBtn.getItemMeta();fm.setEnchantmentGlintOverride(true);fuseAllBtn.setItemMeta(fm);
+            fv.inv.setItem(49,fuseAllBtn);
+        }else{
+            fv.inv.setItem(49,button(Material.GRAY_DYE,"&7Fusionar Todo",
+                "&cNo tenes mascotas listas para fusionar.",
+                "&7Junta "+need+" copias iguales de la misma rareza."));
+        }
         fv.inv.setItem(53,button(Material.BARRIER,"&c&lCerrar"));
         p.openInventory(fv.inv);
+    }
+
+    public void openFusionAllConfirm(Player p){
+        if(!enabled(p)||!newBalance(p))return;
+        State s=state(p);
+        FusionPlan plan=planFuseAll(s);
+        if(plan.totalFusions<=0){openCriadora(p);return;}
+        List<SimPet> upgraded=plan.upgradedPets();
+        ConfirmAllView cv=new ConfirmAllView(p);
+        cv.inv=Bukkit.createInventory(cv,27,color("&5Confirmar Fusionar Todo · "+plan.totalFusions));
+        ItemStack border=button(Material.PURPLE_STAINED_GLASS_PANE," ");
+        for(int k=0;k<27;k++)cv.inv.setItem(k,border);
+        int maxIcons=upgraded.size()<=7?upgraded.size():6;
+        for(int k=0;k<maxIcons;k++){
+            SimPet sp=upgraded.get(k);
+            ItemStack preview=create(sp.tipo,sp.lv,sp.rarity);
+            var pm=preview.getItemMeta();
+            pm.getPersistentDataContainer().set(key("xp"),PersistentDataType.DOUBLE,sp.xp);
+            preview.setItemMeta(pm);refresh(preview,true);
+            pm=preview.getItemMeta();
+            var plore=new ArrayList<>(pm.getLore()==null?List.<String>of():pm.getLore());
+            plore.add(color("&a&lRESULTADO DE LA FUSION"));
+            pm.setEnchantmentGlintOverride(true);pm.setLore(plore);preview.setItemMeta(pm);
+            cv.inv.setItem(10+k,preview);
+        }
+        if(upgraded.size()>7){
+            List<String> extra=new ArrayList<>();
+            extra.add("&7Resultados totales: &e"+upgraded.size());
+            extra.add("");
+            extra.addAll(summarizeUpgraded(upgraded.subList(6,upgraded.size()),8));
+            cv.inv.setItem(16,button(Material.BOOK,"&e&l+"+(upgraded.size()-6)+" mascotas mas",extra.toArray(String[]::new)));
+        }
+        cv.inv.setItem(21,button(Material.LIME_WOOL,"&a&lCONFIRMAR FUSIONAR TODO",
+            "&7Fusiones a realizar: &a"+plan.totalFusions,
+            "&7Copias consumidas: &c"+plan.totalConsumed,
+            "&7Mascotas resultantes: &e"+upgraded.size(),
+            "&7Conserva siempre la mejor XP total · gratis."));
+        cv.inv.setItem(23,button(Material.RED_WOOL,"&c&lCANCELAR","&7Volver a la Criadora."));
+        p.openInventory(cv.inv);
     }
 
     public void openFusionConfirm(Player p,String tipo,String rarity){
@@ -976,6 +1216,14 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
             if(!(e.getWhoClicked() instanceof Player p)||!fv.owner.equals(p.getUniqueId()))return;
             int raw=e.getRawSlot();
             if(raw==45){Bukkit.getScheduler().runTask(this,()->menu(p,0));return;}
+            if(raw==49){
+                if(planFuseAll(state(p)).totalFusions>0){
+                    Bukkit.getScheduler().runTask(this,()->openFusionAllConfirm(p));
+                }else{
+                    p.sendMessage(color("&eNo tenes mascotas listas para fusionar."));
+                }
+                return;
+            }
             if(raw==53){p.closeInventory();return;}
             for(String[] g:fv.groups){
                 if(Integer.parseInt(g[2])==raw && g[3].equals("1")){
@@ -983,6 +1231,22 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
                     Bukkit.getScheduler().runTask(this,()->openFusionConfirm(p,t,r));
                     return;
                 }
+            }
+            return;
+        }
+        if(holder instanceof ConfirmAllView cv){
+            e.setCancelled(true);
+            if(!(e.getWhoClicked() instanceof Player p)||!cv.owner.equals(p.getUniqueId()))return;
+            int raw=e.getRawSlot();
+            if(raw==23){Bukkit.getScheduler().runTask(this,()->openCriadora(p));return;}
+            if(raw==21){
+                Bukkit.getScheduler().runTask(this,()->{
+                    try{
+                        int count=fuseAll(p);
+                        if(count==0)p.sendMessage(color("&eNo tenes mascotas listas para fusionar."));
+                        openCriadora(p);
+                    }catch(Exception ex){p.sendMessage(color("&cNo se pudo fusionar: "+ex.getMessage()));openCriadora(p);}
+                });
             }
             return;
         }
@@ -1007,13 +1271,21 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
         if(raw>=54){if(e.getClickedInventory()==p.getInventory())deposit(p,e.getSlot());}
         else if(!v.newUi){
             if(raw==45||raw==53){Bukkit.getScheduler().runTask(this,()->menu(p,raw==45?0:1));return;}
-            if(raw==48&&newBalance(p)){Bukkit.getScheduler().runTask(this,()->openCriadora(p));return;}
+            if(raw==48&&newBalance(p)){
+                boolean quickAll=(e.isRightClick()||e.isShiftClick())&&planFuseAll(state(p)).totalFusions>0;
+                Bukkit.getScheduler().runTask(this,()->{if(quickAll)openFusionAllConfirm(p);else openCriadora(p);});
+                return;
+            }
             if(raw<45){if(raw<v.shownUuids.size()){String uid=v.shownUuids.get(raw);State s=state(p);int real=-1;for(int k=0;k<s.pets.size();k++)if(str(s.pets.get(k),"uuid").equals(uid)){real=k;break;}if(real>=0){if(e.isRightClick()||e.isShiftClick())withdraw(p,real);else select(p,uid);}}}
         }
         else if(raw==53){p.closeInventory();return;}
         else if(raw==45){p.closeInventory();p.performCommand("menu");return;}
         else if(raw==47||(raw==13&&!state(p).active.isEmpty())){State s=state(p);if(!s.active.isEmpty())select(p,s.active);}
-        else if(raw==48&&newBalance(p)){Bukkit.getScheduler().runTask(this,()->openCriadora(p));return;}
+        else if(raw==48&&newBalance(p)){
+            boolean quickAll=(e.isRightClick()||e.isShiftClick())&&planFuseAll(state(p)).totalFusions>0;
+            Bukkit.getScheduler().runTask(this,()->{if(quickAll)openFusionAllConfirm(p);else openCriadora(p);});
+            return;
+        }
         else if(raw==49){p.closeInventory();Bukkit.dispatchCommand(Bukkit.getConsoleSender(),"dm open gacha_monturas_mas "+p.getName());return;}
         else if(raw==50){Bukkit.getScheduler().runTask(this,()->menu(p,Math.max(0,v.page-1)));return;}
         else if(raw==51){Bukkit.getScheduler().runTask(this,()->menu(p,v.page+1));return;}
@@ -1026,14 +1298,24 @@ public final class AstralMascotas extends JavaPlugin implements Listener {
 
     @EventHandler public void drag(InventoryDragEvent e){
         var h=e.getView().getTopInventory().getHolder();
-        if(h instanceof View || h instanceof FusionView || h instanceof ConfirmView)e.setCancelled(true);
+        if(h instanceof View || h instanceof FusionView || h instanceof ConfirmView || h instanceof ConfirmAllView)e.setCancelled(true);
+    }
+
+    static boolean isOldMascotasTitle(String title){
+        if(title==null)return false;
+        String clean=ChatColor.stripColor(title);
+        // \ue800 es un glifo de alineacion compartido por varios menues (Infinita, Parkour, etc.);
+        // solo interceptar las paginas viejas del Santuario de Mascotas (\ue810, \ued30, \ued34).
+        return clean.contains("\ue800\ue810")
+            || clean.contains("\ue800\ued30")
+            || clean.contains("\ue800\ued34")
+            || clean.startsWith("Mascotas Astrales");
     }
 
     @EventHandler(priority=EventPriority.LOWEST) public void oldMenu(InventoryOpenEvent e){
         var h=e.getInventory().getHolder();
-        if(h instanceof View || h instanceof FusionView || h instanceof ConfirmView || !(e.getPlayer() instanceof Player p)||!enabled(p))return;
-        String title=ChatColor.stripColor(e.getView().getTitle());
-        if(title.contains("\ue800") || title.startsWith("Mascotas Astrales")){
+        if(h instanceof View || h instanceof FusionView || h instanceof ConfirmView || h instanceof ConfirmAllView || !(e.getPlayer() instanceof Player p)||!enabled(p))return;
+        if(isOldMascotasTitle(e.getView().getTitle())){
             e.setCancelled(true);Bukkit.getScheduler().runTask(this,()->menu(p,0));
         }
     }

@@ -75,4 +75,25 @@ class MascotasContract(unittest.TestCase):
             self.assertFalse(cfg['ui_nueva_publica'])
             self.assertEqual(yaml.safe_load(z.read('plugin.yml'))['api-version'],'26.1.2')
 
+    def test_old_menu_solo_intercepta_mascotas(self):
+        src=(ROOT/'datapack-src/runtime/AstralMascotas.java').read_text(encoding='utf8')
+        self.assertNotIn('title.contains("\\ue800")',src)
+        self.assertNotIn('clean.contains("\\ue800")',src)
+        for seq in ('\\ue800\\ue810','\\ue800\\ued30','\\ue800\\ued34'):
+            self.assertIn(seq,src)
+        # Los menues que comparten el glifo de alineacion \ue800 (Infinita, Parkour) no deben coincidir.
+        for menu_name in ('infinita_tier.yml','infinita_vel.yml','infinita_tier_alto.yml','parkour.yml'):
+            m=yaml.safe_load((ROOT/'build/menus/DeluxeMenus/gui_menus'/menu_name).read_text(encoding='utf8'))
+            t=m['menu_title']
+            for bad in ('\ue800\ue810','\ue800\ued30','\ue800\ued34'):
+                self.assertNotIn(bad,t,menu_name)
+        for menu_name,seq in (('mascotas.yml','\ue800\ue810'),('mascotas_2.yml','\ue800\ued30'),('mascotas_3.yml','\ue800\ued34')):
+            m=yaml.safe_load((ROOT/'build/menus/DeluxeMenus/gui_menus'/menu_name).read_text(encoding='utf8'))
+            self.assertIn(seq,m['menu_title'],menu_name)
+
+    def test_fusionar_todo_presente(self):
+        src=(ROOT/'datapack-src/runtime/AstralMascotas.java').read_text(encoding='utf8')
+        for token in ('public int fuseAll(','public void openFusionAllConfirm(','ConfirmAllView','Fusionar Todo','CONFIRMAR FUSIONAR TODO'):
+            self.assertIn(token,src)
+
 if __name__=='__main__':unittest.main()

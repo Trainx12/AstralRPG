@@ -143,10 +143,6 @@ public final class PetsProbe extends JavaPlugin {
      long countBefore=block.getWorld().getNearbyEntities(block.getLocation(),2,2,2).stream().filter(x->x instanceof Item).count();Bukkit.getPluginManager().callEvent(ev);
      check(block.getWorld().getNearbyEntities(block.getLocation(),2,2,2).stream().filter(x->x instanceof Item).count()>countBefore,"mineral doble por evento sin tocar bloques");
      pets.select(p,pets.str(hongLeg,"uuid"));
-     int priorCollection=pets.state(p).pets.size();long priorInventory=java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count();
-     for(int n=0;n<60;n++)pets.onCommand(Bukkit.getConsoleSender(),pets.getCommand("mascotaadmin"),"mascotaadmin",new String[]{"dar","encapuchado","1",p.getName(),"common"});
-     check(pets.state(p).pets.size()==priorCollection+60,"admin entrega más de 54 directamente a colección");
-     check(java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count()==priorInventory,"premios nunca entran al inventario");
      var legacy=pets.create("encapuchado",42,"rare");p.getInventory().setHeldItemSlot(0);p.getInventory().setItem(0,legacy);
      var useLegacy=new org.bukkit.event.player.PlayerInteractEvent(p,org.bukkit.event.block.Action.RIGHT_CLICK_AIR,legacy,null,org.bukkit.block.BlockFace.UP,EquipmentSlot.HAND);
      Bukkit.getPluginManager().callEvent(useLegacy);
@@ -166,10 +162,44 @@ public final class PetsProbe extends JavaPlugin {
      check(pets.state(p).pets.size()==beforeFuse-3,"fusion consume exactamente 3 copias");
      check("rare".equals(pets.str(fused,"rareza")),"fusion sube rareza Comun -> Rara");
      check(pets.level(fused)>40&&pets.level(fused)<100,"fusion convierte XP total de Comun Nv100 a curva Rara (Nv "+pets.level(fused)+")");
+     // Fusionar Todo en cadena: 16 sabana Comun (1 a Nv100, otra activa) + 4 frondoso Comun -> 1 sabana Epica (activa) + 1 frondoso Raro!
+     var sabBest=pets.create("sabana",100,"common");
+     var sabAct=pets.create("sabana",1,"common");
+     pets.state(p).pets.add(sabBest);pets.state(p).pets.add(sabAct);
+     for(int k=0;k<14;k++)pets.state(p).pets.add(pets.create("sabana",1,"common"));
+     for(int k=0;k<4;k++)pets.state(p).pets.add(pets.create("frondoso",1,"common"));
+     pets.select(p,pets.str(sabAct,"uuid"));
+     int beforeAll=pets.state(p).pets.size();
+     int plannedAll=pets.countPossibleFusions(p);
+     check(plannedAll>=6,"countPossibleFusions detecta cadena completa ("+plannedAll+")");
+     pets.openCriadora(p);
+     ItemStack fuseAllBtn=p.getOpenInventory().getTopInventory().getItem(49);
+     check(fuseAllBtn!=null&&fuseAllBtn.getType()==Material.ANVIL,"boton Fusionar Todo visible en Criadora");
+     p.closeInventory();
+     pets.openFusionAllConfirm(p);
+     check(p.getOpenInventory().getTitle().contains("Confirmar Fusionar Todo"),"ventana de confirmacion Fusionar Todo abre");
+     p.closeInventory();
+     int fusedAll=pets.fuseAll(p);
+     check(fusedAll==plannedAll,"fuseAll ejecuta exactamente las fusiones planeadas ("+fusedAll+")");
+     check(pets.state(p).pets.size()==beforeAll-fusedAll*3,"fuseAll consume 3 copias por cada fusion");
+     check(pets.countPossibleFusions(p)==0,"despues de fuseAll no quedan fusiones pendientes");
+     check(pets.fuseAll(p)==0,"fuseAll sin pendientes devuelve 0 sin error");
+     var sabEpic=pets.state(p).pets.stream().filter(x->"sabana".equals(pets.str(x,"tipo"))&&"epic".equals(pets.str(x,"rareza"))).findFirst().orElse(null);
+     check(sabEpic!=null&&pets.level(sabEpic)>20&&pets.level(sabEpic)<100,"cadena 16 Comun -> 1 Epica conserva XP total (Nv "+(sabEpic==null?-1:pets.level(sabEpic))+")");
+     check(pets.active(p)!=null&&pets.str(pets.active(p),"uuid").equals(pets.str(sabEpic,"uuid")),"mascota activa consumida se transfiere a la resultante de la cadena");
+     check(pets.state(p).pets.stream().anyMatch(x->"frondoso".equals(pets.str(x,"tipo"))&&"rare".equals(pets.str(x,"rareza"))),"fuseAll fusiona multiples especies a la vez");
+     pets.openCriadora(p);
+     ItemStack fuseAllEmpty=p.getOpenInventory().getTopInventory().getItem(49);
+     check(fuseAllEmpty!=null&&fuseAllEmpty.getType()==Material.GRAY_DYE,"sin pendientes el boton Fusionar Todo pasa a inactivo");
+     p.closeInventory();
      // Si ya tiene Legendaria -> compensa $100.000 en vez de dar item
      int beforeComp=pets.state(p).pets.size();
      String resComp=pets.awardGachaPet(p,"honguito");
      check(resComp.equals("comp_legendary")&&pets.state(p).pets.size()==beforeComp,"duplicada teniendo Legendaria compensa $100.000 sin dar item");
+     int priorCollection=pets.state(p).pets.size();long priorInventory=java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count();
+     for(int n=0;n<60;n++)pets.onCommand(Bukkit.getConsoleSender(),pets.getCommand("mascotaadmin"),"mascotaadmin",new String[]{"dar","encapuchado","1",p.getName(),"common"});
+     check(pets.state(p).pets.size()==priorCollection+60,"admin entrega más de 54 directamente a colección");
+     check(java.util.Arrays.stream(p.getInventory().getContents()).filter(pets::pet).count()==priorInventory,"premios nunca entran al inventario");
      pets.save(p);getLogger().info("PETS RESULT checks="+checks+" failures=0");
     }
     case "publiccheck" -> {
