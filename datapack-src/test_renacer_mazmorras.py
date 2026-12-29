@@ -64,8 +64,14 @@ class RenacerMazmorrasTests(unittest.TestCase):
     def test_economia_y_premios_altos(self):
         from items_t6_10 import MATERIAL_TIER
         import items
+        self.assertEqual(E.JEFE_MAZMORRA_TIER[6], 6_500_000)
+        self.assertEqual(E.JEFE_MAZMORRA_TIER[7], 8_000_000)
+        self.assertEqual(E.JEFE_MAZMORRA_TIER[8], 10_000_000)
+        self.assertEqual(E.JEFE_MAZMORRA_TIER[9], 12_500_000)
+        self.assertEqual(E.JEFE_MAZMORRA_TIER[10], 15_000_000)
         for t in range(6, 11):
-            self.assertEqual(E.JEFE_MAZMORRA_TIER[t], E.JEFE_MAZMORRA_TIER[t-1] * 2)
+            self.assertGreater(E.JEFE_MAZMORRA_TIER[t], E.JEFE_MAZMORRA_TIER[t - 1])
+            self.assertEqual(E.OLEADA_TIER_NUEVO[t], int(E.PLATA_MOB_TIER[t] * E.MAZMORRA_PLATA_FACTOR))
             self.assertEqual(E.ruleta_mult('santuario', t), E.ruleta_mult('forja', t) * 1.5)
             pool = {i for i, *_ in E.pool(t)}
             self.assertIn(MATERIAL_TIER[t], pool)
@@ -73,16 +79,22 @@ class RenacerMazmorrasTests(unittest.TestCase):
             self.assertTrue(E.equipo(min(10, t+1)))
             self.assertTrue(all('_11' not in i for i in E.equipo(min(10, t+1))))
 
-    def test_jefe_y_oleadas_pagan_tier_normal(self):
-        # 02/12 (dueno): el jefe renacido paga lo de su tier normal; el renacimiento lo multiplica al cobrar.
+    def test_jefe_y_oleadas_pagan_tier_real(self):
+        # 29/12 (dueno): mobs y jefes de mazmorra pagan segun su tier real (renacida / skill / +-1).
         sk = (Path(E.__file__).resolve().parents[1] / 'build/economia/Skript/scripts/astral_economia.sk').read_text(encoding='utf-8')
         cmd = sk[sk.index('command /astralplatamob'):]
         cmd = cmd[:cmd.index('# Mobs vanilla de las oleadas')]
-        # Jefes y oleadas: tier normal (economia ya no consulta renmaz_tier).
+        self.assertIn('set {_tm} to renmaz_tier({_w}, {_tm})', cmd)
+        self.assertIn('set {_tm} to min(10, {_ta})', cmd)
         self.assertIn('{-eco.jefe::%{_tm}%})', cmd)
-        self.assertNotIn('renmaz_tier(', sk)
-        self.assertIn('astral_eco_participantes({_p}, {-eco.santuario})', cmd)
+        self.assertIn('{-eco.santuario} * ({-eco.jefe::%{_tm}%} / {-eco.jefe::5})', cmd)
+        self.assertIn('function astral_eco_tier_mob(', sk)
+        self.assertGreaterEqual(sk.count('astral_eco_tier_mob(victim, renmaz_tier({_w}, {_tm}))'), 3)
         self.assertIn('astral_eco_mult({_p})', sk)
+        from mobs.mythic import plata_metaskills
+        meta = '\n'.join(plata_metaskills())
+        self.assertIn('?hastag{tag=astral.rmjt8}', meta)
+        self.assertIn('?!hastag{tag=astral.rmjt8}', meta)
 
     def test_entrada_antes_de_puntaje_y_reset(self):
         import mazmorras_copias as M

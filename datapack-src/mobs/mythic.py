@@ -646,18 +646,23 @@ def plata_categoria(d, elite=None):
 
 
 def plata_metaskills():
-    """AST_PLATA_<CAT>: una linea por tier (etiqueta astral.mtN que pone mob/roll); sin tier = tier 1."""
+    """AST_PLATA_<CAT>: una linea por tier (astral.rmjtN / astral.mtN / astral.ptN); sin tier = tier 1."""
     out = []
+    sin_rmjt = " ".join(f"?!hastag{{tag=astral.rmjt{t}}}" for t in range(1, 11))
+    sin_mt = " ".join(f"?!hastag{{tag=astral.mt{t}}}" for t in range(1, 11))
+    sin_pt = " ".join(f"?!hastag{{tag=astral.pt{t}}}" for t in range(1, 11))
     for cat in PLATA_CATEGORIAS:
         out += [f"AST_PLATA_{cat.upper()}:", "  Skills:"]
+        # Jefes de mazmorra renacidos (AstralProgression.renmazSpawn): llevan astral.rmjtN (prioridad sobre ptN).
         for t in range(1, 11):
-            out.append(f"  - command{{c=\"astralplatamob <trigger.name> {cat} {t}\"}} @self ?hastag{{tag=astral.mt{t}}}")
+            out.append(f"  - command{{c=\"astralplatamob <trigger.name> {cat} {t}\"}} @self ?hastag{{tag=astral.rmjt{t}}}")
+        for t in range(1, 11):
+            out.append(f"  - command{{c=\"astralplatamob <trigger.name> {cat} {t}\"}} @self ?hastag{{tag=astral.mt{t}}} {sin_rmjt}")
         # Jefes de mundo: jefe_mundo guarda el tier en el puntaje astral.mt sin la etiqueta astral.mtN
         # (esa etiqueta cambiaria su dano). PLATA_TIER_JEFE les pone astral.ptN solo para la plata.
         for t in range(1, 11):
-            out.append(f"  - command{{c=\"astralplatamob <trigger.name> {cat} {t}\"}} @self ?hastag{{tag=astral.pt{t}}}")
-        sin = " ".join(f"?!hastag{{tag=astral.mt{t}}} ?!hastag{{tag=astral.pt{t}}}" for t in range(1, 11))
-        out += [f"  - command{{c=\"astralplatamob <trigger.name> {cat} 1\"}} @self {sin}", ""]
+            out.append(f"  - command{{c=\"astralplatamob <trigger.name> {cat} {t}\"}} @self ?hastag{{tag=astral.pt{t}}} {sin_rmjt} {sin_mt}")
+        out += [f"  - command{{c=\"astralplatamob <trigger.name> {cat} 1\"}} @self {sin_rmjt} {sin_mt} {sin_pt}", ""]
     return out
 
 

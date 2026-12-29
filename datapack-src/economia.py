@@ -67,10 +67,13 @@ MULT_MOB = {'hostil': 1, 'elite': 10, 'jefe': 50, 'ancestral': 100}
 # Mazmorras (tier = escala.TIER_MAZMORRA del mundo). Cada mob de oleada al que lo mata;
 # el jefe a cada participante vivo (no espectador) en la sala.
 OLEADA_TIER = {1: 300, 2: 800, 3: 2_000, 4: 4_500, 5: 10_000}
-JEFE_MAZMORRA_TIER = {1: 100_000, 2: 300_000, 3: 800_000, 4: 2_000_000, 5: 5_000_000}
 for _t in range(6, 11):
     OLEADA_TIER[_t] = OLEADA_TIER[_t - 1] * 2
-    JEFE_MAZMORRA_TIER[_t] = JEFE_MAZMORRA_TIER[_t - 1] * 2
+# 29/12 (dueno): jefes T6-T10 suben mas suave que x2 (antes T6 era 10M y T10 160M; ahora 10M es T8).
+JEFE_MAZMORRA_TIER = {
+    1: 100_000, 2: 300_000, 3: 800_000, 4: 2_000_000, 5: 5_000_000,
+    6: 6_500_000, 7: 8_000_000, 8: 10_000_000, 9: 12_500_000, 10: 15_000_000,
+}
 # 24/11 (dueno): cada mob de oleada paga lo mismo que un mob Astral del Survival de ese tier, y la
 # Mazmorra Infinita paga como los mobs vanilla del Survival (segun su tier y vida). Primero solo para quien
 # tenga MAZMORRA_PLATA_PERMISO (ByTrainx); abrirlo con `lp group default permission set astral.eco.mazmorras true`.
@@ -517,6 +520,21 @@ function astral_eco_oleada(p: player, t: number) :: number:
         return {-eco.oleada2::%{_t}%} ? {-eco.oleada::%{_t}%}
     return {-eco.oleada::%{_t}%}
 
+# Tier real del mob en mazmorra (astral.mtN / astral.rmjtN); si no tiene marca, usa el tier efectivo de la copia.
+function astral_eco_tier_mob(e: entity, defecto: number) :: number:
+    set {_t} to 0
+    loop 10 times:
+        set {_tag} to "astral.mt%loop-number%"
+        if {_e} has scoreboard tag {_tag}:
+            set {_t} to loop-number
+    loop 10 times:
+        set {_tag} to "astral.rmjt%loop-number%"
+        if {_e} has scoreboard tag {_tag}:
+            set {_t} to loop-number
+    if {_t} > 0:
+        return {_t}
+    return {_defecto}
+
 # Lo llaman los mobs de MythicMobs (mythic.py, mazmorra.py): astralplatamob <jugador> <categoria> [tier]
 # categoria: hostil, elite, jefe, ancestral (o un numero fijo, ya en la escala nueva).
 command /astralplatamob <text> <text> [<text>]:
@@ -535,11 +553,17 @@ command /astralplatamob <text> <text> [<text>]:
         set {_w} to name of world of {_p}
         set {_tm} to {-eco.tiermaz::%{_w}%}
         if {_tm} is set:
-            # 02/12 (dueno): el jefe de una copia renacida paga lo de su tier normal; el renacimiento ya lo
-            # multiplica en astral_eco_dar (astral_eco_mult: 5M x2 = 10M). Las oleadas igual (dueno 02/12).
+            # 29/12 (dueno): mobs y jefes de mazmorra pagan segun su tier real (renacida / skill / +-1),
+            # no el tier original del mundo. Si MythicMobs paso tier > 1 (astral.mtN / astral.rmjtN), manda ese.
+            set {_tm} to renmaz_tier({_w}, {_tm})
+            if arg-3 is set:
+                set {_ta} to arg-3 parsed as integer
+                if {_ta} is set:
+                    if {_ta} > 1:
+                        set {_tm} to min(10, {_ta})
             if {_c} is "ancestral":
                 if {_w} contains "santuario":
-                    astral_eco_participantes({_p}, {-eco.santuario})
+                    astral_eco_participantes({_p}, {-eco.santuario} * ({-eco.jefe::%{_tm}%} / {-eco.jefe::5}))
                     stop
                 set {_c} to "jefe"
             if {_c} is "jefe":
@@ -553,13 +577,15 @@ command /astralplatamob <text> <text> [<text>]:
         set {_b} to {-eco.mob::%{_t}%} ? {-eco.mob::1}
         astral_eco_repartir({_p}, {_b} * ({-eco.mult::%{_c}%} ? 1))
 
-# Mobs vanilla de las oleadas (tag ad.vanilla): antes pagaban 0.
+# Mobs vanilla de las oleadas (tag ad.vanilla): pagan segun su tier real (astral.mtN o tier de la copia).
 on death:
     victim is not a player
     attacker is a player
     victim has scoreboard tag "ad.vanilla"
-    set {_tm} to {-eco.tiermaz::%name of world of victim%}
+    set {_w} to name of world of victim
+    set {_tm} to {-eco.tiermaz::%{_w}%}
     {_tm} is set
+    set {_tm} to astral_eco_tier_mob(victim, renmaz_tier({_w}, {_tm}))
     if victim has scoreboard tag "astral.split":
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
     else if victim has scoreboard tag "astral.elite":
@@ -574,8 +600,25 @@ on death:
     attacker is a player
     victim has scoreboard tag "nave.mob"
     victim does not have scoreboard tag "nave.mm"
-    set {_tm} to {-eco.tiermaz::%name of world of victim%}
+    set {_w} to name of world of victim
+    set {_tm} to {-eco.tiermaz::%{_w}%}
     {_tm} is set
+    set {_tm} to astral_eco_tier_mob(victim, renmaz_tier({_w}, {_tm}))
+    if victim has scoreboard tag "astral.elite":
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}) * {@eliteola})
+    else:
+        astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}))
+
+# Fosa del Crustaceo: sus oleadas vanilla (ahogados, guardianes, pez globo) llevan fosa.mob.
+on death:
+    victim is not a player
+    attacker is a player
+    victim has scoreboard tag "fosa.mob"
+    victim does not have scoreboard tag "fosa.jefe"
+    set {_w} to name of world of victim
+    set {_tm} to {-eco.tiermaz::%{_w}%}
+    {_tm} is set
+    set {_tm} to astral_eco_tier_mob(victim, renmaz_tier({_w}, {_tm}))
     if victim has scoreboard tag "astral.elite":
         astral_eco_repartir(attacker, astral_eco_oleada(attacker, {_tm}) * {@eliteola})
     else:
