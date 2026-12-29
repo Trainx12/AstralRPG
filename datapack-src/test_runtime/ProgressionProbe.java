@@ -102,6 +102,8 @@ public final class ProgressionProbe extends JavaPlugin {
             }
             cmd("adjustbonusclaimblocks "+p.getName()+" 25");
             Bukkit.getScheduler().runTaskLater(this,()->check(pd.getBonusClaimBlocks()==25 && pd.getAccruedClaimBlocks()==36,"paquete suma 36+25=61"),2);
+            check(gp.config_claims_worldModes.get(Bukkit.getWorld("world_the_end"))==ClaimsMode.Survival,"claims activos en el End");
+            check(gp.config_claims_worldModes.get(Bukkit.getWorld("world_nether"))==ClaimsMode.Disabled,"claims desactivados en el Nether");
             var other=Bukkit.createWorld(new WorldCreator("lobby").type(WorldType.FLAT).generateStructures(false));
             check(gp.config_claims_worldModes.get(other)==ClaimsMode.Disabled,"claims desactivados mundo nuevo");
             var structure=org.bukkit.Registry.STRUCTURE.get(NamespacedKey.fromString("structory:abandoned_camp"));

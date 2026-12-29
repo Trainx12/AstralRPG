@@ -2,6 +2,8 @@ GriefPrevention:
   Claims:
     Mode:
       world: Survival
+      world_the_end: Survival
+      world_nether: Disabled
       lobby: Disabled
     InitialBlocks: 36
     Claim Blocks Accrued Per Hour:

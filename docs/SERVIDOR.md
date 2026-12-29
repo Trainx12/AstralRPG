@@ -56,7 +56,7 @@ El Viajero conserva su comando actual `mvtp <jugador> w:world` como respaldo.
 
 Tanda 5a preparada, **sin desplegar**: [lista exacta de archivos, versiones y pruebas](../build/deploy/tanda5a.md).
 Generadores: `datapack-src/tanda5a.py`, `escala.py`, `runtime/AstralProgression.java`.
-GriefPrevention 16.18.7: solo survival, 36 bloques iniciales, minimo 6x6, sin ganancia por hora,
+GriefPrevention 16.18.7 permite proteger terrenos en Survival (`world`) y el End (`world_the_end`), 36 bloques iniciales, minimo 6x6, sin ganancia por hora,
 proteccion completa de fondo a techo. EconomyShopGUI suma paquetes de area mediante consola;
 `/buyclaimblocks` y venta directa quedan desactivados. Respeta WorldGuard; Bolt conserva sus candados.
 Oceano Astral (`oceano.py`, plugin `AstralOceano`): mundo `oceano` de Multiverse con generador propio

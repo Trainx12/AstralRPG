@@ -266,7 +266,7 @@ public final class AstralProgression extends JavaPlugin implements Listener {
     }
     private void claims(World w) {
         GriefPrevention.instance.config_claims_worldModes.put(w,
-            w.getName().equals(survival) ? ClaimsMode.Survival : ClaimsMode.Disabled);
+            (w.getName().equals(survival) || w.getName().equals("world_the_end")) ? ClaimsMode.Survival : ClaimsMode.Disabled);
     }
     @EventHandler(priority=EventPriority.MONITOR) public void world(WorldLoadEvent e) { claims(e.getWorld()); }
     @EventHandler(ignoreCancelled=true) public void structures(AsyncStructureSpawnEvent e) {

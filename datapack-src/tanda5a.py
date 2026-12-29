@@ -129,7 +129,7 @@ def generate():
     dump(OUT/'AstralProgression/config.yml', config)
     # Los modos se refuerzan al cargar cada mundo desde el runtime, incluyendo mundos futuros.
     dump(OUT/'GriefPreventionData/config.yml', {'GriefPrevention': {
-        'Claims': {'Mode': {'world': 'Survival', 'lobby': 'Disabled'}, 'InitialBlocks': 36,
+        'Claims': {'Mode': {'world': 'Survival', 'world_the_end': 'Survival', 'world_nether': 'Disabled', 'lobby': 'Disabled'}, 'InitialBlocks': 36,
                    'Claim Blocks Accrued Per Hour': {'Default': 0}, 'BlocksAccruedPerHour': 0,
                    'AccruedIdlePercent': 0, 'MinimumWidth': 6, 'MinimumArea': 36,
                    'ExtendIntoGroundDistance': 1000000, 'MaximumDepth': -2147483648,
@@ -147,7 +147,7 @@ def generate():
                 'CreateClaimInsufficientBlocks': 'No tenes bloques suficientes. Compra area en /shop, Proteccion.',
                 'ResizeClaimTooNarrow': 'El ancho minimo es {0} bloques.',
                 'ResizeClaimInsufficientArea': 'El area minima es {0} bloques.',
-                'ClaimsDisabledWorld': 'Las zonas solo se protegen en survival.',
+                'ClaimsDisabledWorld': 'Solo podes proteger terrenos en Survival y en el End.',
                 'NotEnoughBlocksForMinClaim': 'Necesitas al menos 36 bloques disponibles (6x6).',
                 'SuccessfulAbandon': 'Zona liberada. Te quedan {0} bloques.',
                 'NoBuildOutsideClaims': 'Protege tu terreno con una pala de oro.',

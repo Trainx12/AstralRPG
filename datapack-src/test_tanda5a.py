@@ -40,6 +40,7 @@ class Tanda5aTests(unittest.TestCase):
         cfg=yaml.safe_load((ROOT/'build/tanda5a/GriefPreventionData/config.yml').read_text())['GriefPrevention']
         self.assertEqual(cfg['Claims']['InitialBlocks']+PAQUETES[0][0],61)
         self.assertEqual(cfg['Claims']['Claim Blocks Accrued Per Hour']['Default'],0)
+        self.assertEqual({w for w, mode in cfg['Claims']['Mode'].items() if mode == 'Survival'}, {'world', 'world_the_end'})
         self.assertEqual(cfg['Claims']['MinimumWidth'],6)
         self.assertEqual(cfg['Claims']['MinimumArea'],36)
         self.assertGreater(cfg['Claims']['ExtendIntoGroundDistance'],384)

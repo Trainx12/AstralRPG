@@ -16,7 +16,7 @@ Messages:
   ResizeClaimInsufficientArea:
     Text: El area minima es {0} bloques.
   ClaimsDisabledWorld:
-    Text: Las zonas solo se protegen en survival.
+    Text: Solo podes proteger terrenos en Survival y en el End.
   NotEnoughBlocksForMinClaim:
     Text: Necesitas al menos 36 bloques disponibles (6x6).
   SuccessfulAbandon:
