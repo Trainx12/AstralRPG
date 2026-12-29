@@ -4,7 +4,7 @@ Menus de cofre (DeluxeMenus) para que los jugadores no tengan que escribir coman
 
   /menu          menu principal (mascotas, mercado, subastas, guia, volver al lobby)
   /mascotas      tus mascotas: invocar o guardar (las que no tenes aparecen bloqueadas)
-  gacha_*        lo abre el cofre de cada gacha: tirar x1 / x10 / x25 / x50 y ver premios
+  gacha_*        lo abre el cofre de cada gacha: tirar x1 / x10 / x25 / x50 / otra cantidad (+50) y ver premios
   bazar          lo abre el aldeano Bazar: mercado y venta rapida (EconomyShopGUI), subastas (CrazyAuctions), intercambio (AxTrade)
 
 Los menus que abren los vendedores se abren desde la consola con 'dm open <menu> <jugador>'.
@@ -124,6 +124,13 @@ def gacha_menu(gid, g, volver=('bazar', '&fVolver al Bazar'), menu_cmd=None):
                       extra={"item_model":q(f'astral:servicios/{gid}_x{t}_{index}'),
                              "click_requirement": requisito_plata(costo), "click_commands": [c+'<delay=3>' if 'astralgacha ' in c else c for c in cmds]})
     menu_id = menu_cmd.removeprefix("astralmenu_") if menu_cmd else gid
+    items += item("otra_cantidad", "NAME_TAG", 0, f"{col}&lOtra cantidad",
+                  ["&7Elegi el numero de tiradas que quieras", "&7(incluso mas de 50).", "",
+                   f"&7Precio por tirada: &e{money(g['cost'])}",
+                   "&7Te muestra cuanto vas a pagar", "&7antes de confirmar.", "", "&eClic para elegir"],
+                  glow=True,
+                  extra={"click_commands": ["[sound] UI_BUTTON_CLICK", "[close]",
+                                            f"[console] astralgacha {P} {gid} custom {menu_id}<delay=3>"]})
     filtro_view = ("\n      minimum_requirements: 1\n      requirements:\n        dueno:\n          type: string equals ignorecase\n          input: '%player_name%'\n          output: 'ByTrainx'\n        permiso:\n          type: has permission\n          permission: astral.gacha.filtro")
     items += item("premios_filtro", "CHEST", 49, "&6&lPremios y Auto-eliminar",
                   ["&7Todos los premios y su probabilidad.", "&cMarca los que quieras eliminar al salir.", "", "&eClic para abrir"],

@@ -4,20 +4,25 @@ import com.google.gson.*;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.*;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.inventory.*;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.*;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
-/** Cola pagada persistente, entrega y filtro auto-eliminar de gachas (tipo huevos de Roblox). */
+/** Cola pagada persistente, entrega, tiradas personalizadas y filtro auto-eliminar de gachas. */
 final class AstralGacha implements Listener {
+    static final int MAX_CUSTOM_ROLLS = 10_000;
+    private static final long CUSTOM_PROMPT_TIMEOUT_MS = 30_000L;
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static final int PER_PAGE = 18;
     private static final List<String> RARITY_FILTER_ORDER = List.of("trash", "common", "uncommon", "rare", "epic", "legendary");
@@ -32,6 +37,7 @@ final class AstralGacha implements Listener {
     private final Map<UUID, String> waiting = new HashMap<>();
     private final Map<UUID, Integer> batchDeleted = new HashMap<>();
     private final Map<UUID, Long> full = new HashMap<>();
+    private final Map<UUID, CustomPrompt> customPrompts = new ConcurrentHashMap<>();
     private final Map<String, GachaDef> catalog = new LinkedHashMap<>();
 
     private static final class PrizeDef {
@@ -111,6 +117,34 @@ final class AstralGacha implements Listener {
         Inventory inv;
 
         SelectorView(UUID owner) { this.owner = owner; }
+
+        @Override public Inventory getInventory() { return inv; }
+    }
+
+    private static final class CustomPrompt {
+        final String gid, backMenu;
+        final long deadline;
+
+        CustomPrompt(String gid, String backMenu, long deadline) {
+            this.gid = gid;
+            this.backMenu = backMenu;
+            this.deadline = deadline;
+        }
+    }
+
+    private static final class ConfirmCustomView implements InventoryHolder {
+        final UUID owner;
+        final String gid, backMenu;
+        int count;
+        boolean consumed;
+        Inventory inv;
+
+        ConfirmCustomView(UUID owner, String gid, String backMenu, int count) {
+            this.owner = owner;
+            this.gid = gid;
+            this.backMenu = backMenu;
+            this.count = count;
+        }
 
         @Override public Inventory getInventory() { return inv; }
     }
@@ -478,17 +512,22 @@ final class AstralGacha implements Listener {
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onFilterDrag(InventoryDragEvent e) {
         InventoryHolder h = e.getView().getTopInventory().getHolder();
-        if (h instanceof FilterView || h instanceof SelectorView) e.setCancelled(true);
+        if (h instanceof FilterView || h instanceof SelectorView || h instanceof ConfirmCustomView) e.setCancelled(true);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onFilterClick(InventoryClickEvent e) {
         InventoryHolder h = e.getView().getTopInventory().getHolder();
-        if (!(h instanceof FilterView) && !(h instanceof SelectorView)) return;
+        if (!(h instanceof FilterView) && !(h instanceof SelectorView) && !(h instanceof ConfirmCustomView)) return;
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player p)) return;
         int raw = e.getRawSlot();
         if (raw < 0 || raw >= e.getView().getTopInventory().getSize()) return;
+
+        if (h instanceof ConfirmCustomView) {
+            handleConfirmCustomClick(p, (ConfirmCustomView) h, raw);
+            return;
+        }
 
         if (h instanceof SelectorView) {
             if (raw == 11) { p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.0f); openFilter(p, "gacha_rpg", 0, "selector"); }
@@ -633,6 +672,362 @@ final class AstralGacha implements Listener {
         return String.format(Locale.ROOT, "%.2f", v).replaceAll("0+$", "").replaceAll("\\.$", "");
     }
 
+    private static String fmtInt(long v) {
+        return String.format(Locale.ROOT, "%,d", v).replace(',', '.');
+    }
+
+    private static String fmtMoney(long v) {
+        return fmtInt(v) + "$";
+    }
+
+    private static String fmtMoneyDouble(double v) {
+        return fmtInt((long) Math.floor(Math.max(0.0, v))) + "$";
+    }
+
+    private static Material gachaIcon(String gid) {
+        return switch (gid) {
+            case "gacha_monturas" -> Material.SADDLE;
+            case "gacha_cosmeticos" -> Material.NAME_TAG;
+            default -> Material.AMETHYST_SHARD;
+        };
+    }
+
+    // ------------------------------------------------------------------ Tiradas personalizadas (+50)
+    static int parseCustomCount(String raw) {
+        if (raw == null) return -1;
+        String s = raw.strip();
+        if (s.matches("\\d{1,3}([.,]\\d{3})+")) s = s.replace(".", "").replace(",", "");
+        if (!s.matches("\\d+")) return -1;
+        try {
+            long val = Long.parseLong(s);
+            if (val < 1 || val > MAX_CUSTOM_ROLLS) return -1;
+            return (int) val;
+        } catch (NumberFormatException ex) {
+            return -1;
+        }
+    }
+
+    private Object[] vaultEconomy() {
+        try {
+            var vault = Bukkit.getPluginManager().getPlugin("Vault");
+            if (vault == null || !vault.isEnabled()) return null;
+            Class<?> economyClass = Class.forName("net.milkbowl.vault.economy.Economy", true, vault.getClass().getClassLoader());
+            var reg = Bukkit.getServicesManager().getRegistration(economyClass);
+            if (reg == null) return null;
+            Object provider = reg.getProvider();
+            if (provider == null) return null;
+            return new Object[] { economyClass, provider };
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            plugin.getLogger().warning("Vault no disponible en AstralGacha: " + ex.getClass().getSimpleName());
+            return null;
+        }
+    }
+
+    private double economyBalance(Player p) {
+        Object[] eco = vaultEconomy();
+        if (eco == null) return -1.0;
+        try {
+            Class<?> economyClass = (Class<?>) eco[0];
+            return (double) economyClass.getMethod("getBalance", OfflinePlayer.class).invoke(eco[1], p);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            plugin.getLogger().warning("No se pudo leer saldo Vault: " + ex.getClass().getSimpleName());
+            return -1.0;
+        }
+    }
+
+    private boolean economyWithdraw(Player p, double amount) {
+        if (amount <= 0 || !Double.isFinite(amount)) return false;
+        Object[] eco = vaultEconomy();
+        if (eco == null) return false;
+        try {
+            Class<?> economyClass = (Class<?>) eco[0];
+            boolean has = (boolean) economyClass.getMethod("has", OfflinePlayer.class, double.class).invoke(eco[1], p, amount);
+            if (!has) return false;
+            Object res = economyClass.getMethod("withdrawPlayer", OfflinePlayer.class, double.class).invoke(eco[1], p, amount);
+            return res != null && (boolean) res.getClass().getMethod("transactionSuccess").invoke(res);
+        } catch (ReflectiveOperationException | RuntimeException ex) {
+            plugin.getLogger().warning("Error al cobrar tirada personalizada: " + ex.getClass().getSimpleName());
+            return false;
+        }
+    }
+
+    void startCustom(Player p, String gid, String backMenu) {
+        GachaDef g = catalog.get(gid);
+        if (g == null) return;
+        p.closeInventory();
+        String safeBack = (backMenu == null || backMenu.isEmpty()) ? "none" : backMenu;
+        long deadline = System.currentTimeMillis() + CUSTOM_PROMPT_TIMEOUT_MS;
+        CustomPrompt prompt = new CustomPrompt(gid, safeBack, deadline);
+        customPrompts.put(p.getUniqueId(), prompt);
+
+        double bal = economyBalance(p);
+        String balInfo = "";
+        if (bal >= 0) {
+            long maxAff = Math.min((long) MAX_CUSTOM_ROLLS, (long) Math.floor(bal / g.cost));
+            balInfo = " <dark_gray>· <gray>Tu saldo: <yellow>" + fmtMoneyDouble(bal)
+                + "</yellow> <gray>(hasta <white>" + fmtInt(maxAff) + "</white> tiradas)";
+        }
+        p.sendMessage(MM.deserialize("<color:" + g.color + "><bold>✦ " + g.title + " — Otra cantidad</bold></color>"));
+        p.sendMessage(MM.deserialize("<white>Escribi en el chat cuantas tiradas queres <gray>(1 a " + fmtInt(MAX_CUSTOM_ROLLS) + ", incluso mas de 50)."));
+        p.sendMessage(MM.deserialize("<gray>Precio por tirada: <yellow>" + fmtMoney(g.cost) + "</yellow>" + balInfo));
+        p.sendMessage(MM.deserialize("<dark_gray>Antes de cobrar te mostramos cuanto vas a pagar. Escribi <white>cancelar</white> para salir (30 s)."));
+        p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
+
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (customPrompts.remove(p.getUniqueId(), prompt) && p.isOnline()) {
+                p.sendMessage(MM.deserialize("<gray>Se acabo el tiempo para elegir la cantidad de tiradas."));
+            }
+        }, 600L);
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST)
+    public void onCustomChat(io.papermc.paper.event.player.AsyncChatEvent e) {
+        if (!customPrompts.containsKey(e.getPlayer().getUniqueId())) return;
+        e.setCancelled(true);
+        String text = PlainTextComponentSerializer.plainText().serialize(e.message());
+        Bukkit.getScheduler().runTask(plugin, () -> acceptCustomInput(e.getPlayer(), text));
+    }
+
+    @EventHandler
+    public void onCustomQuit(PlayerQuitEvent e) {
+        customPrompts.remove(e.getPlayer().getUniqueId());
+    }
+
+    void acceptCustomInput(Player p, String raw) {
+        CustomPrompt prompt = customPrompts.get(p.getUniqueId());
+        if (prompt == null) return;
+        if (System.currentTimeMillis() > prompt.deadline) {
+            customPrompts.remove(p.getUniqueId(), prompt);
+            p.sendMessage(MM.deserialize("<gray>Se acabo el tiempo para elegir la cantidad de tiradas."));
+            return;
+        }
+        String text = raw == null ? "" : raw.strip();
+        if (text.equalsIgnoreCase("cancelar") || text.equalsIgnoreCase("salir")) {
+            customPrompts.remove(p.getUniqueId(), prompt);
+            p.sendMessage(MM.deserialize("<gray>Tirada cancelada."));
+            reopenBackMenu(p, prompt.backMenu);
+            return;
+        }
+        int count = parseCustomCount(text);
+        if (count < 1) {
+            p.sendMessage(MM.deserialize("<red>Numero invalido. <gray>Escribi un numero entero entre <white>1</white> y <white>"
+                + fmtInt(MAX_CUSTOM_ROLLS) + "</white> (o <white>cancelar</white>)."));
+            p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.7f, 1.0f);
+            return;
+        }
+        customPrompts.remove(p.getUniqueId(), prompt);
+        openConfirmCustom(p, prompt.gid, count, prompt.backMenu);
+    }
+
+    void openConfirmCustom(Player p, String gid, int count, String backMenu) {
+        GachaDef g = catalog.get(gid);
+        if (g == null) return;
+        int clamped = Math.max(1, Math.min(MAX_CUSTOM_ROLLS, count));
+        ConfirmCustomView holder = new ConfirmCustomView(p.getUniqueId(), gid, backMenu == null ? "none" : backMenu, clamped);
+        Component title = MM.deserialize("<dark_gray>Confirmar · <color:" + g.color + "><bold>" + g.title);
+        Inventory inv = Bukkit.createInventory(holder, 27, title);
+        holder.inv = inv;
+        renderConfirmCustom(p, holder);
+        p.openInventory(inv);
+    }
+
+    private void renderConfirmCustom(Player p, ConfirmCustomView view) {
+        GachaDef g = catalog.get(view.gid);
+        if (g == null) return;
+        Inventory inv = view.inv;
+        ItemStack fill = pane(Material.BLACK_STAINED_GLASS_PANE, " ");
+        for (int i = 0; i < 27; i++) inv.setItem(i, fill);
+
+        long totalCost = Math.multiplyExact((long) g.cost, (long) view.count);
+        double bal = economyBalance(p);
+        boolean ecoOk = bal >= 0;
+        boolean canAfford = ecoOk && bal + 1e-6 >= (double) totalCost;
+        long maxAff = ecoOk ? Math.min((long) MAX_CUSTOM_ROLLS, (long) Math.floor(bal / g.cost)) : 0L;
+
+        // Fila 0: saldo actual
+        List<String> saldoLore = ecoOk
+            ? List.of("<!italic><yellow><bold>" + fmtMoneyDouble(bal),
+                "<!italic><gray>Te alcanza hasta <white>" + fmtInt(maxAff) + " <gray>tiradas.")
+            : List.of("<!italic><red>Economia no disponible.");
+        inv.setItem(4, simpleItem(Material.GOLD_NUGGET, "<!italic><gold><bold>Tu saldo", saldoLore));
+
+        // Fila 1: ajustes rapidos + resumen con precio total bien visible
+        if (view.count > 1) {
+            int n50 = Math.max(1, view.count - 50);
+            inv.setItem(10, simpleItem(Material.RED_DYE, "<!italic><red><bold>-50 tiradas",
+                List.of("<!italic><gray>Pasar a <white>" + fmtInt(n50) + " <gray>tiradas",
+                    "<!italic><gray>Total: <yellow>" + fmtMoney((long) g.cost * n50))));
+            int n10 = Math.max(1, view.count - 10);
+            inv.setItem(11, simpleItem(Material.ORANGE_DYE, "<!italic><gold><bold>-10 tiradas",
+                List.of("<!italic><gray>Pasar a <white>" + fmtInt(n10) + " <gray>tiradas",
+                    "<!italic><gray>Total: <yellow>" + fmtMoney((long) g.cost * n10))));
+        }
+
+        List<String> summaryLore = new ArrayList<>();
+        summaryLore.add("<!italic><dark_gray>━━━━━━━━━━━━━━━━━━");
+        summaryLore.add("<!italic><gray>Gacha: <color:" + g.color + ">" + g.title);
+        summaryLore.add("<!italic><gray>Tiradas: <white><bold>" + fmtInt(view.count));
+        summaryLore.add("<!italic><gray>Precio por tirada: <yellow>" + fmtMoney(g.cost));
+        summaryLore.add("<!italic>");
+        summaryLore.add("<!italic><gold><bold>Vas a pagar: <yellow><bold>" + fmtMoney(totalCost));
+        if (ecoOk) {
+            summaryLore.add("<!italic><gray>Tu saldo: <white>" + fmtMoneyDouble(bal));
+            if (canAfford) {
+                summaryLore.add("<!italic><gray>Saldo despues: <green>" + fmtMoneyDouble(bal - totalCost));
+            } else {
+                summaryLore.add("<!italic><red><bold>Te faltan: <yellow>" + fmtMoneyDouble(totalCost - bal));
+            }
+        } else {
+            summaryLore.add("<!italic><red>Economia no disponible.");
+        }
+        summaryLore.add("<!italic><dark_gray>━━━━━━━━━━━━━━━━━━");
+        summaryLore.add("<!italic><gray>Suma <white>" + fmtInt(view.count) + " <gray>" + (view.count == 1 ? "tirada" : "tiradas") + " a tu garantia.");
+        if (view.count > 1) {
+            summaryLore.add("<!italic><dark_gray>Gira 1 ruleta y despues llegan los otros " + fmtInt(view.count - 1) + " premios.");
+        }
+        ItemStack summary = simpleItem(gachaIcon(view.gid), "<!italic><color:" + g.color + "><bold>Tirar x" + fmtInt(view.count), summaryLore);
+        ItemMeta sm = summary.getItemMeta();
+        sm.setEnchantmentGlintOverride(true);
+        summary.setItemMeta(sm);
+        inv.setItem(13, summary);
+
+        if (view.count < MAX_CUSTOM_ROLLS) {
+            int p10 = Math.min(MAX_CUSTOM_ROLLS, view.count + 10);
+            inv.setItem(15, simpleItem(Material.LIME_DYE, "<!italic><green><bold>+10 tiradas",
+                List.of("<!italic><gray>Pasar a <white>" + fmtInt(p10) + " <gray>tiradas",
+                    "<!italic><gray>Total: <yellow>" + fmtMoney((long) g.cost * p10))));
+            int p50 = Math.min(MAX_CUSTOM_ROLLS, view.count + 50);
+            inv.setItem(16, simpleItem(Material.GREEN_DYE, "<!italic><dark_green><bold>+50 tiradas",
+                List.of("<!italic><gray>Pasar a <white>" + fmtInt(p50) + " <gray>tiradas",
+                    "<!italic><gray>Total: <yellow>" + fmtMoney((long) g.cost * p50))));
+        }
+
+        // Fila 2: volver, escribir otro numero, confirmar, maximo que alcanza, cerrar
+        String backLabel = view.backMenu.equals("none") ? "<!italic><white>Cerrar" : "<!italic><white>Volver al Gacha";
+        inv.setItem(18, simpleItem(Material.ARROW, backLabel, List.of()));
+        inv.setItem(20, simpleItem(Material.NAME_TAG, "<!italic><yellow><bold>Escribir otro numero",
+            List.of("<!italic><gray>Volve al chat para poner",
+                "<!italic><gray>el numero de tiradas que quieras.")));
+
+        if (canAfford) {
+            ItemStack confirm = simpleItem(Material.EMERALD_BLOCK, "<!italic><green><bold>✔ Confirmar y pagar",
+                List.of("<!italic><gray>Tiradas: <white><bold>" + fmtInt(view.count),
+                    "<!italic><gray>Total a pagar: <gold><bold>" + fmtMoney(totalCost),
+                    "<!italic><gray>Saldo despues: <green>" + fmtMoneyDouble(bal - totalCost),
+                    "<!italic>",
+                    "<!italic><green><bold>Clic para pagar y tirar"));
+            ItemMeta cm = confirm.getItemMeta();
+            cm.setEnchantmentGlintOverride(true);
+            confirm.setItemMeta(cm);
+            inv.setItem(22, confirm);
+        } else {
+            List<String> noLore = new ArrayList<>();
+            noLore.add("<!italic><gray>Total a pagar: <yellow>" + fmtMoney(totalCost));
+            if (ecoOk) {
+                noLore.add("<!italic><gray>Tu saldo: <white>" + fmtMoneyDouble(bal));
+                noLore.add("<!italic><red>Te faltan: <yellow>" + fmtMoneyDouble(totalCost - bal));
+            } else {
+                noLore.add("<!italic><red>La economia no esta disponible.");
+            }
+            noLore.add("<!italic>");
+            noLore.add("<!italic><yellow>Baja la cantidad o escribi otro numero.");
+            inv.setItem(22, simpleItem(Material.BARRIER, "<!italic><red><bold>✖ No te alcanza", noLore));
+        }
+
+        if (maxAff >= 1) {
+            inv.setItem(24, simpleItem(Material.GOLD_INGOT, "<!italic><gold><bold>Maximo que me alcanza (x" + fmtInt(maxAff) + ")",
+                List.of("<!italic><gray>Total: <yellow>" + fmtMoney(maxAff * (long) g.cost),
+                    "<!italic><yellow>Clic para poner esta cantidad")));
+        }
+        inv.setItem(26, simpleItem(Material.BARRIER, "<!italic><red>Cancelar", List.of()));
+    }
+
+    private void handleConfirmCustomClick(Player p, ConfirmCustomView view, int raw) {
+        if (!p.getUniqueId().equals(view.owner)) return;
+        GachaDef g = catalog.get(view.gid);
+        if (g == null) return;
+        if (raw == 10 && view.count > 1) {
+            view.count = Math.max(1, view.count - 50);
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.9f);
+            renderConfirmCustom(p, view);
+        } else if (raw == 11 && view.count > 1) {
+            view.count = Math.max(1, view.count - 10);
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 0.95f);
+            renderConfirmCustom(p, view);
+        } else if (raw == 15 && view.count < MAX_CUSTOM_ROLLS) {
+            view.count = Math.min(MAX_CUSTOM_ROLLS, view.count + 10);
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.05f);
+            renderConfirmCustom(p, view);
+        } else if (raw == 16 && view.count < MAX_CUSTOM_ROLLS) {
+            view.count = Math.min(MAX_CUSTOM_ROLLS, view.count + 50);
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.1f);
+            renderConfirmCustom(p, view);
+        } else if (raw == 24) {
+            double bal = economyBalance(p);
+            if (bal >= g.cost) {
+                view.count = (int) Math.min((long) MAX_CUSTOM_ROLLS, (long) Math.floor(bal / g.cost));
+                p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.2f);
+                renderConfirmCustom(p, view);
+            }
+        } else if (raw == 20) {
+            startCustom(p, view.gid, view.backMenu);
+        } else if (raw == 18) {
+            p.playSound(p.getLocation(), Sound.UI_BUTTON_CLICK, 0.7f, 1.0f);
+            p.closeInventory();
+            reopenBackMenu(p, view.backMenu);
+        } else if (raw == 26) {
+            p.closeInventory();
+        } else if (raw == 22) {
+            if (view.consumed) return;
+            if (!authenticated(p)) {
+                p.sendMessage(MM.deserialize("<red>Primero inicia sesion."));
+                p.closeInventory();
+                return;
+            }
+            int count = view.count;
+            if (count < 1 || count > MAX_CUSTOM_ROLLS) return;
+            long totalCost = Math.multiplyExact((long) g.cost, (long) count);
+            double bal = economyBalance(p);
+            if (bal < 0) {
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.9f, 1.0f);
+                p.sendMessage(MM.deserialize("<red>La economia no esta disponible en este momento."));
+                renderConfirmCustom(p, view);
+                return;
+            }
+            if (bal + 1e-6 < (double) totalCost) {
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.9f, 1.0f);
+                p.sendMessage(MM.deserialize("<red>No te alcanza: cuesta <yellow>" + fmtMoney(totalCost)
+                    + "<red> y te faltan <yellow>" + fmtMoneyDouble(totalCost - bal) + "<red>. <gray>(/balance)"));
+                renderConfirmCustom(p, view);
+                return;
+            }
+            view.consumed = true;
+            if (!economyWithdraw(p, (double) totalCost)) {
+                view.consumed = false;
+                p.playSound(p.getLocation(), Sound.ENTITY_VILLAGER_NO, 0.9f, 1.0f);
+                p.sendMessage(MM.deserialize("<red>No te alcanza: cuesta <yellow>" + fmtMoney(totalCost) + "<red>. <gray>(/balance)"));
+                renderConfirmCustom(p, view);
+                return;
+            }
+            p.closeInventory();
+            p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0f, 1.0f);
+            p.sendMessage(MM.deserialize("<green>Pagaste <yellow>" + fmtMoney(totalCost) + "<green> por <white>"
+                + fmtInt(count) + (count == 1 ? " tirada" : " tiradas") + "<green> en la " + g.nameMini + "<green>."));
+            if (count > 1) {
+                p.sendMessage(MM.deserialize("<gray>Gira la ruleta... cuando termine te llegan los otros <yellow>"
+                    + fmtInt(count - 1) + "<gray> premios."));
+            }
+            enqueue(p, view.gid, count);
+        }
+    }
+
+    private void reopenBackMenu(Player p, String backMenu) {
+        if (backMenu == null || backMenu.isEmpty() || backMenu.equals("none") || backMenu.equals("selector")) return;
+        Bukkit.getScheduler().runTaskLater(plugin, () -> {
+            if (p.isOnline()) Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "dm open " + backMenu + " " + p.getName());
+        }, 1L);
+    }
+
     // ------------------------------------------------------------------ Entrega con filtro auto-eliminar
     void deliver(Player p, String gid, String pid) {
         GachaDef g = catalog.get(gid);
@@ -713,8 +1108,18 @@ final class AstralGacha implements Listener {
         int deleted = (job.length >= 6 ? Integer.parseInt(job[5]) : 0) + Optional.ofNullable(batchDeleted.remove(p.getUniqueId())).orElse(0);
         if (left > 0) {
             save(p, job[0] + "," + left + "," + job[2] + ",false," + total + "," + deleted + (jobs.length > 1 ? ";" + jobs[1] : ""));
+            if (total > 50) {
+                GachaDef gd = catalog.get(gid);
+                String label = gd != null ? "<color:" + gd.color + ">✦ " + gd.title + "</color>" : "<gold>✦ Gacha</gold>";
+                p.sendActionBar(MM.deserialize(label + " <gray>· Progreso: <yellow>" + fmtInt(total - left) + "<gray>/<white>" + fmtInt(total)));
+            }
         } else {
             save(p, jobs.length > 1 ? jobs[1] : "");
+            if (total > 50) {
+                GachaDef gd = catalog.get(gid);
+                String gname = gd != null ? gd.nameMini : gid;
+                p.sendMessage(MM.deserialize("<green>Listo: <white>" + fmtInt(total) + " tiradas <green>en la " + gname + "<green>."));
+            }
             if (total > 1 && deleted > 0) {
                 p.sendMessage(MM.deserialize("<dark_gray>✖ Auto-eliminados en esta tirada: <red>" + deleted + "</red> de "
                     + total + " premios <dark_gray>(filtro activo)."));

@@ -965,6 +965,29 @@ items:
     - '[console] astralgacha %player_name% gacha_monturas 50 false<delay=3>'
     - '[message] &7Gira la ruleta... cuando termine te llegan los otros &e49&7 premios.'
     - '[message] &aListo: &f50 tiradas &aen la Gacha de Monturas.<delay=142>'
+  'otra_cantidad':
+    material: NAME_TAG
+    slot: 0
+    amount: 1
+    display_name: '&#7ED957&lOtra cantidad'
+    lore:
+    - '&7Elegi el numero de tiradas que quieras'
+    - '&7(incluso mas de 50).'
+    - ''
+    - '&7Precio por tirada: &e250.000$'
+    - '&7Te muestra cuanto vas a pagar'
+    - '&7antes de confirmar.'
+    - ''
+    - '&eClic para elegir'
+    enchantments:
+    - 'unbreaking;1'
+    item_flags:
+    - HIDE_ATTRIBUTES
+    - HIDE_ENCHANTS
+    click_commands:
+    - '[sound] UI_BUTTON_CLICK'
+    - '[close]'
+    - '[console] astralgacha %player_name% gacha_monturas custom gacha_monturas<delay=3>'
   'premios_filtro':
     material: CHEST
     slot: 49

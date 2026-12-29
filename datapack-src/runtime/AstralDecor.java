@@ -717,10 +717,11 @@ public final class AstralDecor extends JavaPlugin implements Listener {
             if(args[2].equals("ack")){gacha.ack(target,args[1]);return true;}
             if(args[2].equals("deliver")){gacha.deliver(target,args[1],args[3]);return true;}
             if(args[2].equals("preview")){if(authenticated(target))gacha.openPreview(target,args[1],args[3]);return true;}
+            if(args[2].equals("custom")){if(authenticated(target))gacha.startCustom(target,args[1],args[3]);return true;}
             if(!authenticated(target))return true;
             int count;
             try {count=Integer.parseInt(args[2]);}catch(NumberFormatException ex){return true;}
-            if(!Set.of(1,10,25,50).contains(count))return true;
+            if(count<1 || count>AstralGacha.MAX_CUSTOM_ROLLS)return true;
             gacha.enqueue(target,args[1],count);
             return true;
         }
