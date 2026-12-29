@@ -1,0 +1,16 @@
+# AstralDecor bloquea los objetivos entre mobs en HIGH. Solo se recupera
+# la persecucion natural en el End de Survival, nunca el dano entre mobs.
+on cancelled target with priority highest:
+    if event-entity is not an enderman:
+        stop
+    if name of world of event-entity is not "world_the_end":
+        stop
+    if target is not an endermite:
+        stop
+    loop scoreboard tags of event-entity:
+        if loop-value starts with "nave.":
+            stop
+    loop scoreboard tags of target:
+        if loop-value starts with "nave.":
+            stop
+    uncancel event
