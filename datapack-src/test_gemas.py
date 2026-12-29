@@ -124,6 +124,23 @@ class Datapack(unittest.TestCase):
         for t in range(1, 11):
             self.assertIn(f'tag=asgem.t{t}] run tag @s add asgem.r{G.ranuras(t)}', ver)
 
+    def test_armas_adaptables(self):
+        from especiales_tier import ARMAS as ARMAS_ESPECIALES
+        import accesorios
+        self.assertEqual(set(G.ARMAS_E7), set(accesorios.config()['weapons']))
+        self.assertNotIn('brujula_astral', G.ARMAS_E7)
+        ver = self.read('data/astral/function/gemas/gui/ver.mcfunction')
+        for wid in ARMAS_ESPECIALES:
+            self.assertIn(f'tag=asgem.arma,tag=astral.esp_tier] if items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{id:"{wid}"}}}}] run tag @s add asgem.adapta', ver)
+        for wid in G.ARMAS_E7:
+            self.assertIn(f'tag=astral.e7_tier] if items entity @s weapon.mainhand *[minecraft:custom_data~{{PublicBukkitValues:{{"astralaccesorios:special":"{wid}"}}}}] run tag @s add asgem.e7', ver)
+        self.assertIn('if score @s astral.wt matches 1.. run scoreboard players operation #wt astral.tmp = @s astral.wt', ver)
+        self.assertIn('if score #wt astral.tmp > #gt astral.tmp run scoreboard players operation #gt astral.tmp = #wt astral.tmp', ver)
+        sk = G.skript()
+        self.assertIn('if {_p} has the scoreboard tag "asgem.adapta":', sk)
+        self.assertIn('if {_nb} > {_r}:', sk)
+        self.assertLess(sk.index('else if {-agem.ran::%{_id}%::%{_k}%} is set:'), sk.index('else if {_k} > {_r}:'))
+
     def test_ganchos(self):
         self.assertIn(G.DEFENSA_HOOK, self.read('data/astral/function/player/def.mcfunction'))
         give = self.read('data/astral/function/drop/give.mcfunction')

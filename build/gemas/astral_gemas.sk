@@ -280,6 +280,7 @@ function agem_leer(p: player):
     delete {-agem.t::%{_id}%}
     delete {-agem.r::%{_id}%}
     delete {-agem.var::%{_id}%}
+    delete {-agem.adapta::%{_id}%}
     delete {-agem.has::%{_id}%::*}
     delete {-agem.ran::%{_id}%::*}
     delete {-agem.gt::%{_id}%}
@@ -291,6 +292,8 @@ function agem_leer(p: player):
             set {-agem.var::%{_id}%} to "arma"
             if {_p} has the scoreboard tag "asgem.armadura":
                 set {-agem.var::%{_id}%} to "armadura"
+            if {_p} has the scoreboard tag "asgem.adapta":
+                set {-agem.adapta::%{_id}%} to true
             if {_p} has the scoreboard tag "asgem.t1":
                 set {-agem.t::%{_id}%} to 1
                 set {-agem.r::%{_id}%} to 1
@@ -562,6 +565,7 @@ function agem_return(p: player):
     delete {-agem.conf::%{_id}%}
     delete {-agem.busy::%{_id}%}
     delete {-agem.aviso::%{_id}%}
+    delete {-agem.adapta::%{_id}%}
     agem_give({_p}, {_a})
     agem_give({_p}, {_b})
 
@@ -602,9 +606,6 @@ function agem_refresh(p: player):
         if {_item} is not set:
             set {_i} to agem_icon("astral:servicios/gem_socket_empty", "&7Ranura")
             set lore of {_i} to "&7Coloca un arma o armadura de AstralRPG."
-        else if {_k} > {_r}:
-            set {_i} to agem_icon("astral:servicios/gem_socket_locked", "&8Ranura bloqueada")
-            set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3."
         else if {-agem.ran::%{_id}%::%{_k}%} is set:
             set {_t} to {-agem.ran::%{_id}%::%{_k}%}
             set {_q} to {-agem.has::%{_id}%::%{_t}%}
@@ -615,6 +616,12 @@ function agem_refresh(p: player):
                 set {_sel} to "&a&lSELECCIONADA &7(clic de nuevo para soltar)"
             set {_i} to agem_icon("astral:gemas/%{_t}%_%{_q}%", {_label})
             set lore of {_i} to "&7%{-agem.efecto::%{_var}%::%{_t}%::%{_q}%}%", "&7Extraer: &e%{-agem.extraer::%{-agem.t::%{_id}%}%::%{_q}%}%$" and {_sel}
+        else if {_k} > {_r}:
+            set {_i} to agem_icon("astral:servicios/gem_socket_locked", "&8Ranura bloqueada")
+            if {-agem.adapta::%{_id}%} is true:
+                set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3." and "&bSe adapta a tu tier (actual: Tier %{-agem.t::%{_id}%}%)."
+            else:
+                set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3."
         else:
             set {_i} to agem_icon("astral:servicios/gem_socket_empty", "&7Ranura libre")
             set lore of {_i} to "&7Pon una gema en el recuadro GEMA y pulsa ENGARZAR."
@@ -641,7 +648,10 @@ function agem_refresh(p: player):
     else if {-agem.aviso::%{_id}%} is set:
         agem_bar({_p}, {-agem.aviso::%{_id}%}, "&eResultado de la ultima accion.")
     else:
-        agem_bar({_p}, "gem_slots_%{_n}%_%{_r}%", "&eRanuras ocupadas de tu equipo.")
+        set {_nb} to {_n}
+        if {_nb} > {_r}:
+            set {_nb} to {_r}
+        agem_bar({_p}, "gem_slots_%{_nb}%_%{_r}%", "&eRanuras ocupadas de tu equipo.")
     # Boton ENGARZAR
     set {_m} to "gem_set_blocked"
     set {_l} to "&cENGARZAR"

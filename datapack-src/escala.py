@@ -122,9 +122,10 @@ def defensa_pieza(tier, piece, def_pct=0, extra=0):
 # falta 19 golpes y en el End un enderman T5 casi no lastimaba; antes T4 19, T5 48, T6-T10 ~40).
 # T4+: ~12 golpes de zombi (VIDA_SET x (DEFENSA_SET + 100) / 100 / 12); los mobs de MythicMobs (Damage 3-8) en 3-6.
 DANO_GOLPE = {1: 55, 2: 120, 3: 300, 4: 1100, 5: 4000, 6: 9400, 7: 18750, 8: 36700, 9: 73000, 10: 133000}
-# Jefes de mazmorra (MythicMobs sin tier): conservan la escala anterior; su Damage ya esta pensado para ella
-# (Capitan 30, Golem del Santuario 41). Con DANO_GOLPE mataban de un golpe a un jugador T5.
-DANO_GOLPE_JEFE = {1: 55, 2: 120, 3: 300, 4: 700, 5: 1000, 6: 2800, 7: 5600, 8: 11000, 9: 22000, 10: 40000}
+# Jefes de mazmorra (MythicMobs sin tier): T1-T5 conservan la escala anterior (con DANO_GOLPE_JEFE_DURO en T4/T5);
+# T6-T10 (mazmorras renacidas, 28/12/2026) suben al nivel de los sets T6-T10 (antes seguian con los valores viejos
+# 3,3x mas bajos y el Chaman T6 apenas pegaba ~5% de vida).
+DANO_GOLPE_JEFE = {1: 55, 2: 120, 3: 300, 4: 700, 5: 1000, 6: 9000, 7: 16000, 8: 32000, 9: 60000, 10: 105000}
 # Golpe de un zombi en dificultad facil (la del server); el resto de los mobs escala igual.
 GOLPE_VANILLA = 2.5
 # Multiplicador del dano de los mobs con tier (lo aplica astral_gameplay.sk a golpes, flechas y explosiones).
@@ -222,7 +223,7 @@ FACTOR_HECHIZO = 1.2
 HECHIZO = {t: round(DANO[t] * FACTOR_HECHIZO) for t in DANO}
 # Armas especiales: (mana, recarga en segundos). Destello = Aspect of the End (50, sin recarga);
 # Danza = Shadow Fury (sin mana, 15 s).
-MANA_ESPECIAL = {"destello": 50, "danza": 0, "sismo": 100, "estallido": 30, "curacion": 60}
+MANA_ESPECIAL = {"destello": 50, "danza": 0, "sismo": 100, "estallido": MANA_HECHIZO[4], "curacion": 60}
 # Varita de Curacion (Wand of Healing): % de la vida maxima por segundo, segundos y radio.
 CURACION = {"pct": 5, "segundos": 5, "radio": 7}
 # 30/11 (dueno): la Varita costaba 60 fijo y un Mago T5 (~1.500 de mana) se curaba sin parar. Cuesta el

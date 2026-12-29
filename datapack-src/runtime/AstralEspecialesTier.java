@@ -8,6 +8,7 @@ import net.kyori.adventure.text.format.TextDecoration;
 import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.*;
 import org.bukkit.attribute.Attribute;
+import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.damage.DamageSource;
@@ -19,6 +20,8 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerItemHeldEvent;
+import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.EquipmentSlot;
 import org.bukkit.inventory.ItemStack;
@@ -49,8 +52,15 @@ import org.bukkit.potion.PotionEffectType;
 public final class AstralEspecialesTier extends JavaPlugin implements Listener {
     private static final Pattern ID = Pattern.compile("[{,]\\s*id:\\s*\"([a-z0-9_]+)\"");
     private static final Pattern TIER = Pattern.compile("[{,]\\s*tier:\\s*(\\d+)");
+    private static final Pattern ARROW = Pattern.compile("[{,]\\s*arrow:\\s*(\\d+(?:\\.\\d+)?)");
+    private static final Pattern SPELL = Pattern.compile("[{,]\\s*spell:\\s*(\\d+(?:\\.\\d+)?)");
+    private static final double[] MEJORA_DEF = {1.03, 1.06, 1.09, 1.12, 1.15, 1.20, 1.26, 1.34, 1.44, 1.60};
     private static final String MARCA = "Se adapta a tu tier";
+    private static final String TAG_ACTIVO = "astral.esp_tier";
     private final Map<Integer, Double> dano = new HashMap<>();
+    private final Map<Integer, Integer> manaHechizo = new HashMap<>();
+    private static final int[] MANA_DEF = {0, 30, 50, 90, 150, 200, 250, 300, 360, 430, 500};
+    private double[] mejoraDano = MEJORA_DEF;
     private final Set<String> armas = new HashSet<>();
     private final Set<String> materiales = new HashSet<>();
     private Set<String> probadores = Set.of();
@@ -69,11 +79,26 @@ public final class AstralEspecialesTier extends JavaPlugin implements Listener {
         keyTier = new NamespacedKey(this, "tier");
         leer();
         getServer().getPluginManager().registerEvents(this, this);
-        // Descripcion: agrega "Se adapta a tu tier" y las habilidades nuevas a las armas de quien lo tiene activo.
+        // Descripcion: agrega "Se adapta a tu tier", habilidades nuevas y actualiza el dano real al tier del jugador.
         getServer().getScheduler().runTaskTimer(this, () -> {
-            for (Player p : getServer().getOnlinePlayers()) if (activo(p))
-                for (ItemStack it : p.getInventory().getContents()) descripcion(it);
+            for (Player p : getServer().getOnlinePlayers()) {
+                sincronizarTag(p);
+                if (activo(p)) for (ItemStack it : p.getInventory().getContents()) descripcion(p, it);
+            }
         }, 40, 40);
+    }
+
+    @Override public void onDisable() {
+        for (Player p : getServer().getOnlinePlayers()) p.removeScoreboardTag(TAG_ACTIVO);
+    }
+
+    private void sincronizarTag(Player p) {
+        if (activo(p)) p.addScoreboardTag(TAG_ACTIVO);
+        else p.removeScoreboardTag(TAG_ACTIVO);
+    }
+
+    private void sincronizarTodos() {
+        for (Player p : getServer().getOnlinePlayers()) sincronizarTag(p);
     }
 
     private void leer() {
@@ -87,6 +112,13 @@ public final class AstralEspecialesTier extends JavaPlugin implements Listener {
         dano.clear();
         var sec = getConfig().getConfigurationSection("dano");
         if (sec != null) for (String k : sec.getKeys(false)) dano.put(Integer.parseInt(k), sec.getDouble(k));
+        manaHechizo.clear();
+        var msec = getConfig().getConfigurationSection("mana_hechizo");
+        if (msec != null) for (String k : msec.getKeys(false)) manaHechizo.put(Integer.parseInt(k), msec.getInt(k));
+        else for (int i = 1; i < MANA_DEF.length; i++) manaHechizo.put(i, MANA_DEF[i]);
+        var mej = getConfig().getDoubleList("mejora");
+        mejoraDano = mej.isEmpty() ? MEJORA_DEF : mej.stream().mapToDouble(Double::doubleValue).toArray();
+        sincronizarTodos();
     }
 
     private boolean activo(Player p) { return publico || probadores.contains(p.getName()); }
@@ -111,6 +143,22 @@ public final class AstralEspecialesTier extends JavaPlugin implements Listener {
     public double factor(int t, int w) {
         if (w <= t || !dano.containsKey(t) || !dano.containsKey(w)) return 1;
         return dano.get(w) / dano.get(t);
+    }
+
+    /** Factor de escala real de este item para este jugador (consultado tambien por AstralMesa). */
+    public double factorPara(Player p, ItemStack it) {
+        if (p == null || !activo(p)) return 1;
+        Arma a = arma(it);
+        return a == null ? 1 : factor(a.tier(), tierJugador(p));
+    }
+
+    /** Tier efectivo mostrado para este item y jugador (0 si no aplica). */
+    public int tierEfectivoPara(Player p, ItemStack it) {
+        if (p == null || !activo(p)) return 0;
+        Arma a = arma(it);
+        if (a == null) return 0;
+        int w = tierJugador(p);
+        return factor(a.tier(), w) > 1 ? w : a.tier();
     }
 
     private static boolean enemigo(Entity e, Player p) {
@@ -284,34 +332,125 @@ public final class AstralEspecialesTier extends JavaPlugin implements Listener {
         } catch (ReflectiveOperationException | RuntimeException ex) { return true; }
     }
 
+    @EventHandler public void entrar(PlayerJoinEvent e) {
+        Player p = e.getPlayer();
+        sincronizarTag(p);
+        Bukkit.getScheduler().runTaskLater(this, () -> {
+            if (p.isOnline()) {
+                sincronizarTag(p);
+                if (activo(p)) for (ItemStack it : p.getInventory().getContents()) descripcion(p, it);
+            }
+        }, 20);
+    }
+
+    @EventHandler public void cambiarMano(PlayerItemHeldEvent e) {
+        Player p = e.getPlayer();
+        if (activo(p)) descripcion(p, p.getInventory().getItem(e.getNewSlot()));
+    }
+
     @EventHandler public void salir(PlayerQuitEvent e) {
         cosecha.remove(e.getPlayer().getUniqueId());
         martillo.remove(e.getPlayer().getUniqueId());
     }
 
-    /** Agrega a la descripcion la habilidad nueva (si tiene) y la linea "Se adapta a tu tier". Una sola vez por item. */
-    private void descripcion(ItemStack it) {
+    private double danoBase(ItemStack it) {
+        var meta = it.getItemMeta();
+        var mods = meta.getAttributeModifiers(Attribute.ATTACK_DAMAGE);
+        if (mods != null && !mods.isEmpty()) {
+            double base = 1;
+            for (var m : mods) if (m.getOperation() == AttributeModifier.Operation.ADD_NUMBER) base += m.getAmount();
+            return base;
+        }
+        String s = meta.getAsComponentString();
+        var ma = ARROW.matcher(s);
+        if (ma.find()) return Double.parseDouble(ma.group(1));
+        var ms = SPELL.matcher(s);
+        if (ms.find()) return Double.parseDouble(ms.group(1));
+        return 0;
+    }
+
+    /** Actualiza en la descripcion las habilidades nuevas, la linea "Se adapta a tu tier" y el dano real escalado. */
+    private void descripcion(Player p, ItemStack it) {
         Arma a = arma(it);
         if (a == null) return;
         var meta = it.getItemMeta();
-        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        List<Component> orig = meta.lore();
+        List<Component> lore = orig == null ? new ArrayList<>() : new ArrayList<>(orig);
         var plain = PlainTextComponentSerializer.plainText();
-        for (Component c : lore) if (plain.serialize(c).startsWith(MARCA)) return;
-        int pos = lore.size();
+        int w = tierJugador(p);
+        double f = factor(a.tier(), w);
+        Component marcaComp = linea(f > 1
+                ? MARCA + " (Tier " + w + "): daño y gemas de tu mejor equipo."
+                : MARCA + ": daño y gemas de tu mejor equipo.", NamedTextColor.AQUA);
+
+        int idxMarca = -1;
         for (int i = 0; i < lore.size(); i++) {
-            String s = plain.serialize(lore.get(i));
-            if (s.startsWith("Durabilidad:") || s.startsWith("Tier:")) { pos = i; break; }
+            if (plain.serialize(lore.get(i)).startsWith(MARCA)) { idxMarca = i; break; }
         }
-        List<Component> add = new ArrayList<>();
-        String hab = getConfig().getString("habilidades." + a.id() + ".nombre");
-        if (hab != null) {
-            add.add(linea("Habilidad: " + hab, NamedTextColor.GOLD));
-            for (String d : getConfig().getStringList("habilidades." + a.id() + ".texto")) add.add(linea(d, NamedTextColor.GRAY));
+        if (idxMarca < 0) {
+            int pos = lore.size();
+            for (int i = 0; i < lore.size(); i++) {
+                String s = plain.serialize(lore.get(i));
+                if (s.startsWith("Durabilidad:") || s.startsWith("Tier:")) { pos = i; break; }
+            }
+            List<Component> add = new ArrayList<>();
+            String hab = getConfig().getString("habilidades." + a.id() + ".nombre");
+            if (hab != null) {
+                add.add(linea("Habilidad: " + hab, NamedTextColor.GOLD));
+                for (String d : getConfig().getStringList("habilidades." + a.id() + ".texto")) add.add(linea(d, NamedTextColor.GRAY));
+            }
+            add.add(marcaComp);
+            lore.addAll(pos, add);
+        } else {
+            lore.set(idxMarca, marcaComp);
         }
-        add.add(linea(MARCA + ": pega como tu mejor equipo Astral.", NamedTextColor.AQUA));
-        lore.addAll(pos, add);
-        meta.lore(lore);
-        it.setItemMeta(meta);
+
+        double base = danoBase(it);
+        if (base > 0) {
+            int mej = 0;
+            for (var en : meta.getEnchants().entrySet())
+                if (en.getKey().getKey().getNamespace().equals("astral") && en.getKey().getKey().getKey().equals("mejora_arma"))
+                    mej = en.getValue();
+            double mejFactor = mej > 0 && mejoraDano.length > 0 ? mejoraDano[Math.min(mej, mejoraDano.length) - 1] : 1.0;
+            double scaledBase = base * f;
+            long total = Math.round(scaledBase * mejFactor);
+            long extra = total - Math.round(scaledBase);
+            int idxDano = -1;
+            String prefix = "Daño: ";
+            for (int i = 0; i < lore.size(); i++) {
+                String s = plain.serialize(lore.get(i));
+                if (s.startsWith("Daño del hechizo: ")) { idxDano = i; prefix = "Daño del hechizo: "; break; }
+                if (s.startsWith("Daño de hechizo: ")) { idxDano = i; prefix = "Daño de hechizo: "; break; }
+                if (s.startsWith("Daño: ")) { idxDano = i; prefix = "Daño: "; break; }
+            }
+            var loc = Locale.forLanguageTag("es-AR");
+            var danoComp = Component.text(prefix, NamedTextColor.GRAY)
+                    .append(Component.text("+" + String.format(loc, "%,d", total), NamedTextColor.RED));
+            if (extra > 0) danoComp = danoComp.append(Component.text(" (+" + String.format(loc, "%,d", extra) + ")", NamedTextColor.YELLOW));
+            if (f > 1) danoComp = danoComp.append(Component.text(" (Tier " + w + ")", NamedTextColor.AQUA));
+            danoComp = danoComp.decoration(TextDecoration.ITALIC, false);
+            if (idxDano >= 0) lore.set(idxDano, danoComp);
+            else lore.add(Math.min(1, lore.size()), danoComp);
+        }
+
+        if (a.id().equals("varita_estallido") || a.id().equals("carnivora_baston")) {
+            int effTier = f > 1 ? Math.min(10, Math.max(a.tier(), w)) : a.tier();
+            Integer mc = manaHechizo.get(effTier);
+            if (mc != null) {
+                var manaComp = Component.text("Costo de maná: ", NamedTextColor.GRAY)
+                        .append(Component.text(String.valueOf(mc), NamedTextColor.AQUA));
+                if (f > 1) manaComp = manaComp.append(Component.text(" (Tier " + effTier + ")", NamedTextColor.AQUA));
+                manaComp = manaComp.decoration(TextDecoration.ITALIC, false);
+                for (int i = 0; i < lore.size(); i++) {
+                    if (plain.serialize(lore.get(i)).startsWith("Costo de maná: ")) lore.set(i, manaComp);
+                }
+            }
+        }
+
+        if (!Objects.equals(orig, lore)) {
+            meta.lore(lore);
+            it.setItemMeta(meta);
+        }
     }
 
     private static Component linea(String s, NamedTextColor color) {

@@ -22,7 +22,8 @@ final class AstralAccesoriosWeapons implements Listener {
         Map.entry("brujula_astral","Brújula Astral"));
     String name(String id){return NAMES.getOrDefault(id,id);}
     // Sólo cambia el nombre conocido anterior. Conserva nombres personalizados, UUID y PDC.
-    void rename(ItemStack item){
+    void rename(ItemStack item){rename(null,item);}
+    void rename(Player p,ItemStack item){
         if(item==null||!item.hasItemMeta())return;
         var m=item.getItemMeta();String id=id(item);
         if(id.isEmpty()&&m.getPersistentDataContainer().has(plugin.key("weapon"),PersistentDataType.BOOLEAN)
@@ -31,17 +32,34 @@ final class AstralAccesoriosWeapons implements Listener {
         boolean changed=false;
         if(!old.isEmpty()&&plugin.text("§d"+old).equals(m.displayName())){m.displayName(plugin.text("§d"+name(id)));changed=true;}
         if(id.equals("brujula_astral")&&m.lore()!=null&&m.lore().stream().anyMatch(c->{String s=net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(c);return s.contains("Derecho: estrella")||s.contains("rayo estelar");})){m.lore(plugin.compassLore());changed=true;}
+        if(p!=null&&!id.isEmpty()&&!id.equals("brujula_astral")&&plugin.getConfig().isConfigurationSection("weapons."+id)){
+            int tier=tierOf(p);
+            long dmg=Math.round(damage(p,id));
+            var loc=Locale.forLanguageTag("es-AR");
+            var line=plugin.text("§7Daño: §c+"+String.format(loc,"%,d",dmg)+" §b(Tier "+tier+")");
+            var orig=m.lore();
+            var lore=orig==null?new ArrayList<net.kyori.adventure.text.Component>():new ArrayList<>(orig);
+            var plain=net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText();
+            int idx=-1;
+            for(int k=0;k<lore.size();k++)if(plain.serialize(lore.get(k)).startsWith("Daño: ")){idx=k;break;}
+            if(idx>=0)lore.set(idx,line);else lore.add(0,line);
+            if(!Objects.equals(orig,lore)){m.lore(lore);changed=true;}
+        }
         if(changed)item.setItemMeta(m);
     }
-    void renameInventory(Player p){if(plugin.allowed(p))for(ItemStack i:p.getInventory().getContents())rename(i);}
+    void renameInventory(Player p){if(plugin.allowed(p))for(ItemStack i:p.getInventory().getContents())rename(p,i);}
     @EventHandler public void joined(PlayerJoinEvent e){renameInventory(e.getPlayer());}
-    @EventHandler public void held(PlayerItemHeldEvent e){if(plugin.allowed(e.getPlayer()))rename(e.getPlayer().getInventory().getItem(e.getNewSlot()));}
+    @EventHandler public void held(PlayerItemHeldEvent e){if(plugin.allowed(e.getPlayer()))rename(e.getPlayer(),e.getPlayer().getInventory().getItem(e.getNewSlot()));}
     @EventHandler public void closed(org.bukkit.event.inventory.InventoryCloseEvent e){if(e.getPlayer() instanceof Player p)renameInventory(p);}
-    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void picked(EntityPickupItemEvent e){if(e.getEntity() instanceof Player p&&plugin.allowed(p))rename(e.getItem().getItemStack());}
+    @EventHandler(priority=EventPriority.MONITOR,ignoreCancelled=true) public void picked(EntityPickupItemEvent e){if(e.getEntity() instanceof Player p&&plugin.allowed(p))rename(p,e.getItem().getItemStack());}
     final AstralAccesorios plugin;boolean casting;
     final Map<UUID,Long> cooldown=new HashMap<>();
     final Map<UUID,Double> harpoons=new HashMap<>();
-    AstralAccesoriosWeapons(AstralAccesorios p){plugin=p;}
+    AstralAccesoriosWeapons(AstralAccesorios p){
+        plugin=p;
+        Bukkit.getScheduler().runTaskTimer(p,()->{for(Player pl:Bukkit.getOnlinePlayers())renameInventory(pl);},40,40);
+    }
+    int tierOf(Player p){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");return o==null?1:Math.clamp(o.getScore(p.getName()).getScore(),1,10);}
     ItemStack item(String id){
         var c=plugin.getConfig().getConfigurationSection("weapons."+id);if(c==null)return null;
         ItemStack i=new ItemStack(Material.valueOf(c.getString("material")));var m=i.getItemMeta();m.displayName(plugin.text("§d"+name(id)));m.setItemModel(new NamespacedKey("astral","e7/"+id));m.setUnbreakable(true);
@@ -52,11 +70,23 @@ final class AstralAccesoriosWeapons implements Listener {
     boolean fishingAllowed(Player p,String id){if(!Set.of("arpon_abisal","cana_batalla").contains(id))return true;var e5=Bukkit.getPluginManager().getPlugin("AstralPesca");if(e5==null)return true;try{return (boolean)e5.getClass().getMethod("enabled",Player.class).invoke(e5,p);}catch(ReflectiveOperationException ex){return false;}}
     double damage(Player p,String id){var o=Bukkit.getScoreboardManager().getMainScoreboard().getObjective("astral.wt");int tier=o==null?1:Math.clamp(o.getScore(p.getName()).getScore(),1,10);return plugin.getConfig().getDouble("damage."+tier,100)*plugin.getConfig().getDouble("weapons."+id+".factor",1);}
     static boolean enemy(Entity x){return x instanceof LivingEntity&&!(x instanceof Player)&&!(x instanceof ArmorStand)&&!(x instanceof AbstractVillager)&&!(x instanceof Tameable t&&t.isTamed())&&!x.isInvulnerable()&&!x.isDead()&&Collections.disjoint(x.getScoreboardTags(),Set.of("astral.sincombate","astral.mascota","astral.invocacion","asw.protected"));}
-    @EventHandler(priority=EventPriority.HIGHEST,ignoreCancelled=true) public void melee(EntityDamageByEntityEvent e){
-        if(casting||!(e.getDamager() instanceof Player p))return;String id=id(p.getInventory().getItemInMainHand());if(id.isEmpty())return;
+    static double gemDamageFactor(ItemStack it){
+        if(it==null||!it.hasItemMeta())return 1;
+        double f=1;
+        for(var ench:it.getEnchantments().keySet()){
+            var k=ench.getKey();
+            if(!"astral".equals(k.getNamespace()))continue;
+            String n=k.getKey();
+            if(n.startsWith("gema_rubi_arma_")){int q=n.charAt(n.length()-1)-'0';if(q>=1&&q<=5)f*=1+new double[]{0,.04,.07,.11,.16,.22}[q];}
+            else if(n.startsWith("gema_zafiro_arma_")||n.startsWith("gema_opalo_arma_")){int q=n.charAt(n.length()-1)-'0';if(q==4)f*=1.02;else if(q==5)f*=1.03;}
+        }
+        return f;
+    }
+    @EventHandler(priority=EventPriority.NORMAL,ignoreCancelled=true) public void melee(EntityDamageByEntityEvent e){
+        if(casting||!(e.getDamager() instanceof Player p))return;ItemStack hand=p.getInventory().getItemInMainHand();String id=id(hand);if(id.isEmpty())return;
         if(!plugin.enabled(p)||!fishingAllowed(p,id)||!enemy(e.getEntity())){e.setCancelled(true);return;}
-        // Es daño base del tier, con el enfriamiento vanilla. El complemento E7 final suma bonus.
-        e.setDamage(damage(p,id)*(.2+.8*Math.pow(p.getAttackCooldown(),2)));
+        // Es daño base del tier, con el enfriamiento vanilla y gemas de daño. AstralGemas (HIGH) y E7 (MONITOR) suman sus bonus después.
+        e.setDamage(damage(p,id)*gemDamageFactor(hand)*(.2+.8*Math.pow(p.getAttackCooldown(),2)));
     }
     @EventHandler(priority=EventPriority.HIGHEST) public void interact(PlayerInteractEvent e){
         if(!e.getAction().isRightClick())return;

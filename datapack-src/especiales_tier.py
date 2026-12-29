@@ -18,12 +18,13 @@ from pathlib import Path
 
 import yaml
 
-from escala import DANO
+from escala import DANO, MANA_HECHIZO
+from items import MEJORA_DANO
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'especiales-tier'
-VERSION = '1.0.1'
+VERSION = '1.0.3'
 STAMP = (2026, 12, 7, 0, 0, 0)
 PROBADORES = ['ByTrainx']
 PUBLICO = False   # se abre con /especialestier publico si tras la prueba del dueno
@@ -77,6 +78,8 @@ def config():
         'tier_agua_espada': 3,   # disparo de agua de la Espada de las Mareas (bola con etiqueta astral.water_sword)
         'materiales': sorted({m.upper() for m in ARMAS.values()}),
         'dano': {t: v for t, v in sorted(DANO.items())},
+        'mana_hechizo': {t: v for t, v in sorted(MANA_HECHIZO.items())},
+        'mejora': list(MEJORA_DANO),
         'mordida': {'chance': .2, 'extra': .6},
         'tajo': {'vida': .35, 'extra': .4},
         'espinas': {'pct': .35, 'max': 2, 'radio': 3},

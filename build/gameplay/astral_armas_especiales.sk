@@ -9,7 +9,7 @@ options:
     mana_danza: 0
     cd_danza: 15
     mana_sismo: 100
-    mana_estallido: 30
+    mana_estallido: 150
     mana_curacion: 60
     cura_pct: 5
     cura_segundos: 5
@@ -200,6 +200,9 @@ function asw_requirement(p: player) :: boolean:
     if scoreboard tags of {_p} contains "astral.special.espada_heroe_errante":
         if asw_level({_p}, "fighting", "Combate", 16) is false:
             return false
+    if scoreboard tags of {_p} contains "astral.staff.carnivora":
+        if asw_level({_p}, "sorcery", "Hechiceria", {@req_baston_3}) is false:
+            return false
     return true
 
 # Usa el mana leido por asw_request en este mismo uso.
@@ -273,10 +276,37 @@ function asw_hurt_as(p: player, e: entity, amount: number, kind: text):
     delete {-asw.damage::%uuid of {_p}%}
 
 function asw_area(p: player, center: location, radius: number, amount: number, kind: text):
-    loop all living entities in radius {_radius} around {_center}:
+    set {_search} to {_radius} + 3.5
+    set {_cx} to x-coordinate of {_center}
+    set {_cy} to y-coordinate of {_center}
+    set {_cz} to z-coordinate of {_center}
+    set {_r2} to {_radius} * {_radius}
+    loop all living entities in radius {_search} around {_center}:
         if asw_target({_p}, loop-entity) is true:
-            if {_p} has line of sight to loop-entity:
-                asw_hurt_as({_p}, loop-entity, {_amount}, {_kind})
+            set {_eloc} to location of loop-entity
+            set {_eeye} to eye location of loop-entity
+            set {_ex} to x-coordinate of {_eloc}
+            set {_ey} to y-coordinate of {_eloc}
+            set {_ez} to z-coordinate of {_eloc}
+            set {_ey2} to y-coordinate of {_eeye}
+            set {_dx} to {_ex} - {_cx}
+            set {_dz} to {_ez} - {_cz}
+            set {_ymax} to {_ey2} + 0.35
+            set {_dy} to 0
+            if {_cy} < {_ey}:
+                set {_dy} to {_ey} - {_cy}
+            else if {_cy} > {_ymax}:
+                set {_dy} to {_cy} - {_ymax}
+            set {_dx2} to {_dx} * {_dx}
+            set {_dy2} to {_dy} * {_dy}
+            set {_dz2} to {_dz} * {_dz}
+            set {_d2} to {_dx2} + {_dy2}
+            set {_d2} to {_d2} + {_dz2}
+            if {_d2} <= {_r2}:
+                if {_kind} is "explosion":
+                    asw_hurt_as({_p}, loop-entity, {_amount}, {_kind})
+                else if {_p} has line of sight to loop-entity:
+                    asw_hurt_as({_p}, loop-entity, {_amount}, {_kind})
 
 function asw_explode(p: player, center: location):
     # Solo efectos: nunca se crea TNT ni una explosion que rompa bloques.
@@ -608,12 +638,19 @@ function asw_quake(p: player):
     loop {_displays::*}:
         kill loop-value
 
+function asw_estallido_cost(p: player) :: number:
+    loop 7 times:
+        set {_t} to loop-number + 3
+        if scoreboard tags of {_p} contains "astral.estallido.t%{_t}%":
+            return asw_staff_cost({_t})
+    return asw_staff_cost(4)
+
 function asw_wand(p: player):
     set {_id} to uuid of {_p}
     if {-asw.wand::%{_id}%} is set:
         if difference between now and {-asw.wand::%{_id}%} is less than 1 second:
             stop
-    if asw_pay({_p}, {@mana_estallido}) is false:
+    if asw_pay({_p}, asw_estallido_cost({_p})) is false:
         stop
     set {-asw.wand::%{_id}%} to now
     set {_point} to eye location of {_p}
@@ -624,10 +661,33 @@ function asw_wand(p: player):
             set {_point} to {_point} offset by ({_step} * -1)
             asw_explode({_p}, {_point})
             stop
-        loop all living entities in radius 0.8 around {_point}:
+        set {_px} to x-coordinate of {_point}
+        set {_py} to y-coordinate of {_point}
+        set {_pz} to z-coordinate of {_point}
+        loop all living entities in radius 3.5 around {_point}:
             if asw_target({_p}, loop-entity) is true:
-                asw_explode({_p}, {_point})
-                stop
+                set {_eloc} to location of loop-entity
+                set {_eeye} to eye location of loop-entity
+                set {_ex} to x-coordinate of {_eloc}
+                set {_ey} to y-coordinate of {_eloc}
+                set {_ez} to z-coordinate of {_eloc}
+                set {_ey2} to y-coordinate of {_eeye}
+                set {_dx} to {_px} - {_ex}
+                set {_dz} to {_pz} - {_ez}
+                set {_dx2} to {_dx} * {_dx}
+                set {_dz2} to {_dz} * {_dz}
+                set {_h2} to {_dx2} + {_dz2}
+                set {_ymin} to {_ey} - 0.5
+                set {_ymax} to {_ey2} + 0.5
+                if {_h2} <= 0.81:
+                    if {_py} >= {_ymin}:
+                        if {_py} <= {_ymax}:
+                            set {_hit} to {_eloc}
+                            set {_ymid} to {_ey} + {_ey2}
+                            set {_ymid} to {_ymid} / 2
+                            set y-coordinate of {_hit} to {_ymid}
+                            asw_explode({_p}, {_hit})
+                            stop
     asw_explode({_p}, {_point})
 
 # Bastones de Mago: cobra el mana y despues lanza el hechizo del datapack (astral:spell/cast).
@@ -640,6 +700,8 @@ function asw_staff(p: player):
     set {_cost} to 0
     loop 10 times:
         if scoreboard tags of {_p} contains "astral.staff.t%loop-number%":
+            set {_cost} to asw_staff_cost(loop-number)
+        if scoreboard tags of {_p} contains "astral.staff.mana.t%loop-number%":
             set {_cost} to asw_staff_cost(loop-number)
     if {_cost} <= 0:
         stop
@@ -833,12 +895,19 @@ on uncancelled damage of living entity with priority monitor:
                     asw_area({_p}, {_center}, 2, {_bolt}, "rayo")
         stop
     if scoreboard tags of {_p} contains "astral.special.varita_estallido":
+        set {_cost} to asw_estallido_cost({_p})
+        set {_boom} to location of victim
+        set {_by1} to y-coordinate of {_boom}
+        set {_by2} to y-coordinate of eye location of victim
+        set {_bym} to {_by1} + {_by2}
+        set {_bym} to {_bym} / 2
+        set y-coordinate of {_boom} to {_bym}
         asw_request({_p})
         wait 2 ticks
-        if asw_pay({_p}, {@mana_estallido}) is true:
+        if asw_pay({_p}, {_cost}) is true:
             if asw_ready({_p}) is true:
-                if world of {_p} is world of {_center}:
-                    asw_explode({_p}, {_center})
+                if world of {_p} is world of {_boom}:
+                    asw_explode({_p}, {_boom})
 
 on load:
     delete {-asw.mana::*}

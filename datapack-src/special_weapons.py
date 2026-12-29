@@ -115,6 +115,9 @@ def script_options(text, requirements):
             checks += [f'    if scoreboard tags of {{_p}} contains "{tag}":',
                        f'        if asw_level({{_p}}, "{skill}", "{names[skill]}", {req}) is false:',
                        '            return false']
+    checks += ['    if scoreboard tags of {_p} contains "astral.staff.carnivora":',
+               '        if asw_level({_p}, "sorcery", "Hechiceria", {@req_baston_3}) is false:',
+               '            return false']
     text = text.replace('    __REQUISITOS_CHECKS__', '\n'.join(checks))
     from minijuegos import arena_worlds
     from gameplay import PVP_SURVIVAL   # 05/12 (dueno): las varitas tambien pegan a jugadores en el PvP del Survival
@@ -133,15 +136,28 @@ def script_options(text, requirements):
 def generate(files, requirements):
     lines=['tag @s remove astral.special'] + [f'tag @s remove astral.special.{iid}' for iid in (*WEAPONS, 'espada_heroe_errante')]
     # Bastones de Mago: tier en la mano y si el hechizo esta en recarga (lo lee Skript para cobrar mana).
-    lines+=['tag @s remove astral.staff','tag @s remove astral.spell.cd']+[f'tag @s remove astral.staff.t{t}' for t in range(1,11)]
+    lines+=['tag @s remove astral.staff','tag @s remove astral.staff.carnivora','tag @s remove astral.spell.cd']
+    lines+=[f'tag @s remove astral.staff.t{t}' for t in range(1,11)]
+    lines+=[f'tag @s remove astral.staff.mana.t{t}' for t in range(3,11)]
+    lines+=[f'tag @s remove astral.estallido.t{t}' for t in range(4,11)]
     for t in range(1,11):
         staff=f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{id:"baston_{t}"}}}}]'
         lines+=[staff+' run tag @s add astral.staff',staff+f' run tag @s add astral.staff.t{t}']
+    carn='execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{id:"carnivora_baston"}}]'
+    lines+=[carn+' run tag @s add astral.staff', carn+' run tag @s add astral.staff.carnivora',
+            'scoreboard players set #st astral.tmp 3',
+            'execute if entity @s[tag=astral.staff.carnivora,tag=astral.esp_tier] if score @s astral.wt matches 4.. run scoreboard players operation #st astral.tmp = @s astral.wt',
+            'execute if score #st astral.tmp matches 11.. run scoreboard players set #st astral.tmp 10']
+    lines+=[f'execute if entity @s[tag=astral.staff.carnivora] if score #st astral.tmp matches {t} run tag @s add astral.staff.mana.t{t}' for t in range(3,11)]
     lines.append('execute if score @s astral.cd matches 1.. run tag @s add astral.spell.cd')
     lines += ['tag @s remove astral.water_sword', 'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{id:"agua_espada"}}] run tag @s add astral.water_sword']
     for iid in (*WEAPONS, 'espada_heroe_errante'):
         check=f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{id:"{iid}"}}}}]'
         lines += [check+' run tag @s add astral.special', check+f' run tag @s add astral.special.{iid}']
+    lines+=['scoreboard players set #et astral.tmp 4',
+            'execute if entity @s[tag=astral.special.varita_estallido,tag=astral.esp_tier] if score @s astral.wt matches 5.. run scoreboard players operation #et astral.tmp = @s astral.wt',
+            'execute if score #et astral.tmp matches 11.. run scoreboard players set #et astral.tmp 10']
+    lines+=[f'execute if entity @s[tag=astral.special.varita_estallido] if score #et astral.tmp matches {t} run tag @s add astral.estallido.t{t}' for t in range(4,11)]
     files['data/astral/function/special/identify.mcfunction']='\n'.join(lines)+'\n'
     import json
     # Caja dedicada: solo las cinco armas pedidas, aparte de los especiales anteriores.

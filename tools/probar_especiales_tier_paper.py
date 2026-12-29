@@ -43,6 +43,8 @@ public final class EspProbe extends org.bukkit.plugin.java.JavaPlugin {
       case "lore" -> { var it=Bukkit.getPlayerExact(a[1]).getInventory().getItemInMainHand();
         getLogger().info("LORE "+String.join(" | ", it.getItemMeta().lore()==null?java.util.List.of():it.getItemMeta().lore().stream()
           .map(x->net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer.plainText().serialize(x)).toList())); }
+      case "tag" -> { var p=Bukkit.getPlayerExact(a[1]);
+        getLogger().info("TAG "+a[1]+" "+a[2]+"="+p.getScoreboardTags().contains(a[2])); }
     }
     return true;
   }
@@ -149,6 +151,9 @@ def run(args):
             check(golpe('ByTrainx', asura, 7, 1, 'a2')[0] == '875.0', 'Asura T4 con jugador T7: x125')
             check(golpe('ByTrainx', asura, 3, 10, 'a3')[0] == '990.0', 'jugador de tier menor: sin cambio')
             check(golpe('Otro', asura, 5, 10, 'a4')[0] == '990.0', 'oculto: Otro no escala')
+            cmd('ep tag ByTrainx astral.esp_tier', .4)
+            cmd('ep tag Otro astral.esp_tier', .4)
+            check('TAG ByTrainx astral.esp_tier=true' in content() and 'TAG Otro astral.esp_tier=false' in content(), 'tag astral.esp_tier solo en probadores')
             check(golpe('ByTrainx', arma('espada_3', 3, 'diamond_sword'), 5, 10, 'w1', tipo='bola')[0] == '750.0',
                   'disparo de agua de las Mareas: x25 aunque cambie de arma')
             check(golpe('ByTrainx', arma('espada_sombras', 5, 'netherite_sword'), 7, 10, 'e1')[0] == '750.0',
@@ -199,6 +204,8 @@ def run(args):
             lore = re.findall(r'LORE (.*)', content())[-1]
             check('atrapan a los enemigos' in lore and 'Se adapta a tu tier' in lore, 'descripcion con habilidad y tier')
             cmd('especialestier publico si')
+            cmd('ep tag Otro astral.esp_tier', .4)
+            check('TAG Otro astral.esp_tier=true' in content(), 'publico: Otro recibe tag astral.esp_tier')
             check(golpe('Otro', asura, 5, 10, 'a8')[0] == '950.0', 'publico: Otro escala')
             check(not re.search(r'(ERROR|WARN)\]: \[AstralEspecialesTier|at astral\.', content()), 'sin errores del plugin')
             print(f'ESP RESULT checks={checks} failures=0', flush=True)

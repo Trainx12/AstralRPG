@@ -1297,6 +1297,20 @@ for i, s in enumerate(STAFFS):
         cast.append(f"{sel} run scoreboard players add #cdr astral.tmp {s['cdr']}")
     if s.get("pierce"):
         cast.append(f"{sel} run scoreboard players add #pct astral.tmp {s['pierce'] * 100}")
+# Baston Carnivoro (clon del baston T3; AstralEspecialesTier escala el dano al tier del jugador).
+_s3 = STAFFS[2]
+_sel_cb = f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{{NS}:{{id:"carnivora_baston"}}}}]'
+cast.append(f'{_sel_cb} run data modify storage {NS}:tmp spell.fxh set value "bff05a"')
+cast.append(f'{_sel_cb} run data modify storage {NS}:tmp spell.fxc set value "[0.75,0.94,0.35]"')
+cast.append(f'{_sel_cb} run data modify storage {NS}:tmp spell.fxe set value "arcano"')
+cast.append(f'{_sel_cb} run data modify storage {NS}:tmp spell.fxp set value "happy_villager"')
+cast.append(f"{_sel_cb} run scoreboard players set #base astral.tmp {HECHIZO[3]}")
+cast.append(f"{_sel_cb} run scoreboard players add #pct astral.tmp {_s3['mdmg'] * 100}")
+cast.append(f"{_sel_cb} run scoreboard players set #cd astral.tmp {_s3['cd']}")
+if _s3.get("cdr"):
+    cast.append(f"{_sel_cb} run scoreboard players add #cdr astral.tmp {_s3['cdr']}")
+if _s3.get("pierce"):
+    cast.append(f"{_sel_cb} run scoreboard players add #pct astral.tmp {_s3['pierce'] * 100}")
 sl = {"helmet": "armor.head", "chestplate": "armor.chest", "leggings": "armor.legs", "boots": "armor.feet"}
 for ti, tier in enumerate(ARMOR_SETS["mago"]["tiers"]):
     st = tier["stats"]
@@ -1487,6 +1501,7 @@ bow += [
     "scoreboard players operation #z astral.tmp *= #z astral.tmp",
     "scoreboard players operation #x astral.tmp += #y astral.tmp",
     "scoreboard players operation #x astral.tmp += #z astral.tmp",
+    "execute if score #x astral.tmp matches 82000.. run return run tag @a remove astral.shooter",
     f"execute if score #x astral.tmp >= #thr astral.tmp at @s rotated as @a[tag=astral.shooter,limit=1] summon minecraft:marker run function {NS}:bow/vec",
     "tag @a remove astral.shooter",
 ]
@@ -1522,6 +1537,7 @@ put(f"data/{NS}/advancement/bow/hold.json", {
         "items": "minecraft:bow", "predicates": {"minecraft:custom_data": f"{{{NS}:{{w:\"bow\"}}}}"}}}}},
     "rewards": {"function": f"{NS}:bow/hold"}})
 hold = [f"advancement revoke @s only {NS}:bow/hold",
+        "execute if score #arco_java astral.tmp matches 1 run return 0",
         "tag @s add astral.drew",
         "scoreboard players add @s astral.draw 1",
         "scoreboard players set #need astral.tmp 20"]

@@ -129,7 +129,9 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
         save(p);attributes(p);
     }
     void modifier(Player p,Attribute a,String id,double pct){var attr=p.getAttribute(a);if(attr==null)return;var old=attr.getModifier(key(id));if(old!=null&&Math.abs(old.getAmount()-pct/100)<1e-9)return;attr.removeModifier(key(id));if(pct!=0)attr.addTransientModifier(new AttributeModifier(key(id),pct/100,AttributeModifier.Operation.MULTIPLY_SCALAR_1));}
+    void sincronizarTag(Player p){if(allowed(p))p.addScoreboardTag("astral.e7_tier");else p.removeScoreboardTag("astral.e7_tier");}
     void attributes(Player p){
+        sincronizarTag(p);
         access.computeIfAbsent(p.getUniqueId(),id->p.addAttachment(this)).setPermission("astral.accesorios.ver",allowed(p));
         modifier(p,Attribute.MAX_HEALTH,"health",bonus(p,"health"));modifier(p,Attribute.MOVEMENT_SPEED,"speed",bonus(p,"speed"));
         if(!p.isDead()&&p.getHealth()>p.getAttribute(Attribute.MAX_HEALTH).getValue())p.setHealth(p.getAttribute(Attribute.MAX_HEALTH).getValue());
@@ -355,7 +357,7 @@ public final class AstralAccesorios extends JavaPlugin implements Listener {
     @EventHandler public void world(PlayerChangedWorldEvent e){attributes(e.getPlayer());e.getPlayer().closeInventory();}
     @EventHandler public void respawn(PlayerRespawnEvent e){Bukkit.getScheduler().runTask(this,()->attributes(e.getPlayer()));}
     void clear(Player p){modifier(p,Attribute.MAX_HEALTH,"health",0);modifier(p,Attribute.MOVEMENT_SPEED,"speed",0);var u=AuraSkillsApi.get().getUser(p.getUniqueId());if(u!=null&&u.isLoaded())u.removeTraitModifier("e7_mana");}
-    public void onDisable(){for(Player p:Bukkit.getOnlinePlayers()){save(p);clear(p);if(access.containsKey(p.getUniqueId()))p.removeAttachment(access.get(p.getUniqueId()));}instance=null;}
+    public void onDisable(){for(Player p:Bukkit.getOnlinePlayers()){save(p);clear(p);p.removeScoreboardTag("astral.e7_tier");if(access.containsKey(p.getUniqueId()))p.removeAttachment(access.get(p.getUniqueId()));}instance=null;}
     public void damage(EntityDamageEvent e){
         Entity source=e.getDamageSource().getCausingEntity();
         if(source instanceof Player p&&!(e.getEntity() instanceof Player)){

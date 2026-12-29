@@ -200,7 +200,10 @@ def _con_stat(variante, stat):
 
 
 ARMOR_SLOTS = ('armor.head', 'armor.chest', 'armor.legs', 'armor.feet')
-TAGS_VER = (['asgem.valid', 'asgem.arma', 'asgem.armadura', 'asgem.lleno', 'asgem.r1', 'asgem.r2', 'asgem.r3']
+# Armas de AstralAccesorios (E7/E4/E5) que se adaptan al tier del jugador (sin incluir brujula_astral).
+ARMAS_E7 = ('aguijon_colmena', 'colmillo_eclipse', 'martillo_brasas', 'daga_vacio', 'arpon_abisal', 'cana_batalla')
+TAGS_VER = (['asgem.valid', 'asgem.arma', 'asgem.armadura', 'asgem.adapta', 'asgem.e7', 'asgem.lleno',
+             'asgem.r1', 'asgem.r2', 'asgem.r3']
             + [f'asgem.t{t}' for t in range(1, 11)] + [f'asgem.has.{t}' for t in TIPOS]
             + [f'asgem.q.{t}.{q}' for t, q in todas()])
 
@@ -230,13 +233,29 @@ def register(put, fn, add_item, txt, items_kind='gema'):
                 _ench_tag(ench_id(t, v, q) for t, q, _ in _con_stat(v, stat)))
 
     # --- Ventana: ver el equipo (en la mano) y la gema (en la mano). Skript lee las etiquetas.
+    from especiales_tier import ARMAS as ARMAS_ESPECIALES
     ver = [f'tag @s remove {x}' for x in TAGS_VER] + [
         'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{type:"armor"}}] run tag @s add asgem.armadura',
         'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{type:"weapon"}}] run tag @s add asgem.arma',
-        'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{type:"staff"}}] run tag @s add asgem.arma',
-        'execute unless entity @s[tag=asgem.arma] unless entity @s[tag=asgem.armadura] run return 0']
-    ver += [f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{tier:{t}}}}}] run tag @s add asgem.t{t}'
+        'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{astral:{type:"staff"}}] run tag @s add asgem.arma']
+    ver += [f'execute if entity @s[tag=astral.e7_tier] if items entity @s weapon.mainhand '
+            f'*[minecraft:custom_data~{{PublicBukkitValues:{{"astralaccesorios:special":"{wid}"}}}}] run tag @s add asgem.e7'
+            for wid in ARMAS_E7]
+    ver += ['execute if entity @s[tag=asgem.e7] run tag @s add asgem.arma',
+            'execute if entity @s[tag=asgem.e7] run tag @s add asgem.adapta',
+            'execute unless entity @s[tag=asgem.arma] unless entity @s[tag=asgem.armadura] run return 0',
+            'scoreboard players set #gt astral.tmp 0',
+            'execute if entity @s[tag=asgem.e7] run scoreboard players set #gt astral.tmp 1']
+    ver += [f'execute if items entity @s weapon.mainhand *[minecraft:custom_data~{{astral:{{tier:{t}}}}}] run scoreboard players set #gt astral.tmp {t}'
             for t in range(1, 11)]
+    ver += [f'execute if entity @s[tag=asgem.arma,tag=astral.esp_tier] if items entity @s weapon.mainhand '
+            f'*[minecraft:custom_data~{{astral:{{id:"{wid}"}}}}] run tag @s add asgem.adapta'
+            for wid in sorted(ARMAS_ESPECIALES)]
+    ver += ['scoreboard players set #wt astral.tmp 0',
+            'execute if entity @s[tag=asgem.adapta] if score @s astral.wt matches 1.. run scoreboard players operation #wt astral.tmp = @s astral.wt',
+            'execute if score #wt astral.tmp matches 11.. run scoreboard players set #wt astral.tmp 10',
+            'execute if entity @s[tag=asgem.adapta] if score #gt astral.tmp matches 1.. if score #wt astral.tmp > #gt astral.tmp run scoreboard players operation #gt astral.tmp = #wt astral.tmp']
+    ver += [f'execute if score #gt astral.tmp matches {t} run tag @s add asgem.t{t}' for t in range(1, 11)]
     ver += [f'execute if entity @s[tag=asgem.t{t}] run tag @s add asgem.r{ranuras(t)}' for t in range(1, 11)]
     ver += ['execute unless entity @s[tag=asgem.r1] unless entity @s[tag=asgem.r2] unless entity @s[tag=asgem.r3] run return 0',
             'tag @s add asgem.valid', 'scoreboard players set #gn astral.tmp 0']
@@ -377,6 +396,7 @@ def skript():
     # Lectura de las etiquetas que deja el datapack (desenrollado: Skript no anida bien loops con etiquetas).
     leer = ['function agem_leer(p: player):', '    set {_id} to uuid of {_p}',
             '    delete {-agem.t::%{_id}%}', '    delete {-agem.r::%{_id}%}', '    delete {-agem.var::%{_id}%}',
+            '    delete {-agem.adapta::%{_id}%}',
             '    delete {-agem.has::%{_id}%::*}', '    delete {-agem.ran::%{_id}%::*}',
             '    delete {-agem.gt::%{_id}%}', '    delete {-agem.gq::%{_id}%}',
             '    set {_it} to {agem.item::%{_id}%}',
@@ -385,7 +405,9 @@ def skript():
             f'        if {_tags("asgem.valid")}:',
             '            set {-agem.var::%{_id}%} to "arma"',
             f'            if {_tags("asgem.armadura")}:',
-            '                set {-agem.var::%{_id}%} to "armadura"']
+            '                set {-agem.var::%{_id}%} to "armadura"',
+            f'            if {_tags("asgem.adapta")}:',
+            '                set {-agem.adapta::%{_id}%} to true']
     for t in range(1, 11):
         leer += [f'            if {_tags(f"asgem.t{t}")}:', f'                set {{-agem.t::%{{_id}}%}} to {t}',
                  f'                set {{-agem.r::%{{_id}}%}} to {ranuras(t)}']
@@ -444,6 +466,7 @@ function agem_return(p: player):
     delete {-agem.conf::%{_id}%}
     delete {-agem.busy::%{_id}%}
     delete {-agem.aviso::%{_id}%}
+    delete {-agem.adapta::%{_id}%}
     agem_give({_p}, {_a})
     agem_give({_p}, {_b})
 
@@ -484,9 +507,6 @@ function agem_refresh(p: player):
         if {_item} is not set:
             set {_i} to agem_icon("astral:servicios/gem_socket_empty", "&7Ranura")
             set lore of {_i} to "&7Coloca un arma o armadura de AstralRPG."
-        else if {_k} > {_r}:
-            set {_i} to agem_icon("astral:servicios/gem_socket_locked", "&8Ranura bloqueada")
-            set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3."
         else if {-agem.ran::%{_id}%::%{_k}%} is set:
             set {_t} to {-agem.ran::%{_id}%::%{_k}%}
             set {_q} to {-agem.has::%{_id}%::%{_t}%}
@@ -497,6 +517,12 @@ function agem_refresh(p: player):
                 set {_sel} to "&a&lSELECCIONADA &7(clic de nuevo para soltar)"
             set {_i} to agem_icon("astral:gemas/%{_t}%_%{_q}%", {_label})
             set lore of {_i} to "&7%{-agem.efecto::%{_var}%::%{_t}%::%{_q}%}%", "&7Extraer: &e%{-agem.extraer::%{-agem.t::%{_id}%}%::%{_q}%}%$" and {_sel}
+        else if {_k} > {_r}:
+            set {_i} to agem_icon("astral:servicios/gem_socket_locked", "&8Ranura bloqueada")
+            if {-agem.adapta::%{_id}%} is true:
+                set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3." and "&bSe adapta a tu tier (actual: Tier %{-agem.t::%{_id}%}%)."
+            else:
+                set lore of {_i} to "&7Tier 1-3: 1 ranura. Tier 4-7: 2. Tier 8-10: 3."
         else:
             set {_i} to agem_icon("astral:servicios/gem_socket_empty", "&7Ranura libre")
             set lore of {_i} to "&7Pon una gema en el recuadro GEMA y pulsa ENGARZAR."
@@ -523,7 +549,10 @@ function agem_refresh(p: player):
     else if {-agem.aviso::%{_id}%} is set:
         agem_bar({_p}, {-agem.aviso::%{_id}%}, "&eResultado de la ultima accion.")
     else:
-        agem_bar({_p}, "gem_slots_%{_n}%_%{_r}%", "&eRanuras ocupadas de tu equipo.")
+        set {_nb} to {_n}
+        if {_nb} > {_r}:
+            set {_nb} to {_r}
+        agem_bar({_p}, "gem_slots_%{_nb}%_%{_r}%", "&eRanuras ocupadas de tu equipo.")
     # Boton ENGARZAR
     set {_m} to "gem_set_blocked"
     set {_l} to "&cENGARZAR"

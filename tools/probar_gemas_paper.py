@@ -23,7 +23,7 @@ def main(java):
     srv.mkdir(parents=True, exist_ok=True)
     for n in ('libraries', 'versions', 'cache'):
         if not (srv / n).exists():
-            shutil.copytree(BASE / n, srv / n, copy_function=os.link)
+            shutil.copytree(BASE / n, srv / n)
     shutil.copy2(BASE / 'paper.jar', srv / 'paper.jar')
     (srv / 'eula.txt').write_text('eula=true\n')
     (srv / 'server.properties').write_text(
@@ -102,6 +102,37 @@ def main(java):
             item('{astral:{type:"talisman",tier:3,id:"prueba"}}', 'minecraft:paper')
             run('gemas/poner/rubi/1')
             mostrar('talisman (no debe entrar)')
+            # Arma especial adaptable (Carnivora T3): sin tag astral.esp_tier solo 1 ranura aunque astral.wt=8
+            cmd('scoreboard objectives add astral.wt dummy')
+            cmd(f'scoreboard players set {SEL} astral.wt 8')
+            item('{astral:{type:"weapon",tier:3,id:"carnivora_espada"}}')
+            run('gemas/poner/rubi/3')
+            run('gemas/poner/jade/2')
+            mostrar('Carnivora T3 sin esp_tier (solo 1 gema)')
+            # Con tag astral.esp_tier y astral.wt=8 -> 3 ranuras
+            cmd(f'tag {SEL} add astral.esp_tier')
+            run('gemas/poner/jade/2')
+            run('gemas/poner/opalo/4')
+            run('gemas/poner/onix/1')
+            mostrar('Carnivora T3 con esp_tier wt=8 (3 gemas, onix no entra)')
+            # Asura T4 con wt=2 no baja de sus 2 ranuras base
+            cmd(f'scoreboard players set {SEL} astral.wt 2')
+            item('{astral:{type:"weapon",tier:4,id:"asura_espada"}}')
+            run('gemas/poner/rubi/1')
+            run('gemas/poner/jade/1')
+            run('gemas/poner/opalo/1')
+            mostrar('Asura T4 con wt=2 (mantiene 2 gemas, opalo no entra)')
+            # Arma E7 adaptable (aguijon_colmena) con tag astral.e7_tier y wt=8 -> 3 ranuras
+            cmd(f'scoreboard players set {SEL} astral.wt 8')
+            cmd(f'tag {SEL} add astral.e7_tier')
+            item('{PublicBukkitValues:{"astralaccesorios:special":"aguijon_colmena"}}')
+            for g in ('rubi/5', 'jade/3', 'opalo/4', 'onix/2'):
+                run(f'gemas/poner/{g}')
+            mostrar('E7 aguijon_colmena wt=8 (3 gemas, onix no entra)')
+            # Brujula Astral NO admite gemas
+            item('{PublicBukkitValues:{"astralaccesorios:weapon":1b}}', 'minecraft:carrot_on_a_stick')
+            run('gemas/poner/rubi/1')
+            mostrar('E7 brujula (no debe entrar)')
             cmd('astralgema dar Nadie rubi 3')
             cmd('astralgema cofre Nadie 3 6')
             cmd('stop', 15)
