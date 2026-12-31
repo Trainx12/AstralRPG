@@ -10,6 +10,8 @@ import kr.toxicity.model.api.tracker.EntityTrackerRegistry;
 import kr.toxicity.model.api.tracker.ModelScaler;
 import kr.toxicity.model.api.event.CreateEntityTrackerEvent;
 import kr.toxicity.model.api.event.ModelEventListener;
+import kr.toxicity.model.api.event.hitbox.HitBoxCreateEvent;
+import kr.toxicity.model.api.event.hitbox.HitBoxRemoveEvent;
 import org.bukkit.Bukkit;
 import org.bukkit.World;
 import org.bukkit.attribute.Attribute;
@@ -20,6 +22,10 @@ import org.bukkit.entity.Enemy;
 import org.bukkit.entity.IronGolem;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.Listener;
+import org.bukkit.event.player.PlayerJoinEvent;
+import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.java.JavaPlugin;
 
@@ -27,6 +33,8 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Cajas de golpe iguales al modelo 3D (datapack-src/tamanos_runtime.py, 23/11/2026).
@@ -36,16 +44,25 @@ import java.util.*;
  * Cada 2 s, a cada mob hostil con modelo: escala de la entidad = factor x alto visible / alto vanilla, y el modelo se
  * compensa para que se siga viendo igual. Lee los altos de plugins/BetterModel/models (mismos archivos que dibuja).
  */
-public final class AstralTamanos extends JavaPlugin {
+public final class AstralTamanos extends JavaPlugin implements Listener {
+    static final String GUARD_HANDLER = "astral_hitbox_guard";
     final Map<String, Double> altos = new HashMap<>();
     double factor; List<String> excluir; List<String> mundosExcluidos;
     int ajustados, redibujados, reenviados;
+    final AtomicInteger bloqueados = new AtomicInteger();
     /** Identidad del tracker: un mismo UUID recibe trackers nuevos al cargar el chunk. */
     final Map<EntityTracker, Double> ultimaEscala = new IdentityHashMap<>();
     final Set<EntityTracker> reenviando = Collections.newSetFromMap(new IdentityHashMap<>());
+    /** IDs de HitBoxImpl de BetterModel (0 = activo, >0 = timestamp ms de baja; se retiene 60 s por la carrera Netty). */
+    final Map<Integer, Long> hitBoxIds = new ConcurrentHashMap<>();
+    final Map<UUID, io.netty.channel.Channel> guardChannels = new ConcurrentHashMap<>();
+    net.minecraft.network.syncher.EntityDataSerializer<?>[] itemDisplaySerializers = new net.minecraft.network.syncher.EntityDataSerializer<?>[0];
+    int entityMaxId = 7;
+    int posRotId = -1;
+    net.minecraft.network.syncher.EntityDataSerializer<?> posRotSerializer;
     java.lang.reflect.Field fGlobalState, fPerPlayerState, fUpdateCurrent;
     boolean reflexionLista;
-    ModelEventListener creaciones;
+    ModelEventListener creaciones, hitBoxCreaciones, hitBoxBajas;
     org.bukkit.NamespacedKey kVisible;
 
     @Override public void onEnable() {
@@ -54,6 +71,7 @@ public final class AstralTamanos extends JavaPlugin {
         factor = getConfig().getDouble("factor", 0.9);
         excluir = getConfig().getStringList("excluir-modelos");
         mundosExcluidos = getConfig().getStringList("mundos-excluidos");
+        initItemDisplaySchema();
         creaciones = BetterModel.eventBus().subscribe(this::isEnabled, CreateEntityTrackerEvent.class, event -> {
             // 08/12: capturar la escala en el instante de creacion (incluso si el evento llega desde un hilo async
             // antes de que termine el comando attribute en el hilo principal) para detectar cualquier cambio posterior.
@@ -65,6 +83,12 @@ public final class AstralTamanos extends JavaPlugin {
                 redibujar(t);
             });
         });
+        hitBoxCreaciones = BetterModel.eventBus().subscribe(this::isEnabled, HitBoxCreateEvent.class,
+            event -> hitBoxIds.put(event.hitBox().id(), 0L));
+        hitBoxBajas = BetterModel.eventBus().subscribe(this::isEnabled, HitBoxRemoveEvent.class,
+            event -> hitBoxIds.put(event.hitBox().id(), System.currentTimeMillis()));
+        Bukkit.getPluginManager().registerEvents(this, this);
+        for (Player p : Bukkit.getOnlinePlayers()) attachGuard(p);
         Bukkit.getScheduler().runTaskTimer(this, this::vigilar, 1, 1);
         Bukkit.getScheduler().runTaskLater(this, this::leerModelos, 40);
         Bukkit.getScheduler().runTaskTimer(this, this::ajustar, 100, 40);
@@ -72,8 +96,174 @@ public final class AstralTamanos extends JavaPlugin {
 
     @Override public void onDisable() {
         if (creaciones != null) creaciones.unregister();
+        if (hitBoxCreaciones != null) hitBoxCreaciones.unregister();
+        if (hitBoxBajas != null) hitBoxBajas.unregister();
+        for (UUID id : new ArrayList<>(guardChannels.keySet())) detachGuard(id);
+        hitBoxIds.clear();
         ultimaEscala.clear();
         reenviando.clear();
+    }
+
+    /**
+     * 29/12/2026: BetterModel 3.6.0 disfraza cada HitBoxImpl (ArmorStand) como ItemDisplay en el cliente, pero
+     * en su handler Netty consulta level.getEntity(id) para reescribir ClientboundSetEntityDataPacket. Si el jefe
+     * (p.ej. Trainx) muere y su HitBoxImpl se borra mientras queda un paquete de metadatos en vuelo, BetterModel
+     * deja pasar el paquete crudo de ArmorStand (campo 9 = 20.0f Float) hacia un ItemDisplay (campo 9 = Integer),
+     * lo que desconecta al cliente por Network Protocol Error (BetterModel #445).
+     */
+    void initItemDisplaySchema() {
+        Map<Integer, net.minecraft.network.syncher.EntityDataSerializer<?>> map = new HashMap<>();
+        int maxId = -1, baseMax = -1;
+        for (Class<?> cls : new Class<?>[]{
+            net.minecraft.world.entity.Entity.class,
+            net.minecraft.world.entity.Display.class,
+            net.minecraft.world.entity.Display.ItemDisplay.class
+        }) {
+            for (java.lang.reflect.Field f : cls.getDeclaredFields()) {
+                if (!java.lang.reflect.Modifier.isStatic(f.getModifiers())) continue;
+                if (!net.minecraft.network.syncher.EntityDataAccessor.class.isAssignableFrom(f.getType())) continue;
+                try {
+                    f.setAccessible(true);
+                    var acc = (net.minecraft.network.syncher.EntityDataAccessor<?>) f.get(null);
+                    if (acc == null) continue;
+                    map.put(acc.id(), acc.serializer());
+                    if (acc.id() > maxId) maxId = acc.id();
+                    if (cls == net.minecraft.world.entity.Entity.class && acc.id() > baseMax) baseMax = acc.id();
+                } catch (Throwable ignored) {}
+            }
+        }
+        var arr = new net.minecraft.network.syncher.EntityDataSerializer<?>[maxId + 1];
+        map.forEach((k, v) -> arr[k] = v);
+        itemDisplaySerializers = arr;
+        if (baseMax >= 0) entityMaxId = baseMax;
+        posRotId = net.minecraft.world.entity.Display.DATA_POS_ROT_INTERPOLATION_DURATION_ID.id();
+        posRotSerializer = net.minecraft.world.entity.Display.DATA_POS_ROT_INTERPOLATION_DURATION_ID.serializer();
+        getLogger().info("Guardia ItemDisplay/HitBox activa (" + map.size() + " campos).");
+    }
+
+    @EventHandler public void alEntrar(PlayerJoinEvent e) {
+        attachGuard(e.getPlayer());
+        Bukkit.getScheduler().runTask(this, () -> { if (e.getPlayer().isOnline()) attachGuard(e.getPlayer()); });
+    }
+
+    @EventHandler public void alSalir(PlayerQuitEvent e) { detachGuard(e.getPlayer().getUniqueId()); }
+
+    void attachGuard(Player p) {
+        io.netty.channel.Channel channel;
+        try {
+            channel = ((org.bukkit.craftbukkit.entity.CraftPlayer) p).getHandle().connection.connection.channel;
+        } catch (Throwable ex) {
+            return;
+        }
+        if (channel == null || !channel.isOpen()) return;
+        guardChannels.put(p.getUniqueId(), channel);
+        channel.eventLoop().execute(() -> {
+            if (!isEnabled() || !channel.isOpen()) return;
+            var pipeline = channel.pipeline();
+            if (pipeline.get(GUARD_HANDLER) != null) return;
+            String anchor = pipeline.get("bettermodel_channel_handler") != null ? "bettermodel_channel_handler"
+                : (pipeline.get("packet_handler") != null ? "packet_handler" : null);
+            if (anchor == null) return;
+            // En Netty la salida recorre Tail -> Head: addBefore(bettermodel_channel_handler) corre DESPUES de BetterModel.
+            final Set<Integer> itemDisplays = new HashSet<>();
+            pipeline.addBefore(anchor, GUARD_HANDLER, new io.netty.channel.ChannelOutboundHandlerAdapter() {
+                @Override public void write(io.netty.channel.ChannelHandlerContext ctx, Object msg, io.netty.channel.ChannelPromise promise) throws Exception {
+                    Object filtered = filterOutbound(msg, itemDisplays);
+                    if (filtered == null) {
+                        promise.trySuccess();
+                        return;
+                    }
+                    super.write(ctx, filtered, promise);
+                }
+            });
+        });
+    }
+
+    void detachGuard(UUID id) {
+        var channel = guardChannels.remove(id);
+        if (channel == null) return;
+        channel.eventLoop().execute(() -> {
+            var pipeline = channel.pipeline();
+            if (pipeline.get(GUARD_HANDLER) != null) pipeline.remove(GUARD_HANDLER);
+        });
+    }
+
+    @SuppressWarnings("unchecked")
+    Object filterOutbound(Object msg, Set<Integer> itemDisplays) {
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundBundlePacket bundle) {
+            List<net.minecraft.network.protocol.Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>> kept = null;
+            boolean changed = false;
+            int seen = 0;
+            for (var sub : bundle.subPackets()) {
+                Object out = filterOutbound(sub, itemDisplays);
+                if (out != sub) {
+                    if (!changed) {
+                        changed = true;
+                        kept = new ArrayList<>();
+                        int i = 0;
+                        for (var prev : bundle.subPackets()) {
+                            if (i++ >= seen) break;
+                            kept.add(prev);
+                        }
+                    }
+                    if (out != null) kept.add((net.minecraft.network.protocol.Packet<? super net.minecraft.network.protocol.game.ClientGamePacketListener>) out);
+                } else if (changed) {
+                    kept.add(sub);
+                }
+                seen++;
+            }
+            if (!changed) return bundle;
+            return kept.isEmpty() ? null : new net.minecraft.network.protocol.game.ClientboundBundlePacket(kept);
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundAddEntityPacket add) {
+            if (add.getType() == net.minecraft.world.entity.EntityType.ITEM_DISPLAY) itemDisplays.add(add.getId());
+            else itemDisplays.remove(add.getId());
+            return msg;
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundRemoveEntitiesPacket rem) {
+            for (int id : rem.getEntityIds()) itemDisplays.remove(id);
+            return msg;
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundLoginPacket
+                || msg instanceof net.minecraft.network.protocol.game.ClientboundRespawnPacket) {
+            itemDisplays.clear();
+            return msg;
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundSetEntityDataPacket data) {
+            int id = data.id();
+            boolean isDisplay = itemDisplays.contains(id);
+            boolean isHitBox = hitBoxIds.containsKey(id);
+            if (isDisplay || isHitBox) {
+                for (var v : data.packedItems()) {
+                    int idx = v.id();
+                    if (itemDisplaySerializers.length > 0
+                            && (idx < 0 || idx >= itemDisplaySerializers.length || itemDisplaySerializers[idx] != v.serializer())) {
+                        bloqueados.incrementAndGet();
+                        return null;
+                    }
+                    if (isHitBox && idx > entityMaxId && !(idx == posRotId && v.serializer() == posRotSerializer)) {
+                        bloqueados.incrementAndGet();
+                        return null;
+                    }
+                }
+            }
+            return msg;
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket attr) {
+            if (itemDisplays.contains(attr.getEntityId()) || hitBoxIds.containsKey(attr.getEntityId())) {
+                bloqueados.incrementAndGet();
+                return null;
+            }
+            return msg;
+        }
+        if (msg instanceof net.minecraft.network.protocol.game.ClientboundSetEquipmentPacket eq) {
+            if (itemDisplays.contains(eq.getEntity()) || hitBoxIds.containsKey(eq.getEntity())) {
+                bloqueados.incrementAndGet();
+                return null;
+            }
+            return msg;
+        }
+        return msg;
     }
 
     void vigilar() {
@@ -152,8 +342,11 @@ public final class AstralTamanos extends JavaPlugin {
     boolean excluido(String modelo) { for (String p : excluir) if (modelo.startsWith(p)) return true; return false; }
 
     void ajustar() {
+        long cutoff = System.currentTimeMillis() - 60_000L;
+        hitBoxIds.entrySet().removeIf(en -> en.getValue() > 0L && en.getValue() < cutoff);
         if (altos.isEmpty()) return;
         for (World w : Bukkit.getWorlds()) {
+            if (w.getPlayers().isEmpty()) continue;
             // Tambien con configs previas: Paper antepone world_minecraft_ a las dimensiones.
             String normal = w.getName().replaceFirst("^world_minecraft_", "");
             if (normal.startsWith("santuario")) continue;
@@ -275,7 +468,7 @@ public final class AstralTamanos extends JavaPlugin {
     @Override public boolean onCommand(CommandSender s, Command c, String l, String[] a) {
         if (a.length > 0 && a[0].equals("recargar")) { reloadConfig(); factor = getConfig().getDouble("factor", 0.9);
             excluir = getConfig().getStringList("excluir-modelos"); mundosExcluidos = getConfig().getStringList("mundos-excluidos"); leerModelos(); }
-        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados + ", redibujados " + redibujados + ", reenviados " + reenviados);
+        s.sendMessage("AstralTamanos: " + altos.size() + " modelos, factor " + factor + ", ajustados " + ajustados + ", redibujados " + redibujados + ", reenviados " + reenviados + ", bloqueados " + bloqueados.get());
         return true;
     }
 }

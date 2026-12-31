@@ -19,8 +19,8 @@ import yaml
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 OUT = ROOT / 'build' / 'tamanos'
-VERSION = '1.4.0'
-STAMP = (2026, 12, 8, 0, 0, 0)
+VERSION = '1.5.0'
+STAMP = (2026, 12, 29, 0, 0, 0)
 FACTOR = 0.9
 EXCLUIR = ['astral_pet_', 'astral_npc_', 'astral_cofre_', 'astral_maquina_', 'astral_invocacion', 'astral_fx_',
            'astral_vendedor', 'astral_poses']
@@ -49,7 +49,9 @@ def build(jdk, server):
     jdk, server = Path(jdk), Path(server)
     classes = ROOT / '.local' / 'tamanos-classes'
     classes.mkdir(parents=True, exist_ok=True)
-    jars = list((server / 'libraries').rglob('*.jar')) + [server / 'plugins' / 'bettermodel.jar']
+    for stale in (classes / 'astral').glob('AstralTamanos*.class'):
+        stale.unlink()
+    jars = list((server / 'libraries').rglob('*.jar')) + list((server / 'versions').rglob('*.jar')) + [server / 'plugins' / 'bettermodel.jar']
     javac = [str(jdk / ('java.exe' if os.name == 'nt' else 'java')), '-m', 'jdk.compiler/com.sun.tools.javac.Main']
     subprocess.run([*javac, '-encoding', 'UTF-8', '-source', '25', '-target', '25', '-nowarn', '-classpath',
                     os.pathsep.join(map(str, jars)), '-d', str(classes), str(HERE / 'runtime' / 'AstralTamanos.java')], check=True)
